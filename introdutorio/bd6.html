@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD6 Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY | Introdutório</title>
+<meta name="description" content="BD6, Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">BD6</p>
+<h1>Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Semanas</dt><dd>32 a 33</dd></div><div><dt>Habilidades</dt><dd>H90, H92</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. INSERT: a primeira linha</a></li><li class="n3"><a href="#passo-2">2. Várias linhas, RETURNING e o número que pulou</a></li><li class="n3"><a href="#passo-3">3. A carga: quatro meses de help desk</a></li><li class="n3"><a href="#passo-4">4. UPDATE e DELETE: mudar e tirar, sempre com WHERE</a></li><li class="n3"><a href="#passo-5">5. SELECT: o que mostrar</a></li><li class="n3"><a href="#passo-6">6. WHERE: quais linhas</a></li><li class="n3"><a href="#passo-7">7. ORDER BY, LIMIT e datas: a fila do help desk</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capBD06">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O banco do help desk <strong>cheio e respondendo</strong>. Até o <a href="bd5.html">BD5</a>, todo dado entrou por um script pronto, escrito por outra pessoa. Hoje você escreve os comandos: <code>INSERT</code> para pôr o chamado que chegou no balcão, <code>UPDATE</code> para mudar o status quando o técnico começa a atender, <code>DELETE</code> para tirar o cadastro de teste, sempre com <code>WHERE</code> e com o treino do <code>BEGIN</code>/<code>ROLLBACK</code>, que desfaz o erro antes que ele vire estrago. Depois, a carga: o <code>sql/06_popular.sql</code> põe no banco quatro meses de uso do laboratório, de setembro a dezembro, com os 24 chamados do <code>chamados.csv</code> do seu programa de Lógica e mais 56 que chegaram depois: 80 chamados, 15 usuários e 8 técnicos. Com o banco cheio, você faz perguntas a ele com <code>SELECT</code>: quais chamados ainda estão abertos, quais são da sala 204, quais falam de projetor, quais estão esquecidos há mais de uma semana, do mais antigo para o mais novo. E o programa <code>conferir_consultas.py</code> corrige as suas respostas da Lista sem mostrar o gabarito.</p></div><div class="arquivos"><p><a class="botao" href="codigo/bd6.zip" download>Baixar os arquivos do BD6</a></p><details><summary>Ver a lista (20 arquivos)</summary><ul><li><a href="codigo/bd6/.env.exemplo">.env.exemplo</a></li><li><a href="codigo/bd6/casa.sql">casa.sql</a></li><li><a href="codigo/bd6/conectar.py">conectar.py</a></li><li><a href="codigo/bd6/conferir_consultas.py">conferir_consultas.py</a></li><li><a href="codigo/bd6/esperado.json">esperado.json</a></li><li><a href="codigo/bd6/esperado_casa.json">esperado_casa.json</a></li><li><a href="codigo/bd6/lista/balcao.csv">lista/balcao.csv</a></li><li><a href="codigo/bd6/lista/csv_para_insert.py">lista/csv_para_insert.py</a></li><li><a href="codigo/bd6/lista/test_csv_para_insert.py">lista/test_csv_para_insert.py</a></li><li><a href="codigo/bd6/pytest.ini">pytest.ini</a></li><li><a href="codigo/bd6/respostas.sql">respostas.sql</a></li><li><a href="codigo/bd6/ruff.toml">ruff.toml</a></li><li><a href="codigo/bd6/sql/04_apagar_tabelas.sql">sql/04_apagar_tabelas.sql</a></li><li><a href="codigo/bd6/sql/04_criar_tabelas.sql">sql/04_criar_tabelas.sql</a></li><li><a href="codigo/bd6/sql/05_restricoes.sql">sql/05_restricoes.sql</a></li><li><a href="codigo/bd6/sql/06_conferir_carga.sql">sql/06_conferir_carga.sql</a></li><li><a href="codigo/bd6/sql/06_consultas.sql">sql/06_consultas.sql</a></li><li><a href="codigo/bd6/sql/06_insert_a_mao.sql">sql/06_insert_a_mao.sql</a></li><li><a href="codigo/bd6/sql/06_mudar_com_cuidado.sql">sql/06_mudar_com_cuidado.sql</a></li><li><a href="codigo/bd6/sql/06_popular.sql">sql/06_popular.sql</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>O gancho do <a href="bd5.html">BD5</a> pediu uma anotação: como você faria, em Python, com a lista de dicionários do <a href="lp10.html">LP10</a>, para registrar um chamado novo, mudar o status do chamado 4 e listar os chamados abertos da sala 204, do mais antigo para o mais novo? Provavelmente algo assim:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">chamados</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Mouse sem fio sem pilha"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"204"</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"aberto"</span><span class="p">})</span>
+
+<span class="k">for</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="n">chamados</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">chamado</span><span class="p">[</span><span class="s2">"numero"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
+        <span class="n">chamado</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"em atendimento"</span>
+
+<span class="n">abertos</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">chamados</span> <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"aberto"</span> <span class="ow">and</span> <span class="n">c</span><span class="p">[</span><span class="s2">"sala"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"204"</span><span class="p">]</span>
+<span class="n">abertos</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">c</span><span class="p">[</span><span class="s2">"data_abertura"</span><span class="p">])</span>
+</pre></div>
+<p>Você teve de escrever <strong>como</strong> fazer: percorrer a lista, testar cada item, montar outra lista, ordenar. No SQL, você só diz <strong>o que</strong> quer, e o banco decide como buscar:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="p">(</span><span class="n">descricao</span><span class="p">,</span><span class="w"> </span><span class="n">sala</span><span class="p">,</span><span class="w"> </span><span class="n">nivel_prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">id_usuario</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'Mouse sem fio sem pilha'</span><span class="p">,</span><span class="w"> </span><span class="s1">'204'</span><span class="p">,</span><span class="w"> </span><span class="s1">'baixa'</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">);</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'em atendimento'</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'aberto'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">sala</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'204'</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">data_abertura</span><span class="p">;</span>
+</pre></div>
+<p>Cada linha do Python tem uma parente no SQL: o <code>append</code> é o <code>INSERT</code>, o <code>if</code> dentro do <code>for</code> é o <code>WHERE</code>, o <code>sort</code> é o <code>ORDER BY</code>. E o <code>and</code> do Python é o mesmo <code>AND</code> da álgebra booleana do <a href="lp6.html">LP6</a>. Hoje você aprende as duas famílias de comandos que mexem nos <strong>dados</strong>, e não na estrutura: a <strong>DML</strong> (<em>Data Manipulation Language</em>: <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>), que muda o dado, e a <strong>DQL</strong> (<em>Data Query Language</em>: <code>SELECT</code>), que só lê.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copie para a pasta <code>helpdesk-bd</code> os arquivos do capítulo, que estão na pasta do capítulo no repositório do livro: os scripts novos da pasta <code>sql/</code> (todos começam com <code>06_</code>), o <code>conferir_consultas.py</code>, o <code>esperado.json</code>, o <code>respostas.sql</code> e a pasta <code>lista/</code>. O <code>conectar.py</code> e o <code>.env</code> continuam os mesmos.</p>
+<p>Comece com o banco <strong>vazio e com as regras do <a href="bd5.html">BD5</a></strong>. No DBeaver, rode o <code>sql/04_apagar_tabelas.sql</code>, o <code>sql/04_criar_tabelas.sql</code> e o <code>sql/05_restricoes.sql</code> (<code>Alt+X</code> em cada um). As dez tabelas voltam vazias, já com os <code>CHECK</code>, os <code>UNIQUE</code>, o <code>ON DELETE</code> e as colunas <code>data_fechamento</code> e <code>detalhes_tecnicos</code>. Os dados de exemplo do <a href="bd5.html">BD5</a> vão embora: hoje quem põe os dados é você.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> INSERT: a primeira linha</h3><p> O <strong><code>INSERT</code></strong> acrescenta uma linha nova numa tabela. Você diz a tabela, a <strong>lista de colunas</strong> e os <strong>valores</strong>, na mesma ordem:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">prioridade</span><span class="w"> </span><span class="p">(</span><span class="n">nivel</span><span class="p">,</span><span class="w"> </span><span class="n">prazo</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'alta'</span><span class="p">,</span><span class="w"> </span><span class="mf">2</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="p">(</span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="n">email</span><span class="p">,</span><span class="w"> </span><span class="n">setor</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'Caio Nunes'</span><span class="p">,</span><span class="w"> </span><span class="s1">'caio.nunes@example.com'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Professores'</span><span class="p">);</span>
+</pre></div>
+<p>Leia em voz alta: “insira na tabela usuario, nas colunas nome, email e setor, os valores Caio Nunes, o e-mail e Professores”. A primeira coluna da lista recebe o primeiro valor, a segunda o segundo, e assim por diante. Rode os dois comandos, um de cada vez (<code>Ctrl+Enter</code> no DBeaver, com o cursor dentro do comando). O banco responde <code>INSERT 0 1</code> a cada um: uma linha inserida (o <code>0</code> é um resto histórico do PostgreSQL; ignore). Confira com o comando que mostra a tabela inteira, que você vai entender direito no Passo 5:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">usuario</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> id_usuario |    nome    |         email          |    setor
+------------+------------+------------------------+-------------
+          1 | Caio Nunes | caio.nunes@example.com | Professores
+(1 row)
+</pre></div>
+<p>O <code>id_usuario</code> você não escreveu: é o <strong>IDENTITY</strong> do <a href="bd4.html">BD4</a>, e o banco gera o número sozinho. Os valores seguem a regra das aspas que você já usou no <code>CHECK</code>: <strong>texto e data entre aspas simples</strong> (<code>'Caio Nunes'</code>, <code>'2026-12-21'</code>), <strong>número e <code>NULL</code> sem aspas</strong> (<code>2</code>, <code>NULL</code>).</p>
+<p>Três jeitos de errar, para você ver a resposta do banco agora e reconhecer depois. O <code>sql/06_insert_a_mao.sql</code> traz todos os comandos deste passo e do próximo, com os erros marcados com <code>ERRO DE PROPÓSITO</code>. Rode cada um:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'Denise Lopes'</span><span class="p">,</span><span class="w"> </span><span class="s1">'denise.lopes@example.com'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Professores'</span><span class="p">);</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">ERROR:  invalid input syntax for type integer: "Denise Lopes"
+</pre></div>
+<p>Sem a lista de colunas, o banco segue a ordem em que as colunas foram criadas, e a primeira é o <code>id_usuario</code>, um número: o nome da Denise caiu nele. Escreva <strong>sempre</strong> a lista: o comando fica mais longo e muito mais seguro (se alguém acrescentar uma coluna na tabela, o seu <code>INSERT</code> continua certo). Segundo erro, tentar dar o número:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="p">(</span><span class="n">id_usuario</span><span class="p">,</span><span class="w"> </span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="n">email</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mf">2</span><span class="p">,</span><span class="w"> </span><span class="s1">'Denise Lopes'</span><span class="p">,</span><span class="w"> </span><span class="s1">'denise.lopes@example.com'</span><span class="p">);</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">ERROR:  cannot insert a non-DEFAULT value into column "id_usuario"
+DETAIL:  Column "id_usuario" is an identity column defined as GENERATED ALWAYS.
+HINT:  Use OVERRIDING SYSTEM VALUE to override.
+</pre></div>
+<p>É o <code>GENERATED ALWAYS</code> do <a href="bd4.html">BD4</a> fazendo o trabalho dele: o número é <strong>sempre</strong> do banco. (O <code>HINT</code> mostra como forçar; não force: quem digita número de chamado acaba repetindo número.) Terceiro erro, as aspas duplas:</p>
+<div class="code plain"><pre tabindex="0">ERROR:  column "Professores" does not exist
+</pre></div>
+<p>No SQL, <strong>aspas duplas são nome de coluna</strong>, não texto. O banco procurou uma coluna chamada <code>Professores</code>. É o erro mais comum de quem vem do Python, onde as duas aspas servem para texto.</p>
+<p>Agora o chamado que chegou no balcão. Repare no que <strong>falta</strong> na lista de colunas:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="p">(</span><span class="n">descricao</span><span class="p">,</span><span class="w"> </span><span class="n">sala</span><span class="p">,</span><span class="w"> </span><span class="n">nivel_prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">id_usuario</span><span class="p">)</span>
+<span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'Computador 12 não liga'</span><span class="p">,</span><span class="w"> </span><span class="s1">'204'</span><span class="p">,</span><span class="w"> </span><span class="s1">'alta'</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">);</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">descricao</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">data_abertura</span><span class="p">,</span><span class="w"> </span><span class="n">data_fechamento</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> numero |       descricao        | status |       data_abertura        | data_fechamento
+--------+------------------------+--------+----------------------------+-----------------
+      1 | Computador 12 não liga | aberto | 2026-12-21 22:26:47.886048 |
+</pre></div>
+<p>Sem <code>status</code> e sem <code>data_abertura</code> na lista, o banco usou o <strong><code>DEFAULT</code></strong> de cada uma, que você escreveu no <a href="bd4.html">BD4</a>: <code>'aberto'</code> e a data e hora do momento. A <code>data_fechamento</code> e a <code>id_categoria</code> ficaram vazias (<code>NULL</code>), porque são opcionais e não têm <code>DEFAULT</code>. A sua data e hora serão as do seu relógio, não as do livro. E se o horário aparecer <strong>3 horas adiantado</strong>, não é erro seu: o servidor do Neon usa o relógio de Greenwich (UTC). O Erro comum mostra como acertar.</p>
+<p>Mais dois erros de propósito. O chamado do projetor é de prioridade média, e ela ainda não existe:</p>
+<div class="code plain"><pre tabindex="0">ERROR:  insert or update on table "chamado" violates foreign key constraint "chamado_nivel_prioridade_fkey"
+DETAIL:  Key (nivel_prioridade)=(média) is not present in table "prioridade".
+</pre></div>
+<p>É a FK do <a href="bd4.html">BD4</a>: o chamado aponta para uma prioridade, e o apontado tem de existir <strong>antes</strong>. A ordem dos <code>INSERT</code> é a mesma do <code>CREATE TABLE</code>: <strong>primeiro o lado “um”</strong> (prioridade, categoria, usuário, técnico, equipamento), depois quem aponta (chamado), por último as associativas e o andamento. E o status <code>'Aberto'</code>, com maiúscula, esbarra no <code>ck_chamado_status</code> do <a href="bd5.html">BD5</a>: as regras que você criou valem para todo <code>INSERT</code>, venha de onde vier.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Várias linhas, RETURNING e o número que pulou</h3><p> Para inserir várias linhas num comando só, separe os parênteses com vírgula:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">prioridade</span><span class="w"> </span><span class="p">(</span><span class="n">nivel</span><span class="p">,</span><span class="w"> </span><span class="n">prazo</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span>
+<span class="w">    </span><span class="p">(</span><span class="s1">'média'</span><span class="p">,</span><span class="w"> </span><span class="mf">24</span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="s1">'baixa'</span><span class="p">,</span><span class="w"> </span><span class="mf">120</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">categoria</span><span class="w"> </span><span class="p">(</span><span class="n">nome</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'computador'</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s1">'rede'</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s1">'impressora'</span><span class="p">);</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">INSERT 0 2
+INSERT 0 3
+</pre></div>
+<p>É mais rápido (uma ida ao servidor, não três) e é <strong>tudo ou nada</strong>: se uma das linhas quebrar uma regra, nenhuma entra. Agora o chamado do projetor, que antes foi recusado, com uma novidade no fim:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="p">(</span><span class="n">descricao</span><span class="p">,</span><span class="w"> </span><span class="n">sala</span><span class="p">,</span><span class="w"> </span><span class="n">nivel_prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">id_usuario</span><span class="p">,</span><span class="w"> </span><span class="n">id_categoria</span><span class="p">)</span>
+<span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'Projetor sem imagem'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Lab 3'</span><span class="p">,</span><span class="w"> </span><span class="s1">'média'</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="k">NULL</span><span class="p">)</span>
+<span class="k">RETURNING</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">data_abertura</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> numero | status |       data_abertura
+--------+--------+----------------------------
+      4 | aberto | 2026-12-21 22:26:47.892425
+(1 row)
+
+INSERT 0 1
+</pre></div>
+<p>O <strong><code>RETURNING</code></strong> pede ao banco que devolva o que acabou de gravar. É assim que o balcão descobre o número do chamado para dizer ao professor (“anote: chamado 4”), sem ter de procurar depois. No <a href="bd7.html">BD7</a>, o Python vai usar o <code>RETURNING</code> para pegar o número gerado.</p>
+<p>Mas por que <strong>4</strong>, se só existe o chamado 1? Os dois <code>INSERT</code> recusados do Passo 1 (o da FK e o do <code>CHECK</code>) chegaram a pedir um número ao IDENTITY antes de serem recusados, e número pedido não volta. É o mesmo buraco que o <a href="bd4.html">BD4</a> e o <a href="bd5.html">BD5</a> mostraram, e <strong>não é erro</strong>: o número do chamado identifica, não conta. Para contar, o banco tem outro jeito (o <code>count(*)</code>, que você já viu nos scripts prontos e entende no <a href="bd7.html">BD7</a>). O <code>id_usuario</code> não pulou: os erros do usuário foram recusados antes de o banco pedir o número.</p>
+<p>O <code>RETURNING</code> funciona com várias linhas também: o último comando do <code>06_insert_a_mao.sql</code> cadastra a Denise e o Hugo, que é visitante e não tem setor (<code>NULL</code>, sem aspas), e devolve os dois números, 2 e 3.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o INSERT de quem trabalha com banco</span></div>
+<p>Lista de colunas sempre; valores na mesma ordem; aspas simples para texto; o lado “um” primeiro; nunca digite o número do IDENTITY; e leia a resposta do banco depois de cada comando (<code>INSERT 0 1</code> quer dizer <strong>uma</strong> linha; se você esperava três, alguma coisa ficou de fora). Quando os dados vêm de um arquivo, como o <code>chamados.csv</code>, ninguém digita 80 <code>INSERT</code> à mão: um programa gera os comandos (o exercício 16 da Lista faz isso em Python).</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> A carga: quatro meses de help desk</h3><p> Para as consultas fazerem sentido, o banco precisa de volume. O <code>sql/06_popular.sql</code> simula quatro meses de uso do laboratório, de 1º de setembro a 18 de dezembro de 2026, com dados inventados. Abra o arquivo e leia antes de rodar. Ele tem três partes que você já sabe ler:</p>
+<ol>
+<li>Começa com <code>BEGIN</code> e termina com <code>COMMIT</code>: a carga é <strong>tudo ou nada</strong>, como a migração do <a href="bd5.html">BD5</a>.</li>
+<li>A primeira linha depois do <code>BEGIN</code> é um <strong><code>TRUNCATE</code></strong>, que esvazia as dez tabelas e, com <code>RESTART IDENTITY</code>, zera os contadores. Ele apaga o que você digitou nos passos 1 e 2. É de propósito: assim o script pode rodar quantas vezes você quiser e o banco sempre volta a ser <strong>exatamente o do livro</strong>, com os mesmos números. O <code>TRUNCATE</code> é um <code>DELETE</code> sem <code>WHERE</code> em dez tabelas de uma vez: só existe em script de carga, nunca no banco de verdade.</li>
+<li>Os <code>INSERT</code> vêm na ordem das FKs: prioridade, categoria, usuário, técnico, equipamento, telefone, chamado (com o detalhe técnico do <a href="bd5.html">BD5</a>, na coluna <code>detalhes_tecnicos</code>), atendimento, equipamento do chamado e andamento.</li>
+</ol>
+<p>Os chamados 1 a 24 são os do <code>chamados.csv</code> do seu programa de Lógica (<a href="lp14.html">LP14</a>), o mesmo que o <a href="bd1.html">BD1</a> carregou no banco de teste. Eles chegam <strong>corrigidos</strong>: como o exercício 10 da Lista do <a href="bd1.html">BD1</a> pediu, o 21 é <code>'alta'</code> (não <code>'urgente'</code>, que o banco recusaria) e o fone de ouvido repetido como 11 virou o 24; e as salas foram padronizadas (<code>'Sala 204'</code> virou <code>'204'</code>; <code>'lab 3'</code> e <code>'LAB 3'</code> viraram <code>'Lab 3'</code>). Os chamados 25 a 80 chegaram depois, até 18 de dezembro. Cada chamado tem status coerente com as regras do <a href="bd5.html">BD5</a>: os fechados têm <code>data_fechamento</code>, os outros não, e os três mais novos ainda não passaram pela triagem (sem categoria). E 55 dos 80 têm o detalhe técnico preenchido, com as chaves da categoria, como no <a href="bd5.html">BD5</a>: <code>componente</code> e <code>sintoma</code> nos de hardware, <code>ponto</code> e <code>maquinas_afetadas</code> nos de rede, <code>sistema</code> e <code>mensagem_erro</code> nos de software. Os outros 25 ficaram vazios: ninguém anotou detalhe, e o banco deixa. Rode o arquivo inteiro (<code>Alt+X</code>):</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">BEGIN
+TRUNCATE TABLE
+INSERT 0 3
+INSERT 0 7
+INSERT 0 15
+INSERT 0 8
+INSERT 0 13
+INSERT 0 10
+INSERT 0 80
+INSERT 0 82
+INSERT 0 26
+INSERT 0 28
+COMMIT
+</pre></div>
+<p>Leia como uma conferência: 3 prioridades, 7 categorias, 15 usuários, 8 técnicos, 13 equipamentos, 10 telefones, 80 chamados, 82 atendimentos (há chamado com dois técnicos, e os abertos ainda não têm nenhum), 26 equipamentos ligados a chamados e 28 andamentos. Se algum <code>INSERT</code> falhar, o banco mostra o erro, o <code>COMMIT</code> vira <code>ROLLBACK</code> e nada entra: leia o <strong>primeiro</strong> erro (quase sempre é o <code>05_restricoes.sql</code> que não rodou). O <code>sql/06_conferir_carga.sql</code> mostra as mesmas contagens, tabela por tabela, sem mudar nada. E se você já sabe que vai bagunçar o banco no próximo passo, ótimo: <strong>o <code>06_popular.sql</code> é o seu botão de recomeçar</strong>.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o banco que qualquer um recria</span></div>
+<p>No README, a seção “como recriar o banco” ganha uma linha: “rode <code>sql/04_apagar_tabelas.sql</code>, <code>sql/04_criar_tabelas.sql</code>, <code>sql/05_restricoes.sql</code> e <code>sql/06_popular.sql</code>, nessa ordem”. Com isso, o colega, a professora e você mesmo, num computador do laboratório que outra turma usou, têm o mesmo banco em um minuto. Commit com a mensagem “Acrescenta a carga de dados do help desk (06_popular)” e push.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> UPDATE e DELETE: mudar e tirar, sempre com WHERE</h3><p> O <strong><code>UPDATE</code></strong> muda valores de linhas que <strong>já existem</strong>. Ele tem três partes: a tabela, o <code>SET</code> (o que muda) e o <strong><code>WHERE</code></strong> (em quais linhas). O chamado 74, do computador 7 com tela preta, acaba de ser pego por um técnico. Antes de mudar, <strong>olhe</strong>: um <code>SELECT</code> com o <strong>mesmo <code>WHERE</code></strong> mostra exatamente quem vai mudar. Os comandos estão no <code>sql/06_mudar_com_cuidado.sql</code>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">data_fechamento</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">74</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'em atendimento'</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">74</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">data_fechamento</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">74</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> numero | status | data_fechamento
+--------+--------+-----------------
+     74 | aberto |
+(1 row)
+
+UPDATE 1
+
+ numero |     status     | data_fechamento
+--------+----------------+-----------------
+     74 | em atendimento |
+(1 row)
+</pre></div>
+<p><code>UPDATE 1</code>: uma linha mudou. Esse número é a primeira coisa a ler depois de um <code>UPDATE</code>. Fechar um chamado muda <strong>duas</strong> colunas: o status e a data de fechamento. Elas vão no mesmo <code>SET</code>, separadas por vírgula, e o <code>RETURNING</code> do Passo 2 funciona aqui também:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">UPDATE</span><span class="w"> </span><span class="n">chamado</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span><span class="p">,</span><span class="w"> </span><span class="n">data_fechamento</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2026-12-21 10:30'</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">78</span>
+<span class="k">RETURNING</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">data_abertura</span><span class="p">,</span><span class="w"> </span><span class="n">data_fechamento</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> numero | status  |    data_abertura    |   data_fechamento
+--------+---------+---------------------+---------------------
+     78 | fechado | 2026-12-17 08:05:00 | 2026-12-21 10:30:00
+(1 row)
+
+UPDATE 1
+</pre></div>
+<p>As regras do <a href="bd5.html">BD5</a> vigiam o <code>UPDATE</code> do mesmo jeito que vigiam o <code>INSERT</code>. Tente fechar o chamado 70 com uma data <strong>anterior</strong> à abertura, e depois com <code>'Fechado'</code>, maiúsculo:</p>
+<div class="code plain"><pre tabindex="0">ERROR:  new row for relation "chamado" violates check constraint "ck_chamado_fechamento"
+ERROR:  new row for relation "chamado" violates check constraint "ck_chamado_status"
+</pre></div>
+<p>Agora o perigo de verdade. O <code>WHERE</code> é o que escolhe as linhas; <strong>sem ele, o <code>UPDATE</code> muda todas</strong>. E não tem <code>Ctrl+Z</code>. Para sentir isso sem estragar nada, use uma <strong>transação</strong>, como na migração do <a href="bd5.html">BD5</a>: depois de um <code>BEGIN</code>, nada do que você fizer vale até o <code>COMMIT</code>, e o <strong><code>ROLLBACK</code></strong> desfaz tudo. Rode, um comando de cada vez:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">BEGIN</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span><span class="p">;</span><span class="w">                </span><span class="c1">-- esqueceu o WHERE</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">fechados</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span><span class="p">;</span>
+<span class="k">ROLLBACK</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">fechados</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">BEGIN
+UPDATE 80
+ fechados
+----------
+       80
+ROLLBACK
+ fechados
+----------
+       64
+</pre></div>
+<p><code>UPDATE 80</code>: o comando “fechou” o help desk inteiro, inclusive os chamados que ninguém atendeu. Dentro da transação, os 80 aparecem fechados; depois do <code>ROLLBACK</code>, voltam os 64 de antes (os 63 do <code>06_popular.sql</code> e o 78 que você fechou agora há pouco). Sem o <code>BEGIN</code>, o estrago estaria gravado. O hábito de quem trabalha com banco de produção é exatamente esse: <code>BEGIN</code>, o comando, <strong>ler o número de linhas</strong>, conferir com um <code>SELECT</code>, e só então <code>COMMIT</code> (ou <code>ROLLBACK</code>, se o número não for o esperado).</p>
+<p>Às vezes, mudar várias linhas é exatamente o que se quer. Se a escola trocar o nome do setor “Professores” por “Docentes”, o <code>WHERE setor = 'Professores'</code> pega as seis linhas certas, e o <code>UPDATE 6</code> confirma. O <code>06_mudar_com_cuidado.sql</code> faz isso como ensaio, entre <code>BEGIN</code> e <code>ROLLBACK</code>: o <code>SELECT</code> com o mesmo <code>WHERE</code> mostra antes os seis (Caio, Denise, Paulo, Vera, Otávio e Beatriz), e o número bate.</p>
+<p>O <strong><code>DELETE</code></strong> tira linhas inteiras. Mesma estrutura, mesmo perigo: <code>DELETE FROM tabela WHERE …</code>, e sem <code>WHERE</code> vão <strong>todas</strong>. O caso clássico é o cadastro de teste:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="p">(</span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="n">email</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'Teste'</span><span class="p">,</span><span class="w"> </span><span class="s1">'teste@example.com'</span><span class="p">)</span><span class="w"> </span><span class="k">RETURNING</span><span class="w"> </span><span class="n">id_usuario</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">id_usuario</span><span class="p">,</span><span class="w"> </span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="n">email</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">nome</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Teste'</span><span class="p">;</span>
+<span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">nome</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Teste'</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> id_usuario
+------------
+         16
+DELETE 1
+</pre></div>
+<p>E o que você aprendeu com o <code>ON DELETE</code> do <a href="bd5.html">BD5</a> aparece aqui, agora com os seus comandos. Apagar o Paulo, que abriu chamados, é recusado pelo <code>RESTRICT</code>:</p>
+<div class="code plain"><pre tabindex="0">ERROR:  update or delete on table "usuario" violates foreign key constraint "chamado_id_usuario_fkey" on table "chamado"
+DETAIL:  Key (id_usuario)=(7) is still referenced from table "chamado".
+</pre></div>
+<p>E apagar um chamado leva junto o que é <strong>parte</strong> dele (o <code>CASCADE</code> do andamento e das associativas). O script faz isso com o chamado 69, de novo entre <code>BEGIN</code> e <code>ROLLBACK</code>: dentro da transação, o andamento do 69 some (<code>0</code>); depois do <code>ROLLBACK</code>, volta (<code>1</code>).</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">DELETE, TRUNCATE, DROP</span></div>
+<p>O <a href="bd5.html">BD5</a> mostrou quatro “apagar”. Hoje entram dois deles na prática e mais um: <code>DELETE FROM chamado WHERE numero = 69</code> apaga <strong>linhas escolhidas</strong>, passando pelas FKs; <code>TRUNCATE</code> esvazia a tabela <strong>inteira</strong> de uma vez (e zera o IDENTITY com <code>RESTART IDENTITY</code>), só em script de carga; <code>DROP TABLE</code> apaga a tabela, estrutura e tudo. Do mais estreito para o mais largo. Na dúvida, o mais estreito, com <code>WHERE</code>, dentro de <code>BEGIN</code>.</p>
+</div>
+<p>Antes do próximo passo, <strong>rode o <code>06_popular.sql</code> de novo</strong>. O banco volta a ser o do livro (o 74 volta a ser aberto, o 78 volta a estar em atendimento), e as respostas dos passos 5 a 7 vão bater com as suas.</p>
+<figure id="figura-bd6-1"><a aria-label="Ampliar a figura BD6.1" class="ampliar" href="figuras/figBD61.webp"><img alt="O título é “Antes de mudar, olhe”. Uma faixa horizontal com cinco etapas ligadas por setas, cada uma com o comando e a resposta do banco: 1, BEGIN, com a nota “a partir daqui, nada vale até o COMMIT”; 2, SELECT com o mesmo WHERE, mostrando uma linha, a do chamado 74; 3, o UPDATE chamado SET status = 'em atendimento' WHERE numero = 74, com a resposta UPDATE 1 num selo verde; 4, o SELECT de novo, conferindo; 5, uma bifurcação: se o número bate, COMMIT, em verde, “grava”; se não bate, ROLLBACK, em laranja, “desfaz tudo”. Embaixo, à esquerda, um quadro vermelho “O desastre”: UPDATE chamado SET status = 'fechado' sem WHERE, com a resposta UPDATE 80 e uma minitabela com as 80 linhas todas “fechado”. Ao lado, a seta ROLLBACK leva para outro quadro, verde, com a contagem de volta a 64 fechados e a nota “com BEGIN, o erro vira treino”. Embaixo, à direita, uma régua com três comandos do mais estreito ao mais largo: DELETE com WHERE (linhas escolhidas), TRUNCATE (todas as linhas, só em script de carga), DROP TABLE (a tabela inteira).. O roteiro seguro para mudar dados: abrir a transação, olhar com o mesmo WHERE, mudar, ler o número de linhas e só então confirmar ou desfazer." height="900" loading="lazy" src="figuras/figBD61.webp" width="1600"/></a><figcaption><b>Figura BD6.1</b> O roteiro seguro para mudar dados: abrir a transação, olhar com o mesmo WHERE, mudar, ler o número de linhas e só então confirmar ou desfazer.</figcaption></figure>
+<h3 class="passo" id="passo-5"><span class="num">5</span> SELECT: o que mostrar</h3><p> O <strong><code>SELECT</code></strong> lê dados e <strong>não muda nada</strong>: você pode rodar quantos quiser, à vontade, sem <code>BEGIN</code>. A forma mais simples é <code>SELECT colunas FROM tabela</code>. O asterisco quer dizer “todas as colunas”, na ordem em que foram criadas:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">tecnico</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> matricula |      nome      |           email
+-----------+----------------+----------------------------
+ T-011     | Ana Souza      | ana.souza@example.com
+ T-014     | Bruno Dias     | bruno.dias@example.com
+ T-020     | Carla Mota     | carla.mota@example.com
+ T-023     | Diego Ramos    | diego.ramos@example.com
+ T-027     | Elaine Freitas | elaine.freitas@example.com
+ T-031     | Fábio Lima     | fabio.lima@example.com
+ T-035     | Gisele Matos   | gisele.matos@example.com
+ T-039     | Henrique Alves | henrique.alves@example.com
+(8 rows)
+</pre></div>
+<p>O <code>*</code> é ótimo para dar uma olhada, mas, num programa ou num relatório, escreva as colunas: <code>SELECT nome, setor FROM usuario</code> traz só o que interessa, na ordem que você escolheu, e não quebra se alguém acrescentar uma coluna na tabela. O Hugo aparece com o setor em branco: é o <code>NULL</code> (o DBeaver mostra <code>[NULL]</code>).</p>
+<p>No lugar de uma coluna, pode vir uma <strong>conta</strong>, e a conta pode ganhar um <strong>apelido</strong> com <code>AS</code>, que vira o nome da coluna no resultado. O prazo da prioridade está em horas; o relatório quer em minutos:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">nivel</span><span class="p">,</span><span class="w"> </span><span class="n">prazo</span><span class="p">,</span><span class="w"> </span><span class="n">prazo</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">60</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">prazo_min</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">prioridade</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> nivel | prazo | prazo_min
+-------+-------+-----------
+ alta  |     2 |       120
+ média |    24 |      1440
+ baixa |   120 |      7200
+</pre></div>
+<p>A conta é feita em cada linha, no resultado; a tabela continua com as horas. Para saber em que salas houve chamado, sem repetir cada sala 80 vezes, o <strong><code>DISTINCT</code></strong> tira as linhas repetidas do resultado:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">sala</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">sala</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">    sala
+-------------
+ 105
+ 204
+ Biblioteca
+ Coordenação
+ Lab 3
+ Secretaria
+(6 rows)
+</pre></div>
+<p>Seis salas. Se o <code>chamados.csv</code> tivesse entrado sem correção, seriam dez: <code>'204'</code>, <code>'Sala 204'</code> e <code>'sala 204'</code> contariam como três salas, e <code>'Lab 3'</code>, <code>'lab 3'</code> e <code>'LAB 3'</code> como outras três. É o <code>DISTINCT</code> mostrando para que serve padronizar. O <code>ORDER BY</code> do fim você conhece no Passo 7; aqui ele só põe as salas em ordem. Sem ele, o banco devolve as linhas <strong>na ordem que for mais fácil para ele</strong>, que pode mudar de um dia para o outro.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">conferir sozinho</span></div>
+<p>A partir daqui, toda consulta da Lista de prática vai para o arquivo <code>respostas.sql</code>, embaixo do marcador do exercício (<code>-- exercício 1a</code>, <code>-- exercício 2</code>…). Teste no DBeaver e, quando quiser, rode <code>python conferir_consultas.py respostas.sql</code>. O programa monta o banco do livro num esquema de rascunho, roda as suas consultas, compara o resultado com o esperado e <strong>desfaz tudo</strong>: o seu banco não muda. Ele não guarda as respostas, só a quantidade de linhas e uma <strong>assinatura</strong> (um <em>hash</em>, como uma impressão digital) do resultado certo, e por isso não tem como mostrar o gabarito. A resposta é <code>certo</code> ou uma dica: “confira o filtro”, “confira as colunas”, “falta o ORDER BY”, “o seu comando mexeu em 80 linhas, e o esperado é 1”. Faça o exercício 1 da Lista agora e confira.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> WHERE: quais linhas</h3><p> Se o <code>SELECT</code> diz <strong>que colunas</strong>, o <code>WHERE</code> diz <strong>que linhas</strong>: só passa a linha em que a condição dá <strong>verdadeiro</strong>. É o <code>if</code> do Python dentro do <code>for</code>. Os operadores de comparação são os do <code>CHECK</code> do <a href="bd5.html">BD5</a>, com uma diferença do Python: no SQL, igual é <strong>um</strong> sinal só (<code>=</code>) e diferente é <code>&lt;&gt;</code>:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Operador</th>
+<th scope="col">Significa</th>
+<th scope="col">No help desk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code></td>
+<td>igual</td>
+<td><code>status = 'aberto'</code></td>
+</tr>
+<tr>
+<td><code>&lt;&gt;</code></td>
+<td>diferente (o <code>!=</code> também funciona)</td>
+<td><code>status &lt;&gt; 'fechado'</code></td>
+</tr>
+<tr>
+<td><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code></td>
+<td>menor, maior, menor ou igual, maior ou igual</td>
+<td><code>prazo &lt;= 24</code>, <code>data_abertura &gt;= '2026-12-01'</code></td>
+</tr>
+<tr>
+<td><code>BETWEEN a AND b</code></td>
+<td>entre <code>a</code> e <code>b</code>, <strong>com as pontas</strong></td>
+<td><code>numero BETWEEN 10 AND 13</code></td>
+</tr>
+<tr>
+<td><code>IN (…)</code></td>
+<td>está na lista</td>
+<td><code>sala IN ('204', 'Lab 3')</code></td>
+</tr>
+<tr>
+<td><code>LIKE</code>, <code>ILIKE</code></td>
+<td>o texto tem esse formato (<code>%</code> = qualquer coisa)</td>
+<td><code>descricao ILIKE '%projetor%'</code></td>
+</tr>
+<tr>
+<td><code>IS NULL</code>, <code>IS NOT NULL</code></td>
+<td>está vazio, está preenchido</td>
+<td><code>id_categoria IS NULL</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Os chamados abertos, e quantos não estão fechados:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">descricao</span><span class="p">,</span><span class="w"> </span><span class="n">sala</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'aberto'</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> numero |               descricao               |    sala
+--------+---------------------------------------+-------------
+     52 | Webcam da coordenação sem imagem      | Coordenação
+     68 | Teclado com teclas presas             | 204
+     70 | Impressora não imprime frente e verso | Biblioteca
+     74 | Computador 7 com tela preta           | 204
+     75 | Leitor de código de barras falhando   | Biblioteca
+     77 | Imagem amarelada no projetor          | 105
+     79 | Instalar Python nos computadores      | Lab 3
+     80 | Computador 12 não liga de novo        | 204
+(8 rows)
+</pre></div>
+<p>E <code>SELECT count(*) AS nao_fechados FROM chamado WHERE status &lt;&gt; 'fechado';</code> responde <code>17</code>: os 8 abertos e os 9 em atendimento. (O <code>count(*)</code>, “quantas linhas passaram”, é a primeira das funções de agregação do <a href="bd7.html">BD7</a>; aqui ele só conta.) O texto vai entre aspas simples, como no <code>INSERT</code>, e a comparação diferencia maiúscula de minúscula: <code>status = 'Aberto'</code> volta <strong>zero linhas, sem erro nenhum</strong>. Zero linhas sem erro também é sinal de que algo está errado.</p>
+<p>O <code>BETWEEN 10 AND 13</code> traz os chamados 10, 11, 12 e 13: as duas pontas entram. O <code>IN</code> troca uma fila de <code>OR</code>: <code>sala IN ('204', 'Lab 3')</code> é o mesmo que <code>sala = '204' OR sala = 'Lab 3'</code>. Com <code>AND status = 'aberto'</code>, são quatro chamados: 68, 74, 79 e 80.</p>
+<p>Para procurar <strong>um pedaço de texto</strong>, o <code>LIKE</code> usa dois coringas: <code>%</code> é “qualquer coisa, de qualquer tamanho, até nada” e <code>_</code> é “exatamente um caractere”. <code>'Projetor%'</code> é “começa com Projetor”; <code>'%projetor%'</code> é “tem projetor em algum lugar”. Só que o <code>LIKE</code> diferencia maiúscula:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">descricao</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">descricao</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'%projetor%'</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">descricao</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">descricao</span><span class="w"> </span><span class="k">ILIKE</span><span class="w"> </span><span class="s1">'%projetor%'</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> numero |          descricao
+--------+------------------------------
+     77 | Imagem amarelada no projetor
+(1 row)
+
+ numero |            descricao
+--------+---------------------------------
+      2 | Projetor sem imagem
+     17 | Projetor sem som
+     30 | Projetor com imagem tremida
+     44 | Projetor do Lab 3 desligando
+     55 | Projetor do 204 sem foco
+     62 | Projetor da biblioteca sem HDMI
+     69 | Projetor desligando sozinho
+     77 | Imagem amarelada no projetor
+(8 rows)
+</pre></div>
+<p>O <code>LIKE</code> achou só o projetor com p minúsculo. O <strong><code>ILIKE</code></strong> (o I é de <em>insensitive</em>, que não liga para maiúscula) achou os oito. Para busca digitada por gente, quase sempre é o <code>ILIKE</code> que você quer. O <code>ILIKE</code> é do PostgreSQL; em outros bancos, o jeito é <code>lower(descricao) LIKE '%projetor%'</code>, com o <code>lower</code> do <a href="bd5.html">BD5</a>.</p>
+<p>Agora o <strong>vazio</strong>, que engana todo mundo uma vez. Os chamados que ainda não passaram pela triagem não têm categoria. A primeira tentativa costuma ser <code>= NULL</code>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">com_igual</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id_categoria</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">descricao</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id_categoria</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> com_igual
+-----------
+         0
+
+ numero |            descricao
+--------+----------------------------------
+     77 | Imagem amarelada no projetor
+     79 | Instalar Python nos computadores
+     80 | Computador 12 não liga de novo
+(3 rows)
+</pre></div>
+<p>Zero, e nenhum erro. Lembre do <a href="bd5.html">BD5</a>: comparar com o vazio não dá verdadeiro nem falso, dá <strong>“não sei”</strong>, e o <code>WHERE</code> só deixa passar o verdadeiro. <code>NULL</code> não é um valor, é a <strong>falta</strong> de valor, e por isso tem pergunta própria: <strong><code>IS NULL</code></strong> (está vazio?) e <code>IS NOT NULL</code> (está preenchido?). A mesma regra cria uma armadilha mais escondida: <code>WHERE id_categoria &lt;&gt; 2</code> (todos menos os de rede) devolve <strong>64</strong>, e não 67. Os 13 chamados de rede saem, mas os 3 sem categoria saem também, porque “vazio é diferente de 2?” dá “não sei”. Se eles deviam entrar, diga: <code>WHERE id_categoria &lt;&gt; 2 OR id_categoria IS NULL</code>.</p>
+<p>Para juntar condições, <code>AND</code>, <code>OR</code> e <code>NOT</code>, os mesmos operadores da álgebra booleana do <a href="lp6.html">LP6</a>, com a mesma tabela-verdade: <code>AND</code> só dá verdadeiro se os dois lados derem; <code>OR</code> dá verdadeiro se pelo menos um der; <code>NOT</code> inverte. E com a mesma <strong>precedência</strong>: o <code>AND</code> é feito <strong>antes</strong> do <code>OR</code>, como a multiplicação antes da soma. A professora pede “os chamados abertos ou em atendimento que são de prioridade alta”. Escrito do jeito que se fala:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">nivel_prioridade</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'aberto'</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'em atendimento'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">nivel_prioridade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'alta'</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> numero |     status     | nivel_prioridade
+--------+----------------+------------------
+     52 | aberto         | baixa
+     63 | em atendimento | alta
+     68 | aberto         | média
+     70 | aberto         | baixa
+     74 | aberto         | alta
+     75 | aberto         | baixa
+     77 | aberto         | média
+     78 | em atendimento | alta
+     79 | aberto         | média
+     80 | aberto         | alta
+(10 rows)
+</pre></div>
+<p>Dez linhas, e o 52 é de prioridade <strong>baixa</strong>. O banco leu <code>aberto OR (em atendimento AND alta)</code>: todos os abertos, de qualquer prioridade, mais os em atendimento de prioridade alta. Os <strong>parênteses</strong> dizem o que vai junto:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">nivel_prioridade</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'aberto'</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'em atendimento'</span><span class="p">)</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">nivel_prioridade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'alta'</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> numero |     status     | nivel_prioridade
+--------+----------------+------------------
+     63 | em atendimento | alta
+     74 | aberto         | alta
+     78 | em atendimento | alta
+     80 | aberto         | alta
+(4 rows)
+</pre></div>
+<p>Quatro. Regra prática: <strong>misturou <code>AND</code> com <code>OR</code>, ponha parênteses</strong>, mesmo quando a precedência já daria certo. Quem lê depois agradece. (Aqui, <code>status &lt;&gt; 'fechado' AND nivel_prioridade = 'alta'</code> daria o mesmo resultado, porque só existem três status: é a lista do <code>CHECK</code> do <a href="bd5.html">BD5</a> ajudando a escrever consultas mais curtas.) O <code>NOT</code> vale na frente de qualquer condição, e tem as formas prontas <code>NOT IN</code>, <code>NOT LIKE</code>, <code>NOT BETWEEN</code> e <code>IS NOT NULL</code>: <code>WHERE sala NOT IN ('204', 'Lab 3')</code> conta os 46 chamados das outras salas.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o WHERE é a mesma álgebra do <a href="lp6.html">LP6</a></span></div>
+<p>Cada condição do <code>WHERE</code> é uma expressão booleana, avaliada linha por linha, como o <code>if</code> do <a href="lp7.html">LP7</a>. O que o SQL acrescenta é o terceiro valor: além de verdadeiro e falso, o <strong>“não sei”</strong> do <code>NULL</code>. Para o <code>WHERE</code>, “não sei” conta como “não passa”. Por isso <code>= NULL</code> nunca acha nada, <code>&lt;&gt; 2</code> deixa o vazio de fora e <code>NOT (id_categoria = 2)</code> também (o <code>NOT</code> de “não sei” continua “não sei”).</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> ORDER BY, LIMIT e datas: a fila do help desk</h3><p> O técnico que chega de manhã quer a <strong>fila</strong>: os chamados que não estão fechados, do mais antigo para o mais novo, e só os primeiros, porque ninguém atende 17 de uma vez. Três cláusulas novas, sempre nesta ordem de escrever, depois do <code>WHERE</code>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">descricao</span><span class="p">,</span><span class="w"> </span><span class="n">data_abertura</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="s1">'fechado'</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">data_abertura</span>
+<span class="k">LIMIT</span><span class="w"> </span><span class="mf">5</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> numero |            descricao             |    data_abertura
+--------+----------------------------------+---------------------
+     15 | Webcam não reconhecida           | 2026-09-18 08:30:00
+     47 | Nobreak da secretaria apitando   | 2026-11-06 08:15:00
+     52 | Webcam da coordenação sem imagem | 2026-11-13 15:30:00
+     55 | Projetor do 204 sem foco         | 2026-11-18 13:00:00
+     63 | Diário de classe recusa o login  | 2026-12-01 09:40:00
+(5 rows)
+</pre></div>
+<p>O <strong><code>ORDER BY</code></strong> ordena o resultado: crescente por padrão (<code>ASC</code>, de <em>ascending</em>: do menor para o maior, do mais antigo para o mais novo, de A a Z) ou decrescente com <strong><code>DESC</code></strong> (<code>ORDER BY data_abertura DESC</code> dá os mais novos primeiro). O <strong><code>LIMIT</code></strong> corta o resultado depois de ordenado: “só os 5 primeiros”. <code>LIMIT</code> sem <code>ORDER BY</code> é sorteio: “5 linhas quaisquer”.</p>
+<p>O <code>ORDER BY</code> aceita várias colunas, separadas por vírgula: a segunda só <strong>desempata</strong> quando a primeira é igual. <code>ORDER BY nivel_prioridade, data_abertura</code> põe os abertos por prioridade e, dentro de cada prioridade, do mais antigo para o mais novo. E aqui aparece uma surpresa:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> numero | nivel_prioridade |    data_abertura
+--------+------------------+---------------------
+     74 | alta             | 2026-12-15 08:30:00
+     80 | alta             | 2026-12-18 07:35:00
+     52 | baixa            | 2026-11-13 15:30:00
+     70 | baixa            | 2026-12-10 14:30:00
+     75 | baixa            | 2026-12-15 15:00:00
+     68 | média            | 2026-12-07 10:00:00
+     77 | média            | 2026-12-16 13:20:00
+     79 | média            | 2026-12-17 16:45:00
+(8 rows)
+</pre></div>
+<p>Alta, <strong>baixa</strong>, média: é a ordem <strong>alfabética</strong>, e não a de urgência. O banco ordena texto como dicionário; ele não sabe que “média” vem antes de “baixa” no help desk. Quem sabe é a tabela <code>prioridade</code>, com o prazo: ordenar pelo prazo exige juntar as duas tabelas, e isso é o <code>JOIN</code> do <a href="bd7.html">BD7</a>. Guarde a pergunta.</p>
+<p>O vazio também tem lugar na fila. No PostgreSQL, o <code>NULL</code> vai <strong>por último</strong> no <code>ASC</code> e <strong>primeiro</strong> no <code>DESC</code>. <code>ORDER BY id_categoria DESC, numero</code> nos chamados abertos começa pelos três sem categoria (77, 79, 80) e só depois vem a categoria 5. Se você quiser o contrário, diga: <code>ORDER BY id_categoria DESC NULLS LAST</code>.</p>
+<p>Para mostrar uma lista grande em <strong>páginas</strong>, como um site que mostra 10 resultados por vez, o <strong><code>OFFSET</code></strong> pula linhas antes de começar a contar o <code>LIMIT</code>. Página 1 é <code>LIMIT 10 OFFSET 0</code>; página 2, <code>LIMIT 10 OFFSET 10</code> (os chamados 11 a 20); página <em>n</em>, <code>OFFSET (n − 1) × 10</code>. Com <code>ORDER BY</code>, sempre: sem ordem, a mesma linha pode aparecer em duas páginas.</p>
+<p>Agora as <strong>datas</strong>, que têm uma armadilha própria. A coluna <code>data_abertura</code> é <code>TIMESTAMP</code>: data <strong>e hora</strong> (<a href="bd4.html">BD4</a>). Quantos chamados foram abertos no dia 7 de dezembro?</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">igual</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">data_abertura</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2026-12-07'</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">data_abertura</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">data_abertura</span><span class="o">::</span><span class="nb">date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2026-12-07'</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> igual
+-------
+     0
+
+ numero |    data_abertura
+--------+---------------------
+     67 | 2026-12-07 07:40:00
+     68 | 2026-12-07 10:00:00
+(2 rows)
+</pre></div>
+<p>Zero, sem erro. Para o banco, <code>'2026-12-07'</code> comparado com um <code>TIMESTAMP</code> é <code>2026-12-07 00:00:00</code>, <strong>meia-noite em ponto</strong>, e nenhum chamado foi aberto à meia-noite. O <code>::date</code>, que você conhece do <code>::int</code> do <a href="bd5.html">BD5</a>, converte o <code>TIMESTAMP</code> para <code>DATE</code> e joga a hora fora. A mesma armadilha pega o <code>BETWEEN</code>: “os chamados da primeira semana de dezembro” com <code>BETWEEN '2026-12-01' AND '2026-12-07'</code> dá <strong>4</strong>, porque para às 00:00 do dia 7 e perde os dois chamados desse dia. O jeito certo para um período é o <strong>intervalo meio aberto</strong>: “a partir do primeiro dia, e antes do dia seguinte ao último”:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">meio_aberto</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">data_abertura</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="s1">'2026-12-01'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">data_abertura</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="s1">'2026-12-08'</span><span class="p">;</span>
+</pre></div>
+<p>Agora são <strong>6</strong>. Esse padrão (<code>&gt;=</code> no começo, <code>&lt;</code> no dia seguinte ao fim) funciona para dia, semana, mês e ano, com ou sem hora, e é o que os relatórios do <a href="bd7.html">BD7</a> vão usar.</p>
+<p>O banco também sabe <strong>que dia é hoje</strong>. <code>CURRENT_DATE</code> é a data de hoje; <code>CURRENT_TIMESTAMP</code>, a data e a hora de agora. E dá para fazer conta de data com <strong><code>INTERVAL</code></strong>, um período de tempo escrito em inglês: <code>INTERVAL '7 days'</code>, <code>INTERVAL '2 hours'</code>, <code>INTERVAL '1 month'</code>.</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="k">CURRENT_DATE</span><span class="p">,</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">,</span><span class="w"> </span><span class="k">CURRENT_DATE</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">INTERVAL</span><span class="w"> </span><span class="s1">'7 days'</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">semana_passada</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> current_date |       current_timestamp       |   semana_passada
+--------------+-------------------------------+---------------------
+ 2026-12-21   | 2026-12-21 22:30:39.990071+00 | 2026-12-14 00:00:00
+</pre></div>
+<p>Com isso, a pergunta de todo coordenador: <strong>quais chamados estão esquecidos</strong>, não fechados e abertos há mais de uma semana? E há quantos dias? Subtrair uma data de outra dá o número de dias:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">descricao</span><span class="p">,</span><span class="w"> </span><span class="k">CURRENT_DATE</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">data_abertura</span><span class="o">::</span><span class="nb">date</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">dias</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="s1">'fechado'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">data_abertura</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">CURRENT_DATE</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">INTERVAL</span><span class="w"> </span><span class="s1">'7 days'</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">data_abertura</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> numero |               descricao               | dias
+--------+---------------------------------------+------
+     15 | Webcam não reconhecida                |   94
+     47 | Nobreak da secretaria apitando        |   45
+     52 | Webcam da coordenação sem imagem      |   38
+     55 | Projetor do 204 sem foco              |   33
+     63 | Diário de classe recusa o login       |   20
+     65 | Fone do laboratório sem microfone     |   18
+     66 | Atualizar o navegador da secretaria   |   17
+     68 | Teclado com teclas presas             |   14
+     69 | Projetor desligando sozinho           |   11
+     70 | Impressora não imprime frente e verso |   11
+(10 rows)
+</pre></div>
+<p>A webcam do chamado 15 espera uma peça do fornecedor desde setembro: é a lista que a coordenação leva para a reunião.</p>
+<p>Atenção: esta é a <strong>única consulta do capítulo cujo resultado muda com o dia</strong>. O livro rodou em 21/12/2026; no dia em que você rodar, os números de dias vão ser maiores e talvez apareçam mais chamados. (O <code>conferir_consultas.py</code> congela o relógio no dia do livro, para a sua resposta poder ser comparada.) Entre dois <code>TIMESTAMP</code>, a subtração dá um intervalo, com dias e horas: <code>data_fechamento - data_abertura AS tempo</code>, nos chamados fechados, em ordem decrescente, mostra que o mais demorado foi o 8, a caixa de som, com <code>5 days 18:20:00</code>. Os relatórios de tempo de atendimento do <a href="bd7.html">BD7</a> começam daí.</p>
+<p>Por último, a retomada do JSONB do <a href="bd5.html">BD5</a>: os operadores <code>-&gt;&gt;</code> e <code>@&gt;</code> entram no <code>SELECT</code> e no <code>WHERE</code> como qualquer coluna. <code>SELECT numero, detalhes_tecnicos -&gt;&gt; 'versao' AS versao, detalhes_tecnicos -&gt;&gt; 'mensagem_erro' AS erro FROM chamado WHERE detalhes_tecnicos -&gt;&gt; 'sistema' = 'Diário de classe' ORDER BY numero;</code> mostra os dois chamados do Diário de classe, o 63 (<code>Usuário bloqueado</code>) e o 67 (<code>Erro 500</code>), os dois na versão 2.8. Repare que o filtro é por uma chave de dentro do documento: o chamado de hardware nem tem a chave <code>sistema</code>, e por isso não passa (o <code>-&gt;&gt;</code> dá vazio, e vazio não é igual a nada). E a armadilha do <code>-&gt;&gt;</code> continua valendo: ele devolve <strong>texto</strong>, e para comparar número é <code>(detalhes_tecnicos -&gt;&gt; 'maquinas_afetadas')::int &gt;= 10</code> (exercício 14 da Lista).</p>
+<p>Quando você junta tudo, a consulta tem sempre a mesma <strong>ordem de escrever</strong>: <code>SELECT</code> → <code>FROM</code> → <code>WHERE</code> → <code>ORDER BY</code> → <code>LIMIT</code>/<code>OFFSET</code>. Só que o banco <strong>não executa</strong> nessa ordem. Ele primeiro pega a tabela (<code>FROM</code>), depois peneira as linhas (<code>WHERE</code>), depois escolhe e calcula as colunas (<code>SELECT</code>), depois ordena (<code>ORDER BY</code>) e por último corta (<code>LIMIT</code>). Isso explica dois fatos que parecem estranhos: o <code>ORDER BY</code> pode usar o apelido criado no <code>SELECT</code> (<code>ORDER BY tempo DESC</code> funcionou), e o <code>WHERE</code> <strong>não pode</strong> (<code>WHERE tempo &gt; INTERVAL '1 day'</code> dá <code>column "tempo" does not exist</code>, porque, quando o <code>WHERE</code> roda, o apelido ainda não nasceu: repita a conta no <code>WHERE</code>). Repare também que todas as consultas de hoje leem <strong>uma tabela só</strong>. Juntar tabelas numa consulta (o nome do usuário ao lado do chamado, o prazo ao lado da prioridade) é o <code>JOIN</code>, e contar e somar por grupo (quantos chamados por técnico) é o <code>GROUP BY</code>: os dois ficam para o <a href="bd7.html">BD7</a>.</p>
+<figure id="figura-bd6-2"><a aria-label="Ampliar a figura BD6.2" class="ampliar" href="figuras/figBD62.webp"><img alt="O título é “Como o banco responde a uma consulta”. À esquerda, a consulta escrita, em cinco linhas coloridas: SELECT numero, descricao, data_abertura; FROM chamado; WHERE status &lt;&gt; 'fechado'; ORDER BY data_abertura; LIMIT 5. Ao lado de cada linha, um número em círculo mostra a ordem em que o banco executa: FROM 1, WHERE 2, SELECT 3, ORDER BY 4, LIMIT 5. À direita, um funil de quatro estágios: a tabela chamado inteira, com 80 linhas desenhadas como tiras finas, a maioria marcada “fechado” em cinza; o WHERE, como uma peneira, deixa passar 17 tiras coloridas (os não fechados: 8 abertos e 9 em atendimento); o SELECT corta as colunas, e cada tira fica só com número, descrição e data; o ORDER BY põe as 17 em fila, da data mais antiga para a mais nova; e o LIMIT 5 recorta as cinco primeiras, que aparecem como o resultado final: chamados 15, 47, 52, 55 e 63. Embaixo, uma faixa com o lembrete da ponte com o LP6: AND antes de OR, e a tabela-verdade do “não sei” do NULL, com três linhas: verdadeiro passa, falso não passa, NULL (não sei) não passa.. A ordem de escrever (SELECT, FROM, WHERE, ORDER BY, LIMIT) não é a ordem em que o banco executa: primeiro a tabela, depois o filtro, as colunas, a ordem e o corte." height="900" loading="lazy" src="figuras/figBD62.webp" width="1600"/></a><figcaption><b>Figura BD6.2</b> A ordem de escrever (SELECT, FROM, WHERE, ORDER BY, LIMIT) não é a ordem em que o banco executa: primeiro a tabela, depois o filtro, as colunas, a ordem e o corte.</figcaption></figure>
+<p>Feche o capítulo no Git. A pasta <code>sql/</code> ganhou o <code>06_popular.sql</code>, que é do projeto (é ele que recria o banco), e as suas consultas: crie o <code>sql/06_minhas_consultas.sql</code> com as cinco consultas do help desk que você achou mais úteis, cada uma com um comentário em português dizendo <strong>que pergunta ela responde</strong> (“-- a fila da manhã: não fechados, do mais antigo para o mais novo”). Uma consulta sem a pergunta, daqui a um mês, é um enigma. Commit e push.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>invalid input syntax for type integer: "Denise Lopes"</code></td>
+<td><code>INSERT</code> sem a lista de colunas: o valor caiu na primeira coluna da tabela</td>
+<td>Escreva sempre <code>INSERT INTO tabela (colunas) VALUES (…)</code></td>
+</tr>
+<tr>
+<td><code>cannot insert a non-DEFAULT value into column "numero"</code></td>
+<td>Tentou digitar o número do IDENTITY</td>
+<td>Tire a coluna da lista: o número é do banco</td>
+</tr>
+<tr>
+<td><code>column "Professores" does not exist</code></td>
+<td>Texto entre aspas <strong>duplas</strong></td>
+<td>Texto vai entre aspas <strong>simples</strong>; aspas duplas são nome de coluna</td>
+</tr>
+<tr>
+<td><code>violates foreign key constraint … is not present in table</code></td>
+<td><code>INSERT</code> do chamado antes da prioridade, do usuário ou da categoria</td>
+<td>Lado “um” primeiro, na ordem do <code>CREATE TABLE</code></td>
+</tr>
+<tr>
+<td><code>INSERT 0 3</code> quando você esperava 4</td>
+<td>Faltou uma linha no <code>VALUES</code> (ou sobrou um parêntese)</td>
+<td>Leia o número de linhas depois de <strong>todo</strong> comando</td>
+</tr>
+<tr>
+<td>O número do chamado pulou (4 em vez de 2)</td>
+<td><code>INSERT</code> recusados gastam número do IDENTITY</td>
+<td>Não é erro: número identifica, não conta</td>
+</tr>
+<tr>
+<td>O chamado do balcão nasceu 3 horas no futuro</td>
+<td>O servidor do Neon usa o horário de Greenwich (UTC)</td>
+<td><code>SHOW timezone;</code> e, uma vez, <code>ALTER DATABASE neondb SET timezone TO 'America/Sao_Paulo';</code> (vale a partir da próxima conexão)</td>
+</tr>
+<tr>
+<td><code>UPDATE 80</code> (ou <code>DELETE 28</code>) quando era para mudar uma linha</td>
+<td>Esqueceu o <code>WHERE</code></td>
+<td>Treine dentro de <code>BEGIN</code>; leia o número; <code>ROLLBACK</code> se não for o esperado</td>
+</tr>
+<tr>
+<td><code>UPDATE 0</code></td>
+<td>O <code>WHERE</code> não achou ninguém (número errado, <code>'Aberto'</code> com maiúscula)</td>
+<td>Rode antes o <code>SELECT</code> com o mesmo <code>WHERE</code></td>
+</tr>
+<tr>
+<td><code>= NULL</code> volta zero linhas, sem erro</td>
+<td>Comparar com vazio dá “não sei”</td>
+<td><code>IS NULL</code> e <code>IS NOT NULL</code></td>
+</tr>
+<tr>
+<td><code>&lt;&gt; 2</code> deixou de fora os chamados sem categoria</td>
+<td><code>NULL &lt;&gt; 2</code> também dá “não sei”</td>
+<td>Se o vazio deve entrar: <code>… OR id_categoria IS NULL</code></td>
+</tr>
+<tr>
+<td><code>LIKE '%projetor%'</code> não achou “Projetor sem imagem”</td>
+<td>O <code>LIKE</code> diferencia maiúscula</td>
+<td><code>ILIKE</code></td>
+</tr>
+<tr>
+<td>Veio chamado de prioridade baixa num filtro de “alta”</td>
+<td><code>AND</code> é feito antes do <code>OR</code></td>
+<td>Misturou <code>AND</code> com <code>OR</code>: parênteses</td>
+</tr>
+<tr>
+<td><code>data_abertura = '2026-12-07'</code> volta zero linhas</td>
+<td>O <code>TIMESTAMP</code> tem hora; a data sozinha é meia-noite</td>
+<td><code>data_abertura::date = '2026-12-07'</code></td>
+</tr>
+<tr>
+<td>O <code>BETWEEN</code> da semana perdeu o último dia</td>
+<td><code>BETWEEN … AND '2026-12-07'</code> para às 00:00 do dia 7</td>
+<td>Intervalo meio aberto: <code>&gt;= '2026-12-01' AND &lt; '2026-12-08'</code></td>
+</tr>
+<tr>
+<td><code>column "tempo" does not exist</code> no <code>WHERE</code></td>
+<td>O apelido do <code>SELECT</code> ainda não existe quando o <code>WHERE</code> roda</td>
+<td>Repita a conta no <code>WHERE</code> (no <code>ORDER BY</code>, o apelido vale)</td>
+</tr>
+<tr>
+<td>“alta, baixa, média” no <code>ORDER BY</code></td>
+<td>Texto é ordenado em ordem alfabética</td>
+<td>Ordenar pela urgência pede o prazo da outra tabela (<code>JOIN</code>, <a href="bd7.html">BD7</a>)</td>
+</tr>
+<tr>
+<td><code>LIMIT 5</code> traz chamados diferentes a cada vez</td>
+<td><code>LIMIT</code> sem <code>ORDER BY</code></td>
+<td>Sempre <code>ORDER BY</code> antes do <code>LIMIT</code> (e uma coluna de desempate)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “escreva em PostgreSQL a consulta que mostra os chamados abertos ou em atendimento de prioridade alta da sala 204, do mais antigo para o mais novo”, e cole só as linhas de <code>CREATE TABLE</code> do <code>chamado</code> (nunca o <code>.env</code>, nunca dados de usuários). Antes de rodar, procure os vícios comuns: <strong>aspas duplas</strong> em texto (<code>status = "aberto"</code>, que funciona em alguns bancos e aqui não); <code>AND</code> e <code>OR</code> <strong>sem parênteses</strong>; <code>= NULL</code>; <code>LIKE</code> onde devia ser <code>ILIKE</code>; <code>BETWEEN</code> com datas, que perde o último dia; <code>TOP 5</code> (é do SQL Server; no PostgreSQL é <code>LIMIT 5</code>); <code>NOW()</code> no lugar de <code>CURRENT_DATE</code> quando a conta é em dias inteiros; colunas inventadas em inglês (<code>status_id</code>, <code>created_at</code>, <code>priority</code>). Peça também “um <code>UPDATE</code> que fecha o chamado 74” e confira se ela pôs o <code>WHERE</code> e a <code>data_fechamento</code>. A IA não conhece os seus dados: rode a resposta, <strong>leia o número de linhas</strong> e compare com o que você esperava. Para as perguntas da Lista, o teste é o <code>conferir_consultas.py</code>: cada “confira o filtro” é um ponto em que você corrigiu a IA (ou você mesmo).</p>
+<h2 id="no-celular">No celular</h2>
+<p>O <strong>SQL Editor</strong> do Neon roda no navegador do celular: cole o <code>06_popular.sql</code> inteiro (ele recria o banco do livro em segundos) e faça as consultas do capítulo. O treino do desastre funciona lá também: <code>BEGIN;</code>, o <code>UPDATE</code> sem <code>WHERE</code>, o número de linhas, <code>ROLLBACK;</code>. Para treinar <code>WHERE</code> sem banco nenhum, a mesma lógica está no Python: no Pydroid 3, uma lista de dicionários e uma <em>list comprehension</em> com <code>if</code> (<code>[c for c in chamados if c["status"] != "fechado" and c["prioridade"] == "alta"]</code>) é o <code>SELECT … WHERE</code> do <a href="lp10.html">LP10</a>.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linguagem de manipulação de dados</td>
+<td>DML (Data Manipulation Language)</td>
+</tr>
+<tr>
+<td>Linguagem de consulta de dados</td>
+<td>DQL (Data Query Language)</td>
+</tr>
+<tr>
+<td>Inserir, atualizar, apagar</td>
+<td>Insert, update, delete</td>
+</tr>
+<tr>
+<td>Selecionar, de, onde</td>
+<td>Select, from, where</td>
+</tr>
+<tr>
+<td>Devolvendo (o que foi gravado)</td>
+<td>Returning</td>
+</tr>
+<tr>
+<td>Ordenar por, crescente, decrescente</td>
+<td>Order by, ascending, descending</td>
+</tr>
+<tr>
+<td>Limite, deslocamento (paginação)</td>
+<td>Limit, offset (pagination)</td>
+</tr>
+<tr>
+<td>Sem repetição</td>
+<td>Distinct</td>
+</tr>
+<tr>
+<td>Apelido (de coluna)</td>
+<td>Alias (<code>AS</code>)</td>
+</tr>
+<tr>
+<td>Parecido com, sem diferenciar maiúscula</td>
+<td>Like, case-insensitive (<code>ILIKE</code>)</td>
+</tr>
+<tr>
+<td>Intervalo (de tempo)</td>
+<td>Interval</td>
+</tr>
+<tr>
+<td>Data e hora atuais</td>
+<td>Current date, current timestamp</td>
+</tr>
+<tr>
+<td>Esvaziar a tabela</td>
+<td>Truncate</td>
+</tr>
+<tr>
+<td>Carga de dados</td>
+<td>Data load, seed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) <strong>A faxina de fim de ano.</strong> A coordenação decidiu: todo chamado <code>'em atendimento'</code> aberto <strong>antes de 5 de dezembro</strong> será fechado hoje, às 18h, com um andamento explicando o motivo. Antes de rodar, escreva no caderno <strong>quantas linhas</strong> o <code>UPDATE</code> vai mudar e quais (use o <code>SELECT</code> com o mesmo <code>WHERE</code>). Depois, dentro de <code>BEGIN</code>, rode o <code>UPDATE</code> (status e <code>data_fechamento</code> no mesmo <code>SET</code>), confira o número e o resultado, e escreva os <code>INSERT</code> dos andamentos, um para cada chamado fechado (a sequência é a próxima de cada um: olhe os andamentos que ele já tem). Termine com <code>ROLLBACK</code>. Que regra do <a href="bd5.html">BD5</a> teria recusado o seu <code>UPDATE</code> se você tivesse escrito <code>data_fechamento = '2026-12-01 18:00'</code>? (b) <strong>O balcão não abre chamado repetido.</strong> Antes de abrir um chamado novo, o balcão quer saber se já existe um chamado <strong>não fechado</strong>, na <strong>mesma sala</strong>, com uma palavra parecida na descrição. Escreva a consulta para “projetor, Lab 3” e explique por que ela precisa de <code>ILIKE</code>, do filtro de status e dos parênteses, se houver <code>OR</code>. Depois, use a mesma ideia para achar o caso que já aconteceu no banco: um computador com dois chamados, um fechado e outro aberto.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem. Antes de começar, rode o <code>06_popular.sql</code> (o banco do livro). Cada consulta vai para o <code>respostas.sql</code>, embaixo do marcador do exercício, <strong>um comando por marcador</strong>; teste no DBeaver e confira com <code>python conferir_consultas.py respostas.sql</code> (ou só um exercício: <code>--so 6</code>). O conferidor responde <code>certo</code> ou uma dica, e o resumo diz quantos estão certos. Os exercícios 4 e 16 se conferem de outro jeito, explicado em cada um. Quando o enunciado não pede ordem, qualquer ordem vale; quando pede, o desempate está no enunciado.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li>(a) Matrícula e nome de todos os técnicos, em ordem alfabética de nome. (b) Os setores dos usuários, <strong>sem repetir</strong>, em ordem alfabética. <em>Confira:</em> <code>conferir_consultas.py --so 1</code>: (a) 8 linhas; (b) 5 linhas. Por que o (b) tem uma linha em branco, e por que ela aparece por último?</li>
+<li>Número, descrição e sala dos chamados de prioridade alta, do mais novo para o mais antigo. <em>Confira:</em> 21 linhas, e o conferidor diz <code>certo</code>. Quem esquecer o <code>ORDER BY</code> recebe “falta o ORDER BY”.</li>
+<li>Nome e e-mail dos usuários <strong>sem setor</strong>. <em>Confira:</em> 1 linha. Tente primeiro com <code>= NULL</code> e leia a dica do conferidor.</li>
+<li><strong>Preveja antes de rodar (no caderno).</strong> Para cada <code>WHERE</code> abaixo, escreva quantas linhas você acha que voltam, usando o que sabe do banco (80 chamados: 63 fechados, 9 em atendimento, 8 abertos; 21 de prioridade alta, 2 deles abertos; 14 da categoria 1; 3 sem categoria; 15 usuários, 6 professores, 1 sem setor). Só depois rode <code>SELECT count(*) FROM … WHERE …</code> e compare: (a) <code>chamado WHERE status = 'aberto' OR nivel_prioridade = 'alta'</code>; (b) <code>chamado WHERE NOT (status = 'fechado')</code>; (c) <code>chamado WHERE id_categoria &lt;&gt; 1</code>; (d) <code>usuario WHERE setor = NULL</code>; (e) <code>usuario WHERE setor &lt;&gt; 'Professores'</code>. <em>Confira:</em> rodando. Em quais você errou, e por quê? Três delas têm a ver com o “não sei” do <code>NULL</code>.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li>Número, descrição e status dos chamados que <strong>não</strong> estão fechados, por número. <em>Confira:</em> 17 linhas.</li>
+<li>Número e data de abertura dos chamados abertos de <strong>1º a 7 de dezembro</strong> de 2026, os dois dias inteiros, pela data de abertura. <em>Confira:</em> 6 linhas. Se voltarem 4, releia o Passo 7.</li>
+<li>Número, sala e prioridade dos chamados de prioridade alta das salas <code>204</code> e <code>Lab 3</code> (qualquer status). Escreva com <code>IN</code>. <em>Confira:</em> 7 linhas. Depois, reescreva sem o <code>IN</code>, com <code>OR</code>: os parênteses são necessários? Confira as duas.</li>
+<li>Número e descrição dos chamados que falam de <strong>impressora</strong>, com maiúscula ou não. <em>Confira:</em> 9 linhas. Com <code>LIKE '%impressora%'</code>, quantas voltariam? Por quê?</li>
+<li>Número, status e prioridade dos chamados que não estão fechados <strong>e</strong> são de prioridade alta <strong>ou</strong> média, por número. <em>Confira:</em> 10 linhas. Escreva primeiro sem parênteses, leia a dica do conferidor (quantas linhas voltaram?) e explique a diferença em uma frase.</li>
+<li>Número, descrição e data de fechamento dos <strong>3 chamados fechados mais recentemente</strong> (pela data de fechamento). <em>Confira:</em> 3 linhas, e o primeiro é um chamado de senha.</li>
+<li><strong>Paginação.</strong> A tela do help desk mostra 8 chamados por página, por número. Escreva a consulta da <strong>página 3</strong> (número e descrição). <em>Confira:</em> 8 linhas, do 17 ao 24. Escreva no caderno a fórmula do <code>OFFSET</code> da página <em>n</em>.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="12">
+<li>Número e descrição dos chamados abertos <strong>nos últimos 7 dias</strong>, contando de <code>CURRENT_DATE</code> menos 7 dias em diante. <em>Confira:</em> 9 linhas (o conferidor usa o “hoje” do livro, 21/12/2026). Rode também no DBeaver: o seu resultado de hoje é diferente do conferidor? Por quê? E se você trocar <code>CURRENT_DATE</code> por <code>CURRENT_TIMESTAMP</code>, o conferidor ainda diz <code>certo</code>? Explique a diferença.</li>
+<li>(a) Número dos chamados <strong>fechados no mesmo dia</strong> em que foram abertos. (b) Número e <strong>tempo de atendimento</strong> (fechamento menos abertura, com o nome <code>tempo</code>) dos chamados que levaram <strong>mais de 24 horas</strong> para fechar, do mais demorado para o mais rápido. <em>Confira:</em> (a) 28 linhas; (b) 29 linhas, e o último levou pouco mais de um dia. No (b), o <code>WHERE</code> pode usar o apelido <code>tempo</code>?</li>
+<li>Retomada do JSONB, no <code>detalhes_tecnicos</code> do chamado. (a) Número e máquinas afetadas, <strong>como número</strong> e com o nome <code>maquinas</code>, dos chamados com <strong>10 máquinas paradas ou mais</strong> (a chave <code>maquinas_afetadas</code>, dos chamados de rede), por número. (b) Número e sala dos chamados em que o técnico já testou o <code>"cabo hdmi"</code> (a chave <code>testes</code>, uma lista, dos chamados de hardware). <em>Confira:</em> (a) 5 linhas; (b) 4 linhas. Por que, no (a), a comparação com <code>'10'</code> (texto) devolveria 8 linhas, com chamados de 4 e de 6 máquinas no meio?</li>
+<li><strong>Mudar com conferência.</strong> O conferidor roda cada comando no rascunho, conta as linhas que ele mudou e olha a tabela depois. (a) <code>UPDATE</code>: o chamado 74 passou para <code>'em atendimento'</code>. (b) <code>INSERT</code>: chamado novo “Tomada da bancada 2 sem energia”, sala <code>Lab 3</code>, prioridade alta, aberto pelo usuário 7, sem categoria, com <code>RETURNING</code> do número e do status. (c) <code>DELETE</code>: o andamento 2 do chamado 19 foi anotado no chamado errado; apague <strong>só ele</strong>. <em>Confira:</em> os três <code>certo</code>. Antes de conferir, treine cada um no DBeaver entre <code>BEGIN</code> e <code>ROLLBACK</code> e anote o número de linhas que o banco respondeu. Para sentir o conferidor trabalhando, escreva o (a) sem <code>WHERE</code> e o (c) só com <code>numero_chamado = 19</code>, e leia as dicas.</li>
+<li><strong>Do CSV ao INSERT (Python).</strong> Na pasta <code>lista/</code>, o <code>balcao.csv</code> tem 5 chamados que chegaram pelo formulário do balcão, e o <code>csv_para_insert.py</code> tem três funções para completar: <code>texto_sql</code> (aspas simples por fora e cada aspa de dentro dobrada, como no <code>gerar_update.py</code> do <a href="bd5.html">BD5</a>), <code>valores</code> (um dicionário do CSV vira os parênteses de uma linha) e <code>comando_insert</code> (a lista de dicionários vira <strong>um</strong> <code>INSERT</code> com várias linhas e <code>RETURNING numero</code>). O <code>csv</code> é o módulo do <a href="lp10.html">LP10</a>. <em>Confira:</em> dentro de <code>lista/</code>, <code>pytest test_csv_para_insert.py</code> passa os 4 testes. Depois, <code>python csv_para_insert.py balcao.csv</code>, cole a saída no DBeaver e rode: o banco responde <code>INSERT 0 5</code> e devolve 5 números seguidos (81 a 85, se o banco é o do livro). Qual dos chamados derrubaria o seu <code>INSERT</code> se a aspa não fosse dobrada? Termine rodando o <code>06_popular.sql</code>, para voltar ao banco do livro.</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Inserir sem duplicar.</strong> <code>INSERT INTO categoria (nome) VALUES ('rede');</code> é recusado pelo <code>uq_categoria_nome</code> do <a href="bd5.html">BD5</a>. Em programas que importam dados toda noite, o que se quer é “insira se não existir; se existir, deixe quieto”. Pesquise o <code>ON CONFLICT</code>: <code>INSERT INTO categoria (nome) VALUES ('rede') ON CONFLICT (nome) DO NOTHING;</code> responde <code>INSERT 0 0</code>, sem erro. Teste com duas categorias, uma nova e uma repetida, e <code>RETURNING</code>: quem volta? (E o número da categoria nova: pulou? por quê?) Documentação: <a href="https://postgresql.org/docs/current/sql-insert.html" rel="noopener">postgresql.org/docs/current/sql-insert.html</a>, seção <em>ON CONFLICT Clause</em>.</li>
+<li><strong>O CSV direto para o banco.</strong> Crie um esquema de rascunho e uma tabela com as colunas do <code>chamados.csv</code> <strong>original</strong>, sem correção (<code>CREATE SCHEMA rascunho; CREATE TABLE rascunho.chamado_csv (numero INTEGER, descricao TEXT, sala VARCHAR(20), prioridade VARCHAR(10), prazo INTEGER);</code>). Importe o arquivo pelo DBeaver (botão direito na tabela, <em>Import Data</em>, CSV) ou, com o <code>psql</code>, com <code>\copy rascunho.chamado_csv FROM 'chamados.csv' WITH (FORMAT csv, HEADER true)</code>. Depois, com o que você aprendeu hoje, ache os defeitos do CSV: <code>SELECT DISTINCT sala … ORDER BY sala</code> mostra 9 salas (quais são a mesma?) e um <code>WHERE prioridade NOT IN ('alta', 'média', 'baixa')</code> acha o <code>'urgente'</code>. Documentação: <a href="https://postgresql.org/docs/current/sql-copy.html" rel="noopener">postgresql.org/docs/current/sql-copy.html</a>.</li>
+<li><strong>Cem mil chamados.</strong> No rascunho, copie a tabela (<code>CREATE TABLE rascunho.chamado AS SELECT * FROM public.chamado;</code>) e gere 100 mil chamados de teste com <code>generate_series</code> (pesquise a função; o <code>||</code> junta textos). Rode a consulta da fila do Passo 7 com <code>EXPLAIN ANALYZE</code> na frente e anote o <em>Execution Time</em>. Crie um índice (<code>CREATE INDEX ix_chamado_data_abertura ON rascunho.chamado (data_abertura);</code>) e rode de novo: o plano troca <em>Seq Scan</em> + <em>Sort</em> por <em>Index Scan</em>, e o tempo cai muito (no teste do livro, de 8 ms para menos de 0,1 ms). No fim, <code>DROP SCHEMA rascunho CASCADE;</code>. Documentação: <a href="https://postgresql.org/docs/current/using-explain.html" rel="noopener">postgresql.org/docs/current/using-explain.html</a> e functions-srf.html.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>Escrevo um <code>INSERT</code> com lista de colunas, de uma e de várias linhas, e sei o que o <code>RETURNING</code> devolve</li>
+<li>Sei por que o número do chamado pula e por que isso não é erro</li>
+<li>O <code>06_popular.sql</code> roda no meu banco e o <code>06_conferir_carga.sql</code> mostra 80 chamados</li>
+<li>Faço <code>UPDATE</code> e <code>DELETE</code> sempre com <code>WHERE</code>, olhando antes com o mesmo <code>WHERE</code>, e sei treinar com <code>BEGIN</code>/<code>ROLLBACK</code></li>
+<li>Uso <code>IS NULL</code>, <code>ILIKE</code>, <code>IN</code>, <code>BETWEEN</code> e parênteses com <code>AND</code>/<code>OR</code> sem cair nas armadilhas do capítulo</li>
+<li>Filtro datas com intervalo meio aberto e uso <code>CURRENT_DATE</code> e <code>INTERVAL</code></li>
+<li>O <code>conferir_consultas.py respostas.sql</code> dá pelo menos 15 de 19 certos</li>
+<li><code>sql/06_minhas_consultas.sql</code> com cinco consultas comentadas, commit e push, README com a ordem dos scripts</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual a diferença entre DDL, DML e DQL? Dê um comando de cada, do help desk.</li>
+<li>Por que <code>WHERE id_categoria = NULL</code> não acha nada, e o que se escreve no lugar?</li>
+<li>O que faz o <code>RETURNING</code> num <code>INSERT</code>? Para que o balcão usaria?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="4">
+<li>Escreva o <code>INSERT</code> que cadastra a técnica Helena Rocha, matrícula <code>T-040</code>, e-mail <code>helena.rocha@example.com</code>, e o <code>UPDATE</code> que corrige o e-mail dela para <code>helena.r@example.com</code>.</li>
+<li>Escreva a consulta: número, descrição e data de abertura dos chamados da Secretaria abertos em dezembro de 2026, do mais antigo para o mais novo. Use o intervalo meio aberto.</li>
+<li>Um colega escreveu <code>DELETE FROM andamento WHERE numero_chamado = 9 OR sequencia = 2;</code> para apagar o andamento 2 do chamado 9. Quantas linhas ele apagou no banco do livro? Corrija o comando.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“O <code>TRUNCATE</code> do <code>06_popular.sql</code> é perigoso, então ele não devia estar no script.” Concorde ou discorde, pensando em quem usa o script e onde ele roda.</li>
+<li>Explique, com a ordem em que o banco executa uma consulta, por que <code>ORDER BY tempo</code> funciona e <code>WHERE tempo &gt; INTERVAL '1 day'</code> não, se os dois usam o mesmo apelido.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — A fila do balcão (no papel).</strong> Na segunda-feira, a tabela <code>chamado</code> de outra escola tinha estas linhas (só as colunas que interessam):</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">numero</th>
+<th scope="col">sala</th>
+<th scope="col">nivel_prioridade</th>
+<th scope="col">status</th>
+<th scope="col">data_abertura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>41</td>
+<td>204</td>
+<td>alta</td>
+<td>aberto</td>
+<td>2026-12-21 08:10</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Lab 3</td>
+<td>baixa</td>
+<td>aberto</td>
+<td>2026-12-21 09:30</td>
+</tr>
+<tr>
+<td>43</td>
+<td>204</td>
+<td>média</td>
+<td>aberto</td>
+<td>2026-12-21 13:00</td>
+</tr>
+<tr>
+<td>44</td>
+<td>Biblioteca</td>
+<td>alta</td>
+<td>em atendimento</td>
+<td>2026-12-22 07:50</td>
+</tr>
+<tr>
+<td>45</td>
+<td>204</td>
+<td>baixa</td>
+<td>fechado</td>
+<td>2026-12-22 10:15</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Lab 3</td>
+<td>média</td>
+<td>em atendimento</td>
+<td>2026-12-22 14:40</td>
+</tr>
+<tr>
+<td>47</td>
+<td>105</td>
+<td>alta</td>
+<td>fechado</td>
+<td>2026-12-23 08:05</td>
+</tr>
+<tr>
+<td>48</td>
+<td>204</td>
+<td>média</td>
+<td>aberto</td>
+<td>2026-12-23 11:20</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para cada pedido, escreva a consulta e, <strong>sem computador</strong>, os números dos chamados que ela devolve: (a) os chamados da sala 204 que não estão fechados; (b) os 2 chamados mais recentes, de qualquer status; (c) <code>WHERE nivel_prioridade = 'alta' OR nivel_prioridade = 'média' AND status = 'aberto'</code>, do jeito que está, e depois com os parênteses que a coordenação queria (“alta ou média, e aberto”); (d) o <code>UPDATE</code> que passa o chamado 43 para <code>'em atendimento'</code>, e o que o banco responde.</p>
+<p><strong>Tarefa 2 — Perguntas ao help desk (no SQL Editor do Neon, pelo celular, ou no computador).</strong> Escreva no arquivo <code>casa.sql</code> (está na pasta do capítulo no repositório do livro, com os marcadores) as consultas: (1) número e descrição dos chamados da Biblioteca que não estão fechados; (2) número e data de abertura dos chamados de <strong>novembro</strong> de 2026, pela data; (3) patrimônio e tipo dos equipamentos <strong>sem sala</strong>; (4) número e descrição dos 4 chamados <strong>abertos</strong> mais recentes; (5) o <code>UPDATE</code> que fecha o chamado 75 em <code>'2026-12-21 16:00'</code>. Rode cada uma no banco do livro (no celular: cole o <code>06_popular.sql</code> no SQL Editor antes) e mande um print de cada resultado. Quem fizer no computador roda também <code>python conferir_consultas.py casa.sql --esperado esperado_casa.json</code> e manda o resumo.</p>
+<p><strong>Na correção, esteja pronto para:</strong> explicar por que a consulta (c) da Tarefa 1 muda com os parênteses, e dizer o que aconteceria com o seu <code>UPDATE</code> da Tarefa 2 sem o <code>WHERE</code>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filtros</td>
+<td><code>WHERE</code> certos, com <code>&lt;&gt;</code> ou <code>IN</code>, <code>IS NULL</code> para o vazio e intervalo meio aberto para o mês</td>
+</tr>
+<tr>
+<td>Ordem e corte</td>
+<td><code>ORDER BY</code> na coluna certa, <code>DESC</code> quando é “mais recente”, <code>LIMIT</code> depois do <code>ORDER BY</code></td>
+</tr>
+<tr>
+<td>Lógica booleana</td>
+<td>Previu as duas versões da (c) e explicou a precedência do <code>AND</code> com a ponte do <a href="lp6.html">LP6</a></td>
+</tr>
+<tr>
+<td>Mudança segura</td>
+<td><code>UPDATE</code> com <code>WHERE</code> pela chave, status e data no mesmo <code>SET</code>, e sabe dizer o número de linhas esperado</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-bd6-1"><strong>Questão SAEP BD6.1 — Fácil.</strong> No help desk, o técnico terminou o atendimento do chamado 7 e precisa registrar que <strong>só esse chamado</strong> foi fechado. A tabela <code>chamado</code> tem as colunas <code>numero</code> (chave primária), <code>status</code> e <code>data_fechamento</code>, entre outras. Qual comando faz isso?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> <code>UPDATE chamado SET status = 'fechado';</code></li>
+<li><strong>B)</strong> <code>UPDATE chamado SET status = 'fechado' WHERE status = 'aberto';</code></li>
+<li><strong>C)</strong> <code>UPDATE chamado SET status = 'fechado', data_fechamento = CURRENT_TIMESTAMP WHERE numero = 7;</code></li>
+<li><strong>D)</strong> <code>INSERT INTO chamado (numero, status) VALUES (7, 'fechado');</code></li>
+</ul>
+<p class="questao" id="questao-saep-bd6-2"><strong>Questão SAEP BD6.2 — Média.</strong> A coordenação pediu a lista dos chamados abertos no dia 7 de dezembro de 2026. A coluna <code>data_abertura</code> é do tipo <code>TIMESTAMP</code> e, nesse dia, foram abertos dois chamados, às 7h40 e às 10h. O estagiário escreveu <code>SELECT numero FROM chamado WHERE data_abertura = '2026-12-07';</code>, e o banco devolveu <strong>zero linhas, sem erro</strong>. Qual consulta devolve os dois chamados?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> <code>SELECT numero FROM chamado WHERE data_abertura &gt;= '2026-12-07' AND data_abertura &lt; '2026-12-08';</code></li>
+<li><strong>B)</strong> <code>SELECT numero FROM chamado WHERE data_abertura LIKE '2026-12-07%';</code></li>
+<li><strong>C)</strong> <code>SELECT numero FROM chamado WHERE data_abertura = '07/12/2026';</code></li>
+<li><strong>D)</strong> <code>SELECT numero FROM chamado WHERE data_abertura BETWEEN '2026-12-07' AND '2026-12-07';</code></li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Documentação do PostgreSQL</strong> (<a href="https://postgresql.org/docs" rel="noopener">postgresql.org/docs</a>, em inglês): o capítulo 2 do tutorial, <em>The SQL Language</em> (seções <em>Populating a Table With Rows</em>, <em>Querying a Table</em>, <em>Updates</em> e <em>Deletions</em>); o capítulo 6, <em>Data Manipulation</em> (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> e <em>Returning Data From Modified Rows</em>); o capítulo 7, <em>Queries</em> (<code>WHERE</code>, <code>ORDER BY</code>, <code>LIMIT</code> e <code>OFFSET</code>); a seção 9.7, <em>Pattern Matching</em> (<code>LIKE</code>, <code>ILIKE</code>); e a seção 9.9, <em>Date/Time Functions and Operators</em> (<code>CURRENT_DATE</code>, <code>INTERVAL</code>).</li>
+<li><strong>Documentação do PostgreSQL:</strong> comandos <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>SELECT</code> e <code>TRUNCATE</code>, com todos os detalhes de cada cláusula.</li>
+<li><strong>Documentação do Neon</strong>, <a href="https://neon.com/docs" rel="noopener">neon.com/docs</a>: <em>SQL Editor</em> (para rodar a carga e as consultas pelo navegador).</li>
+<li><strong>SENAI, <em>Tecnólogo: Banco de Dados</em>.</strong> Capítulo de linguagem SQL (DML e consultas).</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> o banco responde quais chamados estão abertos, de que sala, há quantos dias. Mas cada resposta vem de <strong>uma tabela só</strong>. O chamado 74 mostra <code>id_usuario = 1</code>, e não “Caio Nunes”; a fila mostra <code>nivel_prioridade = 'alta'</code>, mas não ordena pela urgência, porque o prazo está em outra tabela; e a coordenação quer saber <strong>quantos</strong> chamados cada técnico atendeu este mês, e qual foi o tempo médio de atendimento por categoria. Como juntar duas tabelas numa consulta, e como contar e somar por grupo? E como o programa de chamados do <a href="lp14.html">LP14</a>, em Python, passa a gravar direto no Postgres, em vez de no CSV? Anote um palpite. No capítulo <a href="bd7.html">BD7</a>, <code>JOIN</code>, <code>GROUP BY</code> e o <code>psycopg</code>.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">WHERE na medida</span></div>
+<p>O SAEP cobra os comandos de manipulação e de consulta, e o erro clássico é o filtro que pega demais ou de menos. Na prova, aparece o <code>UPDATE</code> que precisa fechar só o chamado 7, ou a data comparada com um <code>TIMESTAMP</code> que devolve zero linhas sem erro nenhum. Na Preparação para o SAEP, no fim do livro, este assunto aparece junto com as condições do <code>if</code> da Parte I.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="bd5.html"><span>Anterior</span><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a><a class="prox" href="bd7.html"><span>Próximo</span><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. INSERT: a primeira linha</a></li><li class="n3"><a href="#passo-2">2. Várias linhas, RETURNING e o número que pulou</a></li><li class="n3"><a href="#passo-3">3. A carga: quatro meses de help desk</a></li><li class="n3"><a href="#passo-4">4. UPDATE e DELETE: mudar e tirar, sempre com WHERE</a></li><li class="n3"><a href="#passo-5">5. SELECT: o que mostrar</a></li><li class="n3"><a href="#passo-6">6. WHERE: quais linhas</a></li><li class="n3"><a href="#passo-7">7. ORDER BY, LIMIT e datas: a fila do help desk</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html" aria-current="page"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

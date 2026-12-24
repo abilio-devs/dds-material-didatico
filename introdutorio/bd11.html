@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD11 Dados da estação: ETL, séries temporais e o banco certo para cada caso | Introdutório</title>
+<meta name="description" content="BD11, Dados da estação: ETL, séries temporais e o banco certo para cada caso. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">BD11</p>
+<h1>Dados da estação: ETL, séries temporais e o banco certo para cada caso</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Semanas</dt><dd>38 a 39</dd></div><div><dt>Habilidades</dt><dd>H83, H89, H91</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Muito dado, dado rápido: o bruto da estação e o Big Data</a></li><li class="n3"><a href="#passo-2">2. Extrair e transformar: conferir tudo e criar a data_hora</a></li><li class="n3"><a href="#passo-3">3. Carregar no PostgreSQL: a tabela certa, o executemany e o COPY</a></li><li class="n3"><a href="#passo-4">4. Perguntas no tempo: date_trunc, médias, alertas e o primeiro painel</a></li><li class="n3"><a href="#passo-5">5. As leituras no MongoDB: um documento por leitura, um balde por minuto, e a coleção de série temporal</a></li><li class="n3"><a href="#passo-6">6. A mesma pergunta nos dois bancos: tempo, tamanho e facilidade</a></li><li class="n3"><a href="#passo-7">7. O banco certo para cada caso: chave-valor, grafo, colunar e séries temporais</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capBD11">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>As <strong>leituras da estação de Eletro morando nos dois bancos</strong>, e a resposta, com números, para a pergunta do gancho do <a href="bd10.html">BD10</a>: qual banco responde melhor? No <a href="el10.html">EL10</a>, a Estação 1.0 gravou cada leitura numa linha do <code>leituras.csv</code>: a sessão, os segundos desde que a placa ligou (<code>t_s</code>), a temperatura, a umidade, a luz, o ventilador e o alerta. Um CSV guarda, mas não responde “qual foi a temperatura média por hora na semana passada?”. Neste capítulo, você usa o <strong>segundo ETL</strong> do livro, o <code>etl_leituras.py</code>: ele <strong>extrai</strong> as leituras do CSV (e do texto JSON que chega pela serial), <strong>transforma</strong> (confere cada número, recusa a linha com defeito explicando o motivo e cria a coluna que faltava, a <strong><code>data_hora</code></strong>) e <strong>carrega</strong> em duas versões: uma tabela <code>leitura</code> no PostgreSQL, com os tipos certos, chave primária e índice na <code>data_hora</code>, e uma coleção <code>leituras</code> no MongoDB, de dois jeitos (um documento por leitura e um “balde” por minuto). Depois, você faz as perguntas de quem cuida de um laboratório: média por hora, máxima, minutos de ventilador ligado, alertas. A mesma pergunta nos dois bancos, com o tempo medido, e um painel simples em Python. No fim, um passeio pelos outros tipos de banco NoSQL (chave-valor, grafo, colunar e séries temporais) e uma tabela para decidir <strong>qual banco para cada caso</strong>.</p></div><div class="arquivos"><p><a class="botao" href="codigo/bd11.zip" download>Baixar os arquivos do BD11</a></p><details><summary>Ver a lista (35 arquivos)</summary><ul><li><a href="codigo/bd11/.env.exemplo">.env.exemplo</a></li><li><a href="codigo/bd11/casa/casa_estacao.py">casa/casa_estacao.py</a></li><li><a href="codigo/bd11/casa/monitor_casa.txt">casa/monitor_casa.txt</a></li><li><a href="codigo/bd11/casa/test_casa.py">casa/test_casa.py</a></li><li><a href="codigo/bd11/comparar.py">comparar.py</a></li><li><a href="codigo/bd11/conectar.py">conectar.py</a></li><li><a href="codigo/bd11/conectar_mongo.py">conectar_mongo.py</a></li><li><a href="codigo/bd11/conferir_consultas.py">conferir_consultas.py</a></li><li><a href="codigo/bd11/conferir_mongo.py">conferir_mongo.py</a></li><li><a href="codigo/bd11/dados/README.md">dados/README.md</a></li><li><a href="codigo/bd11/dados/leituras.csv">dados/leituras.csv</a></li><li><a href="codigo/bd11/dados/leituras.json">dados/leituras.json</a></li><li><a href="codigo/bd11/dados/leituras_com_erro.csv">dados/leituras_com_erro.csv</a></li><li><a href="codigo/bd11/dados/leituras_minuto.json">dados/leituras_minuto.json</a></li><li><a href="codigo/bd11/dados/leituras_tratadas.csv">dados/leituras_tratadas.csv</a></li><li><a href="codigo/bd11/dados/monitor_2026-12-18-lab2.txt">dados/monitor_2026-12-18-lab2.txt</a></li><li><a href="codigo/bd11/dados/sessoes.csv">dados/sessoes.csv</a></li><li><a href="codigo/bd11/esperado_estacao.json">esperado_estacao.json</a></li><li><a href="codigo/bd11/esperado_estacao_mongo.json">esperado_estacao_mongo.json</a></li><li><a href="codigo/bd11/etl_leituras.py">etl_leituras.py</a></li><li><a href="codigo/bd11/lista/qual_banco.py">lista/qual_banco.py</a></li><li><a href="codigo/bd11/lista/series.py">lista/series.py</a></li><li><a href="codigo/bd11/lista/test_qual_banco.py">lista/test_qual_banco.py</a></li><li><a href="codigo/bd11/lista/test_series.py">lista/test_series.py</a></li><li><a href="codigo/bd11/mongosh/passo5.js">mongosh/passo5.js</a></li><li><a href="codigo/bd11/olhar_bruto.py">olhar_bruto.py</a></li><li><a href="codigo/bd11/painel.py">painel.py</a></li><li><a href="codigo/bd11/pytest.ini">pytest.ini</a></li><li><a href="codigo/bd11/requirements.txt">requirements.txt</a></li><li><a href="codigo/bd11/respostas_estacao.sql">respostas_estacao.sql</a></li><li><a href="codigo/bd11/respostas_estacao_mongo.py">respostas_estacao_mongo.py</a></li><li><a href="codigo/bd11/ruff.toml">ruff.toml</a></li><li><a href="codigo/bd11/sql/11_consultas.sql">sql/11_consultas.sql</a></li><li><a href="codigo/bd11/sql/11_criar_estacao.sql">sql/11_criar_estacao.sql</a></li><li><a href="codigo/bd11/sql/11_popular_estacao.sql">sql/11_popular_estacao.sql</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Três capítulos se encontram aqui. No <strong><a href="el10.html">EL10</a></strong>, a estação mandava pela serial uma linha JSON a cada 5 segundos, e o <code>gravar_leituras.py</code> conferia as faixas, jogava fora o que não era leitura e gravava o <code>leituras.csv</code>. No <strong><a href="bd4.html">BD4</a></strong>, a Lista 8 criou a primeira tabela <code>leitura</code>, no esquema <code>estacao</code>, com três leituras de teste e a chave <code>sessao + t_s</code>; no <strong><a href="bd5.html">BD5</a></strong>, ela ganhou os <code>CHECK</code> das faixas do DHT22, e um sensor com defeito (140 % de umidade) foi barrado. No <strong><a href="bd10.html">BD10</a></strong>, o <code>etl_chamados.py</code> leu o Postgres e escreveu no MongoDB: o primeiro ETL do livro.</p>
+<p>Faltava uma coisa, e ela não é pequena. Olhe uma linha do <code>leituras.csv</code>:</p>
+<div class="code plain"><pre tabindex="0">2026-12-08-lab2,1800,26.9,52.7,63,0,0
+</pre></div>
+<p>Essa leitura é <strong>de quando</strong>? O <code>1800</code> quer dizer “30 minutos depois que a placa ligou”. Mas ligou quando? O nome da sessão diz o dia (8 de dezembro, Lab 2), e não a hora. A placa não sabe a hora: o <code>t_s</code> vem do <code>millis()</code>, um cronômetro que começa do zero toda vez que a placa liga. Para o banco, uma leitura sem data e hora é um número solto. A decisão do projeto (combinada com a professora) é: <strong>o ETL cria a coluna <code>data_hora</code></strong>, somando o início da sessão com o <code>t_s</code>. A Parte II não muda nada; o início de cada sessão fica num arquivo pequeno, o <code>sessoes.csv</code>, que quem liga a estação preenche (uma linha por sessão). Neste caso: 8/12/2026, 13h10 mais 1.800 segundos dá <strong>13h40</strong>.</p>
+<p>E a pergunta do gancho do <a href="bd10.html">BD10</a> continua de pé: uma leitura é um documento ou uma linha de tabela? Ela tem sempre os mesmos sete campos, é pequena, chega o tempo todo e nunca muda depois de gravada. Guarde o seu palpite: no Passo 6 você mede.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copie para a pasta <code>helpdesk-bd</code> os arquivos do capítulo, que estão na pasta do capítulo no repositório do livro: a pasta <code>dados/</code> (o <code>leituras.csv</code>, o <code>sessoes.csv</code>, o <code>leituras_com_erro.csv</code>, o <code>monitor_2026-12-18-lab2.txt</code>, o <code>README.md</code> com o dicionário de dados e, de reserva, o <code>leituras.json</code> e o <code>leituras_minuto.json</code>), as pastas <code>sql/</code>, <code>mongosh/</code> e <code>lista/</code>, o <code>olhar_bruto.py</code>, o <code>etl_leituras.py</code>, o <code>painel.py</code>, o <code>comparar.py</code>, o <code>conferir_consultas.py</code> (o mesmo do <a href="bd6.html">BD6</a>), o <code>conferir_mongo.py</code> (o mesmo do <a href="bd10.html">BD10</a>), os dois <code>respostas_estacao…</code>, os dois <code>esperado_estacao…</code> e o <code>requirements.txt</code>. O <code>conectar.py</code>, o <code>conectar_mongo.py</code> e o <code>.env</code> continuam os do <a href="bd10.html">BD10</a>: o mesmo Neon e o mesmo Atlas. No venv do <a href="bd7.html">BD7</a>, rode <code>pip install -r requirements.txt</code> (nada de novo, se o do <a href="bd10.html">BD10</a> já está instalado).</p>
+<p>As leituras do livro são <strong>inventadas</strong>, mas seguem as regras da Estação 1.0 do <a href="el10.html">EL10</a>: uma leitura a cada 5 segundos, o ventilador com histerese (liga em 28 °C e só desliga em 26 °C), o alerta com 28 °C ou mais <strong>ou</strong> umidade acima de 70 %, e as leituras perdidas quando o DHT22 falha. Quem gerou foi o programa <code>gerar_leituras.py</code> (está na pasta, com os detalhes no começo): seis sessões de uma hora, em dois laboratórios, de 7 a 17 de dezembro, mais meia hora no dia 18, que chega como texto da serial. Se você tem leituras de verdade da sua estação do <a href="el10.html">EL10</a>, use também: o ETL é o mesmo.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Muito dado, dado rápido: o bruto da estação e o Big Data</h3><p> Antes de qualquer programa, uma conta, a mesma dos slides da professora. A estação lê a cada 5 segundos. Quantas leituras isso dá?</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tempo</th>
+<th scope="col">Leituras de <strong>uma</strong> estação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 minuto</td>
+<td>12</td>
+</tr>
+<tr>
+<td>1 hora</td>
+<td>720</td>
+</tr>
+<tr>
+<td>1 dia (ligada direto)</td>
+<td>17.280</td>
+</tr>
+<tr>
+<td>1 ano</td>
+<td>6.307.200</td>
+</tr>
+</tbody>
+</table></div>
+<p>A tabela <code>chamado</code> do help desk tem 80 linhas, juntadas em quatro meses. <strong>Uma</strong> estação ligada direto passa disso em menos de 7 minutos. E se a escola pusesse uma estação em cada uma das 50 salas? Agora, olhe o dado do jeito que ele chegou, sem mexer em nada. Esse é o <strong>dado bruto</strong> (<em>raw data</em>): o arquivo como saiu da fonte. Rode o <code>olhar_bruto.py</code>, que só lê e conta:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">$ python olhar_bruto.py
+leituras.csv: 4284 leituras em 6 sessões, 165,8 KB (cerca de 39 bytes por linha)
+  2026-12-07-lab2: 714 leituras, t_s de 0 a 3595 (6 faltando)
+  2026-12-08-lab2: 714 leituras, t_s de 0 a 3595 (6 faltando)
+  2026-12-10-lab3: 714 leituras, t_s de 0 a 3595 (6 faltando)
+  2026-12-11-lab2: 714 leituras, t_s de 0 a 3595 (6 faltando)
+  2026-12-15-lab3: 714 leituras, t_s de 0 a 3595 (6 faltando)
+  2026-12-17-lab2: 714 leituras, t_s de 0 a 3595 (6 faltando)
+ 1 estação ligada o ano inteiro: 6.307.200 linhas, 244,1 MB de CSV
+50 estações ligadas o ano inteiro: 315.360.000 linhas, 12,2 GB de CSV
+</pre></div>
+<p>Três coisas para ler aí. Uma hora de leituras, de 0 a 3.595 segundos, devia ter 720 linhas (3.595 ÷ 5 + 1), e cada sessão tem 714: <strong>faltam 6 leituras</strong> em cada uma. São as vezes em que o DHT22 falhou e a estação mandou <code>{"erro":"dht"}</code> no lugar da leitura (o <a href="el10.html">EL10</a> jogou essas linhas fora). Numa série de leituras no tempo, esse buraco tem nome: <strong>lacuna</strong> (<em>gap</em>), e a Lista vai caçar todas. A segunda: 39 bytes por linha parece nada, mas 50 estações num ano são <strong>315 milhões de linhas</strong> e 12 GB, só de texto. A terceira: o arquivo tem <strong>seis sessões misturadas</strong> num CSV só, e nenhuma linha diz a hora.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">Big Data e os Vs</span></div>
+<p><strong>Big Data</strong> (“grandes dados”) é o nome para dados em quantidade, velocidade ou variedade <strong>grandes demais para um banco comum, num computador só, guardar e analisar a tempo</strong>. A definição costuma vir em “Vs”. Os três primeiros dizem <strong>se é</strong> Big Data: <strong>volume</strong> (muito dado: bilhões de linhas, terabytes), <strong>velocidade</strong> (o dado chega o tempo todo e precisa ser guardado na hora: milhares de leituras por segundo) e <strong>variedade</strong> (tabela, texto, imagem, áudio, JSON de formatos diferentes, tudo junto). Os dois seguintes dizem <strong>se vale a pena</strong>: <strong>veracidade</strong> (o dado é confiável? o sensor com 250 % de umidade não é) e <strong>valor</strong> (serve para decidir alguma coisa?). Há listas com 7 e até 10 Vs; as cinco bastam. Agora, a resposta honesta: <strong>a estação da escola não é Big Data</strong>. Mesmo 50 estações por um ano (315 milhões de linhas, 12 GB) cabem num PostgreSQL bem configurado num servidor só, com o índice certo. O Big Data começa quando nem o maior servidor dá conta, e aí o dado é dividido entre <strong>muitos computadores</strong> (é o que os bancos colunares do Passo 7 fazem). Planilha de 50 mil linhas, sistema de chamados com poucas dezenas por dia, as leituras de um laboratório: nada disso é Big Data. E guardar tudo “porque é Big Data”, sem saber para quê, é <strong>só custo</strong> (e, se for dado de pessoa, risco de LGPD).</p>
+</div>
+<p>Mas a estação é um bom <strong>modelo pequeno</strong> do que acontece na indústria. Na <strong>Indústria 4.0</strong> (a fábrica em que as máquinas são ligadas em rede e geram dado o tempo todo), o caminho é o mesmo da sua bancada: o <strong>sensor</strong> mede (o DHT22), a <strong>rede</strong> leva (a serial, o Wi-Fi do <a href="el9.html">EL9</a>), o <strong>banco</strong> guarda (este capítulo) e o <strong>painel</strong> mostra para alguém decidir (o fim do Passo 4). A conta dos slides da professora: uma fábrica com 50 máquinas, 4 sensores em cada, uma leitura por segundo, dá 17,3 milhões de linhas <strong>por dia</strong>. O valor está em parar a máquina <strong>antes</strong> de ela quebrar, porque a temperatura do motor vinha subindo havia três dias. Na escala da escola, o valor é saber se o Lab 2 esquenta demais à tarde e se o ventilador dá conta (spoiler: no dia 17, não deu).</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o dado tem documentação</span></div>
+<p>Um CSV sem explicação é um enigma para quem pega depois. Junto do <code>leituras.csv</code>, a pasta <code>dados/</code> tem um <strong>dicionário de dados</strong> (o <code>README.md</code>): o que é cada coluna, a unidade (<code>temp_c</code> em °C, <code>luz_pct</code> em % da escala do conversor, e não em lux), de onde vem (DHT22, LDR no GPIO 34), a frequência (5 s) e as regras (o alerta é 28 °C ou umidade acima de 70 %). Quem lê <code>luz_pct = 63</code> sem isso pode achar que são 63 lux e tirar uma conclusão errada.</p>
+</div>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Extrair e transformar: conferir tudo e criar a data_hora</h3><p> <strong>ETL</strong> é a sigla de <em>Extract, Transform, Load</em>: <strong>extrair</strong> o dado de onde ele está, <strong>transformar</strong> (limpar, conferir, pôr no tipo certo, juntar o que falta) e <strong>carregar</strong> no banco. No <a href="bd10.html">BD10</a>, o ETL lia de um banco bom (o Postgres, que já tinha conferido tudo) e quase só mudava o formato. Aqui é o contrário: a fonte é um arquivo de texto que veio de um sensor, e <strong>o T dá quase todo o trabalho</strong>. Abra o <code>etl_leituras.py</code>. A extração é a do <a href="lp10.html">LP10</a>, com o <code>csv.DictReader</code>; cada linha vira um dicionário, <strong>ainda de textos</strong>, com o número da linha do arquivo guardado para a mensagem de erro:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">extrair_csv</span><span class="p">(</span><span class="n">caminho</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Lê o leituras.csv do EL10. Devolve a lista de linhas, ainda como texto."""</span>
+    <span class="n">brutas</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">caminho</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">arquivo</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">numero</span><span class="p">,</span> <span class="n">linha</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">arquivo</span><span class="p">),</span> <span class="n">start</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+            <span class="n">linha</span><span class="p">[</span><span class="s2">"linha"</span><span class="p">]</span> <span class="o">=</span> <span class="n">numero</span>  <span class="c1"># a linha do arquivo, para a mensagem de erro</span>
+            <span class="n">brutas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">linha</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">brutas</span>
+</pre></div>
+<p>O <code>start=2</code> é porque a linha 1 do arquivo é o cabeçalho. A transformação tem três partes. A primeira <strong>converte</strong> cada campo no tipo certo e anota o problema, em vez de parar o programa no primeiro erro (o <code>try</code>/<code>except</code>):</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">converter</span><span class="p">(</span><span class="n">bruta</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Converte uma linha bruta nos tipos certos. Devolve (leitura, problemas)."""</span>
+    <span class="n">problemas</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="kc">None</span> <span class="ow">in</span> <span class="n">bruta</span><span class="p">:</span>  <span class="c1"># o csv.DictReader guarda aqui as colunas que sobraram</span>
+        <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="mi">7</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">bruta</span><span class="p">[</span><span class="kc">None</span><span class="p">])</span><span class="si">}</span><span class="s2"> colunas, e o certo é 7 (vírgula no decimal?)"</span><span class="p">]</span>
+    <span class="n">leitura</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"sessao"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">bruta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sessao"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()}</span>
+    <span class="n">tipos</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"t_s"</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="s2">"temp_c"</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="s2">"umid_pct"</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="s2">"luz_pct"</span><span class="p">:</span> <span class="nb">int</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">campo</span><span class="p">,</span> <span class="n">tipo</span> <span class="ow">in</span> <span class="n">tipos</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">valor</span> <span class="o">=</span> <span class="n">bruta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">campo</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">leitura</span><span class="p">[</span><span class="n">campo</span><span class="p">]</span> <span class="o">=</span> <span class="n">tipo</span><span class="p">(</span><span class="n">valor</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">leitura</span><span class="p">[</span><span class="n">campo</span><span class="p">]</span> <span class="o">!=</span> <span class="n">leitura</span><span class="p">[</span><span class="n">campo</span><span class="p">]:</span>  <span class="c1"># nan não é igual a ele mesmo</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+            <span class="n">problemas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">campo</span><span class="si">}</span><span class="s2"> inválido: </span><span class="si">{</span><span class="n">valor</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">campo</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ventilador"</span><span class="p">,</span> <span class="s2">"alerta"</span><span class="p">):</span>
+        <span class="n">valor</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">bruta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">campo</span><span class="p">))</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">valor</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"0"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">):</span>
+            <span class="n">problemas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">campo</span><span class="si">}</span><span class="s2"> devia ser 0 ou 1: </span><span class="si">{</span><span class="n">valor</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">leitura</span><span class="p">[</span><span class="n">campo</span><span class="p">]</span> <span class="o">=</span> <span class="n">valor</span> <span class="o">==</span> <span class="s2">"1"</span>
+    <span class="k">return</span> <span class="n">leitura</span><span class="p">,</span> <span class="n">problemas</span>
+</pre></div>
+<p>Duas linhas pedem explicação. Quando uma linha do CSV tem <strong>mais colunas</strong> que o cabeçalho, o <code>DictReader</code> guarda as que sobraram numa chave especial, <code>None</code>: é o sinal de uma vírgula a mais, quase sempre a do decimal brasileiro (<code>24,2</code> em vez de <code>24.2</code>). E o <code>float("nan")</code> <strong>não dá erro</strong>: o Python aceita o texto <code>nan</code> (<em>not a number</em>, “não é um número”, o que a biblioteca do DHT22 devolve quando o sensor falha) e cria um número especial, com uma propriedade estranha: ele <strong>não é igual a ele mesmo</strong>. O <code>if</code> aproveita isso para recusar. O <code>ventilador</code> e o <code>alerta</code> viram <code>True</code> e <code>False</code>, porque no banco eles serão <code>BOOLEAN</code>, como no <a href="bd4.html">BD4</a>.</p>
+<p>A segunda parte <strong>valida</strong>: a sessão precisa ter início no <code>sessoes.csv</code>, o <code>t_s</code> não pode ser negativo e cada medida precisa caber na faixa do sensor (as mesmas do <code>gravar_leituras.py</code> do <a href="el10.html">EL10</a> e dos <code>CHECK</code> do <a href="bd5.html">BD5</a>):</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">validar</span><span class="p">(</span><span class="n">leitura</span><span class="p">,</span> <span class="n">sessoes</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Os problemas de uma leitura já convertida (lista vazia se está tudo certo)."""</span>
+    <span class="n">problemas</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">leitura</span><span class="p">[</span><span class="s2">"sessao"</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sessoes</span><span class="p">:</span>
+        <span class="n">problemas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sessão sem início no sessoes.csv: </span><span class="si">{</span><span class="n">leitura</span><span class="p">[</span><span class="s1">'sessao'</span><span class="p">]</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">leitura</span><span class="p">[</span><span class="s2">"t_s"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">problemas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"t_s negativo: </span><span class="si">{</span><span class="n">leitura</span><span class="p">[</span><span class="s1">'t_s'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">campo</span><span class="p">,</span> <span class="p">(</span><span class="n">minimo</span><span class="p">,</span> <span class="n">maximo</span><span class="p">)</span> <span class="ow">in</span> <span class="n">FAIXAS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">minimo</span> <span class="o">&lt;=</span> <span class="n">leitura</span><span class="p">[</span><span class="n">campo</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">maximo</span><span class="p">:</span>
+            <span class="n">problemas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">campo</span><span class="si">}</span><span class="s2"> fora da faixa (</span><span class="si">{</span><span class="n">minimo</span><span class="si">}</span><span class="s2"> a </span><span class="si">{</span><span class="n">maximo</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">leitura</span><span class="p">[</span><span class="n">campo</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">problemas</span>
+</pre></div>
+<p>A terceira <strong>cria a <code>data_hora</code></strong>, a decisão do projeto. O <code>sessoes.csv</code> tem uma linha por sessão:</p>
+<div class="code plain"><pre tabindex="0">sessao,inicio,local
+2026-12-07-lab2,2026-12-07 07:30:00,Lab 2
+2026-12-08-lab2,2026-12-08 13:10:00,Lab 2
+…
+</pre></div>
+<p>O <code>ler_sessoes</code> transforma cada <code>inicio</code> num <code>datetime</code> (com o <code>strptime</code> e o molde <code>"%Y-%m-%d %H:%M:%S"</code>), e a conta é uma linha, com o <strong><code>timedelta</code></strong> (um intervalo de tempo, do módulo <code>datetime</code>), como no relógio de ponto:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">calcular_data_hora</span><span class="p">(</span><span class="n">inicio</span><span class="p">,</span> <span class="n">t_s</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A data e a hora da leitura: o início da sessão mais t_s segundos."""</span>
+    <span class="k">return</span> <span class="n">inicio</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="n">t_s</span><span class="p">)</span>
+</pre></div>
+<p>Por que um arquivo separado, e não um argumento na linha de comando? Porque o <code>leituras.csv</code> mistura várias sessões, e cada uma começou numa hora; e porque o início é <strong>dado</strong>, e não opção do programa: ele vai para o banco, numa tabela própria (Passo 3). O <code>transformar</code> junta as três partes, guarda a primeira de cada par (sessão, <code>t_s</code>) e recusa as repetidas, e troca o nome do campo <code>sessao</code> por <strong><code>codigo_sessao</code></strong>, a chave estrangeira com o sufixo que diz de onde ela vem, como em todo o projeto. Antes de gravar qualquer coisa, rode o ETL em <strong>modo de teste</strong> (<code>--testar</code>: só extrai e transforma) sobre o arquivo do livro e sobre um arquivo com defeitos de propósito, o <code>leituras_com_erro.csv</code> (14 linhas da sessão de 19/12 no Lab 3, com os problemas que aparecem de verdade numa bancada):</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">$ python etl_leituras.py --testar
+Extraí 4284 linhas de leituras.csv
+Transformei: 4284 boas, 0 rejeitadas
+Primeira: 2026-12-07-lab2 t_s=0 -&gt; data_hora 2026-12-07 07:30:00
+
+$ python etl_leituras.py --testar --csv dados/leituras_com_erro.csv
+Extraí 14 linhas de leituras_com_erro.csv
+Transformei: 4 boas, 10 rejeitadas
+  linha 4: 8 colunas, e o certo é 7 (vírgula no decimal?)
+  linha 5: temp_c inválido: ''
+  linha 6: umid_pct fora da faixa (0 a 100): 250.0
+  linha 7: luz_pct fora da faixa (0 a 100): 130
+  linha 8: ventilador devia ser 0 ou 1: 'sim'
+  linha 10: linha repetida
+  linha 11: t_s repetido com outros valores (a placa reiniciou?)
+  linha 12: sessão sem início no sessoes.csv: '2026-12-19-lab4'
+  linha 13: t_s negativo: -5
+  linha 14: temp_c inválido: 'nan'; umid_pct inválido: 'nan'
+Primeira: 2026-12-19-lab3 t_s=0 -&gt; data_hora 2026-12-19 10:15:00
+</pre></div>
+<p>Abra o <code>leituras_com_erro.csv</code> no VS Code ao lado da saída e ache cada linha. A linha 4 é <code>2026-12-19-lab3,10,24,2,57.3,70,0,0</code>: alguém digitou <code>24,2</code>. Sem a conferência das colunas, o Python leria a temperatura como 24, a umidade como <strong>2</strong> e a luz como 57: números possíveis, <strong>errados e calados</strong>. A linha 11 é a mais traiçoeira: o <code>t_s</code> voltou a 0 no meio da sessão, com outros valores. A placa <strong>reiniciou</strong> (faltou energia, alguém apertou o botão), o <code>millis()</code> recomeçou do zero, e a <code>data_hora</code> dessa leitura sairia 10h15, a mesma da primeira. A regra do projeto: <strong>placa reiniciou, sessão nova</strong>, com uma linha nova no <code>sessoes.csv</code>. E por que recusar a linha inteira em vez de “consertar” (pôr 24.2 no lugar de 24,2, por exemplo)? Porque o ETL não sabe o que o sensor quis dizer. Ele recusa, explica e conta; quem conhece o dado decide.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">conferir a contagem é o primeiro teste de todo ETL</span></div>
+<p>Extraí 14, transformei 4 boas e 10 rejeitadas: 4 + 10 = 14. Se a conta não fecha, alguma linha sumiu no caminho sem ninguém saber. Os slides da professora mostram o caso clássico: importou o CSV duas vezes e o <code>count(*)</code> deu o dobro. Todo ETL deste livro diz quantas linhas entraram, quantas saíram e por quê, e no fim compara a contagem dos dois bancos.</p>
+</div>
+<p>Agora, a outra fonte. No <a href="el10.html">EL10</a>, a estação mandava pela serial (e, no <a href="el9.html">EL9</a>, pelo Wi-Fi) uma linha JSON por leitura, misturada com mensagens: o <code>"pronta"</code> do começo, o <code>{"erro":"dht"}</code>, uma linha cortada, um “Conectando ao Wi-Fi...”. O <code>monitor_2026-12-18-lab2.txt</code> é o texto copiado do Monitor Serial na tarde de 18/12, sem passar pelo <code>gravar_leituras.py</code>. O <code>extrair_json</code> lê linha por linha com o <code>json.loads</code> (<a href="lp10.html">LP10</a>), ignora o que não é leitura e põe a sessão em cada uma (ela não vem no JSON; no <a href="el10.html">EL10</a>, o programa perguntava o nome da sessão):</p>
+<div class="code plain"><pre tabindex="0">$ python etl_leituras.py --testar --json dados/monitor_2026-12-18-lab2.txt --sessao 2026-12-18-lab2
+Extraí 358 leituras de monitor_2026-12-18-lab2.txt (4 linhas não eram leitura)
+Transformei: 357 boas, 1 rejeitadas
+  linha 121: umid_pct fora da faixa (0 a 100): 250.0
+Primeira: 2026-12-18-lab2 t_s=0 -&gt; data_hora 2026-12-18 13:20:00
+</pre></div>
+<p>Duas fontes, dois formatos, uma transformação só: depois do <code>extrair</code>, o CSV e o JSON viram a mesma lista de dicionários, e o resto do programa nem sabe de onde veio. É isso que torna o ETL útil no trabalho: quando a fábrica comprar um sensor de outra marca, que manda outro formato, só um <code>extrair_…</code> é novo.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Carregar no PostgreSQL: a tabela certa, o executemany e o COPY</h3><p> Primeiro, o lugar onde o dado tratado vai morar. No DBeaver, conectado no seu Neon, abra o <code>sql/11_criar_estacao.sql</code>. Ele usa o esquema <code>estacao</code>, o mesmo da Lista 8 do <a href="bd4.html">BD4</a>, e <strong>apaga</strong> a <code>leitura</code> de teste daquela Lista (3 a 6 linhas, que não fazem falta). Rode antes, uma vez, as duas linhas do começo do arquivo (<code>CREATE SCHEMA IF NOT EXISTS estacao;</code> e <code>SET search_path TO estacao;</code>) e depois o script inteiro (<code>Alt+X</code>):</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">sessao</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">codigo</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mf">30</span><span class="p">)</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w">           </span><span class="c1">-- 2026-12-08-lab2</span>
+<span class="w">    </span><span class="n">inicio</span><span class="w"> </span><span class="nb">TIMESTAMP</span><span class="w">   </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">              </span><span class="c1">-- a hora em que a placa ligou (t_s = 0)</span>
+<span class="w">    </span><span class="k">local</span><span class="w">  </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mf">30</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w">               </span><span class="c1">-- Lab 2</span>
+<span class="p">);</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">leitura</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id_leitura</span><span class="w">    </span><span class="nb">BIGINT</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="k">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">codigo_sessao</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mf">30</span><span class="p">)</span><span class="w">  </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">sessao</span><span class="w"> </span><span class="p">(</span><span class="n">codigo</span><span class="p">),</span>
+<span class="w">    </span><span class="n">t_s</span><span class="w">           </span><span class="nb">INTEGER</span><span class="w">      </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">      </span><span class="c1">-- segundos desde que a placa ligou</span>
+<span class="w">    </span><span class="n">data_hora</span><span class="w">     </span><span class="nb">TIMESTAMP</span><span class="w">    </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">      </span><span class="c1">-- criada pelo ETL: inicio + t_s</span>
+<span class="w">    </span><span class="n">temp_c</span><span class="w">        </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mf">4</span><span class="p">,</span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">umid_pct</span><span class="w">      </span><span class="nb">NUMERIC</span><span class="p">(</span><span class="mf">4</span><span class="p">,</span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">luz_pct</span><span class="w">       </span><span class="nb">INTEGER</span><span class="w">      </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ventilador</span><span class="w">    </span><span class="nb">BOOLEAN</span><span class="w">      </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">alerta</span><span class="w">        </span><span class="nb">BOOLEAN</span><span class="w">      </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">ck_leitura_t_s</span><span class="w">      </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">t_s</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0</span><span class="p">),</span>
+<span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">ck_leitura_temp_c</span><span class="w">   </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">temp_c</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="o">-</span><span class="mf">40</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="mf">80</span><span class="p">),</span>
+<span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">ck_leitura_umid_pct</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">umid_pct</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="mf">100</span><span class="p">),</span>
+<span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">ck_leitura_luz_pct</span><span class="w">  </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">luz_pct</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="mf">100</span><span class="p">),</span>
+<span class="w">    </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">uq_leitura_sessao_t_s</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="p">(</span><span class="n">codigo_sessao</span><span class="p">,</span><span class="w"> </span><span class="n">t_s</span><span class="p">)</span>
+<span class="p">);</span>
+
+<span class="c1">-- A série temporal é consultada pelo tempo: "de tal hora a tal hora".</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ix_leitura_data_hora</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">leitura</span><span class="w"> </span><span class="p">(</span><span class="n">data_hora</span><span class="p">);</span>
+</pre></div>
+<p>Cada linha tem um motivo, e quase todos você já conhece. A <strong>sessão</strong> virou tabela, porque o início é um fato da sessão, e não de cada leitura (é a 3FN do <a href="bd3.html">BD3</a>: o <code>inicio</code> depende só da sessão). A chave primária é a do projeto, <strong><code>GENERATED ALWAYS AS IDENTITY</code></strong> (<a href="bd4.html">BD4</a>), mas com <strong><code>BIGINT</code></strong>, o inteiro de 8 bytes: o <code>INTEGER</code> acaba em 2,1 bilhões, e 50 estações chegam lá em menos de sete anos. A chave “natural” da leitura, o par (sessão, <code>t_s</code>) da Lista 8 do <a href="bd4.html">BD4</a>, continua valendo como <strong><code>UNIQUE</code></strong>: é ela que recusa a mesma leitura duas vezes. Os <code>CHECK</code> são os do <a href="bd5.html">BD5</a>, agora com o <code>NOT NULL</code> em tudo. E a novidade, o <strong>índice</strong> na <code>data_hora</code> (o índice do <a href="bd1.html">BD1</a>, aquele do fim do livro): quase toda pergunta de série temporal começa com “de tal hora a tal hora”.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">série temporal, e o dado guardado de propósito duas vezes</span></div>
+<p>Uma <strong>série temporal</strong> (<em>time series</em>) é uma sequência de medidas da mesma coisa, cada uma com o seu instante: a temperatura do Lab 2 a cada 5 segundos, o preço do dólar a cada minuto, os batimentos do relógio esportivo. Ela tem um jeito próprio: o dado <strong>só chega, em ordem</strong>, e quase nunca muda depois de gravado (ninguém “corrige” a temperatura das 13h40 de ontem); a pergunta é sempre <strong>por intervalo de tempo</strong> (“a última hora”, “por dia”); e o dado antigo perde valor (a leitura de 5 em 5 segundos de dois anos atrás pode virar uma média por hora, e o resto ser apagado). Repare também que a <code>data_hora</code> <strong>não é necessária</strong>: dá para calcular com um <code>JOIN</code> na <code>sessao</code> (<code>s.inicio + l.t_s * INTERVAL '1 second'</code>). Pela 3FN, ela é redundante. O projeto guarda assim mesmo, <strong>de propósito</strong>, porque é por ela que todas as consultas filtram e agrupam, e uma coluna calculada em cada consulta não pode usar o índice. Isso tem nome, <strong>desnormalizar</strong>, e é uma decisão de técnico, escrita e justificada (como a cópia do nome do técnico no documento do <a href="bd10.html">BD10</a>), e não um descuido.</p>
+</div>
+<p>A tabela está vazia. A carga é a parte <strong>L</strong> do ETL, com o <code>psycopg</code> do <a href="bd7.html">BD7</a>. O jeito que você já conhece é um <code>INSERT</code> com os <code>%s</code> (nunca a leitura colada no texto do SQL: lembra da injeção do <a href="bd7.html">BD7</a>?), repetido para cada leitura com o <strong><code>executemany</code></strong> (executar muitos), que manda a lista inteira de uma vez:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">cursor</span><span class="o">.</span><span class="n">executemany</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"INSERT INTO leitura (</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">COLUNAS_PG</span><span class="p">)</span><span class="si">}</span><span class="s2">) "</span>
+    <span class="s2">"VALUES (</span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">) "</span>
+    <span class="s2">"ON CONFLICT (codigo_sessao, t_s) DO NOTHING"</span><span class="p">,</span> <span class="n">linhas</span><span class="p">)</span>
+</pre></div>
+<p>O <strong><code>ON CONFLICT … DO NOTHING</code></strong> (em caso de conflito, não faça nada) é o que deixa rodar o ETL de novo sem medo: a leitura que já está no banco bate no <code>UNIQUE</code> e é <strong>pulada</strong>, sem erro. Antes, o <code>carregar_postgres</code> grava as sessões do mesmo jeito (a FK exige a sessão antes da leitura) e, no fim, conta quantas linhas a tabela ganhou. Rode só para o Postgres, criando as tabelas (<code>--criar</code>, que roda o mesmo <code>11_criar_estacao.sql</code>), e depois de novo:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">$ python etl_leituras.py --destino postgres --criar
+Extraí 4284 linhas de leituras.csv
+Transformei: 4284 boas, 0 rejeitadas
+Primeira: 2026-12-07-lab2 t_s=0 -&gt; data_hora 2026-12-07 07:30:00
+PostgreSQL: 4284 leituras novas (executemany, 0.12 s)
+
+$ python etl_leituras.py --destino postgres
+…
+PostgreSQL: 0 leituras novas (executemany, 0.17 s)
+</pre></div>
+<p><strong>Zero novas</strong> na segunda vez: o ETL é <strong>idempotente</strong> (rodar uma ou dez vezes dá o mesmo banco), a mesma propriedade do <code>etl_chamados.py</code>, por outro caminho (lá, ele apagava e recriava tudo). Os tempos são do computador onde o livro foi testado, com o banco na mesma máquina; no Neon, cada viagem pela internet pesa, e o seu número vai ser maior. Agora, o segundo jeito. O <strong><code>COPY</code></strong> é o comando do PostgreSQL para <strong>carga em massa</strong>: em vez de um <code>INSERT</code> por linha, o programa abre um “cano” e despeja as linhas direto na tabela. É o mesmo comando que o <code>pg_dump</code> do <a href="bd9.html">BD9</a> usa no backup (<code>COPY public.chamado (…) FROM stdin;</code>). No <code>psycopg</code>, ele se escreve assim:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">with</span> <span class="n">cursor</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="sa">f</span><span class="s2">"COPY leitura (</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">COLUNAS_PG</span><span class="p">)</span><span class="si">}</span><span class="s2">) FROM STDIN"</span><span class="p">)</span> <span class="k">as</span> <span class="n">copia</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">linha</span> <span class="ow">in</span> <span class="n">linhas</span><span class="p">:</span>
+        <span class="n">copia</span><span class="o">.</span><span class="n">write_row</span><span class="p">(</span><span class="n">linha</span><span class="p">)</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">$ python etl_leituras.py --destino postgres --criar --jeito copy
+…
+PostgreSQL: 4284 leituras novas (copy, 0.06 s)
+
+$ python etl_leituras.py --destino postgres --jeito copy
+…
+O COPY parou: Key (codigo_sessao, t_s)=(2026-12-07-lab2, 0) already exists.
+Nada foi gravado (tudo ou nada). Para somar leituras novas, use --jeito executemany.
+</pre></div>
+<p>Metade do tempo, e a diferença cresce com o tamanho: com as 517.800 leituras de um mês inteiro (o teste do Passo 6), o <code>executemany</code> levou 14,1 s e o <code>COPY</code>, 3,9 s. Mas o <code>COPY</code> <strong>não tem <code>ON CONFLICT</code></strong>: uma única leitura repetida derruba a carga inteira, e nada é gravado (é a transação do <a href="bd6.html">BD6</a>, tudo ou nada). A mensagem é a do banco (<code>Key … already exists</code>), que o ETL pegou com um <code>except</code> e explicou. A regra prática: <strong><code>COPY</code> para a carga grande e limpa</strong> (o primeiro mês, um backup), <strong><code>INSERT … ON CONFLICT</code> para a carga do dia a dia</strong>, que pode repetir. Por fim, a sessão que veio da serial:</p>
+<div class="code plain"><pre tabindex="0">$ python etl_leituras.py --json dados/monitor_2026-12-18-lab2.txt --sessao 2026-12-18-lab2 --destino postgres
+…
+PostgreSQL: 357 leituras novas (executemany, 0.01 s)
+</pre></div>
+<p>Confira no DBeaver: <code>SELECT count(*) FROM leitura;</code> dá <strong>4641</strong> (4.284 + 357). A leitura do começo do capítulo, a das 13h40:</p>
+<div class="code plain"><pre tabindex="0"> id_leitura |  codigo_sessao  | t_s  |      data_hora      | temp_c | umid_pct | luz_pct | ventilador | alerta 
+------------+-----------------+------+---------------------+--------+----------+---------+------------+--------
+       1071 | 2026-12-08-lab2 | 1800 | 2026-12-08 13:40:00 |   26.9 |     52.7 |      63 | f          | f
+</pre></div>
+<p>E as proteções continuam lá. Uma leitura de uma sessão que não está na <code>sessao</code>, e um <code>id_leitura</code> escrito à mão:</p>
+<div class="code plain"><pre tabindex="0">ERROR:  insert or update on table "leitura" violates foreign key constraint "leitura_codigo_sessao_fkey"
+DETAIL:  Key (codigo_sessao)=(2026-12-09-lab2) is not present in table "sessao".
+
+ERROR:  cannot insert a non-DEFAULT value into column "id_leitura"
+DETAIL:  Column "id_leitura" is an identity column defined as GENERATED ALWAYS.
+</pre></div>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o dado tratado também vira arquivo</span></div>
+<p>Com <code>--tratado dados/leituras_tratadas.csv</code>, o ETL grava as leituras boas, já com a <code>data_hora</code> e os tipos conferidos, num CSV com as colunas da tabela. Esse arquivo entra direto no banco pelo <strong><code>\copy</code></strong> do <code>psql</code> (a versão do <code>COPY</code> que lê um arquivo do seu computador) ou pelo <strong>Importar dados → CSV</strong> do DBeaver, o caminho dos slides da professora. O dado <strong>bruto</strong>, não: no teste, o <code>\copy</code> do <code>leituras.csv</code> original parou na primeira linha, com <code>invalid input syntax for type timestamp: "23.9"</code>, porque o bruto não tem a <code>data_hora</code> e as colunas não batem. O tratado é o contrato entre o T e o L.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Perguntas no tempo: date_trunc, médias, alertas e o primeiro painel</h3><p> O <code>date_trunc</code> do <a href="bd7.html">BD7</a> agrupava os chamados por mês. Na série temporal, ele é a ferramenta principal: corta a <code>data_hora</code> no começo da hora, do minuto ou do dia, e todas as leituras daquele pedaço caem no mesmo grupo. O arquivo <code>sql/11_consultas.sql</code> tem as consultas deste passo; rode uma por vez no DBeaver (<code>Ctrl+Enter</code>), com o <code>SET search_path TO estacao;</code> antes. A primeira confere a carga, sessão por sessão:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">codigo_sessao</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">leituras</span><span class="p">,</span>
+<span class="w">       </span><span class="n">min</span><span class="p">(</span><span class="n">data_hora</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">primeira</span><span class="p">,</span><span class="w"> </span><span class="n">max</span><span class="p">(</span><span class="n">data_hora</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ultima</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">leitura</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">codigo_sessao</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">codigo_sessao</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">  codigo_sessao  | leituras |      primeira       |       ultima        
+-----------------+----------+---------------------+---------------------
+ 2026-12-07-lab2 |      714 | 2026-12-07 07:30:00 | 2026-12-07 08:29:55
+ 2026-12-08-lab2 |      714 | 2026-12-08 13:10:00 | 2026-12-08 14:09:55
+ 2026-12-10-lab3 |      714 | 2026-12-10 09:00:00 | 2026-12-10 09:59:55
+ 2026-12-11-lab2 |      714 | 2026-12-11 14:00:00 | 2026-12-11 14:59:55
+ 2026-12-15-lab3 |      714 | 2026-12-15 07:45:00 | 2026-12-15 08:44:55
+ 2026-12-17-lab2 |      714 | 2026-12-17 13:30:00 | 2026-12-17 14:29:55
+ 2026-12-18-lab2 |      357 | 2026-12-18 13:20:00 | 2026-12-18 13:49:55
+</pre></div>
+<p>Sete sessões, e cada uma começa na hora do <code>sessoes.csv</code>: a <code>data_hora</code> funcionou. Agora, uma <strong>janela</strong> de tempo: as leituras de um minuto, o das 13h40 de 8/12. Repare no filtro: <strong>de</strong> 13h40 (com <code>&gt;=</code>) <strong>até antes</strong> de 13h41 (com <code>&lt;</code>), e não um <code>BETWEEN</code>, que incluiria a leitura das 13h41:00 em dois minutos seguidos (o mesmo cuidado do “primeiro dia do mês seguinte” do <a href="bd6.html">BD6</a>):</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">data_hora</span><span class="p">,</span><span class="w"> </span><span class="n">temp_c</span><span class="p">,</span><span class="w"> </span><span class="n">umid_pct</span><span class="p">,</span><span class="w"> </span><span class="n">ventilador</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">leitura</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">data_hora</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="s1">'2026-12-08 13:40'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">data_hora</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="s1">'2026-12-08 13:41'</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">data_hora</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">      data_hora      | temp_c | umid_pct | ventilador 
+---------------------+--------+----------+------------
+ 2026-12-08 13:40:00 |   26.9 |     52.7 | f
+ 2026-12-08 13:40:05 |   26.9 |     52.6 | f
+ 2026-12-08 13:40:10 |   26.9 |     52.6 | f
+ …
+ 2026-12-08 13:40:55 |   27.1 |     53.0 | f
+(12 rows)
+</pre></div>
+<p>Doze leituras, uma a cada 5 segundos. E o índice? Ponha um <strong><code>EXPLAIN</code></strong> (explicar) na frente da consulta, como no Vá além do <a href="bd5.html">BD5</a>: o banco mostra o <strong>plano</strong>, o caminho que ele vai usar, sem rodar a consulta:</p>
+<div class="code plain"><pre tabindex="0"> Bitmap Heap Scan on leitura  (cost=4.42..37.32 rows=14 width=20)
+   Recheck Cond: ((data_hora &gt;= '2026-12-08 13:40:00'::timestamp without time zone) AND (data_hora &lt; '2026-12-08 13:41:00'::timestamp without time zone))
+   -&gt;  Bitmap Index Scan on ix_leitura_data_hora  (cost=0.00..4.42 rows=14 width=0)
+         Index Cond: ((data_hora &gt;= '2026-12-08 13:40:00'::timestamp without time zone) AND (data_hora &lt; '2026-12-08 13:41:00'::timestamp without time zone))
+</pre></div>
+<p>Leia de baixo para cima: primeiro um <strong><code>Index Scan on ix_leitura_data_hora</code></strong> (o banco foi ao índice, achou onde estão as leituras daquele minuto) e depois o <strong><code>Heap Scan</code></strong> (buscou só aquelas linhas na tabela). Sem o índice, seria um <code>Seq Scan</code>: ler as 4.641 linhas para achar 12. Com 4.641, tanto faz; com 500 mil, é a diferença do Passo 6. A estimativa <code>rows=14</code> é o palpite do banco (ele estima antes de rodar); vieram 12. Agora, a pergunta do gancho do <a href="bd10.html">BD10</a>, <strong>a temperatura média por hora</strong>, e mais: a mínima, a máxima e quantos alertas. O <code>count(*) FILTER (WHERE alerta)</code> do <a href="bd7.html">BD7</a> conta só uma parte de cada grupo:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">date_trunc</span><span class="p">(</span><span class="s1">'hour'</span><span class="p">,</span><span class="w"> </span><span class="n">data_hora</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">hora</span><span class="p">,</span>
+<span class="w">       </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">leituras</span><span class="p">,</span>
+<span class="w">       </span><span class="n">round</span><span class="p">(</span><span class="n">avg</span><span class="p">(</span><span class="n">temp_c</span><span class="p">),</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">media</span><span class="p">,</span>
+<span class="w">       </span><span class="n">min</span><span class="p">(</span><span class="n">temp_c</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">minima</span><span class="p">,</span>
+<span class="w">       </span><span class="n">max</span><span class="p">(</span><span class="n">temp_c</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">maxima</span><span class="p">,</span>
+<span class="w">       </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FILTER</span><span class="w"> </span><span class="p">(</span><span class="k">WHERE</span><span class="w"> </span><span class="n">alerta</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">alertas</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">leitura</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">hora</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">hora</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">        hora         | leituras | media | minima | maxima | alertas 
+---------------------+----------+-------+--------+--------+---------
+ 2026-12-07 07:00:00 |      357 |  24.8 |   23.7 |   25.9 |       0
+ 2026-12-07 08:00:00 |      357 |  26.6 |   25.6 |   28.0 |       2
+ 2026-12-08 13:00:00 |      594 |  27.0 |   26.0 |   28.0 |      14
+ 2026-12-08 14:00:00 |      120 |  27.4 |   26.9 |   28.0 |       1
+ 2026-12-10 09:00:00 |      714 |  26.5 |   24.5 |   28.0 |       6
+ 2026-12-11 14:00:00 |      714 |  27.0 |   25.8 |   28.0 |     297
+ 2026-12-15 07:00:00 |      178 |  23.5 |   22.9 |   24.3 |       0
+ 2026-12-15 08:00:00 |      536 |  26.0 |   24.3 |   27.3 |       0
+ 2026-12-17 13:00:00 |      355 |  28.4 |   27.4 |   28.8 |     340
+ 2026-12-17 14:00:00 |      359 |  29.1 |   28.3 |   30.2 |     359
+ 2026-12-18 13:00:00 |      357 |  27.1 |   25.9 |   28.0 |       5
+</pre></div>
+<p>Onze horas, e não sete sessões: a sessão de 7/12 começou às 7h30 e cruzou as 8h, então ela se divide em duas horas de relógio (357 + 357). A hora das 13h de 8/12 tem 594 leituras (das 13h10 às 13h59) e a das 14h, só 120. A média de uma hora com 120 leituras vale tanto quanto a de uma com 714? Para o painel, sim; para comparar dias, cuidado (a Fixação volta nisso). E olhe o dia 17: a média passou de 29 °C, e <strong>todas</strong> as leituras das 14h tiveram alerta. O ventilador estava ligado e não deu conta. O próximo passo é o minuto. Quais foram os cinco minutos mais quentes da tarde de 8/12? O <code>HAVING</code> do <a href="bd7.html">BD7</a> filtra os grupos, e o <code>bool_or</code> (um “ou” do grupo inteiro) diz se o ventilador ligou em alguma leitura daquele minuto:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">date_trunc</span><span class="p">(</span><span class="s1">'minute'</span><span class="p">,</span><span class="w"> </span><span class="n">data_hora</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">minuto</span><span class="p">,</span>
+<span class="w">       </span><span class="n">round</span><span class="p">(</span><span class="n">avg</span><span class="p">(</span><span class="n">temp_c</span><span class="p">),</span><span class="w"> </span><span class="mf">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">media</span><span class="p">,</span>
+<span class="w">       </span><span class="n">bool_or</span><span class="p">(</span><span class="n">ventilador</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ventilador_ligou</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">leitura</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">codigo_sessao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2026-12-08-lab2'</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">minuto</span>
+<span class="k">HAVING</span><span class="w"> </span><span class="n">avg</span><span class="p">(</span><span class="n">temp_c</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">27.8</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">media</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">minuto</span>
+<span class="k">LIMIT</span><span class="w"> </span><span class="mf">5</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">       minuto        | media | ventilador_ligou 
+---------------------+-------+------------------
+ 2026-12-08 13:12:00 | 27.92 | t
+ 2026-12-08 13:13:00 | 27.90 | t
+ 2026-12-08 13:27:00 | 27.88 | t
+ 2026-12-08 13:28:00 | 27.83 | t
+ 2026-12-08 14:05:00 | 27.83 | t
+</pre></div>
+<p>Por fim, o resumo por sessão, com os <strong>motivos</strong> dos alertas. O alerta da estação é “28 °C ou mais <strong>ou</strong> umidade acima de 70 %”; contando cada condição separada, dá para saber qual disparou. E o <code>avg(ventilador::int)</code> é um truque útil: o <code>::int</code> (o <em>cast</em> do <a href="bd5.html">BD5</a>) transforma <code>true</code> em 1 e <code>false</code> em 0, e a média de zeros e uns é a <strong>fração</strong> do tempo com o ventilador ligado:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">codigo_sessao</span><span class="p">,</span>
+<span class="w">       </span><span class="n">round</span><span class="p">(</span><span class="n">avg</span><span class="p">(</span><span class="n">ventilador</span><span class="o">::</span><span class="nb">int</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">100</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">pct_ventilador</span><span class="p">,</span>
+<span class="w">       </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FILTER</span><span class="w"> </span><span class="p">(</span><span class="k">WHERE</span><span class="w"> </span><span class="n">alerta</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">alertas</span><span class="p">,</span>
+<span class="w">       </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FILTER</span><span class="w"> </span><span class="p">(</span><span class="k">WHERE</span><span class="w"> </span><span class="n">temp_c</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">28</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">por_calor</span><span class="p">,</span>
+<span class="w">       </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FILTER</span><span class="w"> </span><span class="p">(</span><span class="k">WHERE</span><span class="w"> </span><span class="n">umid_pct</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">70</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">por_umidade</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">leitura</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">codigo_sessao</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">codigo_sessao</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">  codigo_sessao  | pct_ventilador | alertas | por_calor | por_umidade 
+-----------------+----------------+---------+-----------+-------------
+ 2026-12-07-lab2 |              9 |       2 |         2 |           0
+ 2026-12-08-lab2 |             51 |      15 |        15 |           0
+ 2026-12-10-lab3 |             23 |       6 |         6 |           0
+ 2026-12-11-lab2 |             26 |     297 |         4 |         294
+ 2026-12-15-lab3 |              0 |       0 |         0 |           0
+ 2026-12-17-lab2 |             99 |     699 |       699 |           0
+ 2026-12-18-lab2 |             54 |       5 |         5 |           0
+</pre></div>
+<p>O dia 11 é diferente de todos: 297 alertas, e só 4 por calor. Os outros 294 foram por <strong>umidade</strong>. O que aconteceu às 14h20 de 11/12? Choveu (a luz caiu junto: confira <code>luz_pct</code> nesse horário). Repare que 4 + 294 = 298, e não 297: em uma leitura, as duas condições aconteceram juntas (calor <strong>e</strong> umidade), e o alerta conta uma vez só. Quem soma as colunas sem pensar erra o total.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">do bruto ao painel</span></div>
+<p>O dado passa por três estados, e cada um tem um público. O <strong>bruto</strong> (o <code>leituras.csv</code>, o texto da serial) é como chegou: serve para quem investiga um problema, e <strong>nunca é apagado</strong> (se o ETL tiver um erro, é dele que se refaz tudo). O <strong>tratado</strong> (a tabela <code>leitura</code>, o <code>leituras_tratadas.csv</code>) está conferido, no tipo certo e com a <code>data_hora</code>: serve para quem faz consultas. O <strong>painel</strong> é a resposta pronta, para quem decide e não vai escrever SQL: a coordenadora quer saber se o Lab 2 precisa de ar-condicionado, e não o que é <code>date_trunc</code>. Um painel bom responde <strong>uma</strong> pergunta, mostra o número e a unidade, diz de quando é o dado e destaca o que precisa de atenção.</p>
+</div>
+<p>O <code>painel.py</code> é o primeiro painel do projeto, feito com o que você já sabe: duas consultas, um <code>print</code> formatado e uma “barra” de texto (o caractere <code>█</code> repetido, proporcional ao valor). A segunda consulta usa uma função nova, o <strong><code>date_bin</code></strong> (“pôr em caixas”): é o <code>date_trunc</code> de <strong>qualquer</strong> tamanho, aqui faixas de 5 minutos contadas a partir do início da sessão:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">date_bin</span><span class="p">(</span><span class="s1">'5 minutes'</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="mf">.</span><span class="n">data_hora</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="mf">.</span><span class="n">inicio</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">faixa</span><span class="p">,</span>
+<span class="w">       </span><span class="n">round</span><span class="p">(</span><span class="n">avg</span><span class="p">(</span><span class="n">l</span><span class="mf">.</span><span class="n">temp_c</span><span class="p">),</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">media</span><span class="p">,</span>
+<span class="w">       </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FILTER</span><span class="w"> </span><span class="p">(</span><span class="k">WHERE</span><span class="w"> </span><span class="n">l</span><span class="mf">.</span><span class="n">alerta</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">alertas</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">leitura</span><span class="w"> </span><span class="n">l</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">sessao</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">s</span><span class="mf">.</span><span class="n">codigo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l</span><span class="mf">.</span><span class="n">codigo_sessao</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">l</span><span class="mf">.</span><span class="n">codigo_sessao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">%</span><span class="n">s</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">faixa</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">faixa</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">$ python painel.py
+Sessão           Local  Início  Leituras  Média  Mín   Máx   Vent.  Alertas
+2026-12-07-lab2  Lab 2  07:30       714   25.7  23.7  28.0     9%        2
+2026-12-08-lab2  Lab 2  13:10       714   27.1  26.0  28.0    51%       15
+2026-12-10-lab3  Lab 3  09:00       714   26.5  24.5  28.0    23%        6
+2026-12-11-lab2  Lab 2  14:00       714   27.0  25.8  28.0    26%      297
+2026-12-15-lab3  Lab 3  07:45       714   25.4  22.9  27.3     0%        0
+2026-12-17-lab2  Lab 2  13:30       714   28.7  27.4  30.2    99%      699
+2026-12-18-lab2  Lab 2  13:20       357   27.1  25.9  28.0    54%        5
+
+Temperatura média a cada 5 minutos · 2026-12-08-lab2 (cada █ = 0,25 °C acima de 22 °C)
+13:10  27.6  ██████████████████████  ⚠ 12 alerta(s)
+13:15  26.9  ████████████████████
+13:20  26.5  ██████████████████
+13:25  27.6  ██████████████████████  ⚠ 1 alerta(s)
+13:30  27.0  ████████████████████
+13:35  26.4  ██████████████████
+13:40  27.2  █████████████████████
+13:45  27.7  ███████████████████████  ⚠ 1 alerta(s)
+13:50  26.9  ████████████████████
+13:55  26.5  ██████████████████
+14:00  27.3  █████████████████████
+14:05  27.4  ██████████████████████  ⚠ 1 alerta(s)
+
+Resumo gravado em painel_sessoes.csv
+</pre></div>
+<p>As barras sobem e descem: é a <strong>histerese</strong> do <a href="el10.html">EL10</a> desenhada. A sala esquenta até 28 °C, o ventilador liga, a temperatura cai até 26 °C, ele desliga, e tudo recomeça (três ciclos completos na hora, e o quarto começa nos últimos minutos). Rode <code>python painel.py --sessao 2026-12-17-lab2</code> e compare: lá, as barras só sobem. O resumo vai também para o <code>painel_sessoes.csv</code>, que abre na planilha ou no DBeaver e pode ir para a coordenação por e-mail. (Um gráfico de verdade, com eixos, fica para o Vá além 2, com a biblioteca <code>matplotlib</code>.)</p>
+<figure id="figura-bd11-1"><a aria-label="Ampliar a figura BD11.1" class="ampliar" href="figuras/figBD111.webp"><img alt="O título é “O caminho do dado da estação · do bruto ao painel”. Da esquerda para a direita, cinco blocos ligados por setas. Primeiro, “Bruto”, em cinza: o ícone de uma placa ESP32 e dois arquivos, leituras.csv com a linha 2026-12-08-lab2,1800,26.9,52.7,63,0,0 e o texto da serial com {&quot;t_s&quot;:0,&quot;temp_c&quot;:27.6,…} e {&quot;erro&quot;:&quot;dht&quot;}; ao lado, o sessoes.csv com a linha 2026-12-08-lab2, 2026-12-08 13:10:00, Lab 2. Segundo, o bloco “ETL · etl_leituras.py”, em laranja, com três faixas empilhadas: E extrair (CSV e JSON viram a mesma lista de dicionários), T transformar (converter os tipos, validar as faixas, recusar a linha com o motivo, e a conta em destaque: data_hora = inicio + t_s, 13:10:00 + 1800 s = 13:40:00) e L carregar. Embaixo do bloco do ETL, uma caixa vermelha: “rejeitadas · com o motivo”, com 24,2 (vírgula no decimal), umidade 250, t_s repetido (a placa reiniciou). Terceiro, “Tratado”, com duas pilhas lado a lado: em azul, PostgreSQL, a tabela leitura com as colunas id_leitura, codigo_sessao, t_s, data_hora, temp_c e as etiquetas UNIQUE (codigo_sessao, t_s) e índice ix_leitura_data_hora; em verde, MongoDB, a coleção leituras com um documento pequeno e a coleção leituras_minuto com um balde (minuto 13:40, n 12, temp_min 26.9, temp_max 27.1, leituras [12]). Quarto, “Consultas”, com date_trunc('hour') e $dateTrunc lado a lado. Quinto, “Painel”, um retângulo com as barras de texto do painel.py (13:10 27.6, 13:15 26.9, 13:20 26.5…) e o selo “alerta”. No pé da figura, três legendas, uma para cada estado: bruto = como chegou, nunca se apaga; tratado = conferido, no tipo certo, com data_hora; painel = a resposta para quem decide.. O ETL leva as leituras do bruto (o CSV e o texto da serial) ao tratado (a tabela leitura e as coleções do MongoDB), criando a data_hora a partir do início da sessão; o painel responde a uma pergunta para quem decide." height="600" loading="lazy" src="figuras/figBD111.webp" width="1600"/></a><figcaption><b>Figura BD11.1</b> O ETL leva as leituras do bruto (o CSV e o texto da serial) ao tratado (a tabela leitura e as coleções do MongoDB), criando a data_hora a partir do início da sessão; o painel responde a uma pergunta para quem decide.</figcaption></figure>
+<h3 class="passo" id="passo-5"><span class="num">5</span> As leituras no MongoDB: um documento por leitura, um balde por minuto, e a coleção de série temporal</h3><p> A mesma leitura das 13h40, agora como documento. O jeito mais direto é o do Passo 2 do <a href="bd10.html">BD10</a>: <strong>um documento por leitura</strong>, com os mesmos campos da linha da tabela. A função <code>documento</code> do ETL só escolhe os campos, e põe junto o <code>local</code> da sessão (uma cópia, como o nome do técnico no documento do chamado: no MongoDB, o que se lê junto mora junto). A carga, no <code>carregar_mongo</code>, tem a mesma preocupação do Postgres, rodar de novo sem duplicar, e resolve do jeito do MongoDB, com um <strong>índice único</strong> (o do Passo 5 do <a href="bd10.html">BD10</a>) no par sessão e <code>t_s</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">banco</span><span class="o">.</span><span class="n">leituras</span><span class="o">.</span><span class="n">create_index</span><span class="p">([(</span><span class="s2">"codigo_sessao"</span><span class="p">,</span> <span class="n">ASCENDING</span><span class="p">),</span> <span class="p">(</span><span class="s2">"t_s"</span><span class="p">,</span> <span class="n">ASCENDING</span><span class="p">)],</span> <span class="n">unique</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">banco</span><span class="o">.</span><span class="n">leituras</span><span class="o">.</span><span class="n">create_index</span><span class="p">([(</span><span class="s2">"data_hora"</span><span class="p">,</span> <span class="n">ASCENDING</span><span class="p">)])</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">novas</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">banco</span><span class="o">.</span><span class="n">leituras</span><span class="o">.</span><span class="n">insert_many</span><span class="p">([</span><span class="n">documento</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">leituras</span><span class="p">],</span>
+                                           <span class="n">ordered</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">inserted_ids</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">BulkWriteError</span> <span class="k">as</span> <span class="n">erro</span><span class="p">:</span>
+    <span class="n">novas</span> <span class="o">=</span> <span class="n">erro</span><span class="o">.</span><span class="n">details</span><span class="p">[</span><span class="s2">"nInserted"</span><span class="p">]</span>
+</pre></div>
+<p>O <strong><code>ordered=False</code></strong> (sem ordem) diz ao MongoDB: grave todos os que puder e, no fim, me conte quais falharam. Com <code>ordered=True</code> (o padrão), ele pararia no primeiro repetido. O erro que volta, o <strong><code>BulkWriteError</code></strong> (erro na escrita em lote), traz no <code>details</code> quantos entraram (<code>nInserted</code>): é o <code>ON CONFLICT DO NOTHING</code> do MongoDB. Rode a carga só para o MongoDB, com <code>--criar</code> (apaga as coleções antes) e <code>--serie-temporal</code> (você vai entender esse no fim do passo), e depois a sessão da serial:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">$ python etl_leituras.py --destino mongo --criar --serie-temporal
+…
+MongoDB: 4284 leituras novas (0.09 s); 360 baldes de 1 minuto
+
+$ python etl_leituras.py --destino mongo
+…
+MongoDB: 0 leituras novas (0.16 s); 360 baldes de 1 minuto
+
+$ python etl_leituras.py --json dados/monitor_2026-12-18-lab2.txt --sessao 2026-12-18-lab2 --destino mongo --serie-temporal
+…
+MongoDB: 357 leituras novas (0.02 s); 390 baldes de 1 minuto
+</pre></div>
+<p>(Se o ETL não rodar no seu computador, importe pelo Compass o <code>dados/leituras.json</code> na coleção <code>leituras</code> e o <code>dados/leituras_minuto.json</code> na <code>leituras_minuto</code>, como no <a href="bd10.html">BD10</a>: são os mesmos documentos.) No shell do Compass, com o <code>use helpdesk</code>, o arquivo <code>mongosh/passo5.js</code> tem os comandos. Contar e olhar uma leitura:</p>
+<div class="code plain"><pre tabindex="0">db.leituras.countDocuments()
+db.leituras.findOne({ codigo_sessao: "2026-12-08-lab2", t_s: 1800 }, { _id: 0 })
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">4641
+{
+  codigo_sessao: '2026-12-08-lab2',
+  local: 'Lab 2',
+  t_s: 1800,
+  data_hora: ISODate('2026-12-08T13:40:00.000Z'),
+  temp_c: 26.9,
+  umid_pct: 52.7,
+  luz_pct: 63,
+  ventilador: false,
+  alerta: false
+}
+</pre></div>
+<p>É a mesma leitura do Postgres, com a <code>data_hora</code> como <strong><code>Date</code></strong> (o <code>Z</code> do UTC, como no <a href="bd10.html">BD10</a>: o ETL gravou a hora da escola como está, e os dois bancos dão as mesmas contas) e o ventilador como <code>false</code>. A janela de um minuto e a média por hora, com o <strong><code>$dateTrunc</code></strong> (truncar a data), que faz no MongoDB o que o <code>date_trunc</code> faz no Postgres. O <code>$cond</code> (condição) é o “se” do pipeline: soma 1 se o alerta é verdadeiro, 0 se não; é o <code>FILTER (WHERE alerta)</code> escrito de outro jeito:</p>
+<div class="code plain"><pre tabindex="0">db.leituras.countDocuments({ data_hora: { $gte: ISODate("2026-12-08T13:40:00Z"), $lt: ISODate("2026-12-08T13:41:00Z") } })
+</pre></div>
+<div class="code plain"><pre tabindex="0">12
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">db.leituras.aggregate([
+  { $group: {
+      _id: { $dateTrunc: { date: "$data_hora", unit: "hour" } },
+      leituras: { $sum: 1 },
+      media: { $avg: "$temp_c" },
+      minima: { $min: "$temp_c" },
+      maxima: { $max: "$temp_c" },
+      alertas: { $sum: { $cond: ["$alerta", 1, 0] } } } },
+  { $set: { media: { $round: ["$media", 1] } } },
+  { $sort: { _id: 1 } }
+])
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">[
+  {
+    _id: ISODate('2026-12-07T07:00:00.000Z'),
+    leituras: 357,
+    media: 24.8,
+    minima: 23.7,
+    maxima: 25.9,
+    alertas: 0
+  },
+  …
+  {
+    _id: ISODate('2026-12-17T14:00:00.000Z'),
+    leituras: 359,
+    media: 29.1,
+    minima: 28.3,
+    maxima: 30.2,
+    alertas: 359
+  },
+  …
+]
+</pre></div>
+<p>Os onze grupos, com <strong>os mesmos números</strong> da consulta do Passo 4 (confira três ou quatro no <code>saidas_mongosh.txt</code> da professora, ou rode os dois lado a lado). O <code>$set</code> (pôr) é um estágio que muda um campo e deixa o resto como está, diferente do <code>$project</code>, que só mantém o que você listar. E o índice da <code>data_hora</code> também funciona aqui: com <code>.explain("executionStats")</code> no fim do <code>find</code> da janela, o MongoDB responde que usou o <strong><code>IXSCAN</code></strong> (<em>index scan</em>, varredura do índice) no índice <code>data_hora_1</code> e examinou 12 documentos para devolver 12.</p>
+<p>Agora, o problema do documento por leitura, que a Fixação 7 do <a href="bd10.html">BD10</a> já tinha levantado: <strong>um documento para cada 5 segundos</strong> é muito documento. Cada um repete os nomes dos campos (<code>codigo_sessao</code>, <code>temp_c</code>, <code>umid_pct</code>…), tem o seu <code>_id</code> de 12 bytes e a sua entrada em cada índice. E o colega daquela Fixação propôs o outro extremo, <strong>uma sessão inteira num documento só</strong>, com todas as leituras numa lista: 720 por hora, 5.760 numa manhã de 8 horas, e a lista <strong>cresce sem limite</strong> enquanto a estação estiver ligada (cada leitura da lista ocupa cerca de 90 bytes; ligada direto, em pouco mais de 10 dias a sessão passa do limite de 16 MB de um documento, e o MongoDB recusa a gravação). O meio-termo tem nome no MongoDB: o <strong>padrão de balde</strong> (<em>bucket pattern</em>). Um documento por <strong>minuto</strong> de cada sessão, com as leituras daquele minuto numa lista (nunca mais que 12) e um <strong>resumo pronto</strong> em cima. É a coleção <code>leituras_minuto</code>, que o <code>baldes_por_minuto</code> do ETL monta:</p>
+<div class="code plain"><pre tabindex="0">db.leituras_minuto.countDocuments()
+db.leituras_minuto.findOne({ codigo_sessao: "2026-12-08-lab2", minuto: ISODate("2026-12-08T13:40:00Z") }, { _id: 0, leituras: { $slice: 2 } })
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">390
+{
+  codigo_sessao: '2026-12-08-lab2',
+  local: 'Lab 2',
+  minuto: ISODate('2026-12-08T13:40:00.000Z'),
+  n: 12,
+  temp_min: 26.9,
+  temp_max: 27.1,
+  temp_soma: 324,
+  alertas: 0,
+  leituras: [
+    {
+      t_s: 1800,
+      temp_c: 26.9,
+      umid_pct: 52.7,
+      luz_pct: 63,
+      ventilador: false,
+      alerta: false
+    },
+    {
+      t_s: 1805,
+      temp_c: 26.9,
+      umid_pct: 52.6,
+      luz_pct: 62,
+      ventilador: false,
+      alerta: false
+    }
+  ]
+}
+</pre></div>
+<p><strong>390 documentos em vez de 4.641</strong>, doze vezes menos. O <code>$slice: 2</code> na projeção mostra só as duas primeiras leituras da lista (as 12 encheriam a tela). E o resumo (<code>n</code>, <code>temp_min</code>, <code>temp_max</code>, <code>temp_soma</code>, <code>alertas</code>) já está calculado: para a média por hora, o MongoDB não precisa abrir as listas. Ele soma as somas e divide pela soma dos <code>n</code>. Por que guardar a <strong>soma</strong>, e não a média do minuto? Porque a média das médias só dá certo quando todos os minutos têm o mesmo número de leituras, e não têm (o minuto da lacuna tem 11):</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">db.leituras_minuto.aggregate([
+  { $group: {
+      _id: { $dateTrunc: { date: "$minuto", unit: "hour" } },
+      leituras: { $sum: "$n" },
+      soma: { $sum: "$temp_soma" },
+      minima: { $min: "$temp_min" },
+      maxima: { $max: "$temp_max" },
+      alertas: { $sum: "$alertas" } } },
+  { $project: { leituras: 1, media: { $round: [{ $divide: ["$soma", "$leituras"] }, 1] },
+                minima: 1, maxima: 1, alertas: 1 } },
+  { $sort: { _id: 1 } }
+])
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">[
+  {
+    _id: ISODate('2026-12-07T07:00:00.000Z'),
+    leituras: 357,
+    minima: 23.7,
+    maxima: 25.9,
+    alertas: 0,
+    media: 24.8
+  },
+  …
+]
+</pre></div>
+<p>Os mesmos onze grupos, com os mesmos números, a partir de 390 documentos.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">um documento por leitura ou um balde por minuto?</span></div>
+<p>Os dois guardam a mesma coisa; muda o que fica fácil. <strong>Um documento por leitura</strong> é o mais simples de gravar (a leitura chega, vira um <code>insertOne</code>), de consultar (o filtro é direto em <code>temp_c</code> e <code>data_hora</code>) e de conferir (índice único no par sessão e <code>t_s</code>); o custo é o tamanho e o número de documentos. <strong>Um balde por minuto</strong> (ou por hora) guarda muito menos documentos e já traz o resumo, ótimo para painel e relatório; o custo é a escrita (cada leitura nova <strong>altera</strong> o balde do minuto, com <code>$push</code> na lista e <code>$inc</code> no resumo), a consulta de uma leitura só (é preciso abrir a lista) e o cuidado de manter o resumo certo. Use o documento por leitura quando são poucas leituras, quando cada uma é consultada sozinha ou quando você está começando; use o balde quando o volume cresce e as perguntas são quase sempre por período. O limite de 16 MB nunca chega perto: 12 leituras por minuto, sempre.</p>
+</div>
+<p>Montar o balde à mão dá trabalho, e o MongoDB sabe disso. Desde a versão 5.0, ele tem um tipo especial de coleção, a <strong>coleção de série temporal</strong> (<em>time series collection</em>): você grava <strong>um documento por leitura</strong>, como na <code>leituras</code>, e ele mesmo junta as leituras em baldes por dentro, organizadas por tempo e por fonte. Ela se cria com três informações: o campo do tempo (<code>timeField</code>), o campo que diz <strong>de onde</strong> vem a leitura (<code>metaField</code>: aqui, a sessão e o local, que nunca mudam numa sessão) e a <strong>granularidade</strong> (<code>granularity</code>, o espaço típico entre duas leituras: <code>"seconds"</code>, <code>"minutes"</code> ou <code>"hours"</code>). Num rascunho:</p>
+<div class="code plain"><pre tabindex="0">db.createCollection("leituras_ts_teste", { timeseries: { timeField: "data_hora", metaField: "sessao", granularity: "seconds" } })
+db.leituras_ts_teste.insertOne({ data_hora: ISODate("2026-12-18T13:20:00Z"), sessao: { codigo: "2026-12-18-lab2", local: "Lab 2" }, temp_c: 27.6, umid_pct: 53.8, luz_pct: 64, ventilador: false, alerta: false })
+db.leituras_ts_teste.find({}, { _id: 0 })
+db.leituras_ts_teste.drop()
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">{ ok: 1 }
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b2a837061e20b2a538b3827')
+}
+[
+  {
+    data_hora: ISODate('2026-12-18T13:20:00.000Z'),
+    sessao: { codigo: '2026-12-18-lab2', local: 'Lab 2' },
+    luz_pct: 64,
+    umid_pct: 53.8,
+    temp_c: 27.6,
+    ventilador: false,
+    alerta: false
+  }
+]
+true
+</pre></div>
+<p>Olhe a ordem dos campos na volta: <code>luz_pct</code> antes de <code>umid_pct</code> e de <code>temp_c</code>, ao contrário do que você gravou. Ele não devolve o documento que você mandou: devolve um documento <strong>remontado</strong> a partir dos baldes, em que cada campo é guardado como uma coluna. A coleção de verdade, a <code>leituras_ts</code>, foi o <code>--serie-temporal</code> do ETL que criou e encheu; ela aceita o mesmo <code>aggregate</code> da <code>leituras</code>, sem mudar uma letra (no <code>mongosh/passo5.js</code>, com o <code>$match</code> da sessão de 17/12, dá 28,4 e 29,1 °C, os números do Passo 4). E ela tem regras próprias, que valem a pena conhecer <strong>antes</strong> de escolher:</p>
+<div class="code plain"><pre tabindex="0">db.leituras_ts.createIndex({ "sessao.codigo": 1, data_hora: 1 }, { unique: true })
+</pre></div>
+<div class="code plain"><pre tabindex="0">MongoServerError: Unique indexes are not supported on time-series collections
+</pre></div>
+<p><strong>Não aceita índice único.</strong> Então o truque do <code>ordered=False</code> não funciona: rodar o ETL duas vezes com <code>--serie-temporal</code> <strong>duplica</strong> as leituras, e quem cuida de não repetir é o programa. A documentação do MongoDB (manual atual, versão 9.0, consultado em 22/12/2026, nas páginas <em>Time Series</em>, <em>Time Series Collection Considerations</em> e <em>Time Series Collection Limitations</em>) lista também: não aceita a validação de esquema (o <code>$jsonSchema</code> do <a href="bd10.html">BD10</a>); a alteração de documentos tem limites (o manual atual só deixa filtrar e mudar pelo <code>metaField</code>); não se grava nela dentro de uma transação; e cada balde guarda no máximo 1.000 medidas ou 125 KB. O que ela ganha em troca é o que mais pesa numa série temporal: o <strong>tamanho</strong>. No teste do Passo 6, com um mês de leituras, ela ocupou <strong>25 vezes menos disco</strong> que a <code>leituras</code>. O Atlas Free roda o MongoDB 8.0, que já tem a coleção de série temporal; o livro foi testado no 8.3, num MongoDB local.</p>
+<figure id="figura-bd11-2"><a aria-label="Ampliar a figura BD11.2" class="ampliar" href="figuras/figBD112.webp"><img alt="O título é “Qual banco para cada caso · o problema escolhe o banco”. Seis cartões em duas linhas de três, cada um com um desenho pequeno do formato do dado, o nome do tipo, um banco de exemplo, a frase “use quando” e um exemplo do projeto. Relacional (azul, desenho de duas tabelas ligadas por uma seta de chave), PostgreSQL: use quando o dado não pode errar e tem muitas relações; exemplo: os chamados, técnicos e prazos do help desk. Documento (verde, desenho de um cartão com chaves e uma lista dentro), MongoDB: use quando cada registro tem campos diferentes e o que se lê junto mora junto; exemplo: o chamado com os andamentos, ou o catálogo de peças. Chave-valor (roxo, desenho de uma fila de etiquetas, cada uma com uma seta para uma caixa), Redis: use quando a busca é sempre por uma chave e a resposta precisa vir em milissegundos; exemplo: quem está logado, o resumo pronto da tela inicial por 5 minutos. Grafo (laranja, desenho de círculos ligados por setas com rótulos), Neo4j: use quando o que importa é quem liga em quem, em vários passos; exemplo: que equipamentos dependem do roteador da sala 105. Colunar ou wide-column (âmbar, desenho de colunas verticais separadas, espalhadas por três servidores), Cassandra: use quando são bilhões de linhas, escritas o tempo todo, espalhadas em muitos servidores; exemplo: as leituras de todas as fábricas de uma empresa. Séries temporais (vermelho-escuro, desenho de uma linha de tempo com pontos a cada 5 segundos agrupados em baldes), TimescaleDB, InfluxDB ou a coleção time series do MongoDB: use quando o dado chega em ordem, com hora, e a pergunta é por período; exemplo: as leituras da estação, a média por hora. Embaixo dos seis cartões, uma faixa com a pergunta-chave em cinco perguntas curtas: o dado pode errar? cada registro tem campos diferentes? a busca é sempre pela chave? o que importa é a ligação? é medida no tempo, em ordem? E a nota final: não é melhor nem pior; dá para misturar (o help desk no Postgres, a estação numa série temporal).. Os seis tipos de banco do capítulo, com o formato do dado, um exemplo de banco e o caso em que cada um resolve melhor; a escolha começa pela pergunta que o dado precisa responder." height="640" loading="lazy" src="figuras/figBD112.webp" width="1600"/></a><figcaption><b>Figura BD11.2</b> Os seis tipos de banco do capítulo, com o formato do dado, um exemplo de banco e o caso em que cada um resolve melhor; a escolha começa pela pergunta que o dado precisa responder.</figcaption></figure>
+<h3 class="passo" id="passo-6"><span class="num">6</span> A mesma pergunta nos dois bancos: tempo, tamanho e facilidade</h3><p> Hora de responder o gancho com números. O <code>comparar.py</code> faz três perguntas, cada uma em quatro versões (o Postgres e as três coleções do MongoDB), roda cada versão 7 vezes, mostra a <strong>mediana</strong> do tempo (o valor do meio, que não se deixa levar por uma vez lenta, como a média se deixaria) e <strong>confere que as respostas são iguais</strong>: medir a velocidade de uma resposta errada não serve para nada. As perguntas: (1) a temperatura média por hora, em toda a base; (2) os alertas por sessão; (3) a média por minuto numa janela de uma hora (13h às 14h de 8/12). Rode com as leituras do livro:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">$ python comparar.py
+4641 leituras · tempo mediano de 7 execuções, em milissegundos
+
+media_por_hora (11 linhas)
+  PostgreSQL  leitura               1.3 ms
+  MongoDB     leituras              2.3 ms  (igual)
+  MongoDB     leituras_minuto       0.9 ms  (igual)
+  MongoDB     leituras_ts           1.1 ms  (igual)
+
+alertas_por_sessao (6 linhas)
+  PostgreSQL  leitura               0.5 ms
+  MongoDB     leituras              2.0 ms  (igual)
+  MongoDB     leituras_minuto       0.8 ms  (igual)
+  MongoDB     leituras_ts           0.9 ms  (igual)
+
+uma_hora_por_minuto (50 linhas)
+  PostgreSQL  leitura               0.4 ms
+  MongoDB     leituras              1.2 ms  (igual)
+  MongoDB     leituras_minuto       0.9 ms  (igual)
+  MongoDB     leituras_ts           1.2 ms  (igual)
+
+Tamanho em disco (MB)        dados   índices  documentos/linhas
+  PostgreSQL  leitura            0.8      0.4       4641
+  MongoDB     leituras           0.2      0.2       4641
+  MongoDB     leituras_minuto    0.1      0.0        390
+  MongoDB     leituras_ts        0.0      0.0          7
+</pre></div>
+<p>(Se o tamanho do MongoDB sair 0.0, é porque você rodou logo depois da carga: ele só grava no disco a cada minuto, mais ou menos. Rode de novo daqui a pouco.) Primeira lição: com 4.641 leituras, <strong>todos empatam</strong>, perto de 1 milissegundo. E, no seu computador, os números vão ser bem maiores (dezenas ou centenas de milissegundos), porque o Neon e o Atlas estão do outro lado da internet, e o tempo da viagem engole o tempo da consulta. Com pouco dado, a velocidade do banco não decide nada. Para ver diferença, é preciso volume. O livro foi testado também com <strong>um mês inteiro</strong> de uma estação ligada direto (30 sessões de 24 horas, 517.800 leituras, gerado com <code>python gerar_leituras.py --grande</code>), nos dois bancos rodando no mesmo computador. Esse teste <strong>não é para você repetir no seu Atlas</strong>: as três coleções do mês passam de 100 MB de dados, o plano gratuito tem 512 MB no total, e a carga levaria muito tempo pela internet (a professora pode mostrar na aula). O resultado:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">517800 leituras · tempo mediano de 7 execuções, em milissegundos
+
+media_por_hora (720 linhas)
+  PostgreSQL  leitura             133.6 ms
+  MongoDB     leituras            112.9 ms  (igual)
+  MongoDB     leituras_minuto      16.7 ms  (igual)
+  MongoDB     leituras_ts          15.5 ms  (igual)
+
+alertas_por_sessao (30 linhas)
+  PostgreSQL  leitura              13.3 ms
+  MongoDB     leituras             92.9 ms  (igual)
+  MongoDB     leituras_minuto      14.6 ms  (igual)
+  MongoDB     leituras_ts           7.6 ms  (igual)
+
+uma_hora_por_minuto (60 linhas)
+  PostgreSQL  leitura               0.4 ms
+  MongoDB     leituras              1.0 ms  (igual)
+  MongoDB     leituras_minuto      13.2 ms  (igual)
+  MongoDB     leituras_ts           1.1 ms  (igual)
+
+Tamanho em disco (MB)        dados   índices  documentos/linhas
+  PostgreSQL  leitura           46.3     42.3     517800
+  MongoDB     leituras          15.3     15.3     517800
+  MongoDB     leituras_minuto   10.5      0.9      43200
+  MongoDB     leituras_ts        0.6      0.0        720
+</pre></div>
+<p>Leia com calma, pergunta por pergunta, porque <strong>não há um vencedor</strong>:</p>
+<ul>
+<li><strong>Média por hora, em tudo.</strong> O Postgres e a coleção <code>leituras</code> precisam ler as 517.800 linhas ou documentos e agrupar (o <code>EXPLAIN ANALYZE</code> mostra o Postgres <strong>ordenando</strong> meio milhão de linhas, em disco, para formar as 720 horas); levam mais de 100 ms. Os baldes e a série temporal leem <strong>resumos</strong> (43.200 baldes, ou 720 baldes internos) e levam um oitavo do tempo. Não é o MongoDB que é rápido: é o <strong>dado já resumido</strong>. O Postgres faz igual com uma tabela de resumo por minuto (o Vá além 1 testa: cerca de 10 ms).</li>
+<li><strong>Alertas por sessão.</strong> O Postgres ganha da coleção <code>leituras</code> por sete vezes: ele percorre linhas de formato fixo e conta muito depressa, enquanto o MongoDB precisa abrir cada documento para ler o <code>alerta</code>. A série temporal, que guarda cada campo como coluna, ganha de todos.</li>
+<li><strong>Uma hora, por minuto.</strong> Com o índice da <code>data_hora</code>, o Postgres, a <code>leituras</code> e a série temporal acham as 720 leituras da hora sem ler o resto: perto de 1 ms. E o balde, que devia ser o mais rápido, é o <strong>mais lento</strong> (13 ms). Por quê? O índice da <code>leituras_minuto</code> é no par (<code>codigo_sessao</code>, <code>minuto</code>), e a pergunta filtra só pelo <code>minuto</code>: o índice não serve, e o MongoDB lê os 43.200 baldes. Com um índice só no <code>minuto</code> (<code>db.leituras_minuto.createIndex({ minuto: 1 })</code>), cai para 1,5 ms. <strong>O índice certo vale mais que o banco certo.</strong></li>
+<li><strong>Tamanho.</strong> O Postgres guarda a tabela sem compressão (46 MB) e três índices (a PK, o <code>UNIQUE</code> com o texto da sessão e a <code>data_hora</code>: 42 MB, quase o tamanho da tabela). O MongoDB comprime os documentos ao gravar (15 MB). E a série temporal guarda o mês inteiro em <strong>0,6 MB</strong>: os valores de cada campo ficam juntos, em ordem de tempo, e números parecidos em sequência (26.9, 26.9, 27.0…) se comprimem muito bem. Para quem guarda anos de leituras, isso é o que mais pesa na conta.</li>
+</ul>
+<p>E a <strong>facilidade</strong>? Coloque lado a lado as duas versões da média por hora:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col"></th>
+<th scope="col">PostgreSQL</th>
+<th scope="col">MongoDB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A pergunta</td>
+<td><code>SELECT date_trunc('hour', data_hora) AS hora, round(avg(temp_c), 1) FROM leitura GROUP BY hora ORDER BY hora;</code></td>
+<td><code>db.leituras.aggregate([ { $group: { _id: { $dateTrunc: { date: "$data_hora", unit: "hour" } }, media: { $avg: "$temp_c" } } }, { $set: { media: { $round: ["$media", 1] } } }, { $sort: { _id: 1 } } ])</code></td>
+</tr>
+<tr>
+<td>Com o resumo por minuto</td>
+<td>uma tabela ou view de resumo (Vá além 1) e a mesma consulta</td>
+<td>outra coleção (o balde), e a média vira soma das somas ÷ soma dos <code>n</code></td>
+</tr>
+<tr>
+<td>Garantias na carga</td>
+<td>tipos, <code>CHECK</code>, <code>NOT NULL</code>, FK para a <code>sessao</code>, <code>UNIQUE</code></td>
+<td>índice único (menos na série temporal); o resto é o ETL que confere</td>
+</tr>
+<tr>
+<td>Juntar com o help desk</td>
+<td>um <code>JOIN</code> (o chamado do “Lab 2 quente demais” com as leituras da hora)</td>
+<td><code>$lookup</code>, ou o programa junta</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para quem já sabe SQL, o SQL é mais curto e mais fácil de ler. O que pesa a favor do MongoDB, aqui, é o <strong>dado de série temporal guardado do jeito certo</strong> (os baldes, a coleção de série temporal) e o espaço em disco. O que pesa a favor do PostgreSQL é tudo o que você aprendeu do <a href="bd4.html">BD4</a> ao <a href="bd9.html">BD9</a>: as regras dentro do banco, o <code>JOIN</code> com o resto do sistema e uma linguagem só. A resposta de técnico para o gancho do <a href="bd10.html">BD10</a> é: <strong>para a estação da escola, qualquer um dos dois dá conta, e o Postgres tem a vantagem de morar junto do help desk</strong>. Se fossem as 50 salas por cinco anos, valeria um banco feito para série temporal, que é o assunto do próximo passo.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">medir direito</span></div>
+<p>Três regras do <code>comparar.py</code> valem para qualquer comparação: (1) <strong>confira a resposta antes do tempo</strong> (o “igual” de cada linha); (2) rode <strong>várias vezes</strong> e use a <strong>mediana</strong>, porque a primeira execução costuma ser mais lenta (o banco ainda não tem o dado na memória) e uma execução pode pegar o computador ocupado; (3) diga <strong>em que condição</strong> mediu (quantas linhas, banco local ou na nuvem, que índices). Um número sem condição, como “o MongoDB é 8 vezes mais rápido”, não quer dizer nada: na mesma tabela acima, em outra pergunta, o Postgres foi 7 vezes mais rápido.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O banco certo para cada caso: chave-valor, grafo, colunar e séries temporais</h3><p> No <a href="bd1.html">BD1</a> você conheceu os quatro tipos de NoSQL pelo nome; no <a href="bd10.html">BD10</a> e neste capítulo, usou o de documento de verdade. Os outros três, mais os bancos de série temporal, você não vai instalar: o objetivo é saber <strong>o que cada um resolve</strong> e reconhecer o caso, para não usar uma chave de fenda como martelo. A pergunta é sempre a dos slides da professora: <strong>qual é o problema?</strong></p>
+<p><strong>Chave-valor (Redis).</strong> O banco mais simples que existe: um dicionário gigante, como o do <a href="lp10.html">LP10</a>, guardado na <strong>memória</strong> do servidor. Cada valor tem uma chave, e a única pergunta que ele responde bem é “qual o valor desta chave?”, em menos de um milissegundo:</p>
+<div class="code plain"><pre tabindex="0">SET sessao:8f3a "ana.lima"          (guarda: a sessão 8f3a é da Ana)
+GET sessao:8f3a                     (busca: "ana.lima")
+SET painel:inicio "{…resumo…}" EX 300   (guarda o resumo pronto por 300 s; depois, some sozinho)
+INCR leituras_hoje:lab2             (soma 1, sem ler antes)
+</pre></div>
+<p>Use quando a busca é <strong>sempre pela chave</strong> e a velocidade importa: quem está logado no app (a sessão de login), o <strong>cache</strong> (guardar pronto, por alguns minutos, o resultado de uma consulta cara, como o resumo da tela inicial do help desk, que 40 técnicos abrem o tempo todo), contadores ao vivo, filas. Não use para o que precisa de filtro (“os chamados abertos da sala 204”): ele não sabe procurar por valor. E, como mora na memória, ele é o <strong>lugar errado para o único lugar do dado</strong>: o Redis costuma ser uma cópia rápida de algo que mora num banco de verdade.</p>
+<p><strong>Grafo (Neo4j).</strong> O dado são <strong>nós</strong> (as coisas) e <strong>arestas</strong> (as ligações, com nome e direção). É o banco para quando a pergunta é sobre os <strong>caminhos</strong>: quem liga em quem, a quantos passos. No help desk, a rede do laboratório é um grafo: o roteador alimenta o switch da sala 105, que alimenta 30 computadores e uma impressora. A pergunta “se o roteador <code>PAT-0420</code> (o do chamado 4) cair, quem fica sem rede, contando o que está ligado no que está ligado nele?” no SQL vira uma consulta recursiva difícil de escrever (cada passo é mais um <code>JOIN</code>); na linguagem do Neo4j, a <strong>Cypher</strong>, ela é quase um desenho:</p>
+<div class="code plain"><pre tabindex="0">MATCH (s:Equipamento {patrimonio: "PAT-0420"})-[:ALIMENTA*1..5]-&gt;(afetado)
+RETURN afetado.patrimonio, afetado.tipo
+</pre></div>
+<p>O <code>-[:ALIMENTA*1..5]-&gt;</code> quer dizer “seguindo a ligação ALIMENTA, de 1 a 5 passos”. Use quando <strong>o que importa é a ligação</strong>: redes sociais (amigos de amigos), rotas e mapas, rede de fornecedores (quem fornece para quem fornece para nós), detecção de fraude (contas ligadas pelo mesmo telefone), dependências entre equipamentos. Não use para somar números de uma tabela grande: não é o forte dele.</p>
+<p><strong>Colunar / <em>wide-column</em> (Cassandra).</strong> O nome confunde, porque mistura duas ideias. Os bancos <strong>colunares</strong> de análise guardam cada <strong>coluna</strong> junta (todas as temperaturas em sequência, depois todas as umidades), o que deixa muito rápido somar uma coluna de bilhões de linhas, e comprime muito: foi o truque da série temporal no Passo 6. O <strong>Cassandra</strong>, o exemplo dos slides, é um banco <em>wide-column</em> (de “linhas largas”): os dados de cada chave ficam juntos, ordenados, e são <strong>espalhados por muitos servidores</strong>, de propósito. Se um servidor cai, os outros respondem, e para crescer é só pôr mais máquinas. É o banco do Big Data de verdade: as leituras de todas as fábricas de uma empresa, o histórico de mensagens de um aplicativo com milhões de usuários. O preço: sem <code>JOIN</code>, sem transação como a do <a href="bd6.html">BD6</a>, e o modelo é desenhado <strong>a partir das perguntas</strong> (uma tabela para cada pergunta, com o dado repetido sem dó). Para uma escola, é canhão para matar mosca.</p>
+<p><strong>Séries temporais (TimescaleDB, InfluxDB).</strong> São bancos feitos para o dado deste capítulo: medidas com hora, que chegam em ordem e são consultadas por período. Eles fazem sozinhos o que você fez à mão: os baldes por tempo (o TimescaleDB chama de <em>chunks</em>, pedaços), a compressão por coluna, os resumos que se atualizam sozinhos (a média por hora pronta) e a <strong>retenção</strong> (apagar o dado de 5 em 5 segundos com mais de um ano, e guardar só a média por hora). O <strong>TimescaleDB</strong> é uma <strong>extensão do PostgreSQL</strong>: a tabela continua sendo uma tabela, com SQL, <code>JOIN</code> e tudo o que você sabe, e ganha essas funções (uma delas, a <code>time_bucket</code>, é o <code>date_bin</code> do Passo 4). O <strong>InfluxDB</strong> é um banco separado, com a sua própria forma de escrever. E a coleção de série temporal do MongoDB, do Passo 5, é a mesma ideia dentro de um banco de documentos. Use quando o dado é <strong>medida no tempo</strong>, muito, por muito tempo: sensores, monitoramento de servidores, telemetria de carros e máquinas.</p>
+<p>A tabela de decisão, para consultar sempre que o problema aparecer (a <a href="bd11.html#figura-bd11-2">Figura BD11.2</a> é a mesma, em desenho):</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Se o problema é…</th>
+<th scope="col">Use</th>
+<th scope="col">Exemplo de banco</th>
+<th scope="col">No projeto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dado que não pode errar, com muitas relações</td>
+<td><strong>relacional</strong></td>
+<td>PostgreSQL, MySQL, SQL Server</td>
+<td>chamados, técnicos, prazos (<a href="bd4.html">BD4</a>–<a href="bd9.html">BD9</a>)</td>
+</tr>
+<tr>
+<td>cada registro com campos diferentes; o que se lê junto mora junto</td>
+<td><strong>documento</strong></td>
+<td>MongoDB (ou JSONB no Postgres)</td>
+<td>o chamado com os andamentos (<a href="bd10.html">BD10</a>)</td>
+</tr>
+<tr>
+<td>buscar uma chave muito rápido; guardar pronto por pouco tempo</td>
+<td><strong>chave-valor</strong></td>
+<td>Redis</td>
+<td>quem está logado; o resumo da tela inicial</td>
+</tr>
+<tr>
+<td>o que importa é quem liga em quem, em vários passos</td>
+<td><strong>grafo</strong></td>
+<td>Neo4j</td>
+<td>que equipamentos dependem do switch</td>
+</tr>
+<tr>
+<td>bilhões de linhas, escritas o tempo todo, em muitos servidores</td>
+<td><strong>colunar / wide-column</strong></td>
+<td>Cassandra (<em>wide-column</em>); bancos colunares de análise</td>
+<td>as leituras de todas as fábricas</td>
+</tr>
+<tr>
+<td>medida com hora, em ordem, consultada por período</td>
+<td><strong>séries temporais</strong></td>
+<td>TimescaleDB, InfluxDB, coleção time series do MongoDB</td>
+<td>a estação (este capítulo)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">não é um banco só, e não é moda</span></div>
+<p>Um sistema de verdade quase sempre usa <strong>mais de um</strong> banco, cada um no que faz melhor; isso tem nome, <strong>persistência poliglota</strong> (<em>polyglot persistence</em>). O help desk de uma empresa grande poderia ter os chamados no PostgreSQL (a fonte da verdade), o resumo da tela inicial no Redis (cópia que vence em 5 minutos), o texto dos chamados num índice de busca e as leituras dos sensores numa série temporal. Cada banco a mais é mais uma coisa para instalar, proteger, fazer backup e ensinar à equipe, então ele precisa <strong>pagar a conta</strong>. A frase dos slides da professora resume: “moderno não é motivo: o problema é”. E dado que não pode errar, como dinheiro, nota e folha de pagamento, fica no relacional.</p>
+</div>
+<p>E a <strong>LGPD</strong>, que o <a href="bd8.html">BD8</a> trouxe para o help desk? A estação <strong>não tem dado pessoal</strong>: ela mede a temperatura, a umidade e a luz da sala, e não quem está nela. O <code>sessoes.csv</code> do livro guarda o código, a hora e o local, e mais nada. Por isso, neste capítulo, nada de view que esconde coluna nem perfil de acesso. Mas basta uma decisão para isso mudar: se alguém acrescentar ao <code>sessoes.csv</code> uma coluna “aluno responsável” (nome, matrícula), ou se a estação ganhar um sensor de presença ligado à carteirinha, o dado passa a dizer <strong>quem estava onde e quando</strong>, e aí valem as regras da LGPD (Lei 13.709/2018) do <a href="bd8.html">BD8</a>: a finalidade, a necessidade (guardar só o que precisa), quem pode ver. A boa prática é a mesma de sempre: o dado mais seguro é o que não foi coletado.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O ETL leu <code>24,2</code> como temperatura 24 e umidade 2, sem erro</td>
+<td>Vírgula decimal num CSV separado por vírgula: a linha ganhou uma coluna</td>
+<td>Conferir o número de colunas (o <code>None</code> do <code>DictReader</code>) e recusar a linha</td>
+</tr>
+<tr>
+<td><code>float("nan")</code> passou pela conversão</td>
+<td>O Python aceita o texto <code>nan</code> como número</td>
+<td><code>valor != valor</code> é verdadeiro só para o <code>nan</code>: recuse</td>
+</tr>
+<tr>
+<td>Duas leituras com a mesma <code>data_hora</code> na mesma sessão</td>
+<td>A placa reiniciou e o <code>t_s</code> voltou a 0</td>
+<td>Placa reiniciou, sessão nova: uma linha nova no <code>sessoes.csv</code></td>
+</tr>
+<tr>
+<td><code>sessão sem início no sessoes.csv</code></td>
+<td>A sessão não foi registrada, ou o código foi digitado diferente (<code>lab2</code> × <code>Lab2</code>)</td>
+<td>Acrescente a linha no <code>sessoes.csv</code> com o mesmo código, letra por letra</td>
+</tr>
+<tr>
+<td>A <code>data_hora</code> saiu com o dia certo e a hora errada</td>
+<td>O início da sessão foi anotado na hora em que alguém lembrou, e não na hora em que a placa ligou</td>
+<td>Anote o início <strong>ao ligar</strong>; na dúvida, corrija o <code>sessoes.csv</code> e rode o ETL com <code>--criar</code></td>
+</tr>
+<tr>
+<td><code>count(*)</code> deu o dobro</td>
+<td>O ETL (ou o import do DBeaver) rodou duas vezes sem proteção</td>
+<td><code>UNIQUE (codigo_sessao, t_s)</code> + <code>ON CONFLICT DO NOTHING</code>; no MongoDB, índice único</td>
+</tr>
+<tr>
+<td><code>duplicate key value violates unique constraint "uq_leitura_sessao_t_s"</code> no <code>COPY</code></td>
+<td>O <code>COPY</code> é tudo ou nada e não tem <code>ON CONFLICT</code></td>
+<td><code>COPY</code> só na primeira carga (com <code>--criar</code>); no dia a dia, <code>--jeito executemany</code></td>
+</tr>
+<tr>
+<td><code>invalid input syntax for type timestamp: "23.9"</code> no <code>\copy</code></td>
+<td>Importou o CSV <strong>bruto</strong>, que não tem a <code>data_hora</code>, numa tabela tratada</td>
+<td>Importe o <code>leituras_tratadas.csv</code>, ou passe pelo ETL</td>
+</tr>
+<tr>
+<td><code>violates foreign key constraint "leitura_codigo_sessao_fkey"</code></td>
+<td>A leitura chegou antes da sessão</td>
+<td>Grave a <code>sessao</code> primeiro (o <code>carregar_postgres</code> faz isso)</td>
+</tr>
+<tr>
+<td><code>cannot insert a non-DEFAULT value into column "id_leitura"</code></td>
+<td>O <code>GENERATED ALWAYS</code> não deixa escrever o id</td>
+<td>Não liste o <code>id_leitura</code> no <code>INSERT</code></td>
+</tr>
+<tr>
+<td>A média por hora tem mais grupos que o esperado</td>
+<td>Agrupou pela <code>data_hora</code> inteira (um grupo por leitura)</td>
+<td><code>GROUP BY date_trunc('hour', data_hora)</code></td>
+</tr>
+<tr>
+<td>A janela de um minuto trouxe 13 leituras</td>
+<td><code>BETWEEN '13:40' AND '13:41'</code> inclui a das 13:41:00</td>
+<td><code>&gt;= '13:40' AND &lt; '13:41'</code></td>
+</tr>
+<tr>
+<td><code>count(alerta)</code> deu o total de leituras</td>
+<td>O <code>count(coluna)</code> conta tudo o que não é vazio, e <code>false</code> não é vazio</td>
+<td><code>count(*) FILTER (WHERE alerta)</code> (no MongoDB, <code>$sum</code> com <code>$cond</code>)</td>
+</tr>
+<tr>
+<td>A média “mudou” quando filtrei os alertas</td>
+<td>O <code>WHERE alerta</code> tirou as leituras sem alerta <strong>antes</strong> da média</td>
+<td>Filtre a contagem com <code>FILTER</code>, e não a tabela com <code>WHERE</code></td>
+</tr>
+<tr>
+<td>O Postgres deu 27.5 e o MongoDB 27.4 para a mesma média</td>
+<td>Arredondamento do meio (27,45): o Postgres arredonda para cima; o <code>$round</code> e o <code>round</code> do Python, para o par</td>
+<td>Compare sem arredondar (ou com mais casas); arredonde só no painel</td>
+</tr>
+<tr>
+<td>Média das médias dos baldes diferente da média por hora</td>
+<td>Minutos com quantidades diferentes de leituras (a lacuna)</td>
+<td>Some as somas e divida pela soma dos <code>n</code></td>
+</tr>
+<tr>
+<td>O balde ficou mais lento que o documento por leitura</td>
+<td>O índice é (<code>codigo_sessao</code>, <code>minuto</code>) e o filtro usa só o <code>minuto</code></td>
+<td>Crie o índice que a pergunta usa: <code>{ minuto: 1 }</code></td>
+</tr>
+<tr>
+<td><code>Unique indexes are not supported on time-series collections</code></td>
+<td>A coleção de série temporal não aceita índice único</td>
+<td>Quem evita a duplicata é o ETL (ou use a coleção comum)</td>
+</tr>
+<tr>
+<td>A coleção <code>leituras_ts</code> ficou com o dobro</td>
+<td>Rodou o <code>--serie-temporal</code> duas vezes</td>
+<td><code>--criar</code> apaga e recarrega; sem índice único, não há proteção</td>
+</tr>
+<tr>
+<td><code>$dateTrunc</code> deu <code>Unrecognized expression</code></td>
+<td>MongoDB antigo (antes do 5.0)</td>
+<td>O Atlas Free roda o 8.0; confira a versão com <code>db.version()</code></td>
+</tr>
+<tr>
+<td>O <code>comparar.py</code> mostra centenas de milissegundos</td>
+<td>O Neon e o Atlas estão na internet: o tempo é quase todo de viagem</td>
+<td>Compare as versões entre si, na mesma rede, e diga a condição</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “escreva um script Python que leia um CSV de leituras de sensor com as colunas <code>sessao,t_s,temp_c,umid_pct,luz_pct,ventilador,alerta</code> e grave no PostgreSQL e no MongoDB, com a temperatura média por hora”, e cole <strong>só o cabeçalho</strong> e três linhas inventadas (nunca a string de conexão, nunca o <code>.env</code>). Antes de rodar, procure os vícios mais comuns. <strong>Na transformação:</strong> o <code>pandas.read_csv</code> direto na tabela, sem conferir nada (o <code>24,2</code> e o <code>nan</code> entram calados); <code>datetime.now()</code> no lugar do início da sessão (todas as leituras ficam com a hora em que o <strong>script</strong> rodou, e não com a da leitura); a <code>data_hora</code> como <strong>texto</strong> (<code>"2026-12-08 13:40"</code>), que ordena certo mas não deixa usar <code>date_trunc</code> nem <code>$dateTrunc</code>; <code>ventilador</code> como texto <code>"0"</code>/<code>"1"</code> (e aí <code>"0"</code> é verdadeiro em Python, porque é um texto não vazio). <strong>Na carga:</strong> o SQL montado com f-string e os valores colados (a injeção do <a href="bd7.html">BD7</a>); um <code>INSERT</code> e um <code>commit()</code> por linha (lento, e para pela metade se cair a rede); <code>SERIAL</code> e <code>AUTO_INCREMENT</code> no lugar do <code>IDENTITY</code> do projeto; tabela sem <code>UNIQUE</code>, e o ETL duplica tudo na segunda vez; no MongoDB, <code>insert_many</code> sem <code>ordered=False</code> e sem índice único. <strong>Nas consultas:</strong> <code>GROUP BY data_hora</code> sem truncar, <code>count(alerta)</code> para contar alertas, <code>BETWEEN</code> nas janelas, e o <code>$group</code> com <code>_id: "$data_hora"</code>. <strong>Nas recomendações:</strong> “use InfluxDB” ou “use Cassandra” para 4.641 linhas. Para cada sugestão de banco novo, pergunte: qual problema ele resolve <strong>aqui</strong>? Rode o que a IA gerar num esquema de rascunho (<code>CREATE SCHEMA rascunho_seunome;</code>) e num banco <code>rascunho</code> no MongoDB, e confira com os números que você já sabe: 4641 leituras, 11 horas, 701 alertas no dia 17.</p>
+<h2 id="no-celular">No celular</h2>
+<p>O ETL, o painel e o comparador precisam do Neon e do Atlas, e o computador do laboratório é o lugar deles. No celular, três coisas funcionam. A <strong>Tarefa 2 do Para casa</strong> roda inteira no <strong>Pydroid 3</strong>: é um mini-ETL só com a biblioteca padrão do Python (<code>json</code> e <code>datetime</code>), sem banco e sem internet, com os testes prontos (instale o <code>pytest</code> pelo menu <em>Pip</em>; não foi testado num celular). O <strong>SQL Editor do Neon</strong> abre no navegador do celular e roda as consultas do Passo 4 sobre o seu esquema <code>estacao</code> (a tela é pequena para tabelas largas: escolha poucas colunas). E o <strong>Mongo Playground</strong> (<a href="https://mongoplayground.net" rel="noopener">mongoplayground.net</a>) roda os <code>aggregate</code> do Passo 5 sobre dois ou três documentos que você cola (copie do <code>dados/leituras.json</code>; é um site de terceiros: nunca cole dado de pessoa real nem string de conexão). A pergunta “qual banco para cada caso” se faz no caderno.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extrair, transformar, carregar</td>
+<td>Extract, Transform, Load (ETL)</td>
+</tr>
+<tr>
+<td>Dado bruto, dado tratado</td>
+<td>Raw data, clean (processed) data</td>
+</tr>
+<tr>
+<td>Dicionário de dados</td>
+<td>Data dictionary</td>
+</tr>
+<tr>
+<td>Grandes dados</td>
+<td>Big Data</td>
+</tr>
+<tr>
+<td>Volume, velocidade, variedade, veracidade, valor</td>
+<td>Volume, velocity, variety, veracity, value</td>
+</tr>
+<tr>
+<td>Indústria 4.0; internet das coisas</td>
+<td>Industry 4.0; Internet of Things (IoT)</td>
+</tr>
+<tr>
+<td>Série temporal</td>
+<td>Time series</td>
+</tr>
+<tr>
+<td>Lacuna (na série)</td>
+<td>Gap</td>
+</tr>
+<tr>
+<td>Carga em massa</td>
+<td>Bulk load (<code>COPY</code>)</td>
+</tr>
+<tr>
+<td>Executar muitos</td>
+<td>executemany</td>
+</tr>
+<tr>
+<td>Em caso de conflito, não fazer nada</td>
+<td>ON CONFLICT DO NOTHING</td>
+</tr>
+<tr>
+<td>Idempotente</td>
+<td>Idempotent</td>
+</tr>
+<tr>
+<td>Desnormalizar</td>
+<td>Denormalize</td>
+</tr>
+<tr>
+<td>Plano de execução</td>
+<td>Query plan (<code>EXPLAIN</code>)</td>
+</tr>
+<tr>
+<td>Varredura do índice; varredura sequencial</td>
+<td>Index scan; sequential scan</td>
+</tr>
+<tr>
+<td>Truncar a data; pôr em caixas</td>
+<td>date_trunc / $dateTrunc; date_bin</td>
+</tr>
+<tr>
+<td>Padrão de balde</td>
+<td>Bucket pattern</td>
+</tr>
+<tr>
+<td>Coleção de série temporal</td>
+<td>Time series collection</td>
+</tr>
+<tr>
+<td>Granularidade</td>
+<td>Granularity</td>
+</tr>
+<tr>
+<td>Escrita em lote, sem ordem</td>
+<td>Bulk write, unordered (<code>ordered=False</code>)</td>
+</tr>
+<tr>
+<td>Mediana</td>
+<td>Median</td>
+</tr>
+<tr>
+<td>Chave-valor; cache; expirar</td>
+<td>Key-value; cache; expire (TTL)</td>
+</tr>
+<tr>
+<td>Grafo; nó; aresta</td>
+<td>Graph; node; edge (relationship)</td>
+</tr>
+<tr>
+<td>Banco colunar; de colunas largas</td>
+<td>Columnar database; wide-column store</td>
+</tr>
+<tr>
+<td>Retenção (de dados)</td>
+<td>Data retention</td>
+</tr>
+<tr>
+<td>Persistência poliglota</td>
+<td>Polyglot persistence</td>
+</tr>
+<tr>
+<td>Painel</td>
+<td>Dashboard</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) <strong>O ETL que guarda as rejeitadas.</strong> Hoje, o <code>etl_leituras.py</code> mostra as rejeitadas na tela e esquece. Escreva a função <code>gravar_rejeitadas(rejeitadas, caminho)</code>, que grava um CSV com as colunas <code>linha,motivo</code> (com o <code>csv.writer</code> do <a href="lp10.html">LP10</a>), e uma opção <code>--rejeitadas ARQUIVO</code> no <code>main</code> (o <code>argparse</code> já está lá: copie o jeito do <code>--tratado</code>). Escreva um teste pytest, <code>test_rejeitadas.py</code>, que roda o <code>transformar</code> sobre o <code>dados/leituras_com_erro.csv</code>, grava as rejeitadas num arquivo temporário (o <code>tmp_path</code> do pytest, que cria uma pasta que some sozinha) e confere que o arquivo tem <strong>10</strong> linhas de dados e que a linha 11 do CSV original aparece com o motivo da placa reiniciada. <em>Confira:</em> o teste passa, e <code>python etl_leituras.py --testar --csv dados/leituras_com_erro.csv --rejeitadas rejeitadas.csv</code> cria o arquivo. Por que esse arquivo <strong>não</strong> deve ir para o Git, se as leituras fossem de uma estação de verdade?</p>
+<p>(b) <strong>A arquitetura de dados do help desk e da estação.</strong> É a discussão da professora: qual seria a arquitetura de dados ideal para um sistema de chamados de verdade, numa escola com 50 salas e uma estação em cada uma? No README do <code>helpdesk-bd</code>, desenhe (pode ser em texto, com setas) e justifique: onde ficam os chamados, os usuários e os técnicos; onde ficam as leituras (as de 5 em 5 segundos e os resumos por hora); se haveria um cache, e de quê; quem é a <strong>fonte da verdade</strong> de cada dado; e por quanto tempo cada leitura fica guardada (a <strong>retenção</strong>: o dado de 5 em 5 segundos precisa ficar para sempre?). Use a tabela de decisão do Passo 7 e as contas do Passo 1. Para cada banco que você incluir, uma frase: que problema ele resolve <strong>aqui</strong>, que o PostgreSQL sozinho não resolveria? <em>Confira:</em> com um colega, troquem os READMEs; cada um tenta derrubar <strong>um</strong> banco da arquitetura do outro (“isso o Postgres faz com…”). Banco que sobrevive fica.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem. São três tipos de exercício, cada um com o seu conferidor, todos sobre as <strong>4.641 leituras do livro</strong>:</p>
+<ul>
+<li><strong>SQL</strong> (1 a 8 e 13): teste no DBeaver, com <code>SET search_path TO estacao;</code>, e escreva a resposta embaixo do marcador <code>-- exercício N</code> do <code>respostas_estacao.sql</code>. Confira com <code>python conferir_consultas.py respostas_estacao.sql --esperado esperado_estacao.json</code> (ou <code>--so 6</code>). É o conferidor do <a href="bd6.html">BD6</a>, sem mudança nenhuma: ele monta as tabelas e as leituras num esquema de rascunho, compara com uma assinatura e desfaz tudo no fim.</li>
+<li><strong>MongoDB</strong> (9 a 12): teste no <code>mongosh</code> e escreva a versão em Python no <code>respostas_estacao_mongo.py</code>, no lugar do <code>None</code>. Confira com <code>python conferir_mongo.py --respostas respostas_estacao_mongo.py --esperado esperado_estacao_mongo.json</code> (ou <code>--so 10</code>). É o conferidor do <a href="bd10.html">BD10</a>: ele carrega as coleções <code>leituras</code> e <code>leituras_minuto</code> do livro num banco de rascunho, embaralhadas, e apaga no fim.</li>
+<li><strong>Python</strong> (14 e 15): complete os arquivos da pasta <code>lista/</code> e rode <code>pytest lista</code>.</li>
+</ul>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>(SQL)</strong> Quantas leituras cada <strong>local</strong> tem: <code>local</code> e <code>leituras</code>, pelo local. O local está na tabela <code>sessao</code>. <em>Confira:</em> 2 linhas, que somam 4641. Se der erro de coluna <code>local</code>, faltou o <code>JOIN</code>.</li>
+<li><strong>(SQL)</strong> As 5 leituras mais quentes de toda a base: <code>data_hora</code>, <code>temp_c</code> e <code>codigo_sessao</code>, da mais quente para a menos quente; no empate, a mais antiga antes. <em>Confira:</em> todas do dia 17, a primeira com 30,2 °C. Sem o desempate, o conferidor diz que a ordem não é a pedida (são várias leituras de 30,2).</li>
+<li><strong>(SQL)</strong> Quantas leituras têm alerta <strong>e</strong> umidade acima de 70 %? <em>Confira:</em> um número só, que você já viu numa coluna do Passo 4.</li>
+<li><strong>(SQL)</strong> As leituras de 11/12/2026 das 14h20 até antes das 14h25: <code>data_hora</code>, <code>umid_pct</code> e <code>alerta</code>, pela <code>data_hora</code>. <em>Confira:</em> <strong>59</strong> linhas, e não 60. Por quê? (Ache a leitura que falta.) Se vierem 60 ou 61, releia o <code>BETWEEN</code> do Erro comum.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>(SQL)</strong> Por dia: <code>dia</code> (com <code>date_trunc</code>), <code>leituras</code>, <code>umidade</code> (a média, com 1 casa) e <code>alertas</code>, pelo dia. <em>Confira:</em> 7 linhas; o dia mais úmido é também o de mais alertas por umidade.</li>
+<li><strong>(SQL)</strong> Por sessão: <code>codigo_sessao</code> e <code>minutos_ligado</code>, os minutos de ventilador ligado (cada leitura vale 5 segundos), com 1 casa, do maior para o menor; no empate, pelo código. <em>Confira:</em> 7 linhas, a primeira passa de 58 minutos, e a última é 0. Se todos derem número inteiro, você dividiu inteiro por inteiro: use <code>60.0</code>.</li>
+<li><strong>(SQL)</strong> Na sessão <code>2026-12-11-lab2</code>, os minutos com umidade <strong>média</strong> acima de 70 %: <code>minuto</code> e <code>umidade</code> (1 casa), pelo minuto. <em>Confira:</em> 25 minutos seguidos (a chuva). Se vierem todos os 60 minutos, o filtro da média foi para o <code>WHERE</code>, e não para o <code>HAVING</code>.</li>
+<li><strong>(SQL)</strong> Por sessão que teve alerta: <code>codigo_sessao</code>, o primeiro e o último alerta (<code>min</code> e <code>max</code> da <code>data_hora</code>), pelo código. <em>Confira:</em> 6 linhas. Qual sessão ficou de fora, e por quê?</li>
+<li><strong>(MongoDB, contar)</strong> Na sessão <code>2026-12-11-lab2</code>, quantas leituras têm alerta com o ventilador <strong>desligado</strong>? <em>Confira:</em> pelo conferidor. Explique em uma frase como pode haver alerta com o ventilador desligado (olhe o exercício 3).</li>
+<li><strong>(MongoDB, buscar)</strong> As leituras da sessão <code>2026-12-17-lab2</code> das 14h29 em diante: <code>t_s</code> e <code>temp_c</code>, sem <code>_id</code>, por <code>t_s</code>. <em>Confira:</em> 12 documentos, todos com mais de 30 °C. Se vier vazio, confira a data com <code>datetime(2026, 12, 17, 14, 29)</code>.</li>
+<li><strong>(MongoDB, agregar)</strong> Por sessão: <code>_id</code> (o código), <code>umidade</code> (a média, com <code>$round</code> de 1 casa) e <code>maxima</code> (a maior temperatura), pelo código. <em>Confira:</em> 7 documentos; a umidade do dia 11 é a maior.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="12">
+<li><strong>(MongoDB, agregar, nos baldes)</strong> Na coleção <code>leituras_minuto</code>: por sessão que teve alerta, <code>_id</code> (o código), <code>minutos</code> (quantos baldes têm pelo menos 1 alerta) e <code>alertas</code> (o total), do maior total para o menor. <em>Confira:</em> 6 documentos; os totais são os mesmos da consulta 4.5 (699, 297…), e a sessão do dia 17 tem alerta nos 60 minutos.</li>
+<li><strong>(SQL)</strong> Quanto cada sala esquentou na primeira meia hora: por sessão, <code>inicio</code> (a temperatura média dos 10 primeiros minutos, <code>t_s</code> abaixo de 600), <code>meia_hora</code> (a média dos minutos 20 a 30, <code>t_s</code> de 1200 até antes de 1800) e <code>esquentou</code> (a diferença, <code>meia_hora - inicio</code>), as três com 1 casa, da que mais esquentou para a que menos; no empate, pelo código. Use dois <code>avg(…) FILTER (WHERE …)</code>. <em>Confira:</em> 7 linhas; a que mais esquentou foi a de uma manhã fria, e duas <strong>esfriaram</strong> (diferença negativa). Por quê, se a sala estava cada vez mais quente? (Lembre da histerese.)</li>
+<li><strong>(Python)</strong> No <code>lista/series.py</code>, complete três funções de série temporal, em Python puro: <code>lacunas(leituras)</code> (os pares de <code>t_s</code> com mais de 5 s entre leituras seguidas), <code>tempo_ligado(leituras)</code> (os trechos com o ventilador ligado, como pares de <code>t_s</code>) e <code>media_movel(valores, janela)</code> (a média de cada grupo de <code>janela</code> valores seguidos). As leituras podem chegar fora de ordem: ordene com o <code>sorted</code> e o <code>key</code> do <a href="lp12.html">LP12</a>. <em>Confira:</em> <code>pytest lista</code> passa os 11 testes do <code>test_series.py</code>, que usam exemplos pequenos e a sessão de 8/12 do <code>dados/leituras.csv</code> (6 lacunas, 4 trechos de ventilador).</li>
+<li><strong>(Qual banco?)</strong> No <code>lista/qual_banco.py</code>, escolha o tipo de banco para cada um dos 12 casos (os 5 da fábrica, dos slides da professora, e 7 novos do help desk e da estação), entre <code>"relacional"</code>, <code>"documento"</code>, <code>"chave-valor"</code>, <code>"grafo"</code>, <code>"colunar"</code> e <code>"series temporais"</code>. No README, uma frase de motivo para cada um, com a pergunta-chave da tabela de decisão. <em>Confira:</em> <code>pytest lista</code> passa os 12 testes do <code>test_qual_banco.py</code> (o teste só guarda uma “impressão digital” de cada resposta aceita; alguns casos aceitam dois tipos). O motivo é conferido na correção: <strong>o motivo vale mais que o nome do banco</strong>.</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes. Teste no esquema <code>estacao</code> (o <code>DROP</code> do fim desfaz) ou num esquema de rascunho.</p>
+<ol>
+<li><strong>O balde do PostgreSQL: a view materializada.</strong> No <a href="bd8.html">BD8</a>, a view era uma consulta guardada, que roda de novo toda vez. A <strong>view materializada</strong> guarda também o <strong>resultado</strong>, como uma tabela: <code>CREATE MATERIALIZED VIEW mv_leitura_minuto AS SELECT codigo_sessao, date_trunc('minute', data_hora) AS minuto, count(*) AS n, sum(temp_c) AS temp_soma, min(temp_c) AS temp_min, max(temp_c) AS temp_max, count(*) FILTER (WHERE alerta) AS alertas FROM leitura GROUP BY codigo_sessao, minuto;</code>. Ela fica com 390 linhas, como a <code>leituras_minuto</code>. Refaça a média por hora a partir dela (soma das somas ÷ soma dos <code>n</code>). Depois, insira uma leitura nova e conte as linhas da view: ela <strong>não</strong> mudou. Rode <code>REFRESH MATERIALIZED VIEW mv_leitura_minuto;</code> e conte de novo. No teste do mês inteiro, a média por hora caiu de cerca de 130 ms para cerca de 10 ms. Qual é o preço? Documentação: <a href="https://postgresql.org/docs/current/rules-materializedviews.html" rel="noopener">postgresql.org/docs/current/rules-materializedviews.html</a>.</li>
+<li><strong>O painel com gráfico: matplotlib.</strong> Instale a biblioteca de gráficos mais usada do Python (<code>pip install matplotlib</code>) e faça o gráfico da temperatura de uma sessão, com a hora no eixo horizontal, a temperatura no vertical, uma linha tracejada em 28 °C e outra em 26 °C e uma faixa colorida onde o ventilador estava ligado (<code>plt.plot</code>, <code>axhline</code>, <code>fill_between</code>, <code>savefig</code>). A histerese do <a href="el10.html">EL10</a> aparece desenhada: a temperatura bate em 28, cai até 26, sobe de novo. Compare a sessão de 8/12 com a de 17/12. Documentação: <a href="https://matplotlib.org/stable/tutorials/pyplot.html" rel="noopener">matplotlib.org/stable/tutorials/pyplot.html</a>.</li>
+<li><strong>Funções de janela: <code>LAG</code> e média móvel no SQL.</strong> O exercício 14 fez em Python o que o SQL também faz, com as <strong>funções de janela</strong> (<em>window functions</em>), que olham as linhas vizinhas sem juntar o grupo: <code>t_s - LAG(t_s) OVER (PARTITION BY codigo_sessao ORDER BY t_s)</code> é a distância para a leitura anterior <strong>da mesma sessão</strong> (o <code>LAG</code>, “atraso”, pega a linha de trás); <code>avg(temp_c) OVER (ORDER BY data_hora ROWS BETWEEN 11 PRECEDING AND CURRENT ROW)</code> é a média móvel de 1 minuto (a leitura e as 11 anteriores). Conte as lacunas de todas as sessões (dá 39: por quê não 42?) e compare a média móvel com a do exercício 14. Documentação: <a href="https://postgresql.org/docs/current/tutorial-window.html" rel="noopener">postgresql.org/docs/current/tutorial-window.html</a>.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>Sei dizer os 5 Vs, por que a estação da escola <strong>não</strong> é Big Data e o caminho sensor → rede → banco → painel da Indústria 4.0</li>
+<li>O <code>olhar_bruto.py</code> rodou e eu sei explicar as 6 leituras que faltam em cada sessão</li>
+<li>O <code>etl_leituras.py --testar</code> rodou nos três arquivos, e eu sei o motivo de cada uma das 10 rejeitadas do <code>leituras_com_erro.csv</code></li>
+<li>Sei de onde vem a <code>data_hora</code> (o <code>sessoes.csv</code> + o <code>t_s</code>) e o que fazer quando a placa reinicia</li>
+<li>As tabelas <code>sessao</code> e <code>leitura</code> estão no esquema <code>estacao</code>, com IDENTITY, FK, <code>CHECK</code>, <code>UNIQUE</code> e o índice na <code>data_hora</code>, e o <code>count(*)</code> dá 4641</li>
+<li>Rodei o ETL duas vezes e a segunda deu 0 leituras novas; sei quando usar <code>COPY</code> e quando usar <code>executemany</code> com <code>ON CONFLICT</code></li>
+<li>Faço série temporal no SQL: <code>date_trunc</code>, janela com <code>&gt;=</code> e <code>&lt;</code>, <code>count(*) FILTER</code>, <code>HAVING</code>, e leio o <code>EXPLAIN</code></li>
+<li>As coleções <code>leituras</code> (4641), <code>leituras_minuto</code> (390) e <code>leituras_ts</code> estão no meu banco do Atlas, e os números do <code>$dateTrunc</code> batem com os do Postgres</li>
+<li>Sei explicar documento por leitura × balde × coleção de série temporal, e quando usar cada um</li>
+<li>Rodei o <code>comparar.py</code> e sei dizer por que, com pouco dado, todos empatam</li>
+<li>Sei usar a tabela de decisão (relacional, documento, chave-valor, grafo, colunar, séries temporais) e explicar por que a estação não tem LGPD</li>
+<li>Os conferidores dão pelo menos 7 de 9 no SQL e 3 de 4 no MongoDB, e o <code>pytest lista</code> passa</li>
+<li>Commit da pasta, sem o <code>.env</code></li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Explique, com um exemplo da estação, cada um dos 5 Vs. Depois, responda: um sistema com 50 mil chamados por ano é Big Data? E 315 milhões de leituras por ano? Justifique com a definição.</li>
+<li>A sessão <code>2026-12-15-lab3</code> começou às 7h45 do dia 15. Qual a <code>data_hora</code> das leituras com <code>t_s</code> igual a 0, 900 e 3595? E se a placa tivesse reiniciado às 8h10 e o <code>t_s</code> voltado a 0, o que aconteceria com a <code>data_hora</code> das leituras seguintes, se ninguém registrasse uma sessão nova?</li>
+<li>Por que a tabela <code>leitura</code> guarda a <code>data_hora</code>, se dá para calcular com um <code>JOIN</code> na <code>sessao</code>? Use as palavras 3FN, desnormalizar e índice.</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="4">
+<li>Escreva no papel, em SQL e depois no MongoDB: (a) a média de umidade por hora da sessão de 11/12; (b) quantos alertas por calor (28 °C ou mais) houve em cada dia; (c) a leitura mais quente de cada sessão (dica: no SQL, comece pelo <code>max</code> por sessão).</li>
+<li>Encontre os três erros desta consulta, que deveria dar a média por hora e os alertas de cada hora, e reescreva: <code>SELECT data_hora, avg(temp_c), count(alerta) FROM leitura WHERE data_hora BETWEEN '2026-12-08 13:00' AND '2026-12-08 14:00' GROUP BY data_hora;</code>.</li>
+<li>A hora das 13h de 8/12 tem 594 leituras e a das 14h tem 120. Um colega calculou a média da sessão como (27,0 + 27,4) ÷ 2 = 27,2. O <code>painel.py</code> diz 27,1. Quem está certo, e por quê? Ligue com o <code>temp_soma</code> dos baldes.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Uma escola com 50 estações quer guardar as leituras por 5 anos. Faça as contas (linhas e espaço, com os números do Passo 1 e do Passo 6) e proponha uma <strong>política de retenção</strong>: o que fica com a leitura de 5 em 5 segundos, por quanto tempo, e o que vira média por hora. Que perguntas a escola <strong>deixa de poder fazer</strong> com essa política?</li>
+<li>“Vamos guardar as leituras no Redis, porque ele é o banco mais rápido que existe.” Concorde ou discorde, com o que o Passo 7 diz do chave-valor e com as perguntas que a estação precisa responder. Em que parte do sistema da estação o Redis seria uma boa ideia?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — A <code>data_hora</code> e o banco certo (no caderno).</strong> (a) A estação ficou ligada à noite, para medir o Lab 2 vazio: a sessão <code>2026-12-19-lab2</code> foi registrada no <code>sessoes.csv</code> com o início <code>2026-12-19 23:30:00</code>. Calcule a <code>data_hora</code> destas leituras: <code>t_s</code> 0, 5, 595, 1800, 3595 e 7200. Em qual delas o dia muda? O que daria errado num programa que somasse só as horas e os minutos, sem a data? (b) Para cada caso, escolha o tipo de banco e escreva o motivo em uma frase, com a pergunta-chave do Passo 7: o placar ao vivo de um campeonato de jogos da escola, atualizado a cada ponto; as matrículas, as turmas e as notas dos alunos; o mapa “quem segue quem” de uma rede social da escola, com a sugestão “amigos de amigos”; o batimento cardíaco de 200 atletas, a cada segundo, durante uma maratona; o cadastro de produtos de uma loja de informática, em que um processador tem “núcleos” e um monitor tem “polegadas”. (c) Escreva, à mão, a consulta SQL e o <code>aggregate</code> do MongoDB para: <strong>os alertas por hora da sessão de 17/12</strong>, só as horas com mais de 300 alertas.</p>
+<p><strong>Tarefa 2 — Um mini-ETL sem banco (no Pydroid 3 ou no computador).</strong> A pasta <code>casa/</code> tem o <code>monitor_casa.txt</code> (o texto da serial de uma sessão de 3 minutos, <code>2026-12-20-lab3</code>, que começou às 8h de 20/12), o <code>casa_estacao.py</code> com duas funções para completar e o <code>test_casa.py</code>. Complete o <code>ler(caminho, inicio)</code>, que devolve só as linhas que são leitura, cada uma com a chave nova <code>data_hora</code> (como texto, <code>"2026-12-20 08:00:05"</code>), e o <code>resumo_por_minuto(leituras)</code>, que devolve, para cada minuto, quantas leituras, a temperatura média com 1 casa e quantos alertas. Use só a biblioteca padrão (<code>json</code>, <code>datetime</code>, <code>timedelta</code>). Rode <code>pytest casa</code> (no computador) ou o <code>test_casa.py</code> (no Pydroid 3) até os 5 testes passarem. Mande no canal da turma o <code>casa_estacao.py</code> e um print dos testes.</p>
+<p><strong>Na correção, esteja pronto para:</strong> explicar por que o minuto <code>08:01</code> tem 11 leituras, e não 12; mudar o início da sessão para 13h59min30s e dizer, antes de rodar, em que leitura a hora vira 14h; e justificar, no papel, o banco de dois casos da Tarefa 1(b) que um colega escolheu diferente de você.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data_hora</code></td>
+<td>As seis contas da Tarefa 1(a) certas, com a virada do dia na leitura certa, e a função <code>ler</code> cria a <code>data_hora</code> certa para qualquer início</td>
+</tr>
+<tr>
+<td>Qual banco</td>
+<td>Os cinco casos da Tarefa 1(b) com o tipo e um motivo ligado à pergunta-chave (e não ao nome da moda)</td>
+</tr>
+<tr>
+<td>Consultas</td>
+<td>A Tarefa 1(c) com <code>date_trunc</code>/<code>$dateTrunc</code>, a contagem só dos alertas e o filtro depois do grupo (<code>HAVING</code>/<code>$match</code> depois do <code>$group</code>)</td>
+</tr>
+<tr>
+<td>Teste</td>
+<td>Os 5 testes passando, e explicou o minuto da lacuna e a mudança do início na hora</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-bd11-1"><strong>Questão SAEP BD11.1 — Fácil.</strong> O aplicativo do help desk mostra, no alto da tela, o nome do técnico que está logado. A cada clique, o sistema precisa conferir, em menos de um milissegundo, se o código de sessão guardado no navegador (por exemplo, <code>sessao:8f3a</code>) ainda vale e de qual técnico ele é. Cada código vale por 30 minutos e depois pode ser descartado. A busca é sempre pelo código, e nunca por outro campo. Qual tipo de banco de dados é o mais indicado para guardar esses códigos de sessão?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Um banco de grafo, porque cada sessão liga um técnico a um navegador.</li>
+<li><strong>B)</strong> Um banco chave-valor, porque a busca é sempre por uma chave, a resposta precisa ser imediata e o valor pode expirar sozinho.</li>
+<li><strong>C)</strong> Um banco colunar, porque ele é feito para responder rápido a grandes volumes de dados.</li>
+<li><strong>D)</strong> Um banco de séries temporais, porque cada sessão tem hora de início e de fim.</li>
+</ul>
+<p class="questao" id="questao-saep-bd11-2"><strong>Questão SAEP BD11.2 — Difícil.</strong> A tabela <code>leitura</code> da estação do laboratório tem, entre outras, as colunas <code>codigo_sessao</code>, <code>data_hora</code> (data e hora da leitura, uma a cada 5 segundos), <code>temp_c</code> (temperatura) e <code>alerta</code> (<code>BOOLEAN</code>: verdadeiro quando a leitura disparou o alerta). A coordenação pediu, para a sessão <code>2026-12-08-lab2</code>, que durou das 13h10 às 14h10, um relatório com <strong>uma linha por hora</strong>, a <strong>temperatura média de todas as leituras</strong> daquela hora e <strong>quantas leituras tiveram alerta</strong> naquela hora. Qual consulta atende ao pedido?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> <code>SELECT date_trunc('hour', data_hora) AS hora, round(avg(temp_c), 1), count(alerta) FROM leitura WHERE codigo_sessao = '2026-12-08-lab2' GROUP BY hora ORDER BY hora;</code></li>
+<li><strong>B)</strong> <code>SELECT data_hora, round(avg(temp_c), 1), count(*) FILTER (WHERE alerta) FROM leitura WHERE codigo_sessao = '2026-12-08-lab2' GROUP BY data_hora ORDER BY data_hora;</code></li>
+<li><strong>C)</strong> <code>SELECT date_trunc('hour', data_hora) AS hora, round(avg(temp_c), 1), count(*) FILTER (WHERE alerta) FROM leitura WHERE codigo_sessao = '2026-12-08-lab2' GROUP BY hora ORDER BY hora;</code></li>
+<li><strong>D)</strong> <code>SELECT date_trunc('hour', data_hora) AS hora, round(avg(temp_c), 1), count(*) FROM leitura WHERE codigo_sessao = '2026-12-08-lab2' AND alerta GROUP BY hora ORDER BY hora;</code></li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Documentação do PostgreSQL</strong> (<a href="https://postgresql.org/docs/current" rel="noopener">postgresql.org/docs/current</a>, em inglês; lida em 22/12/2026): <em>Date/Time Functions and Operators</em> (o <code>date_trunc</code> e o <code>date_bin</code>), <em>Aggregate Functions</em> (o <code>FILTER</code> e o <code>bool_or</code>), <em>INSERT</em> (a parte do <code>ON CONFLICT</code>), <em>COPY</em> (e o <code>\copy</code> do <em>psql</em>), <em>Using EXPLAIN</em> e <em>Indexes</em>. Do <strong>psycopg</strong>: <em>COPY from and to Python</em> (o <code>cursor.copy</code> e o <code>write_row</code>) e <em>executemany</em>.</li>
+<li><strong>Documentação do MongoDB</strong> (<a href="https://mongodb.com/docs" rel="noopener">mongodb.com/docs</a>, em inglês; lida em 22/12/2026, manual atual 9.0): <em>Time Series</em> (com <em>Create and Query a Time Series Collection</em>, <em>Time Series Collection Considerations</em> e <em>Time Series Collection Limitations</em>), o operador <em>$dateTrunc</em>, <em>Bulk Write Operations</em> (o <code>ordered</code>) e, em <em>Data Modeling</em>, o <em>Bucket Pattern</em>. Do <strong>PyMongo</strong>: <em>insert_many</em> e <em>BulkWriteError</em>.</li>
+<li><strong>Os outros tipos de banco, na documentação oficial de cada um</strong> (só para conhecer): Redis (<a href="https://redis.io/docs" rel="noopener">redis.io/docs</a>, os comandos <code>SET</code>, <code>GET</code>, <code>INCR</code> e a expiração), Neo4j (<a href="https://neo4j.com/docs" rel="noopener">neo4j.com/docs</a>, <em>Getting started</em> e a linguagem Cypher), Apache Cassandra (<a href="https://cassandra.apache.org/doc" rel="noopener">cassandra.apache.org/doc</a>, <em>Data modeling</em>), TimescaleDB (<a href="https://docs.timescale.com" rel="noopener">docs.timescale.com</a>, <em>hypertables</em> e <code>time_bucket</code>) e InfluxDB (<a href="https://docs.influxdata.com" rel="noopener">docs.influxdata.com</a>).</li>
+<li><strong>SENAI, <em>Tecnólogo: Banco de Dados</em>.</strong> As partes sobre bancos não relacionais e sobre grandes volumes de dados.</li>
+<li><strong>LGPD</strong> (Lei 13.709/2018, no site do Planalto): para quando a estação, ou qualquer sensor, passar a guardar quem estava onde.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> no Passo 7, a busca era sempre <strong>exata</strong>: a chave <code>sessao:8f3a</code>, o <code>codigo_sessao</code> igual a um texto, a temperatura maior que 28. Agora, pense no help desk. Chega o chamado “o projetor da sala 204 liga e desliga sozinho”. Já houve um parecido? No banco, há “Projetor do Lab 3 apagando depois de 10 minutos” e “Datashow reiniciando no meio da aula”. Nenhuma palavra igual, e qualquer técnico diz que são o mesmo problema. Um <code>WHERE descricao LIKE '%projetor%'</code> acha o primeiro e perde o segundo. Como um banco acharia o chamado <strong>parecido</strong>, e não o igual? E se você pedir a uma IA para escrever o SQL dessa busca, como vai saber se ele está certo? No capítulo <a href="bd12.html">BD12</a>, o último, os chamados ganham <strong>vetores</strong> (listas de números que representam o sentido do texto), o PostgreSQL ganha a extensão <code>pgvector</code>, e você confere, contra o banco, o SQL que a IA gerar.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">O banco certo para cada caso</span></div>
+<p>A prova cobra a escolha do banco para cada uso e as consultas por intervalo de tempo. Uma questão traz o código de sessão que vale 30 minutos e é sempre buscado pela chave, ou o relatório por hora em que é fácil contar as leituras no lugar dos alertas. Na Preparação para o SAEP, no fim do livro, este assunto aparece junto com a amostragem e as leituras da estação da Parte II.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="bd10.html"><span>Anterior</span><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a><a class="prox" href="bd12.html"><span>Próximo</span><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Muito dado, dado rápido: o bruto da estação e o Big Data</a></li><li class="n3"><a href="#passo-2">2. Extrair e transformar: conferir tudo e criar a data_hora</a></li><li class="n3"><a href="#passo-3">3. Carregar no PostgreSQL: a tabela certa, o executemany e o COPY</a></li><li class="n3"><a href="#passo-4">4. Perguntas no tempo: date_trunc, médias, alertas e o primeiro painel</a></li><li class="n3"><a href="#passo-5">5. As leituras no MongoDB: um documento por leitura, um balde por minuto, e a coleção de série temporal</a></li><li class="n3"><a href="#passo-6">6. A mesma pergunta nos dois bancos: tempo, tamanho e facilidade</a></li><li class="n3"><a href="#passo-7">7. O banco certo para cada caso: chave-valor, grafo, colunar e séries temporais</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html" aria-current="page"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

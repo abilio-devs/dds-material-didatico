@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP9 Listas e matrizes | Introdutório</title>
+<meta name="description" content="LP9, Listas e matrizes. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">LP9</p>
+<h1>Listas e matrizes</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Semanas</dt><dd>14 a 16</dd></div><div><dt>Habilidades</dt><dd>H61</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Criar uma lista e acessar pelo índice</a></li><li class="n3"><a href="#passo-2">2. Mudar, acrescentar e tirar</a></li><li class="n3"><a href="#passo-3">3. Percorrer a lista com for</a></li><li class="n3"><a href="#passo-4">4. Uma fila de verdade</a></li><li class="n3"><a href="#passo-5">5. Matrizes: listas dentro de listas</a></li><li class="n3"><a href="#passo-6">6. A fila com menu</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capLP09">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>Uma nova versão do <code>fila.py</code>, agora com menu: ela <strong>guarda</strong> cada chamado na memória, mostra a fila inteira, atende o chamado mais antigo e conta quantos chamados de cada prioridade estão esperando. Junto, o mapa do laboratório como uma matriz, com o estado de cada computador.</p></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>O <code>fila.py</code> do capítulo <a href="lp8.html">LP8</a> contava os chamados, mas esquecia cada um assim que o próximo chegava. Para guardar 30 chamados, você precisaria de 30 variáveis, e não dá para saber de antemão quantos vão chegar. A solução é uma variável que guarda <strong>vários valores em ordem</strong>: a lista. Ela é a estrutura de dados mais usada em Python, e a ponte para as tabelas do Banco de Dados, na Parte III deste livro.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Criar uma lista e acessar pelo índice</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">lista e índice</span></div>
+<p>Uma lista é uma sequência ordenada de valores, escrita entre colchetes e separada por vírgulas: <code>["rede", "projetor", "senha"]</code>. Cada valor ocupa uma posição, o <strong>índice</strong>, que começa em <strong>0</strong>. O primeiro item é o <code>[0]</code>, o segundo é o <code>[1]</code>. Índices negativos contam do fim: <code>[-1]</code> é o último item.</p>
+</div>
+<p>No modo interativo:</p>
+<div class="code repl"><div class="cbar"><span>Python interativo</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="pp">&gt;&gt;&gt;</span><span class="pin"> salas = ["204", "105", "Lab 1", "Lab 2"]</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> salas[0]</span>
+'204'
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> salas[2]</span>
+'Lab 1'
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> salas[-1]</span>
+'Lab 2'
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> len(salas)</span>
+4
+</pre></div>
+<figure id="figura-lp9-1"><a aria-label="Ampliar a figura LP9.1" class="ampliar" href="figuras/fig91.webp"><img alt='A lista salas com quatro caixas: "204", "105", "Lab 1" e "Lab 2". Em cima, os índices 0, 1, 2 e 3; embaixo, os índices negativos -4, -3, -2 e -1. Exemplos: salas[0] dá "204", salas[2] dá "Lab 1", salas[-1] dá "Lab 2", len(salas) dá 4. Na base, a fila: pop(0) tira do começo e append() põe no fim.. Cada item da lista tem um índice, que começa em 0. Numa fila, entra-se pelo fim e sai-se pelo começo.' height="720" loading="lazy" src="figuras/fig91.webp" width="1800"/></a><figcaption><b>Figura LP9.1</b> Cada item da lista tem um índice, que começa em 0. Numa fila, entra-se pelo fim e sai-se pelo começo.</figcaption></figure>
+<p>O <code>len()</code> dá o tamanho da lista. Como o índice começa em 0, o último índice é sempre <code>len(lista) - 1</code>. Tente <code>salas[4]</code>: o Python responde <code>IndexError: list index out of range</code>, porque não existe a quinta posição.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Mudar, acrescentar e tirar</h3><p> Uma lista pode mudar enquanto o programa roda. Estes são os métodos que você vai usar o tempo todo:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Código</th>
+<th scope="col">O que faz</th>
+<th scope="col">Exemplo com <code>fila = ["rede", "senha"]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fila.append(x)</code></td>
+<td>Acrescenta no fim</td>
+<td><code>fila.append("projetor")</code> → <code>["rede", "senha", "projetor"]</code></td>
+</tr>
+<tr>
+<td><code>fila.insert(i, x)</code></td>
+<td>Insere na posição <code>i</code></td>
+<td><code>fila.insert(0, "energia")</code> → <code>["energia", "rede", "senha"]</code></td>
+</tr>
+<tr>
+<td><code>fila.pop(0)</code></td>
+<td>Tira e devolve o primeiro</td>
+<td>Devolve <code>"rede"</code>; sobra <code>["senha"]</code></td>
+</tr>
+<tr>
+<td><code>fila.pop()</code></td>
+<td>Tira e devolve o último</td>
+<td>Devolve <code>"senha"</code>; sobra <code>["rede"]</code></td>
+</tr>
+<tr>
+<td><code>fila.remove(x)</code></td>
+<td>Tira a primeira ocorrência de <code>x</code></td>
+<td><code>fila.remove("senha")</code> → <code>["rede"]</code></td>
+</tr>
+<tr>
+<td><code>fila[1] = x</code></td>
+<td>Troca o item da posição 1</td>
+<td><code>fila[1] = "acesso"</code> → <code>["rede", "acesso"]</code></td>
+</tr>
+<tr>
+<td><code>x in fila</code></td>
+<td>Pergunta se <code>x</code> está na lista</td>
+<td><code>"rede" in fila</code> → <code>True</code></td>
+</tr>
+<tr>
+<td><code>fila.count(x)</code></td>
+<td>Conta quantas vezes <code>x</code> aparece</td>
+<td><code>fila.count("rede")</code> → <code>1</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Teste cada linha no modo interativo, sempre recriando a lista antes, e confira o resultado com a tabela.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Percorrer a lista com for</h3><p> No capítulo <a href="lp8.html">LP8</a>, o <code>for</code> passou pelos valores de <code>[2, 24, 120]</code>. Ele faz isso com qualquer lista:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">prioridades</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"alta"</span><span class="p">,</span> <span class="s2">"baixa"</span><span class="p">,</span> <span class="s2">"média"</span><span class="p">,</span> <span class="s2">"alta"</span><span class="p">,</span> <span class="s2">"baixa"</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">prioridade</span> <span class="ow">in</span> <span class="n">prioridades</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"- </span><span class="si">{</span><span class="n">prioridade</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Chamados de prioridade alta: </span><span class="si">{</span><span class="n">prioridades</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s1">'alta'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p>Quando você também precisa da <strong>posição</strong>, use o <code>enumerate()</code>. O <code>start=1</code> faz a contagem começar em 1, que é como as pessoas numeram:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">for</span> <span class="n">posicao</span><span class="p">,</span> <span class="n">prioridade</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">prioridades</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">posicao</span><span class="si">}</span><span class="s2">. </span><span class="si">{</span><span class="n">prioridade</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">nomes no plural</span></div>
+<p>Dê à lista um nome no plural e ao item do <code>for</code>, o singular: <code>for chamado in chamados:</code>, <code>for sala in salas:</code>. Quem lê entende na hora o que é a coleção e o que é um item dela.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Uma fila de verdade</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">fila</span></div>
+<p>Numa fila, quem chega primeiro é atendido primeiro. Em inglês, isso se chama FIFO (<em>first in, first out</em>). Com uma lista, o chamado novo entra no fim com <code>append()</code>, e o chamado atendido sai do começo com <code>pop(0)</code>. No capítulo <a href="lp13.html">LP13</a> você vai estudar filas e pilhas com mais detalhe.</p>
+</div>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">fila</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">fila</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"A rede da sala 204 caiu"</span><span class="p">)</span>
+<span class="n">fila</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Esqueci a senha do portal"</span><span class="p">)</span>
+<span class="n">fila</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Projetor da sala 105 não liga"</span><span class="p">)</span>
+
+<span class="n">proximo</span> <span class="o">=</span> <span class="n">fila</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Atendendo: </span><span class="si">{</span><span class="n">proximo</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ainda na fila: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p>Uma lista vazia, <code>[]</code>, é muito útil: é o ponto de partida de toda lista que vai sendo preenchida pelo programa. Mas atenção: <code>pop(0)</code> numa lista vazia dá <code>IndexError: pop from empty list</code>. Antes de tirar, pergunte se tem alguém na fila: <code>if len(fila) &gt; 0:</code>.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Matrizes: listas dentro de listas</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">matriz</span></div>
+<p>Uma matriz é uma lista em que cada item também é uma lista. Ela organiza os dados em <strong>linhas</strong> e <strong>colunas</strong>, como uma tabela ou uma planilha. Para pegar um valor, você usa dois índices: primeiro a linha, depois a coluna. <code>mapa[1][3]</code> é a linha 1, coluna 3.</p>
+</div>
+<p>O laboratório tem 3 fileiras com 4 computadores cada. O mapa do técnico é uma matriz:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">mapa</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"defeito"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"sem rede"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"defeito"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">],</span>
+<span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">mapa</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">3</span><span class="p">])</span>          <span class="c1"># sem rede</span>
+<span class="n">mapa</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"ok"</span>          <span class="c1"># o técnico consertou o computador</span>
+
+<span class="k">for</span> <span class="n">numero_fileira</span><span class="p">,</span> <span class="n">fileira</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">mapa</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Fileira </span><span class="si">{</span><span class="n">numero_fileira</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">fileira</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<figure id="figura-lp9-2"><a aria-label="Ampliar a figura LP9.2" class="ampliar" href="figuras/fig92.webp"><img alt="Grade de 3 linhas por 4 colunas com o estado dos computadores do laboratório, ok em verde e defeito ou sem rede em laranja. A célula da linha 1, coluna 3, com sem rede, está destacada: mapa[1][3] é primeiro a linha, depois a coluna.. O mapa do laboratório como matriz: o primeiro índice escolhe a linha, o segundo, a coluna." height="698" loading="lazy" src="figuras/fig92.webp" width="1800"/></a><figcaption><b>Figura LP9.2</b> O mapa do laboratório como matriz: o primeiro índice escolhe a linha, o segundo, a coluna.</figcaption></figure>
+<p>Para percorrer cada computador, um <code>for</code> dentro de outro: o de fora passa pelas linhas e o de dentro, pelas colunas.</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">problemas</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">fileira</span> <span class="ow">in</span> <span class="n">mapa</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">estado</span> <span class="ow">in</span> <span class="n">fileira</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">estado</span> <span class="o">!=</span> <span class="s2">"ok"</span><span class="p">:</span>
+            <span class="n">problemas</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Computadores com problema: </span><span class="si">{</span><span class="n">problemas</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p>Repare que uma matriz é igual a uma tabela de banco de dados: cada linha é um registro, cada coluna é um tipo de informação. É exatamente assim que os chamados vão ficar guardados na Parte III, só que num banco de dados de verdade.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> A fila com menu</h3><p> Agora cada chamado vira uma pequena lista, <code>[descrição, prioridade, prazo]</code>, e a fila é uma matriz: uma lista de chamados. Crie a nova versão do <code>fila.py</code>:</p>
+<div class="code py long"><div class="cbar"><span>fila.py</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1"># fila.py - fila de chamados em memória, com menu</span>
+<span class="c1"># Autor: seu nome - Data: dd/mm/aaaa</span>
+
+<span class="n">fila</span> <span class="o">=</span> <span class="p">[]</span>        <span class="c1"># cada chamado é uma lista: [descrição, prioridade, prazo]</span>
+<span class="n">atendidos</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== HELP DESK ==="</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"1 - Novo chamado"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"2 - Ver a fila"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"3 - Atender o próximo"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"4 - Resumo por prioridade"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"0 - Sair"</span><span class="p">)</span>
+    <span class="n">opcao</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Opção: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s2">"1"</span><span class="p">:</span>
+        <span class="n">descricao</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Descreva o problema: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="n">sala_inteira</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Afeta a sala inteira? (s/n) "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="k">while</span> <span class="n">sala_inteira</span> <span class="o">!=</span> <span class="s2">"s"</span> <span class="ow">and</span> <span class="n">sala_inteira</span> <span class="o">!=</span> <span class="s2">"n"</span><span class="p">:</span>
+            <span class="n">sala_inteira</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Responda só s ou n: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">sala_inteira</span> <span class="o">==</span> <span class="s2">"s"</span><span class="p">:</span>
+            <span class="n">prioridade</span> <span class="o">=</span> <span class="s2">"alta"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">impede</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Impede alguém de trabalhar? (s/n) "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+            <span class="k">while</span> <span class="n">impede</span> <span class="o">!=</span> <span class="s2">"s"</span> <span class="ow">and</span> <span class="n">impede</span> <span class="o">!=</span> <span class="s2">"n"</span><span class="p">:</span>
+                <span class="n">impede</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Responda só s ou n: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">impede</span> <span class="o">==</span> <span class="s2">"s"</span><span class="p">:</span>
+                <span class="n">prioridade</span> <span class="o">=</span> <span class="s2">"média"</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">prioridade</span> <span class="o">=</span> <span class="s2">"baixa"</span>
+
+        <span class="k">if</span> <span class="n">prioridade</span> <span class="o">==</span> <span class="s2">"alta"</span><span class="p">:</span>
+            <span class="n">prazo</span> <span class="o">=</span> <span class="mi">2</span>
+        <span class="k">elif</span> <span class="n">prioridade</span> <span class="o">==</span> <span class="s2">"média"</span><span class="p">:</span>
+            <span class="n">prazo</span> <span class="o">=</span> <span class="mi">24</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">prazo</span> <span class="o">=</span> <span class="mi">120</span>
+
+        <span class="n">fila</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">descricao</span><span class="p">,</span> <span class="n">prioridade</span><span class="p">,</span> <span class="n">prazo</span><span class="p">])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Chamado registrado. Posição na fila: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s2">"2"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"A fila está vazia."</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">posicao</span><span class="p">,</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">posicao</span><span class="si">}</span><span class="s2">. [</span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> (prazo: </span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2"> h)"</span><span class="p">)</span>
+
+    <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s2">"3"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Não há chamados para atender."</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">chamado</span> <span class="o">=</span> <span class="n">fila</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">atendidos</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Atendendo: </span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+
+    <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s2">"4"</span><span class="p">:</span>
+        <span class="n">prioridades</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="n">fila</span><span class="p">:</span>
+            <span class="n">prioridades</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">chamado</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Na fila: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span><span class="si">}</span><span class="s2"> | Atendidos hoje: </span><span class="si">{</span><span class="n">atendidos</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Alta: </span><span class="si">{</span><span class="n">prioridades</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s1">'alta'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Média: </span><span class="si">{</span><span class="n">prioridades</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s1">'média'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Baixa: </span><span class="si">{</span><span class="n">prioridades</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s1">'baixa'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s2">"0"</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Até logo!"</span><span class="p">)</span>
+        <span class="k">break</span>
+
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Opção inválida. Escolha um número do menu."</span><span class="p">)</span>
+</pre></div>
+<p>Repare no <code>chamado[0]</code>, <code>chamado[1]</code> e <code>chamado[2]</code>: são as colunas da matriz. Isso funciona, mas é fácil confundir qual número é qual. No capítulo <a href="lp10.html">LP10</a>, os dicionários resolvem esse problema com nomes no lugar de números.</p>
+<p>Teste nesta ordem: abra quatro chamados da Abertura (pelo menos um de cada prioridade), veja a fila, atenda dois, veja a fila de novo e peça o resumo. Depois tente atender com a fila vazia e digite uma opção que não existe. Nada pode quebrar. Faça commit com a mensagem “Adiciona fila em memória com menu” e push.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o menu</span></div>
+<p>Um menu bom mostra todas as opções, diz o que digitar e avisa quando a opção não existe. Ele também confirma o que aconteceu: “Chamado registrado. Posição na fila: 3”. O usuário nunca deve ficar se perguntando se o programa entendeu.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IndexError: list index out of range</code></td>
+<td>Você pediu uma posição que não existe. Lembre: o último índice é <code>len(lista) - 1</code></td>
+<td>Confira o tamanho com <code>len()</code> antes de acessar</td>
+</tr>
+<tr>
+<td><code>IndexError: pop from empty list</code></td>
+<td><code>pop()</code> numa lista vazia</td>
+<td>Teste <code>if len(fila) &gt; 0:</code> antes</td>
+</tr>
+<tr>
+<td>O primeiro chamado aparece como o número 0</td>
+<td>O índice começa em 0</td>
+<td>Use <code>enumerate(lista, start=1)</code> para mostrar</td>
+</tr>
+<tr>
+<td><code>ValueError: list.remove(x): x not in list</code></td>
+<td>O <code>remove()</code> não achou o valor</td>
+<td>Pergunte antes com <code>if x in lista:</code></td>
+</tr>
+<tr>
+<td>Mudou uma lista e a outra mudou junto</td>
+<td><code>copia = fila</code> não copia: os dois nomes apontam para a mesma lista</td>
+<td>Use <code>copia = fila.copy()</code></td>
+</tr>
+<tr>
+<td><code>TypeError: list indices must be integers or slices, not str</code></td>
+<td>Você usou um texto como índice, como <code>fila["1"]</code></td>
+<td>Converta com <code>int()</code> antes de usar como índice</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “quais entradas podem quebrar este programa?” e cole o <code>fila.py</code>. Teste cada caso que ela sugerir. Ela encontrou algum que você não tinha testado? Depois peça: “explique a diferença entre lista e tupla em Python”. Você não vai usar tuplas agora, mas vai encontrar nos códigos de outras pessoas. Confira a explicação no modo interativo: tente mudar um item de uma tupla e leia a mensagem de erro.</p>
+<h2 id="no-celular">No celular</h2>
+<p>No Flux Code, as listas se chamam <strong>vetores</strong>, como no Portugol. Abra o exemplo <strong>Notas da turma (vetor)</strong> e rode com <strong>Passo</strong>: acompanhe no teste de mesa o vetor sendo preenchido, posição por posição. Depois abra <strong>Biblioteca (vetor de livros)</strong> e descubra como o programa procura um livro dentro do vetor. Você vai precisar dessa ideia no capítulo <a href="lp12.html">LP12</a>.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lista</td>
+<td>List</td>
+</tr>
+<tr>
+<td>Índice</td>
+<td>Index</td>
+</tr>
+<tr>
+<td>Vetor</td>
+<td>Array</td>
+</tr>
+<tr>
+<td>Matriz</td>
+<td>Matrix, two-dimensional array</td>
+</tr>
+<tr>
+<td>Linha e coluna</td>
+<td>Row and column</td>
+</tr>
+<tr>
+<td>Fila</td>
+<td>Queue</td>
+</tr>
+<tr>
+<td>Primeiro a entrar, primeiro a sair</td>
+<td>First in, first out (FIFO)</td>
+</tr>
+<tr>
+<td>Acrescentar</td>
+<td>Append</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>No help desk de verdade, um chamado de prioridade alta não espera atrás de cinco de prioridade baixa. Mude a opção 3: o programa atende primeiro o chamado de prioridade <strong>alta</strong> mais antigo. Se não houver nenhum alto, atende o médio mais antigo. Só depois, o baixo. Dica: percorra a fila procurando a posição do primeiro chamado alto e use <code>fila.pop(posicao)</code>. Monte a tabela de testes com uma fila em que o chamado alto não seja o primeiro.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem, com o venv da <code>triagem</code> ativo. Dentro de <code>triagem</code>, crie a pasta <code>lista_lp9</code> e um arquivo para cada exercício (<code>ex01.py</code>, <code>ex02.py</code>…), com o comentário de cabeçalho; os exercícios de modo interativo também viram arquivo, com um <code>print()</code> em cada linha, para ficarem no repositório. Cada exercício diz como conferir sozinho; nos programas com <code>input()</code>, digite exatamente as respostas indicadas. Quando o exercício pede previsão, escreva no caderno <strong>antes</strong> de rodar. Um recurso pequeno para esta lista: <code>not in</code> é o contrário do <code>in</code>, e pergunta se um valor <strong>não</strong> está na lista. No fim da aula, commit, push e a rotina de saída do capítulo <a href="lp3.html">LP3</a>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li>
+<p><strong>Índices dos patrimônios.</strong> No modo interativo, crie <code>patrimonios = ["PC-01", "PC-02", "PC-03", "PC-04", "PC-05"]</code>. Escreva no caderno o resultado de cada linha e só depois digite: <code>patrimonios[1]</code>, <code>patrimonios[-2]</code>, <code>patrimonios[len(patrimonios) - 1]</code>, <code>"PC-06" in patrimonios</code>, <code>patrimonios.count("PC-03")</code> e <code>patrimonios[5]</code>. <em>Confira:</em> <code>'PC-02'</code>, <code>'PC-04'</code>, <code>'PC-05'</code>, <code>False</code>, <code>1</code> e, por fim, <code>IndexError: list index out of range</code>. Se você previu <code>'PC-01'</code> na primeira, contou a partir de 1; se previu <code>'PC-05'</code> no <code>[5]</code>, esqueceu que o último índice é <code>len - 1</code>, que aqui é 4.</p>
+</li>
+<li>
+<p><strong>Uma lista que cresce.</strong> O <code>ex02.py</code> começa com <code>salas = []</code> e, com um <code>for</code> de 3 voltas, pergunta <code>Sala 1: </code>, <code>Sala 2: </code> e <code>Sala 3: </code>, limpa a resposta com <code>.strip()</code> e acrescenta na lista com <code>append()</code>. No fim, mostra a lista inteira e a linha <code>Salas: 3 | Primeira: … | Última: …</code>, usando <code>[0]</code> e <code>[-1]</code>. <em>Confira:</em> com <code>204</code>, <code>Lab 1</code> (com espaços) e <code>105</code>, a lista é <code>['204', 'Lab 1', '105']</code> e a linha final é <code>Salas: 3 | Primeira: 204 | Última: 105</code>. Rode de novo com outras salas: o código não muda, a lista sim.</p>
+</li>
+<li>
+<p><strong>Contar de dois jeitos.</strong> O <code>ex03.py</code> começa com a lista das prioridades da semana:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">prioridades</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"baixa"</span><span class="p">,</span> <span class="s2">"alta"</span><span class="p">,</span> <span class="s2">"média"</span><span class="p">,</span> <span class="s2">"baixa"</span><span class="p">,</span> <span class="s2">"alta"</span><span class="p">,</span> <span class="s2">"baixa"</span><span class="p">,</span>
+               <span class="s2">"média"</span><span class="p">,</span> <span class="s2">"baixa"</span><span class="p">,</span> <span class="s2">"alta"</span><span class="p">,</span> <span class="s2">"baixa"</span><span class="p">,</span> <span class="s2">"média"</span><span class="p">,</span> <span class="s2">"baixa"</span><span class="p">]</span>
+</pre></div>
+<p>Conte as de prioridade alta com um <code>for</code> e um contador, como no capítulo <a href="lp8.html">LP8</a>, e depois com <code>count()</code>. Mostre <code>Com for: N</code>, <code>Com count(): N</code> e a linha <code>Baixa: B | Média: M | Total: T</code>. <em>Confira:</em> <code>Com for: 3</code>, <code>Com count(): 3</code> e <code>Baixa: 6 | Média: 3 | Total: 12</code>. Se o <code>for</code> deu 12, o contador está somando toda volta, fora do <code>if</code>. Os dois jeitos têm de dar sempre o mesmo número: o <code>count()</code> faz o laço por você.</p>
+</li>
+<li>
+<p><strong>A matriz das reservas.</strong> No modo interativo, crie a matriz das reservas do laboratório: uma linha por dia (segunda, terça, quarta), uma coluna por horário (4 horários), com a turma ou <code>livre</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">reservas</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">"2º A"</span><span class="p">,</span> <span class="s2">"livre"</span><span class="p">,</span> <span class="s2">"1º B"</span><span class="p">,</span> <span class="s2">"livre"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"livre"</span><span class="p">,</span> <span class="s2">"2º A"</span><span class="p">,</span> <span class="s2">"livre"</span><span class="p">,</span> <span class="s2">"3º C"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"1º B"</span><span class="p">,</span> <span class="s2">"livre"</span><span class="p">,</span> <span class="s2">"livre"</span><span class="p">,</span> <span class="s2">"2º A"</span><span class="p">],</span>
+<span class="p">]</span>
+</pre></div>
+<p>Preveja e depois digite: <code>reservas[0][2]</code>, <code>reservas[2][-1]</code>, <code>len(reservas)</code>, <code>len(reservas[0])</code> e <code>reservas[1]</code>. Depois reserve o 3º horário de terça para o 1º B, com uma linha só, e mostre <code>reservas[1]</code> de novo. <em>Confira:</em> <code>'1º B'</code>, <code>'2º A'</code>, <code>3</code>, <code>4</code>, <code>['livre', '2º A', 'livre', '3º C']</code> e, depois da reserva, <code>['livre', '2º A', '1º B', '3º C']</code>. A reserva foi <code>reservas[1][2] = "1º B"</code>: terça é a linha 1, o 3º horário é a coluna 2. Escreva no caderno o que <code>len(reservas)</code> e <code>len(reservas[0])</code> contam.</p>
+</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li>
+<p><strong>Dias acima da média.</strong> O <code>ex05.py</code> pergunta os chamados de cada um dos 5 dias da semana, guarda numa lista, calcula a média com um <code>for</code> que soma (sem <code>sum()</code>) e depois, num <strong>segundo</strong> <code>for</code> com <code>enumerate(…, start=1)</code>, mostra cada dia acima da média: <code>Dia N: X chamados, acima da média</code>. <em>Confira:</em> com 10, 12, 8, 15 e 5, <code>Média: 10.0</code>, <code>Dia 2: 12 chamados, acima da média</code> e <code>Dia 4: 15 chamados, acima da média</code>; com 7 nos cinco dias, só <code>Média: 7.0</code>. No exercício 8 do <a href="lp8.html">LP8</a> você calculou a média sem lista. Por que este precisa dela? Responda no caderno: o que o programa ainda não sabe enquanto lê o dia 2?</p>
+</li>
+<li>
+<p><strong>Devolução de equipamentos.</strong> O <code>ex06.py</code> começa com <code>emprestados = ["notebook 3", "projetor", "notebook 7", "caixa de som"]</code>. Num laço com <code>while True</code>, mostra a lista, pergunta o item devolvido (limpo com <code>.strip().lower()</code>) e, se ele estiver na lista, tira com <code>remove()</code> e mostra <code>Devolução registrada: …</code>; se não estiver, mostra <code>… não está na lista de emprestados.</code>; <code>fim</code> encerra e mostra <code>Ainda emprestados: N</code>. <em>Confira:</em> devolvendo <code>projetor</code>, <code>Notebook 7</code>, <code>impressora</code>, <code>projetor</code> de novo e <code>fim</code>, as duas primeiras são registradas, a <code>impressora</code> e o segundo <code>projetor</code> dão a mensagem de que não estão na lista, e sobram 2. Com <code>fim</code> logo de cara, sobram 4. Teste sem o <code>if … in</code> antes do <code>remove()</code>: qual linha do Erro comum aparece?</p>
+</li>
+<li>
+<p><strong>Listas paralelas.</strong> O <code>ex07.py</code> tem duas listas, uma do lado da outra: <code>salas = ["204", "105", "Lab 1", "Lab 2"]</code> e <code>computadores = [30, 25, 32, 20]</code>. A posição liga uma à outra: a sala <code>salas[i]</code> tem <code>computadores[i]</code> computadores. Com <code>for i in range(len(salas))</code>, mostre <code>Sala X: N computadores</code> para cada uma, o total e a sala com mais computadores. Dica: guarde a <strong>posição</strong> da maior, não o valor. <em>Confira:</em> as 4 linhas, <code>Total: 107</code> e <code>Mais computadores: Lab 1</code>. Agora tire o <code>"105"</code> da primeira lista com <code>remove()</code> e rode: o que acontece com a <code>Sala 204</code>, a <code>Lab 1</code> e a <code>Lab 2</code>? Escreva no caderno por que listas paralelas são perigosas, e compare com a matriz do Passo 5.</p>
+</li>
+<li>
+<p><strong>Onde está o defeito?</strong> O <code>ex08.py</code> começa com este mapa de 3 fileiras de 5 computadores:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">mapa</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"sem rede"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"defeito"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"defeito"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"sem rede"</span><span class="p">],</span>
+<span class="p">]</span>
+</pre></div>
+<p>Para cada fileira, mostre <code>Fileira F: N de 5 funcionando</code> (com <code>count()</code> e <code>len()</code>) e, logo abaixo, cada computador com problema, com o número a partir de 1 e o estado: <code>  computador C: estado</code>. Use dois <code>enumerate(…, start=1)</code>, um dentro do outro. <em>Confira:</em> fileira 1, 4 de 5, computador 2 sem rede; fileira 2, 4 de 5, computador 4 com defeito; fileira 3, 3 de 5, computador 1 com defeito e computador 5 sem rede. Se apareceu <code>computador 0</code> ou <code>Fileira 0</code>, faltou o <code>start=1</code>.</p>
+</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li>
+<p><strong>Média de cada sensor.</strong> A estação do laboratório gravou 4 leituras, uma por linha, com temperatura, umidade e luz, uma em cada coluna:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">leituras</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="mf">24.5</span><span class="p">,</span> <span class="mi">61</span><span class="p">,</span> <span class="mi">70</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">25.0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">72</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">26.5</span><span class="p">,</span> <span class="mi">58</span><span class="p">,</span> <span class="mi">75</span><span class="p">],</span>
+    <span class="p">[</span><span class="mf">27.5</span><span class="p">,</span> <span class="mi">57</span><span class="p">,</span> <span class="mi">79</span><span class="p">],</span>
+<span class="p">]</span>
+<span class="n">nomes</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"temperatura"</span><span class="p">,</span> <span class="s2">"umidade"</span><span class="p">,</span> <span class="s2">"luz"</span><span class="p">]</span>
+</pre></div>
+<p>O <code>ex09.py</code> mostra a média de cada <strong>coluna</strong>, com uma casa decimal: <code>Média de temperatura: X</code>, e assim por diante. Até aqui, você percorreu a matriz linha por linha; agora o <code>for</code> de fora passa pelas colunas (<code>for coluna in range(len(nomes))</code>) e o de dentro, pelas linhas, somando <code>linha[coluna]</code>. <em>Confira:</em> <code>Média de temperatura: 25.9</code>, <code>Média de umidade: 59.0</code> e <code>Média de luz: 74.0</code>. Na Parte III, cada coluna vai ser um campo de uma tabela, e esta conta vai virar uma linha de SQL.</p>
+</li>
+<li>
+<p><strong>Leituras repetidas.</strong> O leitor de código de barras do inventário às vezes lê a mesma etiqueta duas vezes. O <code>ex10.py</code> começa com <code>lidos = ["PC-03", "PC-07", "PC-03", "PC-12", "PC-07", "PC-03"]</code> e monta uma lista nova, <code>unicos</code>, só com a primeira vez de cada patrimônio, na ordem em que apareceram, usando <code>not in</code> e <code>append()</code>. Mostra a lista e <code>Leituras: 6 | Diferentes: 3 | Repetidas: 3</code>. <em>Confira:</em> a lista é <code>['PC-03', 'PC-07', 'PC-12']</code>. Se ela saiu vazia, o <code>append()</code> ficou fora do <code>if</code>, ou o <code>if</code> está perguntando ao contrário. Faça o teste de mesa das 3 primeiras voltas no caderno, com as colunas <code>patrimonio</code> e <code>unicos</code>.</p>
+</li>
+<li>
+<p><strong>Rodízio com fila.</strong> No exercício 5 da Lista do <a href="lp6.html">LP6</a>, o rodízio de técnicos saiu de uma conta com <code>%</code>. Agora faça com uma fila: <code>tecnicos = ["técnico A", "técnico B", "técnico C"]</code>. Para cada um dos chamados de 1 a 7, o técnico da vez sai do começo com <code>pop(0)</code>, recebe o chamado (<code>Chamado N vai para o técnico X</code>) e volta para o fim da fila com <code>append()</code>. No fim, mostre quem é o próximo. <em>Confira:</em> os chamados 1 a 7 vão para A, B, C, A, B, C, A, e o próximo da fila é o <code>técnico B</code>. É o mesmo resultado da fórmula <code>(numero - 1) % 3 + 1</code> do <a href="lp6.html">LP6</a>. Qual das duas versões continua funcionando sem mudar nada se entrar um quarto técnico? E se um técnico sair mais cedo?</p>
+</li>
+<li>
+<p><strong>Troca de cadeiras: placar por sala.</strong> Cada um escreve o seu <code>ex12.py</code>: ele lê a sala de cada chamado até alguém digitar <code>fim</code>, limpando os espaços com <code>.strip()</code>, e mantém uma matriz <code>placar</code> em que cada linha é <code>[sala, quantidade]</code>. Se a sala já está no placar, soma 1 na quantidade dela; se não está, acrescenta <code>[sala, 1]</code>. No fim, mostra uma linha <code>sala: quantidade</code> para cada sala, na ordem em que apareceram, e <code>Total: N</code>; sem nenhum chamado, <code>Nenhum chamado.</code>. Troquem de computador: o colega roda o seu programa com os casos abaixo e marca os que erraram. <em>Confira:</em> <code>204</code>, <code>105</code>, <code>204</code>, <code>Lab 1</code>, <code>204</code> e <code>fim</code> dão <code>204: 3</code>, <code>105: 1</code>, <code>Lab 1: 1</code> e <code>Total: 5</code>; <code>FIM</code> logo de cara dá <code>Nenhum chamado.</code>. Com <code>lab 1</code>, <code>Lab 1</code> e <code>fim</code>, a solução de referência conta duas salas diferentes: a dupla decide se isso é um defeito e, se for, como consertar. Se o colega achar um erro, ele diz em que caso errou, e não como consertar: quem conserta é o dono do código.</p>
+</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Fatias da lista.</strong> Com dois-pontos dentro dos colchetes, você pega um pedaço da lista: <code>fila[1:3]</code> vai da posição 1 até antes da 3. Crie <code>fila = ["rede", "senha", "projetor", "impressora", "energia"]</code> e descubra, no modo interativo, o que dão <code>fila[1:3]</code>, <code>fila[:2]</code>, <code>fila[-2:]</code> e <code>fila[::-1]</code>. Depois use uma fatia para mostrar só os 3 primeiros chamados da fila do <code>fila.py</code>. Leitura: documentação oficial do Python em português, <em>Tutorial</em>, seção 3.1.3, <em>Listas</em> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/tutorial/introduction.html).</li>
+<li><strong>Ordenar.</strong> O Python ordena uma lista de dois jeitos: <code>sorted(prazos)</code> devolve uma lista nova, ordenada, e deixa a original como estava; <code>prazos.sort()</code> ordena a própria lista. Teste os dois com <code>prazos = [24, 2, 120, 24, 2]</code> e mostre a lista original depois de cada um. Descubra também o <code>reverse=True</code>. No capítulo <a href="lp12.html">LP12</a>, você vai escrever um algoritmo de ordenação à mão. Leitura: documentação oficial do Python, <em>Sorting techniques</em> (o texto está em português), seções <em>Básico de ordenação</em> e <em>Ascendente e descendente</em> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/howto/sorting.html).</li>
+<li><strong>Andar em duas listas juntas.</strong> O <code>zip()</code> percorre duas listas ao mesmo tempo, sem índice: <code>for sala, quantidade in zip(salas, computadores):</code>. Reescreva o exercício 7 com ele e compare com a versão do <code>range(len(salas))</code>. O que o <code>zip()</code> faz se uma lista for mais curta que a outra? Teste. Leitura: documentação oficial do Python em português, <em>Funções embutidas</em>, entrada <code>zip()</code> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/library/functions.html).</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O menu tem as cinco opções e avisa quando a opção não existe</li>
+<li>Os chamados ficam guardados na lista <code>fila</code> como <code>[descrição, prioridade, prazo]</code></li>
+<li>Ver a fila mostra a posição de cada chamado começando em 1</li>
+<li>Atender tira o chamado mais antigo e funciona com a fila vazia</li>
+<li>O resumo conta os chamados de cada prioridade</li>
+<li>O mapa do laboratório do Passo 5 está no repositório, contando os computadores com problema</li>
+<li>O commit está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Por que o primeiro item de uma lista é o <code>[0]</code>? Qual é o índice do último item de uma lista com 12 itens?</li>
+<li>Qual é a diferença entre <code>append()</code> e <code>insert()</code>? E entre <code>pop()</code> e <code>pop(0)</code>?</li>
+<li>O que é uma matriz? Dê um exemplo do dia a dia que pode ser guardado numa matriz.</li>
+<li>Por que <code>copia = fila</code> não cria uma cópia da lista?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Sem rodar, diga o que este código mostra. Depois confira no depurador:</li>
+</ol>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">salas</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"204"</span><span class="p">,</span> <span class="s2">"105"</span><span class="p">,</span> <span class="s2">"Lab 1"</span><span class="p">]</span>
+<span class="n">salas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Lab 2"</span><span class="p">)</span>
+<span class="n">salas</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">salas</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"301"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">salas</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">salas</span><span class="p">),</span> <span class="n">salas</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</pre></div>
+<ol start="6">
+<li>Escreva <code>temperaturas.py</code>: o programa lê 6 temperaturas do laboratório, uma de cada vez, guarda numa lista e mostra a maior, a menor e a média. Faça primeiro com um <code>for</code>; depois descubra as funções <code>max()</code>, <code>min()</code> e <code>sum()</code>.</li>
+<li>Escreva <code>presenca.py</code>: o professor digita o nome de cada aluno presente até digitar “fim”, e o programa mostra a lista em ordem de chegada, numerada a partir de 1.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="8">
+<li>Escreva <code>ocupacao.py</code> com uma matriz 5 × 6 dos computadores de um laboratório, onde cada posição é <code>"livre"</code> ou <code>"ocupado"</code>. O programa pergunta fileira e número e marca o computador como ocupado, avisando se ele já estava ocupado. No fim, mostra o mapa com <code>L</code> e <code>O</code>.</li>
+<li>Pesquise o que é <em>list comprehension</em> em Python e reescreva a opção 4 do <code>fila.py</code> numa linha só. A nova versão ficou mais fácil ou mais difícil de ler? Para quem?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Preveja a lista (no papel).</strong> Sem rodar, escreva o que este código mostra. Depois confira.</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">fila</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"rede"</span><span class="p">,</span> <span class="s2">"senha"</span><span class="p">,</span> <span class="s2">"projetor"</span><span class="p">]</span>
+<span class="n">fila</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"impressora"</span><span class="p">)</span>
+<span class="n">primeiro</span> <span class="o">=</span> <span class="n">fila</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">fila</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"energia"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">primeiro</span><span class="p">,</span> <span class="n">fila</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">fila</span><span class="p">))</span>
+</pre></div>
+<p><strong>Tarefa 2 — Almoxarifado (no celular ou no computador).</strong> Escreva <code>estoque.py</code> com esta matriz no começo do código:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">estoque</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">"cabo de rede"</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"mouse"</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"teclado"</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"fonte"</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+<span class="p">]</span>
+</pre></div>
+<p>O programa pergunta qual item retirar e quantos. Se houver o suficiente, diminui a quantidade e mostra quanto restou. Se não houver, avisa quantos existem. Se o item não estiver na lista, avisa. No final, mostra todos os itens com menos de 2 unidades, na seção “Precisa repor”.</p>
+<p><strong>Na correção, esteja pronto para:</strong> acrescentar um item novo à matriz na hora e explicar o que é <code>estoque[1][1]</code>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Previsão</td>
+<td>O valor de <code>primeiro</code>, a lista e o tamanho estão certos</td>
+</tr>
+<tr>
+<td>Matriz</td>
+<td>Usa linha e coluna certas para ler e mudar a quantidade</td>
+</tr>
+<tr>
+<td>Casos especiais</td>
+<td>Trata item inexistente e quantidade maior que o estoque</td>
+</tr>
+<tr>
+<td>Reposição</td>
+<td>Percorre a matriz e lista só os itens com menos de 2</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-lp9-1"><strong>Questão SAEP LP9.1 — Média.</strong> A fila de chamados do turno da manhã está numa lista:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">fila</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"rede"</span><span class="p">,</span> <span class="s2">"senha"</span><span class="p">,</span> <span class="s2">"impressora"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fila</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">fila</span><span class="p">))</span>
+</pre></div>
+<p>O que aparece na tela?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> <code>rede 3</code></li>
+<li><strong>B)</strong> <code>impressora 2</code></li>
+<li><strong>C)</strong> <code>impressora 3</code></li>
+<li><strong>D)</strong> uma mensagem de <code>IndexError</code>, porque não existe posição negativa.</li>
+</ul>
+<p class="questao" id="questao-saep-lp9-2"><strong>Questão SAEP LP9.2 — Difícil.</strong> O help desk guarda os chamados numa matriz em que cada lista interna é um chamado: <code>[descricao, prioridade, prazo]</code>. Mais adiante no curso, esses dados vão para um banco de dados, organizados em tabelas com linhas (registros) e colunas (campos). Nessa mudança, cada lista interna, como <code>["Projetor sem imagem", "media", 24]</code>, corresponde a:</p>
+<ul class="alternativas">
+<li><strong>A)</strong> uma coluna da tabela, como “prioridade”.</li>
+<li><strong>B)</strong> a tabela inteira de chamados.</li>
+<li><strong>C)</strong> o banco de dados completo do help desk.</li>
+<li><strong>D)</strong> uma linha da tabela, ou seja, um registro.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Manzano e Oliveira, <em>Algoritmos</em> (Érica).</strong> Capítulos sobre estruturas de dados homogêneas: vetores (uma dimensão) e matrizes (duas dimensões).</li>
+<li><strong>Bhargava, <em>Entendendo Algoritmos</em> (Novatec).</strong> Capítulo 2: como arrays e listas encadeadas guardam os dados na memória, e por que tirar do começo de uma lista pode ser lento.</li>
+<li><strong>Documentação oficial do Python</strong>, <a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>, <em>Tutorial</em>, seções 3.1.3 (<em>Lists</em>) e 5.1 (<em>More on Lists</em>).</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> feche o <code>fila.py</code> e abra de novo. A fila sumiu: tudo o que estava na memória se perde quando o programa termina. E o <code>chamado[1]</code> ainda obriga você a lembrar qual número é a prioridade. No capítulo <a href="lp10.html">LP10</a> você vai guardar os chamados num <strong>arquivo</strong> que continua lá amanhã e usar <strong>dicionários</strong> para chamar cada informação pelo nome.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Índices e matrizes</span></div>
+<p>O SAEP pergunta pelo índice: qual item a lista devolve com uma posição negativa, onde fica cada dado numa matriz. Uma questão liga a matriz de chamados a um banco de dados, em que cada lista interna vira um registro e cada posição vira uma coluna. Treine na Preparação para o SAEP, no fim do livro, onde há questões que cruzam este capítulo com as tabelas e consultas da Parte III.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="lp8.html"><span>Anterior</span><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a><a class="prox" href="lp10.html"><span>Próximo</span><b>LP10</b> Dicionários, arquivos CSV e JSON</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Criar uma lista e acessar pelo índice</a></li><li class="n3"><a href="#passo-2">2. Mudar, acrescentar e tirar</a></li><li class="n3"><a href="#passo-3">3. Percorrer a lista com for</a></li><li class="n3"><a href="#passo-4">4. Uma fila de verdade</a></li><li class="n3"><a href="#passo-5">5. Matrizes: listas dentro de listas</a></li><li class="n3"><a href="#passo-6">6. A fila com menu</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html" aria-current="page"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

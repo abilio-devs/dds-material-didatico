@@ -1,0 +1,16 @@
+{
+  "tabelas": {
+    "leitor": {"pk": ["id_leitor"], "colunas": ["id_leitor", "nome", "email"]},
+    "livro": {"pk": ["isbn"], "colunas": ["isbn", "titulo", "paginas"]},
+    "exemplar": {
+      "pk": ["isbn_livro", "num_exemplar"],
+      "colunas": ["isbn_livro", "num_exemplar", "situacao"],
+      "fk": {"isbn_livro": "livro"}
+    },
+    "reserva": {
+      "pk": ["id_reserva"],
+      "colunas": ["id_reserva", "id_leitor", "isbn_livro", "data_reserva", "atendida"],
+      "fk": {"id_leitor": "leitor", "isbn_livro": "livro"}
+    }
+  }
+}

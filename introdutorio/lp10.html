@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP10 Dicionários, arquivos CSV e JSON | Introdutório</title>
+<meta name="description" content="LP10, Dicionários, arquivos CSV e JSON. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">LP10</p>
+<h1>Dicionários, arquivos CSV e JSON</h1>
+<dl><div><dt>Tempo</dt><dd>11 aulas</dd></div><div><dt>Semanas</dt><dd>16 a 17</dd></div><div><dt>Habilidades</dt><dd>H61</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Criar um dicionário e acessar pela chave</a></li><li class="n3"><a href="#passo-2">2. Percorrer um dicionário e contar com ele</a></li><li class="n3"><a href="#passo-3">3. Uma lista de dicionários</a></li><li class="n3"><a href="#passo-4">4. Ler e gravar um arquivo de texto</a></li><li class="n3"><a href="#passo-5">5. O formato CSV</a></li><li class="n3"><a href="#passo-6">6. O chamados.py</a></li><li class="n3"><a href="#passo-7">7. O formato JSON</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capLP10">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O <code>chamados.py</code>: a fila de chamados agora usa <strong>dicionários</strong>, com cada informação chamada pelo nome, e fica <strong>gravada num arquivo</strong> <code>chamados.csv</code>. Feche o programa, abra no dia seguinte e os chamados continuam lá. Junto, o <code>exportar.py</code>, que copia os chamados para o formato JSON.</p></div><div class="arquivos"><p><a class="botao" href="codigo/lp10.zip" download>Baixar os arquivos do LP10</a></p><details><summary>Ver a lista (2 arquivos)</summary><ul><li><a href="codigo/lp10/chamados.py">chamados.py</a></li><li><a href="codigo/lp10/exportar.py">exportar.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No capítulo <a href="lp9.html">LP9</a>, a fila existia só enquanto o programa estava aberto. Fechou, perdeu tudo. E o <code>chamado[1]</code> obrigava você a lembrar que a posição 1 era a prioridade. Neste capítulo você resolve os dois problemas. O dicionário dá um nome a cada informação, e o arquivo CSV guarda os chamados no disco, como uma planilha. É o último passo antes do Banco de Dados: um arquivo CSV já é, na prática, uma tabela com linhas e colunas.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Criar um dicionário e acessar pela chave</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">dicionário</span></div>
+<p>Um dicionário guarda pares de <strong>chave</strong> e <strong>valor</strong>, entre chaves <code>{ }</code>. A chave é o nome da informação, e o valor é a informação. Em vez de perguntar "o que está na posição 2?", você pergunta "qual é a prioridade?": <code>chamado["prioridade"]</code>. As chaves não se repetem: cada nome aponta para um valor só.</p>
+</div>
+<p>No modo interativo:</p>
+<div class="code repl"><div class="cbar"><span>Python interativo</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="pp">&gt;&gt;&gt;</span><span class="pin"> chamado = {"descricao": "Projetor não liga", "sala": "105", "prioridade": "média", "prazo": 24}</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> chamado["prioridade"]</span>
+'média'
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> chamado["tecnico"] = "Ana"      # chave nova: acrescenta</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> chamado["prazo"] = 48           # chave que já existe: troca o valor</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> len(chamado)</span>
+5
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> "sala" in chamado</span>
+True
+</pre></div>
+<figure id="figura-lp10-1"><a aria-label="Ampliar a figura LP10.1" class="ampliar" href="figuras/figLP101.webp"><img alt='Comparação lado a lado. À esquerda, a lista do capítulo LP9 com quatro valores nas posições 0 a 3; chamado[2] dá "média", mas é preciso lembrar o que era o 2. À direita, o dicionário do capítulo LP10 com as chaves descricao, sala, prioridade e prazo, cada uma apontando para o seu valor; chamado["prioridade"] dá "média" e o código diz o que está pegando.. Na lista, cada valor tem uma posição. No dicionário, cada valor tem um nome: a chave.' height="788" loading="lazy" src="figuras/figLP101.webp" width="1800"/></a><figcaption><b>Figura LP10.1</b> Na lista, cada valor tem uma posição. No dicionário, cada valor tem um nome: a chave.</figcaption></figure>
+<p>Peça uma chave que não existe, como <code>chamado["telefone"]</code>, e o Python responde <code>KeyError: 'telefone'</code>. Quando a chave pode faltar, use o <code>get()</code>, que devolve <code>None</code> ou um valor que você escolhe:</p>
+<div class="code repl"><div class="cbar"><span>Python interativo</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="pp">&gt;&gt;&gt;</span><span class="pin"> chamado.get("telefone")</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> chamado.get("telefone", "não informado")</span>
+'não informado'
+</pre></div>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">chaves sem acento e sem espaço</span></div>
+<p>Escreva <code>"descricao"</code>, e não <code>"descrição"</code> ou <code>"Descrição do problema"</code>. Essas chaves vão virar o cabeçalho do arquivo CSV e, mais tarde, os nomes das colunas no banco de dados, onde acento e espaço dão trabalho. E lembre: <code>"Sala"</code> e <code>"sala"</code> são chaves diferentes.</p>
+</div>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Percorrer um dicionário e contar com ele</h3><p> O <code>items()</code> entrega cada par de chave e valor:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">for</span> <span class="n">chave</span><span class="p">,</span> <span class="n">valor</span> <span class="ow">in</span> <span class="n">chamado</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">chave</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">valor</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p>Um dicionário também é ótimo para <strong>contar</strong>. Compare com a contagem do capítulo <a href="lp9.html">LP9</a>, que precisava de uma variável por prioridade:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">prioridades</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"alta"</span><span class="p">,</span> <span class="s2">"baixa"</span><span class="p">,</span> <span class="s2">"média"</span><span class="p">,</span> <span class="s2">"alta"</span><span class="p">,</span> <span class="s2">"baixa"</span><span class="p">,</span> <span class="s2">"baixa"</span><span class="p">]</span>
+<span class="n">contagem</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"alta"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"média"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"baixa"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">prioridade</span> <span class="ow">in</span> <span class="n">prioridades</span><span class="p">:</span>
+    <span class="n">contagem</span><span class="p">[</span><span class="n">prioridade</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">contagem</span><span class="p">)</span>        <span class="c1"># {'alta': 2, 'média': 1, 'baixa': 3}</span>
+</pre></div>
+<p>E um dicionário pode substituir uma cadeia de <code>if</code>. Os prazos do capítulo <a href="lp7.html">LP7</a> cabem numa linha:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">prazos</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"alta"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"média"</span><span class="p">:</span> <span class="mi">24</span><span class="p">,</span> <span class="s2">"baixa"</span><span class="p">:</span> <span class="mi">120</span><span class="p">}</span>
+<span class="n">prazo</span> <span class="o">=</span> <span class="n">prazos</span><span class="p">[</span><span class="n">prioridade</span><span class="p">]</span>
+</pre></div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Uma lista de dicionários</h3><p> Agora a fila é uma lista, e cada chamado é um dicionário. Compare com o capítulo <a href="lp9.html">LP9</a>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1"># capítulo LP9: matriz</span>
+<span class="n">chamado</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Rede caiu"</span><span class="p">,</span> <span class="s2">"alta"</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">chamado</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+
+<span class="c1"># capítulo LP10: dicionário</span>
+<span class="n">chamado</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Rede caiu"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"204"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"alta"</span><span class="p">,</span> <span class="s2">"prazo"</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">chamado</span><span class="p">[</span><span class="s2">"prioridade"</span><span class="p">])</span>
+</pre></div>
+<p>O segundo jeito ocupa mais espaço, mas qualquer pessoa que lê entende. Uma lista de dicionários é como uma tabela: cada dicionário é uma <strong>linha</strong> (um registro) e cada chave é uma <strong>coluna</strong> (um campo).</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Ler e gravar um arquivo de texto</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">codificação UTF-8</span></div>
+<p>O computador só guarda números. Para gravar um texto, cada caractere vira um ou mais <strong>bytes</strong>, seguindo uma tabela chamada codificação. A codificação usada na web e no Python é a <strong>UTF-8</strong>. Nela, as letras sem acento ocupam 1 byte, e o <code>é</code> ocupa 2. Se um programa grava em UTF-8 e outro lê com outra codificação, a palavra <code>média</code> aparece como <code>mÃ©dia</code>. Por isso, ao abrir um arquivo, diga sempre a codificação: <code>encoding="utf-8"</code>.</p>
+</div>
+<p>O <code>open()</code> abre um arquivo, e o <code>with</code> garante que ele seja fechado no fim, mesmo se der erro. O segundo argumento é o <strong>modo</strong>: <code>"w"</code> cria o arquivo do zero (e apaga o que havia), <code>"a"</code> acrescenta no fim e <code>"r"</code> lê.</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"notas.txt"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">arquivo</span><span class="p">:</span>
+    <span class="n">arquivo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Trocar o cabo da sala 204</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"notas.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">arquivo</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">linha</span> <span class="ow">in</span> <span class="n">arquivo</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">linha</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+</pre></div>
+<p>Rode duas vezes e abra o <code>notas.txt</code> no VS Code: a nota aparece duas vezes, porque o modo <code>"a"</code> acrescenta. Troque para <code>"w"</code> e rode de novo: sobra uma só. O <code>\n</code> é a quebra de linha: sem ele, tudo fica numa linha só.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O formato CSV</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">CSV</span></div>
+<p>CSV quer dizer <em>comma-separated values</em>, valores separados por vírgula. É um arquivo de texto simples em que cada linha é um registro, e os campos são separados por vírgula. A primeira linha, o <strong>cabeçalho</strong>, traz o nome das colunas. Qualquer planilha abre um CSV, e qualquer banco de dados importa. Quando um campo tem vírgula dentro, ele vai entre aspas: <code>"Rede caiu, sem internet"</code>.</p>
+</div>
+<p>Você poderia montar cada linha juntando textos com <code>+ "," +</code>, mas a primeira descrição com vírgula quebraria o arquivo. O módulo <code>csv</code> do Python cuida disso. O <code>import csv</code> traz para o seu programa uma biblioteca que já vem com o Python; no capítulo <a href="lp11.html">LP11</a> você vai entender os módulos com mais calma. Para gravar e ler uma lista de dicionários, use o <code>DictWriter</code> e o <code>DictReader</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+
+<span class="n">CAMPOS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"descricao"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">,</span> <span class="s2">"prazo"</span><span class="p">]</span>
+
+<span class="c1"># gravar</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"chamados.csv"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">arquivo</span><span class="p">:</span>
+    <span class="n">escritor</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span><span class="n">arquivo</span><span class="p">,</span> <span class="n">fieldnames</span><span class="o">=</span><span class="n">CAMPOS</span><span class="p">)</span>
+    <span class="n">escritor</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>       <span class="c1"># a linha do cabeçalho</span>
+    <span class="n">escritor</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span>     <span class="c1"># uma linha para cada dicionário</span>
+
+<span class="c1"># ler</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"chamados.csv"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">arquivo</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">linha</span> <span class="ow">in</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">arquivo</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">linha</span><span class="p">[</span><span class="s2">"descricao"</span><span class="p">],</span> <span class="n">linha</span><span class="p">[</span><span class="s2">"prazo"</span><span class="p">])</span>
+</pre></div>
+<p>O <code>newline=""</code> evita linhas em branco entre os registros no Windows. Atenção ao que volta do arquivo: <strong>tudo volta como texto</strong>. O prazo <code>2</code> volta como <code>"2"</code>. Antes de fazer conta, converta: <code>int(linha["prazo"])</code>.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O chamados.py</h3><p> Crie o programa novo. Ele carrega o arquivo ao abrir e grava a fila inteira depois de cada mudança:</p>
+<div class="code py long"><div class="cbar"><span>chamados.py</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1"># chamados.py - chamados guardados em arquivo CSV</span>
+<span class="c1"># Autor: seu nome - Data: dd/mm/aaaa</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">ARQUIVO</span> <span class="o">=</span> <span class="s2">"chamados.csv"</span>
+<span class="n">CAMPOS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"descricao"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">,</span> <span class="s2">"prazo"</span><span class="p">]</span>
+
+<span class="c1"># 1. Ao abrir, carrega os chamados que já estavam no arquivo</span>
+<span class="n">fila</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">if</span> <span class="n">Path</span><span class="p">(</span><span class="n">ARQUIVO</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">ARQUIVO</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">arquivo</span><span class="p">:</span>
+        <span class="n">leitor</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">arquivo</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">linha</span> <span class="ow">in</span> <span class="n">leitor</span><span class="p">:</span>
+            <span class="n">linha</span><span class="p">[</span><span class="s2">"prazo"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">linha</span><span class="p">[</span><span class="s2">"prazo"</span><span class="p">])</span>   <span class="c1"># do arquivo, tudo volta como texto</span>
+            <span class="n">fila</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">linha</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span><span class="si">}</span><span class="s2"> chamado(s) carregado(s) de </span><span class="si">{</span><span class="n">ARQUIVO</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== HELP DESK ==="</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"1 - Novo chamado"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"2 - Ver a fila"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"3 - Atender o próximo"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"4 - Resumo por prioridade"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"0 - Sair"</span><span class="p">)</span>
+    <span class="n">opcao</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Opção: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s2">"1"</span><span class="p">:</span>
+        <span class="n">descricao</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Descreva o problema: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="n">sala</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Sala: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="n">prioridade</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Prioridade (alta/média/baixa): "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="k">while</span> <span class="n">prioridade</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"alta"</span><span class="p">,</span> <span class="s2">"média"</span><span class="p">,</span> <span class="s2">"baixa"</span><span class="p">]:</span>
+            <span class="n">prioridade</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Digite alta, média ou baixa: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="n">prazos</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"alta"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"média"</span><span class="p">:</span> <span class="mi">24</span><span class="p">,</span> <span class="s2">"baixa"</span><span class="p">:</span> <span class="mi">120</span><span class="p">}</span>
+        <span class="n">chamado</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"descricao"</span><span class="p">:</span> <span class="n">descricao</span><span class="p">,</span>
+            <span class="s2">"sala"</span><span class="p">:</span> <span class="n">sala</span><span class="p">,</span>
+            <span class="s2">"prioridade"</span><span class="p">:</span> <span class="n">prioridade</span><span class="p">,</span>
+            <span class="s2">"prazo"</span><span class="p">:</span> <span class="n">prazos</span><span class="p">[</span><span class="n">prioridade</span><span class="p">],</span>
+        <span class="p">}</span>
+        <span class="n">fila</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">chamado</span><span class="p">)</span>
+        <span class="c1"># 2. Depois de cada mudança, grava a fila inteira no arquivo</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">ARQUIVO</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">arquivo</span><span class="p">:</span>
+            <span class="n">escritor</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span><span class="n">arquivo</span><span class="p">,</span> <span class="n">fieldnames</span><span class="o">=</span><span class="n">CAMPOS</span><span class="p">)</span>
+            <span class="n">escritor</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>
+            <span class="n">escritor</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Chamado registrado e salvo. Posição na fila: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s2">"2"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"A fila está vazia."</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">posicao</span><span class="p">,</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">posicao</span><span class="si">}</span><span class="s2">. [</span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="s1">'prioridade'</span><span class="p">]</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="s1">'descricao'</span><span class="p">]</span><span class="si">}</span><span class="s2"> "</span>
+                  <span class="sa">f</span><span class="s2">"- sala </span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="s1">'sala'</span><span class="p">]</span><span class="si">}</span><span class="s2"> (prazo: </span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="s1">'prazo'</span><span class="p">]</span><span class="si">}</span><span class="s2"> h)"</span><span class="p">)</span>
+
+    <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s2">"3"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Não há chamados para atender."</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">chamado</span> <span class="o">=</span> <span class="n">fila</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">ARQUIVO</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">arquivo</span><span class="p">:</span>
+                <span class="n">escritor</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span><span class="n">arquivo</span><span class="p">,</span> <span class="n">fieldnames</span><span class="o">=</span><span class="n">CAMPOS</span><span class="p">)</span>
+                <span class="n">escritor</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>
+                <span class="n">escritor</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Atendendo: </span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="s1">'descricao'</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="s1">'prioridade'</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+
+    <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s2">"4"</span><span class="p">:</span>
+        <span class="n">contagem</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"alta"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"média"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"baixa"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+        <span class="k">for</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="n">fila</span><span class="p">:</span>
+            <span class="n">contagem</span><span class="p">[</span><span class="n">chamado</span><span class="p">[</span><span class="s2">"prioridade"</span><span class="p">]]</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">for</span> <span class="n">prioridade</span><span class="p">,</span> <span class="n">quantidade</span> <span class="ow">in</span> <span class="n">contagem</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prioridade</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">quantidade</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s2">"0"</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Até logo! Os chamados continuam salvos em"</span><span class="p">,</span> <span class="n">ARQUIVO</span><span class="p">)</span>
+        <span class="k">break</span>
+
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Opção inválida. Escolha um número do menu."</span><span class="p">)</span>
+</pre></div>
+<p>O <code>Path(ARQUIVO).exists()</code> pergunta se o arquivo já existe. Na primeira vez que o programa roda, ele ainda não existe, e a fila começa vazia. Os nomes em maiúsculas, <code>ARQUIVO</code> e <code>CAMPOS</code>, são <strong>constantes</strong>: valores que o programa usa, mas nunca muda.</p>
+<p>Teste nesta ordem: abra três chamados, um deles com vírgula na descrição, e saia. Abra o <code>chamados.csv</code> no VS Code e confira o cabeçalho e as aspas. Rode de novo: a mensagem deve dizer que 3 chamados foram carregados. Atenda um, saia e confira o arquivo outra vez. Faça commit com a mensagem "Guarda os chamados em arquivo CSV" e push.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">dados de verdade não vão para o GitHub</span></div>
+<p>Num help desk de verdade, os chamados têm nomes, e-mails e telefones. Pela LGPD, a Lei Geral de Proteção de Dados, isso precisa ser protegido. Nesse caso, o arquivo de dados vai para o <code>.gitignore</code>. Aqui, como os chamados são inventados, o <code>chamados.csv</code> pode subir para o professor conferir.</p>
+</div>
+
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">abrir o CSV numa planilha</span></div>
+<p>O Excel em português espera ponto e vírgula como separador e pode mostrar tudo numa coluna só, com os acentos trocados. Para abrir certo, use <strong>Dados → De Texto/CSV</strong>, escolha a origem <strong>65001: Unicode (UTF-8)</strong> e o delimitador <strong>vírgula</strong>. O LibreOffice Calc e o Google Planilhas perguntam isso ao abrir. Quando for enviar um CSV para alguém, diga qual é o separador e a codificação.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O formato JSON</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">JSON</span></div>
+<p>JSON (<em>JavaScript Object Notation</em>) é um formato de texto para guardar dados com estrutura: dicionários, listas, números, textos e verdadeiro ou falso. Ele se parece muito com um dicionário do Python. Quase todo site e aplicativo troca dados em JSON com o servidor, pelas chamadas APIs. O CSV é ótimo para tabelas; o JSON é melhor quando os dados têm partes dentro de partes.</p>
+</div>
+<p>Crie o <code>exportar.py</code>, que lê o CSV e grava os mesmos chamados em JSON:</p>
+<div class="code py"><div class="cbar"><span>exportar.py</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1"># exportar.py - copia os chamados do CSV para um arquivo JSON</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"chamados.csv"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">arquivo</span><span class="p">:</span>
+    <span class="n">fila</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">arquivo</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="n">fila</span><span class="p">:</span>
+    <span class="n">chamado</span><span class="p">[</span><span class="s2">"prazo"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">chamado</span><span class="p">[</span><span class="s2">"prazo"</span><span class="p">])</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"chamados.json"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">arquivo</span><span class="p">:</span>
+    <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">arquivo</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span><span class="si">}</span><span class="s2"> chamado(s) exportado(s) para chamados.json"</span><span class="p">)</span>
+</pre></div>
+<p>Abra o <code>chamados.json</code> e compare com o CSV. O <code>indent=2</code> deixa o arquivo legível, com recuo. O <code>ensure_ascii=False</code> grava o <code>é</code> como <code>é</code>; sem ele, aparece <code>\u00e9</code>. Para ler de volta, use <code>json.load(arquivo)</code>: o resultado já é uma lista de dicionários, e o prazo volta como número.</p>
+<figure id="figura-lp10-2"><a aria-label="Ampliar a figura LP10.2" class="ampliar" href="figuras/fig102.webp"><img alt="À esquerda, a fila na memória, uma lista de dicionários que some quando o programa fecha. Setas levam para dois arquivos: csv.DictWriter grava o chamados.csv, com cabeçalho e uma linha com a descrição entre aspas por causa da vírgula, e csv.DictReader lê de volta, tudo como texto. json.dump grava o chamados.json, com o mesmo chamado em formato de chaves e valores, e json.load lê de volta com o prazo como número. Embaixo, a palavra média em UTF-8 vira 6 bytes, 6D C3 A9 64 69 61, porque o é ocupa dois bytes; lida com a codificação errada, aparece mÃ©dia.. Os mesmos chamados na memória, num arquivo CSV e num arquivo JSON. Gravados em UTF-8, os acentos ocupam mais de um byte." height="923" loading="lazy" src="figuras/fig102.webp" width="1800"/></a><figcaption><b>Figura LP10.2</b> Os mesmos chamados na memória, num arquivo CSV e num arquivo JSON. Gravados em UTF-8, os acentos ocupam mais de um byte.</figcaption></figure>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KeyError: 'Prioridade'</code></td>
+<td>A chave foi escrita diferente: maiúscula, acento ou espaço</td>
+<td>Confira as chaves com <code>print(chamado.keys())</code>, ou use <code>get()</code></td>
+</tr>
+<tr>
+<td><code>FileNotFoundError: [Errno 2] No such file or directory: 'chamados.csv'</code></td>
+<td>O arquivo ainda não existe, ou o terminal está em outra pasta</td>
+<td>Teste com <code>Path(ARQUIVO).exists()</code> e confira a pasta com <code>pwd</code></td>
+</tr>
+<tr>
+<td>A palavra <code>média</code> aparece como <code>mÃ©dia</code></td>
+<td>O arquivo foi gravado ou lido sem <code>encoding="utf-8"</code></td>
+<td>Use sempre <code>encoding="utf-8"</code> no <code>open()</code></td>
+</tr>
+<tr>
+<td>Linhas em branco entre os registros do CSV</td>
+<td>Faltou o <code>newline=""</code> no <code>open()</code></td>
+<td>Abra com <code>newline=""</code> para ler e gravar CSV</td>
+</tr>
+<tr>
+<td>Os chamados antigos sumiram do arquivo</td>
+<td>Abriu com <code>"w"</code>, que apaga, antes de carregar o que havia</td>
+<td>Carregue o arquivo no começo e só depois grave a fila inteira</td>
+</tr>
+<tr>
+<td><code>TypeError: '&lt;' not supported between instances of 'str' and 'int'</code></td>
+<td>O prazo voltou do CSV como texto</td>
+<td>Converta com <code>int()</code> ao carregar</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “gere 15 chamados de help desk fictícios no formato CSV, com as colunas descricao, sala, prioridade e prazo”. Salve como <code>chamados.csv</code> e rode o seu programa. Depois <strong>confira</strong> os dados antes de confiar neles: todas as linhas têm 4 colunas? Todas as prioridades são alta, média ou baixa? Os prazos batem com a prioridade? Dados de teste gerados por IA economizam tempo, mas quase sempre trazem algum erro. E nunca cole numa IA chamados de verdade, com nomes e contatos de pessoas.</p>
+<h2 id="no-celular">No celular</h2>
+<p>No Pydroid 3 (Android) ou no a-Shell (iPhone), rode o <code>chamados.py</code>, cadastre dois chamados e abra o <code>chamados.csv</code> no app de planilhas do celular. Depois, abra no navegador o endereço <code>https://brasilapi.com.br/api/cep/v1/01001000</code>. A resposta é um JSON com o endereço daquele CEP. Quais são as chaves? Troque o CEP pelo da escola e veja a resposta mudar. É assim que um aplicativo pede dados a um servidor.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dicionário</td>
+<td>Dictionary</td>
+</tr>
+<tr>
+<td>Chave e valor</td>
+<td>Key and value</td>
+</tr>
+<tr>
+<td>Arquivo</td>
+<td>File</td>
+</tr>
+<tr>
+<td>Codificação de caracteres</td>
+<td>Character encoding</td>
+</tr>
+<tr>
+<td>Valores separados por vírgula</td>
+<td>Comma-separated values (CSV)</td>
+</tr>
+<tr>
+<td>Cabeçalho</td>
+<td>Header</td>
+</tr>
+<tr>
+<td>Registro e campo</td>
+<td>Record and field</td>
+</tr>
+<tr>
+<td>Constante</td>
+<td>Constant</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>O coordenador quer saber quais salas dão mais problema. Acrescente a opção 5, “Chamados por sala”: o programa monta um dicionário em que a chave é a sala e o valor é quantos chamados ela tem, como <code>{"204": 3, "Lab 2": 1}</code>, e mostra a sala com mais chamados. Dica: <code>contagem[sala] = contagem.get(sala, 0) + 1</code>.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem, com o venv da <code>triagem</code> ativo. Dentro de <code>triagem</code>, crie a pasta <code>lista_lp10</code> e um arquivo para cada exercício (<code>ex01.py</code>, <code>ex02.py</code>…), com o comentário de cabeçalho; o exercício de modo interativo também vira arquivo, com um <code>print()</code> em cada linha. Rode os programas de dentro da pasta (<code>cd lista_lp10</code>), para que os arquivos que eles criam fiquem lá. Cada exercício diz como conferir sozinho; nos programas com <code>input()</code>, digite exatamente as respostas indicadas. Quando o exercício pede previsão, escreva no caderno <strong>antes</strong> de rodar. Um recurso pequeno para esta lista: <code>{}</code> é um dicionário vazio, como o <code>[]</code> é uma lista vazia. Todos os dados desta lista são inventados, então os arquivos <code>.csv</code>, <code>.txt</code> e <code>.json</code> podem ir no commit. No fim da aula, commit, push e a rotina de saída do capítulo <a href="lp3.html">LP3</a>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li>
+<p><strong>A ficha do notebook de empréstimo.</strong> No modo interativo, crie <code>notebook = {"patrimonio": "NB-07", "sala": "Lab 2", "bateria": 80, "carregador": True}</code>. Escreva no caderno o resultado de cada linha e só depois digite: <code>notebook["sala"]</code>, <code>len(notebook)</code>, <code>"bateria" in notebook</code>, <code>"Lab 2" in notebook</code> e <code>notebook.get("reserva", "sem reserva")</code>. Depois troque a bateria para 35, acrescente a chave <code>"reserva"</code> com o valor <code>"2º A"</code>, mostre <code>notebook</code> e <code>len(notebook)</code>. Por último, digite <code>notebook["Sala"]</code>. <em>Confira:</em> <code>'Lab 2'</code>, <code>4</code>, <code>True</code>, <code>False</code>, <code>'sem reserva'</code>; depois, <code>{'patrimonio': 'NB-07', 'sala': 'Lab 2', 'bateria': 35, 'carregador': True, 'reserva': '2º A'}</code> e <code>5</code>; e, no fim, <code>KeyError: 'Sala'</code>. Se você previu <code>True</code> para <code>"Lab 2" in notebook</code>, anote no caderno: o <code>in</code> de um dicionário procura nas <strong>chaves</strong>, não nos valores. Repare também que a bateria trocou de valor sem sair do lugar.</p>
+</li>
+<li>
+<p><strong>Uma ficha pelo teclado.</strong> O <code>ex02.py</code> começa com <code>ficha = {}</code>, pergunta <code>Patrimônio: </code>, <code>Tipo: </code> e <code>Sala: </code>, limpa as respostas com <code>.strip()</code> (o tipo também com <code>.lower()</code>) e guarda cada uma na chave <code>patrimonio</code>, <code>tipo</code> ou <code>sala</code>. Depois acrescenta a chave <code>conferido</code> com o valor <code>"sim"</code>, mostra cada par com <code>items()</code>, no formato <code>chave: valor</code>, e a linha <code>Campos: N</code>. Por fim, pergunta <code>Qual campo quer ver? </code> e mostra o valor com <code>get()</code>, ou <code>Esse campo não existe na ficha.</code>. <em>Confira:</em> com <code>PC-14</code>, <code>Monitor</code> (com espaços), <code>204</code> e <code>tipo</code>, aparecem as quatro linhas <code>patrimonio: PC-14</code>, <code>tipo: monitor</code>, <code>sala: 204</code>, <code>conferido: sim</code>, depois <code>Campos: 4</code> e <code>monitor</code>. Rode de novo e peça <code>Tipo</code>, com maiúscula: aparece o aviso. É a Boa prática do Passo 1: <code>"Tipo"</code> e <code>"tipo"</code> são chaves diferentes.</p>
+</li>
+<li>
+<p><strong>Um dicionário no lugar do <code>if</code>.</strong> Copie este programa para o <code>ex03.py</code> e rode com <code>ok</code>, <code>Sem Rede</code>, <code>lento</code>, <code>DEFEITO</code> e <code>queimado</code>, anotando cada saída:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">estado</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Estado do computador: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">estado</span> <span class="o">==</span> <span class="s2">"ok"</span><span class="p">:</span>
+    <span class="n">acao</span> <span class="o">=</span> <span class="s2">"nada a fazer"</span>
+<span class="k">elif</span> <span class="n">estado</span> <span class="o">==</span> <span class="s2">"sem rede"</span><span class="p">:</span>
+    <span class="n">acao</span> <span class="o">=</span> <span class="s2">"conferir o cabo e a porta do switch"</span>
+<span class="k">elif</span> <span class="n">estado</span> <span class="o">==</span> <span class="s2">"lento"</span><span class="p">:</span>
+    <span class="n">acao</span> <span class="o">=</span> <span class="s2">"abrir o Gerenciador de Tarefas"</span>
+<span class="k">elif</span> <span class="n">estado</span> <span class="o">==</span> <span class="s2">"defeito"</span><span class="p">:</span>
+    <span class="n">acao</span> <span class="o">=</span> <span class="s2">"abrir um chamado"</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">acao</span> <span class="o">=</span> <span class="s2">"estado desconhecido"</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ação: </span><span class="si">{</span><span class="n">acao</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p>Agora reescreva com uma constante <code>ACOES</code>, um dicionário em que a chave é o estado e o valor é a ação, e troque toda a cadeia de <code>if</code> por uma linha com <code>get()</code> e o valor padrão <code>"estado desconhecido"</code>, como os prazos do Passo 2. <em>Confira:</em> as cinco saídas têm de ser idênticas às que você anotou, de <code>Ação: nada a fazer</code> até <code>Ação: estado desconhecido</code>. Responda no caderno: para acrescentar o estado <code>sem imagem</code> (“conferir o cabo do monitor”), quantas linhas você mudaria em cada versão?</p>
+</li>
+<li>
+<p><strong>Diário de ocorrências.</strong> O <code>ex04.py</code> pergunta <code>Ocorrência: </code>, acrescenta a resposta numa linha nova do arquivo <code>ocorrencias.txt</code> (modo <code>"a"</code>, com <code>encoding="utf-8"</code> e o <code>\n</code> no fim) e depois lê o arquivo inteiro, mostrando cada linha numerada a partir de 1 e, no fim, <code>Total: N ocorrência(s)</code>. Rode três vezes, com <code>Projetor sem imagem na sala 105</code>, <code>Cabo de rede rompido no Lab 2</code> e <code>Teclado sem a tecla ç no 204</code>. <em>Confira:</em> a terceira execução mostra as três linhas, numeradas de 1 a 3, e <code>Total: 3 ocorrência(s)</code>; abra o <code>ocorrencias.txt</code> no VS Code e confira o <code>ç</code> e o <code>UTF-8</code> na barra de baixo. Agora apague o arquivo pelo Explorer do VS Code e rode com <code>Mouse sem fio sem pilha</code>: aparece <code>Total: 1 ocorrência(s)</code>, sem erro nenhum. Escreva no caderno por quê: o que o modo <code>"a"</code> faz quando o arquivo não existe?</p>
+</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li>
+<p><strong>Quantos em cada estado.</strong> O <code>ex05.py</code> começa com o mapa do laboratório do exercício 8 da Lista do <a href="lp9.html">LP9</a>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">mapa</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span><span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"sem rede"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"defeito"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">],</span>
+    <span class="p">[</span><span class="s2">"defeito"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"ok"</span><span class="p">,</span> <span class="s2">"sem rede"</span><span class="p">],</span>
+<span class="p">]</span>
+</pre></div>
+<p>Com <code>contagem = {"ok": 0, "sem rede": 0, "defeito": 0}</code> e um <code>for</code> dentro de outro, conte quantos computadores estão em cada estado, no laboratório inteiro, e mostre <code>estado: quantidade</code> com <code>items()</code>. <em>Confira:</em> <code>ok: 11</code>, <code>sem rede: 2</code> e <code>defeito: 2</code>. Agora troque o terceiro computador da fileira 1 para <code>"sem mouse"</code> e rode: o programa para com <code>KeyError: 'sem mouse'</code>. Proteja com um <code>if estado in contagem:</code> e, no <code>else</code>, mostre <code>Estado desconhecido: …</code>. <em>Confira de novo:</em> <code>Estado desconhecido: sem mouse</code>, <code>ok: 10</code>, <code>sem rede: 2</code> e <code>defeito: 2</code>. No <a href="lp9.html">LP9</a>, você contou com <code>count()</code> uma fileira de cada vez; o dicionário conta todos os estados numa passada só.</p>
+</li>
+<li>
+<p><strong>Empréstimos atrasados.</strong> O <code>ex06.py</code> começa com a constante <code>PRAZO = 3</code> e uma lista de dicionários:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">emprestimos</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"item"</span><span class="p">:</span> <span class="s2">"notebook 3"</span><span class="p">,</span> <span class="s2">"turma"</span><span class="p">:</span> <span class="s2">"2º A"</span><span class="p">,</span> <span class="s2">"dias"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"item"</span><span class="p">:</span> <span class="s2">"projetor"</span><span class="p">,</span> <span class="s2">"turma"</span><span class="p">:</span> <span class="s2">"1º B"</span><span class="p">,</span> <span class="s2">"dias"</span><span class="p">:</span> <span class="mi">5</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"item"</span><span class="p">:</span> <span class="s2">"notebook 7"</span><span class="p">,</span> <span class="s2">"turma"</span><span class="p">:</span> <span class="s2">"3º C"</span><span class="p">,</span> <span class="s2">"dias"</span><span class="p">:</span> <span class="mi">4</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"item"</span><span class="p">:</span> <span class="s2">"caixa de som"</span><span class="p">,</span> <span class="s2">"turma"</span><span class="p">:</span> <span class="s2">"2º A"</span><span class="p">,</span> <span class="s2">"dias"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"item"</span><span class="p">:</span> <span class="s2">"webcam"</span><span class="p">,</span> <span class="s2">"turma"</span><span class="p">:</span> <span class="s2">"1º B"</span><span class="p">,</span> <span class="s2">"dias"</span><span class="p">:</span> <span class="mi">3</span><span class="p">},</span>
+<span class="p">]</span>
+</pre></div>
+<p>Mostre cada empréstimo com mais dias que o prazo no formato <code>Atrasado: item (turma), N dias</code> e depois <code>Atrasados: N de M</code>. Em seguida, pergunte <code>Turma: </code> e liste os itens dessa turma, um por linha com <code>- </code>, ou mostre <code>Nenhum empréstimo para essa turma.</code>. <em>Confira:</em> atrasados o projetor (1º B, 5 dias) e o notebook 7 (3º C, 4 dias), <code>Atrasados: 2 de 5</code>; a webcam, com 3 dias, <strong>não</strong> está atrasada. Com <code>2º A</code>, aparecem <code>- notebook 3</code> e <code>- caixa de som</code>; com <code>3º A</code>, o aviso. Compare com as listas paralelas do exercício 7 da Lista do <a href="lp9.html">LP9</a>: aqui o item, a turma e os dias andam sempre juntos.</p>
+</li>
+<li>
+<p><strong>Reservas em CSV.</strong> O <code>ex07.py</code> lê reservas até a sala ser <code>fim</code> (em qualquer caixa): para cada uma, pergunta <code>Sala (ou fim): </code>, <code>Horário: </code> e <code>Turma: </code> e acrescenta um dicionário com as chaves <code>sala</code>, <code>horario</code> e <code>turma</code> numa lista. No fim, grava a lista em <code>reservas.csv</code> com o <code>DictWriter</code> (modo <code>"w"</code>, <code>encoding="utf-8"</code> e <code>newline=""</code>), mostra <code>N reserva(s) gravada(s).</code> e lê o arquivo de volta com o <code>DictReader</code>, mostrando <code>sala | horario | turma</code> em cada linha. Digite <code>Lab 1</code>, <code>terça, 2º horário</code>, <code>2º A</code>, <code>204</code>, <code>quarta, 1º horário</code>, <code>1º B</code> e <code>fim</code>. <em>Confira:</em> <code>2 reserva(s) gravada(s).</code> e as duas linhas com o horário inteiro. Abra o <code>reservas.csv</code> no VS Code: o cabeçalho é <code>sala,horario,turma</code> e o horário com vírgula está entre aspas, <code>"terça, 2º horário"</code>. Agora rode de novo e digite só <code>fim</code>: o arquivo fica só com o cabeçalho, e as duas reservas sumiram. Escreva no caderno qual linha do Erro comum explica isso e o que o <code>chamados.py</code> do Passo 6 faz para não perder nada.</p>
+</li>
+<li>
+<p><strong>Relatório das impressões.</strong> Crie, no VS Code, o arquivo <code>impressoes.csv</code>, exatamente assim:</p>
+<div class="code plain"><pre tabindex="0">data,sala,paginas
+02/03,204,40
+02/03,Lab 2,15
+03/03,105,22
+03/03,Lab 2,38
+04/03,204,9
+04/03,Lab 2,61
+</pre></div>
+<p>O <code>ex08.py</code> lê o arquivo com o <code>DictReader</code> e mostra <code>Total: N páginas</code>, o registro com mais páginas, no formato <code>Maior registro: data, sala X, N páginas</code>, e <code>Lab 2: N páginas</code>. <em>Confira:</em> <code>Total: 185 páginas</code>, <code>Maior registro: 04/03, sala Lab 2, 61 páginas</code> e <code>Lab 2: 114 páginas</code>. Antes de converter com <code>int()</code>, faça uma vez sem converter e leia a última linha do erro: <code>TypeError: unsupported operand type(s) for +=: 'int' and 'str'</code>. O <code>+=</code> tentou somar o número <code>0</code> com o texto <code>"40"</code>, porque do arquivo tudo volta como texto.</p>
+</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li>
+<p><strong>A configuração do laboratório em JSON.</strong> O <code>ex09.py</code> usa o arquivo <code>laboratorio.json</code>. Se ele existe (<code>Path(…).exists()</code>), carrega com <code>json.load()</code>; se não, começa com <code>{"laboratorio": "Lab 2", "computadores": 32, "impressora": True, "aberturas": 0}</code>. Em seguida, soma 1 em <code>aberturas</code>, grava de volta com <code>json.dump(…, ensure_ascii=False, indent=2)</code> e mostra <code>Lab 2: 32 computadores</code> e <code>Programa aberto N vez(es).</code>. <em>Confira:</em> rodando três vezes, o número vai de 1 a 3. Abra o <code>laboratorio.json</code>: o <code>32</code> está sem aspas e o <code>True</code> virou <code>true</code>, com minúscula. Agora mude, no próprio VS Code, o número de computadores para 30, salve e rode: <code>Lab 2: 30 computadores</code> e <code>Programa aberto 4 vez(es).</code>, porque o JSON devolve o número como número. Por fim, apague a vírgula depois de <code>"Lab 2"</code>, salve e rode: <code>json.decoder.JSONDecodeError: Expecting ',' delimiter: line 3 …</code>. A mensagem aponta a linha do arquivo, não a do programa. Conserte o arquivo e rode mais uma vez.</p>
+</li>
+<li>
+<p><strong>Chamados agrupados por prioridade.</strong> O <code>ex10.py</code> começa com esta fila:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">fila</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Rede caiu"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"204"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"alta"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Mouse falhando"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"105"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"baixa"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Projetor não liga"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"105"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"média"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Sem internet no Lab 2"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"Lab 2"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"alta"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Teclado sem a tecla ç"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"204"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"baixa"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Portal não abre"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"Lab 1"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"média"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Impressora sem toner"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"Lab 1"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"baixa"</span><span class="p">},</span>
+<span class="p">]</span>
+</pre></div>
+<p>Monte <code>grupos = {"alta": [], "média": [], "baixa": []}</code>: um dicionário em que cada valor é uma <strong>lista</strong>. Num <code>for</code>, acrescente a descrição de cada chamado na lista da prioridade dele, com uma linha só: <code>grupos[chamado["prioridade"]].append(…)</code>. Depois mostre cada prioridade com a quantidade entre parênteses e, embaixo, as descrições, com dois espaços e <code>- </code> na frente. Por último, mostre <code>grupos["baixa"][0]</code>. <em>Confira:</em> <code>alta (2):</code> com <code>Rede caiu</code> e <code>Sem internet no Lab 2</code>; <code>média (2):</code> com <code>Projetor não liga</code> e <code>Portal não abre</code>; <code>baixa (3):</code> com <code>Mouse falhando</code>, <code>Teclado sem a tecla ç</code> e <code>Impressora sem toner</code>; e, na última linha, <code>Mouse falhando</code>. Escreva no caderno como você leu <code>grupos["baixa"][0]</code>: primeiro a chave, depois a posição.</p>
+</li>
+<li>
+<p><strong>O arquivo que esquece.</strong> Este programa registra o uso do laboratório fora do horário de aula, mas tem três defeitos. Copie para o <code>ex11.py</code>:</p>
+<div class="code py"><div class="cbar"><span>visitas.py</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1"># visitas.py - registra o uso do laboratório fora do horário de aula</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">ARQUIVO</span> <span class="o">=</span> <span class="s2">"visitas.csv"</span>
+<span class="n">CAMPOS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"data"</span><span class="p">,</span> <span class="s2">"turma"</span><span class="p">,</span> <span class="s2">"motivo"</span><span class="p">]</span>
+
+<span class="n">visitas</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">if</span> <span class="n">Path</span><span class="p">(</span><span class="n">ARQUIVO</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">ARQUIVO</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">arquivo</span><span class="p">:</span>
+        <span class="n">visitas</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">arquivo</span><span class="p">))</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Data (dd/mm): "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="n">turma</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Turma: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="n">motivo</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Motivo: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="n">visitas</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"data"</span><span class="p">:</span> <span class="n">data</span><span class="p">,</span> <span class="s2">"turma"</span><span class="p">:</span> <span class="n">turma</span><span class="p">,</span> <span class="s2">"motivo"</span><span class="p">:</span> <span class="n">motivo</span><span class="p">}]</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">ARQUIVO</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">arquivo</span><span class="p">:</span>
+    <span class="n">escritor</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span><span class="n">arquivo</span><span class="p">,</span> <span class="n">fieldnames</span><span class="o">=</span><span class="n">CAMPOS</span><span class="p">)</span>
+    <span class="n">escritor</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>
+    <span class="n">escritor</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">visitas</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">visitas</span><span class="p">)</span><span class="si">}</span><span class="s2"> visita(s) registrada(s)."</span><span class="p">)</span>
+</pre></div>
+<p>Rode duas vezes: <code>10/03</code>, <code>2º A</code>, <code>manutenção do projetor</code> e depois <code>11/03</code>, <code>3º C</code>, <code>ensaio da apresentação</code>. A segunda execução diz <code>1 visita(s) registrada(s).</code>: a primeira visita sumiu. Ache e conserte os três defeitos, um de cada vez, rodando de novo depois de cada conserto (apague o <code>visitas.csv</code> antes de testar). Pista: um deles apaga a lista carregada, e os outros dois estão nos dois <code>open()</code>; compare com o <code>chamados.py</code> do Passo 6. No Windows do laboratório, os dois do <code>open()</code> aparecem como linhas em branco entre os registros e, depois do primeiro conserto, como <code>manutenÃ§Ã£o</code> no arquivo. <em>Confira:</em> com os três consertos, a segunda execução diz <code>2 visita(s) registrada(s).</code>, e o <code>visitas.csv</code> tem o cabeçalho e as duas visitas, sem linha em branco e com os acentos certos.</p>
+</li>
+<li>
+<p><strong>Troca de cadeiras: as chaves das salas.</strong> Cada um escreve o seu <code>ex12.py</code>: o controle das chaves das salas, guardado em <code>chaves.json</code>. Se o arquivo não existe, as chaves começam em <code>{"204": "portaria", "105": "portaria", "Lab 1": "portaria", "Lab 2": "portaria"}</code>. O menu tem <code>1 - Retirar  2 - Devolver  3 - Ver as chaves  0 - Sair</code>. Retirar pergunta a sala e, se a chave estiver na portaria, pergunta a turma, guarda e mostra <code>Chave da 204 entregue ao 2º A.</code>; se já estiver com uma turma, <code>A chave da 204 já está com o 2º A.</code>. Devolver volta a chave para <code>"portaria"</code> e mostra <code>Chave da 204 devolvida.</code>, ou <code>A chave da 105 já está na portaria.</code>. Sala fora do dicionário: <code>Sala não cadastrada.</code>; opção que não existe: <code>Opção inválida.</code>. O arquivo é gravado depois de toda retirada e toda devolução. Troquem de computador: o colega roda o seu programa com os casos abaixo e marca os que erraram. <em>Confira:</em> retirar a <code>204</code> para o <code>2º A</code>; retirar a <code>204</code> de novo (já está com o 2º A); devolver a <code>105</code> (já está na portaria); retirar a <code>301</code> (não cadastrada); ver as chaves (<code>204: 2º A</code> e as outras três na portaria); sair. Abra de novo: a opção 3 ainda mostra <code>204: 2º A</code>. Devolva a <code>204</code> e confira. Se o colega achar um erro, ele diz em que caso errou, e não como consertar: quem conserta é o dono do código. Guarde o <code>ex12.py</code>: ele volta no capítulo <a href="lp11.html">LP11</a>.</p>
+</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Mais ferramentas do dicionário.</strong> O dicionário tem mais recursos do que o capítulo mostrou: <code>del notebook["reserva"]</code> apaga uma chave, <code>list(notebook)</code> dá a lista das chaves, e o <code>values()</code> entrega só os valores. Use esses recursos no <code>notebook</code> do exercício 1 e depois descubra, no modo interativo, o que o <code>dict()</code> monta a partir de uma lista de pares. Leitura: documentação oficial do Python em português, <em>Tutorial</em>, seção 5.5, <em>Dicionários</em> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/tutorial/datastructures.html).</li>
+<li><strong>CSV com ponto e vírgula.</strong> O Excel em português espera ponto e vírgula, como diz a Comunicação técnica do Passo 6. Grave o <code>reservas.csv</code> do exercício 7 com <code>csv.DictWriter(arquivo, fieldnames=CAMPOS, delimiter=";")</code> e abra no Excel com dois cliques. O que mudou? O que acontece quando o seu <code>DictReader</code> lê esse arquivo sem o <code>delimiter=";"</code>? Leitura: documentação oficial do Python em português, <em>csv — Leitura e escrita de arquivos CSV</em>, seções <em>Dialects and formatting parameters</em> e <em>Exemplos</em> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/library/csv.html).</li>
+<li><strong>O JSON por dentro.</strong> O site oficial do formato desenha, com diagramas, tudo o que um JSON pode ter: objeto, array, valor, string e número. Leia e responda: o que o Python grava quando o valor é <code>None</code>? Teste com <code>json.dumps({"tecnico": None})</code>. E por que o <code>laboratorio.json</code> do exercício 9 não aceita uma vírgula sobrando depois do último item? Leitura: <em>Introdução ao JSON</em>, em português (<a href="https://json.org/json-pt.html" rel="noopener">json.org/json-pt.html</a>).</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>Cada chamado é um dicionário com as chaves <code>descricao</code>, <code>sala</code>, <code>prioridade</code> e <code>prazo</code></li>
+<li>O programa carrega o <code>chamados.csv</code> ao abrir e funciona quando o arquivo ainda não existe</li>
+<li>Novo chamado e atender gravam o arquivo, com <code>encoding="utf-8"</code> e <code>newline=""</code></li>
+<li>Uma descrição com vírgula fica entre aspas no CSV e volta inteira</li>
+<li>O prazo volta do arquivo como número</li>
+<li>O <code>exportar.py</code> gera um <code>chamados.json</code> legível e com acentos</li>
+<li>O commit está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre acessar <code>chamado[1]</code> numa lista e <code>chamado["prioridade"]</code> num dicionário? Qual é mais fácil de ler?</li>
+<li>O que acontece com <code>chamado["telefone"]</code> se a chave não existe? E com <code>chamado.get("telefone")</code>?</li>
+<li>Qual é a diferença entre os modos <code>"w"</code>, <code>"a"</code> e <code>"r"</code> do <code>open()</code>?</li>
+<li>Por que o prazo precisa de <code>int()</code> quando volta do CSV, mas não quando volta do JSON?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva <code>contatos.py</code>: um dicionário em que a chave é o nome do setor da escola e o valor é o ramal. O programa pergunta um setor e mostra o ramal, ou avisa que o setor não está cadastrado.</li>
+<li>Escreva <code>leituras.py</code>: o programa pede 5 temperaturas do rack de servidores e grava cada uma numa linha de <code>leituras.csv</code>, com as colunas <code>hora</code> e <code>temperatura</code>. Depois lê o arquivo e mostra a média.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Mude o <code>chamados.py</code> para guardar os chamados em JSON em vez de CSV. O que ficou mais fácil? O que ficou mais difícil? Qual você usaria se o coordenador quisesse abrir os dados numa planilha?</li>
+<li>Pesquise o que é uma API e encontre outra API pública brasileira que responde em JSON, sem precisar de cadastro. Escreva no README o endereço, o que ela devolve e três chaves da resposta.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Dicionário, CSV e JSON (no papel).</strong> Considere este dicionário:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">equipamento</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"patrimonio"</span><span class="p">:</span> <span class="s2">"1002"</span><span class="p">,</span> <span class="s2">"tipo"</span><span class="p">:</span> <span class="s2">"teclado"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"Lab 2"</span><span class="p">,</span> <span class="s2">"funciona"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+</pre></div>
+<p>(a) O que mostra <code>print(equipamento["sala"])</code>? (b) O que acontece com <code>print(equipamento["Sala"])</code>? (c) Escreva a linha que muda a sala para <code>"204"</code> e a linha que acrescenta a chave <code>"tecnico"</code> com o valor <code>"Bruno"</code>. (d) Depois dessas mudanças, escreva como esse equipamento ficaria num arquivo CSV, com cabeçalho, e num arquivo JSON.</p>
+<p><strong>Tarefa 2 — Inventário do laboratório (no celular ou no computador).</strong> Escreva <code>inventario.py</code>, que guarda os equipamentos em <code>inventario.csv</code>, com as colunas <code>patrimonio</code>, <code>equipamento</code> e <code>sala</code>. O menu tem: 1 cadastrar, 2 listar, 3 buscar por sala e 0 sair. Ao cadastrar, o programa recusa um número de patrimônio que já existe. Os dados continuam lá quando o programa é aberto de novo. Envie no canal da turma o código e o <code>inventario.csv</code> com pelo menos 4 equipamentos.</p>
+<p><strong>Na correção, esteja pronto para:</strong> abrir o seu <code>inventario.csv</code> e explicar cada linha, e mudar o programa na hora para guardar mais uma coluna.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dicionário</td>
+<td>(a), (b) e (c) estão certos</td>
+</tr>
+<tr>
+<td>Formatos</td>
+<td>O CSV e o JSON estão certos, inclusive o valor booleano</td>
+</tr>
+<tr>
+<td>Arquivo</td>
+<td>Carrega ao abrir, grava ao cadastrar e usa <code>encoding="utf-8"</code></td>
+</tr>
+<tr>
+<td>Regras</td>
+<td>Recusa patrimônio repetido e a busca por sala funciona</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-lp10-1"><strong>Questão SAEP LP10.1 — Média.</strong> Um programa de help desk guarda cada chamado num dicionário:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">chamado</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Impressora sem toner"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"105"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"baixa"</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">chamado</span><span class="p">[</span><span class="s2">"prazo"</span><span class="p">])</span>
+</pre></div>
+<p>O que acontece quando a segunda linha roda?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Aparece <code>None</code>, porque a chave <code>prazo</code> não tem valor.</li>
+<li><strong>B)</strong> O programa para com <code>KeyError: 'prazo'</code>, porque essa chave não existe no dicionário.</li>
+<li><strong>C)</strong> Aparece <code>0</code>, o valor padrão de um número que não foi informado.</li>
+<li><strong>D)</strong> Aparece a palavra <code>prazo</code>, porque o valor procurado está entre aspas.</li>
+</ul>
+<p class="questao" id="questao-saep-lp10-2"><strong>Questão SAEP LP10.2 — Difícil.</strong> Para gravar os chamados num arquivo CSV, um técnico escreveu, sem usar o módulo <code>csv</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">linha</span> <span class="o">=</span> <span class="n">descricao</span> <span class="o">+</span> <span class="s2">","</span> <span class="o">+</span> <span class="n">sala</span> <span class="o">+</span> <span class="s2">","</span> <span class="o">+</span> <span class="n">prioridade</span>
+<span class="n">arquivo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">linha</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p>Um usuário registrou a descrição <code>Rede caiu, sem internet</code>. Ao abrir o arquivo numa planilha, o que acontece com essa linha e qual é a melhor solução?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> A linha aparece certa, porque a descrição é um texto e o Python protege o texto.</li>
+<li><strong>B)</strong> A linha fica com 4 colunas em vez de 3; a solução é apagar as vírgulas que o usuário digitar na descrição.</li>
+<li><strong>C)</strong> O Python mostra um <code>SyntaxError</code> por causa da vírgula dentro do texto.</li>
+<li><strong>D)</strong> A linha fica com 4 colunas em vez de 3; a solução é gravar com o módulo <code>csv</code>, que coloca entre aspas o campo que tem vírgula.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Manzano e Oliveira, <em>Algoritmos</em> (Érica).</strong> Capítulo 9: estruturas de dados heterogêneas (registros e matrizes de registros), a mesma ideia da lista de dicionários.</li>
+<li><strong>Bhargava, <em>Entendendo Algoritmos</em> (Novatec).</strong> Capítulo 5: tabelas hash, a ideia por trás dos dicionários, e por que achar um valor pela chave é tão rápido.</li>
+<li><strong>Documentação oficial do Python</strong>, <a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>, <em>Tutorial</em>, seções 5.5 (<em>Dictionaries</em>) e 7.2 (<em>Reading and Writing Files</em>), e as páginas dos módulos <code>csv</code> e <code>json</code>.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> repare no <code>chamados.py</code>. O trecho que grava o arquivo aparece duas vezes, igualzinho, nas opções 1 e 3. Se você precisar acrescentar uma coluna, vai ter que lembrar de mudar nos dois lugares. No capítulo <a href="lp11.html">LP11</a> você aprende a criar <strong>funções</strong>: escreve o trecho uma vez, dá um nome a ele, como <code>salvar_fila()</code>, e usa quantas vezes quiser.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Dicionário e arquivo</span></div>
+<p>A prova cobra o acesso por chave num dicionário e a gravação de dados em CSV e JSON sem estragar o arquivo. Pode ser a chave <code>prazo</code> que não existe e derruba o programa, ou a descrição “Rede caiu, sem internet” que ganha uma coluna a mais no CSV feito à mão. Na Preparação para o SAEP, no fim do livro, este assunto aparece junto com o JSON que a estação manda e o JSONB do banco.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="lp9.html"><span>Anterior</span><b>LP9</b> Listas e matrizes</a><a class="prox" href="lp11.html"><span>Próximo</span><b>LP11</b> Funções, módulos e boas práticas</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Criar um dicionário e acessar pela chave</a></li><li class="n3"><a href="#passo-2">2. Percorrer um dicionário e contar com ele</a></li><li class="n3"><a href="#passo-3">3. Uma lista de dicionários</a></li><li class="n3"><a href="#passo-4">4. Ler e gravar um arquivo de texto</a></li><li class="n3"><a href="#passo-5">5. O formato CSV</a></li><li class="n3"><a href="#passo-6">6. O chamados.py</a></li><li class="n3"><a href="#passo-7">7. O formato JSON</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html" aria-current="page"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

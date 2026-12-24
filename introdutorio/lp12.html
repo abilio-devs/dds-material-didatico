@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP12 Busca, ordenação e testes com pytest | Introdutório</title>
+<meta name="description" content="LP12, Busca, ordenação e testes com pytest. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">LP12</p>
+<h1>Busca, ordenação e testes com pytest</h1>
+<dl><div><dt>Tempo</dt><dd>11 aulas</dd></div><div><dt>Semanas</dt><dd>19 a 21</dd></div><div><dt>Habilidades</dt><dd>H64</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Dar um número a cada chamado</a></li><li class="n3"><a href="#passo-2">2. Busca sequencial</a></li><li class="n3"><a href="#passo-3">3. Busca binária</a></li><li class="n3"><a href="#passo-4">4. Ordenar pelo método da bolha</a></li><li class="n3"><a href="#passo-5">5. O jeito do dia a dia: sorted() com key</a></li><li class="n3"><a href="#passo-6">6. As opções novas no menu</a></li><li class="n3"><a href="#passo-7">7. Testes com pytest</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capLP12">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O help desk com duas opções novas: <strong>buscar um chamado pelo número</strong> e <strong>ver a fila ordenada por prazo</strong>, sem bagunçar a ordem de atendimento. Cada chamado agora tem um número. As funções de busca e ordenação ficam no módulo <code>busca.py</code>, e todos os testes do projeto rodam com um comando só: <code>pytest</code>.</p></div><div class="arquivos"><p><a class="botao" href="codigo/lp12.zip" download>Baixar os arquivos do LP12</a></p><details><summary>Ver a lista (6 arquivos)</summary><ul><li><a href="codigo/lp12/arquivo.py">arquivo.py</a></li><li><a href="codigo/lp12/busca.py">busca.py</a></li><li><a href="codigo/lp12/chamados.py">chamados.py</a></li><li><a href="codigo/lp12/regras.py">regras.py</a></li><li><a href="codigo/lp12/test_busca.py">test_busca.py</a></li><li><a href="codigo/lp12/test_regras.py">test_regras.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No capítulo <a href="lp9.html">LP9</a> você usou <code>x in lista</code> para saber se um valor estava na lista. Mas como o Python descobre isso? Ele olha um item de cada vez. Com 10 chamados, é instantâneo. Com um milhão de registros, como num banco de dados de verdade, o jeito de procurar faz toda a diferença. Neste capítulo você escreve as suas próprias buscas e ordenações, entende por que umas são mais rápidas que outras e passa a testar tudo com a ferramenta que os times de desenvolvimento usam.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Dar um número a cada chamado</h3><p> Para buscar um chamado, ele precisa de uma identificação única. Graças aos módulos do capítulo <a href="lp11.html">LP11</a>, a mudança é pequena. No <code>arquivo.py</code>, acrescente <code>"numero"</code> no começo de <code>CAMPOS</code> e converta o número ao carregar:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">CAMPOS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"numero"</span><span class="p">,</span> <span class="s2">"descricao"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">,</span> <span class="s2">"prazo"</span><span class="p">]</span>
+
+<span class="c1"># dentro de carregar_fila, junto com a conversão do prazo:</span>
+                <span class="n">linha</span><span class="p">[</span><span class="s2">"numero"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">linha</span><span class="p">[</span><span class="s2">"numero"</span><span class="p">])</span>
+</pre></div>
+<p>No <code>regras.py</code>, crie a função que calcula o próximo número:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">proximo_numero</span><span class="p">(</span><span class="n">fila</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve o número do próximo chamado: o maior da fila mais 1."""</span>
+    <span class="n">maior</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="n">fila</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">chamado</span><span class="p">[</span><span class="s2">"numero"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">maior</span><span class="p">:</span>
+            <span class="n">maior</span> <span class="o">=</span> <span class="n">chamado</span><span class="p">[</span><span class="s2">"numero"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">maior</span> <span class="o">+</span> <span class="mi">1</span>
+</pre></div>
+<p>Apague o <code>chamados.csv</code> antigo, que não tem a coluna <code>numero</code>. O programa cria outro.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Busca sequencial</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">busca sequencial</span></div>
+<p>A busca sequencial, ou linear, olha um item de cada vez, do começo ao fim, até achar o que procura ou a lista acabar. Ela funciona com qualquer lista, ordenada ou não. O problema é o pior caso: se o item não existe, ela olha <strong>todos</strong>. Numa lista de 1.000 itens, são 1.000 comparações.</p>
+</div>
+<p>Crie o módulo <code>busca.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="sd">"""Busca e ordenação de chamados."""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">buscar_por_numero</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">numero</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve o chamado com esse número, ou None se não existir.</span>
+
+<span class="sd">    Busca sequencial: olha um chamado de cada vez, do começo ao fim.</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="n">fila</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">chamado</span><span class="p">[</span><span class="s2">"numero"</span><span class="p">]</span> <span class="o">==</span> <span class="n">numero</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">chamado</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">buscar_por_sala</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">sala</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve a lista de chamados de uma sala (pode ser vazia)."""</span>
+    <span class="n">encontrados</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="n">fila</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">chamado</span><span class="p">[</span><span class="s2">"sala"</span><span class="p">]</span> <span class="o">==</span> <span class="n">sala</span><span class="p">:</span>
+            <span class="n">encontrados</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">chamado</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">encontrados</span>
+</pre></div>
+<p>Repare na diferença: <code>buscar_por_numero</code> para no primeiro que achar, porque o número é único, e devolve <code>None</code> se não achar. <code>buscar_por_sala</code> precisa olhar todos, porque uma sala pode ter vários chamados, e devolve uma lista, que pode estar vazia. Para saber se a busca achou algo, use <code>if chamado is None:</code>.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Busca binária</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">busca binária</span></div>
+<p>Quando a lista está <strong>ordenada</strong>, dá para fazer muito melhor. A busca binária olha o item do meio. Se ele é o procurado, achou. Se é maior, o procurado só pode estar na metade da esquerda; se é menor, na da direita. A cada comparação, metade da lista é descartada. Numa lista de 1.000 itens, bastam no máximo 10 comparações. É o jeito que você procura uma palavra no dicionário de papel.</p>
+</div>
+<p>Acrescente ao <code>busca.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">busca_binaria</span><span class="p">(</span><span class="n">numeros</span><span class="p">,</span> <span class="n">alvo</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve a posição do alvo numa lista JÁ ORDENADA, ou -1.</span>
+
+<span class="sd">    A cada passo, olha o meio e descarta a metade onde o alvo não pode estar.</span>
+<span class="sd">    """</span>
+    <span class="n">inicio</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">fim</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">numeros</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="k">while</span> <span class="n">inicio</span> <span class="o">&lt;=</span> <span class="n">fim</span><span class="p">:</span>
+        <span class="n">meio</span> <span class="o">=</span> <span class="p">(</span><span class="n">inicio</span> <span class="o">+</span> <span class="n">fim</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+        <span class="k">if</span> <span class="n">numeros</span><span class="p">[</span><span class="n">meio</span><span class="p">]</span> <span class="o">==</span> <span class="n">alvo</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">meio</span>
+        <span class="k">if</span> <span class="n">numeros</span><span class="p">[</span><span class="n">meio</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">alvo</span><span class="p">:</span>
+            <span class="n">inicio</span> <span class="o">=</span> <span class="n">meio</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">fim</span> <span class="o">=</span> <span class="n">meio</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="o">-</span><span class="mi">1</span>
+</pre></div>
+<figure id="figura-lp12-1"><a aria-label="Ampliar a figura LP12.1" class="ampliar" href="figuras/fig121.webp"><img alt="Procurando o 37 numa lista ordenada de 15 números, de 3 a 99. Em cima, a busca sequencial olha 3, 8, 15, 21 e acha o 37 na quinta comparação. Embaixo, a busca binária: olha o meio, 61, que é maior, e descarta a direita; olha 21, menor, e descarta a esquerda; olha 42, maior, e descarta a direita; acha o 37 na quarta comparação. Rodapé: com 1.000 números, a sequencial pode precisar de 1.000 comparações e a binária de no máximo 10.. A busca sequencial olha um por um. A binária olha o meio e descarta metade da lista a cada passo, mas só funciona se a lista estiver ordenada." height="889" loading="lazy" src="figuras/fig121.webp" width="1800"/></a><figcaption><b>Figura LP12.1</b> A busca sequencial olha um por um. A binária olha o meio e descarta metade da lista a cada passo, mas só funciona se a lista estiver ordenada.</figcaption></figure>
+<p>Faça o teste de mesa da <a href="lp12.html#figura-lp12-1">Figura LP12.1</a> com a função: anote <code>inicio</code>, <code>fim</code> e <code>meio</code> a cada volta do <code>while</code>, procurando o 37. Depois procure o 10, que não está na lista, e veja o laço terminar quando <code>inicio</code> passa de <code>fim</code>.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Ordenar pelo método da bolha</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">ordenação</span></div>
+<p>Ordenar é colocar os itens em sequência por algum critério: prazo, número, nome. O <strong>método da bolha</strong> (<em>bubble sort</em>) percorre a lista comparando cada par de vizinhos e troca os dois quando estão fora de ordem. A cada passada, o maior valor que ainda está fora do lugar vai para o fim. Não é o método mais rápido, mas é o mais fácil de entender e de seguir no teste de mesa.</p>
+</div>
+<p>No Flux Code, abra o exemplo <strong>Ordenar números (bubble sort)</strong> e rode com <strong>Passo</strong>, acompanhando o vetor no teste de mesa. Depois acrescente ao <code>busca.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">ordenar_por_prazo</span><span class="p">(</span><span class="n">fila</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve uma lista NOVA, com os chamados do menor para o maior prazo.</span>
+
+<span class="sd">    Usa o método da bolha (bubble sort). A fila original não muda.</span>
+<span class="sd">    """</span>
+    <span class="n">copia</span> <span class="o">=</span> <span class="n">fila</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">copia</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">passada</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">passada</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">copia</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="s2">"prazo"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">copia</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">][</span><span class="s2">"prazo"</span><span class="p">]:</span>
+                <span class="n">copia</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">copia</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">copia</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">copia</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">copia</span>
+</pre></div>
+<p>A linha <code>copia[i], copia[i + 1] = copia[i + 1], copia[i]</code> troca os dois de lugar numa linha só. E a função trabalha numa <strong>cópia</strong>: a fila de atendimento continua na ordem de chegada, e só a lista que vai para a tela fica ordenada por prazo.</p>
+<figure id="figura-lp12-2"><a aria-label="Ampliar a figura LP12.2" class="ampliar" href="figuras/fig122.webp"><img alt="O método da bolha ordenando 5, 2, 9, 1. Depois da primeira passada: 2, 5, 1, 9, com o 9 no lugar certo. Depois da segunda: 2, 1, 5, 9, com 5 e 9 no lugar. Depois da terceira: 1, 2, 5, 9, toda ordenada. Ao lado, a regra: se a é maior que b, troca; e a explicação de que, a cada passada, o maior número fora do lugar sobe até o fim, como uma bolha.. O método da bolha compara vizinhos e troca os que estão fora de ordem. A cada passada, um número a mais fica no lugar certo." height="675" loading="lazy" src="figuras/fig122.webp" width="1800"/></a><figcaption><b>Figura LP12.2</b> O método da bolha compara vizinhos e troca os que estão fora de ordem. A cada passada, um número a mais fica no lugar certo.</figcaption></figure>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O jeito do dia a dia: sorted() com key</h3><p> No trabalho, ninguém escreve o método da bolha: o Python já tem uma ordenação pronta, muito mais rápida. Você escreveu a sua para entender o que acontece por dentro. Para ordenar dicionários, diga ao <code>sorted()</code> qual informação comparar, passando uma função no <code>key</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">pegar_prazo</span><span class="p">(</span><span class="n">chamado</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">chamado</span><span class="p">[</span><span class="s2">"prazo"</span><span class="p">]</span>
+
+
+<span class="n">por_prazo</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">pegar_prazo</span><span class="p">)</span>                  <span class="c1"># menor prazo primeiro</span>
+<span class="n">mais_demorados</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">pegar_prazo</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+<p>Repare: <code>key=pegar_prazo</code>, <strong>sem parênteses</strong>. Você não está chamando a função; está entregando a função para o <code>sorted()</code> chamar em cada chamado.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">sorted() ou .sort()?</span></div>
+<p>O <code>sorted(fila)</code> devolve uma lista <strong>nova</strong> e deixa a original como estava. O <code>fila.sort()</code> ordena a <strong>própria</strong> lista e devolve <code>None</code>. Para mostrar um relatório, use <code>sorted()</code>: se você usar <code>fila.sort()</code>, a fila de atendimento perde a ordem de chegada, e o próximo a ser atendido deixa de ser o mais antigo.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> As opções novas no menu</h3><p> No <code>chamados.py</code>, importe as funções novas, passe o número para o <code>novo_chamado</code> e acrescente as opções 4 e 5:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">busca</span><span class="w"> </span><span class="kn">import</span> <span class="n">buscar_por_numero</span><span class="p">,</span> <span class="n">ordenar_por_prazo</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regras</span><span class="w"> </span><span class="kn">import</span> <span class="n">calcular_prazo</span><span class="p">,</span> <span class="n">classificar</span><span class="p">,</span> <span class="n">proximo_numero</span>
+
+<span class="c1"># no novo_chamado: def novo_chamado(numero): e "numero": numero no dicionário</span>
+<span class="c1"># na opção 1:</span>
+            <span class="n">fila</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">novo_chamado</span><span class="p">(</span><span class="n">proximo_numero</span><span class="p">(</span><span class="n">fila</span><span class="p">)))</span>
+
+<span class="c1"># as opções novas, antes do "0":</span>
+        <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s2">"4"</span><span class="p">:</span>
+            <span class="n">texto</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Número do chamado: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">texto</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"Digite só números."</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">chamado</span> <span class="o">=</span> <span class="n">buscar_por_numero</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">texto</span><span class="p">))</span>
+                <span class="k">if</span> <span class="n">chamado</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">"Chamado não encontrado."</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"nº </span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="s1">'numero'</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="s1">'descricao'</span><span class="p">]</span><span class="si">}</span><span class="s2">, "</span>
+                          <span class="sa">f</span><span class="s2">"sala </span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="s1">'sala'</span><span class="p">]</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="s1">'prioridade'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s2">"5"</span><span class="p">:</span>
+            <span class="n">mostrar_fila</span><span class="p">(</span><span class="n">ordenar_por_prazo</span><span class="p">(</span><span class="n">fila</span><span class="p">))</span>
+</pre></div>
+<p>O <code>texto.isdigit()</code> devolve <code>True</code> quando o texto só tem algarismos. Assim, quem digitar “abc” recebe um aviso, e não um <code>ValueError</code>. Atualize também o menu e o <code>mostrar_fila</code> para mostrar o número de cada chamado. O código completo está no repositório de exemplos do professor.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Testes com pytest</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">teste automatizado</span></div>
+<p>Um teste automatizado é um código que confere outro código. O <strong>pytest</strong> é a ferramenta de testes mais usada em Python. Ele procura sozinho os arquivos que começam com <code>test_</code> e, dentro deles, as funções que começam com <code>test_</code>. Roda cada uma e mostra quais passaram e quais falharam, com a explicação do porquê.</p>
+</div>
+<p>Com o ambiente virtual ativado, instale e registre no <code>requirements.txt</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">pip<span class="w"> </span>install<span class="w"> </span>pytest
+pip<span class="w"> </span>freeze<span class="w"> </span>&gt;<span class="w"> </span>requirements.txt
+</pre></div>
+<p>Renomeie o <code>testar_regras.py</code> para <code>test_regras.py</code> e transforme cada grupo de <code>assert</code> numa função com nome que diz o que está testando:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">regras</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">calcular_prazo</span><span class="p">,</span>
+    <span class="n">classificar</span><span class="p">,</span>
+    <span class="n">prioridade_valida</span><span class="p">,</span>
+    <span class="n">proximo_numero</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_classificar_sala_inteira_e_alta</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">classificar</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"alta"</span>
+    <span class="k">assert</span> <span class="n">classificar</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"alta"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_classificar_impede_trabalho_e_media</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">classificar</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"média"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_classificar_resto_e_baixa</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">classificar</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"baixa"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_prazos</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">calcular_prazo</span><span class="p">(</span><span class="s2">"alta"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span>
+    <span class="k">assert</span> <span class="n">calcular_prazo</span><span class="p">(</span><span class="s2">"média"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">24</span>
+    <span class="k">assert</span> <span class="n">calcular_prazo</span><span class="p">(</span><span class="s2">"baixa"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">120</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_prioridade_valida</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">prioridade_valida</span><span class="p">(</span><span class="s2">"alta"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">prioridade_valida</span><span class="p">(</span><span class="s2">"urgente"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_proximo_numero</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">proximo_numero</span><span class="p">([])</span> <span class="o">==</span> <span class="mi">1</span>
+    <span class="k">assert</span> <span class="n">proximo_numero</span><span class="p">([{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">4</span><span class="p">},</span> <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">9</span><span class="p">}])</span> <span class="o">==</span> <span class="mi">10</span>
+</pre></div>
+<p>E crie o <code>test_busca.py</code>:</p>
+<div class="code py long"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">busca</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">busca_binaria</span><span class="p">,</span>
+    <span class="n">buscar_por_numero</span><span class="p">,</span>
+    <span class="n">buscar_por_sala</span><span class="p">,</span>
+    <span class="n">ordenar_por_prazo</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">FILA</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Mouse falhando"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"105"</span><span class="p">,</span> <span class="s2">"prazo"</span><span class="p">:</span> <span class="mi">120</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Rede caiu"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"204"</span><span class="p">,</span> <span class="s2">"prazo"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Senha do portal"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"204"</span><span class="p">,</span> <span class="s2">"prazo"</span><span class="p">:</span> <span class="mi">24</span><span class="p">},</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_buscar_numero_que_existe</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">buscar_por_numero</span><span class="p">(</span><span class="n">FILA</span><span class="p">,</span> <span class="mi">2</span><span class="p">)[</span><span class="s2">"descricao"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Rede caiu"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_buscar_numero_que_nao_existe</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">buscar_por_numero</span><span class="p">(</span><span class="n">FILA</span><span class="p">,</span> <span class="mi">99</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_buscar_por_sala</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">buscar_por_sala</span><span class="p">(</span><span class="n">FILA</span><span class="p">,</span> <span class="s2">"204"</span><span class="p">))</span> <span class="o">==</span> <span class="mi">2</span>
+    <span class="k">assert</span> <span class="n">buscar_por_sala</span><span class="p">(</span><span class="n">FILA</span><span class="p">,</span> <span class="s2">"301"</span><span class="p">)</span> <span class="o">==</span> <span class="p">[]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_busca_binaria</span><span class="p">():</span>
+    <span class="n">numeros</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="mi">37</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">56</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="n">busca_binaria</span><span class="p">(</span><span class="n">numeros</span><span class="p">,</span> <span class="mi">37</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span>
+    <span class="k">assert</span> <span class="n">busca_binaria</span><span class="p">(</span><span class="n">numeros</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="k">assert</span> <span class="n">busca_binaria</span><span class="p">(</span><span class="n">numeros</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_ordenar_por_prazo</span><span class="p">():</span>
+    <span class="n">ordenada</span> <span class="o">=</span> <span class="n">ordenar_por_prazo</span><span class="p">(</span><span class="n">FILA</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="p">[</span><span class="n">c</span><span class="p">[</span><span class="s2">"prazo"</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">ordenada</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">120</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_ordenar_nao_muda_a_fila</span><span class="p">():</span>
+    <span class="n">ordenar_por_prazo</span><span class="p">(</span><span class="n">FILA</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">FILA</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"numero"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span>
+</pre></div>
+<p>No terminal, na pasta do projeto, rode só <code>pytest</code>:</p>
+<div class="code plain"><pre tabindex="0">collected 12 items
+
+test_busca.py ......                                       [ 50%]
+test_regras.py ......                                      [100%]
+
+12 passed in 0.02s
+</pre></div>
+<p>Cada ponto é um teste que passou. Agora quebre de propósito: no <code>ordenar_por_prazo</code>, troque o <code>&gt;</code> por <code>&lt;</code> e rode de novo. O pytest mostra exatamente o que esperava e o que recebeu:</p>
+<div class="code plain"><pre tabindex="0">&gt;       assert [c["prazo"] for c in ordenada] == [2, 24, 120]
+E       assert [120, 24, 2] == [2, 24, 120]
+E         At index 0 diff: 120 != 2
+
+FAILED test_busca.py::test_ordenar_por_prazo - assert [120, 24, 2] == ...
+1 failed, 11 passed in 0.02s
+</pre></div>
+<p>Desfaça a mudança, rode <code>pytest</code> até tudo passar e faça commit com a mensagem “Adiciona busca, ordenação e testes com pytest” e push. O <code>[c["prazo"] for c in ordenada]</code> no teste monta, numa linha, a lista só com os prazos. Ele se chama <em>list comprehension</em>: você vai encontrar muito em código de outras pessoas.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o nome do teste é a mensagem de erro</span></div>
+<p>Quando um teste falha, a primeira coisa que aparece é o nome dele: <code>FAILED test_busca.py::test_ordenar_nao_muda_a_fila</code>. Um nome como <code>test_1</code> não diz nada a quem está consertando. Escreva o nome como uma frase do que deveria acontecer.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A busca binária não acha um número que está na lista</td>
+<td>A lista não estava ordenada</td>
+<td>Ordene antes, ou use a busca sequencial</td>
+</tr>
+<tr>
+<td>O programa trava na busca binária</td>
+<td>O <code>inicio</code> ou o <code>fim</code> não anda, como em <code>inicio = meio</code> sem o <code>+ 1</code>: laço infinito</td>
+<td>Use <code>meio + 1</code> e <code>meio - 1</code>; pare com Ctrl+C</td>
+</tr>
+<tr>
+<td>A ordem de atendimento mudou depois do relatório</td>
+<td>Usou <code>fila.sort()</code>, que muda a própria lista</td>
+<td>Use <code>sorted(fila, ...)</code> ou trabalhe numa cópia</td>
+</tr>
+<tr>
+<td><code>TypeError: 'NoneType' object is not subscriptable</code></td>
+<td>A busca não achou e devolveu <code>None</code>, e você usou <code>chamado["descricao"]</code></td>
+<td>Teste <code>if chamado is None:</code> antes</td>
+</tr>
+<tr>
+<td><code>pytest</code> diz <code>no tests ran</code></td>
+<td>O arquivo ou a função não começa com <code>test_</code></td>
+<td>Renomeie: <code>test_busca.py</code>, <code>def test_...</code></td>
+</tr>
+<tr>
+<td><code>pytest: command not found</code></td>
+<td>O pytest não está instalado, ou o ambiente virtual não está ativado</td>
+<td>Ative o <code>.venv</code> e rode <code>pip install pytest</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “escreva testes pytest para esta função” e cole o <code>busca_binaria</code>. Rode os testes que ela escreveu. Depois pergunte a você mesmo: algum teste procura o <strong>primeiro</strong> e o <strong>último</strong> item da lista? E uma lista <strong>vazia</strong>? E uma lista com <strong>um</strong> item só? Os erros de busca costumam aparecer nas pontas. Se a IA esqueceu algum desses casos, escreva você.</p>
+<h2 id="no-celular">No celular</h2>
+<p>No Flux Code, abra o exemplo <strong>Biblioteca (vetor de livros)</strong> e descubra qual busca ele usa, a sequencial ou a binária. Depois, com o exemplo <strong>Ordenar números (bubble sort)</strong>, rode com <strong>Passo</strong> e conte quantas trocas o algoritmo faz para ordenar a lista do exemplo. O que acontece com o número de trocas se a lista já começar ordenada?</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Busca sequencial</td>
+<td>Linear search</td>
+</tr>
+<tr>
+<td>Busca binária</td>
+<td>Binary search</td>
+</tr>
+<tr>
+<td>Ordenação</td>
+<td>Sorting</td>
+</tr>
+<tr>
+<td>Método da bolha</td>
+<td>Bubble sort</td>
+</tr>
+<tr>
+<td>Pior caso</td>
+<td>Worst case</td>
+</tr>
+<tr>
+<td>Teste automatizado</td>
+<td>Automated test</td>
+</tr>
+<tr>
+<td>Caso de teste</td>
+<td>Test case</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Crie a opção 6, “Buscar por sala”, usando <code>buscar_por_sala</code>. Depois escreva a função <code>ordenar_por_prioridade(fila)</code>, que devolve uma lista nova com os chamados altos primeiro, depois os médios e por último os baixos, mantendo a ordem de chegada dentro de cada prioridade. Dica: o <code>sorted()</code> mantém a ordem original quando dois itens empatam. Escreva testes pytest para ela.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem, com o venv da <code>triagem</code> ativo e o pytest instalado (Passo 7). Dentro de <code>triagem</code>, crie a pasta <code>lista_lp12</code> e trabalhe nela (<code>cd lista_lp12</code>): as funções de cada exercício ficam no <code>exNN.py</code>, com docstring, e os testes no <code>test_exNN.py</code>, na mesma pasta. Para conferir, rode <code>pytest</code> dentro da <code>lista_lp12</code>: ele acha sozinho todos os <code>test_exNN.py</code>. Quando o exercício traz um teste pronto, copie sem mudar nada; quando traz só os casos, escreva você os testes, com nomes que dizem o que deveria acontecer, como pede a Comunicação técnica do Passo 7. Quando o exercício pede previsão ou teste de mesa, faça no caderno <strong>antes</strong> de rodar. No fim da aula, rode o <code>pytest</code> do projeto e o da lista, faça commit e push e a rotina de saída do capítulo <a href="lp3.html">LP3</a>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li>
+<p><strong>Ordenar números e textos.</strong> No modo interativo, crie <code>prazos = [24, 2, 120, 2]</code>. Escreva no caderno o resultado de cada linha e só depois digite: <code>sorted(prazos)</code>, <code>prazos</code>, <code>print(prazos.sort())</code>, <code>prazos</code>, <code>sorted(["Lab 2", "204", "lab 1", "105"])</code>, <code>sorted(["9", "10", "100", "25"])</code> e <code>sorted([9, 10, 100, 25])</code>. <em>Confira:</em> <code>[2, 2, 24, 120]</code>, <code>[24, 2, 120, 2]</code>, <code>None</code>, <code>[2, 2, 24, 120]</code>, <code>['105', '204', 'Lab 2', 'lab 1']</code>, <code>['10', '100', '25', '9']</code> e <code>[9, 10, 25, 100]</code>. Os textos são comparados caractere por caractere, da esquerda para a direita: algarismos vêm antes das maiúsculas, e as maiúsculas antes das minúsculas. Por isso <code>"9"</code> fica depois de <code>"100"</code>. Escreva no caderno o que isso tem a ver com o “do arquivo, tudo volta como texto” do capítulo <a href="lp10.html">LP10</a>.</p>
+</li>
+<li>
+<p><strong>A posição na fila.</strong> No <code>ex02.py</code>, escreva <code>posicao_na_fila(fila, numero)</code>, que devolve a posição do chamado com aquele número, contando a partir de 1, ou <code>None</code> se ele não estiver na fila. Use <code>enumerate(…, start=1)</code> e uma busca sequencial, como o <code>buscar_por_numero</code> do Passo 2. Copie este teste pronto para o <code>test_ex02.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">ex02</span><span class="w"> </span><span class="kn">import</span> <span class="n">posicao_na_fila</span>
+
+<span class="n">FILA</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">7</span><span class="p">},</span> <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">3</span><span class="p">},</span> <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">12</span><span class="p">}]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_primeiro_da_fila</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">posicao_na_fila</span><span class="p">(</span><span class="n">FILA</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_ultimo_da_fila</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">posicao_na_fila</span><span class="p">(</span><span class="n">FILA</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_numero_que_nao_esta_na_fila</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">posicao_na_fila</span><span class="p">(</span><span class="n">FILA</span><span class="p">,</span> <span class="mi">99</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_fila_vazia</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">posicao_na_fila</span><span class="p">([],</span> <span class="mi">7</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+</pre></div>
+<p><em>Confira:</em> <code>4 passed</code>. Agora tire o <code>start=1</code> e rode de novo: <code>2 failed, 2 passed</code>, e a primeira falha mostra <code>assert 0 == 1</code>. Leia a mensagem antes de consertar: qual era o esperado, e qual veio?</p>
+</li>
+<li>
+<p><strong>O pytest com lupa.</strong> Na pasta <code>triagem</code> (não na <code>lista_lp12</code>), rode, um de cada vez: <code>pytest -v test_busca.py</code>, <code>pytest test_busca.py -k binaria</code> e <code>pytest test_busca.py::test_buscar_por_sala</code>. <em>Confira:</em> o <code>-v</code> mostra os 6 testes pelo nome, cada um com <code>PASSED</code>; o <code>-k binaria</code> roda só os testes com essa palavra no nome (<code>1 passed, 5 deselected</code>); e o <code>::</code> roda um teste só (<code>1 passed</code>). Agora quebre de propósito: no <code>busca_binaria</code> do <code>busca.py</code>, troque o <code>return -1</code> do fim por <code>return 0</code> e rode <code>pytest test_busca.py</code>. <em>Confira:</em> <code>1 failed, 5 passed</code>, com as linhas <code>E       assert 0 == -1</code> e <code>FAILED test_busca.py::test_busca_binaria - assert 0 == -1</code>. Escreva no caderno qual <code>assert</code> do teste falhou e por que os dois de cima passaram. Desfaça a mudança e rode <code>pytest</code> até tudo passar.</p>
+</li>
+<li>
+<p><strong>A lista está em ordem?</strong> A busca binária só funciona com a lista ordenada. No <code>ex04.py</code>, escreva <code>esta_ordenada(numeros)</code>, que devolve <code>True</code> se cada número é menor ou igual ao seguinte, comparando os vizinhos com <code>range(len(numeros) - 1)</code>. No <code>test_ex04.py</code>, escreva um teste para cada caso: a lista vazia, <code>[5]</code> e <code>[2, 2, 7]</code> estão ordenadas; <code>[1, 3, 2]</code> e <code>[9, 1]</code> não estão. <em>Confira:</em> <code>5 passed</code>. Depois troque o <code>&gt;</code> da sua comparação por <code>&gt;=</code> (ou o contrário) e veja qual teste falha: os repetidos são o caso de borda que mais engana.</p>
+</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li>
+<p><strong>Buscar por uma palavra.</strong> No <code>ex05.py</code>, escreva <code>buscar_por_palavra(fila, palavra)</code>, que devolve a lista dos chamados cuja descrição <strong>contém</strong> a palavra, sem ligar para maiúsculas e para espaços nas pontas. Use o <code>in</code> com texto do exercício 9 da Lista do <a href="lp11.html">LP11</a>: <code>"rede" in "sem rede no lab 2"</code> dá <code>True</code>. Nos testes, use a fila do <code>test_busca.py</code> do Passo 7 com mais um chamado: <code>{"numero": 4, "descricao": "Sem rede no Lab 2", "sala": "Lab 2", "prazo": 2}</code>. <em>Confira:</em> <code>"rede"</code> e <code>" REDE "</code> acham os chamados 2 e 4; <code>"impressora"</code> devolve <code>[]</code>. E a palavra vazia? Teste <code>buscar_por_palavra(FILA, "")</code>: o <code>"" in</code> qualquer texto dá <code>True</code>, e a função devolve a fila inteira. A regra é: palavra vazia não acha nada. Escreva o teste antes de consertar e veja ele falhar.</p>
+</li>
+<li>
+<p><strong>Os patrimônios do CSV.</strong> Crie, no VS Code, o arquivo <code>patrimonios.csv</code>:</p>
+<div class="code plain"><pre tabindex="0">patrimonio,equipamento
+1450,monitor
+87,mouse
+3001,switch
+1002,teclado
+450,nobreak
+1210,projetor
+</pre></div>
+<p>No <code>ex06.py</code>, escreva de novo a <code>busca_binaria</code> do Passo 3, <strong>sem olhar</strong> (depois confira com a do livro), e a função <code>carregar_patrimonios(caminho="patrimonios.csv")</code>, que lê o CSV e devolve a lista dos números convertidos com <code>int()</code>. O <code>main()</code> mostra a lista ordenada com <code>sorted()</code>, pergunta <code>Patrimônio: </code> e, com o <code>isdigit()</code> do Passo 6, avisa <code>Digite só números.</code> ou mostra <code>Patrimônio N cadastrado (posição P da lista ordenada).</code> ou <code>Patrimônio N não está cadastrado.</code>. <em>Confira:</em> a lista é <code>[87, 450, 1002, 1210, 1450, 3001]</code>; <code>1210</code> está na posição 3; <code>1000</code> não está; <code>abc</code> dá o aviso. Agora, no modo interativo, ordene os patrimônios como <strong>texto</strong>: <code>sorted(["1450", "87", "3001", "1002", "450", "1210"])</code> dá <code>['1002', '1210', '1450', '3001', '450', '87']</code>. A busca de <code>"87"</code> nessa lista funciona (posição 5), mas a de <code>450</code>, número, dá <code>TypeError: '&lt;' not supported between instances of 'str' and 'int'</code>. Escreva no caderno o que as duas experiências ensinam.</p>
+</li>
+<li>
+<p><strong>Do maior para o menor.</strong> No <code>ex07.py</code>, escreva <code>ordenar_por_prazo_desc(fila)</code>, uma cópia do <code>ordenar_por_prazo</code> do Passo 4 que devolve os chamados do <strong>maior</strong> para o menor prazo, trocando um sinal só. Copie este teste pronto para o <code>test_ex07.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">ex07</span><span class="w"> </span><span class="kn">import</span> <span class="n">ordenar_por_prazo_desc</span>
+
+<span class="n">FILA</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"prazo"</span><span class="p">:</span> <span class="mi">120</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"prazo"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"prazo"</span><span class="p">:</span> <span class="mi">24</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"prazo"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">"prazo"</span><span class="p">:</span> <span class="mi">120</span><span class="p">},</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">pegar_prazo</span><span class="p">(</span><span class="n">chamado</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">chamado</span><span class="p">[</span><span class="s2">"prazo"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">numeros</span><span class="p">(</span><span class="n">chamados</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">c</span><span class="p">[</span><span class="s2">"numero"</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">chamados</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_do_maior_para_o_menor</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">numeros</span><span class="p">(</span><span class="n">ordenar_por_prazo_desc</span><span class="p">(</span><span class="n">FILA</span><span class="p">))</span> <span class="o">==</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_igual_ao_sorted_com_reverse</span><span class="p">():</span>
+    <span class="n">esperado</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">FILA</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">pegar_prazo</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">numeros</span><span class="p">(</span><span class="n">ordenar_por_prazo_desc</span><span class="p">(</span><span class="n">FILA</span><span class="p">))</span> <span class="o">==</span> <span class="n">numeros</span><span class="p">(</span><span class="n">esperado</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_nao_muda_a_fila</span><span class="p">():</span>
+    <span class="n">ordenar_por_prazo_desc</span><span class="p">(</span><span class="n">FILA</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">numeros</span><span class="p">(</span><span class="n">FILA</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+</pre></div>
+<p><em>Confira:</em> <code>3 passed</code>. Repare no primeiro teste: o 1 vem antes do 5, e o 2 antes do 4, porque nos empates a ordem de chegada se mantém. Troque o seu <code>&lt;</code> por <code>&lt;=</code> e rode: quais testes falham, e por quê? Desfaça.</p>
+</li>
+<li>
+<p><strong>Inserir no lugar certo.</strong> Quando chega um item novo numa lista que já está ordenada, não é preciso ordenar tudo de novo. No <code>ex08.py</code>, escreva <code>inserir_ordenado(numeros, novo)</code>, que anda pela lista com um <code>while</code> até achar o primeiro número maior ou igual ao novo e põe o novo ali com o <code>insert()</code> do capítulo <a href="lp9.html">LP9</a>. Como o <code>sort()</code>, ela muda a própria lista e não devolve nada. Escreva os testes: na lista vazia, <code>5</code> vira <code>[5]</code>; em <code>[2, 8]</code>, o <code>5</code> entra no meio, o <code>1</code> no começo e o <code>9</code> no fim; em <code>[2, 5, 8]</code>, outro <code>5</code> dá <code>[2, 5, 5, 8]</code>; e, inserindo <code>24, 2, 120, 2, 48</code> um por um numa lista vazia, sai <code>[2, 2, 24, 48, 120]</code>. <em>Confira:</em> todos passam. Na condição do <code>while</code>, teste primeiro se a posição ainda está dentro da lista e só depois compare o número: inverta a ordem das duas partes do <code>and</code> e rode o teste do “no fim”. Que erro aparece? Escreva no caderno por que a ordem importa (capítulo <a href="lp6.html">LP6</a>).</p>
+</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li><strong>A bolha que sabe parar.</strong> Na Tarefa 1 do Para casa, a última passada não trocou nada: a lista já estava pronta. No <code>ex09.py</code>, escreva <code>bolha_com_parada(numeros)</code>, que ordena uma cópia pelo método da bolha e para assim que uma passada inteira não faz nenhuma troca (use uma variável <code>houve_troca</code>), e <code>contar_passadas(numeros)</code>, que faz a mesma coisa e devolve quantas passadas fez. Escreva os testes. <em>Confira:</em> a ordenação dá o mesmo que o <code>sorted()</code> para <code>[]</code>, <code>[7]</code>, <code>[1, 2, 3, 4, 5]</code>, <code>[5, 4, 3, 2, 1]</code>, <code>[2, 1, 3, 4, 5]</code> e <code>[24, 2, 120, 2, 48]</code>; <code>contar_passadas</code> dá 1 para a lista já ordenada, 4 para <code>[5, 4, 3, 2, 1]</code>, 2 para <code>[2, 1, 3, 4, 5]</code> e 0 para <code>[]</code> e <code>[7]</code>. Por que a lista já ordenada precisa de uma passada, e não de zero?</li>
+<li><strong>Juntar dois inventários.</strong> O Lab 1 e o Lab 2 têm, cada um, a lista dos seus patrimônios em ordem. No <code>ex10.py</code>, escreva <code>juntar_ordenadas(a, b)</code>, que devolve uma lista nova e ordenada com os itens das duas, <strong>sem</strong> <code>sort()</code> nem <code>sorted()</code>: com um índice em cada lista, compare os dois da frente, passe o menor para o resultado e ande só naquela lista; quando uma acabar, copie o resto da outra. Escreva os testes. <em>Confira:</em> <code>juntar_ordenadas([87, 1002, 3001], [450, 1210])</code> dá <code>[87, 450, 1002, 1210, 3001]</code>; com uma lista vazia, sai a outra; <code>[1, 4]</code> com <code>[1, 4]</code> dá <code>[1, 1, 4, 4]</code>; o resultado é sempre igual a <code>sorted(a + b)</code>; e as duas listas originais não mudam. Faça no caderno o teste de mesa do primeiro caso, com as colunas <code>i</code>, <code>j</code> e <code>resultado</code>.</li>
+<li><strong>O primeiro de vários iguais.</strong> A fila ordenada por prazo tem vários chamados com o mesmo prazo: <code>PRAZOS = [2, 2, 2, 24, 24, 120]</code>. Faça no caderno o teste de mesa da <code>busca_binaria</code> do Passo 3 procurando o 24 e depois o 2. <em>Confira:</em> ela devolve 4 e 2, e não 3 e 0, as primeiras posições. No <code>ex11.py</code>, escreva <code>primeira_posicao(numeros, alvo)</code>: igual à busca binária, mas, quando acha o alvo, guarda a posição e <strong>continua procurando à esquerda</strong> (<code>fim = meio - 1</code>), até o laço acabar. Escreva os testes. <em>Confira:</em> 0 para o 2, 3 para o 24, 5 para o 120, -1 para o 48 e para a lista vazia, e 0 para o 5 em <code>[5, 5, 5, 5, 5, 5, 5]</code>. Quantas voltas o <code>while</code> dá nessa última lista, de 7 itens?</li>
+<li><strong>Troca de cadeiras: a mediana do atendimento.</strong> Em dupla, com esta especificação: <code>mediana(tempos)</code> recebe a lista dos tempos de atendimento, em minutos, e devolve a mediana: ordena uma cópia com <code>sorted()</code> e pega o do meio; se a quantidade for par, devolve a média dos dois do meio; com a lista vazia, devolve <code>None</code>; a lista original não muda. Um escreve o <code>ex12.py</code>; o outro, <strong>sem ver o código</strong>, escreve o <code>test_ex12.py</code> com pelo menos 5 testes, só a partir da especificação. Troquem de cadeira e rodem o <code>pytest</code> no código do colega. <em>Confira:</em> <code>[12, 3, 45]</code> dá 12; <code>[30, 10, 20, 40]</code> dá 25.0; <code>[7]</code> dá 7; <code>[]</code> dá <code>None</code>; <code>[5, 5, 100]</code> dá 5; e a lista <code>[12, 3, 45]</code> continua na mesma ordem depois da chamada. No último caso a média seria 36,7: escrevam juntos, no caderno, por que o coordenador prefere a mediana para falar do tempo de atendimento. Se um teste falhar, quem achou diz qual caso falhou, e quem escreveu o código conserta.</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>A busca binária pronta.</strong> O módulo <code>bisect</code>, que vem com o Python, faz a busca binária e a inserção numa lista ordenada. Compare <code>bisect.bisect_left([87, 450, 1002, 1210, 1450, 3001], 1210)</code> com a sua <code>busca_binaria</code> do exercício 6, e o <code>bisect.insort</code> com o seu <code>inserir_ordenado</code> do exercício 8. O que o <code>bisect_left</code> devolve quando o número não está na lista? Leitura: documentação oficial do Python em português, <em>bisect — Algoritmo de bisseção de vetor</em>, seções <em>Buscando em listas ordenadas</em> e <em>Exemplos</em> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/library/bisect.html).</li>
+<li><strong>Um teste, vários casos.</strong> Com <code>@pytest.mark.parametrize</code>, uma função de teste roda uma vez para cada caso de uma lista, e o pytest mostra cada caso separado. Reescreva os cinco testes do exercício 4 como um só, com os pares <code>(numeros, esperado)</code>, e rode com <code>pytest -v</code>. Leitura: documentação do pytest, <em>How to parametrize fixtures and test functions</em>, seção <em>@pytest.mark.parametrize: parametrizing test functions</em> (<a href="https://docs.pytest.org/en/stable/how-to/parametrize.html" rel="noopener">docs.pytest.org/en/stable/how-to/parametrize.html</a>, em inglês).</li>
+<li><strong>Cronometrar as buscas.</strong> O módulo <code>timeit</code> mede quanto tempo um trecho leva. Monte <code>numeros = list(range(1_000_000))</code> e compare <code>timeit.timeit(lambda: 999_999 in numeros, number=10)</code> com o mesmo para <code>busca_binaria(numeros, 999_999)</code>. Qual é mais rápida, e quantas vezes? Isso confirma a Questão SAEP LP12.2? Leitura: documentação oficial do Python em português, <em>timeit — Mede o tempo de execução de pequenos trechos de código</em>, seções <em>Basic examples</em> e <em>Interface de linha de comando</em> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/library/timeit.html).</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>Cada chamado tem um número, gravado no CSV</li>
+<li>A opção 4 acha um chamado pelo número e avisa quando não existe ou quando o texto não é número</li>
+<li>A opção 5 mostra a fila por prazo, e a opção 3 continua atendendo o mais antigo</li>
+<li>O <code>busca.py</code> tem a busca sequencial, a binária e o método da bolha, com docstrings</li>
+<li>O <code>pytest</code> roda todos os testes e todos passam</li>
+<li>O <code>pytest</code> está no <code>requirements.txt</code></li>
+<li>O commit está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Por que a busca binária só funciona com a lista ordenada?</li>
+<li>Numa lista de 1.000 itens, quantas comparações a busca sequencial faz, no pior caso? E a binária?</li>
+<li>Qual é a diferença entre <code>sorted(fila)</code> e <code>fila.sort()</code>?</li>
+<li>Como o pytest sabe quais funções são testes?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva <code>maior_prazo(fila)</code>, que devolve o chamado de maior prazo sem usar <code>max()</code> nem <code>sorted()</code>. Escreva testes pytest, incluindo a fila vazia (o que ela deve devolver?).</li>
+<li>Escreva <code>ordenar_por_nome(nomes)</code> pelo método da bolha, para uma lista de textos. Teste com nomes com maiúscula e minúscula: “ana” vem antes ou depois de “Bruno”? Por quê?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Conte as comparações: modifique <code>busca_binaria</code> para devolver também quantas voltas o <code>while</code> deu. Teste com listas de 10, 100, 1.000 e 1.000.000 números (<code>list(range(n))</code>). Que padrão você vê?</li>
+<li>Pesquise o método de ordenação por seleção (<em>selection sort</em>), implemente e compare com a bolha: qual faz menos trocas?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Teste de mesa no papel.</strong> (a) Ordene <code>[7, 3, 8, 2, 5]</code> pelo método da bolha e escreva como a lista fica depois de <strong>cada</strong> passada. (b) Na lista ordenada <code>[4, 9, 13, 18, 22, 27, 31, 36, 40, 45, 51]</code>, faça a busca binária do 40 e depois a do 10, anotando o <code>meio</code> de cada passo. Quantas comparações cada uma fez?</p>
+<p><strong>Tarefa 2 — Ranking da equipe (no celular ou no computador).</strong> Crie <code>tecnicos.py</code> com duas funções, cada uma com docstring. <code>ranking(tecnicos)</code> recebe uma lista de dicionários como <code>{"nome": "Ana", "atendidos": 12}</code> e devolve uma lista <strong>nova</strong>, do técnico que mais atendeu ao que menos. <code>buscar_tecnico(tecnicos, nome)</code> devolve o técnico com aquele nome, sem diferenciar maiúsculas de minúsculas, ou <code>None</code>. Crie <code>test_tecnicos.py</code> com pelo menos quatro testes, incluindo um que prova que a lista original não mudou. No celular, o Pydroid 3 instala o pytest pelo menu Pip. Envie os dois arquivos e um print do <code>pytest</code> passando.</p>
+<p><strong>Na correção, esteja pronto para:</strong> quebrar uma linha do seu código e ler em voz alta a mensagem do pytest, dizendo qual teste falhou e por quê.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bolha</td>
+<td>As quatro passadas estão certas</td>
+</tr>
+<tr>
+<td>Busca binária</td>
+<td>Os meios e o número de comparações das duas buscas estão certos</td>
+</tr>
+<tr>
+<td>Funções</td>
+<td>O ranking devolve uma lista nova, e a busca ignora maiúsculas</td>
+</tr>
+<tr>
+<td>Testes</td>
+<td>Quatro ou mais testes com nomes claros, todos passando</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-lp12-1"><strong>Questão SAEP LP12.1 — Média.</strong> Para imprimir um relatório, um técnico ordenou a fila de chamados por prazo com <code>fila.sort(key=pegar_prazo)</code>. Logo depois, ao usar a opção “atender o próximo”, que faz <code>fila.pop(0)</code>, foi atendido um chamado que tinha acabado de chegar, e não o mais antigo. O que explica o problema?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> O <code>sort</code> ordena em ordem alfabética, e por isso misturou os chamados.</li>
+<li><strong>B)</strong> O <code>sort</code> muda a própria lista; para só mostrar o relatório, o certo seria <code>sorted</code>, que devolve uma lista nova e mantém a fila na ordem de chegada.</li>
+<li><strong>C)</strong> O <code>pop(0)</code> tira o último item da lista, e não o primeiro.</li>
+<li><strong>D)</strong> O <code>key</code> precisa receber um texto, como <code>key="prazo"</code>, e não uma função.</li>
+</ul>
+<p class="questao" id="questao-saep-lp12-2"><strong>Questão SAEP LP12.2 — Difícil.</strong> O almoxarifado da escola tem 1.000 equipamentos cadastrados numa lista ordenada pelo número de patrimônio. Um técnico precisa saber se um patrimônio está cadastrado. No pior caso, quantas comparações, aproximadamente, fazem a busca sequencial e a busca binária?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Sequencial: 500. Binária: 250.</li>
+<li><strong>B)</strong> Sequencial: 1.000. Binária: 500.</li>
+<li><strong>C)</strong> Sequencial: 10. Binária: 1.000.</li>
+<li><strong>D)</strong> Sequencial: 1.000. Binária: cerca de 10.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Bhargava, <em>Entendendo Algoritmos</em> (Novatec).</strong> Capítulo 1: pesquisa binária e a notação Big O, com desenhos. Capítulo 2: ordenação por seleção.</li>
+<li><strong>Manzano e Oliveira, <em>Algoritmos</em> (Érica).</strong> Capítulo 7: classificação de elementos e os métodos de pesquisa sequencial e binária.</li>
+<li><strong>Documentação do pytest</strong>, <a href="https://docs.pytest.org" rel="noopener">docs.pytest.org</a>, <em>Get Started</em>.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> o coordenador pediu duas coisas. Primeiro, um botão de <strong>desfazer</strong>: se o técnico atender o chamado errado, quer voltar atrás. Segundo, que o atendimento por ordem de chegada seja garantido de verdade, sem depender de cada programador lembrar do <code>pop(0)</code>. No capítulo <a href="lp13.html">LP13</a> você conhece duas estruturas de dados clássicas, a <strong>pilha</strong> e a <strong>fila</strong>, e uma ideia que parece mágica: a função que chama a si mesma.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Buscar e ordenar</span></div>
+<p>A prova pergunta o efeito de ordenar uma lista no lugar e quantas comparações cada busca faz. Num chamado real, o <code>sort()</code> do relatório bagunçou a ordem de chegada da fila, ou o técnico precisa achar um patrimônio entre 1.000 equipamentos. Para treinar, vá à Preparação para o SAEP, no fim do livro: lá há questões que juntam isso com o <code>ORDER BY</code> e o <code>LIMIT</code> do SQL.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="lp11.html"><span>Anterior</span><b>LP11</b> Funções, módulos e boas práticas</a><a class="prox" href="lp13.html"><span>Próximo</span><b>LP13</b> Pilha, fila e recursividade</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Dar um número a cada chamado</a></li><li class="n3"><a href="#passo-2">2. Busca sequencial</a></li><li class="n3"><a href="#passo-3">3. Busca binária</a></li><li class="n3"><a href="#passo-4">4. Ordenar pelo método da bolha</a></li><li class="n3"><a href="#passo-5">5. O jeito do dia a dia: sorted() com key</a></li><li class="n3"><a href="#passo-6">6. As opções novas no menu</a></li><li class="n3"><a href="#passo-7">7. Testes com pytest</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html" aria-current="page"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

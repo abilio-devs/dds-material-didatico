@@ -1,0 +1,153 @@
+{
+  "tabelas": {
+    "usuario": {
+      "pk": [
+        "id_usuario"
+      ],
+      "colunas": [
+        "id_usuario",
+        "nome",
+        "email",
+        "setor"
+      ]
+    },
+    "telefone_usuario": {
+      "pk": [
+        "id_usuario",
+        "telefone"
+      ],
+      "colunas": [
+        "id_usuario",
+        "telefone"
+      ],
+      "fk": {
+        "id_usuario": "usuario"
+      }
+    },
+    "tecnico": {
+      "pk": [
+        "matricula"
+      ],
+      "colunas": [
+        "matricula",
+        "nome",
+        "email"
+      ]
+    },
+    "categoria": {
+      "pk": [
+        "id_categoria"
+      ],
+      "colunas": [
+        "id_categoria",
+        "nome"
+      ]
+    },
+    "prioridade": {
+      "pk": [
+        "nivel"
+      ],
+      "colunas": [
+        "nivel",
+        "prazo"
+      ]
+    },
+    "chamado": {
+      "pk": [
+        "numero"
+      ],
+      "colunas": [
+        "numero",
+        "descricao",
+        "sala",
+        "nivel_prioridade",
+        "status",
+        "data_abertura",
+        "id_usuario",
+        "id_categoria",
+        "data_fechamento",
+        "detalhes_tecnicos"
+      ],
+      "fk": {
+        "id_usuario": "usuario",
+        "id_categoria": "categoria",
+        "nivel_prioridade": "prioridade"
+      }
+    },
+    "equipamento": {
+      "pk": [
+        "patrimonio"
+      ],
+      "colunas": [
+        "patrimonio",
+        "tipo",
+        "sala"
+      ]
+    },
+    "chamado_equipamento": {
+      "pk": [
+        "numero_chamado",
+        "patrimonio_equipamento"
+      ],
+      "colunas": [
+        "numero_chamado",
+        "patrimonio_equipamento",
+        "observacao"
+      ],
+      "fk": {
+        "numero_chamado": "chamado",
+        "patrimonio_equipamento": "equipamento"
+      }
+    },
+    "chamado_tecnico": {
+      "pk": [
+        "numero_chamado",
+        "matricula_tecnico"
+      ],
+      "colunas": [
+        "numero_chamado",
+        "matricula_tecnico",
+        "data_atendimento"
+      ],
+      "fk": {
+        "numero_chamado": "chamado",
+        "matricula_tecnico": "tecnico"
+      }
+    },
+    "andamento": {
+      "pk": [
+        "numero_chamado",
+        "sequencia"
+      ],
+      "colunas": [
+        "numero_chamado",
+        "sequencia",
+        "data_hora",
+        "texto"
+      ],
+      "fk": {
+        "numero_chamado": "chamado"
+      }
+    }
+  },
+  "dependencias": [
+    {
+      "de": [
+        "id_usuario"
+      ],
+      "para": [
+        "nome",
+        "email",
+        "setor"
+      ]
+    },
+    {
+      "de": [
+        "prioridade"
+      ],
+      "para": [
+        "prazo"
+      ]
+    }
+  ]
+}

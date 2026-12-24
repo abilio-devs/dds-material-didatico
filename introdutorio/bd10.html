@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD10 NoSQL de documentos: MongoDB (Atlas + Compass) | Introdutório</title>
+<meta name="description" content="BD10, NoSQL de documentos: MongoDB (Atlas + Compass). Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">BD10</p>
+<h1>NoSQL de documentos: MongoDB (Atlas + Compass)</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Semanas</dt><dd>37 a 38</dd></div><div><dt>Habilidades</dt><dd>H83, H90</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Banco, coleção, documento: conectar e gravar o primeiro</a></li><li class="n3"><a href="#passo-2">2. Os 80 chamados e o find: filtro, projeção, ordem e limite</a></li><li class="n3"><a href="#passo-3">3. Inserir, alterar, apagar: insertMany, updateOne com $set, $push e $inc, deleteMany</a></li><li class="n3"><a href="#passo-4">4. Modelar por documento: embutir ou referenciar?</a></li><li class="n3"><a href="#passo-5">5. A liberdade sem esquema e a rede de proteção: índice único e $jsonSchema</a></li><li class="n3"><a href="#passo-6">6. Agregação: o GROUP BY do MongoDB, lado a lado com o BD7</a></li><li class="n3"><a href="#passo-7">7. O Python leva os chamados: pymongo e o primeiro ETL</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capBD10">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>Os <strong>80 chamados do help desk morando em outro tipo de banco</strong>. Até aqui, todo chamado estava espalhado em quatro tabelas do PostgreSQL: a linha do <code>chamado</code>, os andamentos na <code>andamento</code>, os técnicos na <code>chamado_tecnico</code> e os equipamentos na <code>chamado_equipamento</code>, costurados por chaves estrangeiras. Neste capítulo, cada chamado vira <strong>um documento só</strong>, parecido com o dicionário do <a href="lp10.html">LP10</a>, com os andamentos, os técnicos e os equipamentos <strong>dentro dele</strong>, em listas. Esse banco é o <strong>MongoDB</strong>, o banco NoSQL de documentos mais usado no mercado, e ele fica na nuvem, no <strong>MongoDB Atlas</strong> (o “Neon” do MongoDB), aberto no <strong>MongoDB Compass</strong> (o “DBeaver” do MongoDB), que roda sem instalar nada. Você vai <strong>inserir, buscar, alterar e apagar</strong> documentos com o <code>mongosh</code>, sempre com o SQL que você já sabe ao lado; vai <strong>decidir o que vai dentro do documento e o que fica de fora</strong>; vai ver a liberdade sem esquema quebrar o banco e colocar de volta uma <strong>rede de proteção</strong> (o validador <code>$jsonSchema</code>); vai fazer o <strong><code>GROUP BY</code> do MongoDB</strong> e conferir que ele dá os mesmos números do relatório do <a href="bd7.html">BD7</a>. No fim, um programa em Python, o <code>etl_chamados.py</code>, lê os chamados do Postgres com o <code>psycopg</code> do <a href="bd7.html">BD7</a> e grava os documentos no MongoDB com o <code>pymongo</code>, e confere sozinho que os dois bancos batem. É o primeiro ETL do livro, e o <a href="bd11.html">BD11</a> vai usar a mesma ideia com as leituras da estação.</p></div><div class="arquivos"><p><a class="botao" href="codigo/bd10.zip" download>Baixar os arquivos do BD10</a></p><details><summary>Ver a lista (29 arquivos)</summary><ul><li><a href="codigo/bd10/.env.exemplo">.env.exemplo</a></li><li><a href="codigo/bd10/casa_mongo.py">casa_mongo.py</a></li><li><a href="codigo/bd10/conectar.py">conectar.py</a></li><li><a href="codigo/bd10/conectar_mongo.py">conectar_mongo.py</a></li><li><a href="codigo/bd10/conferir_mongo.py">conferir_mongo.py</a></li><li><a href="codigo/bd10/dados/chamados.json">dados/chamados.json</a></li><li><a href="codigo/bd10/dados/pecas.json">dados/pecas.json</a></li><li><a href="codigo/bd10/dados/tecnicos.json">dados/tecnicos.json</a></li><li><a href="codigo/bd10/esperado_casa.json">esperado_casa.json</a></li><li><a href="codigo/bd10/esperado_mongo.json">esperado_mongo.json</a></li><li><a href="codigo/bd10/etl_chamados.py">etl_chamados.py</a></li><li><a href="codigo/bd10/exemplo_pymongo.py">exemplo_pymongo.py</a></li><li><a href="codigo/bd10/lista/consultas_mongo.py">lista/consultas_mongo.py</a></li><li><a href="codigo/bd10/lista/test_consultas_mongo.py">lista/test_consultas_mongo.py</a></li><li><a href="codigo/bd10/mongosh/10_passo1_primeiro.js">mongosh/10_passo1_primeiro.js</a></li><li><a href="codigo/bd10/mongosh/10_passo2_buscar.js">mongosh/10_passo2_buscar.js</a></li><li><a href="codigo/bd10/mongosh/10_passo3_alterar.js">mongosh/10_passo3_alterar.js</a></li><li><a href="codigo/bd10/mongosh/10_passo4_modelo.js">mongosh/10_passo4_modelo.js</a></li><li><a href="codigo/bd10/mongosh/10_passo5_validador.js">mongosh/10_passo5_validador.js</a></li><li><a href="codigo/bd10/mongosh/10_passo6_agregar.js">mongosh/10_passo6_agregar.js</a></li><li><a href="codigo/bd10/mongosh/esquema_chamado.json">mongosh/esquema_chamado.json</a></li><li><a href="codigo/bd10/pytest.ini">pytest.ini</a></li><li><a href="codigo/bd10/requirements.txt">requirements.txt</a></li><li><a href="codigo/bd10/respostas_mongo.py">respostas_mongo.py</a></li><li><a href="codigo/bd10/ruff.toml">ruff.toml</a></li><li><a href="codigo/bd10/sql/04_apagar_tabelas.sql">sql/04_apagar_tabelas.sql</a></li><li><a href="codigo/bd10/sql/04_criar_tabelas.sql">sql/04_criar_tabelas.sql</a></li><li><a href="codigo/bd10/sql/05_restricoes.sql">sql/05_restricoes.sql</a></li><li><a href="codigo/bd10/sql/06_popular.sql">sql/06_popular.sql</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>O gancho do <a href="bd9.html">BD9</a> mostrou uma coisa curiosa na auditoria: o <code>to_jsonb(OLD)</code> transformou cada chamado apagado num <strong>documento</strong>, um bloco de chaves e valores com o <code>detalhes_tecnicos</code> aninhado lá dentro. E você já tinha visto isso antes, duas vezes. No <a href="lp10.html">LP10</a>, um chamado do programa de Lógica era um dicionário:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">chamado</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Sem internet na sala inteira"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"105"</span><span class="p">,</span>
+           <span class="s2">"andamentos"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Switch da sala 105 sem energia"</span><span class="p">,</span>
+                          <span class="s2">"Fonte do switch trocada; internet voltou"</span><span class="p">]}</span>
+</pre></div>
+<p>No <a href="bd5.html">BD5</a>, a coluna <code>detalhes_tecnicos</code> guardou um pedaço de documento <strong>dentro da tabela</strong>: as chaves mudavam conforme a categoria (componente e sintoma no hardware, ponto e IP na rede), e o <code>-&gt;&gt;</code> e o <code>@&gt;</code> consultavam por dentro. O chamado continuava sendo uma linha com colunas fixas; só um pedaço dele era livre.</p>
+<p>A pergunta do gancho era: e se o banco <strong>inteiro</strong> guardasse documentos, sem tabelas, sem colunas fixas, sem <code>CREATE TABLE</code>? <strong>Lá era um documento dentro da tabela; aqui é só documento.</strong> O MongoDB guarda cada chamado como um dicionário inteiro, com as listas dentro. Não existe <code>JOIN</code> para buscar os andamentos, porque eles <strong>já estão</strong> no chamado. Não existe <code>ALTER TABLE</code> para pôr um campo novo, porque não existe tabela. E não existe FK, nem <code>CHECK</code>, a não ser que você peça. Liberdade tem preço, e este capítulo mostra os dois lados.</p>
+<p>Uma coisa não muda: <strong>tudo o que você sabe de SQL continua valendo</strong>. Filtrar, escolher colunas, ordenar, limitar, contar por grupo: a lógica é a mesma do <a href="bd6.html">BD6</a> e do <a href="bd7.html">BD7</a>. Muda a escrita. Por isso, cada comando deste capítulo aparece <strong>ao lado do SQL</strong> que faz a mesma coisa.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copie para a pasta <code>helpdesk-bd</code> os arquivos do capítulo, que estão na pasta do capítulo no repositório do livro: a pasta <code>dados/</code> (o <code>chamados.json</code>, o <code>tecnicos.json</code> e o <code>pecas.json</code>), a pasta <code>mongosh/</code> (os comandos de cada passo, para quem quiser copiar e colar), o <code>conectar_mongo.py</code>, o <code>etl_chamados.py</code>, o <code>conferir_mongo.py</code>, o <code>respostas_mongo.py</code>, o <code>casa_mongo.py</code>, o <code>esperado_mongo.json</code>, o <code>esperado_casa.json</code>, o <code>requirements.txt</code> novo e a pasta <code>lista/</code>. O <code>conectar.py</code> e o <code>.env</code> continuam os do <a href="bd9.html">BD9</a>; o <code>.env</code> vai ganhar duas linhas no Passo 7. No venv do <a href="bd7.html">BD7</a>, instale as bibliotecas novas: <code>pip install -r requirements.txt</code> (entram o <code>pymongo</code> e o <code>mongomock</code>).</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Banco, coleção, documento: conectar e gravar o primeiro</h3><p> Antes de abrir qualquer programa, o vocabulário. O MongoDB organiza o dado em quatro níveis, e cada um tem um parente no PostgreSQL:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">No PostgreSQL</th>
+<th scope="col">No MongoDB</th>
+<th scope="col">No help desk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>banco (<em>database</em>)</td>
+<td>banco (<em>database</em>)</td>
+<td><code>helpdesk</code> (no seu cluster)</td>
+</tr>
+<tr>
+<td>tabela</td>
+<td><strong>coleção</strong> (<em>collection</em>)</td>
+<td><code>chamados</code>, <code>tecnicos</code></td>
+</tr>
+<tr>
+<td>linha</td>
+<td><strong>documento</strong> (<em>document</em>)</td>
+<td>o chamado 4, inteiro</td>
+</tr>
+<tr>
+<td>coluna</td>
+<td><strong>campo</strong> (<em>field</em>)</td>
+<td><code>sala</code>, <code>status</code>, <code>andamentos</code></td>
+</tr>
+<tr>
+<td><code>PRIMARY KEY</code> (o <code>IDENTITY</code> do <a href="bd4.html">BD4</a>)</td>
+<td><strong><code>_id</code></strong> (um <code>ObjectId</code>, gerado sozinho)</td>
+<td><code>ObjectId('6b2a7861…')</code></td>
+</tr>
+<tr>
+<td><code>JOIN</code> com outra tabela</td>
+<td>lista ou objeto <strong>dentro</strong> do documento</td>
+<td>os andamentos dentro do chamado</td>
+</tr>
+<tr>
+<td><code>CREATE TABLE</code></td>
+<td>não precisa: a coleção nasce no primeiro <code>insertOne</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>O <strong>documento</strong> é escrito como um objeto JSON (o do <a href="lp10.html">LP10</a>), com chaves e valores, e pode ter dentro outros objetos e listas. A <strong>coleção</strong> é um conjunto de documentos parecidos, como a tabela é um conjunto de linhas; só que ninguém obriga os documentos de uma coleção a ter os mesmos campos. E todo documento tem um campo <strong><code>_id</code></strong>, que é a chave primária dele: se você não der um, o MongoDB cria um <strong><code>ObjectId</code></strong>, um código de 24 dígitos hexadecimais (o sistema de numeração da Parte I) que nunca se repete. Os primeiros 8 dígitos são a data e a hora em que ele foi criado: o <code>_id</code> já carrega o “quando”.</p>
+<p>Agora, as três peças que você vai usar. A ideia é a mesma do <a href="bd4.html">BD4</a>: <strong>o banco na nuvem e um programa no computador para abrir</strong>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Peça</th>
+<th scope="col">O que é</th>
+<th scope="col">No PostgreSQL era</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MongoDB Atlas</strong></td>
+<td>o serviço que guarda o banco na nuvem; tem um plano gratuito, o <strong>Free</strong> (antes chamado de <strong>M0</strong>)</td>
+<td>o Neon</td>
+</tr>
+<tr>
+<td><strong>MongoDB Compass</strong></td>
+<td>o programa que abre o banco, mostra os documentos e importa arquivos</td>
+<td>o DBeaver</td>
+</tr>
+<tr>
+<td><strong>mongosh</strong></td>
+<td>o terminal de comandos do MongoDB, que já vem <strong>dentro</strong> do Compass</td>
+<td>o editor SQL do DBeaver</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Crie o seu Atlas: cada um tem o seu.</strong> Como no Neon do <a href="bd4.html">BD4</a>, cada aluno tem a <strong>própria conta</strong>, o <strong>próprio cluster</strong>, o <strong>próprio usuário do banco</strong> e a <strong>própria lista de acesso</strong>. Ninguém passa senha para ninguém, e o que você apagar só apaga o que é seu. Faça junto com a turma. Os nomes dos botões foram conferidos na documentação do Atlas em 23/12/2026 (a tela muda de vez em quando; se um botão tiver outro nome, procure o mais parecido):</p>
+<ol>
+<li><strong>A conta.</strong> Entre em <a href="https://mongodb.com/cloud/atlas/register" rel="noopener">mongodb.com/cloud/atlas/register</a> e escolha <strong>Sign up with GitHub</strong>, com a mesma conta do GitHub que você usa desde o <a href="lp3.html">LP3</a> (a mesma com que entrou no Neon). Não há senha nova para decorar: quem cuida do login é o GitHub. Um detalhe que pega: o Atlas só aceita o cadastro pelo GitHub se a sua conta do GitHub tiver um <strong>e-mail público</strong>; sem ele, o Atlas dá erro. Use o <strong>e-mail da escola</strong>, e não o pessoal. No GitHub, em <em>Settings → Emails</em> (na parte <em>Access</em> do menu da esquerda), escreva o e-mail da escola em <em>Add email address</em>, clique em <em>Add</em> e confirme pelo link que chega nesse e-mail. Depois, em <em>Settings → Public profile</em>, escolha o e-mail da escola no campo <em>Public email</em> e clique em <em>Update profile</em>. Só esse e-mail fica visível no seu perfil; o pessoal continua escondido. (Menus conferidos na documentação do GitHub em 24/12/2026.) Responda às perguntas de boas-vindas como quiser; se o Atlas oferecer criar um cluster logo de cara, pode seguir por ali, que os passos são os mesmos.</li>
+<li><strong>O cluster.</strong> No projeto que o Atlas criou para você, clique em <strong>Create</strong> → escolha o <strong>Free</strong> (antes chamado de M0) → o provedor <strong>AWS</strong> e a região <strong>São Paulo</strong> (<code>sa-east-1</code>), se ela aparecer na lista (o Atlas só mostra as regiões que aceitam o plano gratuito; se não aparecer, escolha a mais perto) → deixe o nome <code>Cluster0</code> → <strong>Create</strong>. O plano gratuito tem <strong>512 MB</strong> (0,5 GB), roda o MongoDB 8.0 e não pede cartão. Os 80 chamados ocupam menos de 1 MB. É <strong>um cluster Free por projeto</strong>, e o seu projeto é só seu.</li>
+<li><strong>O usuário do banco.</strong> Logo depois do <strong>Create</strong>, o Atlas abre o <strong>Security Quickstart</strong> e pede um usuário do banco. Atenção: esse usuário <strong>não é</strong> a sua conta do Atlas (a do GitHub). É quem o Compass e o Python usam para entrar no cluster, como o <code>neondb_owner</code> do Neon. Em <strong>Username</strong>, <code>aluno</code>. Na senha, use a que o Atlas <strong>sugere</strong> (o botão de gerar uma senha segura): comprida, aleatória, gerada na hora. Copie e guarde no <code>.env</code> (Passo 7), nunca num script, num print ou no grupo da turma. Clique em <strong>Create Database User</strong>.</li>
+<li><strong>A lista de acesso (Network Access).</strong> No mesmo Quickstart, clique em <strong>Add My Current IP Address</strong> e depois em <strong>Finish and Close</strong>. O Atlas só aceita conexão dos endereços dessa lista, como uma portaria com lista de convidados. O endereço que entrou é o <strong>IP público da rede em que você está agora</strong>: no laboratório, o da escola.</li>
+<li><strong>A string de conexão.</strong> No cluster, <strong>Connect → Compass</strong>: copie a <strong>string de conexão</strong>. Ela vai para o Compass daqui a pouco e para o <code>.env</code> no Passo 7.</li>
+</ol>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">mudou de rede, libere o IP de novo, e não abra para o mundo</span></div>
+<p>O IP da lista é o da rede em que você estava. Em casa, ou se o IP da escola mudar (muitas escolas não têm IP fixo), o Compass fica girando e desiste, e o Python dá <code>ServerSelectionTimeoutError</code>. A saída é liberar o endereço novo: <strong>Security → Database &amp; Network Access → IP Access List → Add IP Address → Add Current IP Address → Confirm</strong>. A lista aceita vários endereços (o da escola e o de casa ao mesmo tempo). Para não acumular endereço velho, marque <strong>Save as temporary access list</strong>, que apaga a regra sozinha em 6 horas, 1 dia ou 1 semana. O que <strong>não</strong> fazer: liberar <code>0.0.0.0/0</code>, que quer dizer “qualquer endereço do mundo”. Funciona, e por isso é a “solução” que aparece em fórum e que a IA sugere. Mas aí a portaria deixa qualquer um tentar entrar, e a única proteção do seu banco passa a ser a senha (robôs varrem a internet atrás de bancos abertos o tempo todo). O próprio Atlas avisa do risco. Se um dia não houver outro jeito, use só com a senha forte que o Atlas gerou, como acesso temporário, e apague a regra no fim.</p>
+</div>
+<p>Os nomes <code>Database Access</code> e <code>Network Access</code> dos slides são os nomes antigos dessas telas; hoje as duas ficam juntas em <strong>Database &amp; Network Access</strong>. É lá também que você gera uma senha nova para o usuário <code>aluno</code>, se esquecer a senha ou se ela vazar.</p>
+<p>A string de conexão tem o mesmo papel da string do Neon que está no seu <code>.env</code> desde o <a href="bd4.html">BD4</a>. Ela tem este formato:</p>
+<div class="code plain"><pre tabindex="0">mongodb+srv://aluno:&lt;db_password&gt;@cluster0.xxxxx.mongodb.net/
+</pre></div>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Pedaço</th>
+<th scope="col">O que é</th>
+<th scope="col">Na string do Neon (<a href="bd4.html">BD4</a>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mongodb+srv://</code></td>
+<td>o protocolo: “isto é um MongoDB na nuvem”</td>
+<td><code>postgresql://</code></td>
+</tr>
+<tr>
+<td><code>aluno</code></td>
+<td>o usuário do banco que você criou no item 3</td>
+<td><code>neondb_owner</code></td>
+</tr>
+<tr>
+<td><code>&lt;db_password&gt;</code></td>
+<td>o lugar da senha: troque <strong>tudo</strong>, inclusive o <code>&lt;</code> e o <code>&gt;</code>, pela senha</td>
+<td>a senha depois dos dois-pontos</td>
+</tr>
+<tr>
+<td><code>cluster0.xxxxx.mongodb.net</code></td>
+<td>o endereço do <strong>seu</strong> cluster (o <code>xxxxx</code> muda de aluno para aluno)</td>
+<td><code>ep-…neon.tech</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">a senha nunca mora no script, e caractere especial vira código</span></div>
+<p>Imagine que a senha fosse <code>Senha@Exemplo</code>. Ela <strong>não funcionaria</strong> por três motivos. O primeiro: não é a senha do seu usuário <code>aluno</code> (é só o exemplo do livro). O segundo: é fraca, sem número e feita de palavras conhecidas; a senha de um banco deve ser comprida e aleatória, como a que o Atlas sugere. O terceiro é o que pega de surpresa: o <strong><code>@</code> separa a senha do endereço</strong> na string. Com <code>aluno:Senha@Exemplo@cluster0…</code>, o MongoDB acha que a senha acabou no primeiro <code>@</code> e que o endereço é <code>Exemplo@cluster0…</code>. Dentro da string, os caracteres <code>: / ? # [ ] @ ! $ &amp; ' ( ) * , ; = %</code> e o espaço precisam ser <strong>codificados</strong> (<em>percent-encoding</em>): o <code>@</code> vira <code>%40</code>, o <code>:</code> vira <code>%3A</code>, o <code>/</code> vira <code>%2F</code>. A string do exemplo ficaria <code>mongodb+srv://aluno:Senha%40Exemplo@cluster0.xxxxx.mongodb.net/</code>. Quando você digita a senha num campo próprio de senha (e não dentro da string), ela vai como é, sem codificar. E, como sempre desde o <a href="lp3.html">LP3</a>: a string completa vai para o <code>.env</code>, que está no <code>.gitignore</code>, e <strong>nunca</strong> para o código, o README, o print ou o grupo da turma.</p>
+</div>
+<p><strong>No computador do laboratório, conecte e abra o shell.</strong> O Compass tem versão em <strong>.zip</strong>, que roda sem instalar (sem pedir senha de administrador):</p>
+<ol>
+<li>Baixe o Compass para Windows na versão <strong>.zip</strong> em <a href="https://mongodb.com/try/download/compass" rel="noopener">mongodb.com/try/download/compass</a> (a página também oferece <code>.exe</code> e <code>.msi</code>, que pedem instalação). Se a TI já deixou a pasta pronta na máquina, pule este item.</li>
+<li>Extraia o .zip numa pasta sua e abra o <strong><code>MongoDBCompass.exe</code></strong>.</li>
+<li>Clique em <strong>Add new connection</strong>, cole a string de conexão (com a senha no lugar de <code>&lt;db_password&gt;</code>) e clique em <strong>Save &amp; Connect</strong>.</li>
+<li>Clique em <strong>&gt;_ Open MongoDB shell</strong>, no alto, à direita. Abre um terminal embaixo da janela, com o cursor piscando depois de <code>test&gt;</code>. É ali que você digita. (Para um comando de várias linhas, use <code>Shift+Enter</code> para pular de linha; o <code>Enter</code> sozinho roda.)</li>
+</ol>
+<p>O <code>test&gt;</code> diz em que banco você está: o <code>test</code>, o banco padrão. O banco do help desk vai se chamar <code>helpdesk</code>, no <strong>seu</strong> cluster. Digite (e aperte <code>Enter</code> depois de cada linha):</p>
+<div class="code plain"><pre tabindex="0">use helpdesk
+show dbs
+db
+</pre></div>
+<div class="code plain"><pre tabindex="0">switched to db helpdesk
+admin    40.00 KiB
+config  108.00 KiB
+local    40.00 KiB
+helpdesk
+</pre></div>
+<p>O <code>use</code> “abre” o banco e o <code>db</code> mostra em qual você está. Mas repare: o <code>show dbs</code> (mostrar os bancos) <strong>não mostra</strong> o <code>helpdesk</code>. Ele não sumiu: ele ainda não existe. No MongoDB, o banco e a coleção <strong>só nascem quando o primeiro documento chega</strong>. Não tem <code>CREATE DATABASE</code>, nem <code>CREATE TABLE</code>. (No seu cluster, a lista só tem os bancos do próprio MongoDB e os seus: ninguém mais usa esse cluster.) Grave o primeiro documento, um chamado que acabou de chegar, numa coleção de rascunho:</p>
+<div class="code plain"><pre tabindex="0">db.rascunho.insertOne({ numero: 81, descricao: "Mouse do computador 5 sem clique", sala: "Lab 3", status: "aberto", nivel_prioridade: "baixa" })
+</pre></div>
+<div class="code plain"><pre tabindex="0">{
+  acknowledged: true,
+  insertedId: ObjectId('6b2a7861fc09c97cce0845d3')
+}
+</pre></div>
+<p>Leia o comando da esquerda para a direita: <strong><code>db</code></strong> (o banco em que você está) <strong><code>.rascunho</code></strong> (a coleção; se não existe, nasce agora) <strong><code>.insertOne(…)</code></strong> (o que fazer: inserir um). Todo comando do MongoDB tem esse desenho, <code>db.colecao.metodo({ … })</code>, e o que vai entre as chaves é sempre um documento. O banco respondeu com o <strong><code>insertedId</code></strong>: o <code>_id</code> que ele criou, porque você não deu um. O seu vai ser diferente: o <code>ObjectId</code> nunca se repete. Agora, veja o que foi gravado e os bancos de novo:</p>
+<div class="code plain"><pre tabindex="0">db.rascunho.find()
+show dbs
+show collections
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">[
+  {
+    _id: ObjectId('6b2a7861fc09c97cce0845d3'),
+    numero: 81,
+    descricao: 'Mouse do computador 5 sem clique',
+    sala: 'Lab 3',
+    status: 'aberto',
+    nivel_prioridade: 'baixa'
+  }
+]
+admin          40.00 KiB
+config        108.00 KiB
+helpdesk        8.00 KiB
+local          40.00 KiB
+rascunho
+</pre></div>
+<p>O <strong><code>find()</code></strong> (achar), sem nada dentro dos parênteses, é o <code>SELECT * FROM rascunho;</code>: traz todos os documentos. O <code>_id</code> apareceu em primeiro lugar, sem você ter escrito. E agora o <code>helpdesk</code> existe. Três coisas diferentes do SQL nesse documento: o <code>mongosh</code> mostra as chaves <strong>sem aspas</strong> e os textos com aspas simples (é o jeito dele de mostrar; você pode digitar com aspas duplas, como no JSON); o número <code>81</code> é número, e não texto; e você não declarou tipo nenhum, nem tamanho de texto, nem <code>NOT NULL</code>. O banco aceitou o que veio.</p>
+<p>E o que acontece com uma letra maiúscula no nome da coleção?</p>
+<div class="code plain"><pre tabindex="0">db.Rascunho.insertOne({ numero: 82, descricao: "Sem som no projetor" })
+show collections
+</pre></div>
+<div class="code plain"><pre tabindex="0">{
+  acknowledged: true,
+  insertedId: ObjectId('6b2a7861fc09c97cce0845d4')
+}
+rascunho
+Rascunho
+</pre></div>
+<p><strong>Duas coleções.</strong> Para o MongoDB, <code>rascunho</code> e <code>Rascunho</code> são nomes diferentes, e ele cria a segunda sem reclamar, porque “a coleção nasce no primeiro <code>insertOne</code>”. No PostgreSQL, o <code>INSERT</code> numa tabela que não existe dava erro (<code>relation does not exist</code>) e você percebia na hora. Aqui, o erro de digitação vira uma coleção nova, em silêncio. Guarde essa ideia: ela volta no Passo 5. Por enquanto, deixe as duas coleções aí; você apaga no Passo 3.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o que é NoSQL, e por que documento</span></div>
+<p><strong>NoSQL</strong> (<em>Not only SQL</em>, “não só SQL”) é o nome de uma família de bancos que guardam o dado em <strong>outro formato</strong>, e não em tabelas com colunas fixas. São quatro tipos principais, e cada um resolve um problema: <strong>documento</strong> (MongoDB: cada registro é um JSON), <strong>chave-valor</strong> (Redis: uma chave, um valor, respondido em milissegundos), <strong>grafo</strong> (Neo4j: o que importa é quem liga em quem) e <strong>colunar</strong> (Cassandra: somar uma coluna de bilhões de linhas). O <a href="bd11.html">BD11</a> compara os quatro. O de documento resolve bem o caso em que <strong>cada registro tem campos diferentes</strong> e em que o que se lê junto mora junto: o chamado de rede tem ponto e IP, o de software tem sistema e versão, e quem abre um chamado quase sempre quer ver os andamentos dele na mesma tela. Ele <strong>não</strong> substitui o relacional em tudo: dado que não pode errar e que tem muitas relações (dinheiro, nota, folha de pagamento) continua no relacional, com FK e <code>CHECK</code>. Não é melhor nem pior: <strong>é o problema que escolhe</strong>.</p>
+</div>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Os 80 chamados e o find: filtro, projeção, ordem e limite</h3><p> Um banco com um documento não ensina muito. Importe os 80 chamados do livro, os mesmos do <code>06_popular.sql</code>, já em forma de documento. O arquivo <code>dados/chamados.json</code> foi gerado pelo programa que você mesmo vai escrever no Passo 7, a partir do banco do <a href="bd9.html">BD9</a>. No Compass:</p>
+<ol>
+<li>Na barra da esquerda, ao lado do nome da conexão, clique no <strong>+</strong> (<em>Create database</em>). Em <strong>Database Name</strong>, <code>helpdesk</code>; em <strong>Collection Name</strong>, <code>chamados</code>. <strong>Create Database</strong>.</li>
+<li>Clique na coleção <code>chamados</code>. No botão <strong>ADD DATA</strong>, escolha <strong>Import JSON or CSV file</strong>, selecione o <code>dados/chamados.json</code> e clique em <strong>Import</strong>. A tela mostra os documentos importados.</li>
+<li>Do mesmo jeito, crie a coleção <code>tecnicos</code> (o botão <strong>+</strong> ao lado do nome do banco) e importe o <code>dados/tecnicos.json</code>.</li>
+</ol>
+<p>Volte para o shell (<code>use helpdesk</code>, se ele tiver voltado para o <code>test</code>) e confira:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.countDocuments()
+</pre></div>
+<div class="code plain"><pre tabindex="0">80
+</pre></div>
+<p>O <strong><code>countDocuments()</code></strong> (contar documentos) é o <code>SELECT count(*) FROM chamado;</code>. Oitenta, como no Postgres. Agora, veja como ficou o chamado 4, o da sala 105 sem internet, que no <a href="bd9.html">BD9</a> ocupava linhas em quatro tabelas:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.findOne({ numero: 4 })
+</pre></div>
+<div class="code plain long"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">{
+  _id: ObjectId('6b2a7861c3f692571b4dc09b'),
+  numero: 4,
+  descricao: 'Sem internet na sala inteira',
+  sala: '105',
+  status: 'fechado',
+  nivel_prioridade: 'alta',
+  data_abertura: ISODate('2026-09-03T13:05:00.000Z'),
+  data_fechamento: ISODate('2026-09-03T14:20:00.000Z'),
+  categoria: 'rede',
+  usuario: { id_usuario: 3, nome: 'Jonas Pires', setor: 'Coordenação' },
+  detalhes_tecnicos: {
+    ponto: 'P-105-01',
+    switch: { andar: 1, porta: 12 },
+    sintoma: 'sem internet',
+    maquinas_afetadas: 30
+  },
+  tecnicos: [
+    {
+      matricula_tecnico: 'T-014',
+      nome: 'Bruno Dias',
+      data_atendimento: ISODate('2026-09-03T00:00:00.000Z')
+    },
+    {
+      matricula_tecnico: 'T-023',
+      nome: 'Diego Ramos',
+      data_atendimento: ISODate('2026-09-03T00:00:00.000Z')
+    }
+  ],
+  equipamentos: [ { patrimonio_equipamento: 'PAT-0420', tipo: 'roteador' } ],
+  andamentos: [
+    {
+      sequencia: 1,
+      data_hora: ISODate('2026-09-03T13:30:00.000Z'),
+      texto: 'Switch da sala 105 sem energia'
+    },
+    {
+      sequencia: 2,
+      data_hora: ISODate('2026-09-03T14:20:00.000Z'),
+      texto: 'Fonte do switch trocada; internet voltou'
+    }
+  ]
+}
+</pre></div>
+<p>Leia com calma: <strong>é o chamado inteiro numa resposta</strong>, sem nenhum <code>JOIN</code>. As colunas do <code>chamado</code> viraram campos (<code>numero</code>, <code>sala</code>, <code>status</code>). A categoria veio pelo <strong>nome</strong> (<code>'rede'</code>), e não pelo <code>id_categoria</code>. Quem abriu o chamado está num objeto dentro do documento (<code>usuario</code>). O <code>detalhes_tecnicos</code> é o JSONB do <a href="bd5.html">BD5</a>, <strong>igualzinho</strong>, com o <code>switch</code> aninhado. E as três tabelas que dependiam do chamado viraram <strong>listas</strong>: <code>tecnicos</code> (a <code>chamado_tecnico</code>, com o nome do técnico ao lado da matrícula), <code>equipamentos</code> (a <code>chamado_equipamento</code>) e <code>andamentos</code> (a entidade fraca do <a href="bd3.html">BD3</a>, na ordem da sequência). As FKs continuam com o <strong>sufixo</strong> que diz de onde vêm (<code>matricula_tecnico</code>, <code>patrimonio_equipamento</code>), como no resto do projeto. O <strong><code>findOne</code></strong> traz só o primeiro documento que bate com o filtro, e é o jeito certo de olhar um chamado pelo número.</p>
+<p>E as datas? O MongoDB guarda data e hora num tipo próprio, o <strong><code>Date</code></strong>, e o <code>mongosh</code> mostra com <code>ISODate(…)</code>, no formato ano-mês-dia, a letra <code>T</code> e a hora. O <strong><code>Z</code></strong> no fim quer dizer UTC, o horário de referência mundial: o MongoDB guarda toda data em UTC. O nosso programa de ETL copiou a hora <strong>exatamente como estava</strong> no Postgres (13h05 lá, 13h05 aqui), para os dois bancos darem as mesmas contas; um sistema de verdade, com usuários em vários fusos, converteria antes. Repare também no que <strong>não</strong> está no documento: o chamado 4 tem todos os campos, mas o chamado 80, que ainda não foi triado, não tem <code>categoria</code>, nem <code>data_fechamento</code>, nem <code>detalhes_tecnicos</code>. No MongoDB, o campo vazio simplesmente <strong>não aparece</strong>. É o <code>NULL</code> do SQL, escrito como ausência.</p>
+<figure id="figura-bd10-1"><a aria-label="Ampliar a figura BD10.1" class="ampliar" href="figuras/figBD101.webp"><img alt="O título é “O mesmo chamado, dois bancos · quatro tabelas viram um documento”. À esquerda, em azul, “PostgreSQL · BD4 a BD9”: quatro tabelas pequenas, uma embaixo da outra, com as linhas do chamado 4. A tabela chamado tem uma linha: numero 4, descricao Sem internet na sala inteira, sala 105, status fechado, nivel_prioridade alta, id_usuario 3, id_categoria 2, e a coluna detalhes_tecnicos em laranja, com o JSON do ponto P-105-01 e do switch. A tabela chamado_tecnico tem duas linhas: 4, T-014 e 4, T-023. A tabela chamado_equipamento tem uma linha: 4, PAT-0420. A tabela andamento tem duas linhas: 4, 1, Switch da sala 105 sem energia; 4, 2, Fonte do switch trocada; internet voltou. Cada tabela tem a etiqueta FK numero_chamado. Embaixo, a nota: para ver o chamado inteiro, 3 JOINs (e mais 2 para o nome do usuário e da categoria). No meio, uma seta grossa laranja com a palavra “ETL (Passo 7)”. À direita, em verde, “MongoDB · BD10”: um único cartão de documento com o chamado 4, com o _id ObjectId no alto, os campos simples (numero, descricao, sala, status, nivel_prioridade, data_abertura, data_fechamento, categoria rede) e blocos destacados na cor da tabela de origem: usuario (id_usuario 3, Jonas Pires, Coordenação), detalhes_tecnicos (o mesmo JSON do BD5), tecnicos (uma lista com T-014 Bruno Dias e T-023 Diego Ramos), equipamentos (uma lista com PAT-0420 roteador) e andamentos (uma lista com as sequências 1 e 2). Embaixo do cartão, a nota: para ver o chamado inteiro, 1 findOne. No pé da figura, um dicionário de seis pares: banco = banco; tabela = coleção; linha = documento; coluna = campo; PRIMARY KEY = _id (ObjectId); JOIN com tabela dependente = lista dentro do documento.. O chamado 4 no PostgreSQL ocupa quatro tabelas ligadas por chaves estrangeiras; no MongoDB, é um documento só, com os andamentos, os técnicos e os equipamentos embutidos em listas." height="700" loading="lazy" src="figuras/figBD101.webp" width="1600"/></a><figcaption><b>Figura BD10.1</b> O chamado 4 no PostgreSQL ocupa quatro tabelas ligadas por chaves estrangeiras; no MongoDB, é um documento só, com os andamentos, os técnicos e os equipamentos embutidos em listas.</figcaption></figure>
+<p>Agora, o <strong>filtro</strong>. No SQL, o <code>WHERE</code> escolhe as linhas. No MongoDB, o filtro é <strong>o primeiro documento</strong> que vai dentro do <code>find</code>: um objeto com o campo e o valor que você procura. E o segundo documento, opcional, é a <strong>projeção</strong> (os campos que voltam, o <code>SELECT coluna, coluna</code>): <code>1</code> mostra o campo, <code>0</code> esconde. O <code>_id</code> vem sempre, a não ser que você diga <code>_id: 0</code>. Os chamados abertos, só com o número, a descrição e a sala:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.find({ status: "aberto" }, { numero: 1, descricao: 1, sala: 1, _id: 0 })
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">[
+  {
+    numero: 52,
+    descricao: 'Webcam da coordenação sem imagem',
+    sala: 'Coordenação'
+  },
+  { numero: 68, descricao: 'Teclado com teclas presas', sala: '204' },
+  { numero: 74, descricao: 'Computador 7 com tela preta', sala: '204' },
+  {
+    numero: 70,
+    descricao: 'Impressora não imprime frente e verso',
+    sala: 'Biblioteca'
+  },
+  …
+]
+</pre></div>
+<p>São os 8 abertos do <a href="bd6.html">BD6</a>, mas olhe a ordem: aqui, o 74 veio <strong>antes</strong> do 70 (no seu computador, a ordem pode ser outra, e é esse o ponto). Sem pedir ordem, o MongoDB devolve na ordem em que achou, que depende de como o arquivo foi importado e pode mudar de um computador para o outro. É a mesma regra do SQL sem <code>ORDER BY</code>: <strong>sem ordem pedida, nenhuma ordem é garantida</strong>. A ordem se pede com o <strong><code>.sort()</code></strong>, pendurado depois do <code>find</code>, com <code>1</code> para crescente e <code>-1</code> para decrescente:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.find({ status: "aberto", nivel_prioridade: "alta" }, { numero: 1, sala: 1, _id: 0 }).sort({ numero: 1 })
+</pre></div>
+<div class="code plain"><pre tabindex="0">[ { numero: 74, sala: '204' }, { numero: 80, sala: '204' } ]
+</pre></div>
+<p><strong>Dois campos no mesmo filtro são um <code>AND</code></strong>: aberto <strong>e</strong> de prioridade alta. Os dois computadores da sala 204, o 7 com tela preta e o 12 que não liga de novo. Lado a lado:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">sala</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'aberto'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">nivel_prioridade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'alta'</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">numero</span><span class="p">;</span>
+</pre></div>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">No SQL</th>
+<th scope="col">No MongoDB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WHERE status = 'aberto'</code></td>
+<td>o 1º documento: <code>{ status: "aberto" }</code></td>
+</tr>
+<tr>
+<td><code>AND nivel_prioridade = 'alta'</code></td>
+<td>outro campo no mesmo documento: <code>{ status: "aberto", nivel_prioridade: "alta" }</code></td>
+</tr>
+<tr>
+<td><code>SELECT numero, sala</code></td>
+<td>o 2º documento: <code>{ numero: 1, sala: 1, _id: 0 }</code></td>
+</tr>
+<tr>
+<td><code>ORDER BY numero</code></td>
+<td><code>.sort({ numero: 1 })</code> (e <code>-1</code> para <code>DESC</code>)</td>
+</tr>
+<tr>
+<td><code>LIMIT 3</code></td>
+<td><code>.limit(3)</code></td>
+</tr>
+<tr>
+<td><code>SELECT count(*) … WHERE …</code></td>
+<td><code>.countDocuments({ … })</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>E o erro que <strong>todo mundo</strong> comete na primeira vez, escrever o filtro como uma frase, do jeito do SQL:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.find(status == "aberto")
+</pre></div>
+<div class="code plain"><pre tabindex="0">Uncaught ReferenceError: status is not defined
+</pre></div>
+<p>O <code>mongosh</code> é um terminal de <strong>JavaScript</strong>: ele tentou calcular <code>status == "aberto"</code> como uma conta, procurou uma variável chamada <code>status</code> e não achou. O filtro não é uma frase, é um <strong>objeto</strong>: <code>find({ status: "aberto" })</code>. <strong>Tudo o que é filtro vai entre chaves.</strong></p>
+<p>Três armadilhas silenciosas, que não dão erro nenhum:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.countDocuments({ sala: "Lab 3" })
+db.chamados.countDocuments({ sala: "lab 3" })
+db.chamados.countDocuments({ estatus: "aberto" })
+</pre></div>
+<div class="code plain"><pre tabindex="0">18
+0
+0
+</pre></div>
+<p>O texto <strong>diferencia maiúscula de minúscula</strong>, como o <code>=</code> do SQL: <code>'lab 3'</code> não acha o <code>'Lab 3'</code> (é o mesmo problema que o <a href="bd6.html">BD6</a> corrigiu à mão no CSV de Lógica). E o campo com nome errado (<code>estatus</code>) não dá erro: ele só não existe em nenhum documento, e a resposta é zero. No PostgreSQL, uma coluna que não existe dava <code>column "estatus" does not exist</code>. Aqui, <strong>zero pode ser “não tem nenhum” ou “você digitou errado”</strong>. Desconfie de todo zero.</p>
+<p><strong>Os operadores com <code>$</code>.</strong> Para comparar com “maior que”, “está na lista”, “diferente de”, o valor do campo vira <strong>outro objeto</strong>, com um operador que começa com <code>$</code>:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Operador</th>
+<th scope="col">Significa</th>
+<th scope="col">No SQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$eq</code></td>
+<td>igual (é o que o filtro já faz sozinho)</td>
+<td><code>=</code></td>
+</tr>
+<tr>
+<td><code>$ne</code></td>
+<td>diferente</td>
+<td><code>&lt;&gt;</code></td>
+</tr>
+<tr>
+<td><code>$gt</code>, <code>$gte</code></td>
+<td>maior que, maior ou igual</td>
+<td><code>&gt;</code>, <code>&gt;=</code></td>
+</tr>
+<tr>
+<td><code>$lt</code>, <code>$lte</code></td>
+<td>menor que, menor ou igual</td>
+<td><code>&lt;</code>, <code>&lt;=</code></td>
+</tr>
+<tr>
+<td><code>$in</code></td>
+<td>está na lista</td>
+<td><code>IN (…)</code></td>
+</tr>
+<tr>
+<td><code>$exists</code></td>
+<td>o campo existe (ou não, com <code>false</code>)</td>
+<td><code>IS NOT NULL</code> (ou <code>IS NULL</code>)</td>
+</tr>
+<tr>
+<td><code>$and</code>, <code>$or</code></td>
+<td>e, ou, entre filtros inteiros</td>
+<td><code>AND</code>, <code>OR</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>O <a href="bd5.html">BD5</a> terminou com uma armadilha: o <code>-&gt;&gt;</code> devolvia <strong>texto</strong>, e <code>'30' &gt;= '8'</code> dava falso, porque o texto compara letra por letra. Faça a mesma pergunta no MongoDB, “os chamados com 8 máquinas paradas ou mais”:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.find({ "detalhes_tecnicos.maquinas_afetadas": { $gte: 8 } }, { numero: 1, "detalhes_tecnicos.maquinas_afetadas": 1, _id: 0 }).sort({ numero: 1 })
+</pre></div>
+<div class="code plain"><pre tabindex="0">[
+  { numero: 4, detalhes_tecnicos: { maquinas_afetadas: 30 } },
+  { numero: 9, detalhes_tecnicos: { maquinas_afetadas: 28 } },
+  { numero: 39, detalhes_tecnicos: { maquinas_afetadas: 30 } },
+  { numero: 64, detalhes_tecnicos: { maquinas_afetadas: 25 } },
+  { numero: 73, detalhes_tecnicos: { maquinas_afetadas: 12 } }
+]
+</pre></div>
+<p>Os cinco, sem conversão nenhuma: no documento, <strong>número continua número</strong>. E duas novidades no mesmo comando. A primeira: para entrar num objeto de dentro, o nome do campo vira um caminho com <strong>ponto</strong>, <code>"detalhes_tecnicos.maquinas_afetadas"</code>, e o caminho vai <strong>entre aspas</strong> (o ponto não pode ficar solto num nome de chave). É o <code>detalhes_tecnicos -&gt;&gt; 'maquinas_afetadas'</code> do <a href="bd5.html">BD5</a>. A segunda: <code>{ $gte: 8 }</code> é o “maior ou igual a 8”, e ele fica <strong>no lugar do valor</strong>. Leia como “o campo <code>maquinas_afetadas</code> é <code>{ $gte: 8 }</code>”, isto é, “maior ou igual a 8”.</p>
+<p>O <code>$in</code> e o <code>$ne</code> juntos: os chamados de rede ou de impressora que ainda não fecharam:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.find({ categoria: { $in: ["rede", "impressora"] }, status: { $ne: "fechado" } }, { numero: 1, categoria: 1, status: 1, _id: 0 }).sort({ numero: 1 })
+</pre></div>
+<div class="code plain"><pre tabindex="0">[
+  { numero: 70, status: 'aberto', categoria: 'impressora' },
+  { numero: 73, status: 'em atendimento', categoria: 'rede' },
+  { numero: 78, status: 'em atendimento', categoria: 'impressora' }
+]
+</pre></div>
+<p>O <code>$or</code> é diferente: ele não fica no lugar de um valor, porque junta <strong>filtros inteiros</strong>. Ele recebe uma <strong>lista</strong> de filtros, e basta um deles bater. Os chamados abertos que são de prioridade alta <strong>ou</strong> que ninguém triou ainda (sem o campo <code>categoria</code>):</p>
+<div class="code plain"><pre tabindex="0">db.chamados.find({ status: "aberto", $or: [ { nivel_prioridade: "alta" }, { categoria: { $exists: false } } ] }, { numero: 1, nivel_prioridade: 1, categoria: 1, _id: 0 }).sort({ numero: 1 })
+</pre></div>
+<div class="code plain"><pre tabindex="0">[
+  { numero: 74, nivel_prioridade: 'alta', categoria: 'computador' },
+  { numero: 77, nivel_prioridade: 'média' },
+  { numero: 79, nivel_prioridade: 'média' },
+  { numero: 80, nivel_prioridade: 'alta' }
+]
+</pre></div>
+<p>Em SQL: <code>WHERE status = 'aberto' AND (nivel_prioridade = 'alta' OR id_categoria IS NULL)</code>. Os parênteses do SQL são a lista do <code>$or</code>. Repare que o 77, o 79 e o 80 vieram <strong>sem</strong> o campo <code>categoria</code> na resposta: a projeção pediu, mas eles não têm. E o <code>$and</code>? Ele existe, com a mesma escrita do <code>$or</code> (uma lista de filtros), mas quase nunca é preciso, porque dois campos no mesmo objeto já são um “e”:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.countDocuments({ $and: [ { nivel_prioridade: "alta" }, { status: "fechado" } ] })
+db.chamados.countDocuments({ nivel_prioridade: "alta", status: "fechado" })
+</pre></div>
+<div class="code plain"><pre tabindex="0">17
+17
+</pre></div>
+<p>Datas se comparam com os mesmos operadores, usando <code>ISODate(…)</code> (no <code>mongosh</code>, uma data é escrita assim). Quantos chamados chegaram em dezembro?</p>
+<div class="code plain"><pre tabindex="0">db.chamados.countDocuments({ data_abertura: { $gte: ISODate("2026-12-01"), $lt: ISODate("2027-01-01") } })
+</pre></div>
+<div class="code plain"><pre tabindex="0">18
+</pre></div>
+<p>Dois operadores no mesmo campo são um intervalo: do dia 1º de dezembro (inclusive) até o dia 1º de janeiro (sem incluir). É o mesmo cuidado do <a href="bd6.html">BD6</a>: com <code>$lte: ISODate("2026-12-31")</code>, o dia 31 entraria só até a meia-noite em ponto, e um chamado das 9h do dia 31 ficaria de fora.</p>
+<p>E dentro das <strong>listas</strong>? Aqui está a parte que mais economiza trabalho. Quantos chamados o Diego (T-023) atendeu?</p>
+<div class="code plain"><pre tabindex="0">db.chamados.countDocuments({ "tecnicos.matricula_tecnico": "T-023" })
+</pre></div>
+<div class="code plain"><pre tabindex="0">15
+</pre></div>
+<p>O caminho <code>"tecnicos.matricula_tecnico"</code> entra na lista <code>tecnicos</code> e pergunta: <strong>algum</strong> item da lista tem a matrícula T-023? Quinze chamados, o mesmo número do <code>SELECT count(*) FROM chamado_tecnico WHERE matricula_tecnico = 'T-023';</code>, sem <code>JOIN</code>. O mesmo vale para uma lista de textos simples: quais chamados já tiveram a tomada testada (o <code>@&gt;</code> do <a href="bd5.html">BD5</a>)?</p>
+<div class="code plain"><pre tabindex="0">db.chamados.find({ "detalhes_tecnicos.testes": "tomada" }, { numero: 1, _id: 0 }).sort({ numero: 1 })
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">[
+  { numero: 1 },
+  { numero: 2 },
+  { numero: 12 },
+  { numero: 34 },
+  { numero: 44 },
+  { numero: 47 },
+  { numero: 69 }
+]
+</pre></div>
+<p>Por fim, o <strong><code>limit</code></strong>, que corta o resultado, junto com o <code>sort</code> decrescente: os três últimos chamados fechados.</p>
+<div class="code plain"><pre tabindex="0">db.chamados.find({ status: "fechado" }, { numero: 1, descricao: 1, data_fechamento: 1, _id: 0 }).sort({ data_fechamento: -1 }).limit(3)
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">[
+  {
+    numero: 76,
+    descricao: 'Senha do Wi-Fi dos visitantes',
+    data_fechamento: ISODate('2026-12-16T09:40:00.000Z')
+  },
+  {
+    numero: 72,
+    descricao: 'Sem acesso ao e-mail da escola',
+    data_fechamento: ISODate('2026-12-14T09:30:00.000Z')
+  },
+  {
+    numero: 71,
+    descricao: 'Notebook do carrinho sem carregar',
+    data_fechamento: ISODate('2026-12-11T16:00:00.000Z')
+  }
+]
+</pre></div>
+<p>O <code>find(…).sort(…).limit(…)</code> se lê como uma frase: ache, ordene, corte. É o <code>SELECT … WHERE … ORDER BY data_fechamento DESC LIMIT 3;</code>. E o <code>$exists</code> com contagem fecha a conta do help desk: <code>db.chamados.countDocuments({ data_fechamento: { $exists: false } })</code> dá <strong>17</strong>, o mesmo que <code>countDocuments({ status: { $ne: "fechado" } })</code>. Os 17 da fila do <a href="bd9.html">BD9</a>, os únicos sem data de fechamento.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">teste o filtro com um número que você já sabe</span></div>
+<p>O <a href="bd6.html">BD6</a> e o <a href="bd7.html">BD7</a> deixaram vários números conhecidos do banco do livro: 80 chamados; 63 fechados, 9 em atendimento, 8 abertos; 17 na fila; 18 no Lab 3; 15 do Diego. Antes de confiar num filtro novo, rode a versão com <code>countDocuments</code> e compare com o que o SQL dava. Se o MongoDB disser zero, procure primeiro um erro de digitação no nome do campo ou uma letra maiúscula no valor; se disser um número diferente, procure um <code>$gt</code> que devia ser <code>$gte</code>, ou uma data sem o horário. E escreva os comandos que deram certo num arquivo (a pasta <code>mongosh/</code> do capítulo tem um para cada passo), em vez de só no shell: o shell esquece, o arquivo no Git não.</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Inserir, alterar, apagar: insertMany, updateOne com $set, $push e $inc, deleteMany</h3><p> Dois chamados chegaram na manhã de 21 de dezembro, o “hoje” do livro. O <strong><code>insertMany</code></strong> grava vários de uma vez, numa <strong>lista</strong> de documentos (os colchetes), como o <code>INSERT … VALUES (…), (…);</code> do <a href="bd6.html">BD6</a>. Repare que os dois documentos não têm os mesmos campos: o segundo já veio com categoria e com o projetor da biblioteca; o primeiro, não. E os dois já nascem com as listas vazias, prontas para receber técnicos e andamentos:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.insertMany([
+  { numero: 81, descricao: "Mouse do computador 5 sem clique", sala: "Lab 3", status: "aberto", nivel_prioridade: "baixa", data_abertura: ISODate("2026-12-21T08:05:00Z"), usuario: { id_usuario: 7, nome: "Paulo Teixeira", setor: "Professores" }, tecnicos: [], equipamentos: [], andamentos: [] },
+  { numero: 82, descricao: "Sem som no projetor da biblioteca", sala: "Biblioteca", status: "aberto", nivel_prioridade: "média", data_abertura: ISODate("2026-12-21T08:40:00Z"), categoria: "projetor e som", usuario: { id_usuario: 5, nome: "Marta Reis", setor: "Biblioteca" }, tecnicos: [], equipamentos: [ { patrimonio_equipamento: "PAT-0151", tipo: "projetor" } ], andamentos: [] }
+])
+db.chamados.countDocuments()
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b2a7863c9c1c9d9fbd3adc7'),
+    '1': ObjectId('6b2a7863c9c1c9d9fbd3adc8')
+  }
+}
+82
+</pre></div>
+<p>Uma diferença importante para o Postgres: o <code>numero</code> 81 e o 82 foram <strong>digitados por você</strong>. Aqui não tem <code>IDENTITY</code>: o número automático do MongoDB é o <code>_id</code>. Quem garante que dois chamados não ganham o mesmo <code>numero</code>? Por enquanto, ninguém (o Passo 5 resolve).</p>
+<p>Agora, o Fábio (T-031) pegou o chamado 81. No <a href="bd9.html">BD9</a>, isso eram três comandos em três tabelas (um <code>UPDATE</code> no status, um <code>INSERT</code> na <code>chamado_tecnico</code> e outro na <code>andamento</code>), e a procedure <code>fechar_chamado</code> existia justamente para eles não ficarem pela metade. No MongoDB, como tudo está no mesmo documento, é <strong>um comando só</strong>. O <strong><code>updateOne</code></strong> recebe dois documentos: o <strong>filtro</strong> (o <code>WHERE</code>: qual documento) e a <strong>mudança</strong> (o <code>SET</code>: o que muda). Primeiro, o erro que todo mundo comete, escrever a mudança como se fosse o documento novo:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.updateOne({ numero: 81 }, { status: "em atendimento" })
+</pre></div>
+<div class="code plain"><pre tabindex="0">Uncaught MongoInvalidArgumentError: Update document requires atomic operators
+</pre></div>
+<p>“A mudança precisa de operadores”: o MongoDB não adivinha se você quer <strong>trocar</strong> o status, <strong>somar</strong> num número ou <strong>pôr</strong> num item numa lista. Quem diz é o operador com <code>$</code>. Os três que você vai usar:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Operador</th>
+<th scope="col">O que faz</th>
+<th scope="col">No SQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$set</code></td>
+<td>troca o valor do campo (e cria o campo, se ele não existe)</td>
+<td><code>SET status = 'em atendimento'</code></td>
+</tr>
+<tr>
+<td><code>$inc</code></td>
+<td>soma no número (com negativo, subtrai)</td>
+<td><code>SET contador = contador + 1</code></td>
+</tr>
+<tr>
+<td><code>$push</code></td>
+<td>põe um item no fim de uma lista</td>
+<td>um <code>INSERT</code> na tabela dependente (a <code>andamento</code>)</td>
+</tr>
+<tr>
+<td><code>$unset</code></td>
+<td>apaga o campo do documento</td>
+<td><code>SET coluna = NULL</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>O comando certo, com <code>$set</code> e <code>$push</code> juntos (no Compass, <code>Shift+Enter</code> para quebrar a linha):</p>
+<div class="code plain"><pre tabindex="0">db.chamados.updateOne(
+  { numero: 81 },
+  { $set: { status: "em atendimento", categoria: "periférico" },
+    $push: { tecnicos: { matricula_tecnico: "T-031", nome: "Fábio Lima", data_atendimento: ISODate("2026-12-21T00:00:00Z") },
+             andamentos: { sequencia: 1, data_hora: ISODate("2026-12-21T09:00:00Z"), texto: "Mouse trocado pelo reserva; aguardando teste do professor" } } }
+)
+db.chamados.findOne({ numero: 81 }, { _id: 0, numero: 1, status: 1, categoria: 1, tecnicos: 1, andamentos: 1 })
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  numero: 81,
+  status: 'em atendimento',
+  tecnicos: [
+    {
+      matricula_tecnico: 'T-031',
+      nome: 'Fábio Lima',
+      data_atendimento: ISODate('2026-12-21T00:00:00.000Z')
+    }
+  ],
+  andamentos: [
+    {
+      sequencia: 1,
+      data_hora: ISODate('2026-12-21T09:00:00.000Z'),
+      texto: 'Mouse trocado pelo reserva; aguardando teste do professor'
+    }
+  ],
+  categoria: 'periférico'
+}
+</pre></div>
+<p>Leia a resposta do <code>updateOne</code>: <strong><code>matchedCount: 1</code></strong> (o filtro achou um documento, como o <code>UPDATE 1</code> do Postgres) e <strong><code>modifiedCount: 1</code></strong> (e ele mudou). O status mudou, a categoria <strong>nasceu</strong> (o 81 não tinha; o <code>$set</code> criou o campo, e ele foi para o fim do documento), e cada lista ganhou um item. Tudo num comando, e o MongoDB garante que <strong>uma operação num documento é tudo ou nada</strong>: não existe o chamado com o técnico e sem o andamento. Essa é uma das maiores vantagens do documento: o que muda junto, mora junto.</p>
+<p>O <strong><code>$inc</code></strong> soma. A rede lenta do laboratório (chamado 73) piorou: mais 3 máquinas paradas. Depois, desfaça com <code>-3</code>, para o banco voltar a ser o do livro:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.updateOne({ numero: 73 }, { $inc: { "detalhes_tecnicos.maquinas_afetadas": 3 } })
+db.chamados.findOne({ numero: 73 }, { _id: 0, numero: 1, "detalhes_tecnicos.maquinas_afetadas": 1 })
+db.chamados.updateOne({ numero: 73 }, { $inc: { "detalhes_tecnicos.maquinas_afetadas": -3 } })
+</pre></div>
+<div class="code plain"><pre tabindex="0">{ numero: 73, detalhes_tecnicos: { maquinas_afetadas: 15 } }
+</pre></div>
+<p>Eram 12, ficaram 15 (e voltaram a 12), sem você precisar ler o valor antes: o banco faz a conta lá dentro. É o <code>SET x = x + 3</code> do SQL, e funciona com o caminho de ponto, dentro do <code>detalhes_tecnicos</code>.</p>
+<p>O <strong><code>updateMany</code></strong> muda <strong>todos</strong> os documentos que batem com o filtro (o <code>updateOne</code> muda só o primeiro que achar, mesmo que haja vários). A coordenação quer marcar os chamados abertos de prioridade alta para a reunião, e depois tirar a marca com o <code>$unset</code>:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.updateMany({ status: "aberto", nivel_prioridade: "alta" }, { $set: { alerta_coordenacao: true } })
+db.chamados.updateMany({ alerta_coordenacao: true }, { $unset: { alerta_coordenacao: "" } })
+db.chamados.updateOne({ numero: 999 }, { $set: { status: "fechado" } })
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 2,
+  upsertedCount: 0
+}
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 2,
+  upsertedCount: 0
+}
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+</pre></div>
+<p>Os dois de sempre, o 74 e o 80, ganharam um campo que nenhum outro chamado tem, sem <code>ALTER TABLE</code>, e perderam o campo depois. E o chamado 999 não existe: <code>matchedCount: 0</code>, <strong>sem erro nenhum</strong>, como o <code>UPDATE 0</code> do Postgres. Leia sempre o <code>matchedCount</code>: é ele que diz se o seu filtro achou alguém.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">antes do updateMany e do deleteMany, rode o find com o mesmo filtro</span></div>
+<p>A regra do <a href="bd6.html">BD6</a> (“primeiro o <code>SELECT</code> com o <code>WHERE</code>, depois o <code>UPDATE</code>”) vale igual. Copie o filtro, rode <code>db.chamados.countDocuments({ … })</code> ou o <code>find</code>, confira se são os documentos que você quer mudar, e só então troque <code>find</code> por <code>updateMany</code> ou <code>deleteMany</code>. No MongoDB a regra pesa mais, por dois motivos: o shell não tem <code>BEGIN</code> e <code>ROLLBACK</code> como o DBeaver (o MongoDB tem transações, mas elas são assunto de programa, e não de shell), e <strong>o filtro vazio, <code>{}</code>, quer dizer “todos”</strong>.</p>
+</div>
+<p>Agora, apagar. O <strong><code>deleteOne</code></strong> apaga o primeiro documento que bate com o filtro; o <strong><code>deleteMany</code></strong> apaga todos. Apague o 82 e confira quem ainda está acima de 80, antes de apagar o resto:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.deleteOne({ numero: 82 })
+db.chamados.find({ numero: { $gt: 80 } }, { numero: 1, _id: 0 })
+db.chamados.deleteMany({ numero: { $gt: 80 } })
+db.chamados.countDocuments()
+</pre></div>
+<div class="code plain"><pre tabindex="0">{ acknowledged: true, deletedCount: 1 }
+[ { numero: 81 } ]
+{ acknowledged: true, deletedCount: 1 }
+80
+</pre></div>
+<p>De volta aos 80 do livro. E as coleções de rascunho do Passo 1? Aqui está o <code>DELETE</code> sem <code>WHERE</code> do MongoDB, e o <code>DROP TABLE</code>:</p>
+<div class="code plain"><pre tabindex="0">db.rascunho.countDocuments()
+db.rascunho.deleteMany({})
+db.rascunho.countDocuments()
+db.rascunho.drop()
+db.Rascunho.drop()
+show collections
+</pre></div>
+<div class="code plain"><pre tabindex="0">1
+{ acknowledged: true, deletedCount: 1 }
+0
+true
+true
+chamados
+tecnicos
+</pre></div>
+<p>O <strong><code>deleteMany({})</code></strong> apagou <strong>todos</strong> os documentos da coleção (aqui era um só; na <code>chamados</code>, seriam os 80), e a coleção continuou existindo, vazia. O <strong><code>drop()</code></strong> apagou a coleção inteira, como o <code>DROP TABLE</code>. Nenhum dos dois perguntou “tem certeza?”. E o <code>deleteOne({})</code>, com o filtro vazio, apaga <strong>um documento qualquer</strong>: o primeiro que o banco achar, que você não escolheu.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">No SQL (<a href="bd6.html">BD6</a>)</th>
+<th scope="col">No MongoDB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INSERT INTO … VALUES (…);</code></td>
+<td><code>insertOne({ … })</code></td>
+</tr>
+<tr>
+<td><code>INSERT INTO … VALUES (…), (…);</code></td>
+<td><code>insertMany([ { … }, { … } ])</code></td>
+</tr>
+<tr>
+<td><code>UPDATE … SET status = '…' WHERE numero = 81;</code></td>
+<td><code>updateOne({ numero: 81 }, { $set: { status: "…" } })</code></td>
+</tr>
+<tr>
+<td><code>UPDATE … SET x = x + 3 WHERE …;</code></td>
+<td><code>updateOne({ … }, { $inc: { x: 3 } })</code></td>
+</tr>
+<tr>
+<td><code>INSERT INTO andamento …</code> (a tabela dependente)</td>
+<td><code>updateOne({ … }, { $push: { andamentos: { … } } })</code></td>
+</tr>
+<tr>
+<td><code>UPDATE … WHERE …;</code> em várias linhas</td>
+<td><code>updateMany({ … }, { $set: { … } })</code></td>
+</tr>
+<tr>
+<td><code>UPDATE 0</code></td>
+<td><code>matchedCount: 0</code></td>
+</tr>
+<tr>
+<td><code>DELETE FROM … WHERE …;</code></td>
+<td><code>deleteOne({ … })</code> ou <code>deleteMany({ … })</code></td>
+</tr>
+<tr>
+<td><code>DELETE FROM chamado;</code> (sem <code>WHERE</code>)</td>
+<td><code>deleteMany({})</code></td>
+</tr>
+<tr>
+<td><code>DROP TABLE</code></td>
+<td><code>db.colecao.drop()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>E se você apagou o que não devia? Sem <code>ROLLBACK</code>, o caminho é o do <a href="bd9.html">BD9</a>: voltar de uma cópia. Aqui a cópia é o <code>dados/chamados.json</code>: apague a coleção (<code>db.chamados.drop()</code>) e importe de novo pelo Compass. No banco de verdade, a cópia automática do Atlas é paga (no plano gratuito, ela é um opcional pago e ainda em teste, segundo a documentação lida em 22/12/2026): no gratuito, a cópia é você quem faz, e o Compass exporta a coleção em JSON pelo botão <strong>EXPORT DATA</strong> (a regra 3-2-1 do <a href="bd9.html">BD9</a> vale aqui também).</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Modelar por documento: embutir ou referenciar?</h3><p> No <a href="bd3.html">BD3</a>, a modelagem tinha regras firmes: cada coisa na sua tabela, nada repetido, a ligação pela chave estrangeira (a 3FN). No MongoDB, a primeira pergunta é outra: <strong>o que vai dentro do documento e o que fica em outra coleção?</strong> Há dois jeitos de ligar um chamado a outra coisa:</p>
+<ul>
+<li><strong>Embutir</strong> (<em>embed</em>): pôr a coisa <strong>dentro</strong> do chamado, como um objeto ou uma lista. Foi o que aconteceu com os andamentos.</li>
+<li><strong>Referenciar</strong> (<em>reference</em>): guardar no chamado só a <strong>chave</strong> da coisa, que mora em outra coleção, como a FK do SQL. Foi o que aconteceu, em parte, com os técnicos.</li>
+</ul>
+<p>Olhe o chamado 63, o do diário de classe, e o cadastro do técnico dele:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.findOne({ numero: 63 }, { _id: 0, numero: 1, usuario: 1, tecnicos: 1, andamentos: 1 })
+db.tecnicos.findOne({ matricula: "T-027" })
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">{
+  numero: 63,
+  usuario: { id_usuario: 11, nome: 'Otávio Rocha', setor: 'Professores' },
+  tecnicos: [
+    {
+      matricula_tecnico: 'T-027',
+      nome: 'Elaine Freitas',
+      data_atendimento: ISODate('2026-12-01T00:00:00.000Z')
+    }
+  ],
+  andamentos: [
+    {
+      sequencia: 1,
+      data_hora: ISODate('2026-12-01T10:30:00.000Z'),
+      texto: 'Conta bloqueada por tentativas erradas; aguardando a secretaria'
+    }
+  ]
+}
+{
+  _id: ObjectId('6b2a78619c336c322e410d48'),
+  matricula: 'T-027',
+  nome: 'Elaine Freitas',
+  email: 'elaine.freitas@example.com'
+}
+</pre></div>
+<p>Três decisões diferentes num documento só:</p>
+<ol>
+<li><strong>Os andamentos estão embutidos, inteiros.</strong> O andamento é a <strong>entidade fraca</strong> do <a href="bd3.html">BD3</a>: ele não existe sem o chamado, ninguém consulta um andamento sozinho, e a sequência só faz sentido dentro do chamado. É o caso perfeito para embutir. No Postgres, o <code>ON DELETE CASCADE</code> do <a href="bd5.html">BD5</a> apagava os andamentos junto com o chamado; aqui, eles <strong>são</strong> parte do chamado, e saem junto sem regra nenhuma.</li>
+<li><strong>Os técnicos estão referenciados, com uma cópia do nome.</strong> O técnico tem vida própria: ele existe sem chamado nenhum (a Gisele, que chegou agora), tem e-mail, atende muitos chamados. O cadastro dele mora na coleção <code>tecnicos</code>, e o chamado guarda a <strong>referência</strong> (<code>matricula_tecnico</code>, a FK com sufixo) e uma <strong>cópia do nome</strong>, para a tela do chamado não precisar buscar em outra coleção. É a relação <strong>N:N</strong> do <a href="bd3.html">BD3</a> (um chamado tem vários técnicos, um técnico atende vários chamados), com a associativa <code>chamado_tecnico</code> virando a lista <code>tecnicos</code>, e a data do atendimento, que era atributo da associativa, indo junto em cada item.</li>
+<li><strong>O usuário está embutido em parte, e o e-mail ficou de fora.</strong> O chamado guarda o <code>id_usuario</code>, o nome e o setor de quem abriu, porque é isso que a tela do help desk mostra. O e-mail <strong>não foi copiado</strong>: no <a href="bd8.html">BD8</a>, ele é dado pessoal, e cada cópia de dado pessoal é mais um lugar para proteger e para apagar quando a pessoa pedir (a LGPD). O cadastro completo do usuário continua no Postgres.</li>
+</ol>
+<p>A pergunta que separa os casos: <strong>o que acontece quando a coisa muda?</strong> Se o andamento mudar, muda num lugar só, o chamado. Se a Elaine mudar de nome, o cadastro dela muda na <code>tecnicos</code>, mas a cópia do nome está em todos os chamados que ela atendeu. Quantos são, no caso do Diego?</p>
+<div class="code plain"><pre tabindex="0">db.chamados.countDocuments({ "tecnicos.nome": "Diego Ramos" })
+db.chamados.countDocuments({ "usuario.id_usuario": 1 })
+</pre></div>
+<div class="code plain"><pre tabindex="0">15
+10
+</pre></div>
+<p><strong>Quinze cópias</strong> do nome do Diego, e <strong>dez</strong> do nome do Caio Nunes (o usuário 1). Uma mudança de nome vira um <code>updateMany</code> em 15 documentos, e esquecer um deles deixa o banco dizendo duas coisas diferentes. É exatamente a <strong>anomalia de atualização</strong> que a normalização do <a href="bd3.html">BD3</a> evitava, de volta. No documento, você aceita a repetição de propósito, quando o dado copiado <strong>quase nunca muda</strong> (o nome de uma pessoa, o tipo de um equipamento) e quando a tela que <strong>lê</strong> é muito mais frequente do que a mudança. É uma troca: leitura mais simples e mais rápida, escrita mais trabalhosa.</p>
+<p>E a vantagem aparece na pergunta do dia a dia. “Quais chamados o Diego ainda tem em aberto?”:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.find({ "tecnicos.matricula_tecnico": "T-023", status: { $ne: "fechado" } }, { numero: 1, descricao: 1, _id: 0 }).sort({ numero: 1 })
+</pre></div>
+<div class="code plain"><pre tabindex="0">[ { numero: 73, descricao: 'Rede lenta no laboratório' } ]
+</pre></div>
+<p>No Postgres, essa resposta pedia o <code>JOIN</code> com a <code>chamado_tecnico</code> (<a href="bd7.html">BD7</a>). Aqui é um filtro só, porque o que se lê junto foi guardado junto.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">No modelo do <a href="bd3.html">BD3</a></th>
+<th scope="col">No documento do BD10</th>
+<th scope="col">Por quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chamado</code></td>
+<td>o documento da coleção <code>chamados</code></td>
+<td>é a “coisa principal” que a tela abre</td>
+</tr>
+<tr>
+<td><code>andamento</code> (entidade fraca)</td>
+<td><strong>embutido</strong>: a lista <code>andamentos</code></td>
+<td>não existe sem o chamado; lido sempre junto</td>
+</tr>
+<tr>
+<td><code>chamado_equipamento</code> + <code>equipamento</code></td>
+<td><strong>embutido em parte</strong>: <code>equipamentos</code> com o patrimônio e o tipo</td>
+<td>o tipo quase nunca muda; o cadastro completo fica no Postgres</td>
+</tr>
+<tr>
+<td><code>chamado_tecnico</code> + <code>tecnico</code> (N:N)</td>
+<td><strong>referência + cópia</strong>: <code>tecnicos</code> com <code>matricula_tecnico</code> e <code>nome</code>; o cadastro na coleção <code>tecnicos</code></td>
+<td>o técnico tem vida própria; a cópia do nome evita a busca</td>
+</tr>
+<tr>
+<td><code>usuario</code></td>
+<td><strong>cópia parcial</strong>: <code>usuario</code> com <code>id_usuario</code>, nome e setor; sem e-mail</td>
+<td>o e-mail é dado pessoal (<a href="bd8.html">BD8</a>): não se copia sem precisar</td>
+</tr>
+<tr>
+<td><code>categoria</code> (tabela)</td>
+<td><strong>só o nome</strong>: <code>categoria: 'rede'</code></td>
+<td>a lista é pequena e fixa; o nome é o próprio dado</td>
+</tr>
+<tr>
+<td><code>prioridade</code> (com o prazo)</td>
+<td><strong>só o nível</strong>: <code>nivel_prioridade: 'alta'</code></td>
+<td>o prazo não veio (o exercício 15 da Lista usa um dicionário Python para ele)</td>
+</tr>
+<tr>
+<td><code>telefone_usuario</code></td>
+<td>não veio</td>
+<td>o help desk não mostra telefone no chamado</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">quando embutir e quando referenciar</span></div>
+<p><strong>Embuta</strong> quando a coisa é <strong>parte</strong> do documento (não existe sem ele), é <strong>lida junto</strong> quase sempre, é <strong>pequena e limitada</strong> (um chamado tem poucos andamentos; um documento do MongoDB pode ter no máximo 16 MB) e <strong>não muda sozinha</strong>. <strong>Referencie</strong> quando a coisa tem <strong>vida própria</strong> e é <strong>compartilhada</strong> por muitos documentos (o técnico, o usuário), quando ela <strong>muda</strong> e a mudança precisa aparecer em todo lugar, quando ela <strong>cresce sem limite</strong> (as leituras de um sensor da estação, que chegam a cada poucos segundos, nunca caberiam dentro de um documento só: é o problema do <a href="bd11.html">BD11</a>) ou quando é <strong>dado pessoal</strong> que não precisa ser copiado. No meio do caminho fica a <strong>referência com cópia</strong> do que a tela mostra (o nome do técnico): é o mais comum na prática, e o preço é manter as cópias em dia. O MongoDB não tem <code>JOIN</code> no <code>find</code>, mas tem um parecido na agregação, o <code>$lookup</code> (o Vá além 2 mostra); se você precisa dele em toda consulta, talvez o dado devesse estar embutido, ou talvez ele fosse melhor no relacional.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> A liberdade sem esquema e a rede de proteção: índice único e $jsonSchema</h3><p> No Postgres, o banco recusava o dado errado: o <code>CHECK</code> do <a href="bd5.html">BD5</a> barrava o status <code>'Fechado'</code>, a FK barrava o técnico que não existe, o <code>NOT NULL</code> barrava a sala vazia, o tipo <code>TIMESTAMP</code> barrava a data escrita como texto, e a PK barrava o número repetido. Quantas dessas proteções o MongoDB tem, do jeito que a coleção está? Faça o teste, com três documentos errados de propósito:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.insertOne({ numero: 81, descricao: "Monitor piscando", sala: "204", stauts: "aberto", nivel_prioridade: "média", data_abertura: ISODate("2026-12-21T10:00:00Z") })
+db.chamados.insertOne({ numero: 82, descricao: "Computador 3 travando", sala: "lab 3", status: "Aberto", nivel_prioridade: "urgente", data_abertura: "21/12/2026", tecnicos: [ { matricula_tecnico: "T-099", nome: "Ninguém" } ] })
+db.chamados.insertOne({ numero: 4, descricao: "Chamado repetido", sala: "105", status: "aberto", nivel_prioridade: "alta", data_abertura: ISODate("2026-12-21T10:30:00Z") })
+db.chamados.countDocuments({ status: "aberto" })
+db.chamados.countDocuments({ numero: 4 })
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">{
+  acknowledged: true,
+  insertedId: ObjectId('6b2a78649304ac45076e3347')
+}
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b2a78649304ac45076e3348')
+}
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b2a78649304ac45076e3349')
+}
+9
+2
+</pre></div>
+<p><strong>Os três entraram.</strong> No primeiro, o <code>status</code> foi digitado <code>stauts</code>: o chamado existe, mas <strong>nenhuma</strong> busca por status acha ele (é o <code>estatus</code> do Passo 2, agora gravado). No segundo, cinco erros num documento só: a sala <code>'lab 3'</code> em minúscula, o status <code>'Aberto'</code> com maiúscula, a prioridade <code>'urgente'</code> (que não existe), a data como <strong>texto</strong> (que nenhuma comparação de data vai achar) e um técnico <code>T-099</code> que não está no cadastro. Não existe FK: o MongoDB não sabe que <code>matricula_tecnico</code> aponta para a coleção <code>tecnicos</code>. No terceiro, o número 4 agora tem <strong>dois</strong> chamados. E a contagem dos abertos deu 9, e não 8: entrou o chamado 4 repetido, que estava certinho, e os dois errados sumiram da conta. Apague os três:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.deleteMany({ $or: [ { numero: { $gt: 80 } }, { descricao: "Chamado repetido" } ] })
+</pre></div>
+<div class="code plain"><pre tabindex="0">{ acknowledged: true, deletedCount: 3 }
+</pre></div>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">O que parece</th>
+<th scope="col">O que quebra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Cada documento pode ter os seus campos”</td>
+<td><code>stauts</code> digitado errado vira um campo novo, sem aviso</td>
+</tr>
+<tr>
+<td>“Dá para guardar o técnico do chamado”</td>
+<td>não existe FK: o <code>T-099</code> é aceito mesmo sem existir</td>
+</tr>
+<tr>
+<td>“<code>'Aberto'</code> e <code>'aberto'</code> são a mesma coisa”</td>
+<td>o texto diferencia maiúscula: o <code>find</code> não acha</td>
+</tr>
+<tr>
+<td>“O <code>numero</code> identifica o chamado”</td>
+<td>nada impede dois chamados com o mesmo número</td>
+</tr>
+<tr>
+<td>“A data é a data”</td>
+<td><code>"21/12/2026"</code> é texto, e o <code>$gte</code> com <code>ISODate</code> passa por cima dela</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Liberdade tem preço: quem confere é você.</strong> A boa notícia é que o MongoDB tem duas redes de proteção, e você liga as duas agora. A primeira é o <strong>índice único</strong>, o <code>UNIQUE</code> do <a href="bd5.html">BD5</a>:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.createIndex({ numero: 1 }, { unique: true })
+db.chamados.insertOne({ numero: 4, descricao: "Chamado repetido", sala: "105", status: "aberto", nivel_prioridade: "alta", data_abertura: ISODate("2026-12-21T10:30:00Z") })
+</pre></div>
+<div class="code plain"><pre tabindex="0">numero_1
+Uncaught MongoServerError: E11000 duplicate key error collection: helpdesk.chamados index: numero_1 dup key: { numero: 4 }
+</pre></div>
+<p>O índice ganhou o nome <code>numero_1</code> (o campo e a ordem), e o segundo chamado 4 foi recusado com o erro <strong>E11000</strong>, “chave duplicada”, que diz a coleção, o índice e o valor repetido. Um <strong>índice</strong> é uma lista organizada dos valores de um campo, como o índice do fim de um livro, que deixa a busca mais rápida; o <code>unique: true</code> faz ele também <strong>recusar</strong> o valor repetido. (Se a coleção já tivesse dois documentos com o mesmo número, o <code>createIndex</code> é que daria o erro: é o mesmo cuidado do <a href="bd5.html">BD5</a>, “dado velho que quebra a regra trava a migração”. Por isso os três errados foram apagados antes.)</p>
+<p>A segunda rede é o <strong>validador</strong>, um documento que descreve como todo chamado deve ser, escrito no padrão <strong><code>$jsonSchema</code></strong> (esquema JSON: as regras que um documento JSON deve cumprir). Ele se liga na coleção que já existe com o comando <code>collMod</code> (modificar coleção), que é o <code>ALTER TABLE … ADD CONSTRAINT</code> do MongoDB. Este é o validador do help desk (está em <code>mongosh/10_passo5_validador.js</code>; no Compass, cole inteiro e aperte <code>Enter</code>):</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">db.runCommand({
+  collMod: "chamados",
+  validator: { $jsonSchema: {
+    bsonType: "object",
+    required: ["numero", "descricao", "sala", "status", "nivel_prioridade", "data_abertura"],
+    properties: {
+      numero: { bsonType: "int", minimum: 1 },
+      descricao: { bsonType: "string", minLength: 3 },
+      sala: { bsonType: "string" },
+      status: { enum: ["aberto", "em atendimento", "fechado"] },
+      nivel_prioridade: { enum: ["alta", "média", "baixa"] },
+      data_abertura: { bsonType: "date" },
+      data_fechamento: { bsonType: "date" },
+      tecnicos: { bsonType: "array", items: { bsonType: "object", required: ["matricula_tecnico"],
+                  properties: { matricula_tecnico: { bsonType: "string", pattern: "^T-[0-9]{3}$" } } } },
+      andamentos: { bsonType: "array" }
+    }
+  } }
+})
+</pre></div>
+<div class="code plain"><pre tabindex="0">{ ok: 1 }
+</pre></div>
+<p>Cada regra tem um parente que você já escreveu no <a href="bd4.html">BD4</a> e no <a href="bd5.html">BD5</a>:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">No <code>$jsonSchema</code></th>
+<th scope="col">Quer dizer</th>
+<th scope="col">No PostgreSQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>required: [ … ]</code></td>
+<td>esses campos têm de existir</td>
+<td><code>NOT NULL</code></td>
+</tr>
+<tr>
+<td><code>bsonType: "int"</code>, <code>"string"</code>, <code>"date"</code>, <code>"array"</code></td>
+<td>o tipo do valor (BSON é o formato em que o MongoDB guarda o JSON)</td>
+<td>o tipo da coluna (<code>INTEGER</code>, <code>TEXT</code>, <code>TIMESTAMP</code>)</td>
+</tr>
+<tr>
+<td><code>minimum: 1</code>, <code>minLength: 3</code></td>
+<td>o menor número, o menor tamanho de texto</td>
+<td><code>CHECK (numero &gt;= 1)</code>, <code>CHECK (length(descricao) &gt;= 3)</code></td>
+</tr>
+<tr>
+<td><code>enum: [ … ]</code></td>
+<td>só um destes valores</td>
+<td><code>CHECK (status IN (…))</code> (o do <a href="bd5.html">BD5</a>)</td>
+</tr>
+<tr>
+<td><code>pattern: "^T-[0-9]{3}$"</code></td>
+<td>o texto segue o molde: <code>T-</code>, três dígitos e mais nada</td>
+<td>um <code>CHECK</code> com expressão regular</td>
+</tr>
+<tr>
+<td><code>items: { … }</code></td>
+<td>as regras de <strong>cada item</strong> da lista</td>
+<td>as regras da tabela dependente</td>
+</tr>
+</tbody>
+</table></div>
+<p>O <code>pattern</code> é uma <strong>expressão regular</strong>: o <code>^</code> marca o começo, o <code>$</code> o fim, e <code>[0-9]{3}</code> quer dizer “três dígitos”. Agora, tente de novo os erros do começo do passo:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.insertOne({ numero: 81, descricao: "Monitor piscando", sala: "204", stauts: "aberto", nivel_prioridade: "média", data_abertura: ISODate("2026-12-21T10:00:00Z") })
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">Uncaught:
+MongoServerError: Document failed validation
+Additional information: {
+  failingDocumentId: ObjectId('6b2a78649304ac45076e334b'),
+  details: {
+    operatorName: '$jsonSchema',
+    schemaRulesNotSatisfied: [
+      {
+        operatorName: 'required',
+        specifiedAs: {
+          required: [
+            'numero',
+            'descricao',
+            'sala',
+            'status',
+            'nivel_prioridade',
+            'data_abertura'
+          ]
+        },
+        missingProperties: [ 'status' ]
+      }
+    ]
+  }
+}
+</pre></div>
+<p>“O documento não passou na validação”, e o detalhe é bom de ler: a regra que falhou foi a do <code>required</code>, e o campo que faltou (<code>missingProperties</code>) é o <code>status</code>. O <code>stauts</code> foi pego, não porque o banco sabe que ele está errado, mas porque o <strong><code>status</code> de verdade não veio</strong>. E a prioridade que não existe, e uma mudança num chamado que já estava lá:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.insertOne({ numero: 82, descricao: "Computador 3 travando", sala: "Lab 3", status: "aberto", nivel_prioridade: "urgente", data_abertura: ISODate("2026-12-21T10:10:00Z") })
+db.chamados.updateOne({ numero: 80 }, { $set: { status: "Fechado" } })
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">Uncaught:
+MongoServerError: Document failed validation
+Additional information: {
+  …
+            propertyName: 'nivel_prioridade',
+            details: [
+              {
+                operatorName: 'enum',
+                specifiedAs: { enum: [ 'alta', 'média', 'baixa' ] },
+                reason: 'value was not found in enum',
+                consideredValue: 'urgente'
+  …
+}
+Uncaught:
+MongoServerError: Plan executor error during update :: caused by :: Document failed validation
+Additional information: {
+  …
+            propertyName: 'status',
+            details: [
+              {
+                operatorName: 'enum',
+                specifiedAs: { enum: [ 'aberto', 'em atendimento', 'fechado' ] },
+                reason: 'value was not found in enum',
+                consideredValue: 'Fechado'
+  …
+}
+</pre></div>
+<p>(O <code>…</code> marca as linhas cortadas; a resposta inteira está em <code>codigo/saidas_mongosh.txt</code>.) O <code>'urgente'</code> “não foi encontrado na lista” (<code>value was not found in enum</code>), e o <code>'Fechado'</code> com maiúscula também, agora num <code>updateOne</code>: <strong>o validador vale para quem insere e para quem altera</strong>, como o <code>CHECK</code>. Agora, o teste que mostra o limite:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.insertOne({ numero: 82, descricao: "Computador 3 travando", sala: "Lab 3", status: "aberto", nivel_prioridade: "média", data_abertura: ISODate("2026-12-21T10:10:00Z"), tecnicos: [ { matricula_tecnico: "T-099", nome: "Ninguém" } ], data_fechamneto: ISODate("2026-12-21T11:00:00Z") })
+db.chamados.deleteMany({ numero: { $gt: 80 } })
+</pre></div>
+<div class="code plain"><pre tabindex="0">{
+  acknowledged: true,
+  insertedId: ObjectId('6b2a78649304ac45076e334d')
+}
+{ acknowledged: true, deletedCount: 1 }
+</pre></div>
+<p>Passou, com dois problemas. O <code>T-099</code> segue o molde (<code>T-</code> e três dígitos), mas <strong>não existe</strong>: o validador confere a <strong>forma</strong> de cada documento, sozinho, e não olha outra coleção. <strong>Não existe FK no MongoDB</strong>, nem com validador. E o <code>data_fechamneto</code> (digitado errado) entrou como um campo a mais, porque o validador só tem regra para os campos que ele conhece; um campo <strong>opcional</strong> com o nome errado passa. Dá para fechar essa porta também (o <code>additionalProperties: false</code>, no Vá além 1), mas aí todo campo novo precisa entrar no validador antes, como uma coluna nova no <code>ALTER TABLE</code>. O equilíbrio é seu.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">sem esquema não quer dizer sem regra</span></div>
+<p>O MongoDB é chamado de banco <strong>sem esquema</strong> (<em>schemaless</em>) porque ele não <strong>exige</strong> um esquema: a coleção nasce no primeiro <code>insertOne</code> e aceita qualquer documento. Mas todo sistema de verdade <strong>tem</strong> um esquema, nem que seja só na cabeça de quem programou: o programa do help desk espera um <code>status</code>, e não um <code>stauts</code>. A diferença é <strong>onde</strong> a regra mora. No relacional, ela mora no banco, desde o <code>CREATE TABLE</code>. No documento, ela pode morar no <strong>programa</strong> (que confere antes de gravar), no <strong>validador</strong> (que o banco confere sozinho) ou em <strong>lugar nenhum</strong> (e o erro aparece meses depois, num relatório errado). O <a href="bd9.html">BD9</a> disse: regra de negócio que não pode variar mora no banco, porque ele é o único lugar por onde todos passam. No MongoDB vale o mesmo: o validador é a rede de proteção que pega quem gravar pelo Compass, pelo Python ou pelo celular. E o que ele <strong>não</strong> pega, a FK, fica para o programa, ou é o sinal de que esse dado é melhor no relacional.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Agregação: o GROUP BY do MongoDB, lado a lado com o BD7</h3><p> O relatório do <a href="bd7.html">BD7</a> respondia a perguntas de “quantos” e “qual a média” com <code>GROUP BY</code>. O MongoDB responde às mesmas perguntas com o <strong><code>aggregate</code></strong> (agregar), que recebe uma <strong>lista de estágios</strong>, um <strong>pipeline</strong> (encanamento): os documentos entram no primeiro estágio, saem transformados, entram no segundo, e assim por diante, como a água num cano com vários filtros. Os três estágios que você vai usar:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Estágio</th>
+<th scope="col">O que faz</th>
+<th scope="col">No SQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$match</code></td>
+<td>deixa passar só os documentos que batem com o filtro (o mesmo filtro do <code>find</code>)</td>
+<td><code>WHERE</code> (antes do grupo) ou <code>HAVING</code> (depois)</td>
+</tr>
+<tr>
+<td><code>$group</code></td>
+<td>junta os documentos em grupos pelo <code>_id</code> e calcula um valor por grupo</td>
+<td><code>GROUP BY</code> + <code>count</code>, <code>sum</code>, <code>avg</code></td>
+</tr>
+<tr>
+<td><code>$sort</code></td>
+<td>ordena</td>
+<td><code>ORDER BY</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>O primeiro relatório do <a href="bd7.html">BD7</a>, chamados por status:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.aggregate([ { $group: { _id: "$status", total: { $sum: 1 } } }, { $sort: { total: -1 } } ])
+</pre></div>
+<div class="code plain"><pre tabindex="0">[
+  { _id: 'fechado', total: 63 },
+  { _id: 'em atendimento', total: 9 },
+  { _id: 'aberto', total: 8 }
+]
+</pre></div>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</pre></div>
+<p>Os mesmos 63, 9 e 8 do <a href="bd7.html">BD7</a>. Leia o <code>$group</code> devagar, porque ele tem duas regras novas. A primeira: o campo <strong><code>_id</code></strong> do <code>$group</code> é <strong>por onde agrupar</strong> (o <code>GROUP BY status</code>); cada grupo vira um documento de saída, e o <code>_id</code> dele é o valor do grupo. A segunda: <strong><code>"$status"</code>, com o cifrão dentro das aspas, quer dizer “o valor do campo <code>status</code>”</strong>. Sem o cifrão, <code>"status"</code> é só um texto. E o <code>total: { $sum: 1 }</code> é o <code>count(*)</code>: para cada documento do grupo, some 1. (Com <code>$sum: "$estoque"</code>, ele somaria o campo <code>estoque</code>: é o <code>sum(estoque)</code>.)</p>
+<p>Agora, o relatório de tempo de atendimento por categoria, com <code>$match</code> antes e um estágio novo, o <strong><code>$project</code></strong> (projetar: escolher e calcular os campos de saída, como a projeção do <code>find</code>):</p>
+<div class="code plain"><pre tabindex="0">db.chamados.aggregate([
+  { $match: { status: "fechado" } },
+  { $group: { _id: "$categoria", fechados: { $sum: 1 },
+              horas: { $avg: { $divide: [ { $subtract: ["$data_fechamento", "$data_abertura"] }, 3600000 ] } } } },
+  { $project: { fechados: 1, horas: { $round: ["$horas", 1] } } },
+  { $sort: { horas: -1 } }
+])
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">[
+  { _id: 'periférico', fechados: 9, horas: 66.7 },
+  { _id: 'projetor e som', fechados: 7, horas: 39.9 },
+  { _id: 'computador', fechados: 12, horas: 36.7 },
+  { _id: 'impressora', fechados: 7, horas: 34.2 },
+  { _id: 'software', fechados: 9, horas: 28.1 },
+  { _id: 'acesso e senha', fechados: 7, horas: 12 },
+  { _id: 'rede', fechados: 12, horas: 11.4 }
+]
+</pre></div>
+<p>Compare, linha por linha, com a tabela do Passo 5 do <a href="bd7.html">BD7</a>: periférico 66.7, projetor e som 39.9, computador 36.7, impressora 34.2, software 28.1, acesso e senha 12.0, rede 11.4. <strong>Os mesmos números</strong>, nos dois bancos. A conta das horas é a mesma ideia do <code>extract(epoch FROM data_fechamento - data_abertura) / 3600</code> do <a href="bd7.html">BD7</a>, com uma diferença: no MongoDB, <strong>subtrair duas datas</strong> (<code>$subtract</code>) dá a diferença em <strong>milissegundos</strong>, e 3.600.000 milissegundos são uma hora (<code>$divide</code>, dividir). O <code>$avg</code> tira a média de cada grupo e o <code>$round</code> arredonda com 1 casa. Repare que os operadores de conta também são escritos como objetos, com os valores numa lista: <code>{ $divide: [ a, b ] }</code> é <code>a / b</code>. E o <code>12</code> sem o <code>.0</code>: o <code>mongosh</code> não mostra o zero depois da vírgula.</p>
+<figure id="figura-bd10-2"><a aria-label="Ampliar a figura BD10.2" class="ampliar" href="figuras/figBD102.webp"><img alt="O título é “Um pipeline é um cano com filtros · o GROUP BY do MongoDB”. No alto, a consulta do Passo 6 escrita em quatro blocos coloridos, lado a lado, ligados por setas: $match status fechado (verde), $group por categoria com fechados $sum 1 e horas $avg (azul), $project com $round (roxo), $sort horas -1 (laranja). Embaixo de cada bloco, o equivalente em SQL na mesma cor: WHERE status = 'fechado'; GROUP BY categoria com count(*) e avg(...); round(..., 1); ORDER BY horas DESC. No meio da figura, o caminho dos documentos: à esquerda, uma pilha de 80 cartões pequenos de documento; depois do $match, 63 cartões; depois do $group, sete cartões maiores, um por categoria, cada um com o _id e os números (periférico 9 e 66.7; projetor e som 7 e 39.9; computador 12 e 36.7; impressora 7 e 34.2; software 9 e 28.1; acesso e senha 7 e 12; rede 12 e 11.4); depois do $sort, os mesmos sete na ordem do maior para o menor. Embaixo, à esquerda, um quadro com as duas regras do $group: o _id é por onde agrupar; &quot;$campo&quot;, com cifrão, é o valor do campo. Embaixo, à direita, um quadro vermelho de alerta: o $match depois do $group só enxerga _id e os campos calculados; { $match: { status: &quot;fechado&quot; } } depois do $group devolve vazio, sem erro.. O aggregate passa os documentos por estágios, em ordem: o $match filtra, o $group forma os grupos e calcula, o $project arruma os campos e o $sort ordena; cada estágio tem um equivalente no SQL do BD7." height="690" loading="lazy" src="figuras/figBD102.webp" width="1600"/></a><figcaption><b>Figura BD10.2</b> O aggregate passa os documentos por estágios, em ordem: o $match filtra, o $group forma os grupos e calcula, o $project arruma os campos e o $sort ordena; cada estágio tem um equivalente no SQL do <a href="bd7.html">BD7</a>.</figcaption></figure>
+<p>E o relatório por técnico, que no <a href="bd7.html">BD7</a> precisava do <code>JOIN</code> com a <code>chamado_tecnico</code>? O técnico está <strong>dentro de uma lista</strong>, e o <code>$group</code> precisa de um técnico por documento. O estágio <strong><code>$unwind</code></strong> (desenrolar) faz isso: ele transforma um chamado com dois técnicos em <strong>dois documentos</strong>, um para cada item da lista, como o <code>JOIN</code> com a associativa transformava um chamado em duas linhas:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.aggregate([
+  { $unwind: "$tecnicos" },
+  { $group: { _id: "$tecnicos.nome", atendimentos: { $sum: 1 } } },
+  { $sort: { atendimentos: -1, _id: 1 } }
+])
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">[
+  { _id: 'Elaine Freitas', atendimentos: 16 },
+  { _id: 'Diego Ramos', atendimentos: 15 },
+  { _id: 'Ana Souza', atendimentos: 12 },
+  { _id: 'Bruno Dias', atendimentos: 11 },
+  { _id: 'Carla Mota', atendimentos: 11 },
+  { _id: 'Fábio Lima', atendimentos: 11 },
+  { _id: 'Henrique Alves', atendimentos: 6 }
+]
+</pre></div>
+<p>Os mesmos números do relatório por técnico do <a href="bd7.html">BD7</a>, com <strong>um nome a menos</strong>: a Gisele, que tem zero atendimentos. Ela não está em lista <code>tecnicos</code> nenhuma, então nenhum documento “desenrolado” leva o nome dela, e ela não aparece. É o <strong><code>INNER JOIN</code></strong> do <a href="bd7.html">BD7</a>: quem não tem par some. No <a href="bd7.html">BD7</a>, o <code>LEFT JOIN</code> trazia a Gisele com zero; aqui, para ela aparecer, seria preciso partir da coleção <code>tecnicos</code> e buscar os chamados de cada um (com o <code>$lookup</code>, no Vá além 2). Quem confere os números com o <a href="bd7.html">BD7</a> percebe a diferença; quem não confere, entrega um relatório sem a técnica nova.</p>
+<p>E o <code>HAVING</code>? No pipeline, ele é só <strong>mais um <code>$match</code>, depois do <code>$group</code></strong>. O relatório do Passo 4 do <a href="bd7.html">BD7</a>, os técnicos com 3 chamados de prioridade alta ou mais:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.aggregate([
+  { $match: { nivel_prioridade: "alta" } },
+  { $unwind: "$tecnicos" },
+  { $group: { _id: "$tecnicos.nome", altas: { $sum: 1 } } },
+  { $match: { altas: { $gte: 3 } } },
+  { $sort: { altas: -1, _id: 1 } }
+])
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">[
+  { _id: 'Diego Ramos', altas: 7 },
+  { _id: 'Elaine Freitas', altas: 6 },
+  { _id: 'Carla Mota', altas: 4 },
+  { _id: 'Fábio Lima', altas: 4 },
+  { _id: 'Bruno Dias', altas: 3 },
+  { _id: 'Henrique Alves', altas: 3 }
+]
+</pre></div>
+<p>É a <a href="bd7.html#figura-bd7-2">Figura BD7.2</a> inteira, num pipeline: o primeiro <code>$match</code> é o <code>WHERE</code> (filtra <strong>documentos</strong>, antes do grupo), o segundo é o <code>HAVING</code> (filtra <strong>grupos</strong>, depois). A Ana, com 2, ficou de fora, como no <a href="bd7.html">BD7</a>. No SQL, a ordem de execução era fixa e diferente da ordem de escrever (o Fundamento do <a href="bd7.html">BD7</a>); no pipeline, <strong>a ordem em que você escreve é a ordem em que roda</strong>, estágio por estágio. Isso facilita, e traz um erro novo:</p>
+<div class="code plain"><pre tabindex="0">db.chamados.aggregate([ { $group: { _id: "$status", total: { $sum: 1 } } }, { $match: { status: "fechado" } } ])
+db.chamados.aggregate([ { $group: { _id: "status", total: { $sum: 1 } } } ])
+</pre></div>
+<div class="code plain"><pre tabindex="0">[ { _id: 'status', total: 80 } ]
+</pre></div>
+<p>O primeiro voltou <strong>vazio</strong>, sem erro (a linha em branco). Depois do <code>$group</code>, os documentos que saem só têm o <code>_id</code> e o <code>total</code>: o campo <code>status</code> não existe mais (o valor dele virou o <code>_id</code>). O certo seria <code>{ $match: { _id: "fechado" } }</code>, ou, melhor ainda, filtrar <strong>antes</strong> do grupo. O segundo esqueceu o cifrão: <code>"status"</code> é um texto fixo, todos os 80 documentos caíram no mesmo grupo, chamado <code>'status'</code>. É o <code>GROUP BY 'status'</code> do SQL, que também agrupa tudo numa pilha só.</p>
+<p>Por mês, como o <code>to_char(data_abertura, 'YYYY-MM')</code> do <a href="bd7.html">BD7</a>, com o <code>$dateToString</code> (data para texto, com um molde em que <code>%Y</code> é o ano e <code>%m</code> o mês):</p>
+<div class="code plain"><pre tabindex="0">db.chamados.aggregate([ { $group: { _id: { $dateToString: { format: "%Y-%m", date: "$data_abertura" } }, chamados: { $sum: 1 } } }, { $sort: { _id: 1 } } ])
+</pre></div>
+<div class="code plain"><pre tabindex="0">[
+  { _id: '2026-09', chamados: 23 },
+  { _id: '2026-10', chamados: 20 },
+  { _id: '2026-11', chamados: 19 },
+  { _id: '2026-12', chamados: 18 }
+]
+</pre></div>
+<p>Os 23 de setembro do <a href="bd7.html">BD7</a>, e o ano na frente para o <code>$sort</code> do texto ser a ordem do tempo (a mesma regra do <code>YYYY-MM</code> do <a href="bd7.html">BD7</a>).</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o relatório diz de onde veio e confere com o outro banco</span></div>
+<p>Quando dois bancos guardam o mesmo dado, alguém vai perguntar “qual dos dois está certo?”. Escreva, junto de cada relatório, a pergunta, o banco, a data e o comando (no README ou num arquivo da pasta <code>mongosh/</code>), e confira os totais com o outro lado: 80 chamados, 63/9/8 por status, 23/20/19/18 por mês. Se não bater, a diferença é uma informação, e não um defeito para esconder: a Gisele que sumiu no <code>$unwind</code> é o tipo de coisa que se escreve no relatório (“técnicos sem atendimento não aparecem”).</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O Python leva os chamados: pymongo e o primeiro ETL</h3><p> Até aqui, os 80 chamados chegaram ao MongoDB por um arquivo pronto. Quem fez esse arquivo? Um programa que lê o Postgres e escreve no MongoDB, e que você vai rodar agora. Primeiro, a conexão. Abra o seu <code>.env</code> (o do <a href="bd4.html">BD4</a> ao <a href="bd9.html">BD9</a>, que <strong>não</strong> está no Git) e acrescente duas linhas, com a string do <strong>seu</strong> Atlas (a do item 5 do Passo 1, com a senha do seu usuário <code>aluno</code>) e o nome do banco:</p>
+<div class="code plain"><pre tabindex="0">MONGODB_URI=mongodb+srv://aluno:Senha%40Exemplo@cluster0.xxxxx.mongodb.net/
+MONGODB_BANCO=helpdesk
+</pre></div>
+<p>A linha acima é a do <code>.env.exemplo</code> do capítulo, com a senha de mentira do Passo 1, já com o <code>@</code> trocado por <code>%40</code>. Ela <strong>não funciona</strong>: troque pela string de verdade, e lembre de codificar qualquer caractere especial que a senha tiver. O <code>conectar_mongo.py</code> faz com o MongoDB o que o <code>conectar.py</code> do <a href="bd4.html">BD4</a> faz com o Postgres, e até <strong>reaproveita</strong> a função <code>ler_env</code> dele (o <code>import</code> do <a href="lp11.html">LP11</a>):</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">conectar_mongo</span><span class="p">(</span><span class="n">caminho</span><span class="o">=</span><span class="n">PASTA</span> <span class="o">/</span> <span class="s2">".env"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Abre o cliente do MongoDB e devolve (cliente, banco).</span>
+
+<span class="sd">    O MongoClient não conecta na hora: a primeira operação é que conecta. Por isso o</span>
+<span class="sd">    ping logo aqui, para o erro (senha, Network Access) aparecer já na conexão.</span>
+<span class="sd">    """</span>
+    <span class="n">uri</span><span class="p">,</span> <span class="n">nome_banco</span> <span class="o">=</span> <span class="n">ler_config</span><span class="p">(</span><span class="n">caminho</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">cliente</span> <span class="o">=</span> <span class="n">MongoClient</span><span class="p">(</span><span class="n">uri</span><span class="p">,</span> <span class="n">serverSelectionTimeoutMS</span><span class="o">=</span><span class="mi">15000</span><span class="p">)</span>
+        <span class="n">cliente</span><span class="o">.</span><span class="n">admin</span><span class="o">.</span><span class="n">command</span><span class="p">(</span><span class="s2">"ping"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">InvalidURI</span> <span class="k">as</span> <span class="n">erro</span><span class="p">:</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="sa">f</span><span class="s2">"String de conexão inválida. A senha tem @, :, / ou %? Troque por %40, %3A, "</span>
+                 <span class="sa">f</span><span class="s2">"%2F ou %25.</span><span class="se">\n</span><span class="s2">(</span><span class="si">{</span><span class="n">erro</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">OperationFailure</span> <span class="k">as</span> <span class="n">erro</span><span class="p">:</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="sa">f</span><span class="s2">"O servidor respondeu, mas recusou o usuário ou a senha.</span><span class="se">\n</span><span class="s2">(</span><span class="si">{</span><span class="n">erro</span><span class="o">.</span><span class="n">details</span><span class="p">[</span><span class="s1">'errmsg'</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">ServerSelectionTimeoutError</span><span class="p">:</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="s2">"Não consegui chegar no servidor em 15 s. Confira o Network Access do Atlas "</span>
+                 <span class="s2">"(o seu IP atual está liberado?) e se a rede deixa passar a porta 27017."</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">cliente</span><span class="p">,</span> <span class="n">cliente</span><span class="p">[</span><span class="n">nome_banco</span><span class="p">]</span>
+</pre></div>
+<p>O <strong><code>MongoClient</code></strong> (cliente do MongoDB) é a peça do <code>pymongo</code> que conversa com o servidor, como a conexão do <code>psycopg</code>. O <code>cliente[nome_banco]</code> é o <code>use helpdesk</code> do shell, e daí em diante <code>banco.chamados</code> é a coleção, como o <code>db.chamados</code>. Os três <code>except</code> traduzem os três erros mais comuns da primeira conexão, que você vai provocar de propósito. Com a senha do exemplo <strong>sem</strong> codificar o <code>@</code>, com ela codificada (mas errada), e com o servidor inalcançável (o que acontece quando o IP da rede em que você está não está no Network Access). As três saídas abaixo são de um servidor MongoDB de teste, com usuário e senha, rodando no computador onde o livro foi testado (por isso o endereço é <code>localhost</code>, e não o <code>cluster0</code> do Atlas):</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">$ python conectar_mongo.py    # MONGODB_URI=mongodb://aluno:Senha@Exemplo@…
+Conectando em mongodb://aluno:****@localhost:27018/
+String de conexão inválida. A senha tem @, :, / ou %? Troque por %40, %3A, %2F ou %25.
+(Username and password must be escaped according to RFC 3986, use urllib.parse.quote_plus)
+
+$ python conectar_mongo.py    # MONGODB_URI=mongodb://aluno:Senha%40Exemplo@…
+Conectando em mongodb://aluno:****@localhost:27018/
+O servidor respondeu, mas recusou o usuário ou a senha.
+(Authentication failed.)
+
+$ python conectar_mongo.py    # o servidor não responde
+Conectando em mongodb://aluno:****@localhost:27999/
+Não consegui chegar no servidor em 15 s. Confira o Network Access do Atlas (o seu IP atual está liberado?) e se a rede deixa passar a porta 27017.
+</pre></div>
+<p>Leia as mensagens originais, entre parênteses. A primeira é do próprio <code>pymongo</code>: “usuário e senha precisam ser codificados conforme a RFC 3986” (a norma das strings de endereço), e ele até sugere a função <code>urllib.parse.quote_plus</code>, do Python, que faz a troca por você. A segunda é do <strong>servidor</strong>: ele recebeu o pedido e respondeu “a autenticação falhou” (é o que o Atlas responde para a senha <code>Senha@Exemplo</code>, que não é a de ninguém). A terceira não tem resposta de servidor nenhum: o pedido não chegou. No Atlas, isso quase sempre é o <strong>Network Access</strong> (o IP não está na lista) ou a <strong>rede da escola</strong> bloqueando a porta 27017, que o Atlas usa. E repare na primeira linha das três: o <code>esconder_senha</code> troca a senha por <code>****</code> antes de mostrar a string na tela, inclusive na primeira, em que o <code>@</code> sem codificar confundiria uma busca simples. Com a string certa:</p>
+<div class="code plain"><pre tabindex="0">$ python conectar_mongo.py
+Conectando em mongodb://aluno:****@localhost:27018/
+Banco: helpdesk | MongoDB 8.3.18
+</pre></div>
+<p>(No Atlas, a versão é a 8.0, a do plano gratuito.) Agora, um <code>find</code> em Python, no <code>exemplo_pymongo.py</code>. Compare com o <code>mongosh</code>: é a mesma consulta, com três diferenças de escrita.</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">conectar_mongo</span><span class="w"> </span><span class="kn">import</span> <span class="n">conectar_mongo</span>
+
+<span class="n">cliente</span><span class="p">,</span> <span class="n">banco</span> <span class="o">=</span> <span class="n">conectar_mongo</span><span class="p">()</span>
+<span class="n">chamados</span> <span class="o">=</span> <span class="n">banco</span><span class="o">.</span><span class="n">chamados</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">chamados</span><span class="o">.</span><span class="n">count_documents</span><span class="p">({</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"aberto"</span><span class="p">}))</span>
+<span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">chamados</span><span class="o">.</span><span class="n">find</span><span class="p">({</span><span class="s2">"status"</span><span class="p">:</span> <span class="s2">"aberto"</span><span class="p">,</span> <span class="s2">"nivel_prioridade"</span><span class="p">:</span> <span class="s2">"alta"</span><span class="p">},</span>
+                       <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"_id"</span><span class="p">:</span> <span class="mi">0</span><span class="p">})</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s2">"numero"</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="n">dezembro</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"data_abertura"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"$gte"</span><span class="p">:</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"$lt"</span><span class="p">:</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)}}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">chamados</span><span class="o">.</span><span class="n">count_documents</span><span class="p">(</span><span class="n">dezembro</span><span class="p">))</span>
+<span class="n">chamado</span> <span class="o">=</span> <span class="n">chamados</span><span class="o">.</span><span class="n">find_one</span><span class="p">({</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">4</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">chamado</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">chamado</span><span class="p">[</span><span class="s2">"tecnicos"</span><span class="p">][</span><span class="mi">1</span><span class="p">][</span><span class="s2">"nome"</span><span class="p">],</span> <span class="n">chamado</span><span class="p">[</span><span class="s2">"data_abertura"</span><span class="p">])</span>
+<span class="n">cliente</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">8
+{'numero': 74, 'sala': '204'}
+{'numero': 80, 'sala': '204'}
+18
+dict Diego Ramos 2026-09-03 13:05:00
+</pre></div>
+<p>As três diferenças: os nomes dos métodos seguem a PEP 8 do <a href="lp2.html">LP2</a> (<code>count_documents</code> e <code>find_one</code>, com sublinhado, no lugar do <code>countDocuments</code> e do <code>findOne</code> do JavaScript); as <strong>chaves vão entre aspas</strong>, porque o filtro é um dicionário do Python (<code>{"status": "aberto"}</code>), e os operadores também (<code>"$gte"</code>); e a data é um <code>datetime</code> do Python, e não um <code>ISODate</code>. O resto é igual, e o que volta do banco é <strong>um dicionário</strong> (<code>type(chamado)</code> é <code>dict</code>): o <code>chamado["tecnicos"][1]["nome"]</code> é a lista e o dicionário do <a href="lp9.html">LP9</a> e do <a href="lp10.html">LP10</a>, sem conversão nenhuma. É por isso que o MongoDB é tão usado com Python e JavaScript: o documento <strong>já é</strong> a estrutura de dados da linguagem.</p>
+<p><strong>O ETL.</strong> Agora, o programa que fez o <code>chamados.json</code>. <strong>ETL</strong> quer dizer <em>Extract, Transform, Load</em> (extrair, transformar, carregar), e é o nome do trabalho de levar dado de um lugar para outro mudando o formato no caminho. Abra o <code>etl_chamados.py</code> e acompanhe as três etapas.</p>
+<p><strong>E (extrair)</strong> lê as tabelas no Postgres, com o <code>psycopg</code> do <a href="bd7.html">BD7</a>. Uma consulta para os chamados (com o <code>JOIN</code> do usuário e o <code>LEFT JOIN</code> da categoria, para não perder os três sem triagem) e uma para cada tabela dependente. Uma novidade: o <code>cursor(row_factory=dict_row)</code> faz cada linha voltar como um <strong>dicionário</strong> (<code>linha["descricao"]</code>), em vez de uma tupla (<code>linha[1]</code>), o que deixa o código legível. As linhas das tabelas dependentes passam pela função <code>agrupar</code>, que separa as listas pelo número do chamado, como o <code>resumo_por_prioridade</code> do <a href="lp14.html">LP14</a> separava por prioridade:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">agrupar</span><span class="p">(</span><span class="n">linhas</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Separa as linhas pelo numero_chamado: {numero: [linha, linha, ...]}."""</span>
+    <span class="n">grupos</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">linha</span> <span class="ow">in</span> <span class="n">linhas</span><span class="p">:</span>
+        <span class="n">numero</span> <span class="o">=</span> <span class="n">linha</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"numero_chamado"</span><span class="p">)</span>
+        <span class="n">grupos</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">numero</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">linha</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">grupos</span>
+</pre></div>
+<p><strong>T (transformar)</strong> monta um documento por chamado. É aqui que as decisões do Passo 4 viram código:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">    <span class="n">documento</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"numero"</span><span class="p">:</span> <span class="n">linha</span><span class="p">[</span><span class="s2">"numero"</span><span class="p">],</span>
+        <span class="s2">"descricao"</span><span class="p">:</span> <span class="n">linha</span><span class="p">[</span><span class="s2">"descricao"</span><span class="p">],</span>
+        <span class="s2">"sala"</span><span class="p">:</span> <span class="n">linha</span><span class="p">[</span><span class="s2">"sala"</span><span class="p">],</span>
+        <span class="s2">"status"</span><span class="p">:</span> <span class="n">linha</span><span class="p">[</span><span class="s2">"status"</span><span class="p">],</span>
+        <span class="s2">"nivel_prioridade"</span><span class="p">:</span> <span class="n">linha</span><span class="p">[</span><span class="s2">"nivel_prioridade"</span><span class="p">],</span>
+        <span class="s2">"data_abertura"</span><span class="p">:</span> <span class="n">linha</span><span class="p">[</span><span class="s2">"data_abertura"</span><span class="p">],</span>
+    <span class="p">}</span>
+    <span class="k">if</span> <span class="n">linha</span><span class="p">[</span><span class="s2">"data_fechamento"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">documento</span><span class="p">[</span><span class="s2">"data_fechamento"</span><span class="p">]</span> <span class="o">=</span> <span class="n">linha</span><span class="p">[</span><span class="s2">"data_fechamento"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">linha</span><span class="p">[</span><span class="s2">"categoria"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">documento</span><span class="p">[</span><span class="s2">"categoria"</span><span class="p">]</span> <span class="o">=</span> <span class="n">linha</span><span class="p">[</span><span class="s2">"categoria"</span><span class="p">]</span>
+    <span class="n">documento</span><span class="p">[</span><span class="s2">"usuario"</span><span class="p">]</span> <span class="o">=</span> <span class="n">usuario</span>                       <span class="c1"># embutido: cópia do nome e do setor</span>
+    <span class="k">if</span> <span class="n">linha</span><span class="p">[</span><span class="s2">"detalhes_tecnicos"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">documento</span><span class="p">[</span><span class="s2">"detalhes_tecnicos"</span><span class="p">]</span> <span class="o">=</span> <span class="n">linha</span><span class="p">[</span><span class="s2">"detalhes_tecnicos"</span><span class="p">]</span>   <span class="c1"># o JSONB do BD5, igual</span>
+    <span class="n">documento</span><span class="p">[</span><span class="s2">"tecnicos"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">{</span><span class="s2">"matricula_tecnico"</span><span class="p">:</span> <span class="n">t</span><span class="p">[</span><span class="s2">"matricula_tecnico"</span><span class="p">],</span> <span class="s2">"nome"</span><span class="p">:</span> <span class="n">t</span><span class="p">[</span><span class="s2">"nome"</span><span class="p">],</span>
+         <span class="s2">"data_atendimento"</span><span class="p">:</span> <span class="n">para_data_hora</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="s2">"data_atendimento"</span><span class="p">])}</span>
+        <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tecnicos</span><span class="p">]</span>
+</pre></div>
+<p>Três detalhes que só aparecem quando se escreve o ETL. O <strong><code>NULL</code> não entra</strong>: o <code>if … is not None</code> pula o campo vazio, que no documento é ausência (o Passo 2). O <strong>JSONB passa direto</strong>: o <code>psycopg</code> já entrega o <code>detalhes_tecnicos</code> como um dicionário do Python, e o <code>pymongo</code> grava o dicionário como objeto; o documento que era “dentro da tabela” vira parte do documento inteiro, sem mudar uma vírgula. E o <strong>tipo <code>DATE</code></strong> do Postgres (a <code>data_atendimento</code>) <strong>não existe</strong> no MongoDB, que só tem data <strong>com</strong> hora: a função <code>para_data_hora</code> transforma o dia em “o dia, à meia-noite”. Todo ETL tem essas pequenas traduções de tipo, e cada uma é uma decisão que precisa estar escrita no código, com um comentário.</p>
+<p><strong>L (carregar)</strong> grava no MongoDB:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">carregar</span><span class="p">(</span><span class="n">banco</span><span class="p">,</span> <span class="n">documentos</span><span class="p">,</span> <span class="n">cadastro_tecnicos</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""L: apaga e recria as coleções chamados e tecnicos. Devolve quantos gravou."""</span>
+    <span class="n">banco</span><span class="o">.</span><span class="n">chamados</span><span class="o">.</span><span class="n">drop</span><span class="p">()</span>
+    <span class="n">banco</span><span class="o">.</span><span class="n">tecnicos</span><span class="o">.</span><span class="n">drop</span><span class="p">()</span>
+    <span class="n">resultado</span> <span class="o">=</span> <span class="n">banco</span><span class="o">.</span><span class="n">chamados</span><span class="o">.</span><span class="n">insert_many</span><span class="p">(</span><span class="n">documentos</span><span class="p">)</span>
+    <span class="n">banco</span><span class="o">.</span><span class="n">chamados</span><span class="o">.</span><span class="n">create_index</span><span class="p">([(</span><span class="s2">"numero"</span><span class="p">,</span> <span class="n">ASCENDING</span><span class="p">)],</span> <span class="n">unique</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">banco</span><span class="o">.</span><span class="n">tecnicos</span><span class="o">.</span><span class="n">insert_many</span><span class="p">([</span><span class="nb">dict</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">cadastro_tecnicos</span><span class="p">])</span>
+    <span class="n">banco</span><span class="o">.</span><span class="n">tecnicos</span><span class="o">.</span><span class="n">create_index</span><span class="p">([(</span><span class="s2">"matricula"</span><span class="p">,</span> <span class="n">ASCENDING</span><span class="p">)],</span> <span class="n">unique</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">resultado</span><span class="o">.</span><span class="n">inserted_ids</span><span class="p">)</span>
+</pre></div>
+<p>O <code>drop</code> antes do <code>insert_many</code> faz o programa poder <strong>rodar de novo</strong> sem duplicar nada: o resultado é sempre igual ao Postgres, como o <code>TRUNCATE</code> do <code>06_popular.sql</code>. E o índice único do Passo 5 já nasce junto. (Atenção: o <code>drop</code> apaga a coleção, <strong>e o validador dela vai junto</strong>. Se você quer o validador, rode o <code>collMod</code> do Passo 5 depois do ETL, ou ponha o validador no próprio programa: é o Desafio (a).) Rode, com o <code>.env</code> apontando para o Neon e para o Atlas:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">$ python etl_chamados.py
+Extraí 80 chamados do PostgreSQL.
+Gravei 80 documentos em helpdesk.chamados.
+Conferindo (chamados por status):
+  aberto          Postgres   8 | MongoDB   8  ok
+  em atendimento  Postgres   9 | MongoDB   9  ok
+  fechado         Postgres  63 | MongoDB  63  ok
+Os dois bancos batem.
+
+$ python conectar_mongo.py
+Conectando em mongodb://aluno:****@localhost:27018/
+Banco: helpdesk | MongoDB 8.3.18
+  chamados: 80 documento(s)
+  tecnicos: 8 documento(s)
+</pre></div>
+<p>A última etapa não está na sigla, mas está em todo ETL bem feito: <strong>conferir</strong>. A função <code>conferir</code> conta os chamados por status nos <strong>dois</strong> bancos, com um <code>GROUP BY</code> de um lado e um <code>$group</code> do outro, e compara. Rodou duas vezes? Continua 80, e continua batendo. E o arquivo que você importou no Passo 2 sai do mesmo programa, com <code>python etl_chamados.py --json dados</code>: em vez de gravar no Atlas, ele grava os documentos em <strong>JSON estendido</strong> (<em>Extended JSON</em>), um JSON com marcas para os tipos que o JSON comum não tem, como a data (<code>"data_abertura": {"$date": "2026-09-03T13:05:00Z"}</code>), que o Compass sabe ler.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o ETL é um programa como outro qualquer: testado, repetível e sem segredo</span></div>
+<p>Três regras que valem para o <code>etl_chamados.py</code> e para o do <a href="bd11.html">BD11</a>. <strong>Repetível:</strong> rodar duas vezes dá o mesmo resultado (aqui, pelo <code>drop</code> antes da carga; em bancos grandes, por um campo que diz o que já foi levado). <strong>Conferido:</strong> o programa compara os totais dos dois lados e avisa, com <code>sys.exit</code> e uma mensagem, quando não bate; um ETL que termina “em silêncio” pode ter perdido metade dos dados. <strong>Sem segredo:</strong> as duas strings de conexão vêm do <code>.env</code>, e o programa nunca imprime uma senha (o <code>esconder_senha</code>). E as funções <code>extrair</code>, <code>transformar</code> e <code>carregar</code> são separadas para poderem ser <strong>testadas</strong> uma de cada vez, como no <a href="lp11.html">LP11</a>: o <code>transformar</code> nem precisa de banco para ser testado, só de uma lista de dicionários.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Uncaught ReferenceError: status is not defined</code></td>
+<td>O filtro foi escrito como uma frase (<code>find(status == "aberto")</code>)</td>
+<td>O filtro é um objeto: <code>find({ status: "aberto" })</code></td>
+</tr>
+<tr>
+<td><code>MongoInvalidArgumentError: Update document requires atomic operators</code> (no Python: <code>update only works with $ operators</code>)</td>
+<td>A mudança do <code>updateOne</code> veio sem operador</td>
+<td><code>{ $set: { status: "…" } }</code> (ou <code>$inc</code>, <code>$push</code>, <code>$unset</code>)</td>
+</tr>
+<tr>
+<td>“Meu banco sumiu”: o <code>show dbs</code> não mostra o banco depois do <code>use</code></td>
+<td>O banco só existe depois do primeiro <code>insertOne</code></td>
+<td>Grave um documento; o <code>db</code> mostra em que banco você está</td>
+</tr>
+<tr>
+<td>Os documentos foram parar no banco <code>test</code></td>
+<td>Faltou o <code>use helpdesk</code> (o Compass abre o shell no <code>test</code>)</td>
+<td><code>use</code> antes de tudo; confira com <code>db</code></td>
+</tr>
+<tr>
+<td>Apareceram duas coleções, <code>chamados</code> e <code>Chamados</code></td>
+<td>O nome da coleção diferencia maiúscula, e a coleção nasce no primeiro <code>insertOne</code></td>
+<td>Apague a errada com <code>db.Chamados.drop()</code>; sempre minúscula</td>
+</tr>
+<tr>
+<td>O <code>find</code> voltou vazio (ou o <code>countDocuments</code> deu 0), sem erro</td>
+<td>Campo com nome errado (<code>estatus</code>), valor com maiúscula (<code>'lab 3'</code>) ou caminho sem aspas</td>
+<td>Confira o nome no <code>findOne</code>; desconfie de todo zero</td>
+</tr>
+<tr>
+<td><code>SyntaxError</code> num filtro com ponto: <code>{ detalhes_tecnicos.maquinas_afetadas: … }</code></td>
+<td>Caminho com ponto precisa de aspas</td>
+<td><code>{ "detalhes_tecnicos.maquinas_afetadas": { $gte: 8 } }</code></td>
+</tr>
+<tr>
+<td>A ordem do resultado mudou de um computador para o outro</td>
+<td>Sem <code>sort</code>, a ordem não é garantida</td>
+<td><code>.sort({ numero: 1 })</code> sempre que a ordem importar</td>
+</tr>
+<tr>
+<td>O <code>_id</code> aparece na resposta, e o exercício pediu só alguns campos</td>
+<td>O <code>_id</code> vem sempre, a não ser que você esconda</td>
+<td><code>{ numero: 1, _id: 0 }</code> na projeção</td>
+</tr>
+<tr>
+<td><code>$gt</code> perdeu o chamado da fronteira</td>
+<td><code>$gt</code> é “maior que”; “40 ou mais” é <code>$gte</code></td>
+<td>Leia o enunciado: “ou mais” é <code>$gte</code>, “até” é <code>$lte</code></td>
+</tr>
+<tr>
+<td>O intervalo de datas perdeu o último dia</td>
+<td><code>$lte: ISODate("2026-11-30")</code> para na meia-noite do dia 30</td>
+<td><code>$lt</code> com o primeiro dia do mês seguinte</td>
+</tr>
+<tr>
+<td>A comparação de data não acha nada</td>
+<td>A data foi gravada como texto (<code>"21/12/2026"</code>)</td>
+<td>Grave com <code>ISODate(…)</code> (no Python, <code>datetime</code>); o validador com <code>bsonType: "date"</code> barra</td>
+</tr>
+<tr>
+<td><code>updateOne</code> com <code>matchedCount: 0</code></td>
+<td>O filtro não achou nenhum documento (o <code>UPDATE 0</code>)</td>
+<td>Rode o <code>find</code> com o mesmo filtro antes</td>
+</tr>
+<tr>
+<td>O <code>updateOne</code> mudou só um, e eram vários</td>
+<td>O <code>updateOne</code> muda o primeiro que achar</td>
+<td><code>updateMany</code> (depois de conferir com <code>countDocuments</code>)</td>
+</tr>
+<tr>
+<td>A coleção ficou vazia</td>
+<td><code>deleteMany({})</code>: filtro vazio é “todos”</td>
+<td>Reimporte o <code>dados/chamados.json</code> (ou rode o ETL de novo)</td>
+</tr>
+<tr>
+<td><code>E11000 duplicate key error … dup key: { numero: 4 }</code></td>
+<td>O índice único recusou o número repetido</td>
+<td>É a proteção funcionando; use outro número</td>
+</tr>
+<tr>
+<td>O <code>createIndex</code> com <code>unique: true</code> deu <code>E11000</code></td>
+<td>A coleção já tinha valores repetidos</td>
+<td>Apague ou corrija os repetidos antes, e crie o índice de novo</td>
+</tr>
+<tr>
+<td><code>Document failed validation</code></td>
+<td>O documento não segue o <code>$jsonSchema</code></td>
+<td>Leia o <code>details</code>: <code>missingProperties</code> (faltou campo), <code>consideredValue</code> (o valor recusado)</td>
+</tr>
+<tr>
+<td>O validador aceitou o técnico <code>T-099</code>, que não existe</td>
+<td>O validador confere a forma, não outra coleção: não existe FK</td>
+<td>Confira no programa, ou mantenha esse dado no relacional</td>
+</tr>
+<tr>
+<td>O validador sumiu depois do ETL</td>
+<td>O <code>drop</code> apaga a coleção com o validador</td>
+<td>Ligue o validador depois da carga (Desafio a)</td>
+</tr>
+<tr>
+<td>O <code>$group</code> juntou tudo num grupo só, chamado <code>'status'</code></td>
+<td>Faltou o cifrão: <code>"status"</code> é texto; <code>"$status"</code> é o campo</td>
+<td><code>_id: "$status"</code></td>
+</tr>
+<tr>
+<td>O <code>$match</code> depois do <code>$group</code> devolveu vazio</td>
+<td>Depois do <code>$group</code>, o campo virou <code>_id</code></td>
+<td>Filtre pelo <code>_id</code>, ou ponha o <code>$match</code> antes do grupo</td>
+</tr>
+<tr>
+<td>A Gisele (zero atendimentos) não aparece no relatório por técnico</td>
+<td>O <code>$unwind</code> só cria documento para quem está na lista (o <code>INNER JOIN</code>)</td>
+<td>Parta da coleção <code>tecnicos</code> com <code>$lookup</code> (Vá além 2)</td>
+</tr>
+<tr>
+<td><code>InvalidURI: Username and password must be escaped…</code></td>
+<td>A senha na string tem <code>@</code>, <code>:</code> ou <code>/</code> sem codificar</td>
+<td><code>@</code> → <code>%40</code>, <code>:</code> → <code>%3A</code>, <code>/</code> → <code>%2F</code></td>
+</tr>
+<tr>
+<td><code>Authentication failed.</code></td>
+<td>Usuário ou senha errados (ou o <code>&lt;db_password&gt;</code> ficou na string, ou você usou a senha da conta do Atlas, e não a do usuário do banco)</td>
+<td>Copie a senha de novo; troque o <code>&lt;db_password&gt;</code> inteiro, com <code>&lt;</code> e <code>&gt;</code>; esqueceu a senha? Em <em>Database &amp; Network Access</em>, edite o usuário <code>aluno</code> e gere outra</td>
+</tr>
+<tr>
+<td><code>ServerSelectionTimeoutError</code> (no Compass, a conexão fica girando e desiste)</td>
+<td>O IP de agora não está no Network Access (mudou de rede, ou o IP da escola mudou), ou a rede bloqueia a porta 27017</td>
+<td>No Atlas, <em>IP Access List → Add IP Address → Add Current IP Address</em> (Passo 1); se continuar, teste de outra rede e avise a professora (pode ser a porta). Não libere o <code>0.0.0.0/0</code></td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError: No module named 'pymongo'</code></td>
+<td>O venv não está ativo, ou faltou o <code>pip install</code></td>
+<td>Ative o venv; <code>pip install -r requirements.txt</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “escreva os comandos do MongoDB para a coleção chamados do help desk: listar os chamados abertos de prioridade alta, marcar um chamado como fechado e contar os chamados por categoria”, e cole <strong>um</strong> documento de exemplo seu (o chamado 4, que é inventado; nunca dado de pessoa real, nunca a string de conexão). Antes de rodar, procure os vícios mais comuns. <strong>Mistura de linguagem:</strong> a IA escreve <code>db.chamados.find({status: 'aberto'}).count()</code> (o <code>count()</code> no cursor é antigo; o atual é <code>countDocuments</code>), usa <code>insert</code> e <code>update</code> (os nomes antigos: o <code>mongosh</code> atual ainda roda o <code>insert</code>, mas avisa <code>DeprecationWarning: Collection.insert() is deprecated</code>, isto é, “obsoleto, use <code>insertOne</code> ou <code>insertMany</code>”) ou mistura a escrita do shell com a do Python (<code>find_one</code> no <code>mongosh</code>, <code>findOne</code> no <code>pymongo</code>, <code>ISODate</code> no Python). <strong>Nomes que não são os seus:</strong> <code>chamados.status == "open"</code>, <code>priority</code>, <code>technician_id</code>, <code>_id</code> usado como número do chamado, campos em inglês que não existem no seu documento e que fazem o filtro voltar <strong>vazio, sem erro</strong> (o pior caso: parece que funcionou). <strong>Lógica:</strong> <code>updateOne</code> sem <code>$set</code> (dá o erro do Passo 3), <code>updateOne</code> onde devia ser <code>updateMany</code>, o <code>$match</code> depois do <code>$group</code> procurando um campo que não existe mais, <code>$gt</code> no lugar de <code>$gte</code>, e datas como texto (<code>"2026-12-01"</code>, sem <code>ISODate</code>). <strong>Modelagem:</strong> a IA adora “normalizar” o MongoDB, criando uma coleção <code>andamentos</code> com <code>chamado_id</code> e um <code>$lookup</code> em toda consulta (é o relacional sem as garantias do relacional), ou o contrário, embutir o cadastro inteiro do usuário, com e-mail e telefone, em todo chamado (80 cópias de dado pessoal). Rode o que a IA gerar num banco de rascunho (<code>use rascunho</code>), confira com os números que você já sabe (80, 63/9/8, 17) e leia cada operador antes de levar para o <code>helpdesk</code>.</p>
+<h2 id="no-celular">No celular</h2>
+<p>O Compass e o <code>mongosh</code> não rodam no celular. Duas saídas. A primeira é o <strong>Mongo Playground</strong> (<a href="https://mongoplayground.net" rel="noopener">mongoplayground.net</a>), um site que roda <code>find</code>, <code>aggregate</code> e <code>update</code> no navegador, sobre documentos que você mesmo cola: é ótimo para treinar a escrita dos filtros e dos pipelines com o <code>pecas.json</code> ou com dois ou três chamados copiados do <code>chamados.json</code> (é um site de terceiros, e não da MongoDB: <strong>nunca</strong> cole lá dado de pessoa real nem string de conexão). A segunda é o <strong>Pydroid 3</strong>: o exercício 15 da Lista roda inteiro no celular, porque o teste usa o <strong>mongomock</strong>, um MongoDB de mentira que fica na memória do Python, sem servidor e sem internet (instale <code>pymongo</code>, <code>mongomock</code> e <code>pytest</code> pelo menu <em>Pip</em>; isso não foi testado num celular, e o <code>pymongo</code> pode demorar para instalar). Para ver os chamados de verdade, o Atlas tem o <strong>Data Explorer</strong> no navegador, que funciona no celular: entre com o GitHub, como no computador, e abra o seu cluster (não conferido num celular).</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Não só SQL (bancos não relacionais)</td>
+<td>NoSQL (Not only SQL)</td>
+</tr>
+<tr>
+<td>Banco de documentos</td>
+<td>Document database</td>
+</tr>
+<tr>
+<td>Coleção, documento, campo</td>
+<td>Collection, document, field</td>
+</tr>
+<tr>
+<td>Identificador do objeto</td>
+<td>ObjectId</td>
+</tr>
+<tr>
+<td>Inserir um, inserir vários</td>
+<td>insertOne, insertMany</td>
+</tr>
+<tr>
+<td>Achar, achar um, contar documentos</td>
+<td>find, findOne, countDocuments</td>
+</tr>
+<tr>
+<td>Filtro, projeção</td>
+<td>Query filter, projection</td>
+</tr>
+<tr>
+<td>Ordenar, limitar</td>
+<td>sort, limit</td>
+</tr>
+<tr>
+<td>Alterar um, alterar vários; apagar um, apagar vários</td>
+<td>updateOne, updateMany; deleteOne, deleteMany</td>
+</tr>
+<tr>
+<td>Operador (de consulta, de atualização)</td>
+<td>Query operator, update operator</td>
+</tr>
+<tr>
+<td>Embutir, referenciar</td>
+<td>Embed, reference</td>
+</tr>
+<tr>
+<td>Sem esquema; validação de esquema</td>
+<td>Schemaless; schema validation</td>
+</tr>
+<tr>
+<td>Índice único; chave duplicada</td>
+<td>Unique index; duplicate key</td>
+</tr>
+<tr>
+<td>Agregação, estágio, encanamento</td>
+<td>Aggregation, stage, pipeline</td>
+</tr>
+<tr>
+<td>Desenrolar (uma lista)</td>
+<td>Unwind</td>
+</tr>
+<tr>
+<td>Lista de acesso por IP</td>
+<td>IP access list (Network Access)</td>
+</tr>
+<tr>
+<td>String de conexão; codificação por porcentagem</td>
+<td>Connection string; percent-encoding</td>
+</tr>
+<tr>
+<td>Extrair, transformar, carregar</td>
+<td>Extract, Transform, Load (ETL)</td>
+</tr>
+<tr>
+<td>JSON estendido</td>
+<td>Extended JSON (EJSON)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) <strong>O ETL que já liga a rede de proteção.</strong> O <code>etl_chamados.py</code> apaga a coleção e, com ela, o validador do Passo 5. Escreva a função <code>ligar_validador(banco)</code>, que lê o <code>$jsonSchema</code> do arquivo <code>mongosh/esquema_chamado.json</code> (com o <code>json.loads</code> do <a href="lp10.html">LP10</a>) e liga o validador na coleção <code>chamados</code> com <code>banco.command("collMod", "chamados", validator={"$jsonSchema": esquema})</code>, e chame essa função no <code>main</code>, <strong>depois</strong> do <code>carregar</code> e <strong>antes</strong> do <code>conferir</code>. Escreva um teste pytest que roda a carga num banco de teste (<code>helpdesk_teste</code>), liga o validador e confere que um <code>update_one</code> com o status <code>'Fechado'</code> levanta <code>pymongo.errors.WriteError</code> com <code>Document failed validation</code> (use <code>pytest.raises(WriteError, match=…)</code>, como no <a href="lp12.html">LP12</a>). <em>Confira:</em> o teste passa, e o <code>etl_chamados.py</code> continua dizendo “Os dois bancos batem.”.</p>
+<p>(b) <strong>O que vai para o MongoDB, e o que fica no PostgreSQL?</strong> É a pergunta do fim dos slides da professora. No README do <code>helpdesk-bd</code>, escreva uma tabela com cada tabela do help desk (as 10 do <a href="bd4.html">BD4</a>) e a sua decisão: fica só no Postgres, vai para o MongoDB embutida, vai referenciada, ou vai nos dois. Para cada uma, uma frase de motivo, usando as perguntas do Fundamento do Passo 4 (é parte? é lida junto? muda? cresce sem limite? é dado pessoal?) e a do <a href="bd8.html">BD8</a> (quem pode ver?). Depois, responda: (1) qual dos dois bancos é a <strong>fonte da verdade</strong> dos chamados, e por quê? (2) se um chamado mudar no MongoDB, o que precisa acontecer para o Postgres não ficar diferente? (3) por que o cadastro dos usuários (com e-mail e telefone) deve ficar no relacional?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem. Teste cada resposta primeiro no <code>mongosh</code> do Compass, sobre os 80 chamados do seu banco, e depois escreva a versão em Python no <code>respostas_mongo.py</code>, no lugar do <code>None</code> do exercício. O arquivo explica o formato de cada tipo (contar, buscar, alterar, agregar, validador) e tem um exemplo pronto, o <code>EX0</code>. A escrita é quase a do <code>mongosh</code>, com as três diferenças do Passo 7: chave entre aspas, <code>datetime(2026, 11, 1)</code> no lugar de <code>ISODate</code>, e a ordem como lista de pares, <code>[("numero", 1)]</code>. Para conferir, rode <code>python conferir_mongo.py</code> (todos) ou <code>python conferir_mongo.py --so 6</code> (só um). O conferidor cria um banco de rascunho (o nome do seu banco com <code>_conferir</code> no fim, <code>helpdesk_conferir</code>), carrega os 80 chamados do livro <strong>embaralhados</strong> (sem <code>sort</code>, a ordem é a do acaso, como no Atlas), roda a sua resposta, compara com uma assinatura sem mostrar a resposta, dá uma dica quando não bate e apaga o rascunho no fim. Cada exercício começa da base limpa: os de alterar não estragam o seu banco. O exercício 15 é Python e se confere com <code>pytest lista</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>(contar)</strong> Quantos chamados têm prioridade baixa? <em>Confira:</em> pelo conferidor; se der 0, olhe a letra maiúscula.</li>
+<li><strong>(buscar)</strong> Os chamados da Biblioteca: <code>numero</code>, <code>descricao</code> e <code>status</code>, sem <code>_id</code>, pelo número. <em>Confira:</em> 15 documentos. Se o conferidor reclamar do <code>_id</code>, releia a projeção do Passo 2.</li>
+<li><strong>(contar)</strong> Quantos chamados de rede já estão fechados? <em>Confira:</em> pelo conferidor. Escreva também com <code>$and</code> e veja que dá o mesmo.</li>
+<li><strong>(buscar)</strong> Os chamados em atendimento de prioridade alta <strong>ou</strong> média (com <code>$in</code>): <code>numero</code> e <code>nivel_prioridade</code>, sem <code>_id</code>, pelo número. <em>Confira:</em> 5 documentos, o primeiro é o 47 (o nobreak da secretaria). Se o conferidor disser que “a ORDEM não é a pedida”, faltou o <code>sort</code>.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>(contar)</strong> Quantos chamados foram abertos em novembro de 2026? <em>Confira:</em> pelo conferidor. Se der 18, você usou <code>$lte</code> com o dia 30: um chamado do dia 30 ficou de fora. Qual?</li>
+<li><strong>(buscar)</strong> Os chamados com <strong>mais de</strong> 5 máquinas paradas: <code>numero</code> e as máquinas (o caminho <code>detalhes_tecnicos.maquinas_afetadas</code>), sem <code>_id</code>, da maior quantidade para a menor; no empate, pelo número. <em>Confira:</em> 6 documentos, com um empate logo no começo. E se você escrever o 5 entre aspas (<code>"5"</code>), o que acontece, e por quê? (Lembre do <a href="bd5.html">BD5</a>.)</li>
+<li><strong>(contar)</strong> Em quantos chamados o Henrique Alves (T-039) está na lista de técnicos? <em>Confira:</em> o mesmo número do relatório por técnico do <a href="bd7.html">BD7</a>. Se der 0, você comparou a lista inteira com um texto (<code>{ tecnicos: "T-039" }</code>): use o caminho com ponto.</li>
+<li><strong>(buscar)</strong> Os 5 chamados mais antigos que ainda <strong>não</strong> fecharam: <code>numero</code> e <code>descricao</code>, sem <code>_id</code>. <em>Confira:</em> 5 documentos, o primeiro aberto em setembro (a webcam). Se vierem 17, faltou o <code>limit</code>.</li>
+<li><strong>(contar)</strong> Quantos chamados estão sem categoria <strong>ou</strong> sem nenhum técnico? Dica: <code>{ tecnicos: { $size: 0 } }</code> acha a lista vazia. <em>Confira:</em> se der 3, você fez um “e”, e não um “ou”: os três sem categoria também estão sem técnico, mas há outros sem técnico.</li>
+<li><strong>(alterar)</strong> O Henrique pegou o chamado 79 (instalar o Python no Lab 3). Numa operação só (<code>update_one</code>): status <code>"em atendimento"</code>, categoria <code>"software"</code>, e entram nas listas o técnico e o andamento que estão escritos no <code>respostas_mongo.py</code> (copie os valores exatos, com as datas). <em>Confira:</em> pelo conferidor, que olha o 79 e o resto da coleção. Teste antes no <code>mongosh</code> e confira com <code>findOne</code>.</li>
+<li><strong>(alterar)</strong> A coordenação decidiu: todos os chamados de prioridade baixa que <strong>não</strong> estão fechados passam para a prioridade média, numa operação só. <em>Confira:</em> no <code>mongosh</code>, o <code>modifiedCount</code> é 7. Se o conferidor disser que a coleção não ficou como a pedida, você usou <code>update_one</code> (que muda só o primeiro).</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="12">
+<li><strong>(agregar)</strong> As salas com 10 chamados ou mais: <code>_id</code> (a sala) e <code>total</code>, da que tem mais para a que tem menos; no empate, pelo nome. É o <code>GROUP BY</code> com <code>HAVING</code> do <a href="bd7.html">BD7</a>. <em>Confira:</em> 4 salas, a primeira com 18 (você já viu esse número). Se voltar vazio, o <code>$match</code> com o <code>total</code> está <strong>antes</strong> do <code>$group</code>.</li>
+<li><strong>(agregar)</strong> Dos chamados fechados, por prioridade: <code>_id</code> (a prioridade), <code>fechados</code> e <code>horas</code> (a média de horas até o fechamento, com 1 casa), da maior média para a menor. <em>Confira:</em> 3 grupos, que somam 63 fechados. Compare a média de cada prioridade com o prazo da tabela <code>prioridade</code> (2, 24 e 120 horas): em média, a equipe cumpre o prazo? Em qual delas a média passa do prazo?</li>
+<li><strong>(validador)</strong> O <code>$jsonSchema</code> da coleção <code>tecnicos</code>: <code>matricula</code>, <code>nome</code> e <code>email</code> obrigatórios; <code>matricula</code> é texto no formato <code>T-000</code> (o <code>pattern</code> do Passo 5); <code>nome</code> é texto com pelo menos 3 letras; <code>email</code> é texto com um <code>@</code> no meio (<code>"^[^@ ]+@[^@ ]+$"</code>: um ou mais caracteres que não são <code>@</code> nem espaço, um <code>@</code>, e mais um ou mais). <em>Confira:</em> o conferidor tenta gravar 8 técnicos (2 certos e 6 errados) e diz quais o seu validador deixou passar ou recusou sem motivo. Explique em uma linha por que um técnico com um campo <code>telefone</code> a mais deve ser aceito.</li>
+<li><strong>(Python)</strong> No <code>lista/consultas_mongo.py</code>, complete as três funções, que recebem a <strong>coleção</strong> do <code>pymongo</code>: <code>fila(colecao)</code> (os números dos chamados que não fecharam, do mais urgente para o menos urgente, pelo prazo do dicionário <code>PRAZOS</code> e, no empate, pela abertura: busque com <code>find</code> e ordene com o <code>sorted</code> e o <code>key</code> do <a href="lp12.html">LP12</a>), <code>contar_por_status(colecao)</code> (um dicionário <code>{status: quantos}</code>, com <code>aggregate</code> e <code>$group</code>) e <code>registrar_andamento(colecao, numero, texto, agora)</code> (põe o andamento no fim da lista com <code>$push</code>, com a sequência certa; chamado aberto passa para <code>"em atendimento"</code>, a regra da Lista 12 do <a href="bd9.html">BD9</a>; chamado que não existe ou texto vazio: <code>ValueError</code>). <em>Confira:</em> <code>pytest lista</code> passa os 10 testes, que usam o <strong>mongomock</strong> com os 80 chamados do <code>dados/chamados.json</code> (não precisa de Atlas, nem de internet). Por que a <code>fila</code> ordena no Python, e não no <code>sort</code> do MongoDB? (Dica: em que ordem ficam <code>"alta"</code>, <code>"baixa"</code> e <code>"média"</code> quando se ordena o texto?)</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes. Teste tudo num banco de rascunho (<code>use rascunho</code>), ou reimporte depois.</p>
+<ol>
+<li><strong>Fechar a porta dos campos desconhecidos.</strong> No validador do Passo 5, acrescente <code>additionalProperties: false</code> (nenhum campo fora da lista) e ponha na lista <strong>todos</strong> os campos do documento (inclusive o <code>_id</code>, que é um <code>objectId</code>). Agora o <code>data_fechamneto</code> é recusado. Qual é o preço? Tente o <code>updateMany</code> do Passo 3 com o <code>alerta_coordenacao</code>. E teste o <code>validationAction: "warn"</code>, que <strong>avisa</strong> no log em vez de recusar: para que serve? Documentação: <a href="https://mongodb.com/docs/manual/core/schema-validation/" rel="noopener">mongodb.com/docs/manual/core/schema-validation/</a>.</li>
+<li><strong>O JOIN do MongoDB: <code>$lookup</code>.</strong> Partindo da coleção <code>tecnicos</code>, faça o relatório por técnico <strong>com a Gisele</strong>: <code>db.tecnicos.aggregate([ { $lookup: { from: "chamados", localField: "matricula", foreignField: "tecnicos.matricula_tecnico", as: "atendidos" } }, { $project: { _id: 0, nome: 1, atendimentos: { $size: "$atendidos" } } }, { $sort: { atendimentos: -1, nome: 1 } } ])</code>. Compare com o <code>LEFT JOIN</code> do <a href="bd7.html">BD7</a> (8 técnicos, a Gisele com 0). Quando o <code>$lookup</code> em toda consulta é sinal de que o modelo está errado? Documentação: <a href="https://mongodb.com/docs/manual/reference/operator/aggregation/lookup/" rel="noopener">mongodb.com/docs/manual/reference/operator/aggregation/lookup/</a>.</li>
+<li><strong>O Diego mudou de nome.</strong> Ele agora assina “Diego Ramos Silva”. Mude o nome na coleção <code>tecnicos</code> e nas <strong>15</strong> cópias dentro dos chamados, com um <code>updateMany</code> só, usando o operador posicional com filtro: <code>db.chamados.updateMany({ "tecnicos.matricula_tecnico": "T-023" }, { $set: { "tecnicos.$[t].nome": "Diego Ramos Silva" } }, { arrayFilters: [ { "t.matricula_tecnico": "T-023" } ] })</code>. Confira o <code>modifiedCount</code> e o chamado 4 (o Bruno continua Bruno?). Depois, desfaça. Por que só <code>{ $set: { "tecnicos.nome": … } }</code> não funciona? Documentação: <a href="https://mongodb.com/docs/manual/reference/operator/update/positional-filtered/" rel="noopener">mongodb.com/docs/manual/reference/operator/update/positional-filtered/</a>.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>Tenho a minha conta no Atlas (entrei com o GitHub), o meu cluster Free, o meu usuário do banco e o meu IP liberado, sem <code>0.0.0.0/0</code></li>
+<li>Conectei no Atlas pelo Compass (.zip), abri o <code>mongosh</code> e o meu banco <code>helpdesk</code> existe</li>
+<li>Sei o dicionário: banco, coleção, documento, campo, <code>_id</code>/<code>ObjectId</code>, e o que corresponde a cada um no PostgreSQL</li>
+<li>Importei os 80 chamados e os 8 técnicos, e o <code>countDocuments()</code> dá 80</li>
+<li>Escrevo <code>find</code> com filtro, projeção (sem <code>_id</code>), <code>sort</code> e <code>limit</code>, e os operadores <code>$eq</code>, <code>$ne</code>, <code>$gt</code>/<code>$gte</code>, <code>$lt</code>/<code>$lte</code>, <code>$in</code>, <code>$exists</code>, <code>$and</code>, <code>$or</code>, inclusive com caminho de ponto e dentro de listas</li>
+<li>Altero com <code>updateOne</code>/<code>updateMany</code> e <code>$set</code>, <code>$inc</code>, <code>$push</code>, <code>$unset</code>, e leio o <code>matchedCount</code>; apago com <code>deleteOne</code>/<code>deleteMany</code> sabendo o que o <code>{}</code> faz</li>
+<li>Sei explicar por que os andamentos estão embutidos, os técnicos referenciados com cópia do nome e o e-mail do usuário ficou de fora</li>
+<li>O índice único do <code>numero</code> e o validador <code>$jsonSchema</code> estão ligados, e eu sei o que eles <strong>não</strong> pegam (a FK)</li>
+<li>Faço o <code>aggregate</code> com <code>$match</code>, <code>$group</code>, <code>$sort</code> (e <code>$unwind</code>), e os números batem com o relatório do <a href="bd7.html">BD7</a></li>
+<li>O <code>.env</code> tem a <code>MONGODB_URI</code> e o <code>MONGODB_BANCO</code>, e nenhuma senha está no código, no README ou no Git</li>
+<li>O <code>etl_chamados.py</code> rodou e disse “Os dois bancos batem.”</li>
+<li>O <code>conferir_mongo.py</code> dá pelo menos 11 de 14 certos e o <code>pytest lista</code> passa</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Complete o dicionário com o equivalente no MongoDB: tabela, linha, coluna, <code>PRIMARY KEY</code>, <code>WHERE</code>, <code>ORDER BY … DESC</code>, <code>LIMIT</code>, <code>UPDATE … SET</code>, <code>DELETE</code> sem <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>.</li>
+<li>Um colega diz: “o MongoDB não tem esquema, então não precisa modelar nada”. O que está certo e o que está errado na frase? Use o <code>stauts</code> do Passo 5 e o validador.</li>
+<li>Por que, no documento do chamado, os andamentos estão embutidos e o cadastro dos técnicos está em outra coleção? Dê dois motivos para cada decisão.</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="4">
+<li>Escreva no papel, em <code>mongosh</code>, e depois o SQL equivalente: (a) os chamados da sala 204 de prioridade alta ou média, só o número e o status, do mais novo para o mais antigo; (b) quantos chamados de software existem; (c) o chamado 77 recebeu a categoria <code>projetor e som</code> e o primeiro andamento (invente o texto); (d) os chamados por sala, só as salas com menos de 10.</li>
+<li>Encontre os quatro erros e reescreva: <code>db.Chamados.find(nivel_prioridade = "alta", {numero: 1}).sort(numero: -1)</code>.</li>
+<li>Este pipeline deveria dar os chamados abertos por categoria, mas volta vazio: <code>[ { $group: { _id: "$categoria", total: { $sum: 1 } } }, { $match: { status: "aberto" } } ]</code>. Explique por quê e corrija de dois jeitos.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>A estação de Eletro (<a href="el10.html">EL10</a>) manda uma leitura a cada 5 segundos, com <code>t_s</code>, <code>temp_c</code>, <code>umid_pct</code>, <code>luz_pct</code>, <code>ventilador</code> e <code>alerta</code>. Um colega propõe guardar uma sessão inteira como <strong>um documento</strong>, com todas as leituras numa lista. Quantas leituras uma sessão de 8 horas teria? Use o limite de 16 MB do documento e o Fundamento do Passo 4 para avaliar a proposta, e proponha outro desenho. (O <a href="bd11.html">BD11</a> faz isso de verdade.)</li>
+<li>“Vamos passar o help desk inteiro para o MongoDB e desligar o Postgres: é mais moderno.” Concorde ou discorde, usando pelo menos três coisas que o Postgres garante e o MongoDB, do jeito que o capítulo deixou, não garante (pense no <a href="bd4.html">BD4</a>, no <a href="bd5.html">BD5</a>, no <a href="bd8.html">BD8</a> e no <a href="bd9.html">BD9</a>), e uma coisa em que o MongoDB é melhor.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — O documento no papel (no caderno).</strong> (a) Escreva, à mão, o documento do MongoDB deste chamado, com os nomes de campo do capítulo (e as FKs com sufixo): a professora Denise Lopes (usuária 2, setor Professores) abriu, em 21/12/2026 às 13h20, o chamado 83, “Impressora da biblioteca imprimindo borrado”, na Biblioteca, prioridade média, categoria impressora; o equipamento é o <code>PAT-0510</code> (impressora); a Carla (T-020) e o Bruno (T-014) atenderam no mesmo dia; houve dois andamentos (13h50, “Cartucho de toner trocado”, e 15h10, “Rolo de fusão limpo; impressão normal”), e o chamado fechou às 15h10. Nos detalhes técnicos, o componente (<code>toner</code>) e o sintoma. Quais campos o seu documento <strong>não</strong> tem, e por quê? (b) A cantina da escola (a do <a href="bd8.html">BD8</a>) vai para um banco de documentos. Para cada coisa, decida <strong>embutir</strong> ou <strong>referenciar</strong>, e dê o motivo com as perguntas do Fundamento do Passo 4: o aluno (nome, turma, alergias), o pedido (data, total), os itens do pedido (produto, quantidade, preço na hora da compra), o cardápio (produto, preço de hoje). Por que o preço aparece duas vezes, e as duas estão certas? (c) Traduza para o MongoDB: <code>SELECT numero, sala FROM chamado WHERE status &lt;&gt; 'fechado' AND sala IN ('204', '105') ORDER BY numero;</code> e <code>SELECT nivel_prioridade, count(*) FROM chamado WHERE status = 'aberto' GROUP BY nivel_prioridade;</code>.</p>
+<p><strong>Tarefa 2 — O catálogo de peças (no Compass, ou no Mongo Playground pelo celular).</strong> É a atividade da professora com o catálogo de uma fábrica, que já foi o exemplo dos slides. As cinco peças são estas, e cada tipo tem os seus campos:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col"><code>codigo</code></th>
+<th scope="col"><code>tipo</code></th>
+<th scope="col">Campos próprios</th>
+<th scope="col"><code>estoque</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-10</td>
+<td>parafuso</td>
+<td><code>rosca: "M8"</code>, <code>mm: 40</code></td>
+<td>500</td>
+</tr>
+<tr>
+<td>P-11</td>
+<td>parafuso</td>
+<td><code>rosca: "M10"</code>, <code>mm: 60</code></td>
+<td>15</td>
+</tr>
+<tr>
+<td>M-01</td>
+<td>motor</td>
+<td><code>kw: 5</code>, <code>volts: 220</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>M-02</td>
+<td>motor</td>
+<td><code>kw: 10</code>, <code>volts: 380</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td>T-01</td>
+<td>tinta</td>
+<td><code>cor: "azul"</code>, <code>litros: 3.6</code></td>
+<td>40</td>
+</tr>
+</tbody>
+</table></div>
+<p>Na coleção <code>pecas</code> do seu banco (ou no Playground, colando os documentos), grave a P-10 com <code>insertOne</code> e as outras quatro com <strong>um</strong> <code>insertMany</code>. Depois, anote o comando e o resultado de cada passo: (1) as peças com estoque de <strong>40 ou mais</strong>, só código e tipo, do maior estoque para o menor; (2) a P-11 recebeu 100 unidades (<code>$inc</code>); (3) quantos parafusos existem; (4) o estoque total por tipo (<code>aggregate</code> com <code>$group</code> e <code>$sum: "$estoque"</code>); (5) a M-02 saiu de linha: apague só ela. Quem fizer no computador passa as respostas para o <code>casa_mongo.py</code> e roda <code>python conferir_mongo.py --respostas casa_mongo.py --esperado esperado_casa.json</code> (o conferidor parte das cinco peças em cada exercício: no 4, ele não vê as 100 unidades do 2). Mande no canal da turma os prints, ou o resumo do conferidor.</p>
+<p><strong>Na correção, esteja pronto para:</strong> explicar por que, no passo (1), o <code>$gt</code> em vez do <code>$gte</code> muda o resultado; dizer quanto dá o parafuso no passo (4) se o (2) já tiver rodado, e por quê; e justificar, no papel, por que os andamentos do chamado 83 estão embutidos e o cadastro da Carla não.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Documento</td>
+<td>O chamado 83 com os campos e tipos certos (datas como data, número como número), listas para técnicos, equipamentos e andamentos, FKs com sufixo, e a explicação do que ficou de fora</td>
+</tr>
+<tr>
+<td>Embutir ou referenciar</td>
+<td>As quatro decisões da cantina com o motivo, e a explicação dos dois preços (o do pedido é histórico; o do cardápio muda)</td>
+</tr>
+<tr>
+<td>Comandos</td>
+<td>Os cinco passos da Tarefa 2 e as duas traduções da Tarefa 1(c) com filtro entre chaves, operadores com <code>$</code>, <code>$set</code>/<code>$inc</code> nas mudanças e a ordem pedida</td>
+</tr>
+<tr>
+<td>Teste</td>
+<td>Mostrou o resultado real de cada passo (prints ou conferidor) e explicou o 515 × 615</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-bd10-1"><strong>Questão SAEP BD10.1 — Muito fácil.</strong> A equipe do help desk passou os chamados do PostgreSQL para o MongoDB. No banco novo, cada chamado ficou guardado como um <strong>documento</strong> dentro da <strong>coleção</strong> <code>chamados</code>, e cada documento tem os campos <code>numero</code>, <code>sala</code>, <code>status</code> e outros. No modelo relacional que a equipe usava antes, o que corresponde a uma <strong>coleção</strong> do MongoDB?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Uma tabela.</li>
+<li><strong>B)</strong> Uma linha da tabela.</li>
+<li><strong>C)</strong> Uma coluna da tabela.</li>
+<li><strong>D)</strong> Uma chave estrangeira.</li>
+</ul>
+<p class="questao" id="questao-saep-bd10-2"><strong>Questão SAEP BD10.2 — Média.</strong> No MongoDB do help desk, a coordenação pediu, para a reunião, o <strong>número e a sala</strong> dos chamados que estão <strong>abertos e</strong> têm <strong>prioridade alta</strong>, sem o <code>_id</code>, do maior número para o menor. Os documentos da coleção <code>chamados</code> têm, entre outros, os campos <code>numero</code>, <code>sala</code>, <code>status</code> e <code>nivel_prioridade</code>. Qual comando atende ao pedido?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> <code>db.chamados.find({ status: "aberto" }, { nivel_prioridade: "alta" }).sort({ numero: -1 })</code></li>
+<li><strong>B)</strong> <code>db.chamados.find(status == "aberto" &amp;&amp; nivel_prioridade == "alta", { numero: 1, sala: 1, _id: 0 }).sort({ numero: -1 })</code></li>
+<li><strong>C)</strong> <code>db.chamados.find({ $or: [ { status: "aberto" }, { nivel_prioridade: "alta" } ] }, { numero: 1, sala: 1, _id: 0 }).sort({ numero: -1 })</code></li>
+<li><strong>D)</strong> <code>db.chamados.find({ status: "aberto", nivel_prioridade: "alta" }, { numero: 1, sala: 1, _id: 0 }).sort({ numero: -1 })</code></li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Documentação do MongoDB</strong> (<a href="https://mongodb.com/docs" rel="noopener">mongodb.com/docs</a>, em inglês; lida em 22/12/2026): no manual do servidor, <em>MongoDB CRUD Operations</em> (inserir, consultar, alterar e apagar, com exemplos em <code>mongosh</code> e em Python lado a lado), <em>Query and Projection Operators</em> (os operadores com <code>$</code>), <em>Update Operators</em> (<code>$set</code>, <code>$inc</code>, <code>$push</code>, <code>$unset</code>), <em>Aggregation Pipeline</em> (com a página <em>SQL to Aggregation Mapping Chart</em>, um dicionário SQL → MongoDB pronto), <em>Schema Validation</em> (o <code>$jsonSchema</code>) e <em>Data Modeling</em> (embutir ou referenciar, com os padrões de modelo). No Atlas: <em>Deploy a Free Cluster</em>, <em>Configure IP Access List Entries</em> e <em>Troubleshoot Connection Issues</em> (com a lista dos caracteres que precisam ser codificados na senha). No Compass: <em>Download and Install Compass</em>, <em>Embedded MongoDB Shell</em> e <em>Import and Export Data</em>.</li>
+<li><strong>PyMongo</strong> (<a href="https://pymongo.readthedocs.io" rel="noopener">pymongo.readthedocs.io</a> e o <em>PyMongo Driver</em> na documentação do MongoDB): o tutorial de <code>find</code>, <code>insert_many</code>, <code>update_one</code> e <code>aggregate</code> em Python. O <code>mongomock</code> (<a href="https://github.com/mongomock/mongomock" rel="noopener">github.com/mongomock/mongomock</a>) explica o que o MongoDB de mentira imita e o que não imita.</li>
+<li><strong>SENAI, <em>Tecnólogo: Banco de Dados</em>.</strong> A parte que apresenta os bancos não relacionais (NoSQL) e compara com o modelo relacional.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> lembre da estação de Eletro (<a href="el9.html">EL9</a> e <a href="el10.html">EL10</a>). Ela manda uma leitura a cada poucos segundos: temperatura, umidade, luz, se o ventilador ligou, se houve alerta. Uma sessão de uma manhã tem milhares de leituras, e cada leitura é pequena e tem sempre os mesmos campos. Isso é um documento? Uma linha de tabela? As duas coisas? E se a pergunta for “qual foi a temperatura média por hora na semana passada”, qual banco responde melhor? Anote um palpite, pensando na Fixação 7 e no Fundamento do Passo 4. No capítulo <a href="bd11.html">BD11</a>, a mesma leitura vai para os dois bancos, pelo mesmo tipo de ETL que você escreveu hoje, e você compara.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Documento e coleção</span></div>
+<p>O SAEP pergunta pela correspondência entre o modelo relacional e o de documentos, e pela consulta no MongoDB. Na prova, aparece a coleção comparada com uma tabela, ou um <code>find()</code> que precisa filtrar, escolher os campos e ordenar, cada coisa no seu lugar. Treine na Preparação para o SAEP, no fim do livro, onde há questões que cruzam este capítulo com o JSON que a estação manda pelo Wi-Fi.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="bd9.html"><span>Anterior</span><b>BD9</b> Triggers, PL/pgSQL e backup</a><a class="prox" href="bd11.html"><span>Próximo</span><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Banco, coleção, documento: conectar e gravar o primeiro</a></li><li class="n3"><a href="#passo-2">2. Os 80 chamados e o find: filtro, projeção, ordem e limite</a></li><li class="n3"><a href="#passo-3">3. Inserir, alterar, apagar: insertMany, updateOne com $set, $push e $inc, deleteMany</a></li><li class="n3"><a href="#passo-4">4. Modelar por documento: embutir ou referenciar?</a></li><li class="n3"><a href="#passo-5">5. A liberdade sem esquema e a rede de proteção: índice único e $jsonSchema</a></li><li class="n3"><a href="#passo-6">6. Agregação: o GROUP BY do MongoDB, lado a lado com o BD7</a></li><li class="n3"><a href="#passo-7">7. O Python leva os chamados: pymongo e o primeiro ETL</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html" aria-current="page"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

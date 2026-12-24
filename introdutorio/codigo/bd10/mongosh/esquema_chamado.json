@@ -1,0 +1,16 @@
+{
+  "bsonType": "object",
+  "required": ["numero", "descricao", "sala", "status", "nivel_prioridade", "data_abertura"],
+  "properties": {
+    "numero": { "bsonType": "int", "minimum": 1 },
+    "descricao": { "bsonType": "string", "minLength": 3 },
+    "sala": { "bsonType": "string" },
+    "status": { "enum": ["aberto", "em atendimento", "fechado"] },
+    "nivel_prioridade": { "enum": ["alta", "média", "baixa"] },
+    "data_abertura": { "bsonType": "date" },
+    "data_fechamento": { "bsonType": "date" },
+    "tecnicos": { "bsonType": "array", "items": { "bsonType": "object", "required": ["matricula_tecnico"],
+                  "properties": { "matricula_tecnico": { "bsonType": "string", "pattern": "^T-[0-9]{3}$" } } } },
+    "andamentos": { "bsonType": "array" }
+  }
+}

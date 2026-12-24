@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EL9 Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON | Introdutório</title>
+<meta name="description" content="EL9, Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">EL9</p>
+<h1>Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</h1>
+<dl><div><dt>Tempo</dt><dd>9 aulas</dd></div><div><dt>Semanas</dt><dd>26 a 29</dd></div><div><dt>Habilidades</dt><dd>H71</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A estação fala JSON pela serial</a></li><li class="n3"><a href="#passo-2">2. Como os bits passam pelo fio</a></li><li class="n3"><a href="#passo-3">3. Da serial para o CSV, em Python</a></li><li class="n3"><a href="#passo-4">4. Meios guiados: cobre e luz</a></li><li class="n3"><a href="#passo-5">5. Meio não guiado: a onda de 2,4 GHz</a></li><li class="n3"><a href="#passo-6">6. Rede e HTTP: a estação vira cliente</a></li><li class="n3"><a href="#passo-7">7. O Python fala HTTP também</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capEL09">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>A <strong>estação falando com o mundo</strong>. O ESP32 manda cada leitura de temperatura, umidade e luz como uma linha <strong>JSON</strong> por dois caminhos: pelo <strong>cabo</strong> (a serial, até o computador) e pelo <strong>ar</strong> (Wi-Fi, numa requisição <strong>HTTP</strong> para um servidor na internet). No computador, um programa Python lê essas linhas, joga fora o que não presta e grava <code>leituras.csv</code>, o arquivo que o Banco de Dados vai importar.</p></div><div class="arquivos"><p><a class="botao" href="codigo/el9.zip" download>Baixar os arquivos do EL9</a></p><details><summary>Ver a lista (7 arquivos)</summary><ul><li><a href="codigo/el9/estacao_serial/estacao_serial.ino">estacao_serial/estacao_serial.ino</a></li><li><a href="codigo/el9/estacao_wifi/estacao_wifi.ino">estacao_wifi/estacao_wifi.ino</a></li><li><a href="codigo/el9/leituras.py">leituras.py</a></li><li><a href="codigo/el9/postar.py">postar.py</a></li><li><a href="codigo/el9/serial.txt">serial.txt</a></li><li><a href="codigo/el9/test_el9.py">test_el9.py</a></li><li><a href="codigo/el9/transmissao.py">transmissao.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No capítulo <a href="el8.html">EL8</a> a estação aprendeu a medir temperatura e umidade, e você conferiu as leituras no Monitor Serial. Só que um número na tela do simulador não ajuda ninguém: a professora quer ver o laboratório do celular, e o Banco de Dados quer um arquivo. Aqui você descobre <strong>como a informação viaja</strong>: por cobre, por luz dentro do vidro e por onda de rádio.</p>
+<p>A Parte I (Lógica) acabou. O JSON e o CSV vêm do capítulo <a href="lp10.html">LP10</a>, e as funções com pytest, dos capítulos <a href="lp11.html">LP11</a> e <a href="lp12.html">LP12</a>. Agora eles recebem dados de uma placa.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> A estação fala JSON pela serial</h3><p> Abra o projeto da estação no Cirkit. Ela tem o DHT22 (capítulo <a href="el8.html">EL8</a>) e o LDR com divisor de tensão (capítulos <a href="el6.html">EL6</a> e <a href="el7.html">EL7</a>). Confira duas ligações, porque daqui a pouco o Wi-Fi vai ser ligado:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Componente</th>
+<th scope="col">Pino</th>
+<th scope="col">Liga em</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DHT22</td>
+<td>dados (DATA)</td>
+<td>GPIO 4 do ESP32</td>
+</tr>
+<tr>
+<td>LDR (meio do divisor)</td>
+<td>saída</td>
+<td>GPIO 34 do ESP32 (ADC1)</td>
+</tr>
+</tbody>
+</table></div>
+<p>O LDR <strong>tem</strong> que estar no ADC1 (GPIO 32 a 39): com o Wi-Fi ligado, o ADC2 fica com o rádio e o <code>analogRead</code> nele não funciona. Carregue o <code>codigo/estacao_serial/estacao_serial.ino</code>. A novidade é a função que monta o JSON:</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">String</span><span class="w"> </span><span class="nf">leituraJson</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">temp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dht</span><span class="p">.</span><span class="n">readTemperature</span><span class="p">();</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">umid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dht</span><span class="p">.</span><span class="n">readHumidity</span><span class="p">();</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">luz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">analogRead</span><span class="p">(</span><span class="n">PINO_LDR</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4095</span><span class="p">;</span><span class="w">  </span><span class="c1">// 0 a 100 %</span>
+<span class="w">  </span><span class="n">numero</span><span class="o">++</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isnan</span><span class="p">(</span><span class="n">temp</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">isnan</span><span class="p">(</span><span class="n">umid</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">"{</span><span class="se">\"</span><span class="s">n</span><span class="se">\"</span><span class="s">:"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="n">numero</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">",</span><span class="se">\"</span><span class="s">erro</span><span class="se">\"</span><span class="s">:</span><span class="se">\"</span><span class="s">DHT22</span><span class="se">\"</span><span class="s">}"</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="n">json</span><span class="p">[</span><span class="mi">100</span><span class="p">];</span>
+<span class="w">  </span><span class="n">snprintf</span><span class="p">(</span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">json</span><span class="p">),</span>
+<span class="w">           </span><span class="s">"{</span><span class="se">\"</span><span class="s">n</span><span class="se">\"</span><span class="s">:%lu,</span><span class="se">\"</span><span class="s">temp_c</span><span class="se">\"</span><span class="s">:%.1f,</span><span class="se">\"</span><span class="s">umid_pct</span><span class="se">\"</span><span class="s">:%.1f,</span><span class="se">\"</span><span class="s">luz_pct</span><span class="se">\"</span><span class="s">:%d}"</span><span class="p">,</span>
+<span class="w">           </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">temp</span><span class="p">,</span><span class="w"> </span><span class="n">umid</span><span class="p">,</span><span class="w"> </span><span class="n">luz</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="n">json</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<p>O <code>snprintf</code> é o f-string do C++: <code>%lu</code> vira o contador, <code>%.1f</code> um número com uma casa, <code>%d</code> um inteiro. O <code>\"</code> é a aspa dupla dentro do texto, que o JSON exige. O <code>loop()</code> faz <code>Serial.println(leituraJson());</code> e espera 5 s. Rode e veja no Monitor Serial:</p>
+<div class="code plain"><pre tabindex="0">Estacao pronta
+{"n":1,"temp_c":24.6,"umid_pct":58.2,"luz_pct":61}
+{"n":2,"temp_c":24.7,"umid_pct":58.0,"luz_pct":62}
+</pre></div>
+<p>Mexa no DHT22 e no LDR do simulador e veja os números mudarem. No Python (capítulo <a href="lp10.html">LP10</a>), <code>json.dumps</code> faz o mesmo papel.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Como os bits passam pelo fio</h3><p> Cada caractere dessa linha atravessou um fio, um bit de cada vez.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">serial (UART)</span></div>
+<p>Na comunicação <strong>serial</strong>, os bits passam um atrás do outro por um fio só. A UART do ESP32 usa dois: <strong>TX</strong> (transmite) e <strong>RX</strong> (recebe), mais o <strong>GND</strong> comum. O TX de um lado vai no RX do outro: os fios são <strong>cruzados</strong>, como numa conversa, em que a boca de um fala para o ouvido do outro. Os dois lados combinam a velocidade, o <em><strong>baud rate</strong></em>: em 115200 baud, cada bit dura 1 ÷ 115200 s, cerca de 8,7 µs. No formato <strong>8N1</strong>, que é o padrão, cada caractere leva <strong>10 bits</strong>: 1 de início, 8 de dado e 1 de parada. No ESP32, nível 1 é <strong>3,3 V</strong>; no Uno, 5 V. Ligar o TX de 5 V do Uno direto no RX do ESP32 pode queimar o pino.</p>
+</div>
+<p>O computador não tem pino RX. Na DevKitC, o TX0 (GPIO 1) e o RX0 (GPIO 3) vão a um chip <strong>conversor USB-serial</strong>, que traduz a UART para <strong>USB</strong>, outra serial, com dois fios de dado (D+ e D−). Quando o Windows pede “driver CP210x” ou “CH340”, é desse chip que ele fala.</p>
+<figure id="figura-el9-1"><a aria-label="Ampliar a figura EL9.1" class="ampliar" href="figuras/figEL91.webp"><img alt="Em cima, a ligação: os pinos TX0 (GPIO 1), RX0 (GPIO 3) e GND do ESP32 vão ao chip conversor USB-serial com os fios de dado cruzados (TX no RX, RX no TX) e GND com GND; o cabo USB, com D+ e D−, leva ao computador com o Monitor Serial. Embaixo, a forma de onda do caractere abre chave (0x7B) a 115200 baud: linha parada em 3,3 V, bit de início em 0 V, os oito bits de dado do menos para o mais significativo (1, 1, 0, 1, 1, 1, 1, 0) e o bit de parada; cada bit dura 8,7 µs e o caractere inteiro, 87 µs.. O caminho do JSON até o Monitor Serial: TX vai no RX, e cada caractere viaja em 10 bits (8N1)." height="1091" loading="lazy" src="figuras/figEL91.webp" width="1800"/></a><figcaption><b>Figura EL9.1</b> O caminho do JSON até o Monitor Serial: TX vai no RX, e cada caractere viaja em 10 bits (8N1).</figcaption></figure>
+<p>Calcule quanto tempo uma linha leva. A linha do Passo 1 tem 50 caracteres, mais o <code>\r\n</code> que o <code>println</code> manda no fim: 52. Crie <code>transmissao.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="sd">"""Capítulo EL9: contas dos meios de transmissão."""</span>
+
+<span class="n">C</span> <span class="o">=</span> <span class="mi">300_000_000</span>  <span class="c1"># velocidade da luz no vácuo e no ar (m/s), arredondada</span>
+<span class="n">BITS_POR_CARACTERE</span> <span class="o">=</span> <span class="mi">10</span>  <span class="c1"># serial 8N1: 1 de início + 8 de dado + 1 de parada</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">comprimento_onda_m</span><span class="p">(</span><span class="n">frequencia_hz</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Comprimento de onda em metros: lambda = c / f."""</span>
+    <span class="k">return</span> <span class="n">C</span> <span class="o">/</span> <span class="n">frequencia_hz</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">tempo_serial_s</span><span class="p">(</span><span class="n">caracteres</span><span class="p">,</span> <span class="n">baud</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Tempo, em segundos, para mandar os caracteres numa serial 8N1."""</span>
+    <span class="k">return</span> <span class="n">caracteres</span> <span class="o">*</span> <span class="n">BITS_POR_CARACTERE</span> <span class="o">/</span> <span class="n">baud</span>
+</pre></div>
+<p>No fim do arquivo (completo em <code>codigo/</code>), um <code>for</code> imprime o comprimento de onda de três frequências e o tempo da linha em dois baud rates:</p>
+<div class="code plain"><pre tabindex="0">Rádio FM          300.0 cm
+Wi-Fi 2,4 GHz      12.5 cm
+Wi-Fi 5 GHz         6.0 cm
+Linha de 52 caracteres a   9600 baud:  54.2 ms
+Linha de 52 caracteres a 115200 baud:   4.5 ms
+</pre></div>
+<p>A parte de cima da saída fica para o Passo 5. Se o seu Monitor Serial deixa escolher a velocidade, mude para 9600 sem mudar o <code>Serial.begin(115200)</code>: aparece lixo, porque os dois lados não combinaram a velocidade. Volte para 115200.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Da serial para o CSV, em Python</h3><p> No Cirkit, selecione o texto do Monitor Serial, copie e cole num arquivo <code>serial.txt</code> no VS Code. Vem de tudo: a mensagem “Estacao pronta”, uma leitura com erro do sensor e, quase sempre, uma linha cortada no fim, copiada no meio da transmissão:</p>
+<div class="code plain"><pre tabindex="0">Estacao pronta
+{"n":1,"temp_c":24.6,"umid_pct":58.2,"luz_pct":61}
+{"n":2,"temp_c":24.7,"umid_pct":58.0,"luz_pct":62}
+{"n":3,"erro":"DHT22"}
+{"n":4,"temp_c":24.9,"umid_pct":57.6,"luz_pct":60}
+{"n":5,"temp_c":25.1,"umid_
+</pre></div>
+<p>Crie <code>leituras.py</code> (completo em <code>codigo/</code>). A função que decide o que presta:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">CAMPOS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"n"</span><span class="p">,</span> <span class="s2">"temp_c"</span><span class="p">,</span> <span class="s2">"umid_pct"</span><span class="p">,</span> <span class="s2">"luz_pct"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">linha_para_leitura</span><span class="p">(</span><span class="n">linha</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve a leitura como dicionário, ou None se a linha não servir."""</span>
+    <span class="n">linha</span> <span class="o">=</span> <span class="n">linha</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">linha</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"{"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">dados</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">linha</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">json</span><span class="o">.</span><span class="n">JSONDecodeError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">campo</span> <span class="ow">in</span> <span class="n">CAMPOS</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">campo</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">dados</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">campo</span><span class="p">:</span> <span class="n">dados</span><span class="p">[</span><span class="n">campo</span><span class="p">]</span> <span class="k">for</span> <span class="n">campo</span> <span class="ow">in</span> <span class="n">CAMPOS</span><span class="p">}</span>
+</pre></div>
+<p>O <code>try</code>/<code>except</code> segura o erro do <code>json.loads</code> na linha cortada: em vez de parar o programa, ela é ignorada. As funções <code>ler_serial(caminho)</code> e <code>gravar_csv(leituras, caminho)</code> usam o <code>open</code> com <code>encoding="utf-8"</code> e o <code>csv.DictWriter</code> do capítulo <a href="lp10.html">LP10</a>. Rode:</p>
+<div class="code plain"><pre tabindex="0">$ python leituras.py
+3 leituras gravadas em leituras.csv
+$ cat leituras.csv
+n,temp_c,umid_pct,luz_pct
+1,24.6,58.2,61
+2,24.7,58.0,62
+4,24.9,57.6,60
+</pre></div>
+<p>Faltam o <code>n</code> 3 e o 5: o contador mostra a quem lê o CSV que uma leitura se perdeu. Quem recebe <strong>sempre confere</strong>, porque dado errado no banco é pior que dado nenhum. Rode os testes do <code>test_el9.py</code>: o <code>pytest</code> mostra <code>9 passed</code>.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Meios guiados: cobre e luz</h3><p> A serial e o USB são <strong>meios guiados</strong>: o sinal vai preso num caminho físico. Na rede do laboratório existem mais dois. Pegue um cabo de rede (patch cord) e leia o que está escrito na capa: algo como “UTP Cat 6, 4 pares, 24 AWG”.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">par trançado e fibra óptica</span></div>
+<p>Um fio comprido é uma <strong>antena</strong>: o motor e o cabo de energia ao lado induzem tensão nele (o eletromagnetismo do capítulo <a href="el3.html">EL3</a>). No <strong>par trançado</strong>, cada sinal vai em <strong>dois fios enrolados</strong>, um com o sinal e outro com o sinal invertido. O ruído entra quase igual nos dois, e quem recebe olha só a <strong>diferença</strong>: o ruído se cancela. Mesmo assim o sinal enfraquece no caminho, e o cabo de rede Ethernet vai até <strong>100 m</strong>. A <strong>fibra óptica</strong> não leva elétron, leva <strong>luz</strong> num fio de vidro da espessura de um cabelo. A luz vai presa por <strong>reflexão total</strong>: bate na parede entre o núcleo e a casca (de índice de refração menor) num ângulo tão raso que volta inteira para dentro. Motor nenhum interfere, e o sinal vai quilômetros. No vidro, a luz anda a cerca de <strong>200.000 km/s</strong>.</p>
+</div>
+<p>Teste a reflexão total no escuro: lanterna do celular atrás de uma garrafa PET com água, furada embaixo. A luz segue o filete de água que cai, como numa fibra.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Meio não guiado: a onda de 2,4 GHz</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">onda eletromagnética</span></div>
+<p>O Wi-Fi não tem fio: o sinal vai numa <strong>onda eletromagnética</strong>, que anda no ar a 300.000 km/s. A <strong>frequência</strong> (f) diz quantas vezes por segundo a onda se repete, e o <strong>comprimento de onda</strong> (λ, lambda) é a distância entre dois picos: <strong>λ = c ÷ f</strong>. Em 2,4 GHz (2,4 bilhões de vezes por segundo), λ = 12,5 cm; em 5 GHz, 6 cm. Quanto maior a frequência, mais a onda perde atravessando parede e laje, mas mais dados ela carrega. Água absorve bem 2,4 GHz (a do micro-ondas), e metal reflete. A força do sinal que chega aparece como <strong>RSSI</strong>, em dBm: −50 é ótimo, −70 é aceitável, −85 é quase nada.</p>
+</div>
+<p>Os 12,5 cm e os 6 cm da saída do <code>transmissao.py</code> são essas contas. Por isso a antena do ESP32 é uma trilha em zigue-zague de poucos centímetros na ponta da placa.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Rede e HTTP: a estação vira cliente</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">IP, porta, cliente e servidor</span></div>
+<p>Na rede, cada aparelho tem um endereço <strong>IP</strong>, como <code>192.168.0.15</code>. Os que começam com <code>192.168.</code>, <code>10.</code> ou <code>172.16.</code> a <code>172.31.</code> são <strong>privados</strong>: só valem dentro da rede local, e quem está fora não chega neles. Cada programa num aparelho atende numa <strong>porta</strong>: a 80 é a do HTTP, a 443 a do HTTPS. O <strong>cliente</strong> pede, o <strong>servidor</strong> responde. No <strong>HTTP</strong>, o pedido mais comum é o <strong>GET</strong> (“me mande”), que o navegador faz quando você abre um site. O <strong>POST</strong> (“receba isto”) leva dados no corpo do pedido. A resposta vem com um <strong>código</strong>: 200 é “deu certo”, 404 é “não achei”, 500 é “erro no servidor”.</p>
+</div>
+<p>Abra no navegador <code>http://httpbin.org/get</code>. Você fez um GET, e o servidor devolveu um JSON com o seu IP <strong>público</strong>: não o <code>192.168…</code> do computador, mas o da saída da escola para a internet.</p>
+<p>Agora, a estação. O Cirkit simula uma rede Wi-Fi chamada <strong><code>CirkitWifi</code></strong>, aberta, sem senha, e leva o tráfego do ESP32 simulado para a internet pelos servidores dele (veja a <a href="el9.html#figura-el9-2">Figura EL9.2</a>). Por isso o ESP32 <strong>não enxerga o seu computador</strong>: ele está na nuvem do Cirkit, e o seu <code>192.168…</code> é privado. O caminho que funciona é mandar para um servidor público de teste, o <code>httpbin.org</code>, que devolve o que recebeu. Carregue o <code>codigo/estacao_wifi/estacao_wifi.ino</code>. O que muda em relação ao Passo 1:</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;WiFi.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;HTTPClient.h&gt;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">REDE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"CirkitWifi"</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">SENHA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">URL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"http://httpbin.org/post"</span><span class="p">;</span><span class="w">  </span><span class="c1">// serviço público de teste</span>
+<span class="c1">// setup(): WiFi.begin(REDE, SENHA) e espera o WL_CONNECTED</span>
+<span class="c1">// loop(), depois do Serial.println(json):</span>
+<span class="w">  </span><span class="n">HTTPClient</span><span class="w"> </span><span class="n">http</span><span class="p">;</span>
+<span class="w">  </span><span class="n">http</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">URL</span><span class="p">);</span>
+<span class="w">  </span><span class="n">http</span><span class="p">.</span><span class="n">addHeader</span><span class="p">(</span><span class="s">"Content-Type"</span><span class="p">,</span><span class="w"> </span><span class="s">"application/json"</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">codigo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">http</span><span class="p">.</span><span class="n">POST</span><span class="p">(</span><span class="n">json</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"HTTP "</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">codigo</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">codigo</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">http</span><span class="p">.</span><span class="n">getString</span><span class="p">());</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="n">http</span><span class="p">.</span><span class="n">end</span><span class="p">();</span>
+</pre></div>
+<p>Rode. O Monitor Serial mostra algo assim (o IP e o RSSI são os que o simulador der):</p>
+<div class="code plain"><pre tabindex="0">Conectando....
+Conectado. IP da placa: 10.13.37.2
+Sinal (RSSI): -55 dBm
+{"n":1,"temp_c":24.6,"umid_pct":58.2,"luz_pct":61}
+HTTP 200
+{ ... "json": {"luz_pct": 61, "n": 1, "temp_c": 24.6, "umid_pct": 58.2}, ... }
+</pre></div>
+<p>O 200 e o campo <code>"json"</code> provam que a leitura atravessou o ar e a internet, e voltou. O <code>Content-Type</code> avisa ao servidor que o corpo é JSON.</p>
+<figure id="figura-el9-2"><a aria-label="Ampliar a figura EL9.2" class="ampliar" href="figuras/figEL92.webp"><img alt="Em cima, o caminho pelo ar: o ESP32 manda uma onda de 2,4 GHz (λ = 12,5 cm) ao ponto de acesso CirkitWifi, que passa pelo gateway do Cirkit na nuvem e pela internet (fibra) até o httpbin.org, porta 80; o POST vai e volta HTTP 200 com o JSON. Embaixo, o caminho pelo cabo: TX/RX até o conversor, USB até o computador, Monitor Serial, serial.txt, leituras.py, leituras.csv. Um X vermelho entre a nuvem e o computador da escola (IP privado 192.168.0.15): a nuvem não enxerga IP privado.. Dois caminhos para a mesma leitura. Pelo ar, ela chega a um servidor na internet; pelo cabo, ela chega ao seu computador e vira CSV." height="816" loading="lazy" src="figuras/figEL92.webp" width="1800"/></a><figcaption><b>Figura EL9.2</b> Dois caminhos para a mesma leitura. Pelo ar, ela chega a um servidor na internet; pelo cabo, ela chega ao seu computador e vira CSV.</figcaption></figure>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">servidor público não é seu</span></div>
+<p>O <code>httpbin.org</code> é gratuito e usado pelo mundo todo. Mande uma leitura a cada 10 s, não a cada 10 ms, e nunca mande dado pessoal, senha ou token: quem cuida do servidor vê tudo. Na estação de verdade, o servidor é da escola, e a senha do Wi-Fi fica fora do código, como o <code>.env</code> em Lógica.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O Python fala HTTP também</h3><p> O computador faz o mesmo POST, só com a biblioteca padrão. Crie <code>postar.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="sd">"""Capítulo EL9: o computador faz o mesmo POST que o ESP32."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">urllib.request</span>
+
+<span class="n">URL</span> <span class="o">=</span> <span class="s2">"http://httpbin.org/post"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">postar_json</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">dados</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Manda os dados como JSON num POST e devolve (status, resposta)."""</span>
+    <span class="n">corpo</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">dados</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="n">pedido</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">Request</span><span class="p">(</span>
+        <span class="n">url</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">corpo</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"POST"</span><span class="p">,</span>
+        <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">"Content-Type"</span><span class="p">:</span> <span class="s2">"application/json"</span><span class="p">},</span>
+    <span class="p">)</span>
+    <span class="k">with</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">pedido</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span> <span class="k">as</span> <span class="n">resposta</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">resposta</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">resposta</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span>
+</pre></div>
+<p>No fim do arquivo, o <code>if __name__ == "__main__":</code> posta a leitura <code>{"n": 1, "temp_c": 24.6, ...}</code> e mostra o resultado:</p>
+<div class="code plain"><pre tabindex="0">Status: 200
+O servidor recebeu: {'n': 1, 'temp_c': 24.6, 'umid_pct': 58.2, 'luz_pct': 61}
+</pre></div>
+<p>O <code>json.dumps</code> faz do dicionário um texto, e o <code>encode</code>, bytes: é isso que viaja. Se a rede da escola bloquear o <code>httpbin.org</code>, o <code>test_el9.py</code> tem um servidor local de teste (<code>http.server</code>) que responde igual.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">combine o formato antes</span></div>
+<p>Quem manda e quem recebe precisam concordar com os nomes dos campos, as unidades e o que é um erro. Escreva no README uma tabela: <code>temp_c</code> (°C, uma casa decimal), <code>umid_pct</code> (umidade relativa, %), <code>luz_pct</code> (0 a 100), <code>n</code> (contador; buraco no <code>n</code> = leitura perdida). Se alguém trocar <code>temp_c</code> por <code>temperatura</code>, o <code>leituras.py</code> descarta tudo em silêncio.</p>
+</div>
+<p>Faça commit e push do <code>leituras.py</code>, do <code>test_el9.py</code>, dos dois <code>.ino</code> e do README com a tabela do formato.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O Monitor Serial mostra caracteres estranhos</td>
+<td>O baud rate do Monitor é diferente do <code>Serial.begin</code></td>
+<td>Os dois em 115200</td>
+</tr>
+<tr>
+<td>Nada chega por um conversor USB-serial avulso</td>
+<td>TX ligado no TX e RX no RX</td>
+<td>Cruze: TX de um no RX do outro, e GND com GND</td>
+</tr>
+<tr>
+<td>Fica em <code>Conectando.......</code> para sempre</td>
+<td>Nome da rede errado (<code>Cirkitwifi</code>, <code>CirkitWiFi</code>) ou senha diferente de <code>""</code></td>
+<td><code>WiFi.begin("CirkitWifi", "")</code>, com maiúsculas exatas</td>
+</tr>
+<tr>
+<td>A luz fica sempre em 0 depois que o Wi-Fi liga</td>
+<td>O LDR está num pino de ADC2 (GPIO 25, 26 ou 27)</td>
+<td>Use ADC1: GPIO 32 a 39</td>
+</tr>
+<tr>
+<td><code>HTTP -1</code> no Monitor</td>
+<td>O ESP32 não conseguiu falar com o servidor (endereço errado, sem rede, serviço fora)</td>
+<td>Abra a mesma URL no navegador; confira a rede e tente de novo</td>
+</tr>
+<tr>
+<td><code>json.decoder.JSONDecodeError</code> no Python</td>
+<td>A última linha do <code>serial.txt</code> está cortada</td>
+<td>O <code>try</code>/<code>except</code> do <code>linha_para_leitura</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “código Arduino para ESP32 que manda temperatura do DHT22 por HTTP POST em JSON”. Confira na resposta: ela usa a biblioteca ArduinoJson? O <code>snprintf</code> resolve sem ela. Ela mandou para um IP como <code>192.168.1.100</code>? No Cirkit isso não chega, e você sabe explicar por quê. Depois pergunte: “por que o cabo de rede é trançado?”. Se a resposta falar só em “organização dos fios”, está errada: peça para ela explicar o cancelamento do ruído.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Com um app de análise de Wi-Fi (procure “WiFi Analyzer”), anote o RSSI da rede da escola perto do roteador, na porta do laboratório e atrás de uma parede, e veja se a rede é de 2,4 GHz ou de 5 GHz. No navegador, abra <code>http://httpbin.org/get</code> e compare o IP que aparece no 4G e no Wi-Fi da escola.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transmissor / receptor</td>
+<td>Transmitter (TX) / receiver (RX)</td>
+</tr>
+<tr>
+<td>Taxa de transmissão</td>
+<td>Baud rate</td>
+</tr>
+<tr>
+<td>Meio guiado / não guiado</td>
+<td>Wired / wireless medium</td>
+</tr>
+<tr>
+<td>Par trançado</td>
+<td>Twisted pair</td>
+</tr>
+<tr>
+<td>Fibra óptica</td>
+<td>Optical fiber</td>
+</tr>
+<tr>
+<td>Reflexão total</td>
+<td>Total internal reflection</td>
+</tr>
+<tr>
+<td>Comprimento de onda</td>
+<td>Wavelength</td>
+</tr>
+<tr>
+<td>Intensidade do sinal</td>
+<td>Received signal strength (RSSI)</td>
+</tr>
+<tr>
+<td>Cliente / servidor</td>
+<td>Client / server</td>
+</tr>
+<tr>
+<td>Requisição / resposta</td>
+<td>Request / response</td>
+</tr>
+<tr>
+<td>Cabeçalho</td>
+<td>Header</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Mude o <code>leituras.py</code> para também descartar leituras fora da faixa do DHT22 (temperatura de −40 a 80 °C, umidade de 0 a 100 %) e mostrar no fim quantas linhas foram descartadas. Escreva um teste para cada faixa.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem, com o computador, o Cirkit Designer e o kit da bancada. Cada exercício diz como conferir sozinho: a saída que o programa deve mostrar, o teste que o <code>pytest</code> deve passar ou o que o Monitor Serial deve dar. Anote em <code>estacao/eletro/lista-el9.md</code>, uma seção por exercício. Os programas Python, os arquivos de texto e os sketches novos (cada um na subpasta com o nome dele, como <code>ip_publico/ip_publico.ino</code>) ficam na mesma pasta, ao lado do seu <code>leituras.py</code> e do <code>postar.py</code>, que vários exercícios importam. No fim da aula: commit, push e a rotina de saída do capítulo <a href="lp3.html">LP3</a>. O único servidor de fora é o <code>httpbin.org</code>, de teste: mande só leituras da estação, nunca nome, e-mail, senha ou localização de alguém.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>O fecha chave no fio.</strong> A <a href="el9.html#figura-el9-1">Figura EL9.1</a> mostra o abre chave na serial. Faça o mesmo com o <strong>fecha chave</strong>, o último caractere de toda linha JSON. No <code>&gt;&gt;&gt;</code>, ache o código dele com <code>ord("}")</code>, escreva os 8 bits com <code>format(..., "08b")</code> e inverta a ordem com <code>[::-1]</code>, porque a UART manda primeiro o bit menos significativo. Monte o caractere inteiro, com o bit de início e o de parada, e calcule quanto ele dura a 115200 baud. <em>Confira:</em> <code>0x7d</code>, <code>01111101</code>, na linha <code>0 10111110 1</code> e cerca de <code>87</code> µs. Desenhe a forma de onda no caderno, como na figura.</li>
+<li><strong>O espaço também viaja.</strong> Crie <code>tamanho_json.py</code>: monte a leitura <code>{"n": 1, "temp_c": 24.6, "umid_pct": 58.2, "luz_pct": 61}</code> como texto de dois jeitos, com <code>json.dumps(leitura)</code> e com <code>json.dumps(leitura, separators=(",", ":"))</code>, some os 2 caracteres do fim de linha e calcule, com a conta do <code>transmissao.py</code>, o tempo de cada um a 9600 e a 115200 baud. <em>Confira:</em> o padrão tem <code>59</code> caracteres (<code>61.5</code> ms a 9600) e o compacto <code>52</code> (<code>54.2</code> ms), o mesmo tamanho da linha que o <code>snprintf</code> do ESP32 monta. Quanto por cento a mais o padrão gasta?</li>
+<li><strong>Privado ou público?</strong> Crie <code>ip_privado.py</code> com a função <code>privado(ip)</code>, que separa o endereço com <code>split(".")</code> e devolve <code>True</code> para os começos privados do Fundamento do Passo 6: <code>10.</code>, <code>192.168.</code> e de <code>172.16.</code> a <code>172.31.</code>. Teste com <code>192.168.0.15</code>, <code>10.13.37.2</code>, <code>172.20.1.5</code>, <code>172.32.0.1</code>, <code>8.8.8.8</code> e <code>200.160.2.3</code>. <em>Confira:</em> os três primeiros são privados, e os três últimos, públicos; o <code>172.32.0.1</code> é a pegadinha, porque passou do 31. Confira cada resposta com a biblioteca do Python: <code>ipaddress.ip_address("172.32.0.1").is_private</code> deve dizer o mesmo que a sua função.</li>
+<li><strong>O que quer dizer −70 dBm?</strong> O dBm é uma escala de dez em dez: a potência em miliwatts é <code>10 ** (rssi / 10)</code>. Crie <code>dbm.py</code>, que mostra a potência de −50, −70 e −85 dBm em notação científica (<code>:.1e</code>) e quantas vezes −50 dBm é mais forte que −70. <em>Confira:</em> <code>1.0e-05</code>, <code>1.0e-07</code> e <code>3.2e-09</code> mW, e <code>100</code> vezes. A cada 10 dB a menos, o sinal fica 10 vezes mais fraco: quantas vezes mais fraco é o “quase nada” de −85 dBm que o “ótimo” de −50?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li>
+<p><strong>A placa reiniciou?</strong> Quando a fonte fraqueja (capítulo <a href="el4.html">EL4</a>), o ESP32 reinicia, e o contador <code>n</code> volta a 1. Copie para <code>serial_reinicio.txt</code>:</p>
+<div class="code plain"><pre tabindex="0">Estacao pronta
+{"n":1,"temp_c":24.6,"umid_pct":58.2,"luz_pct":61}
+{"n":2,"temp_c":24.7,"umid_pct":58.0,"luz_pct":62}
+{"n":3,"temp_c":24.7,"umid_pct":57.9,"luz_pct":62}
+Estacao pronta
+{"n":1,"temp_c":24.8,"umid_pct":57.8,"luz_pct":60}
+{"n":2,"temp_c":24.8,"umid_pct":57.7,"luz_pct":61}
+</pre></div>
+<p>Crie <code>reinicio.py</code> com a função <code>reinicios(leituras)</code>, que conta as vezes em que o <code>n</code> de uma leitura <strong>não</strong> é maior que o da anterior, e use o <code>ler_serial</code> do seu <code>leituras.py</code>. Escreva <code>test_reinicio.py</code> com três testes, um deles com dois <code>n</code> iguais seguidos. <em>Confira:</em> <code>5 leituras, 1 reinício(s)</code> e <code>3 passed</code>. O CSV gravado pelo <code>leituras.py</code> tem dois <code>n</code> iguais a 1: o que isso atrapalha no Banco de Dados, que vai importar o arquivo?</p>
+</li>
+<li>
+<p><strong>Um campo a mais, um campo a menos.</strong> Faça uma cópia do <code>estacao_wifi.ino</code> (<code>estacao_rssi.ino</code>) que põe no JSON o campo <code>"rssi"</code>, com o <code>WiFi.RSSI()</code>, e rode no Cirkit. <em>Confira:</em> cada linha termina com algo como <code>"rssi":-55}</code>. Depois copie para <code>serial_rssi.txt</code> duas linhas no formato antigo (sem <code>rssi</code>) e três no novo, como num dia em que a placa foi atualizada no meio da manhã, e rode o <code>ler_serial</code>: as 5 viram leitura, e o CSV continua com 4 colunas, porque campo a mais é ignorado. Agora acrescente <code>"rssi"</code> ao <code>CAMPOS</code> e rode de novo: só as 3 novas passam. Escreva o que isso ensina sobre mudar o formato combinado na Comunicação técnica do Passo 7.</p>
+</li>
+<li>
+<p><strong>O cabo na mão.</strong> Pegue um patch cord da bancada e olhe as duas pontas, com o conector de lado, de forma que dê para ver as oito cores. Numa das bordas fica sempre o par <strong>marrom</strong> (branco-marrom e marrom). Na borda oposta, se estiver o par <strong>laranja</strong>, a ponta segue o padrão <strong>T568B</strong>; se estiver o par <strong>verde</strong>, o <strong>T568A</strong>. <em>Confira:</em> as duas pontas do cabo da bancada mostram o mesmo padrão, então o cabo é <strong>direto</strong>; se cada ponta seguir um padrão, ele é <strong>cruzado</strong> (<em>crossover</em>), como o TX no RX da serial. Anote as oito cores na ordem, das duas pontas, e escreva por que cada par tem uma cor lisa e uma listrada da mesma cor (Fundamento do Passo 4).</p>
+</li>
+<li>
+<p><strong>A senha fora do GitHub.</strong> Na estação de verdade, a rede tem senha. Na pasta do <code>estacao_wifi</code>, crie <code>segredos.h</code> com duas linhas, <code>#define WIFI_REDE "CirkitWifi"</code> e <code>#define WIFI_SENHA "Senha@Exemplo"</code>, e uma cópia igual, <code>segredos_exemplo.h</code>. O <code>Senha@Exemplo</code> é só um exemplo de onde a senha vai: a de verdade é a que a escola passar, e ela <strong>nunca</strong> aparece no código, no README nem no GitHub. Ponha <code>segredos.h</code> no <code>.gitignore</code>, como o <code>.env</code> do capítulo <a href="lp3.html">LP3</a>, e troque no sketch (<code>estacao_segredos.ino</code>) as linhas da rede por <code>#include "segredos.h"</code> e <code>const char* REDE = WIFI_REDE;</code> (o mesmo para a senha). <em>Confira:</em> <code>git status</code> mostra o <code>segredos_exemplo.h</code>, e não o <code>segredos.h</code>; <code>git check-ignore -v segredos.h</code> mostra a linha do <code>.gitignore</code> que o esconde. No Cirkit, a <code>CirkitWifi</code> não tem senha: se o editor não aceitar um segundo arquivo, cole lá as duas linhas no topo do sketch, com a senha <code>""</code>, e deixe o <code>#include</code> só no repositório.</p>
+</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li>
+<p><strong>Quantas chegaram?</strong> O Monitor Serial do <code>estacao_wifi.ino</code> mostra, depois de cada linha JSON, o resultado do POST. Copie para <code>log_http.txt</code>:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">{"n":1,"temp_c":24.6,"umid_pct":58.2,"luz_pct":61}
+HTTP 200
+{"n":2,"temp_c":24.7,"umid_pct":58.0,"luz_pct":62}
+HTTP 200
+{"n":3,"temp_c":24.7,"umid_pct":57.9,"luz_pct":62}
+HTTP -1
+{"n":4,"temp_c":24.8,"umid_pct":57.8,"luz_pct":60}
+HTTP 200
+{"n":5,"temp_c":24.8,"umid_pct":57.7,"luz_pct":61}
+HTTP -1
+{"n":6,"temp_c":24.9,"umid_pct":57.5,"luz_pct":61}
+Sem Wi-Fi: a leitura ficou so na serial
+{"n":7,"temp_c":24.9,"umid_pct":57.6,"luz_pct":60}
+HTTP 200
+{"n":8,"temp_c":25.0,"umid_pct":57.4,"luz_pct":59}
+HTTP 200
+</pre></div>
+<p>Crie <code>entrega.py</code> com a função <code>falhas(linhas)</code>, que devolve o total de leituras e a lista dos <code>n</code> cuja linha seguinte <strong>não</strong> é <code>HTTP 200</code>. Mostre quantas chegaram, a porcentagem e quais faltaram. <em>Confira:</em> <code>entregues: 5 de 8 (62.5 %)</code> e <code>sem entrega: [3, 5, 6]</code>. O <code>n</code> 6 nem tentou: qual a diferença, para quem conserta, entre um <code>HTTP -1</code> e um “Sem Wi-Fi”? E por que a serial, que não perdeu nenhuma, continua valendo?</p>
+</li>
+<li>
+<p><strong>A fila de reenvio.</strong> Em vez de perder a leitura quando o Wi-Fi cai, a estação pode guardá-la numa fila e mandar depois. Crie <code>fila.py</code> com a função <code>simular(eventos, tamanho)</code>, que recebe uma lista de pares <code>(n, wifi_ok)</code> e usa uma <code>deque(maxlen=tamanho)</code> (capítulo <a href="lp13.html">LP13</a>): sem Wi-Fi, a leitura entra na fila; com Wi-Fi, a fila inteira sai com <code>popleft()</code>, em ordem, e depois a leitura do momento. Guarde também os <code>n</code> que a fila cheia empurrou para fora (o mais antigo, <code>fila[0]</code>, logo antes do <code>append</code>). Simule as leituras 1 e 2 com Wi-Fi, de 3 a 9 sem, e 10 e 11 com, numa fila de 5. <em>Confira:</em> <code>enviados (9): [1, 2, 5, 6, 7, 8, 9, 10, 11]</code> e <code>perdidos: [3, 4]</code>. Com uma fila de 10, nada se perde. A memória do ESP32 é pequena: por que limitar a fila é melhor que deixá-la crescer sem fim?</p>
+</li>
+<li>
+<p><strong>Só o combinado sai da placa.</strong> Uma IA sugeriu acrescentar ao JSON o nome do responsável pela bancada, o e-mail dele e a localização da escola, “para o relatório ficar completo”, e mandar tudo ao <code>httpbin.org</code>. Crie <code>seguro.py</code> com a função <code>so_permitidos(leitura)</code>, que devolve uma <strong>cópia</strong> da leitura só com os campos de <code>CAMPOS</code> (<code>n</code>, <code>temp_c</code>, <code>umid_pct</code>, <code>luz_pct</code>), e <code>postar_seguro(url, leitura)</code>, que posta só essa cópia com o <code>postar_json</code>. Escreva <code>test_seguro.py</code> com três testes: os campos <code>"responsavel"</code>, <code>"email"</code> e <code>"local"</code> (com valores de mentira, como <code>"&lt;nome do aluno&gt;"</code>) somem; a leitura original não muda; e um campo que falta não é inventado. <em>Confira:</em> <code>3 passed</code>. Se a rede bloquear o <code>httpbin.org</code>, rode o <code>postar_seguro</code> contra o servidor local do <code>test_el9.py</code> e veja o eco sem os campos pessoais. Escreva, em duas linhas, por que a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018) e a Boa prática do Passo 6 dizem a mesma coisa.</p>
+</li>
+<li>
+<p><strong>Com que cara a estação chega na internet?</strong> Crie <code>ip_publico.ino</code>: no <code>setup()</code>, a placa conecta na <code>CirkitWifi</code>, mostra o IP privado (<code>WiFi.localIP()</code>), faz um <strong>GET</strong> em <code>http://httpbin.org/get</code> e mostra o valor do campo <code>"origin"</code> da resposta. Para achar o valor sem biblioteca de JSON, escreva a função <code>String campoOrigin(String resposta)</code> com <code>indexOf</code> e <code>substring</code>: ache a posição de <code>"origin"</code>, depois a aspa que abre o valor e a que fecha, e devolva o que está entre elas (ou <code>""</code> se não achar). <em>Confira:</em> o Monitor mostra <code>HTTP 200</code>, um IP privado (como o <code>10.13.37.2</code> do Passo 6) e um IP público diferente dele; abra <code>http://httpbin.org/get</code> no navegador da escola: o seu <code>origin</code> é outro, porque você sai por outro caminho (<a href="el9.html#figura-el9-2">Figura EL9.2</a>). Teste a sua <code>campoOrigin</code> em Python antes, com <code>find</code> no lugar de <code>indexOf</code> e uma resposta copiada do navegador.</p>
+</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>O seu próprio servidor.</strong> A documentação do módulo <code>http.server</code> do Python (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>, <em>http.server</em>) explica a classe <code>BaseHTTPRequestHandler</code>: para cada pedido <code>POST</code>, ela chama o método <code>do_POST</code>, que lê o corpo em <code>self.rfile</code> e responde com <code>send_response</code>, <code>end_headers</code> e <code>self.wfile</code>. Escreva um servidor que recebe o POST do seu <code>postar.py</code> e grava cada leitura numa linha do <code>leituras.csv</code>, ligado só em <code>127.0.0.1</code>. A página avisa que esse módulo não é para produção: diga por quê, com as suas palavras. Por que o ESP32 do Cirkit não consegue mandar para ele?</li>
+<li><strong>As redes em volta.</strong> A página <em>Wi-Fi API</em> da documentação do Arduino-ESP32 (<a href="https://docs.espressif.com" rel="noopener">docs.espressif.com</a>, <em>Arduino-ESP32</em>, API, <em>Wi-Fi</em>) mostra o <code>WiFi.scanNetworks()</code> e indica o exemplo <em>WiFiScan</em>. Faça a estação listar as redes que ela enxerga, com o RSSI de cada uma. No Cirkit, quantas aparecem? Numa placa de verdade, compare com o app de análise de Wi-Fi do No celular.</li>
+<li><strong>Todos os códigos HTTP.</strong> A página <em>Códigos de status de respostas HTTP</em> da MDN (<a href="https://developer.mozilla.org" rel="noopener">developer.mozilla.org</a>, em português) separa os códigos em cinco classes, de 1xx a 5xx. Troque a URL do <code>estacao_wifi.ino</code> por <code>http://httpbin.org/status/404</code>, depois por <code>/status/500</code> e <code>/status/418</code>, e anote o que o Monitor mostra. Escreva em Python a função <code>classe(codigo)</code>, que devolve o nome da classe de cada código pela MDN, e diga onde fica o <code>-1</code> do ESP32.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O ESP32 manda uma linha JSON por leitura, com <code>n</code>, <code>temp_c</code>, <code>umid_pct</code> e <code>luz_pct</code></li>
+<li>O LDR está num pino de ADC1</li>
+<li>O <code>leituras.py</code> transforma o <code>serial.txt</code> em <code>leituras.csv</code> e descarta as linhas ruins</li>
+<li>O <code>pytest</code> passa</li>
+<li>O ESP32 conecta na <code>CirkitWifi</code> e o POST devolve <code>HTTP 200</code> com a leitura no campo <code>"json"</code></li>
+<li>O README tem a tabela do formato JSON, e está tudo no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Por que o TX de um aparelho liga no RX do outro?</li>
+<li>Quantos bits leva um caractere numa serial 8N1? Quais são eles?</li>
+<li>Por que o cabo de rede é trançado? E por que a fibra óptica não sofre com o motor do ventilador?</li>
+<li>Qual a diferença entre GET e POST? Dê um exemplo de cada.</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Calcule o comprimento de onda do 4G em 700 MHz e do Bluetooth em 2,45 GHz. Confira com o <code>comprimento_onda_m</code>.</li>
+<li>A luz anda a 200.000 km/s na fibra. Quanto tempo ela leva para atravessar 100 km de fibra, de uma cidade a outra? Escreva a função <code>atraso_fibra_ms(km)</code> e um teste.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>A estação manda a linha de 52 caracteres a cada segundo. Qual o menor baud rate da lista 1200, 2400, 4800, 9600 que dá conta, deixando pelo menos o dobro de folga? Mostre a conta.</li>
+<li>Escreva <code>n_faltando(leituras)</code>, que devolve a lista dos <code>n</code> que faltam numa lista de leituras (para <code>n</code> = 1, 2, 4, 5, devolve <code>[3]</code>). Teste com pytest.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Contas e caminhos (no papel).</strong> (a) Calcule o comprimento de onda de 2,4 GHz e de 5 GHz e diga qual atravessa melhor uma parede, e por quê. (b) Quanto tempo leva uma linha de 80 caracteres a 9600 baud, em 8N1? E quantas linhas cabem em 1 segundo? (c) Diga se cada linha vira leitura no <code>linha_para_leitura</code> e por quê: <code>Conectando...</code>; <code>{"n":7,"temp_c":23.9,"umid_pct":61.0,"luz_pct":40}</code>; <code>{"n":8,"temp_c":24.0}</code>; <code>{"n":9,"temp_c":24.1,"umid_pct":6</code>. (d) Desenhe a ligação de um conversor USB-serial avulso com o ESP32: três fios, com o nome de cada pino.</p>
+<p><strong>Tarefa 2 — O resumo das leituras (no celular ou no computador).</strong> No Pydroid 3 ou no VS Code, crie <code>resumo.py</code> com a função <code>resumir(leituras)</code>, que recebe a lista de dicionários do <code>ler_serial</code> e devolve um dicionário com <code>"quantidade"</code>, <code>"temp_min"</code>, <code>"temp_max"</code> e <code>"temp_media"</code> (com uma casa decimal). Lista vazia devolve <code>{"quantidade": 0}</code>. Escreva três testes com pytest, um deles para a lista vazia. Envie o arquivo e o print do <code>pytest</code>.</p>
+<p><strong>Na correção, esteja pronto para:</strong> explicar por que o ESP32 do Cirkit consegue falar com o <code>httpbin.org</code> mas não com o seu computador, e mostrar no seu <code>resumo.py</code> o que acontece com a lista vazia.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ondas</td>
+<td>Os dois λ estão certos, com unidade, e a parede é explicada pela frequência</td>
+</tr>
+<tr>
+<td>Serial</td>
+<td>Usa 10 bits por caractere e chega ao tempo e às linhas por segundo certos</td>
+</tr>
+<tr>
+<td>Validação</td>
+<td>As quatro linhas estão classificadas, com o motivo de cada uma</td>
+</tr>
+<tr>
+<td>Programa</td>
+<td><code>resumir</code> funciona, trata a lista vazia e os três testes passam</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-el9-1"><strong>Questão SAEP EL9.1 — Fácil.</strong> Um técnico ligou um conversor USB-serial avulso a um ESP32 para ler as mensagens da estação. Ele ligou o pino TX do conversor no TX do ESP32, o RX no RX e o GND no GND. O baud rate está igual nos dois lados (115200), mas nada aparece no Monitor Serial. O que ele deve fazer?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Baixar o baud rate dos dois lados para 9600, porque 115200 é rápido demais para um cabo.</li>
+<li><strong>B)</strong> Tirar o fio de GND, porque o conversor já recebe o terra pelo USB.</li>
+<li><strong>C)</strong> Trocar o cabo USB por um cabo de rede de par trançado, que resiste melhor ao ruído.</li>
+<li><strong>D)</strong> Cruzar os fios de dados: o TX do conversor no RX do ESP32, e o RX do conversor no TX do ESP32.</li>
+</ul>
+<p class="questao" id="questao-saep-el9-2"><strong>Questão SAEP EL9.2 — Muito difícil.</strong> A estação manda, pela serial, uma linha JSON de 80 caracteres (já contando o fim de linha) a cada leitura. A serial está configurada em 9600 baud, no formato 8N1, e cada bit transmitido conta como um baud. A equipe quer 20 leituras por segundo para um teste rápido. A serial atual dá conta?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Dá: 9600 ÷ 80 = 120 linhas por segundo, seis vezes o necessário.</li>
+<li><strong>B)</strong> Não dá: 9600 ÷ (80 × 8) = 15 linhas por segundo, e cada linha leva cerca de 67 ms.</li>
+<li><strong>C)</strong> Não dá: cada caractere leva 10 bits, então passam 960 caracteres por segundo, 12 linhas; em 115200 baud passariam 144.</li>
+<li><strong>D)</strong> Dá, se o simulador estiver em 240 MHz: com o processador mais rápido, as linhas saem mais depressa que o baud rate.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>SENAI, <em>Eletroeletrônica Aplicada</em>.</strong> Capítulo 6, “Óptica”, seções 6.1 e 6.2 (p. 107 a 111): refração, raio refletido e refratado e a Lei de Snell, a base da fibra óptica.</li>
+<li><strong>Cirkit Designer</strong>, <a href="https://cirkitdesigner.com/docs/guides/wifi-networking" rel="noopener">cirkitdesigner.com/docs/guides/wifi-networking</a>: a rede <code>CirkitWifi</code> e o acesso do ESP32 simulado à internet. E <a href="https://cirkitdesigner.com/docs/platforms/esp32" rel="noopener">cirkitdesigner.com/docs/platforms/esp32</a>: ADC1, ADC2 e Wi-Fi.</li>
+<li><strong>Espressif, documentação do Arduino-ESP32</strong>, <a href="https://docs.espressif.com/projects/arduino-esp32" rel="noopener">docs.espressif.com/projects/arduino-esp32</a>: as páginas <em>Wi-Fi API</em> e <em>Serial (UART)</em>.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> a estação mede, decide, liga o ventilador e conta tudo para o computador. Falta juntar as peças numa entrega de técnico. No capítulo <a href="el10.html">EL10</a>, o projeto final: a <strong>Estação 1.0</strong>, documentada, com tag v1.0.0 no GitHub e apresentada em equipe.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Dados que viajam</span></div>
+<p>Aqui o SAEP cobra a comunicação entre aparelhos: a ligação serial, o baud rate, a rede e o formato JSON. Pode ser o conversor com TX ligado no TX, que não mostra nada, ou a conta para saber se 9600 baud dão conta de 20 linhas JSON por segundo. No fim do livro, a Preparação para o SAEP traz questões que misturam este assunto com o JSON do Python e os documentos do MongoDB.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="el8.html"><span>Anterior</span><b>EL8</b> Temperatura e umidade</a><a class="prox" href="el10.html"><span>Próximo</span><b>EL10</b> Projeto final: Estação 1.0</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A estação fala JSON pela serial</a></li><li class="n3"><a href="#passo-2">2. Como os bits passam pelo fio</a></li><li class="n3"><a href="#passo-3">3. Da serial para o CSV, em Python</a></li><li class="n3"><a href="#passo-4">4. Meios guiados: cobre e luz</a></li><li class="n3"><a href="#passo-5">5. Meio não guiado: a onda de 2,4 GHz</a></li><li class="n3"><a href="#passo-6">6. Rede e HTTP: a estação vira cliente</a></li><li class="n3"><a href="#passo-7">7. O Python fala HTTP também</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html" aria-current="page"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD9 Triggers, PL/pgSQL e backup | Introdutório</title>
+<meta name="description" content="BD9, Triggers, PL/pgSQL e backup. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">BD9</p>
+<h1>Triggers, PL/pgSQL e backup</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Semanas</dt><dd>36 a 37</dd></div><div><dt>Habilidades</dt><dd>H89, H90, H92, H95</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A primeira função em PL/pgSQL</a></li><li class="n3"><a href="#passo-2">2. Variáveis, SELECT INTO e a situação do chamado</a></li><li class="n3"><a href="#passo-3">3. O laço FOR e o pensamento em conjunto</a></li><li class="n3"><a href="#passo-4">4. A procedure: fechar o chamado sempre do mesmo jeito</a></li><li class="n3"><a href="#passo-5">5. O trigger: o banco reage sozinho</a></li><li class="n3"><a href="#passo-6">6. Auditoria: quem mudou o quê, e quando</a></li><li class="n3"><a href="#passo-7">7. Backup e restauração: o pg_dump e o tempo no Neon</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capBD09">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>Um banco que <strong>trabalha sozinho</strong> e que <strong>sabe voltar</strong>. Na primeira parte, você vai escrever lógica de programação <strong>dentro do banco</strong>, em <strong>PL/pgSQL</strong>, a linguagem do PostgreSQL: funções com variáveis, <code>IF</code> e laço <code>FOR</code>, iguais às do Python da Parte I, só que com outra escrita. A principal delas responde à pergunta que a coordenação faz toda manhã, “esse chamado está no prazo?”, usando o prazo da tabela <code>prioridade</code>. Depois, uma <strong>procedure</strong> que fecha um chamado sempre do mesmo jeito (<code>CALL fechar_chamado(…)</code>) e dois <strong>triggers</strong>: um que grava a <code>data_fechamento</code> sozinho quando o status vira <code>'fechado'</code>, sem ninguém precisar lembrar, e outro que anota numa tabela de <strong>auditoria</strong> quem mudou ou apagou cada chamado, e quando. Tudo isso fica nos scripts <code>sql/09_funcoes.sql</code>, <code>09_procedures.sql</code>, <code>09_triggers.sql</code> e <code>09_auditoria.sql</code>, e se confere com testes que chamam cada função com casos conhecidos. Na segunda parte, você vai fazer o que todo banco de verdade precisa e quase ninguém testa: um <strong>backup</strong> com o <code>pg_dump</code>, a <strong>restauração</strong> desse backup num banco novo (conferida pelo <code>conferir_restauracao.py</code>) e, no Neon, um <strong>branch</strong> e uma <strong>restauração por ponto no tempo</strong> depois de apagar uma tabela de propósito.</p></div><div class="arquivos"><p><a class="botao" href="codigo/bd9.zip" download>Baixar os arquivos do BD9</a></p><details><summary>Ver a lista (26 arquivos)</summary><ul><li><a href="codigo/bd9/.env.exemplo">.env.exemplo</a></li><li><a href="codigo/bd9/casa.sql">casa.sql</a></li><li><a href="codigo/bd9/conectar.py">conectar.py</a></li><li><a href="codigo/bd9/conferir_consultas.py">conferir_consultas.py</a></li><li><a href="codigo/bd9/conferir_restauracao.py">conferir_restauracao.py</a></li><li><a href="codigo/bd9/esperado.json">esperado.json</a></li><li><a href="codigo/bd9/esperado_casa.json">esperado_casa.json</a></li><li><a href="codigo/bd9/lista/prazo.py">lista/prazo.py</a></li><li><a href="codigo/bd9/lista/test_prazo.py">lista/test_prazo.py</a></li><li><a href="codigo/bd9/pytest.ini">pytest.ini</a></li><li><a href="codigo/bd9/requirements.txt">requirements.txt</a></li><li><a href="codigo/bd9/respostas.sql">respostas.sql</a></li><li><a href="codigo/bd9/ruff.toml">ruff.toml</a></li><li><a href="codigo/bd9/sql/04_apagar_tabelas.sql">sql/04_apagar_tabelas.sql</a></li><li><a href="codigo/bd9/sql/04_criar_tabelas.sql">sql/04_criar_tabelas.sql</a></li><li><a href="codigo/bd9/sql/05_restricoes.sql">sql/05_restricoes.sql</a></li><li><a href="codigo/bd9/sql/06_popular.sql">sql/06_popular.sql</a></li><li><a href="codigo/bd9/sql/08_apagar_perfis.sql">sql/08_apagar_perfis.sql</a></li><li><a href="codigo/bd9/sql/08_apagar_views.sql">sql/08_apagar_views.sql</a></li><li><a href="codigo/bd9/sql/08_permissoes.sql">sql/08_permissoes.sql</a></li><li><a href="codigo/bd9/sql/08_views.sql">sql/08_views.sql</a></li><li><a href="codigo/bd9/sql/09_apagar.sql">sql/09_apagar.sql</a></li><li><a href="codigo/bd9/sql/09_auditoria.sql">sql/09_auditoria.sql</a></li><li><a href="codigo/bd9/sql/09_funcoes.sql">sql/09_funcoes.sql</a></li><li><a href="codigo/bd9/sql/09_procedures.sql">sql/09_procedures.sql</a></li><li><a href="codigo/bd9/sql/09_triggers.sql">sql/09_triggers.sql</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>O gancho do <a href="bd8.html">BD8</a> deixou duas perguntas. A primeira: o técnico muda o status para <code>'fechado'</code> e esquece a <code>data_fechamento</code>, e o relatório de tempo médio fica errado. A regra “fechou, grava a hora” está no README, e não no banco. A segunda: como voltar o banco para as 9h da manhã de ontem, se alguém apagar o que não devia?</p>
+<p>Para a primeira, você precisa de algo que já sabe fazer, em outro lugar. No <a href="lp4.html">LP4</a>, você escreveu pseudocódigo; no <a href="lp7.html">LP7</a>, decisões com <code>if</code>/<code>elif</code>; no <a href="lp8.html">LP8</a>, laços; no <a href="lp11.html">LP11</a>, funções com parâmetros e retorno. Este é o tipo de função que você escreveria hoje em Python para classificar um chamado:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">classificar_prazo</span><span class="p">(</span><span class="n">horas</span><span class="p">,</span> <span class="n">prazo</span><span class="p">):</span>         <span class="c1"># LP11: parâmetros entram...</span>
+    <span class="k">if</span> <span class="n">horas</span> <span class="o">&gt;</span> <span class="n">prazo</span><span class="p">:</span>                        <span class="c1"># LP7: do teste mais exigente...</span>
+        <span class="k">return</span> <span class="s2">"atrasado"</span>
+    <span class="k">elif</span> <span class="n">horas</span> <span class="o">&gt;</span> <span class="mf">0.75</span> <span class="o">*</span> <span class="n">prazo</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"atenção"</span>
+    <span class="k">else</span><span class="p">:</span>                                    <span class="c1"># ...para o mais fraco</span>
+        <span class="k">return</span> <span class="s2">"no prazo"</span>                    <span class="c1"># ...e o return devolve a resposta</span>
+</pre></div>
+<p>O banco também tem uma linguagem de programação, e ela tem <code>IF</code>, <code>ELSIF</code>, <code>ELSE</code>, variáveis, laços e <code>RETURN</code>. A lógica você já sabe: <strong>neste capítulo, muda só a escrita</strong>. E por que escrever isso no banco, e não no Python? Porque o banco é o único lugar por onde <strong>todo mundo</strong> passa: o DBeaver da coordenação, o <code>chamados_bd.py</code> do balcão, o SQL Editor do Neon no celular. Uma regra escrita no banco vale para todos eles, e ninguém consegue “esquecer” de rodá-la.</p>
+<p>Para a segunda pergunta, a resposta é mais velha que a informática: <strong>cópia de segurança</strong>. Mas cópia que nunca foi testada é só esperança. Você vai fazer a cópia, apagar de propósito e voltar.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copie para a pasta <code>helpdesk-bd</code> os arquivos do capítulo, que estão na pasta do capítulo no repositório do livro: os scripts novos da pasta <code>sql/</code> (todos começam com <code>09_</code>), o <code>conferir_consultas.py</code> e o <code>esperado.json</code> novos (substituem os do <a href="bd8.html">BD8</a>: o conferidor agora também confere funções e triggers), o <code>conferir_restauracao.py</code>, o <code>respostas.sql</code>, o <code>casa.sql</code>, o <code>esperado_casa.json</code> e a pasta <code>lista/</code>. O <code>conectar.py</code>, o <code>.env</code> e o <code>conferir_permissoes.py</code> continuam os do <a href="bd8.html">BD8</a>.</p>
+<p>Antes de tudo, <strong>todo mundo com o mesmo banco</strong>: rode o <code>sql/06_popular.sql</code> (<code>Alt+X</code>). Ele devolve o banco do livro: 80 chamados (63 fechados, 9 em atendimento, 8 abertos), 15 usuários, 8 técnicos. As views do <code>08_views.sql</code> e os perfis do <code>08_permissoes.sql</code> continuam no seu banco (o <code>06_popular</code> não mexe neles); se você recriou o banco do zero, rode os dois de novo. Conecte no DBeaver como o dono (<code>neondb_owner</code>): criar função e trigger é trabalho de administrador.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> A primeira função em PL/pgSQL</h3><p> Abra o <code>sql/09_funcoes.sql</code> e leia a primeira função. É a do Python da Ponte, agora no banco:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">fn_classificar_prazo</span><span class="p">(</span><span class="n">p_horas</span><span class="w"> </span><span class="nb">NUMERIC</span><span class="p">,</span><span class="w"> </span><span class="n">p_prazo</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">)</span>
+<span class="k">RETURNS</span><span class="w"> </span><span class="nb">TEXT</span>
+<span class="k">LANGUAGE</span><span class="w"> </span><span class="n">plpgsql</span>
+<span class="k">AS</span><span class="w"> </span><span class="s">$$</span>
+<span class="k">BEGIN</span>
+<span class="w">    </span><span class="k">IF</span><span class="w"> </span><span class="n">p_horas</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">p_prazo</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">        </span><span class="k">RETURN</span><span class="w"> </span><span class="s1">'atrasado'</span><span class="p">;</span>
+<span class="w">    </span><span class="k">ELSIF</span><span class="w"> </span><span class="n">p_horas</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.75</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p_prazo</span><span class="w"> </span><span class="k">THEN</span><span class="w">      </span><span class="c1">-- já passou de 3/4 do prazo</span>
+<span class="w">        </span><span class="k">RETURN</span><span class="w"> </span><span class="s1">'atenção'</span><span class="p">;</span>
+<span class="w">    </span><span class="k">ELSE</span>
+<span class="w">        </span><span class="k">RETURN</span><span class="w"> </span><span class="s1">'no prazo'</span><span class="p">;</span>
+<span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span>
+<span class="k">END</span><span class="p">;</span>
+<span class="s">$$</span><span class="p">;</span>
+</pre></div>
+<p>Compare com o Python, linha por linha. São quatro partes, e cada uma tem um equivalente que você já conhece:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Parte</th>
+<th scope="col">Em PL/pgSQL</th>
+<th scope="col">Em Python (<a href="lp11.html">LP11</a>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nome e o que entra</td>
+<td><code>CREATE OR REPLACE FUNCTION fn_classificar_prazo(p_horas NUMERIC, p_prazo INTEGER)</code></td>
+<td><code>def classificar_prazo(horas, prazo):</code></td>
+</tr>
+<tr>
+<td>O que sai</td>
+<td><code>RETURNS TEXT</code></td>
+<td>o tipo do valor do <code>return</code> (no Python, não se escreve)</td>
+</tr>
+<tr>
+<td>A linguagem e a moldura</td>
+<td><code>LANGUAGE plpgsql AS $$ … $$</code></td>
+<td>o recuo (a indentação) diz onde a função começa e termina</td>
+</tr>
+<tr>
+<td>Os comandos, em ordem</td>
+<td><code>BEGIN … END;</code></td>
+<td>o corpo recuado</td>
+</tr>
+</tbody>
+</table></div>
+<p>Três diferenças de escrita. A primeira: <strong>o tipo de cada parâmetro é obrigatório</strong> (<code>NUMERIC</code>, <code>INTEGER</code>), como nas colunas do <code>CREATE TABLE</code> do <a href="bd4.html">BD4</a>, e o tipo do resultado também (<code>RETURNS TEXT</code>). A segunda: o <code>IF</code> termina com <strong><code>END IF;</code></strong>, e o “senão, se” se escreve <strong><code>ELSIF</code></strong>, tudo junto (o <code>elif</code> do Python). Não há recuo obrigatório: o recuo está aí só para quem lê, como manda a boa prática do <a href="lp2.html">LP2</a>. A terceira é a moldura <strong><code>$$ … $$</code></strong>: tudo o que está entre os dois <code>$$</code> é o corpo da função, guardado como um texto. Por que precisa disso? Porque o corpo tem vários <code>;</code>, e sem a moldura o DBeaver acharia que o <code>CREATE</code> acabou no primeiro deles. Os nomes seguem o combinado do projeto, que vem dos slides da professora: <strong><code>fn_</code></strong> na frente da função, <strong><code>p_</code></strong> nos parâmetros (o que entra) e <strong><code>v_</code></strong> nas variáveis (o que é de dentro, no Passo 2).</p>
+<p>Rode o arquivo inteiro (<code>Alt+X</code>): ele cria as quatro funções do capítulo, e o DBeaver mostra cada uma na pasta <em>Functions</em> do esquema <code>public</code> (<code>F5</code> na árvore). Agora, <strong>use</strong> a função. Função entra no <code>SELECT</code>, como o <code>count</code> e o <code>round</code> que você já usa:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">fn_classificar_prazo</span><span class="p">(</span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">uma_hora</span><span class="p">,</span>
+<span class="w">       </span><span class="n">fn_classificar_prazo</span><span class="p">(</span><span class="mf">1.8</span><span class="p">,</span><span class="w"> </span><span class="mf">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">quase_duas</span><span class="p">,</span>
+<span class="w">       </span><span class="n">fn_classificar_prazo</span><span class="p">(</span><span class="mf">3</span><span class="p">,</span><span class="w"> </span><span class="mf">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">tres_horas</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> uma_hora | quase_duas | tres_horas
+----------+------------+------------
+ no prazo | atenção    | atrasado
+(1 row)
+</pre></div>
+<p>Os três caminhos do <code>IF</code>, testados com três casos de que você <strong>sabe a resposta antes</strong> de rodar. É o teste de mesa do <a href="lp4.html">LP4</a> e o <code>assert</code> do <a href="lp12.html">LP12</a>: um chamado de prioridade alta (prazo de 2 horas) aberto há 1 hora está no prazo; há 1,8 hora já passou de três quartos (1,5 hora) e pede atenção; há 3 horas, estourou. E os limites? <code>fn_classificar_prazo(1.5, 2)</code> dá <code>no prazo</code> e <code>fn_classificar_prazo(2, 2)</code> dá <code>atenção</code>: quem está <strong>exatamente</strong> no prazo ainda não atrasou, porque o teste é <code>&gt;</code>, e não <code>&gt;=</code>. Decidir o que acontece na fronteira é parte da regra, e é o tipo de caso que um bom teste sempre tem.</p>
+<p>Agora, o erro silencioso que a professora mostra nos slides. Troque a ordem dos dois testes, pondo o mais fraco primeiro:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="k">IF</span><span class="w"> </span><span class="n">p_horas</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.75</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p_prazo</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">        </span><span class="k">RETURN</span><span class="w"> </span><span class="s1">'atenção'</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ELSIF</span><span class="w"> </span><span class="n">p_horas</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">p_prazo</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">        </span><span class="k">RETURN</span><span class="w"> </span><span class="s1">'atrasado'</span><span class="p">;</span>
+</pre></div>
+<p>O banco cria a função sem reclamar, e <code>fn_classificar_prazo(3, 2)</code> passa a dar <code>atenção</code>. O <code>IF</code> testa <strong>de cima para baixo</strong> e para no <strong>primeiro sim</strong>: 3 horas é mais que 1,5, e o <code>atrasado</code> nunca mais aparece. É o mesmo erro do <a href="lp7.html">LP7</a>, e só o teste descobre. <strong>Da condição mais exigente para a mais fraca.</strong></p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">PL/pgSQL é SQL com lógica de programação</span></div>
+<p>O SQL que você usou até aqui é <strong>declarativo</strong>: você diz <strong>o que</strong> quer (“os chamados abertos, pelo prazo”) e o banco decide <strong>como</strong> buscar. O PL/pgSQL (<em>Procedural Language/PostgreSQL</em>, linguagem procedural do PostgreSQL) é <strong>procedural</strong>: você diz o passo a passo, como no Python, com variáveis, decisões e laços, e pode usar SQL no meio dos passos. A função fica <strong>guardada no banco</strong>, com nome, como a view do <a href="bd8.html">BD8</a>, e quem tem o banco tem a função: o DBeaver, o programa em Python, o SQL Editor do Neon. Escreveu uma vez, todo mundo chama pelo nome (o <a href="lp11.html">LP11</a>, de novo).</p>
+</div>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Variáveis, SELECT INTO e a situação do chamado</h3><p> A <code>fn_classificar_prazo</code> recebe tudo pronto pelos parâmetros. Mas a pergunta da coordenação é sobre um <strong>chamado</strong>: “o 80 está no prazo?”. Para responder, a função precisa <strong>buscar</strong> no banco a abertura do chamado e o prazo da prioridade dele, guardar em algum lugar e só então decidir. Esse “algum lugar” são as <strong>variáveis</strong>. Leia a segunda função do arquivo:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">fn_horas_aberto</span><span class="p">(</span><span class="n">p_numero</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span>
+<span class="w">                                           </span><span class="n">p_agora</span><span class="w"> </span><span class="nb">TIMESTAMP</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">)</span>
+<span class="k">RETURNS</span><span class="w"> </span><span class="nb">NUMERIC</span>
+<span class="k">LANGUAGE</span><span class="w"> </span><span class="n">plpgsql</span>
+<span class="k">AS</span><span class="w"> </span><span class="s">$$</span>
+<span class="k">DECLARE</span>
+<span class="w">    </span><span class="n">v_abertura</span><span class="w">   </span><span class="nb">TIMESTAMP</span><span class="p">;</span>
+<span class="w">    </span><span class="n">v_fechamento</span><span class="w"> </span><span class="nb">TIMESTAMP</span><span class="p">;</span>
+<span class="w">    </span><span class="n">v_fim</span><span class="w">        </span><span class="nb">TIMESTAMP</span><span class="p">;</span>
+<span class="k">BEGIN</span>
+<span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">data_abertura</span><span class="p">,</span><span class="w"> </span><span class="n">data_fechamento</span>
+<span class="w">      </span><span class="k">INTO</span><span class="w"> </span><span class="n">v_abertura</span><span class="p">,</span><span class="w"> </span><span class="n">v_fechamento</span>
+<span class="w">      </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span>
+<span class="w">     </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p_numero</span><span class="p">;</span>
+<span class="w">    </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="n">FOUND</span><span class="w"> </span><span class="k">THEN</span><span class="w">                          </span><span class="c1">-- o SELECT não achou nenhuma linha</span>
+<span class="w">        </span><span class="k">RAISE</span><span class="w"> </span><span class="k">EXCEPTION</span><span class="w"> </span><span class="s1">'Chamado % não existe'</span><span class="p">,</span><span class="w"> </span><span class="n">p_numero</span><span class="p">;</span>
+<span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span>
+<span class="w">    </span><span class="n">v_fim</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">coalesce</span><span class="p">(</span><span class="n">v_fechamento</span><span class="p">,</span><span class="w"> </span><span class="n">p_agora</span><span class="p">);</span><span class="w">  </span><span class="c1">-- fechou? conta até o fechamento</span>
+<span class="w">    </span><span class="k">RETURN</span><span class="w"> </span><span class="n">round</span><span class="p">(</span><span class="k">extract</span><span class="p">(</span><span class="n">epoch</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">v_fim</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">v_abertura</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3600</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">);</span>
+<span class="k">END</span><span class="p">;</span>
+<span class="s">$$</span><span class="p">;</span>
+</pre></div>
+<p>Quatro coisas novas, todas com um parente na Parte I:</p>
+<ul>
+<li><strong><code>DECLARE</code></strong> abre a lista de variáveis, antes do <code>BEGIN</code>: nome e tipo, uma por linha. É o <code>var total: inteiro</code> do pseudocódigo do <a href="lp4.html">LP4</a>. Toda variável começa vazia (<code>NULL</code>), a não ser que você dê um valor inicial (<code>v_total INTEGER := 0;</code>, como no Passo 3).</li>
+<li><strong><code>:=</code></strong> é a atribuição, a seta <code>&lt;-</code> do pseudocódigo e o <code>=</code> do Python: “<code>v_fim</code> <strong>recebe</strong>…”. (O <code>=</code> sozinho, no PL/pgSQL, é comparação, como no <code>WHERE</code>.)</li>
+<li><strong><code>SELECT … INTO</code></strong> roda a consulta e guarda o resultado <strong>nas variáveis</strong>, em vez de mostrar na tela. Dentro de uma função não existe tela: o resultado precisa de uma “caixinha” para onde ir. Se a consulta voltar várias linhas, o <code>INTO</code> guarda a primeira; se não voltar nenhuma, as variáveis ficam vazias e a variável especial <strong><code>FOUND</code></strong> fica falsa.</li>
+<li><strong><code>RAISE EXCEPTION</code></strong> para tudo com uma mensagem de erro, como o <code>raise ValueError</code> do <a href="lp11.html">LP11</a>. O <code>%</code> dentro do texto é trocado pelo valor que vem depois da vírgula (parecido com a f-string do Python).</li>
+</ul>
+<p>E um recurso que deixa a função <strong>testável</strong>: o parâmetro <strong><code>p_agora TIMESTAMP DEFAULT CURRENT_TIMESTAMP</code></strong>. Ele tem um valor <strong>padrão</strong> (o relógio do servidor), como o parâmetro com valor padrão do <a href="lp11.html">LP11</a> (<code>def f(x, agora=None)</code>). Quem chama sem ele, usa o agora de verdade; quem passa uma hora, “congela” o relógio. Com o relógio congelado, a resposta não muda de um dia para o outro, e dá para escrever um teste com resultado conhecido. Teste:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">fn_horas_aberto</span><span class="p">(</span><span class="mf">80</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-12-18 09:10'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">horas_80</span><span class="p">,</span><span class="w"> </span><span class="n">fn_horas_aberto</span><span class="p">(</span><span class="mf">60</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">horas_60</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">fn_horas_aberto</span><span class="p">(</span><span class="mf">999</span><span class="p">);</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> horas_80 | horas_60
+----------+----------
+      1.6 |      1.2
+(1 row)
+
+ERROR:  Chamado 999 não existe
+CONTEXT:  PL/pgSQL function fn_horas_aberto(integer,timestamp without time zone) line 12 at RAISE
+</pre></div>
+<p>O 80 (o computador 12 que não liga, aberto em 18/12 às 7h35) estava aberto havia 1,6 hora às 9h10 daquele dia. O 60 já fechou (das 9h às 10h10 de 26/11): a função conta até o fechamento, e o <code>p_agora</code> nem é usado. E o 999 não existe: a mensagem é a <strong>sua</strong>, e o <code>CONTEXT</code> diz em que função e em que <strong>linha</strong> do corpo o erro aconteceu (a linha 12, contada a partir do <code>$$</code>). Leia o <code>CONTEXT</code> sempre: ele é o <em>traceback</em> do PL/pgSQL.</p>
+<p>A terceira função junta as duas. Ela busca o status e o prazo (com o <code>JOIN</code> do <a href="bd7.html">BD7</a>), decide e <strong>chama as outras funções</strong>, como uma função do <a href="lp11.html">LP11</a> que chama outra:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="mf">.</span><span class="n">prazo</span>
+<span class="w">      </span><span class="k">INTO</span><span class="w"> </span><span class="n">v_status</span><span class="p">,</span><span class="w"> </span><span class="n">v_prazo</span>
+<span class="w">      </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="n">c</span>
+<span class="w">      </span><span class="k">JOIN</span><span class="w"> </span><span class="n">prioridade</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">p</span><span class="mf">.</span><span class="n">nivel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">nivel_prioridade</span>
+<span class="w">     </span><span class="k">WHERE</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p_numero</span><span class="p">;</span>
+<span class="w">    </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="n">FOUND</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">        </span><span class="n">RAISE</span><span class="w"> </span><span class="n">EXCEPTION</span><span class="w"> </span><span class="s1">'Chamado % não existe'</span><span class="p">,</span><span class="w"> </span><span class="n">p_numero</span><span class="p">;</span>
+<span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span>
+<span class="w">    </span><span class="k">IF</span><span class="w"> </span><span class="n">v_status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">        </span><span class="k">RETURN</span><span class="w"> </span><span class="s1">'fechado'</span><span class="p">;</span>
+<span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span>
+<span class="w">    </span><span class="k">RETURN</span><span class="w"> </span><span class="n">fn_classificar_prazo</span><span class="p">(</span><span class="n">fn_horas_aberto</span><span class="p">(</span><span class="n">p_numero</span><span class="p">,</span><span class="w"> </span><span class="n">p_agora</span><span class="p">),</span><span class="w"> </span><span class="n">v_prazo</span><span class="p">);</span>
+</pre></div>
+<p>O desenho “<strong>busca, depois decide</strong>” é o dos slides da professora: primeiro o <code>SELECT INTO</code> enche as caixinhas, depois o <code>IF</code> escolhe o caminho. Repare no <code>RETURN 'fechado'</code> no meio: como no Python, o <code>RETURN</code> <strong>sai da função na hora</strong>, e o que vem depois não roda. Agora, a fila na manhã de 18 de dezembro, às 9h10 (a hora em que a coordenação abriu o painel):</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">nivel_prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">prazo</span><span class="p">,</span>
+<span class="w">       </span><span class="n">fn_horas_aberto</span><span class="p">(</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-12-18 09:10'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">horas</span><span class="p">,</span>
+<span class="w">       </span><span class="n">fn_situacao_chamado</span><span class="p">(</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-12-18 09:10'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">situacao</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">vw_fila_abertos</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">74</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">numero</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> numero | nivel_prioridade | prazo | horas | situacao
+--------+------------------+-------+-------+----------
+     74 | alta             |     2 |  72.7 | atrasado
+     75 | baixa            |   120 |  66.2 | no prazo
+     77 | média            |    24 |  43.8 | atrasado
+     78 | alta             |     2 |  25.1 | atrasado
+     79 | média            |    24 |  16.4 | no prazo
+     80 | alta             |     2 |   1.6 | atenção
+(6 rows)
+</pre></div>
+<p>A função entrou no <code>SELECT</code> como uma coluna calculada, uma vez para cada linha, e usou uma view do <a href="bd8.html">BD8</a> sem problema nenhum. O 75 tem 66 horas e está no prazo (o prazo dele é de 120); o 78 tem 25 horas e está atrasado (o dele é de 2). <strong>É por isso que a regra usa o prazo da tabela <code>prioridade</code></strong>, e não um número fixo: a mesma idade quer dizer coisas diferentes para cada prioridade. E sem o relógio congelado?</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">fn_situacao_chamado</span><span class="p">(</span><span class="n">numero</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">situacao</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="mf">2</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> situacao | count
+----------+-------
+ fechado  |    63
+ atrasado |    17
+(2 rows)
+</pre></div>
+<p>Hoje, <strong>todos</strong> os 17 da fila estão atrasados. Não é erro da função: é a mesma conclusão da <code>vw_prazo_estourado</code> do <a href="bd8.html">BD8</a> (o último limite era o do 75, em 20/12 às 15h). A função está certa; a fila é que está velha. E se você esquecer o <code>INTO</code>?</p>
+<div class="code plain"><pre tabindex="0">ERROR:  query has no destination for result data
+HINT:  If you want to discard the results of a SELECT, use PERFORM instead.
+</pre></div>
+<p>“A consulta não tem destino para o resultado”: o <code>SELECT</code> sem <code>INTO</code>, dentro da função, não tem para onde mandar as linhas. Quase sempre a correção é pôr o <code>INTO</code> (a dica do <code>PERFORM</code> serve para quando você quer rodar a consulta e jogar o resultado fora, o que é raro).</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">teste a função com casos que você sabe a resposta</span></div>
+<p>Uma função do banco é código, e código se testa como no <a href="lp12.html">LP12</a>: escolha casos com resposta conhecida (um de cada caminho do <code>IF</code>, e os das fronteiras), rode e compare. O parâmetro com <code>DEFAULT CURRENT_TIMESTAMP</code> é o truque que deixa testável uma função que depende da hora: no uso normal, ninguém passa o <code>p_agora</code>; no teste, você passa. E o PL/pgSQL só confere os nomes de colunas e tabelas <strong>quando a função roda</strong>, e não quando é criada: <code>CREATE FUNCTION</code> com sucesso não quer dizer função certa.</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O laço FOR e o pensamento em conjunto</h3><p> No <a href="lp8.html">LP8</a>, você percorreu listas com <code>for</code>. O PL/pgSQL tem dois <code>FOR</code> que você vai usar. O primeiro conta, como o <code>for i in range(…)</code>. Teste num <strong>bloco anônimo</strong>, o <code>DO</code>, que roda um pedaço de PL/pgSQL sem criar função nenhuma (é o rascunho de quem programa no banco):</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">DO</span><span class="w"> </span><span class="s">$$</span>
+<span class="k">DECLARE</span>
+<span class="w">    </span><span class="n">v_numero</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">;</span>
+<span class="k">BEGIN</span>
+<span class="w">    </span><span class="k">FOR</span><span class="w"> </span><span class="n">v_numero</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="mf">78..80</span><span class="w"> </span><span class="k">LOOP</span>
+<span class="w">        </span><span class="k">RAISE</span><span class="w"> </span><span class="k">NOTICE</span><span class="w"> </span><span class="s1">'Chamado %: %'</span><span class="p">,</span><span class="w"> </span><span class="n">v_numero</span><span class="p">,</span><span class="w"> </span><span class="n">fn_situacao_chamado</span><span class="p">(</span><span class="n">v_numero</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-12-18 09:10'</span><span class="p">);</span>
+<span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">LOOP</span><span class="p">;</span>
+<span class="k">END</span><span class="p">;</span>
+<span class="s">$$</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">NOTICE:  Chamado 78: atrasado
+NOTICE:  Chamado 79: no prazo
+NOTICE:  Chamado 80: atenção
+DO
+</pre></div>
+<p>O <code>FOR v_numero IN 78..80 LOOP … END LOOP;</code> é o <code>for numero in range(78, 81):</code> do Python (repare: no PL/pgSQL, o fim <strong>entra</strong> na conta). O <strong><code>RAISE NOTICE</code></strong> é o <code>print</code> do PL/pgSQL: ele não para nada, só escreve um aviso. No DBeaver, os avisos aparecem na aba <em>Output</em> (ative o botão <em>Show server output</em> do editor, se ela não aparecer); no <code>psql</code>, saem na tela, como acima.</p>
+<p>O segundo <code>FOR</code> percorre <strong>as linhas de uma consulta</strong>, uma por vez, como o <code>for chamado in chamados:</code> do <a href="lp9.html">LP9</a>. É ele que está na quarta função do arquivo:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">DECLARE</span>
+<span class="w">    </span><span class="n">v_total</span><span class="w">  </span><span class="nb">INTEGER</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">v_numero</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">;</span>
+<span class="k">BEGIN</span>
+<span class="w">    </span><span class="k">FOR</span><span class="w"> </span><span class="n">v_numero</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="s1">'fechado'</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="n">LOOP</span>
+<span class="w">        </span><span class="k">IF</span><span class="w"> </span><span class="n">fn_situacao_chamado</span><span class="p">(</span><span class="n">v_numero</span><span class="p">,</span><span class="w"> </span><span class="n">p_agora</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p_situacao</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="n">v_total</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="n">v_total</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
+<span class="w">        </span><span class="k">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span>
+<span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="n">LOOP</span><span class="p">;</span>
+<span class="w">    </span><span class="k">RETURN</span><span class="w"> </span><span class="n">v_total</span><span class="p">;</span>
+</pre></div>
+<p>É o <strong>contador</strong> do <a href="lp8.html">LP8</a>: começa em zero, soma um a cada chamado que passa no teste, devolve no fim.</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">fn_contar_situacao</span><span class="p">(</span><span class="s1">'atrasado'</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-12-18 09:10'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">atrasados</span><span class="p">,</span>
+<span class="w">       </span><span class="n">fn_contar_situacao</span><span class="p">(</span><span class="s1">'atenção'</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-12-18 09:10'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">atencao</span><span class="p">,</span>
+<span class="w">       </span><span class="n">fn_contar_situacao</span><span class="p">(</span><span class="s1">'no prazo'</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-12-18 09:10'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">no_prazo</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> atrasados | atencao | no_prazo
+-----------+---------+----------
+        14 |       1 |        2
+(1 row)
+</pre></div>
+<p>Funciona: 14 + 1 + 2 = 17, a fila inteira. Agora, a pergunta que separa quem programa em Python de quem programa em banco: <strong>precisava do laço?</strong> O SQL já sabe contar por grupo desde o <a href="bd7.html">BD7</a>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">fn_situacao_chamado</span><span class="p">(</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-12-18 09:10'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">situacao</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">chamados</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">fn_situacao_chamado</span><span class="p">(</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-12-18 09:10'</span><span class="p">)</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">chamados</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">situacao</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> situacao | chamados
+----------+----------
+ fechado  |       63
+ atrasado |       14
+ no prazo |        2
+ atenção  |        1
+(4 rows)
+</pre></div>
+<p>Uma consulta, as quatro respostas de uma vez, e o banco escolhe o melhor jeito de percorrer a tabela. No banco, <strong>pense primeiro em conjunto</strong> (<code>WHERE</code>, <code>GROUP BY</code>, <code>JOIN</code>): o banco foi feito para trabalhar com muitas linhas de uma vez, e o <code>SELECT</code> quase sempre é mais curto e mais rápido que o laço. O <code>FOR</code> fica para quando cada linha precisa de uma decisão que o SQL não expressa bem, ou quando a função precisa <strong>montar</strong> alguma coisa linha a linha, como um texto (o exercício 7 da Lista faz isso).</p>
+<figure id="figura-bd9-1"><a aria-label="Ampliar a figura BD9.1" class="ampliar" href="figuras/figBD91.webp"><img alt="O título é “Mesma lógica, outra escrita · do pseudocódigo ao PL/pgSQL”. Três colunas lado a lado, com a mesma regra de classificar o prazo. A primeira, cinza, “Pseudocódigo · LP4”: funcao classificar(horas, prazo): texto; se horas &gt; prazo entao retorne “atrasado”; senao se horas &gt; 0,75 × prazo entao retorne “atenção”; senao retorne “no prazo”; fimse. A segunda, amarela, “Python · LP7 e LP11”: def classificar_prazo(horas, prazo): if horas &gt; prazo: return “atrasado”; elif horas &gt; 0.75 * prazo: return “atenção”; else: return “no prazo”. A terceira, azul, “PL/pgSQL · BD9”: CREATE OR REPLACE FUNCTION fn_classificar_prazo(p_horas NUMERIC, p_prazo INTEGER) RETURNS TEXT LANGUAGE plpgsql AS $$ BEGIN IF p_horas &gt; p_prazo THEN RETURN 'atrasado'; ELSIF p_horas &gt; 0.75 * p_prazo THEN RETURN 'atenção'; ELSE RETURN 'no prazo'; END IF; END; $$;. Embaixo, um dicionário de cinco linhas com o pseudocódigo, o Python e o PL/pgSQL: “var total: inteiro / total = 0 / DECLARE v_total INTEGER := 0;”, “total &lt;- total + 1 / total = total + 1 / v_total := v_total + 1;”, “senao se / elif / ELSIF”, “para i de 1 ate 3 / for i in range(1, 4) / FOR i IN 1..3 LOOP”, “escreva / print / RAISE NOTICE”. Uma faixa no fim: “Do teste mais exigente para o mais fraco: o IF para no primeiro sim”.. A mesma regra escrita em pseudocódigo, em Python e em PL/pgSQL: a lógica é a da Parte I; muda só a escrita." height="790" loading="lazy" src="figuras/figBD91.webp" width="1600"/></a><figcaption><b>Figura BD9.1</b> A mesma regra escrita em pseudocódigo, em Python e em PL/pgSQL: a lógica é a da Parte I; muda só a escrita.</figcaption></figure>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o comentário diz a regra, não o comando</span></div>
+<p>Em <code>ELSIF p_horas &gt; 0.75 * p_prazo THEN -- já passou de 3/4 do prazo</code>, o comentário traduz o número para a regra do negócio. Comentário que repete o comando (<code>-- se horas maior que prazo</code>) não ajuda ninguém. Escreva no começo de cada função <strong>o que ela devolve e para que serve</strong>, e o que acontece nos casos estranhos (“chamado que não existe: erro”; “fechado: conta até o fechamento”). Quem chama a função pelo DBeaver não vê o corpo; vê o nome e os parâmetros (no <code>psql</code>, o comando <code>\df fn_*</code> lista todas, com os tipos e os valores padrão).</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> A procedure: fechar o chamado sempre do mesmo jeito</h3><p> Fechar um chamado direito, no help desk, são quatro passos: conferir se o chamado existe e ainda não fechou; pôr o técnico no chamado (a <code>chamado_tecnico</code>); escrever o andamento final, dizendo o que foi feito; e mudar o status, com a data. Cada técnico faz do seu jeito, um esquece o andamento, outro escreve <code>'Fechado'</code> com maiúscula (o <code>CHECK</code> do <a href="bd5.html">BD5</a> recusa, e ele desiste), e o histórico fica pela metade. A pergunta dos slides da professora: <strong>como garantir que todo mundo faz igual?</strong> Guardando os passos no banco, com nome. Isso é uma <strong>procedure</strong> (procedimento armazenado). Abra o <code>sql/09_procedures.sql</code>:</p>
+<div class="code sql long"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">PROCEDURE</span><span class="w"> </span><span class="n">fechar_chamado</span><span class="p">(</span><span class="n">p_numero</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span>
+<span class="w">                                           </span><span class="n">p_matricula_tecnico</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">,</span>
+<span class="w">                                           </span><span class="n">p_texto</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">)</span>
+<span class="k">LANGUAGE</span><span class="w"> </span><span class="n">plpgsql</span>
+<span class="k">AS</span><span class="w"> </span><span class="s">$$</span>
+<span class="k">DECLARE</span>
+<span class="w">    </span><span class="n">v_status</span><span class="w">    </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mf">20</span><span class="p">);</span>
+<span class="w">    </span><span class="n">v_sequencia</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">;</span>
+<span class="k">BEGIN</span>
+<span class="w">    </span><span class="c1">-- 1. Validar: o chamado existe? já fechou? o técnico escreveu o que fez?</span>
+<span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">v_status</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p_numero</span><span class="p">;</span>
+<span class="w">    </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="n">FOUND</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">        </span><span class="k">RAISE</span><span class="w"> </span><span class="k">EXCEPTION</span><span class="w"> </span><span class="s1">'Chamado % não existe'</span><span class="p">,</span><span class="w"> </span><span class="n">p_numero</span><span class="p">;</span>
+<span class="w">    </span><span class="k">ELSIF</span><span class="w"> </span><span class="n">v_status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">        </span><span class="k">RAISE</span><span class="w"> </span><span class="k">EXCEPTION</span><span class="w"> </span><span class="s1">'Chamado % já está fechado'</span><span class="p">,</span><span class="w"> </span><span class="n">p_numero</span><span class="p">;</span>
+<span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span>
+<span class="w">    </span><span class="k">IF</span><span class="w"> </span><span class="n">p_texto</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="n">btrim</span><span class="p">(</span><span class="n">p_texto</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">        </span><span class="k">RAISE</span><span class="w"> </span><span class="k">EXCEPTION</span><span class="w"> </span><span class="s1">'Escreva o que foi feito no chamado %'</span><span class="p">,</span><span class="w"> </span><span class="n">p_numero</span><span class="p">;</span>
+<span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">-- 2. O técnico entra no chamado, se ainda não estava (a associativa do BD3).</span>
+<span class="w">    </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado_tecnico</span>
+<span class="w">                    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero_chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p_numero</span>
+<span class="w">                      </span><span class="k">AND</span><span class="w"> </span><span class="n">matricula_tecnico</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p_matricula_tecnico</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">        </span><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">chamado_tecnico</span><span class="w"> </span><span class="p">(</span><span class="n">numero_chamado</span><span class="p">,</span><span class="w"> </span><span class="n">matricula_tecnico</span><span class="p">)</span>
+<span class="w">        </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="n">p_numero</span><span class="p">,</span><span class="w"> </span><span class="n">p_matricula_tecnico</span><span class="p">);</span>
+<span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">-- 3. O andamento final, com a próxima sequência do chamado (1, 2, 3...).</span>
+<span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="k">coalesce</span><span class="p">(</span><span class="n">max</span><span class="p">(</span><span class="n">sequencia</span><span class="p">),</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">v_sequencia</span>
+<span class="w">      </span><span class="k">FROM</span><span class="w"> </span><span class="n">andamento</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero_chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p_numero</span><span class="p">;</span>
+<span class="w">    </span><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">andamento</span><span class="w"> </span><span class="p">(</span><span class="n">numero_chamado</span><span class="p">,</span><span class="w"> </span><span class="n">sequencia</span><span class="p">,</span><span class="w"> </span><span class="n">texto</span><span class="p">)</span>
+<span class="w">    </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="n">p_numero</span><span class="p">,</span><span class="w"> </span><span class="n">v_sequencia</span><span class="p">,</span><span class="w"> </span><span class="n">p_texto</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">-- 4. Fechar.</span>
+<span class="w">    </span><span class="k">UPDATE</span><span class="w"> </span><span class="n">chamado</span>
+<span class="w">       </span><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span><span class="p">,</span><span class="w"> </span><span class="n">data_fechamento</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span>
+<span class="w">     </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p_numero</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">RAISE</span><span class="w"> </span><span class="k">NOTICE</span><span class="w"> </span><span class="s1">'Chamado % fechado (andamento %)'</span><span class="p">,</span><span class="w"> </span><span class="n">p_numero</span><span class="p">,</span><span class="w"> </span><span class="n">v_sequencia</span><span class="p">;</span>
+<span class="k">END</span><span class="p">;</span>
+<span class="s">$$</span><span class="p">;</span>
+</pre></div>
+<p>Por fora, é quase uma função: nome, parâmetros, <code>LANGUAGE plpgsql</code>, a moldura <code>$$</code>. Duas diferenças. A procedure <strong>não tem <code>RETURNS</code></strong>: ela não devolve uma resposta, ela <strong>faz</strong> uma ação. E dentro dela entram comandos que mudam o banco (<code>INSERT</code>, <code>UPDATE</code>), o SQL que você conhece desde o <a href="bd6.html">BD6</a>, em ordem. Repare no <code>IF NOT EXISTS (SELECT 1 …)</code>: o <code>EXISTS</code> é uma subconsulta, como as do Passo 5 do <a href="bd7.html">BD7</a>, mas que só responde “existe alguma linha?”; aqui ele é usado como condição de um <code>IF</code>. E no <code>coalesce(max(sequencia), 0) + 1</code>: o chamado sem andamento nenhum tem <code>max</code> vazio, e o <code>coalesce</code> transforma o vazio em zero, para a primeira sequência ser 1. Rode o arquivo (<code>Alt+X</code>) e feche o chamado 63, o do diário de classe, dentro de uma transação que você desfaz no fim:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">BEGIN</span><span class="p">;</span>
+<span class="k">CALL</span><span class="w"> </span><span class="n">fechar_chamado</span><span class="p">(</span><span class="mf">63</span><span class="p">,</span><span class="w"> </span><span class="s1">'T-027'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Senha redefinida com a secretaria'</span><span class="p">);</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">data_fechamento</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">63</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">andamento</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero_chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">63</span><span class="p">;</span>
+<span class="k">ROLLBACK</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">BEGIN
+NOTICE:  Chamado 63 fechado (andamento 2)
+CALL
+ numero | status  |      data_fechamento
+--------+---------+----------------------------
+     63 | fechado | 2026-12-22 01:55:00.838757
+(1 row)
+
+ numero_chamado | sequencia |         data_hora          |                              texto
+----------------+-----------+----------------------------+-----------------------------------------------------------------
+             63 |         1 | 2026-12-01 10:30:00        | Conta bloqueada por tentativas erradas; aguardando a secretaria
+             63 |         2 | 2026-12-22 01:55:00.838757 | Senha redefinida com a secretaria
+(2 rows)
+</pre></div>
+<p>Procedure se chama com <strong><code>CALL</code></strong>, e não com <code>SELECT</code>. Uma linha, e os quatro passos aconteceram, sempre na mesma ordem e sempre com o status escrito do jeito certo. O andamento ganhou a sequência 2 (o 63 já tinha um), e as duas datas são a mesma: o <code>CURRENT_TIMESTAMP</code> é a hora do <strong>começo da transação</strong>, e tudo o que roda dentro dela vê o mesmo relógio. (O número depois do ponto são frações de segundo; a hora é a do servidor, em UTC, três horas à frente de Brasília, como no <a href="bd8.html">BD8</a>.) Agora, os quatro jeitos de errar:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">CALL</span><span class="w"> </span><span class="n">fechar_chamado</span><span class="p">(</span><span class="mf">999</span><span class="p">,</span><span class="w"> </span><span class="s1">'T-027'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Trocado o cabo'</span><span class="p">);</span>
+<span class="k">CALL</span><span class="w"> </span><span class="n">fechar_chamado</span><span class="p">(</span><span class="mf">80</span><span class="p">,</span><span class="w"> </span><span class="s1">'T-011'</span><span class="p">,</span><span class="w"> </span><span class="s1">'   '</span><span class="p">);</span>
+<span class="k">CALL</span><span class="w"> </span><span class="n">fechar_chamado</span><span class="p">(</span><span class="mf">80</span><span class="p">,</span><span class="w"> </span><span class="s1">'T-099'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Trocado o cabo'</span><span class="p">);</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">fechar_chamado</span><span class="p">(</span><span class="mf">80</span><span class="p">,</span><span class="w"> </span><span class="s1">'T-011'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Trocado o cabo'</span><span class="p">);</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">ERROR:  Chamado 999 não existe
+CONTEXT:  PL/pgSQL function fechar_chamado(integer,character varying,text) line 9 at RAISE
+ERROR:  Escreva o que foi feito no chamado 80
+CONTEXT:  PL/pgSQL function fechar_chamado(integer,character varying,text) line 14 at RAISE
+ERROR:  insert or update on table "chamado_tecnico" violates foreign key constraint "chamado_tecnico_matricula_tecnico_fkey"
+DETAIL:  Key (matricula_tecnico)=(T-099) is not present in table "tecnico".
+ERROR:  fechar_chamado(integer, unknown, unknown) is a procedure
+LINE 1: SELECT fechar_chamado(80, 'T-011', 'Trocado o cabo');
+               ^
+HINT:  To call a procedure, use CALL.
+</pre></div>
+<p>Os dois primeiros são as <strong>suas</strong> validações. O terceiro, ninguém escreveu: é a FK do <a href="bd4.html">BD4</a>, que já valida de graça a matrícula que não existe (a dos slides: “a FK já valida de graça”). E o quarto é o erro mais comum da turma, com a dica do próprio banco: <strong><code>SELECT</code> é para função, <code>CALL</code> é para procedure</strong>. Repare no terceiro caso com mais cuidado. A procedure tinha passado pelas validações e <strong>já tinha começado a trabalhar</strong> quando a FK recusou. Ficou alguma coisa pela metade? Não: um <code>CALL</code> é um comando só, e um comando que falha é desfeito <strong>inteiro</strong>, como uma transação do <a href="bd6.html">BD6</a>. Ou fecha tudo, ou não fecha nada.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col"></th>
+<th scope="col">Função (<code>FUNCTION</code>)</th>
+<th scope="col">Procedure (<code>PROCEDURE</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Para quê</td>
+<td>Responder uma pergunta</td>
+<td>Executar uma ação (vários passos)</td>
+</tr>
+<tr>
+<td>Devolve</td>
+<td>Um valor (<code>RETURNS</code>, <code>RETURN</code>)</td>
+<td>Nada (no máximo, avisos com <code>RAISE NOTICE</code>)</td>
+</tr>
+<tr>
+<td>Como se usa</td>
+<td>Dentro do <code>SELECT</code>: <code>SELECT fn_situacao_chamado(80);</code></td>
+<td>Sozinha: <code>CALL fechar_chamado(63, 'T-027', '…');</code></td>
+</tr>
+<tr>
+<td>No help desk</td>
+<td><code>fn_situacao_chamado</code>, <code>fn_horas_aberto</code></td>
+<td><code>fechar_chamado</code> (e o <code>abrir_chamado</code> da Lista)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Resposta → função. Ação → procedure.</strong> E o nome segue a mesma ideia: a função leva <code>fn_</code> e um substantivo (o que ela responde); a procedure leva um <strong>verbo</strong> (o que ela faz), como nos slides da professora (<code>abrir_chamado</code>).</p>
+<p>Agora, a ligação com o <a href="bd8.html">BD8</a>. <strong>A procedure roda com as permissões de quem chama.</strong> A Ana, que entra no perfil de técnico, consegue fechar o chamado, porque o <code>tecnico_role</code> pode ler o chamado, inserir andamento e na <code>chamado_tecnico</code> e mudar o status e a data. A Rita, do balcão, não:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SET</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">atendente_role</span><span class="p">;</span>
+<span class="k">CALL</span><span class="w"> </span><span class="n">fechar_chamado</span><span class="p">(</span><span class="mf">63</span><span class="p">,</span><span class="w"> </span><span class="s1">'T-027'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Senha redefinida com a secretaria'</span><span class="p">);</span>
+<span class="k">RESET</span><span class="w"> </span><span class="k">ROLE</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">ERROR:  permission denied for table chamado
+CONTEXT:  SQL statement "SELECT status               FROM chamado WHERE numero = p_numero"
+PL/pgSQL function fechar_chamado(integer,character varying,text) line 7 at SQL statement
+</pre></div>
+<p>O <code>CONTEXT</code> mostra até a linha da procedure que foi recusada: o primeiro <code>SELECT</code>. A procedure <strong>não dá poder a ninguém</strong>: ela só organiza os passos. A matriz de permissões do <a href="bd8.html">BD8</a> continua mandando.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">a regra no banco vale para todos os caminhos</span></div>
+<p>O <code>chamados_bd.py</code> do <a href="bd7.html">BD7</a> poderia ter uma função Python <code>fechar_chamado</code> com os mesmos quatro passos. Mas aí a regra valeria só para quem usa o programa; quem fecha pelo DBeaver ou pelo celular pularia os passos. A procedure põe a regra <strong>no único lugar por onde todos passam</strong>. O programa em Python continua existindo, mas passa a chamar a procedure (<code>conexao.execute("CALL fechar_chamado(%s, %s, %s)", …)</code>: o Desafio (a) faz isso). Regra de negócio que não pode variar mora no banco; tela, menu e mensagem para o usuário moram no programa.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O trigger: o banco reage sozinho</h3><p> A procedure resolve o problema de quem <strong>usa</strong> a procedure. Mas o técnico pode fechar com um <code>UPDATE</code> direto, pelo DBeaver, e esquecer a data, e o banco aceita. Prove, <strong>antes</strong> de rodar o <code>09_triggers.sql</code>, dentro de uma transação desfeita:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">BEGIN</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">74</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">data_fechamento</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">74</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">round</span><span class="p">(</span><span class="n">avg</span><span class="p">(</span><span class="k">extract</span><span class="p">(</span><span class="n">epoch</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">data_fechamento</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">data_abertura</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3600</span><span class="p">),</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">horas_media</span><span class="p">,</span>
+<span class="w">       </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FILTER</span><span class="w"> </span><span class="p">(</span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">data_fechamento</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">fechados_sem_data</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="p">;</span>
+<span class="k">ROLLBACK</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">UPDATE 1
+ numero | status  | data_fechamento
+--------+---------+-----------------
+     74 | fechado |
+(1 row)
+
+ horas_media | fechados_sem_data
+-------------+-------------------
+        32.3 |                 1
+(1 row)
+</pre></div>
+<p>O 74 fechou sem data, e o relatório de tempo médio ignorou o chamado sem avisar ninguém (o <code>avg</code> do <a href="bd7.html">BD7</a> pula o vazio). A pergunta dos slides: “o técnico fechou o chamado e esqueceu a data. E agora?” A resposta é que <strong>ninguém deveria precisar lembrar</strong>. Um <strong>trigger</strong> (gatilho) é um código preso a uma tabela que <strong>dispara sozinho</strong> quando acontece um evento nela: um <code>INSERT</code>, um <code>UPDATE</code> ou um <code>DELETE</code>. Ninguém chama um trigger. Abra o <code>sql/09_triggers.sql</code>: ele tem <strong>duas peças</strong>, nesta ordem.</p>
+<p>A primeira é <strong>o quê</strong>: uma função especial, que devolve <code>TRIGGER</code>.</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">fn_registrar_fechamento</span><span class="p">()</span>
+<span class="k">RETURNS</span><span class="w"> </span><span class="k">TRIGGER</span>
+<span class="k">LANGUAGE</span><span class="w"> </span><span class="n">plpgsql</span>
+<span class="k">AS</span><span class="w"> </span><span class="s">$$</span>
+<span class="k">BEGIN</span>
+<span class="w">    </span><span class="k">IF</span><span class="w"> </span><span class="k">NEW</span><span class="mf">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">OLD</span><span class="mf">.</span><span class="n">status</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="s1">'fechado'</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">        </span><span class="k">NEW</span><span class="mf">.</span><span class="n">data_fechamento</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">;</span><span class="w">     </span><span class="c1">-- fechou agora: o relógio do servidor</span>
+<span class="w">    </span><span class="k">ELSIF</span><span class="w"> </span><span class="k">NEW</span><span class="mf">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">        </span><span class="k">NEW</span><span class="mf">.</span><span class="n">data_fechamento</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">OLD</span><span class="mf">.</span><span class="n">data_fechamento</span><span class="p">;</span><span class="w">   </span><span class="c1">-- já estava fechado: a data gravada não muda</span>
+<span class="w">    </span><span class="k">ELSE</span>
+<span class="w">        </span><span class="k">NEW</span><span class="mf">.</span><span class="n">data_fechamento</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span><span class="w">                  </span><span class="c1">-- aberto ou reaberto: ainda não fechou</span>
+<span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span>
+<span class="w">    </span><span class="k">RETURN</span><span class="w"> </span><span class="k">NEW</span><span class="p">;</span><span class="w">                                       </span><span class="c1">-- o banco grava o NEW</span>
+<span class="k">END</span><span class="p">;</span>
+<span class="s">$$</span><span class="p">;</span>
+</pre></div>
+<p>A segunda é <strong>quando</strong>: o trigger, que liga a função à tabela e ao evento.</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">TRIGGER</span><span class="w"> </span><span class="n">trg_chamado_fechamento</span>
+<span class="k">BEFORE</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">OF</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">data_fechamento</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">chamado</span>
+<span class="k">FOR</span><span class="w"> </span><span class="k">EACH</span><span class="w"> </span><span class="k">ROW</span>
+<span class="k">EXECUTE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">fn_registrar_fechamento</span><span class="p">();</span>
+</pre></div>
+<p>Leia o trigger como uma frase: “<strong>antes</strong> de cada <code>UPDATE</code> que mexe no <code>status</code> <strong>ou</strong> na <code>data_fechamento</code> de <code>chamado</code>, <strong>para cada linha</strong>, execute a função <code>fn_registrar_fechamento</code>”. As duas colunas estão no <code>OF</code> de propósito: se estivesse só o <code>status</code>, um <code>UPDATE</code> que mudasse só a data passaria por fora do trigger. O <code>FOR EACH ROW</code> diz que a função roda uma vez por linha mudada (um <code>UPDATE</code> que mexe em 5 chamados dispara 5 vezes). E o prefixo é o do projeto: <code>trg_</code> para trigger, com a tabela e o que ele faz.</p>
+<p>Dentro da função de trigger, o banco entrega duas variáveis prontas, que são as duas fotos da linha:</p>
+<ul>
+<li><strong><code>OLD</code></strong> é a linha <strong>como estava</strong>, antes do <code>UPDATE</code> (<code>OLD.status</code> = <code>'em atendimento'</code>).</li>
+<li><strong><code>NEW</code></strong> é a linha <strong>como vai ficar</strong>, com o que o <code>UPDATE</code> pediu (<code>NEW.status</code> = <code>'fechado'</code>).</li>
+</ul>
+<p>A função compara as duas fotos (o status <strong>virou</strong> fechado agora?) e escreve em <code>NEW</code> (<code>NEW.data_fechamento := …</code>). E aqui está o segredo do <strong><code>BEFORE</code></strong> (antes): o trigger roda <strong>antes</strong> de a linha ser gravada, e o que ele devolve com o <strong><code>RETURN NEW</code></strong> é o que o banco grava. É a última chance de mexer na linha. Rode o arquivo e repita o teste do 74, agora com o trigger ligado:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">BEGIN</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">74</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">data_fechamento</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">74</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'em atendimento'</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">74</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">data_fechamento</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">74</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span><span class="p">,</span><span class="w"> </span><span class="n">data_fechamento</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2026-12-15 09:00'</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">74</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">data_fechamento</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">74</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">data_fechamento</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2026-12-01 08:00'</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">data_fechamento</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2</span><span class="p">;</span>
+<span class="k">ROLLBACK</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">UPDATE 1
+ numero | status  |      data_fechamento
+--------+---------+----------------------------
+     74 | fechado | 2026-12-22 12:52:36.757657
+(1 row)
+
+UPDATE 1
+ numero |     status     | data_fechamento
+--------+----------------+-----------------
+     74 | em atendimento |
+(1 row)
+
+UPDATE 1
+ numero | status  |      data_fechamento
+--------+---------+----------------------------
+     74 | fechado | 2026-12-22 12:52:36.757657
+(1 row)
+
+UPDATE 1
+ numero | status  |   data_fechamento
+--------+---------+---------------------
+      2 | fechado | 2026-09-01 10:50:00
+(1 row)
+</pre></div>
+<p>Quatro <code>UPDATE</code>, quatro lições. O primeiro só pediu o status, e a data <strong>apareceu sozinha</strong>. O segundo reabriu o chamado, e a data <strong>sumiu</strong> (é a regra do Desafio do <a href="bd5.html">BD5</a>, “fechado tem data, aberto não tem”, que um <code>CHECK</code> não conseguia garantir sozinho e o trigger garante). O terceiro tentou fechar com uma data digitada à mão, 15/12 às 9h, e o trigger <strong>trocou</strong> pela hora do servidor. O quarto tentou “acertar” a data de um chamado que já estava fechado, o 2, de setembro, e o trigger <strong>devolveu</strong> a data que estava gravada (o <code>OLD.data_fechamento</code>): o <code>UPDATE 1</code> aparece, mas a data não mudou. (A hora do primeiro e do terceiro é a mesma porque os dois estão na mesma transação, e o <code>CURRENT_TIMESTAMP</code> é a hora do início da transação.)</p>
+<p><strong>Por que a data digitada perde, sempre?</strong> Porque a data de fechamento é um <strong>fato</strong>, e não uma opinião de quem digita. Ela vem do <strong>relógio do banco</strong>, que é um só para todo mundo, e não do usuário: o técnico pode errar a digitação (12/11 no lugar de 11/12), o computador do laboratório pode estar com o relógio atrasado ou no fuso errado, e quem está com um chamado atrasado pode ficar tentado a “ajeitar” o fechamento para caber no prazo. O tempo médio do <a href="bd7.html">BD7</a>, a situação <code>atrasado</code> deste capítulo e o histórico da auditoria do Passo 6 dependem dessa coluna: se cada um puder escrever a sua data, nenhum desses números vale. É a integridade do dado, o “I” da segurança da informação do Passo 7. (Isso é uma decisão do projeto, e tem custo: se um dia for preciso registrar um fechamento atrasado, quem faz é o administrador, com o trigger desligado, e fica anotado na auditoria do Passo 6.) E a linha <code>data_fechamento = CURRENT_TIMESTAMP</code> da procedure do Passo 4? Agora ela é redundante (o trigger grava a mesma hora por cima), mas fica: a procedure continua certa mesmo num banco sem o trigger. E os chamados que já estavam fechados antes do trigger, como o 2? Continuam com a data deles. O trigger <strong>não volta no tempo</strong>: ele só age nos <code>UPDATE</code> que acontecem depois que ele existe, e a carga do <code>06_popular</code> (que é <code>INSERT</code>, e não <code>UPDATE</code>) nem o dispara. Por isso ele é só de <code>UPDATE</code>: a carga e a restauração do Passo 7 precisam gravar as datas antigas como elas são, e um chamado novo nasce <code>'aberto'</code>, sem data.</p>
+<figure id="figura-bd9-2"><a aria-label="Ampliar a figura BD9.2" class="ampliar" href="figuras/figBD92.webp"><img alt="O título é “A vida de um UPDATE · OLD, NEW, BEFORE e AFTER”. Uma linha do tempo da esquerda para a direita, com cinco etapas ligadas por setas. Etapa 1, um terminal: UPDATE chamado SET status = 'fechado' WHERE numero = 74;. Etapa 2, duas fichas da linha 74 lado a lado: a cinza “OLD · como estava” com status em atendimento e data_fechamento vazia, e a azul “NEW · como vai ficar” com status fechado e data_fechamento vazia. Etapa 3, uma caixa laranja “BEFORE · trg_chamado_fechamento”, com o código IF NEW.status = 'fechado' AND OLD.status &lt;&gt; 'fechado' THEN NEW.data_fechamento := CURRENT_TIMESTAMP; RETURN NEW;, e a ficha NEW agora com data_fechamento 2026-12-22 02:00 destacada em verde, com a nota “ainda muda a linha”. Etapa 4, um cilindro “tabela chamado” com a etiqueta “grava o NEW”. Etapa 5, uma caixa roxa “AFTER · trg_chamado_auditoria”, com INSERT INTO auditoria_chamado … to_jsonb(OLD), to_jsonb(NEW), e uma tabelinha auditoria_chamado com a linha 74 · UPDATE · em atendimento → fechado, com a nota “só reage: a linha já foi gravada”. Embaixo, três avisos com ícone de alerta: “RETURN NULL no BEFORE: a linha não é gravada (UPDATE 0)”, “Mudar NEW no AFTER: não adianta, já gravou”, “Ordem: coluna → função → trigger”.. O caminho de um UPDATE com os dois triggers do capítulo: o BEFORE ainda pode mudar a linha (o NEW), e o AFTER só reage depois que ela foi gravada." height="620" loading="lazy" src="figuras/figBD92.webp" width="1600"/></a><figcaption><b>Figura BD9.2</b> O caminho de um UPDATE com os dois triggers do capítulo: o BEFORE ainda pode mudar a linha (o NEW), e o AFTER só reage depois que ela foi gravada.</figcaption></figure>
+<p>Agora, os erros que a professora coleciona nos slides. Todos foram reproduzidos no banco do livro:</p>
+<div class="code plain"><pre tabindex="0">-- o CREATE TRIGGER rodou antes do CREATE FUNCTION:
+ERROR:  function fn_registrar_fechamento() does not exist
+-- a função escreve numa coluna com o nome errado (NEW.data_fechou):
+ERROR:  record "new" has no field "data_fechou"
+-- a função esqueceu o RETURN NEW:
+ERROR:  control reached end of trigger procedure without RETURN
+</pre></div>
+<p>O primeiro é de <strong>ordem</strong>: o trigger aponta para uma função, e ela tem de existir antes. A ordem é sempre <strong>coluna → função → trigger</strong>. O segundo aparece só no <code>UPDATE</code>, e não no <code>CREATE FUNCTION</code>: é o aviso do Passo 2 (o PL/pgSQL só confere os nomes quando roda). O terceiro é o <code>RETURN NEW</code> esquecido. E há dois erros que <strong>não dão erro nenhum</strong>, e por isso são piores:</p>
+<ul>
+<li><strong><code>RETURN NULL</code> num trigger <code>BEFORE</code></strong>: o banco entende “não grave esta linha”, e o <code>UPDATE</code> responde <code>UPDATE 0</code>, sem mensagem. O técnico acha que fechou, e nada mudou. (Isso tem uso: é assim que um trigger <strong>barra</strong> uma operação em silêncio. Mas para barrar, o certo é um <code>RAISE EXCEPTION</code>, que avisa: o exercício 11 da Lista faz isso.)</li>
+<li><strong>Mudar o <code>NEW</code> num trigger <code>AFTER</code></strong>: o livro testou com a mesma função ligada como <code>AFTER UPDATE</code>, e o <code>UPDATE</code> respondeu <code>UPDATE 1</code>, mas a data ficou vazia. No <code>AFTER</code>, a linha <strong>já foi gravada</strong>: mudar o <code>NEW</code> não adianta mais.</li>
+</ul>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Evento</th>
+<th scope="col"><code>BEFORE</code> (antes de gravar: ainda muda a linha)</th>
+<th scope="col"><code>AFTER</code> (depois de gravar: só reage)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INSERT</code></td>
+<td>Preencher ou padronizar a linha nova (exercício 10)</td>
+<td>Avisar outra tabela (exercício 12)</td>
+</tr>
+<tr>
+<td><code>UPDATE</code></td>
+<td>Gravar a data de fechamento (este passo)</td>
+<td>Gravar o histórico, a auditoria (Passo 6)</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td>Barrar a exclusão (exercício 11)</td>
+<td>Guardar o que foi apagado (Passo 6)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">trigger é poderoso, e por isso é pouco</span></div>
+<p>O trigger age <strong>escondido</strong>: quem roda o <code>UPDATE</code> não vê a função rodando, e um trigger com erro faz o <code>UPDATE</code> de todo mundo falhar. Use trigger para o que <strong>não pode depender de alguém lembrar</strong> (a data de fechamento, a auditoria, uma validação que o <code>CHECK</code> não alcança) e não para a regra de negócio inteira. Um trigger por tarefa, com nome <code>trg_tabela_tarefa</code>, comentado no script, versionado no Git. E teste: um caso para cada caminho do <code>IF</code> da função, e um caso em que o trigger <strong>não</strong> deve fazer nada (o chamado 2, que fechou em setembro).</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Auditoria: quem mudou o quê, e quando</h3><p> O <a href="bd8.html">BD8</a> deixou o banco com perfis: cada pessoa entra com o seu login, e o banco sabe <strong>quem</strong> está conectado. Mas ele não <strong>guarda</strong> isso. Se o chamado 63 aparecer fechado amanhã, e o usuário disser que o problema continua, quem fechou? Quando? O que estava escrito antes? Isso se chama <strong>rastreabilidade</strong>, e é o que os slides da professora chamam de primeiro uso de trigger nas empresas: a <strong>auditoria</strong>. Abra o <code>sql/09_auditoria.sql</code>. Primeiro, a tabela de log:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">auditoria_chamado</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id_auditoria</span><span class="w">   </span><span class="nb">BIGINT</span><span class="w">      </span><span class="k">GENERATED</span><span class="w"> </span><span class="k">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">numero_chamado</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w">     </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">operacao</span><span class="w">       </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mf">6</span><span class="p">)</span><span class="w">  </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">operacao</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'UPDATE'</span><span class="p">,</span><span class="w"> </span><span class="s1">'DELETE'</span><span class="p">)),</span>
+<span class="w">    </span><span class="n">usuario_banco</span><span class="w">  </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mf">63</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">session_user</span><span class="p">,</span><span class="w">   </span><span class="c1">-- quem conectou de verdade</span>
+<span class="w">    </span><span class="n">data_hora</span><span class="w">      </span><span class="nb">TIMESTAMP</span><span class="w">   </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">,</span>
+<span class="w">    </span><span class="n">antes</span><span class="w">          </span><span class="nb">JSONB</span><span class="w">       </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w">                        </span><span class="c1">-- a linha como estava (OLD)</span>
+<span class="w">    </span><span class="n">depois</span><span class="w">         </span><span class="nb">JSONB</span><span class="w">                                        </span><span class="c1">-- como ficou (NEW); vazio no DELETE</span>
+<span class="p">);</span>
+</pre></div>
+<p>Três decisões de projeto, cada uma com um porquê. <strong>A <code>numero_chamado</code> não tem FK</strong>, de propósito, mesmo com o sufixo do combinado: o registro de um <code>DELETE</code> tem de continuar existindo <strong>depois</strong> que o chamado sumiu, e uma FK recusaria o <code>DELETE</code> (ou, com <code>CASCADE</code>, apagaria o log junto, que é exatamente o que um log não pode fazer). <strong>O <code>usuario_banco</code> vem do <code>session_user</code></strong>, e não do <code>current_user</code>: o <code>session_user</code> é quem <strong>conectou</strong> (a Ana), mesmo que ela tenha vestido outro papel com <code>SET ROLE</code> (Passo 5 do <a href="bd8.html">BD8</a>). E <strong>a linha inteira vai em JSONB</strong> (o tipo do <a href="bd5.html">BD5</a>), antes e depois: assim, a mesma tabela de log serve mesmo se o <code>chamado</code> ganhar colunas novas. A função <code>to_jsonb(OLD)</code> transforma a linha inteira num documento JSON.</p>
+<p>Depois, a função e o trigger:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">fn_auditar_chamado</span><span class="p">()</span>
+<span class="k">RETURNS</span><span class="w"> </span><span class="k">TRIGGER</span>
+<span class="k">LANGUAGE</span><span class="w"> </span><span class="n">plpgsql</span>
+<span class="k">SECURITY</span><span class="w"> </span><span class="k">DEFINER</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">search_path</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">CURRENT</span>
+<span class="k">AS</span><span class="w"> </span><span class="s">$$</span>
+<span class="k">BEGIN</span>
+<span class="w">    </span><span class="k">IF</span><span class="w"> </span><span class="n">TG_OP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'UPDATE'</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">        </span><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">auditoria_chamado</span><span class="w"> </span><span class="p">(</span><span class="n">numero_chamado</span><span class="p">,</span><span class="w"> </span><span class="n">operacao</span><span class="p">,</span><span class="w"> </span><span class="n">antes</span><span class="p">,</span><span class="w"> </span><span class="n">depois</span><span class="p">)</span>
+<span class="w">        </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="k">OLD</span><span class="mf">.</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">TG_OP</span><span class="p">,</span><span class="w"> </span><span class="n">to_jsonb</span><span class="p">(</span><span class="k">OLD</span><span class="p">),</span><span class="w"> </span><span class="n">to_jsonb</span><span class="p">(</span><span class="k">NEW</span><span class="p">));</span>
+<span class="w">    </span><span class="k">ELSIF</span><span class="w"> </span><span class="n">TG_OP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'DELETE'</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">        </span><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">auditoria_chamado</span><span class="w"> </span><span class="p">(</span><span class="n">numero_chamado</span><span class="p">,</span><span class="w"> </span><span class="n">operacao</span><span class="p">,</span><span class="w"> </span><span class="n">antes</span><span class="p">)</span>
+<span class="w">        </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="k">OLD</span><span class="mf">.</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">TG_OP</span><span class="p">,</span><span class="w"> </span><span class="n">to_jsonb</span><span class="p">(</span><span class="k">OLD</span><span class="p">));</span>
+<span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span>
+<span class="w">    </span><span class="k">RETURN</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span><span class="w">      </span><span class="c1">-- num trigger AFTER, o retorno é ignorado: a linha já foi gravada</span>
+<span class="k">END</span><span class="p">;</span>
+<span class="s">$$</span><span class="p">;</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">TRIGGER</span><span class="w"> </span><span class="n">trg_chamado_auditoria</span>
+<span class="k">AFTER</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">chamado</span>
+<span class="k">FOR</span><span class="w"> </span><span class="k">EACH</span><span class="w"> </span><span class="k">ROW</span>
+<span class="k">EXECUTE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">fn_auditar_chamado</span><span class="p">();</span>
+</pre></div>
+<p>Um trigger só, para <strong>dois eventos</strong> (<code>AFTER UPDATE OR DELETE</code>), e a variável <strong><code>TG_OP</code></strong> diz à função qual dos dois disparou (<em>trigger operation</em>: <code>'UPDATE'</code> ou <code>'DELETE'</code>). No <code>DELETE</code>, só existe a foto <code>OLD</code> (a linha vai sumir, não há “como vai ficar”). É um trigger <strong><code>AFTER</code></strong>: ele não muda nada no chamado, só reage, depois que a mudança deu certo. Rode o arquivo. Agora, o teste de verdade: a Ana entra com o login dela (como no Passo 5 do <a href="bd8.html">BD8</a>) e fecha o 63 pela procedure; depois, o dono apaga o chamado 80.</p>
+<div class="code plain"><pre tabindex="0">$ psql -h localhost -U ana_souza helpdesk9
+helpdesk9=&gt; CALL fechar_chamado(63, 'T-027', 'Senha redefinida com a secretaria');
+NOTICE:  Chamado 63 fechado (andamento 2)
+CALL
+helpdesk9=&gt; SELECT * FROM auditoria_chamado;
+ERROR:  permission denied for table auditoria_chamado
+</pre></div>
+<p>E, como dono, depois do <code>DELETE FROM chamado WHERE numero = 80;</code>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">id_auditoria</span><span class="p">,</span><span class="w"> </span><span class="n">numero_chamado</span><span class="p">,</span><span class="w"> </span><span class="n">operacao</span><span class="p">,</span><span class="w"> </span><span class="n">usuario_banco</span><span class="p">,</span>
+<span class="w">       </span><span class="n">antes</span><span class="o">-&gt;&gt;</span><span class="s1">'status'</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">status_antes</span><span class="p">,</span><span class="w"> </span><span class="n">depois</span><span class="o">-&gt;&gt;</span><span class="s1">'status'</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">status_depois</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">auditoria_chamado</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id_auditoria</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> id_auditoria | numero_chamado | operacao | usuario_banco |  status_antes  | status_depois
+--------------+----------------+----------+---------------+----------------+---------------
+            1 |             63 | UPDATE   | ana_souza     | em atendimento | fechado
+            2 |             80 | DELETE   | neondb_owner  | aberto         |
+(2 rows)
+</pre></div>
+<p>O log respondeu às três perguntas: <strong>quem</strong> (a Ana fechou o 63; o dono apagou o 80), <strong>quando</strong> (a coluna <code>data_hora</code>, que a consulta não mostrou) e <strong>o quê</strong> (o status antes e depois, lidos do JSONB com o <code>-&gt;&gt;</code> do <a href="bd5.html">BD5</a>). E o chamado 80, que não existe mais, continua inteiro dentro do log: <code>antes-&gt;&gt;'descricao'</code> dá <code>Computador 12 não liga de novo</code>. Repare também na linha que a Ana recebeu: ela <strong>escreveu</strong> no log (pelo trigger) mas <strong>não lê</strong> o log. É assim que tem de ser, e é o que o <code>SECURITY DEFINER</code> faz.</p>
+<p><strong><code>SECURITY DEFINER</code></strong> quer dizer “esta função roda com as permissões do <strong>dono</strong> da função, e não de quem disparou”. Sem ele, o trigger rodaria com as permissões da Ana, que não tem <code>INSERT</code> na <code>auditoria_chamado</code>, e o <strong>fechamento inteiro falharia</strong>. O livro testou trocando para <code>SECURITY INVOKER</code> (o padrão):</p>
+<div class="code plain"><pre tabindex="0">ERROR:  permission denied for table auditoria_chamado
+CONTEXT:  SQL statement "INSERT INTO auditoria_chamado (numero_chamado, operacao, antes, depois)
+        VALUES (OLD.numero, TG_OP, to_jsonb(OLD), to_jsonb(NEW))"
+PL/pgSQL function fn_auditar_chamado() line 4 at SQL statement
+</pre></div>
+<p>Dar <code>INSERT</code> no log para o técnico resolveria, mas abriria outra porta: quem pode inserir pode inventar registros. Com o <code>SECURITY DEFINER</code>, ninguém recebe permissão nenhuma na tabela de log, e mesmo assim todo mundo é registrado. É o “portão” da view do <a href="bd8.html">BD8</a>, agora para escrever. Uma função <code>SECURITY DEFINER</code> é uma porta com a chave do dono, e por isso vem sempre com o <strong><code>SET search_path</code></strong> (aqui, <code>FROM CURRENT</code>: o esquema em que a função foi criada, o <code>public</code>), que impede alguém de criar uma tabela falsa com o mesmo nome em outro esquema e enganar a função.</p>
+<p>E os limites da auditoria, que todo técnico precisa conhecer:</p>
+<ul>
+<li><strong><code>TRUNCATE</code> não dispara trigger de linha.</strong> O livro testou: depois de um <code>TRUNCATE andamento, chamado_tecnico, chamado_equipamento, chamado;</code>, o log continuou com 1 linha (a do <code>DELETE</code> de antes). Os 80 chamados sumiram sem registro. (O <code>06_popular.sql</code> usa <code>TRUNCATE</code>, e por isso a carga não enche o log.)</li>
+<li><strong>Um <code>UPDATE</code> que não muda nada também é registrado.</strong> <code>UPDATE chamado SET status = status;</code> gravou 80 linhas no log, todas com o antes igual ao depois.</li>
+<li><strong>O dono pode desligar tudo.</strong> Quem tem <code>ALTER TABLE</code> desliga o trigger, apaga o log, ou faz o <code>DROP TABLE</code>. A auditoria pega o erro do dia a dia e o mau uso de quem tem perfil; contra o dono com pressa (ou contra quem roubou a senha dele), a proteção é outra: o <strong>backup</strong>, no Passo 7.</li>
+</ul>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o log também é dado pessoal</span></div>
+<p>O <code>to_jsonb(OLD)</code> copiou para o log a descrição, o <code>id_usuario</code> e o detalhe técnico do chamado. Tudo o que a auditoria LGPD do <a href="bd8.html">BD8</a> classificou continua valendo <strong>dentro do log</strong>: o texto livre pode ter nome e dado de saúde, o <code>id_usuario</code> é um pseudônimo, e o <code>usuario_banco</code> é o nome de um funcionário. Por isso o log não tem <code>GRANT</code> para nenhum perfil (só o dono lê), e por isso ele precisa de uma <strong>política de retenção</strong> própria, decidida pela escola (por exemplo, “o log de chamados fechados há mais de um ano é apagado”). Escreva isso no README, junto da auditoria do <a href="bd8.html">BD8</a>: rastreabilidade é uma medida de <strong>segurança</strong> (art. 46 da LGPD), e o log é guardado com a mesma finalidade. Para o log de usuários, o exercício 13 da Lista faz diferente: registra <strong>quais colunas</strong> mudaram, sem copiar os valores.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Backup e restauração: o pg_dump e o tempo no Neon</h3><p> Os slides da professora abrem este assunto com um comando que leva um segundo para rodar: <code>DROP SCHEMA public CASCADE;</code>. Ele apaga as tabelas, as views, as funções e os triggers, tudo. Antes de qualquer comando, a pergunta para a turma: <strong>o que pode destruir um banco de dados?</strong> As respostas caem em três grupos:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Ameaça</th>
+<th scope="col">Exemplo no help desk</th>
+<th scope="col">O que protege</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Erro humano</strong></td>
+<td><code>DELETE FROM chamado;</code> sem <code>WHERE</code>; um <code>UPDATE</code> de teste rodado no banco de verdade</td>
+<td>Transação (<code>BEGIN</code> … <code>ROLLBACK</code>, <a href="bd6.html">BD6</a>), testar num branch, <strong>backup</strong></td>
+</tr>
+<tr>
+<td><strong>Acesso indevido</strong></td>
+<td>O <code>.env</code> do dono no grupo da turma; <code>GRANT ALL</code> para todo mundo</td>
+<td>Perfis e views (<a href="bd8.html">BD8</a>), senha fora do código (<a href="lp3.html">LP3</a>), auditoria (Passo 6)</td>
+</tr>
+<tr>
+<td><strong>Falha</strong></td>
+<td>O disco do servidor queimou; falta de energia; um <em>ransomware</em> (programa que sequestra os arquivos e pede resgate)</td>
+<td><strong>Backup</strong> guardado em <strong>outro lugar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>segurança da informação</strong> cuida de três coisas no dado, que formam a sigla <strong>CID</strong>: a <strong>confidencialidade</strong> (só vê quem pode), a <strong>integridade</strong> (o dado está certo) e a <strong>disponibilidade</strong> (o dado está lá quando alguém precisa). Repare que você já protegeu duas: a confidencialidade com o <code>GRANT</code>, o <code>REVOKE</code> e as views do <a href="bd8.html">BD8</a>; a integridade com as PKs, FKs e <code>CHECK</code> do <a href="bd4.html">BD4</a> e do <a href="bd5.html">BD5</a>, e agora com o trigger de fechamento. Falta a terceira. <strong>Se o banco sumir, de onde ele volta?</strong></p>
+<p>Um <strong>backup</strong> (cópia de segurança) é uma cópia do banco, guardada <strong>fora dele</strong>, feita para ser <strong>restaurada</strong> quando algo der errado. A regra prática do mercado é a <strong>3-2-1</strong>: <strong>3</strong> cópias (o original e mais duas), em <strong>2</strong> tipos de lugar diferentes (por exemplo, o servidor e um serviço de nuvem), e <strong>1</strong> delas fora da empresa (se a sala pegar fogo, a cópia de fora sobrevive). E três coisas que <strong>parecem</strong> backup, mas não são: a cópia no <strong>mesmo servidor</strong> (o servidor cai e leva a cópia junto); o <strong>CSV</strong> exportado de uma tabela (volta o dado, mas sem FK, view, função nem trigger); e o backup <strong>nunca testado</strong> (no dia do desastre, o arquivo está vazio, ou é de outro banco). A frase dos slides, que vale decorar: <strong>backup que nunca foi restaurado não é backup.</strong></p>
+<p><em>O backup com o <code>pg_dump</code>.</em> O PostgreSQL traz um programa de linha de comando que escreve o banco inteiro num arquivo: o <strong><code>pg_dump</code></strong>. Ele roda no seu computador, conecta no banco como qualquer cliente e gera um arquivo <code>.sql</code> com todos os <code>CREATE</code> e todos os dados. No laboratório, o <code>pg_dump</code> vem no pacote de <strong>binários do PostgreSQL em .zip</strong> para Windows (o da EnterpriseDB, no Para aprofundar), que não precisa instalar: descompacte e use a pasta <code>bin</code>, no Git Bash. Duas regras da documentação do Neon (página <em>Backups with pg_dump</em>, atualizada em 04/11/2026 e lida em 22/12/2026): use a versão do <code>pg_dump</code> <strong>igual à do seu banco</strong> no Neon (confira com <code>SELECT version();</code>), e use a string de conexão <strong>direta</strong>, sem <em>pooling</em> (no botão <em>Connect</em> do Neon, desligue <em>Connection pooling</em>; o endereço direto não tem <code>-pooler</code> no nome do servidor). Para não digitar a senha no terminal, leia a string do <code>.env</code>:</p>
+<div class="code plain"><pre tabindex="0">$ mkdir -p backups
+$ echo "backups/" &gt;&gt; .gitignore
+$ DATABASE_URL=$(grep DATABASE_URL .env | cut -d= -f2-)
+$ pg_dump "$DATABASE_URL" --no-owner -f backups/helpdesk_2026-12-22.sql
+</pre></div>
+<p>A segunda linha não é enfeite: o backup tem <strong>todos os dados pessoais do banco</strong> (a auditoria LGPD do <a href="bd8.html">BD8</a> inteira), e um backup no GitHub fica no histórico para sempre. O <strong><code>--no-owner</code></strong> tira do arquivo o “dono” de cada objeto, para o backup poder ser restaurado por outro usuário (um colega administrador, outro projeto). O livro rodou o <code>pg_dump</code> no banco do capítulo (a mesma estrutura do seu, com os scripts do <a href="bd4.html">BD4</a> ao BD9):</p>
+<div class="code plain"><pre tabindex="0">$ ls -l backups/helpdesk_2026-12-22.sql
+-rw-r--r-- 1 aluno aluno 43769 Dec 22 12:53 backups/helpdesk_2026-12-22.sql
+$ grep -c "" backups/helpdesk_2026-12-22.sql
+1236
+</pre></div>
+<p>São 43 KB e 1.236 linhas de texto. Abra no VS Code e procure: estão lá as 11 tabelas (<code>CREATE TABLE</code>, com a <code>auditoria_chamado</code>), as 5 views, as 6 funções e a procedure (com o corpo inteiro, entre <code>$$</code>), os 2 triggers, as PKs, as FKs, os <code>CHECK</code>, os <code>GRANT</code> dos perfis do <a href="bd8.html">BD8</a> e os dados, em blocos que começam com <code>COPY public.chamado (…) FROM stdin;</code>. Duas coisas <strong>não</strong> estão: os <strong>papéis</strong> (<code>CREATE ROLE</code>), porque eles pertencem ao servidor (ao branch, no Neon), e não ao banco, como você viu no <a href="bd8.html">BD8</a>; e as <strong>senhas</strong>. O arquivo começa com uma linha <code>\restrict</code> e usa <code>COPY … FROM stdin</code>: os dois são do <strong><code>psql</code></strong>, e por isso o backup se restaura pelo terminal, e não pelo DBeaver.</p>
+<p><em>A restauração, testada de verdade.</em> Restaurar no próprio banco que tem os dados daria erro em cada <code>CREATE</code> (“already exists”). O teste certo é restaurar <strong>num banco vazio</strong> e comparar. No Neon, crie um banco novo no mesmo branch (no painel: <em>Postgres database</em> → <em>Databases</em> → <em>Add database</em>, nome <code>restaurado</code>, dono <code>neondb_owner</code>, <em>Create</em>; documentação <em>Manage databases</em>, atualizada em 11/12/2026), copie a string de conexão dele pelo <em>Connect</em> para um arquivo <code>.env.restaurado</code> (que também vai para o <code>.gitignore</code>) e restaure:</p>
+<div class="code plain"><pre tabindex="0">$ RESTAURADO_URL=$(grep DATABASE_URL .env.restaurado | cut -d= -f2-)
+$ psql "$RESTAURADO_URL" -v ON_ERROR_STOP=1 -q -f backups/helpdesk_2026-12-22.sql
+</pre></div>
+<p>O <code>-v ON_ERROR_STOP=1</code> faz o <code>psql</code> parar no primeiro erro (sem ele, um erro no meio passa despercebido no meio de mil linhas). No teste do livro, ele terminou sem nenhum erro. Agora, a parte que transforma “acho que deu certo” em prova. O <strong><code>conferir_restauracao.py</code></strong> conecta nos dois bancos (cada um com o seu <code>.env</code>) e compara: as tabelas e quantas linhas cada uma tem, as views, as funções, as procedures, os triggers e as permissões dos perfis.</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">$ python conferir_restauracao.py .env .env.restaurado
+Original: helpdesk9 | cópia: helpdesk9_restaurado
+  OK         11 de 11 tabelas com as mesmas linhas
+  OK         5 de 5 views
+  OK         7 de 7 funções e procedures
+  OK         2 de 2 triggers
+  OK         16 permissões dos perfis
+A cópia bate com o original.
+</pre></div>
+<p>Agora sim: <strong>um backup testado</strong>. Os 80 chamados, as views do <a href="bd8.html">BD8</a>, as funções e os triggers deste capítulo e as 16 permissões dos perfis voltaram. (Os perfis voltaram porque o banco <code>restaurado</code> está no mesmo branch, onde os papéis já existem. Numa máquina ou num projeto sem os papéis, o <code>psql</code> para no primeiro <code>GRANT</code>: aí, o backup se faz com <code>--no-owner --no-privileges</code> e, depois da restauração, rodam-se os <code>GRANT</code> do <code>08_permissoes.sql</code>. O conferidor avisa: <code>AVISO permissões dos perfis: 16 no original, 0 na cópia</code>.)</p>
+<p><em>Apagar de propósito.</em> Para saber o que um desastre leva, o livro fez um, numa cópia do banco:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">chamado</span><span class="p">;</span>
+<span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">CASCADE</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">ERROR:  cannot drop table chamado because other objects depend on it
+DETAIL:  constraint andamento_numero_chamado_fkey on table andamento depends on table chamado
+constraint chamado_equipamento_numero_chamado_fkey on table chamado_equipamento depends on table chamado
+constraint chamado_tecnico_numero_chamado_fkey on table chamado_tecnico depends on table chamado
+view vw_fila_abertos depends on table chamado
+view vw_prazo_estourado depends on view vw_fila_abertos
+view vw_chamados_por_tecnico depends on table chamado
+HINT:  Use DROP ... CASCADE to drop the dependent objects too.
+NOTICE:  drop cascades to 6 other objects
+DROP TABLE
+</pre></div>
+<p>O primeiro <code>DROP</code> foi recusado, como o <code>DROP TABLE usuario</code> do <a href="bd8.html">BD8</a>. O segundo, com o <code>CASCADE</code> que a dica sugere, levou junto 3 FKs e 3 views, e também os 2 triggers do chamado (que nem aparecem na lista, porque são parte da tabela). E o que <strong>ficou</strong> é quase pior: as funções continuam lá, e <code>SELECT fn_situacao_chamado(80);</code> dá <code>relation "chamado" does not exist</code>; os 28 andamentos continuam lá, órfãos, sem FK nenhuma apontando para um chamado que não existe. O conferidor mostra o tamanho do estrago:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">$ python conferir_restauracao.py .env .env.copia_com_erro
+  FALTA      tabela chamado (80 linhas no original)
+  OK         10 de 11 tabelas com as mesmas linhas
+  FALTA      view vw_chamados_por_tecnico
+  FALTA      view vw_fila_abertos
+  FALTA      view vw_prazo_estourado
+  FALTA      2 de 5 views
+  OK         7 de 7 funções e procedures
+  FALTA      trigger chamado.trg_chamado_auditoria
+  FALTA      trigger chamado.trg_chamado_fechamento
+  FALTA      0 de 2 triggers
+  AVISO      permissões dos perfis: 16 no original, 11 na cópia (se o backup foi feito com --no-privileges, rode o 08_permissoes.sql na cópia)
+A cópia NÃO bate com o original: 8 problema(s).
+</pre></div>
+<p>Com o <code>pg_dump</code>, a volta é restaurar o arquivo num banco vazio, como você acabou de fazer, e trocar a string de conexão. Mas repare no custo: o backup é uma <strong>foto</strong> de quando foi feito. Se o <code>pg_dump</code> é de ontem às 18h, tudo o que aconteceu hoje de manhã (os chamados abertos, os fechamentos) <strong>se perde</strong>. É aqui que o Neon tem uma ferramenta que o <code>pg_dump</code> não tem.</p>
+<p><em>O tempo no Neon: branch e restauração por ponto no tempo.</em> O que segue foi conferido na documentação oficial do Neon, lida em 22/12/2026: as páginas <em>Branches</em> e <em>Instant restore</em> (atualizadas em 18/12/2026) e <em>History window</em> (atualizada em 29/11/2026). O painel muda de vez em quando: vale conferir de novo antes da aula.</p>
+<ul>
+<li><strong>Branch</strong> (ramificação) é uma <strong>cópia completa</strong> do banco, criada em segundos, como o branch do Git do <a href="lp3.html">LP3</a>: o que você faz nela <strong>não mexe</strong> no original. A cópia leva os dados, as tabelas, as views, as funções, os triggers e também os <strong>papéis e as senhas</strong> do branch de origem. Cada branch tem o seu próprio endereço (o servidor que começa com <code>ep-</code> muda), e portanto a sua string de conexão (no <em>Connect</em>, escolha o branch). No plano gratuito, o branch novo vem marcado para <strong>ser apagado sozinho depois de 1 dia</strong> (dá para escolher 1 hora, 1 dia, 7 dias, ou desmarcar).</li>
+<li><strong>Histórico</strong> (<em>history window</em>): o Neon guarda, por um tempo, <strong>todas as mudanças</strong> do banco. No plano gratuito, o histórico é de <strong>6 horas</strong> (o padrão e o máximo), limitado a 1 GB de mudanças. Dentro dessa janela, dá para criar um branch com os dados <strong>de um momento do passado</strong> e, principalmente, fazer a <strong>restauração instantânea</strong> (<em>instant restore</em>): voltar um branch inteiro para um horário exato.</li>
+<li><strong>Restaurar sobrescreve tudo</strong>: os dados e a estrutura do branch voltam a ser os daquele horário (não é uma mistura: o que aconteceu depois some). Por segurança, o Neon cria sozinho um branch de backup com o estado de antes da restauração, com o nome <code>main_old_</code> seguido de data e hora. As conexões abertas caem por alguns segundos e voltam com a mesma string.</li>
+<li><strong>Time Travel Assist</strong>: antes de restaurar, o painel deixa rodar consultas <strong>só de leitura</strong> no banco como ele era num horário do passado, para conferir se aquele é mesmo o momento certo.</li>
+</ul>
+<p>O roteiro da prática, que é o da professora (“apagar de propósito e recuperar”):</p>
+<ol>
+<li><strong>O branch de segurança.</strong> No painel do projeto, <em>Branches</em> → <em>New branch</em>. <em>Parent branch</em>: <code>main</code>. Nome: <code>antes-do-erro</code>. Dados: <em>Current data</em>. Clique em <em>Create</em>. Copie a string de conexão do branch novo (<em>Connect</em>, escolhendo <code>antes-do-erro</code>) para um <code>.env.branch</code>.</li>
+<li><strong>Anote a hora.</strong> No DBeaver, conectado no <code>main</code>: <code>SELECT now();</code>. A hora vem em UTC (três horas à frente de Brasília): anote <strong>como o banco mostrou</strong>.</li>
+<li><strong>O erro, de propósito.</strong> Ainda no <code>main</code>: <code>DROP TABLE chamado CASCADE;</code>. Confira: <code>SELECT count(*) FROM chamado;</code> dá <code>relation "chamado" does not exist</code>, e a <code>vw_fila_abertos</code> sumiu.</li>
+<li><strong>O branch está intacto.</strong> Conecte no <code>antes-do-erro</code> (uma conexão nova no DBeaver, com a string do <code>.env.branch</code>): <code>SELECT count(*) FROM chamado;</code> dá <strong>80</strong>. E <code>python conferir_restauracao.py .env.branch .env</code> mostra o estrago no <code>main</code>, com a mesma lista de <code>FALTA</code> de cima.</li>
+<li><strong>Voltar no tempo.</strong> No painel, escolha o branch <code>main</code>, depois <em>Postgres database</em> → <em>Backup &amp; Restore</em> → <em>Restore from history</em>. Em <em>From history</em>, escolha o horário <strong>um minuto antes</strong> do que você anotou no passo 2 (se quiser, confira antes pelo Time Travel Assist: o <code>SELECT count(*) FROM chamado</code> naquele horário dá 80). Clique em <em>Next</em>, leia a confirmação e clique em <em>Restore</em>.</li>
+<li><strong>Conferir.</strong> No DBeaver, reconecte no <code>main</code> (a conexão caiu durante a restauração): <code>SELECT count(*) FROM chamado;</code> volta a dar <strong>80</strong>, e a view que o <code>CASCADE</code> levou voltou junto. Rode <code>python conferir_restauracao.py .env.branch .env</code>: tem de dizer <code>A cópia bate com o original.</code> Em <em>Branches</em>, apareceu o <code>main_old_…</code>: é o banco <strong>com</strong> o erro, guardado pelo Neon. Quando tiver certeza, apague esse branch e o <code>antes-do-erro</code> (no menu ⋮ do branch, <em>Delete</em>): branch apagado não volta.</li>
+</ol>
+<p>Três ferramentas, três momentos. O <strong>branch</strong> é para <strong>antes</strong> de arriscar: vai testar um <code>UPDATE</code> grande, uma migração, um trigger novo? Teste no branch; deu errado, apague o branch. A <strong>restauração por ponto no tempo</strong> é para <strong>logo depois</strong> do erro, dentro da janela de 6 horas: volta tudo até o minuto anterior, sem perder a manhã de trabalho. E o <strong><code>pg_dump</code></strong> é para <strong>quando tudo cai</strong>, inclusive o Neon (ou a conta do Neon): é a cópia fora, a do “1” da regra 3-2-1, e a única que fica guardada por mais de 6 horas no plano gratuito. A própria documentação do Neon diz isso: para um <code>DELETE</code> acidental, primeiro a restauração instantânea; o <code>pg_dump</code> é para a cópia fora da plataforma, para guardar por mais tempo e para mudar de servidor.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">um plano de backup responde a quatro perguntas</span></div>
+<p><strong>O quê</strong> (o banco inteiro: estrutura e dados, e os scripts no Git, que recriam a estrutura); <strong>com que frequência</strong> (quanto de trabalho a escola aceita perder: um backup por dia perde, no pior caso, um dia); <strong>onde</strong> (a regra 3-2-1: nunca só no mesmo lugar do original, e nunca no GitHub, porque tem dado pessoal); e <strong>quem testa a restauração, e quando</strong> (um backup que ninguém restaurou não é backup). No help desk do livro: histórico de 6 horas do Neon para os erros do dia, um <code>pg_dump</code> por semana guardado fora (num drive da escola, com acesso restrito) e uma restauração de teste por mês, conferida pelo <code>conferir_restauracao.py</code>. O Desafio (b) pede o seu plano, no README.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>syntax error at or near "BEGIN"</code> (ou no primeiro <code>;</code> do corpo)</td>
+<td>Faltou a moldura <code>$$ … $$</code>, ou o DBeaver rodou só um pedaço (<code>Ctrl+Enter</code> numa linha do meio)</td>
+<td>Ponha o corpo entre <code>$$</code>; selecione a função inteira ou rode o arquivo com <code>Alt+X</code></td>
+</tr>
+<tr>
+<td><code>syntax error at or near ";"</code> apontando o último <code>END;</code> da função</td>
+<td>Faltou um <code>END IF;</code>, ou escreveu <code>ELSE IF</code> em vez de <code>ELSIF</code> (o <code>ELSE IF</code> abre um segundo <code>IF</code> que fica sem <code>END IF</code>)</td>
+<td><code>ELSIF</code>, tudo junto; um <code>END IF;</code> para cada <code>IF</code></td>
+</tr>
+<tr>
+<td><code>query has no destination for result data</code></td>
+<td><code>SELECT</code> sem <code>INTO</code> dentro da função</td>
+<td><code>SELECT … INTO v_variavel …</code></td>
+</tr>
+<tr>
+<td><code>control reached end of function without RETURN</code></td>
+<td>Um caminho do <code>IF</code> não tem <code>RETURN</code> (faltou o <code>ELSE</code>)</td>
+<td>Todo caminho termina num <code>RETURN</code>; ponha o <code>ELSE</code></td>
+</tr>
+<tr>
+<td>O <code>atrasado</code> nunca aparece</td>
+<td>Os testes do <code>IF</code> estão do mais fraco para o mais exigente</td>
+<td>Do mais exigente para o mais fraco; teste os três caminhos</td>
+</tr>
+<tr>
+<td><code>operator does not exist: date &lt;= integer</code></td>
+<td>Comparou a data, e não a quantidade de dias ou horas</td>
+<td>Calcule primeiro (<code>v_dias := CURRENT_DATE - p_abertura;</code>) e compare o número</td>
+</tr>
+<tr>
+<td><code>function fn_situacao_chamado(integer) does not exist</code>, mas ela existe</td>
+<td>Os tipos dos argumentos não batem (ou o nome tem erro de digitação)</td>
+<td>Confira com <code>\df fn_*</code>; passe os argumentos com os tipos certos</td>
+</tr>
+<tr>
+<td><code>invalid input syntax for type numeric</code></td>
+<td>Passou um texto (uma data) num parâmetro de número: a ordem dos argumentos trocou</td>
+<td>Confira a ordem dos parâmetros</td>
+</tr>
+<tr>
+<td><code>Chamado 999 não existe</code></td>
+<td>É a sua validação funcionando (<code>RAISE EXCEPTION</code>)</td>
+<td>Nada a corrigir: é o resultado certo</td>
+</tr>
+<tr>
+<td><code>… is a procedure</code> / <code>HINT: To call a procedure, use CALL.</code></td>
+<td>Chamou a procedure com <code>SELECT</code></td>
+<td><code>CALL fechar_chamado(…);</code></td>
+</tr>
+<tr>
+<td><code>permission denied for table chamado</code> no <code>CALL</code></td>
+<td>A procedure roda com as permissões de quem chama (o atendente não fecha chamado)</td>
+<td>É o certo; quem fecha é o técnico</td>
+</tr>
+<tr>
+<td><code>function fn_registrar_fechamento() does not exist</code> no <code>CREATE TRIGGER</code></td>
+<td>O trigger foi criado antes da função</td>
+<td>Ordem: coluna → função → trigger</td>
+</tr>
+<tr>
+<td><code>record "new" has no field "…"</code></td>
+<td>Nome de coluna errado no <code>NEW.</code> (ou a coluna ainda não existe)</td>
+<td>Confira o nome (<code>\d chamado</code>); crie a coluna antes</td>
+</tr>
+<tr>
+<td><code>control reached end of trigger procedure without RETURN</code></td>
+<td>Faltou o <code>RETURN NEW</code> na função de trigger</td>
+<td><code>RETURN NEW;</code> antes do <code>END;</code></td>
+</tr>
+<tr>
+<td><code>UPDATE 0</code>, sem erro, com o trigger ligado</td>
+<td>A função <code>BEFORE</code> devolveu <code>NULL</code> (a linha não é gravada)</td>
+<td><code>RETURN NEW;</code> (para barrar, <code>RAISE EXCEPTION</code>, que avisa)</td>
+</tr>
+<tr>
+<td>O trigger <code>AFTER</code> muda o <code>NEW</code>, e nada acontece</td>
+<td>No <code>AFTER</code>, a linha já foi gravada</td>
+<td>Use <code>BEFORE</code> para mudar a linha</td>
+</tr>
+<tr>
+<td>O trigger não disparou</td>
+<td>O <code>UPDATE</code> mexeu só em colunas que não estão no <code>OF</code> (o do Passo 5 olha <code>status</code> e <code>data_fechamento</code>); ou o comando foi um <code>INSERT</code>/<code>TRUNCATE</code></td>
+<td>Confira o evento e as colunas do <code>CREATE TRIGGER</code></td>
+</tr>
+<tr>
+<td><code>permission denied for table auditoria_chamado</code> no <code>UPDATE</code> do técnico</td>
+<td>A função da auditoria roda com as permissões de quem disparou</td>
+<td><code>SECURITY DEFINER</code> com <code>SET search_path</code> (nunca <code>GRANT INSERT</code> no log)</td>
+</tr>
+<tr>
+<td>O log tem 80 linhas de um <code>UPDATE</code> “que não mudou nada”</td>
+<td><code>UPDATE … SET status = status</code> também dispara</td>
+<td>Normal; para registrar só mudanças, compare <code>OLD</code> e <code>NEW</code></td>
+</tr>
+<tr>
+<td>O <code>TRUNCATE</code> apagou tudo e o log não registrou</td>
+<td><code>TRUNCATE</code> não dispara trigger de linha (<code>FOR EACH ROW</code>)</td>
+<td>Saiba o limite; a proteção contra isso é o backup</td>
+</tr>
+<tr>
+<td><code>pg_dump: error: aborting because of server version mismatch</code></td>
+<td>O <code>pg_dump</code> é mais velho que o servidor</td>
+<td>Use o <code>pg_dump</code> da mesma versão do Neon (<code>SELECT version();</code>)</td>
+</tr>
+<tr>
+<td><code>\restrict</code> ou <code>COPY … FROM stdin</code> dá erro no DBeaver</td>
+<td>O backup do <code>pg_dump</code> é feito para o <code>psql</code></td>
+<td>Restaure pelo terminal: <code>psql "$URL" -v ON_ERROR_STOP=1 -f backup.sql</code></td>
+</tr>
+<tr>
+<td><code>relation "…" already exists</code> ao restaurar</td>
+<td>Restaurou num banco que já tinha as tabelas</td>
+<td>Restaure num banco vazio (ou num branch novo)</td>
+</tr>
+<tr>
+<td><code>role "tecnico_role" does not exist</code> ao restaurar</td>
+<td>O backup tem os <code>GRANT</code>, e o servidor de destino não tem os papéis</td>
+<td>Crie os papéis antes, ou faça o backup com <code>--no-privileges</code></td>
+</tr>
+<tr>
+<td>O backup apareceu no GitHub</td>
+<td>A pasta <code>backups/</code> não estava no <code>.gitignore</code></td>
+<td><code>.gitignore</code> antes do primeiro backup; se subiu, trate como vazamento (LGPD)</td>
+</tr>
+<tr>
+<td>A restauração do Neon “não acha” o horário</td>
+<td>Passou da janela de 6 horas do plano gratuito, ou a hora anotada era de Brasília</td>
+<td>Restaure dentro da janela; use a hora do <code>SELECT now()</code> (UTC)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “escreva em PostgreSQL um trigger que grave a data de fechamento quando o status do chamado virar fechado”, e cole <strong>só</strong> o <code>CREATE TABLE chamado</code> (nunca linhas da tabela, nunca o <code>.env</code>). Antes de rodar, procure os vícios mais comuns. Sintaxe de outro banco: <code>CREATE TRIGGER … BEGIN … END</code> direto, sem função (é do MySQL), <code>FOR EACH ROW BEGIN SET NEW.data_fechamento = NOW(); END</code> (MySQL), <code>:NEW</code> com dois-pontos (Oracle), <code>DELIMITER //</code> (MySQL), <code>EXECUTE PROCEDURE</code> (funciona, mas é a escrita antiga do PostgreSQL). Lógica: o <code>IF</code> sem comparar <code>OLD</code> e <code>NEW</code> (a data muda de novo a cada <code>UPDATE</code> de um chamado já fechado), o <code>UPDATE OF status</code> sozinho (um <code>UPDATE</code> só da <code>data_fechamento</code> passa por fora e a data digitada fica), <code>AFTER UPDATE</code> mudando o <code>NEW</code> (não faz nada), <code>RETURN NULL</code> no <code>BEFORE</code> (o <code>UPDATE</code> some), <code>CURRENT_DATE</code> numa coluna <code>TIMESTAMP</code> (perde a hora, e o prazo de 2 horas da prioridade alta deixa de fazer sentido). Na auditoria: tabela de log com FK <code>ON DELETE CASCADE</code> para o chamado (o log some junto com o que devia registrar) e <code>GRANT INSERT, SELECT</code> no log para todos os perfis “para não dar erro”. No backup: comandos com a senha na linha (<code>PGPASSWORD=… pg_dump …</code> colado num README) e “backup” que é só um <code>COPY … TO</code> de uma tabela em CSV. A IA não conhece as <strong>suas</strong> decisões (o relógio do servidor vence o digitado; o log sem FK; o <code>SECURITY DEFINER</code>): rode o que ela gerar num <strong>branch</strong>, passe pelos testes da Lista e leia cada linha antes de levar para o <code>main</code>.</p>
+<h2 id="no-celular">No celular</h2>
+<p>O <strong>SQL Editor</strong> do Neon roda no navegador do celular, e quase tudo deste capítulo funciona lá: os scripts <code>09_</code> (cole a função inteira, com os <code>$$</code>, e rode), os testes com <code>SELECT fn_situacao_chamado(80, '2026-12-18 09:10');</code>, o <code>CALL</code> e os <code>UPDATE</code> dentro de <code>BEGIN</code> … <code>ROLLBACK</code>. Os avisos do <code>RAISE NOTICE</code> podem não aparecer no SQL Editor: para ver o resultado de um teste, prefira um <code>SELECT</code>. O painel do Neon no celular faz a parte do tempo: criar o branch <code>antes-do-erro</code> (<em>Branches</em> → <em>New branch</em>), ver a lista de branches e restaurar por ponto no tempo (<em>Backup &amp; Restore</em>). O <code>pg_dump</code> e o <code>conferir_restauracao.py</code>, não: eles precisam de terminal e de Python com o <code>psycopg</code>. O exercício 14 da Lista (Python puro) roda inteiro no <strong>Pydroid 3</strong>, com o <code>pytest</code> instalado pelo menu <em>Pip</em>.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linguagem procedural do PostgreSQL</td>
+<td>PL/pgSQL (Procedural Language/PostgreSQL)</td>
+</tr>
+<tr>
+<td>Função, procedimento armazenado</td>
+<td>Function, stored procedure</td>
+</tr>
+<tr>
+<td>Parâmetro, valor padrão</td>
+<td>Parameter, default value</td>
+</tr>
+<tr>
+<td>Variável, atribuição</td>
+<td>Variable, assignment</td>
+</tr>
+<tr>
+<td>Bloco anônimo</td>
+<td>Anonymous code block (<code>DO</code>)</td>
+</tr>
+<tr>
+<td>Levantar uma exceção, aviso</td>
+<td>Raise an exception, notice</td>
+</tr>
+<tr>
+<td>Laço</td>
+<td>Loop</td>
+</tr>
+<tr>
+<td>Gatilho</td>
+<td>Trigger</td>
+</tr>
+<tr>
+<td>Antes, depois, para cada linha</td>
+<td>Before, after, for each row</td>
+</tr>
+<tr>
+<td>Linha antiga, linha nova</td>
+<td>OLD, NEW</td>
+</tr>
+<tr>
+<td>Auditoria, trilha de auditoria, rastreabilidade</td>
+<td>Audit, audit trail, traceability</td>
+</tr>
+<tr>
+<td>Com os direitos do dono, com os direitos de quem chama</td>
+<td>Security definer, security invoker</td>
+</tr>
+<tr>
+<td>Cópia de segurança, restauração</td>
+<td>Backup, restore</td>
+</tr>
+<tr>
+<td>Despejo (o arquivo do <code>pg_dump</code>)</td>
+<td>Dump</td>
+</tr>
+<tr>
+<td>Restauração por ponto no tempo</td>
+<td>Point-in-time restore (PITR), instant restore</td>
+</tr>
+<tr>
+<td>Ramificação</td>
+<td>Branch</td>
+</tr>
+<tr>
+<td>Janela de histórico</td>
+<td>History window (restore window)</td>
+</tr>
+<tr>
+<td>Confidencialidade, integridade, disponibilidade</td>
+<td>Confidentiality, integrity, availability (CIA)</td>
+</tr>
+<tr>
+<td>Sequestro de dados</td>
+<td>Ransomware</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) <strong>O programa chama a procedure.</strong> No <code>chamados_bd.py</code> do <a href="bd7.html">BD7</a> (na versão do Desafio do <a href="bd8.html">BD8</a>, com o perfil certo), acrescente ao menu a opção “fechar chamado”, para o computador dos <strong>técnicos</strong> (com um <code>.env.tecnico</code> com o login <code>ana_souza</code>, que também vai para o <code>.gitignore</code>). A função Python <code>fechar_chamado(conexao, numero, matricula, texto)</code> só chama a procedure (<code>conexao.execute("CALL fechar_chamado(%s, %s, %s)", (numero, matricula, texto))</code>, com os parâmetros do <a href="bd7.html">BD7</a>, nunca com f-string) e faz o <code>commit</code>. E as mensagens? O <code>RAISE EXCEPTION</code> da procedure chega no Python como uma exceção <code>psycopg.errors.RaiseException</code>, com o texto em <code>erro.diag.message_primary</code>: mostre esse texto ao técnico (“Chamado 999 não existe”) em vez do <em>traceback</em>. Escreva dois testes pytest: um que fecha um chamado aberto e confere a <code>data_fechamento</code> preenchida (pelo trigger), e outro que tenta fechar um chamado já fechado e confere a mensagem. <em>Confira:</em> os dois testes passam, e a auditoria mostra o fechamento com <code>usuario_banco = ana_souza</code>.</p>
+<p>(b) <strong>O plano de backup do help desk.</strong> No README do <code>helpdesk-bd</code>, escreva o plano de backup com as quatro perguntas do Fundamento do Passo 7 (o quê, com que frequência, onde, quem testa) e com a regra 3-2-1, dizendo onde fica cada uma das três cópias. Depois, <strong>teste o plano</strong>: faça um <code>pg_dump</code>, restaure num banco novo e cole no README a saída do <code>conferir_restauracao.py</code> com <code>A cópia bate com o original.</code> E responda: (1) se o erro acontecer às 10h e for percebido às 17h, qual das três ferramentas salva o dia, e o que se perde? (2) Os papéis e as senhas estão no seu <code>pg_dump</code>? Se o projeto do Neon sumir, como eles voltam? (3) Por quanto tempo a escola deve guardar um backup, pensando na política de retenção da LGPD do <a href="bd8.html">BD8</a> (o backup também guarda o dado que a política mandou apagar)?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem. Antes de começar, rode o <code>06_popular.sql</code> e os quatro scripts <code>09_</code> (se ainda não rodou). Há três jeitos de conferir, e cada exercício diz qual. (1) <strong>Consultas, funções, procedures e triggers</strong> vão no <code>respostas.sql</code>, embaixo do marcador do exercício, e se conferem com <code>python conferir_consultas.py respostas.sql</code> (ou só um: <code>--so 6</code>). Nos exercícios de consulta (1 e 5), é <strong>um comando só</strong>, e o conferidor compara o resultado sem mostrar a resposta, como no <a href="bd8.html">BD8</a>. Nos outros, o bloco pode ter vários comandos (a função e depois o trigger), e o conferidor roda o bloco num rascunho e depois <strong>chama a sua função com casos de teste</strong> de resposta conhecida, como o pytest do <a href="lp12.html">LP12</a>: se um caso falha, ele mostra o comando, o que veio e o que era esperado. Cada bloco roda <strong>sozinho</strong>: se ele usa a função de outro exercício, copie essa função para o bloco também. O relógio do conferidor fica congelado em 21/12/2026, 12h. (2) <strong>O Python</strong> (exercício 14) se confere com <code>pytest lista</code>. (3) <strong>O backup</strong> (exercício 15) se confere com o <code>conferir_restauracao.py</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li>
+<p>A fila em 18/12/2026 às 9h10: da <code>vw_fila_abertos</code>, número, prioridade e a situação (<code>fn_situacao_chamado</code> com o relógio daquela hora), pelo número. <em>Confira:</em> 17 linhas, e só <strong>uma</strong> com <code>atenção</code>. Qual? Por que ela, e não o 79, que também é de dezembro?</p>
+</li>
+<li>
+<p>Escreva a função <code>fn_prazo_horas(p_nivel VARCHAR) RETURNS INTEGER</code>, que devolve o prazo (em horas) de uma prioridade, com <code>DECLARE</code> e <code>SELECT INTO</code>. Prioridade que não existe devolve vazio (sem erro). <em>Confira:</em> 4 casos (<code>'alta'</code> dá 2, <code>'urgente'</code> dá <code>NULL</code>). Se der <code>query has no destination for result data</code>, releia o Passo 2.</p>
+</li>
+<li>
+<p>Do pseudocódigo ao PL/pgSQL. Este é o pseudocódigo da professora, no estilo do <a href="lp4.html">LP4</a>. Escreva a função <code>fn_carga(p_total INTEGER) RETURNS TEXT</code>:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">funcao carga(total: inteiro): texto
+    se total &gt;= 3 entao
+        retorne "sobrecarregado"
+    senao se total &gt;= 1 entao
+        retorne "ocupado"
+    senao
+        retorne "livre"
+    fimse
+fimfuncao
+</pre></div>
+<p><em>Confira:</em> 5 casos, de 0 a 7. Depois, troque a ordem dos dois primeiros testes e rode o conferidor de novo: qual caso ele pega?</p>
+</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="4">
+<li>A função <code>fn_carga_tecnico(p_matricula VARCHAR) RETURNS TEXT</code>: conta (com <code>SELECT count(*) INTO</code>) os chamados <strong>em atendimento</strong> do técnico, pela <code>chamado_tecnico</code>, e devolve a carga pela <code>fn_carga</code> (copie a do exercício 3 para o bloco, em cima). <em>Confira:</em> 4 casos: o Bruno (<code>T-014</code>) está <code>ocupado</code>, a Gisele (<code>T-035</code>) está <code>livre</code>, e o último caso põe o Bruno no chamado 73 e espera <code>sobrecarregado</code>. Se o Bruno aparecer <code>sobrecarregado</code> logo no primeiro caso, você contou todos os chamados dele, e não só os em atendimento.</li>
+<li><strong>Sem laço.</strong> A <code>fn_contar_situacao</code> do Passo 3 percorre a fila com <code>FOR</code>. Escreva a consulta que dá, de uma vez, a situação em 18/12 às 9h10 e quantos chamados há em cada uma, <strong>dos 80</strong> (não só da fila), do maior para o menor; no empate, pela situação. <em>Confira:</em> 4 linhas, a primeira com 63. Se voltarem 3, você filtrou a fila.</li>
+<li><strong>Uma guarda na função.</strong> Hoje, <code>fn_horas_aberto(80, '2026-12-18 07:00')</code> devolve um número negativo (o chamado nem tinha sido aberto às 7h). Com <code>CREATE OR REPLACE</code>, mude a função para recusar, com <code>RAISE EXCEPTION</code>, uma hora antes da abertura, com uma mensagem que tenha as palavras <code>antes da abertura</code>. <em>Confira:</em> 4 casos (o 80 às 9h10 continua dando 1.6, o 60 continua dando 1.2).</li>
+<li><strong>Laço que monta um texto.</strong> A função <code>fn_texto_andamentos(p_numero INTEGER) RETURNS TEXT</code> percorre os andamentos do chamado, pela sequência, com <code>FOR … IN SELECT … LOOP</code>, e monta um texto só: <code>1) Switch da sala 105 sem energia | 2) Fonte do switch trocada; internet voltou</code>. Chamado sem andamento devolve <code>sem andamentos</code>. Dica: uma variável <code>RECORD</code> guarda a linha inteira (<code>v_andamento.texto</code>), e o <code>||</code> cola textos. <em>Confira:</em> 3 casos (os chamados 4, 63 e 80).</li>
+<li><strong>Abrir chamado com validação</strong> (o exercício guiado dos slides da professora). A procedure <code>abrir_chamado(p_descricao TEXT, p_sala VARCHAR, p_nivel VARCHAR, p_id_usuario INTEGER)</code> recusa a descrição vazia ou só com espaços (mensagem com <code>Descreva o problema</code>) e a prioridade que não existe (mensagem com o nome da prioridade, como <code>Prioridade urgente não existe</code>), e abre o chamado. <em>Confira:</em> 4 casos: o chamado aberto ganha o número 81, com status <code>aberto</code>; e o usuário 99, quem recusa? (Você precisou escrever essa validação?)</li>
+<li><strong>Reabrir.</strong> A procedure <code>reabrir_chamado(p_numero INTEGER, p_motivo TEXT)</code> só reabre chamado <strong>fechado</strong> (outro status: erro com <code>não está fechado</code>; chamado que não existe: erro com <code>não existe</code>), escreve o andamento <code>Reaberto: </code> seguido do motivo, na próxima sequência, e muda o status para <code>'em atendimento'</code>. <em>Confira:</em> 4 casos. Um deles confere que a <code>data_fechamento</code> ficou vazia: quem apagou a data, se a sua procedure não mexe nela?</li>
+<li><strong>Trigger que padroniza.</strong> O <a href="bd6.html">BD6</a> corrigiu à mão o <code>'lab 3'</code> e o <code>'Sala 204'</code> do CSV de Lógica. Crie a função e o trigger <code>trg_chamado_padronizar</code> (<code>BEFORE INSERT</code> em <code>chamado</code>) que tiram os espaços sobrando da sala e da descrição (<code>btrim</code>) e põem a sala com a primeira letra maiúscula (<code>initcap</code>). <em>Confira:</em> 3 casos (<code>'  lab 3 '</code> vira <code>'Lab 3'</code>, <code>'SECRETARIA'</code> vira <code>'Secretaria'</code>, <code>'204'</code> continua <code>'204'</code>). Com <code>AFTER INSERT</code>, o que o conferidor diz? Por quê?</li>
+<li><strong>Trigger que barra.</strong> Crie a função e o trigger <code>trg_chamado_nao_apagar</code> (<code>BEFORE DELETE</code> em <code>chamado</code>) que recusam <strong>qualquer</strong> exclusão de chamado com <code>RAISE EXCEPTION</code> e uma mensagem com <code>não se apaga</code>. <em>Confira:</em> 3 casos (um deles confere que o <code>UPDATE</code> continua funcionando). Depois, responda no comentário: com esse trigger, a auditoria do Passo 6 ainda registra algum <code>DELETE</code>? E um <code>TRUNCATE chamado CASCADE;</code> é barrado?</li>
+<li><strong>Um trigger que conversa com outra tabela.</strong> Quando o técnico registra o <strong>primeiro andamento</strong> de um chamado que ainda está <code>'aberto'</code>, o chamado deve passar sozinho para <code>'em atendimento'</code>. Crie a função e o trigger <code>trg_andamento_inicia</code> (<code>AFTER INSERT</code> em <code>andamento</code>). Chamado fechado, ou já em atendimento, não muda. <em>Confira:</em> 3 casos. Se o caso do chamado 60 der <code>em atendimento</code>, o seu <code>UPDATE</code> não confere o status antigo: um andamento num chamado fechado o reabriu (e o trigger do Passo 5 apagou a data!).</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="13">
+<li><strong>Auditoria do cadastro, sem copiar o dado.</strong> O cadastro do usuário tem e-mail (<a href="bd8.html">BD8</a>: dado pessoal). Crie a tabela <code>auditoria_usuario</code> (<code>id_auditoria</code> com IDENTITY, <code>id_usuario</code>, <code>data_hora</code> com o padrão do relógio e <code>colunas_alteradas</code>, um texto), a função e o trigger <code>trg_usuario_auditoria</code> (<code>AFTER UPDATE</code> em <code>usuario</code>) que registram <strong>quais colunas mudaram</strong> (entre <code>nome</code>, <code>email</code> e <code>setor</code>, nessa ordem, separadas por vírgula e espaço), <strong>sem guardar nenhum valor</strong>. <code>UPDATE</code> que não muda nada não grava linha. Dica: <code>NEW.email IS DISTINCT FROM OLD.email</code> é verdadeiro quando o e-mail mudou, e funciona até com o setor vazio (o <code>&lt;&gt;</code> com <code>NULL</code> dá “não sei”, como no <a href="bd5.html">BD5</a>). <em>Confira:</em> 4 casos (o último procura um <code>@</code> em qualquer lugar do log, e espera zero). Explique em duas linhas por que esse log é melhor para a LGPD que o <code>to_jsonb(OLD)</code> do Passo 6, e o que ele <strong>não</strong> consegue responder.</li>
+<li><strong>Python: a mesma regra nos dois lados.</strong> No <code>lista/prazo.py</code>, complete <code>classificar_prazo(horas, prazo)</code> (a regra da <code>fn_classificar_prazo</code>) e <code>situacao(chamado, agora)</code>, que recebe um chamado como dicionário (o do <a href="lp10.html">LP10</a>, com <code>status</code>, <code>nivel_prioridade</code> e <code>data_abertura</code>) e devolve a situação, usando o dicionário <code>PRAZOS</code>; prioridade desconhecida: <code>ValueError</code>. Arredonde as horas em uma casa antes de classificar, como a <code>fn_horas_aberto</code>. <em>Confira:</em> <code>pytest lista</code> passa os 10 testes, que usam os mesmos chamados e o mesmo relógio do Passo 2. Se o Python e o banco discordarem num caso, qual dos dois você corrige, e como descobre?</li>
+<li><strong>Ensaio de desastre</strong> (no seu banco, sem conferidor de consultas). Faça o <code>pg_dump</code> do seu banco (Passo 7), restaure num banco novo no Neon (<code>ensaio</code>) e rode o <code>conferir_restauracao.py .env .env.ensaio</code>. <em>Confira:</em> <code>A cópia bate com o original.</code> Agora, <strong>no <code>ensaio</code></strong> (nunca no seu banco!), rode <code>DROP TABLE chamado CASCADE;</code> e o conferidor de novo. <em>Confira:</em> 8 problemas. Escreva no README a lista do que o <code>CASCADE</code> levou e do que ficou para trás. Por fim, conserte o <code>ensaio</code> sem o backup, só com os scripts do repositório: dá? O que você <strong>não</strong> consegue trazer de volta assim?</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes. Teste tudo dentro de <code>BEGIN</code> … <code>ROLLBACK</code>, ou num branch.</p>
+<ol>
+<li><strong>A função que devolve uma tabela.</strong> Uma função pode devolver várias linhas, como uma view com parâmetro: <code>RETURNS TABLE (numero INTEGER, situacao TEXT)</code> e, no corpo, <code>RETURN QUERY SELECT …;</code>. Escreva a <code>fn_fila_em(p_agora TIMESTAMP)</code>, que devolve a fila com a situação naquela hora, e use como tabela: <code>SELECT * FROM fn_fila_em('2026-12-18 09:10') WHERE situacao = 'atrasado';</code>. Quando isso é melhor que uma view? Documentação: <a href="https://postgresql.org/docs/current/plpgsql-control-structures.html" rel="noopener">postgresql.org/docs/current/plpgsql-control-structures.html</a> (<em>RETURN QUERY</em>).</li>
+<li><strong>O balcão fecha pela procedure, e só por ela.</strong> Crie uma versão da procedure com <code>SECURITY DEFINER</code> e <code>SET search_path</code> (como a função da auditoria) e dê <code>EXECUTE</code> nela só para o <code>atendente_role</code> (<code>REVOKE EXECUTE ON PROCEDURE … FROM PUBLIC;</code> antes). Agora o atendente fecha o chamado <strong>pela procedure</strong>, mas continua recusado num <code>UPDATE</code> direto. Por que isso é mais seguro que dar <code>UPDATE (status)</code> ao atendente? E qual é o perigo de uma procedure <code>SECURITY DEFINER</code> mal escrita? Documentação: <a href="https://postgresql.org/docs/current/sql-createfunction.html" rel="noopener">postgresql.org/docs/current/sql-createfunction.html</a> (<em>Writing SECURITY DEFINER Functions Safely</em>).</li>
+<li><strong>Backup em formato próprio e restauração de uma tabela só.</strong> O <code>pg_dump -Fc</code> (formato <em>custom</em>, o que a documentação do Neon recomenda) gera um arquivo compactado que se restaura com o <code>pg_restore</code>. Com <code>pg_restore --list</code> você vê o índice do arquivo, e com <code>pg_restore -t chamado</code> restaura só uma tabela. Teste no <code>ensaio</code> do exercício 15: o que volta e o que não volta (as FKs? as views?) quando você restaura só o <code>chamado</code>? Documentação: <a href="https://postgresql.org/docs/current/app-pgrestore.html" rel="noopener">postgresql.org/docs/current/app-pgrestore.html</a>.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li><code>sql/09_funcoes.sql</code> cria as quatro funções, roda de novo sem erro e está no Git</li>
+<li>Sei ler e escrever uma função PL/pgSQL: parâmetros (<code>p_</code>), <code>RETURNS</code>, <code>DECLARE</code> (<code>v_</code>), <code>:=</code>, <code>SELECT INTO</code>, <code>IF</code>/<code>ELSIF</code>/<code>ELSE</code>, <code>RETURN</code>, <code>FOR</code></li>
+<li>Testei cada função com casos de resposta conhecida, inclusive as fronteiras, com o relógio congelado (<code>p_agora</code>)</li>
+<li>Sei a diferença entre função (<code>SELECT</code>, devolve um valor) e procedure (<code>CALL</code>, executa uma ação)</li>
+<li><code>sql/09_procedures.sql</code> fecha um chamado em quatro passos, e um erro no meio desfaz tudo</li>
+<li><code>sql/09_triggers.sql</code>: o trigger <code>BEFORE UPDATE</code> grava a data ao fechar e apaga ao reabrir; sei explicar <code>OLD</code> e <code>NEW</code></li>
+<li><code>sql/09_auditoria.sql</code>: o log registra quem mudou e quem apagou; sei por que o log não tem FK e por que a função é <code>SECURITY DEFINER</code></li>
+<li>Sei os limites do trigger (o <code>TRUNCATE</code>, o dono) e por que o log também é dado pessoal</li>
+<li>Fiz um <code>pg_dump</code>, restaurei num banco vazio e o <code>conferir_restauracao.py</code> disse que a cópia bate; a pasta <code>backups/</code> está no <code>.gitignore</code></li>
+<li>No Neon, criei um branch, apaguei uma tabela de propósito e voltei por ponto no tempo</li>
+<li>O plano de backup (3-2-1 e as quatro perguntas) está no README</li>
+<li>O <code>conferir_consultas.py respostas.sql</code> dá pelo menos 10 de 13 certos e o <code>pytest lista</code> passa</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Um colega diz: “trigger e procedure são a mesma coisa, os dois são código guardado no banco”. O que está certo e o que está errado na frase? Use a pergunta “quem aperta o botão?”.</li>
+<li>No trigger do Passo 5, o que são <code>OLD.status</code> e <code>NEW.status</code> quando o técnico fecha o chamado 74? E por que esse trigger tem de ser <code>BEFORE</code>, e não <code>AFTER</code>?</li>
+<li>Explique, com um exemplo do help desk para cada uma, as três ameaças ao banco (erro humano, acesso indevido, falha) e as três letras da sigla CID.</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="4">
+<li>Escreva a função <code>fn_dias_aberto(p_numero INTEGER, p_hoje DATE DEFAULT CURRENT_DATE) RETURNS INTEGER</code>, que devolve quantos dias o chamado está (ou ficou) aberto, contando da data da abertura até a data do fechamento ou até <code>p_hoje</code>. Quantos dias dá o chamado 15 em 21/12/2026? E o chamado 60?</li>
+<li>Este trigger não funciona. Encontre os três erros e reescreva: <code>CREATE TRIGGER trg_fechou AFTER UPDATE ON chamado EXECUTE FUNCTION fn_fechou();</code> com a função <code>BEGIN IF NEW.status = 'fechado' THEN NEW.data_fechamento = CURRENT_DATE; END IF; END;</code>.</li>
+<li>O técnico rodou, no DBeaver, <code>UPDATE chamado SET status = 'fechado';</code> sem <code>WHERE</code>, às 14h05, no banco de verdade, e percebeu às 14h20. Escreva, na ordem, o que você faria no Neon, e diga o que a auditoria do Passo 6 mostra sobre esse erro.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>A coordenação pediu que o banco <strong>nunca</strong> aceite um chamado de prioridade alta sem categoria. Dá para resolver com um <code>CHECK</code> (<a href="bd5.html">BD5</a>)? Com um trigger? Com a procedure <code>abrir_chamado</code>? Compare as três soluções: qual vale para todos os caminhos, qual é mais simples, e qual você escolheria.</li>
+<li>“Nosso banco está no Neon, que guarda o histórico. Não precisamos de <code>pg_dump</code>.” Concorde ou discorda, usando a regra 3-2-1, a janela de 6 horas do plano gratuito e o que acontece se a conta do Neon for apagada ou invadida.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Do pseudocódigo ao banco, e o plano de backup (no papel).</strong> (a) Traduza para PL/pgSQL, no papel, este pseudocódigo para as leituras da estação de Eletro (<a href="el10.html">EL10</a>), com nome <code>fn_alerta_umidade</code>, parâmetro <code>p_umid NUMERIC</code> e as variáveis com os prefixos do projeto: <code>se umid = vazio entao retorne "sem leitura" senao se umid &lt; 30 entao retorne "seco" senao se umid &gt; 80 entao retorne "úmido" senao retorne "normal" fimse</code>. Faça o teste de mesa com 25, 30, 55, 81 e vazio. (b) Escreva a função de trigger e o <code>CREATE TRIGGER</code> que gravariam, na tabela <code>chamado</code>, a coluna (imaginária) <code>data_triagem</code> no momento em que o chamado <strong>recebe uma categoria pela primeira vez</strong> (a <code>id_categoria</code> estava vazia e deixou de estar). Diga qual é o evento, se é <code>BEFORE</code> ou <code>AFTER</code>, e o que é <code>OLD</code> e <code>NEW</code> nesse caso. (c) A cantina da escola (a do <a href="bd8.html">BD8</a>) guarda o saldo dos alunos num banco. Escreva o plano de backup dela, com as quatro perguntas do Passo 7 e a regra 3-2-1, e diga qual ferramenta usaria se, às 11h, alguém zerasse o saldo de todos os alunos.</p>
+<p><strong>Tarefa 2 — Uma função para a estação e outra para a fila (no SQL Editor do Neon, pelo celular, ou no computador).</strong> No arquivo <code>casa.sql</code> (está na pasta do capítulo no repositório do livro, com os marcadores): (1) a função <code>fn_faixa_temperatura(p_temp NUMERIC) RETURNS TEXT</code>, para as leituras da estação: vazio é <code>'sem leitura'</code>; acima de 30, <code>'alerta'</code>; acima de 26, <code>'quente'</code>; de 18 a 26, <code>'confortável'</code>; abaixo de 18, <code>'frio'</code>. Teste os cinco caminhos e as duas fronteiras (18 e 26) com <code>SELECT</code>. (2) Com a <code>fn_horas_aberto</code>, número, sala e horas em aberto dos chamados de prioridade <strong>alta</strong> da fila, em 20/12/2026 às 8h, do mais antigo para o mais novo. Rode tudo no banco do livro e mande um print de cada teste. Quem fizer no computador roda também <code>python conferir_consultas.py casa.sql --esperado esperado_casa.json</code> e manda o resumo.</p>
+<p><strong>Na correção, esteja pronto para:</strong> explicar a ordem dos testes do <code>IF</code> na <code>fn_faixa_temperatura</code> (e o que quebra se o <code>'quente'</code> vier antes do <code>'alerta'</code>), dizer o que é <code>OLD</code> e <code>NEW</code> no trigger da <code>data_triagem</code> e por que ele é <code>BEFORE</code>, e justificar onde fica cada cópia do plano 3-2-1 da cantina.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tradução para PL/pgSQL</td>
+<td>Função com parâmetros e tipos, <code>IF</code>/<code>ELSIF</code>/<code>ELSE</code> na ordem certa, <code>END IF;</code>, um <code>RETURN</code> em cada caminho, e o teste de mesa (ou os testes no banco) com as fronteiras</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>Função <code>RETURNS TRIGGER</code> com <code>RETURN NEW</code>, compara <code>OLD</code> e <code>NEW</code>, evento e momento certos (<code>BEFORE UPDATE</code>), e a ordem função → trigger</td>
+</tr>
+<tr>
+<td>Plano de backup</td>
+<td>Responde às quatro perguntas, aplica a regra 3-2-1 com lugares reais e escolhe a ferramenta certa para o erro das 11h</td>
+</tr>
+<tr>
+<td>Teste</td>
+<td>Mostrou os resultados de verdade (prints ou conferidor), inclusive um caso de fronteira</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-bd9-1"><strong>Questão SAEP BD9.1 — Média.</strong> No banco do help desk, a coordenação quer que a data e a hora de fechamento sejam gravadas <strong>pelo próprio banco</strong> sempre que um chamado mudar para <code>'fechado'</code>, inclusive quando o técnico fecha com um <code>UPDATE</code> direto no DBeaver. A função abaixo já foi criada:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">fn_registrar_fechamento</span><span class="p">()</span><span class="w"> </span><span class="k">RETURNS</span><span class="w"> </span><span class="k">TRIGGER</span><span class="w"> </span><span class="k">LANGUAGE</span><span class="w"> </span><span class="n">plpgsql</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">$$</span>
+<span class="k">BEGIN</span>
+<span class="w">    </span><span class="k">IF</span><span class="w"> </span><span class="k">NEW</span><span class="mf">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">OLD</span><span class="mf">.</span><span class="n">status</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="s1">'fechado'</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">        </span><span class="k">NEW</span><span class="mf">.</span><span class="n">data_fechamento</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">;</span>
+<span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span>
+<span class="w">    </span><span class="k">RETURN</span><span class="w"> </span><span class="k">NEW</span><span class="p">;</span>
+<span class="k">END</span><span class="p">;</span>
+<span class="s">$$</span><span class="p">;</span>
+</pre></div>
+<p>Qual comando completa a solução?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> <code>CREATE TRIGGER trg_chamado_fechamento AFTER UPDATE OF status ON chamado FOR EACH ROW EXECUTE FUNCTION fn_registrar_fechamento();</code></li>
+<li><strong>B)</strong> Orientar os técnicos a rodar <code>SELECT fn_registrar_fechamento();</code> logo depois de cada fechamento.</li>
+<li><strong>C)</strong> <code>CREATE TRIGGER trg_chamado_fechamento BEFORE UPDATE OF status ON chamado FOR EACH ROW EXECUTE FUNCTION fn_registrar_fechamento();</code></li>
+<li><strong>D)</strong> <code>CREATE TRIGGER trg_chamado_fechamento BEFORE INSERT ON chamado FOR EACH ROW EXECUTE FUNCTION fn_registrar_fechamento();</code></li>
+</ul>
+<p class="questao" id="questao-saep-bd9-2"><strong>Questão SAEP BD9.2 — Difícil.</strong> O banco do help desk fica no Neon, no plano gratuito, com janela de histórico de 6 horas. O último <code>pg_dump</code> foi feito ontem às 18h e está guardado no drive da escola. Hoje, às 10h42 (pelo relógio do banco), um técnico rodou por engano <code>DROP TABLE chamado CASCADE;</code> no branch principal; o erro foi percebido às 11h30. Entre 8h e 10h42, foram abertos 12 chamados novos. A coordenação quer o banco de volta <strong>como estava antes do erro, com as views e os chamados da manhã</strong>. Qual ação atende ao pedido com a menor perda?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Restaurar o branch principal para 10h41 pela restauração por ponto no tempo do Neon, conferindo antes o horário com uma consulta ao passado; o Neon guarda um branch com o estado de antes da restauração.</li>
+<li><strong>B)</strong> Restaurar o <code>pg_dump</code> de ontem às 18h num banco vazio e trocar a string de conexão do sistema para ele.</li>
+<li><strong>C)</strong> Rodar de novo o <code>04_criar_tabelas.sql</code> e o <code>08_views.sql</code>, que estão no Git, para recriar a tabela <code>chamado</code> e as views.</li>
+<li><strong>D)</strong> Rodar <code>ROLLBACK;</code> no DBeaver, na mesma conexão em que o <code>DROP TABLE</code> foi executado.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Documentação do PostgreSQL</strong> (<a href="https://postgresql.org/docs" rel="noopener">postgresql.org/docs</a>, em inglês): o capítulo <em>PL/pgSQL — SQL Procedural Language</em> (as seções <em>Declarations</em>, <em>Basic Statements</em>, que tem o <code>SELECT INTO</code> e o <code>FOUND</code>, e <em>Control Structures</em>, com o <code>IF</code>, o <code>FOR</code> e o <code>RAISE</code>), o capítulo <em>Triggers</em> e a seção <em>Trigger Functions</em> do PL/pgSQL (com o <code>NEW</code>, o <code>OLD</code> e o <code>TG_OP</code>), os comandos <code>CREATE FUNCTION</code>, <code>CREATE PROCEDURE</code>, <code>CALL</code> e <code>CREATE TRIGGER</code> (na parte <em>SQL Commands</em>), e o capítulo <em>Backup and Restore</em>, com o <code>pg_dump</code> e o <code>psql</code> (<em>SQL Dump</em>).</li>
+<li><strong>Documentação do Neon</strong> (<a href="https://neon.com/docs" rel="noopener">neon.com/docs</a>, em inglês): <em>Branches</em> (criar, conectar e apagar), <em>Instant restore</em> (a restauração por ponto no tempo e o Time Travel Assist), <em>History window</em> (a janela de cada plano) e <em>Backups with pg_dump</em>. As quatro foram lidas em 22/12/2026.</li>
+<li><strong>Binários do PostgreSQL para Windows em .zip</strong> (<a href="https://enterprisedb.com/download-postgresql-binaries" rel="noopener">enterprisedb.com/download-postgresql-binaries</a>): o <code>pg_dump</code>, o <code>pg_restore</code> e o <code>psql</code> sem instalar nada. Escolha a mesma versão do seu banco no Neon.</li>
+<li><strong>SENAI, <em>Tecnólogo: Banco de Dados</em>.</strong> A parte de programação no banco (procedimentos armazenados e gatilhos) e a de administração e segurança (cópias de segurança e recuperação).</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> repare no que a auditoria do Passo 6 guardou. O <code>to_jsonb(OLD)</code> transformou cada chamado num <strong>documento</strong>: um bloco de chaves e valores, com o <code>detalhes_tecnicos</code> aninhado dentro, que mudam conforme a categoria. O JSONB do <a href="bd5.html">BD5</a> já era isso, um documento dentro de uma tabela. E se o banco <strong>inteiro</strong> guardasse documentos, sem tabelas, sem colunas fixas, sem <code>CREATE TABLE</code>? Como ficaria o chamado, o <code>SELECT</code>, o <code>JOIN</code>? Anote um palpite. No capítulo <a href="bd10.html">BD10</a>, NoSQL de documentos com MongoDB.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">O banco age sozinho</span></div>
+<p>A capacidade é automatizar uma regra com trigger e planejar a recuperação dos dados. Uma questão pede o comando que completa o trigger de fechamento, em que <code>BEFORE</code> ou <code>AFTER</code> muda tudo, ou o melhor jeito de voltar o banco depois de um <code>DROP TABLE</code> por engano. No fim do livro, a Preparação para o SAEP traz questões que misturam este assunto com o histórico do Git, que também deixa voltar no tempo.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="bd8.html"><span>Anterior</span><b>BD8</b> Views, permissões (DCL) e LGPD</a><a class="prox" href="bd10.html"><span>Próximo</span><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A primeira função em PL/pgSQL</a></li><li class="n3"><a href="#passo-2">2. Variáveis, SELECT INTO e a situação do chamado</a></li><li class="n3"><a href="#passo-3">3. O laço FOR e o pensamento em conjunto</a></li><li class="n3"><a href="#passo-4">4. A procedure: fechar o chamado sempre do mesmo jeito</a></li><li class="n3"><a href="#passo-5">5. O trigger: o banco reage sozinho</a></li><li class="n3"><a href="#passo-6">6. Auditoria: quem mudou o quê, e quando</a></li><li class="n3"><a href="#passo-7">7. Backup e restauração: o pg_dump e o tempo no Neon</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html" aria-current="page"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

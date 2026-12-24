@@ -1,0 +1,51 @@
+{
+ "titulo": "Estação (capítulo BD5, Lista 7)",
+ "preparo": [],
+ "provas": [
+  {
+   "descricao": "temperatura de 85 °C",
+   "sql": "INSERT INTO leitura VALUES ('prova', 1, 85, 50, 50, '0', '0')",
+   "espera": "check"
+  },
+  {
+   "descricao": "temperatura de -45 °C",
+   "sql": "INSERT INTO leitura VALUES ('prova', 2, -45, 50, 50, '0', '0')",
+   "espera": "check"
+  },
+  {
+   "descricao": "temperatura de 79.9 °C",
+   "sql": "INSERT INTO leitura VALUES ('prova', 3, 79.9, 50, 50, '0', '0')",
+   "espera": "aceita"
+  },
+  {
+   "descricao": "temperatura de 1234.5 °C (sensor com defeito)",
+   "sql": "INSERT INTO leitura VALUES ('prova', 4, 1234.5, 50, 50, '0', '0')",
+   "espera": "tamanho"
+  },
+  {
+   "descricao": "umidade de 100.5 %",
+   "sql": "INSERT INTO leitura VALUES ('prova', 5, 25, 100.5, 50, '0', '0')",
+   "espera": "check"
+  },
+  {
+   "descricao": "umidade de 0 % e luz de 100 %",
+   "sql": "INSERT INTO leitura VALUES ('prova', 6, 25, 0, 100, '0', '0')",
+   "espera": "aceita"
+  },
+  {
+   "descricao": "luz de 101 %",
+   "sql": "INSERT INTO leitura VALUES ('prova', 7, 25, 50, 101, '0', '0')",
+   "espera": "check"
+  },
+  {
+   "descricao": "luz de -1 %",
+   "sql": "INSERT INTO leitura VALUES ('prova', 8, 25, 50, -1, '0', '0')",
+   "espera": "check"
+  },
+  {
+   "descricao": "tempo t_s de -5 segundos",
+   "sql": "INSERT INTO leitura VALUES ('prova', -5, 25, 50, 50, '0', '0')",
+   "espera": "check"
+  }
+ ]
+}

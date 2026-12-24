@@ -1,0 +1,30 @@
+{
+ "titulo": "Duas regras extras (capítulo BD5, Lista 5)",
+ "preparo": [
+  "INSERT INTO prioridade (nivel, prazo) VALUES ('conf', 1)",
+  "INSERT INTO usuario (nome, email) VALUES ('Conferidor', 'conferidor@example.com')",
+  "INSERT INTO chamado (descricao, sala, nivel_prioridade, id_usuario) VALUES ('Chamado do conferidor', 'Lab 0', 'conf', (SELECT id_usuario FROM usuario WHERE email = 'conferidor@example.com'))"
+ ],
+ "provas": [
+  {
+   "descricao": "andamento com sequência 0",
+   "sql": "INSERT INTO andamento (numero_chamado, sequencia, texto) VALUES ((SELECT numero FROM chamado WHERE descricao = 'Chamado do conferidor'), 0, 'teste')",
+   "espera": "check"
+  },
+  {
+   "descricao": "andamento com sequência 1",
+   "sql": "INSERT INTO andamento (numero_chamado, sequencia, texto) VALUES ((SELECT numero FROM chamado WHERE descricao = 'Chamado do conferidor'), 1, 'teste')",
+   "espera": "aceita"
+  },
+  {
+   "descricao": "telefone '1234' (curto demais)",
+   "sql": "INSERT INTO telefone_usuario (id_usuario, telefone) VALUES ((SELECT id_usuario FROM usuario WHERE email = 'conferidor@example.com'), '1234')",
+   "espera": "check"
+  },
+  {
+   "descricao": "telefone '(11) 3456-0000'",
+   "sql": "INSERT INTO telefone_usuario (id_usuario, telefone) VALUES ((SELECT id_usuario FROM usuario WHERE email = 'conferidor@example.com'), '(11) 3456-0000')",
+   "espera": "aceita"
+  }
+ ]
+}

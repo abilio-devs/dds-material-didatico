@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP8 Repetição, teste de mesa e o depurador do VS Code | Introdutório</title>
+<meta name="description" content="LP8, Repetição, teste de mesa e o depurador do VS Code. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">LP8</p>
+<h1>Repetição, teste de mesa e o depurador do VS Code</h1>
+<dl><div><dt>Tempo</dt><dd>11 aulas</dd></div><div><dt>Semanas</dt><dd>12 a 14</dd></div><div><dt>Habilidades</dt><dd>H58, H66</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O while: repetir enquanto for preciso</a></li><li class="n3"><a href="#passo-2">2. Contador e acumulador</a></li><li class="n3"><a href="#passo-3">3. O for: repetir um número certo de vezes</a></li><li class="n3"><a href="#passo-4">4. Teste de mesa de um laço</a></li><li class="n3"><a href="#passo-5">5. O depurador do VS Code</a></li><li class="n3"><a href="#passo-6">6. Caça ao defeito com o depurador</a></li><li class="n3"><a href="#passo-7">7. A fila de chamados</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capLP08">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O programa <code>fila.py</code>, que recebe vários chamados seguidos, sem fechar, até o técnico digitar “fim”. Ele pergunta de novo quando a resposta não faz sentido e, no final, mostra um resumo: quantos chamados entraram, quantos de prioridade alta e o prazo médio. Você também vai mostrar ao professor o programa rodando <strong>linha por linha</strong> no depurador.</p></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No capítulo <a href="lp7.html">LP7</a>, quando o usuário respondia errado, o <code>triagem.py</code> pedia para “rodar o programa de novo”. Num help desk de verdade, ninguém reabre o sistema a cada chamado. O programa precisa <strong>repetir</strong>: perguntar de novo até a resposta ser válida e atender um chamado atrás do outro. Com a repetição, os programas ficam mais poderosos, e os defeitos ficam mais escondidos. Por isso este capítulo também ensina a ferramenta que os técnicos usam para enxergar dentro de um programa enquanto ele roda: o <strong>depurador</strong>.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> O while: repetir enquanto for preciso</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">laço de repetição</span></div>
+<p>Um laço (<em>loop</em>) repete um bloco de código. O <code>while</code> (enquanto) repete <strong>enquanto</strong> a condição for verdadeira. Cada volta é uma <strong>iteração</strong>. Todo laço precisa de uma <strong>condição de parada</strong>: alguma coisa dentro do bloco tem de mudar para que, em algum momento, a condição fique falsa.</p>
+</div>
+<p>Este é o fim do “rode o programa de novo”:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">resposta</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"O problema afeta a sala inteira? (s/n) "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+<span class="k">while</span> <span class="n">resposta</span> <span class="o">!=</span> <span class="s2">"s"</span> <span class="ow">and</span> <span class="n">resposta</span> <span class="o">!=</span> <span class="s2">"n"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Não entendi. Responda só s ou n."</span><span class="p">)</span>
+    <span class="n">resposta</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"O problema afeta a sala inteira? (s/n) "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Resposta registrada: </span><span class="si">{</span><span class="n">resposta</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p>Rode e responda “talvez”, “sim” e, por fim, “n”. O laço só termina quando a resposta é válida. A linha que lê de novo, dentro do bloco, é a condição de parada: sem ela, o programa repetiria a mesma mensagem para sempre.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">como parar um laço infinito</span></div>
+<p>Se o programa entrar num laço que nunca termina, clique no terminal e aperte <code>Ctrl + C</code>. O Python para na hora e mostra <code>KeyboardInterrupt</code>. Não feche o VS Code nem desligue o computador: é só um programa preso num laço.</p>
+</div>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Contador e acumulador</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">contador e acumulador</span></div>
+<p>Um <strong>contador</strong> é uma variável que soma 1 a cada vez que algo acontece: <code>total = total + 1</code>. Um <strong>acumulador</strong> soma um valor que muda a cada vez: <code>soma = soma + prazo</code>. Os dois começam com zero <strong>antes</strong> do laço. Se você zerar dentro do laço, ele esquece tudo a cada volta.</p>
+</div>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">tentativas</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">resposta</span> <span class="o">=</span> <span class="s2">""</span>
+
+<span class="k">while</span> <span class="n">resposta</span> <span class="o">!=</span> <span class="s2">"s"</span> <span class="ow">and</span> <span class="n">resposta</span> <span class="o">!=</span> <span class="s2">"n"</span><span class="p">:</span>
+    <span class="n">resposta</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Afeta a sala inteira? (s/n) "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="n">tentativas</span> <span class="o">=</span> <span class="n">tentativas</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Resposta válida depois de </span><span class="si">{</span><span class="n">tentativas</span><span class="si">}</span><span class="s2"> tentativa(s)."</span><span class="p">)</span>
+</pre></div>
+<p>O Python tem um atalho para isso: <code>tentativas += 1</code> faz o mesmo que <code>tentativas = tentativas + 1</code>. Use o que achar mais claro, mas reconheça os dois, porque você vai ver os dois em código de outras pessoas.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O for: repetir um número certo de vezes</h3><p> Quando você sabe quantas voltas o laço vai dar, use o <code>for</code> com o <code>range()</code>. Na revisão semanal do laboratório, o técnico confere cada um dos 10 computadores da sala:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">for</span> <span class="n">numero</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Computador </span><span class="si">{</span><span class="n">numero</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">: [ ] liga  [ ] rede  [ ] teclado e mouse"</span><span class="p">)</span>
+</pre></div>
+<p>O <code>{numero:02d}</code> mostra o número sempre com dois dígitos: 01, 02, e assim por diante. Atenção ao <code>range()</code>: ele <strong>para antes</strong> do segundo número.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Expressão</th>
+<th scope="col">Números que gera</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>range(5)</code></td>
+<td>0, 1, 2, 3, 4</td>
+</tr>
+<tr>
+<td><code>range(1, 11)</code></td>
+<td>1, 2, 3, …, 10</td>
+</tr>
+<tr>
+<td><code>range(0, 20, 5)</code></td>
+<td>0, 5, 10, 15</td>
+</tr>
+<tr>
+<td><code>range(10, 0, -1)</code></td>
+<td>10, 9, 8, …, 1</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">while ou for?</span></div>
+<p>Use o <code>for</code> quando o número de repetições é conhecido antes de começar: 10 computadores, 30 alunos, 12 meses. Use o <code>while</code> quando depende do que acontece durante o laço: até a resposta ser válida, até o técnico digitar “fim”, até o sensor passar do limite.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Teste de mesa de um laço</h3><p> Laços são onde mais se erra, e o teste de mesa do capítulo <a href="lp4.html">LP4</a> é a melhor arma. Faça no caderno, antes de rodar, o teste de mesa deste trecho, que soma os prazos de três chamados:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">soma</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">prazo</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">120</span><span class="p">]:</span>
+    <span class="n">soma</span> <span class="o">=</span> <span class="n">soma</span> <span class="o">+</span> <span class="n">prazo</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">soma</span><span class="p">)</span>
+</pre></div>
+<figure id="figura-lp8-1"><a aria-label="Ampliar a figura LP8.1" class="ampliar" href="figuras/fig81.webp"><img alt="Fluxograma de um laço: início, soma recebe 0, losango Ainda tem prazo na lista; Sim leva a prazo recebe o próximo e soma recebe soma mais prazo, com uma seta que volta para o losango; Não leva a Mostre soma. Ao lado, o teste de mesa: antes do laço soma 0; 1ª iteração prazo 2, soma 2; 2ª prazo 24, soma 26; 3ª prazo 120, soma 146.. Um laço no fluxograma é uma seta que volta. No teste de mesa, cada volta é uma linha." height="1035" loading="lazy" src="figuras/fig81.webp" width="1800"/></a><figcaption><b>Figura LP8.1</b> Um laço no fluxograma é uma seta que volta. No teste de mesa, cada volta é uma linha.</figcaption></figure>
+<p>Anote uma linha por iteração, com o valor de cada variável <strong>no fim</strong> da volta. O <code>[2, 24, 120]</code> é uma lista, que você vai estudar no capítulo <a href="lp9.html">LP9</a>: por enquanto, basta saber que o <code>for</code> passa por cada valor dela, um de cada vez. Depois, rode e confira se o resultado é 146.</p>
+<p>No Flux Code, abra o exemplo <strong>Soma até digitar zero</strong>. Rode com <strong>Passo</strong>, digitando 5, 3 e 0, e acompanhe a aba <strong>Teste de mesa</strong>. Veja a seta do fluxograma voltar para cima a cada iteração: é assim que um laço aparece num fluxograma.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O depurador do VS Code</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">depurador</span></div>
+<p>O depurador (<em>debugger</em>) roda o programa <strong>uma linha de cada vez</strong>, e você vê o valor de cada variável em cada momento. É o teste de mesa feito pelo computador. Um <strong>ponto de parada</strong> (<em>breakpoint</em>) é a linha onde o programa pausa e espera você mandar seguir.</p>
+</div>
+<p>Abra o código do Passo 2 no VS Code e siga:</p>
+<ol>
+<li>Clique na margem, à esquerda do número da linha <code>tentativas = tentativas + 1</code>. Aparece uma <strong>bolinha vermelha</strong>: é o ponto de parada. Clicar de novo tira. A tecla <code>F9</code> faz o mesmo na linha em que o cursor está.</li>
+<li>Aperte <code>F5</code> e escolha <strong>Python Debugger</strong> e depois <strong>Python File</strong>. O programa começa a rodar no terminal.</li>
+<li>Responda “talvez”. O programa pausa no ponto de parada, e a linha fica <strong>destacada em amarelo</strong>: ela é a próxima a ser executada.</li>
+<li>Olhe o painel <strong>Variáveis</strong>, à esquerda: <code>resposta</code> vale <code>'talvez'</code> e <code>tentativas</code> vale <code>0</code>.</li>
+<li>Aperte <code>F10</code> (<strong>Step Over</strong>, passar por cima) para executar só aquela linha. Veja <code>tentativas</code> mudar para <code>1</code>.</li>
+<li>Aperte <code>F5</code> (<strong>Continuar</strong>) para rodar até o próximo ponto de parada. Responda “n” e acompanhe o laço terminar.</li>
+<li>Para encerrar a qualquer momento, aperte <code>Shift + F5</code>.</li>
+</ol>
+<figure id="figura-lp8-2"><a aria-label="Ampliar a figura LP8.2" class="ampliar" href="figuras/fig82.webp"><img alt="Esquema do depurador do VS Code: em cima, os botões F5 Continuar, F10 Step Over, F11 Step Into e Shift+F5 Parar. À esquerda, o painel Variáveis com resposta igual a talvez e tentativas igual a 0. À direita, o código com um ponto vermelho na margem da linha 6, tentativas = tentativas + 1, destacada em amarelo.. O depurador pausado no ponto de parada: a linha amarela é a próxima a rodar, e o painel mostra o valor de cada variável agora." height="810" loading="lazy" src="figuras/fig82.webp" width="1800"/></a><figcaption><b>Figura LP8.2</b> O depurador pausado no ponto de parada: a linha amarela é a próxima a rodar, e o painel mostra o valor de cada variável agora.</figcaption></figure>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tecla</th>
+<th scope="col">Botão</th>
+<th scope="col">O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>F9</code></td>
+<td>—</td>
+<td>Coloca ou tira um ponto de parada na linha do cursor</td>
+</tr>
+<tr>
+<td><code>F5</code></td>
+<td>Continuar</td>
+<td>Começa a depurar, ou roda até o próximo ponto de parada</td>
+</tr>
+<tr>
+<td><code>F10</code></td>
+<td>Step Over</td>
+<td>Executa a linha atual e para na próxima</td>
+</tr>
+<tr>
+<td><code>F11</code></td>
+<td>Step Into</td>
+<td>Entra numa função, quando a linha chama uma (você vai usar no capítulo <a href="lp11.html">LP11</a>)</td>
+</tr>
+<tr>
+<td><code>Shift + F5</code></td>
+<td>Parar</td>
+<td>Encerra a depuração</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">hipótese antes de clicar</span></div>
+<p>Antes de cada <code>F10</code>, diga em voz alta o que você <strong>espera</strong> que aconteça com as variáveis. Se aconteceu outra coisa, você achou o ponto onde o seu entendimento e o programa se separam, e é aí que o defeito está. Depurar sem hipótese é só assistir o programa rodar.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Caça ao defeito com o depurador</h3><p> Este programa deveria mostrar quantos dos 5 chamados de hoje são de prioridade alta, mas mostra sempre 0 ou 1. Copie, coloque um ponto de parada na primeira linha dentro do <code>for</code> e descubra o defeito só olhando o painel Variáveis:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">for</span> <span class="n">numero</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
+    <span class="n">altas</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">prioridade</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Prioridade do chamado </span><span class="si">{</span><span class="n">numero</span><span class="si">}</span><span class="s2">: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">prioridade</span> <span class="o">==</span> <span class="s2">"alta"</span><span class="p">:</span>
+        <span class="n">altas</span> <span class="o">=</span> <span class="n">altas</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Chamados de prioridade alta: </span><span class="si">{</span><span class="n">altas</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p>Escreva no caderno qual era o defeito, em que iteração você percebeu e como corrigiu.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> A fila de chamados</h3><p> Agora junte tudo. Crie <code>fila.py</code>:</p>
+<div class="code py long"><div class="cbar"><span>fila.py</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1"># fila.py - recebe vários chamados até o técnico digitar fim</span>
+<span class="c1"># Autor: seu nome - Data: dd/mm/aaaa</span>
+
+<span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">altas</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">soma_prazos</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"=== TRIAGEM DE CHAMADOS ==="</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Digite fim na descrição para encerrar."</span><span class="p">)</span>
+
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="n">descricao</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Descreva o problema: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">descricao</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"fim"</span><span class="p">:</span>
+        <span class="k">break</span>
+
+    <span class="n">sala_inteira</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Afeta a sala inteira? (s/n) "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">while</span> <span class="n">sala_inteira</span> <span class="o">!=</span> <span class="s2">"s"</span> <span class="ow">and</span> <span class="n">sala_inteira</span> <span class="o">!=</span> <span class="s2">"n"</span><span class="p">:</span>
+        <span class="n">sala_inteira</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Responda só s ou n: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">sala_inteira</span> <span class="o">==</span> <span class="s2">"s"</span><span class="p">:</span>
+        <span class="n">prioridade</span> <span class="o">=</span> <span class="s2">"alta"</span>
+        <span class="n">prazo_horas</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">impede</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Impede alguém de trabalhar? (s/n) "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="k">while</span> <span class="n">impede</span> <span class="o">!=</span> <span class="s2">"s"</span> <span class="ow">and</span> <span class="n">impede</span> <span class="o">!=</span> <span class="s2">"n"</span><span class="p">:</span>
+            <span class="n">impede</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Responda só s ou n: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">impede</span> <span class="o">==</span> <span class="s2">"s"</span><span class="p">:</span>
+            <span class="n">prioridade</span> <span class="o">=</span> <span class="s2">"média"</span>
+            <span class="n">prazo_horas</span> <span class="o">=</span> <span class="mi">24</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">prioridade</span> <span class="o">=</span> <span class="s2">"baixa"</span>
+            <span class="n">prazo_horas</span> <span class="o">=</span> <span class="mi">120</span>
+
+    <span class="n">total</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">soma_prazos</span> <span class="o">+=</span> <span class="n">prazo_horas</span>
+    <span class="k">if</span> <span class="n">prioridade</span> <span class="o">==</span> <span class="s2">"alta"</span><span class="p">:</span>
+        <span class="n">altas</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Chamado </span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">prioridade</span><span class="si">}</span><span class="s2">, prazo de </span><span class="si">{</span><span class="n">prazo_horas</span><span class="si">}</span><span class="s2"> horas"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== RESUMO ==="</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Chamados recebidos: </span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Prioridade alta: </span><span class="si">{</span><span class="n">altas</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">total</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Prazo médio: </span><span class="si">{</span><span class="n">soma_prazos</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">total</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> horas"</span><span class="p">)</span>
+</pre></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">while True e break</span></div>
+<p>O <code>while True:</code> cria um laço que, sozinho, nunca termina. Quem termina é o <code>break</code>, que sai do laço na hora em que é executado. Esse jeito de escrever é comum quando a condição de parada aparece <strong>no meio</strong> do bloco, como aqui: só depois de ler a descrição dá para saber se é “fim”. O <code>\n</code> no começo do texto pula uma linha antes da pergunta, para separar um chamado do outro.</p>
+</div>
+<p>Teste com os chamados da Abertura: um de cada prioridade, uma resposta errada de propósito e, por fim, “fim”. Confira o resumo. Depois teste digitando “fim” logo de cara: o programa tem de mostrar 0 chamados e não pode quebrar. Por que o <code>if total &gt; 0:</code> é necessário? Faça commit com a mensagem “Adiciona fila com vários chamados e resumo” e push.</p>
+<p>Em Eletroeletrônica, o programa do ESP32 também é um laço que nunca termina: ele lê o sensor, decide e repete, enquanto a placa estiver ligada. É o mesmo <code>while True</code> que você acabou de escrever.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O programa não para e a mesma mensagem se repete</td>
+<td>Nada dentro do laço muda a condição</td>
+<td><code>Ctrl + C</code> no terminal. Depois confira o que deveria mudar a cada volta</td>
+</tr>
+<tr>
+<td>O contador volta para zero a cada volta</td>
+<td>A variável é zerada <strong>dentro</strong> do laço</td>
+<td>Zere antes do laço</td>
+</tr>
+<tr>
+<td><code>range(1, 10)</code> não chega no 10</td>
+<td>O <code>range()</code> para antes do segundo número</td>
+<td>Use <code>range(1, 11)</code></td>
+</tr>
+<tr>
+<td>O resumo aparece a cada chamado</td>
+<td>O <code>print</code> ficou recuado, dentro do laço</td>
+<td>Tire o recuo para ele ficar depois do laço</td>
+</tr>
+<tr>
+<td><code>SyntaxError: 'break' outside loop</code></td>
+<td>O <code>break</code> está fora de um laço</td>
+<td>Coloque o <code>break</code> dentro do <code>while</code> ou do <code>for</code></td>
+</tr>
+<tr>
+<td><code>ZeroDivisionError: division by zero</code></td>
+<td>Média calculada com zero chamados</td>
+<td>Teste <code>if total &gt; 0:</code> antes de dividir</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Quando um laço não se comportar, <strong>depure primeiro</strong>: ponto de parada, <code>F10</code> e painel Variáveis. Só depois, se ainda não entendeu, peça a uma IA: “explique por que este laço não para”, colando só o trecho do laço. Compare a explicação dela com o que você viu no depurador. A IA lê o código; o depurador mostra o que o código <strong>faz</strong>. Quando os dois discordam, acredite no depurador.</p>
+<h2 id="no-celular">No celular</h2>
+<p>O Flux Code tem os três tipos de laço: <code>enquanto</code>, <code>para</code> e <code>faça... enquanto</code>. Abra os exemplos <strong>Tabuada</strong> e <strong>Contagem regressiva</strong>, rode com <strong>Passo</strong> e acompanhe o teste de mesa. Depois monte o seu: um fluxograma que pede notas de 0 a 10 e pergunta de novo enquanto a nota estiver fora da faixa.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Laço de repetição</td>
+<td>Loop</td>
+</tr>
+<tr>
+<td>Iteração</td>
+<td>Iteration</td>
+</tr>
+<tr>
+<td>Condição de parada</td>
+<td>Stop condition</td>
+</tr>
+<tr>
+<td>Contador</td>
+<td>Counter</td>
+</tr>
+<tr>
+<td>Acumulador</td>
+<td>Accumulator</td>
+</tr>
+<tr>
+<td>Laço infinito</td>
+<td>Infinite loop</td>
+</tr>
+<tr>
+<td>Depurador</td>
+<td>Debugger</td>
+</tr>
+<tr>
+<td>Ponto de parada</td>
+<td>Breakpoint</td>
+</tr>
+<tr>
+<td>Executar a próxima linha</td>
+<td>Step over</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Melhore o resumo do <code>fila.py</code>: mostre também quantos chamados de cada prioridade entraram, a <strong>porcentagem</strong> de chamados de prioridade alta e a descrição do chamado com <strong>maior prazo</strong>. Se dois chamados empatarem, mostre o primeiro. Faça o teste de mesa do seu código com quatro chamados antes de rodar.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem, com o venv da <code>triagem</code> ativo. Dentro de <code>triagem</code>, crie a pasta <code>lista_lp8</code> e um arquivo para cada exercício (<code>ex01.py</code>, <code>ex02.py</code>…), com o comentário de cabeçalho. Cada exercício diz como conferir sozinho; nos programas com <code>input()</code>, digite exatamente as respostas indicadas. Quando o exercício pede previsão ou teste de mesa, faça no caderno <strong>antes</strong> de rodar, com uma linha por volta do laço. Se um programa não parar, <code>Ctrl + C</code> no terminal, como na Boa prática do Passo 1. No fim da aula, commit, push e a rotina de saída do capítulo <a href="lp3.html">LP3</a>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li>
+<p><strong>O que o <code>range()</code> gera.</strong> Escreva no caderno o que este programa mostra e só depois rode o <code>ex01.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"--"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"--"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"--"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"fim"</span><span class="p">)</span>
+</pre></div>
+<p><em>Confira:</em> os blocos são <code>0 1 2</code>, <code>2 5</code>, <code>5 3 1</code> e nenhum número antes do <code>fim</code>, uma linha cada. O <code>range(2, 8, 3)</code> não mostra o 8: ele seria o próximo da sequência, mas o <code>range()</code> para antes do segundo número. O <code>range(4, 4)</code> está vazio: o <code>for</code> dá zero voltas, sem erro.</p>
+</li>
+<li>
+<p><strong>A contagem dos mouses, agora em Python.</strong> É o exercício 9 da Lista do capítulo <a href="lp4.html">LP4</a>: comece com <code>total = 0</code>, leia a quantidade da primeira caixa e, <strong>enquanto</strong> ela não for 0, some ao total e leia a próxima. Escreva o <code>ex02.py</code> com <code>while</code> e <code>+=</code>, com a pergunta <code>Mouses na caixa (0 para encerrar): </code>, e mostre <code>Total de mouses: N</code>. <em>Confira:</em> com 12, 8, 5 e 0, a pergunta aparece 4 vezes e o total é 25; com 0 logo de cara, o total é 0 e o laço não dá nenhuma volta. Repare que a pergunta aparece duas vezes no código: uma antes do laço e outra no fim do bloco. Qual das duas é a condição de parada?</p>
+</li>
+<li>
+<p><strong>Atendimento em rodadas.</strong> Faça o teste de mesa no caderno, com as colunas <code>rodada</code> e <code>fila</code> e uma linha por volta:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">fila</span> <span class="o">=</span> <span class="mi">17</span>
+<span class="n">rodada</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">while</span> <span class="n">fila</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="n">fila</span> <span class="o">=</span> <span class="n">fila</span> <span class="o">-</span> <span class="mi">5</span>
+    <span class="n">rodada</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Rodadas: </span><span class="si">{</span><span class="n">rodada</span><span class="si">}</span><span class="s2"> | Fila: </span><span class="si">{</span><span class="n">fila</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p>Depois rode o <code>ex03.py</code> com um ponto de parada na linha <code>fila = fila - 5</code> e confira cada linha do seu teste de mesa no painel Variáveis, com <code>F5</code>. <em>Confira:</em> a tabela tem 4 linhas (12, 7, 2, -3), e a saída é <code>Rodadas: 4 | Fila: -3</code>. Uma fila com -3 chamados não existe: a conta está certa, mas o número não pode ir para o relatório. Escreva no caderno o que a última rodada atendeu de verdade.</p>
+</li>
+<li>
+<p><strong>Um laço que não para, de propósito.</strong> Copie para o <code>ex04.py</code> e rode:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">contador</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="k">while</span> <span class="n">contador</span> <span class="o">&lt;=</span> <span class="mi">5</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Conferindo o computador </span><span class="si">{</span><span class="n">contador</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p><em>Confira:</em> a mesma linha, <code>Conferindo o computador 1</code>, desce sem parar. Aperte <code>Ctrl + C</code> e leia a última linha da mensagem: <code>KeyboardInterrupt</code>. Agora conserte com uma linha só, sem mudar as três que já existem. Corrigido, o programa mostra 5 linhas, do computador 1 ao 5, e termina sozinho. Qual linha da tabela do Erro comum explica o defeito?</p>
+</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li>
+<p><strong>Tabela de numeração.</strong> O <code>ex05.py</code> usa um <code>for</code> com <code>range()</code> para mostrar os números de 0 a 15 em decimal, binário e hexadecimal, um por linha, com <code>print(n, bin(n), hex(n))</code>. <em>Confira:</em> são 16 linhas; a primeira é <code>0 0b0 0x0</code>, a do 10 é <code>10 0b1010 0xa</code> e a última é <code>15 0b1111 0xf</code>. Uma linha de código no laço fez o trabalho de 16 linhas de <code>print</code>. Olhe a coluna do hexadecimal: em que número ela passa a usar letra? Compare com a tabela do Passo 7 do capítulo <a href="lp6.html">LP6</a>.</p>
+</li>
+<li>
+<p><strong>Horas da semana.</strong> O <code>ex06.py</code> pergunta as horas trabalhadas pelo técnico em cada um dos 5 dias da semana (<code>Horas no dia 1: </code>, <code>Horas no dia 2: </code>…), com <code>for</code> e um acumulador. No fim, mostra <code>Total: X h | Média: Y h por dia</code>, com uma casa decimal, e <code>Passou de 44 horas: avise a coordenação.</code> ou <code>Dentro das 44 horas.</code>. <em>Confira:</em> com 8, 9, 8, 10 e 7, <code>Total: 42.0 h | Média: 8.4 h por dia</code> e <code>Dentro das 44 horas.</code>; com 9 nos cinco dias, <code>Total: 45.0 h | Média: 9.0 h por dia</code> e o aviso; com 8.5 nos cinco dias, <code>42.5 h</code> e <code>8.5 h</code>. Se o total deu só o último dia, o acumulador foi zerado dentro do laço.</p>
+</li>
+<li>
+<p><strong>Maior e menor da estação.</strong> O <code>ex07.py</code> recebe temperaturas da estação até alguém digitar <code>fim</code> e mostra <code>Leituras: N | Maior: X | Menor: Y</code>. Use <code>while True</code> e <code>break</code>, como no <code>fila.py</code>, e um contador. O truque: a primeira leitura é, ao mesmo tempo, a maior e a menor até ali; da segunda em diante, compare. Sem leitura nenhuma, mostra <code>Nenhuma leitura.</code>. <em>Confira:</em> com 23.5, 27, 21, 30.5, 22 e <code>fim</code>, <code>Leituras: 5 | Maior: 30.5 | Menor: 21.0</code>; com <code>fim</code> logo de cara, <code>Nenhuma leitura.</code>; com 25 e <code>FIM</code>, maior e menor iguais a <code>25.0</code>. Agora teste com -2, -5, -1 e <code>fim</code>, como numa câmara fria: tem de dar maior <code>-1.0</code> e menor <code>-5.0</code>. Se deu maior <code>0</code>, você começou o <code>maior</code> com 0 e não usou o truque da primeira leitura.</p>
+</li>
+<li>
+<p><strong>Dois defeitos, um depurador.</strong> Este programa deveria mostrar a média de chamados por dia numa semana de 5 dias:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">soma</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">dia</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">):</span>
+    <span class="n">chamados</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Chamados no dia </span><span class="si">{</span><span class="n">dia</span><span class="si">}</span><span class="s2">: "</span><span class="p">))</span>
+    <span class="n">soma</span> <span class="o">=</span> <span class="n">chamados</span>
+<span class="n">media</span> <span class="o">=</span> <span class="n">soma</span> <span class="o">/</span> <span class="mi">5</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Média: </span><span class="si">{</span><span class="n">media</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> chamados por dia"</span><span class="p">)</span>
+</pre></div>
+<p>Copie para o <code>ex08.py</code>, ponha um ponto de parada na linha do <code>soma</code> e rode com <code>F5</code>, digitando 10, 12, 8 e 15. Olhe <code>dia</code> e <code>soma</code> no painel Variáveis a cada volta. <em>Confira:</em> o programa só pergunta 4 dias e mostra <code>Média: 3.0 chamados por dia</code>. Ache os dois defeitos só olhando o painel, escreva no caderno em que volta você percebeu cada um e corrija. Corrigido, com 10, 12, 8, 15 e 5, ele pergunta os 5 dias e mostra <code>Média: 10.0 chamados por dia</code>.</p>
+</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li><strong>Binário por divisões.</strong> No Passo 6 do capítulo <a href="lp6.html">LP6</a>, você converteu para binário à mão. Agora o computador faz do jeito que você faria no papel: divida o número por 2, guarde o resto, continue com o quociente, até ele chegar a 0. Os restos, lidos de baixo para cima, formam o binário. O <code>ex09.py</code> pergunta um número inteiro, monta o binário num texto com <code>while</code>, <code>% 2</code>, <code>// 2</code> e <code>str()</code>, e mostra <code>N em binário: …</code> e, na linha de baixo, <code>Conferência: </code> com o <code>bin()</code> do mesmo número. Dica: o resto novo entra <strong>na frente</strong> do texto, <code>binario = str(n % 2) + binario</code>. <em>Confira:</em> 42 dá <code>101010</code>; 5, <code>101</code>; 18, <code>10010</code>; 100, <code>1100100</code>; 255, <code>11111111</code>; 204, <code>11001100</code>. Em todos, o resultado é o <code>bin()</code> sem o <code>0b</code>. E o 0? O laço não dá nenhuma volta, e o texto fica vazio: trate o 0 à parte, para mostrar <code>0 em binário: 0</code>.</li>
+<li><strong>Relatório de ping.</strong> O técnico testa a rede e digita o tempo de resposta de cada ping, em milissegundos; <code>x</code> quer dizer que o ping se perdeu; <code>fim</code> encerra. O <code>ex10.py</code> mostra <code>Enviados: N | Perdidos: P | Perda: X%</code>, com uma casa decimal, e <code>Média dos que voltaram: Y ms</code>, que só conta os pings que voltaram. Se a perda passar de 20%, mostra também <code>Rede instável: abra um chamado.</code>. <em>Confira:</em> com 12, 15, <code>x</code>, 13, <code>x</code> e <code>fim</code>, enviados 5, perdidos 2, perda <code>40.0%</code>, média <code>13.3 ms</code> e o aviso; com 10, 11, 12, 13, <code>X</code> e <code>fim</code>, perda <code>20.0%</code>, média <code>11.5 ms</code> e <strong>sem</strong> aviso (20 não passa de 20). Agora os casos que quebram programa: <code>x</code>, <code>x</code> e <code>fim</code> tem de mostrar <code>Perda: 100.0%</code>, <code>Nenhum ping voltou.</code> e o aviso, sem <code>ZeroDivisionError</code>; <code>fim</code> logo de cara, <code>Nenhum ping registrado.</code>. Quantas divisões o seu programa faz, e qual <code>if</code> protege cada uma?</li>
+<li><strong>Quando o disco enche?</strong> O servidor de arquivos do laboratório tem 500 GB, com 120 GB usados, e o uso cresce 8% por mês. O <code>ex11.py</code> mostra, mês a mês, <code>Mês N: X GB</code>, com uma casa decimal, até o uso passar de 90% do disco (450 GB), e termina com <code>Em N meses o disco passa de 90% (450 GB).</code>. Faça no caderno o teste de mesa das 3 primeiras voltas antes de rodar. <em>Confira:</em> o mês 1 dá <code>129.6 GB</code>, o 2, <code>140.0 GB</code>, e o 3, <code>151.2 GB</code>; o 17 dá <code>444.0 GB</code> e o 18, <code>479.5 GB</code>, que é quando passa de 450. A frase final diz 18 meses. Por que aqui o certo é <code>while</code>, e não <code>for</code>? Use o Fundamento “<code>while</code> ou <code>for</code>?” na resposta.</li>
+<li><strong>Troca de cadeiras: inventário rápido.</strong> Cada um escreve o seu <code>ex12.py</code>: ele pergunta quantas salas vão ser conferidas (pelo menos 1, perguntando de novo se vier 0 ou menos) e, para cada sala, quantos computadores funcionam e quantos estão com defeito (nenhum dos dois pode ser negativo: pergunte de novo). No fim, mostra <code>Funcionando: F | Com defeito: D | Total: T</code>, a porcentagem com defeito (<code>Com defeito: X%</code>, com uma casa decimal) e quantas salas estão sem nenhum defeito. Troquem de computador: o colega roda o seu programa com os casos abaixo e marca os que erraram. <em>Confira:</em> 3 salas, com 20 e 2, 18 e 0, 25 e 5, dão <code>Funcionando: 63 | Com defeito: 7 | Total: 70</code>, <code>Com defeito: 10.0%</code> e 1 sala sem defeito. Com 0 salas, o programa pergunta de novo; depois 1 sala, 10 e -2, pergunta de novo o defeito, e com 0 mostra <code>0.0%</code> e 1 sala sem defeito. E 1 sala com 0 e 0? O total é 0: o programa não pode quebrar. Se o colega achar um erro, ele diz em que caso errou, e não como consertar: quem conserta é o dono do código.</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>O <code>else</code> do laço.</strong> Em Python, o <code>for</code> e o <code>while</code> podem ter um <code>else</code>, que roda só quando o laço termina <strong>sem</strong> <code>break</code>. Escreva um programa que confere, com <code>for numero in range(1, 6)</code>, os computadores de 1 a 5, perguntando <code>O computador N está com defeito? (s/n)</code>; no primeiro <code>s</code>, mostra <code>Primeiro defeito: computador N</code> e sai com <code>break</code>. Use o <code>else</code> do laço para mostrar <code>Nenhum computador com defeito</code>. Teste os dois caminhos. Leitura: documentação oficial do Python em português, <em>Tutorial</em>, seção 4.5, <em>Cláusulas <code>else</code> em laços</em> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/tutorial/controlflow.html).</li>
+<li><strong>Ponto de parada com condição.</strong> No exercício 11, você não quer apertar <code>F5</code> 18 vezes. No VS Code, clique com o botão direito na bolinha do ponto de parada, escolha <em>Edit Breakpoint</em> e escreva a expressão <code>usado &gt; 400</code>: o programa só pausa quando ela for verdadeira. Descubra também o <em>Hit Count</em> (pausar só na volta 10, por exemplo) e o <em>Logpoint</em>, que escreve uma mensagem no console sem parar o programa. Leitura: documentação do VS Code, <em>Debug code with Visual Studio Code</em>, seções <em>Conditional breakpoints</em> e <em>Logpoints</em> (<a href="https://code.visualstudio.com/docs/debugtest/debugging" rel="noopener">code.visualstudio.com/docs/debugtest/debugging</a>, em inglês).</li>
+<li><strong>Teste de mesa desenhado.</strong> O Python Tutor (<a href="https://pythontutor.com" rel="noopener">pythontutor.com</a>) roda Python no navegador, sem instalar nada, e desenha cada variável a cada passo, com botões para avançar e voltar. Cole o código do exercício 3 e o do 9 e compare com o seu teste de mesa do caderno. Ele mostra uma coisa que o depurador do VS Code não faz: voltar um passo. Lembre que o código vai para um site de fora: nunca cole senha nem dado de pessoa.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O <code>fila.py</code> recebe vários chamados e só termina com “fim”</li>
+<li>Respostas inválidas são perguntadas de novo, sem fechar o programa</li>
+<li>O resumo mostra total, quantidade de altas e prazo médio</li>
+<li>Digitar “fim” logo de cara não quebra o programa</li>
+<li>Você mostrou ao professor um ponto de parada e o painel Variáveis mudando com <code>F10</code></li>
+<li>O defeito do Passo 6 está explicado no caderno</li>
+<li>O commit está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre o <code>while</code> e o <code>for</code>? Dê um exemplo de quando usar cada um.</li>
+<li>O que é uma condição de parada? O que acontece quando ela falta?</li>
+<li>Quais números <code>range(2, 10, 2)</code> gera?</li>
+<li>Para que serve um ponto de parada? O que fazem as teclas <code>F5</code> e <code>F10</code> no depurador?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Faça o teste de mesa e diga o que este código mostra. Depois confira no depurador:</li>
+</ol>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">x</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="k">while</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">50</span><span class="p">:</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="mi">3</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</pre></div>
+<ol start="6">
+<li>Escreva <code>checklist.py</code>: o programa pergunta quantos computadores tem a sala e mostra uma linha de checklist para cada um, numerada com dois dígitos.</li>
+<li>Escreva <code>senha.py</code>: o programa pede a senha do Wi-Fi do laboratório até a pessoa acertar ou errar 3 vezes. Use uma senha de mentira no código, nunca uma senha real.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="8">
+<li>Escreva <code>tabuada.py</code>, que mostra as tabuadas de 1 a 10 usando um <code>for</code> dentro de outro. Quantas vezes a linha mais interna é executada? Confira colocando um contador.</li>
+<li>Escreva <code>adivinhe.py</code>: o programa sorteia um número de 1 a 100 com <code>import random</code> e <code>random.randint(1, 100)</code>, e o usuário tenta adivinhar com as dicas “maior” e “menor”. Compare com a estratégia que você descobriu no exercício 8 do capítulo <a href="lp4.html">LP4</a>: quantos palpites ela precisa, no pior caso?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Teste de mesa (no papel).</strong> Faça o teste de mesa deste código, com uma linha por iteração, e diga o que ele mostra:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="n">n</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">)</span>
+</pre></div>
+<p><strong>Tarefa 2 — Pesquisa de satisfação (no celular ou no computador).</strong> Escreva <code>pesquisa.py</code>: depois de cada atendimento, a pessoa dá uma nota de 1 a 5 para o help desk. O programa recebe notas até alguém digitar “fim”, pergunta de novo quando a nota não for de 1 a 5 e, no final, mostra quantas respostas vieram, a média e quantas notas 5. Digitar “fim” logo de cara não pode quebrar o programa.</p>
+<p><strong>Na correção, esteja pronto para:</strong> no laboratório, colocar um ponto de parada no seu <code>pesquisa.py</code> e mostrar a média mudando no painel Variáveis.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teste de mesa</td>
+<td>Uma linha por iteração, com os valores certos, e o resultado final certo</td>
+</tr>
+<tr>
+<td>Validação</td>
+<td>Notas fora de 1 a 5 são perguntadas de novo</td>
+</tr>
+<tr>
+<td>Contador e acumulador</td>
+<td>Começam antes do laço, e o programa funciona com zero respostas</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-lp8-1"><strong>Questão SAEP LP8.1 — Muito fácil.</strong> Um script tenta conectar no servidor e mostra cada tentativa:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">for</span> <span class="n">tentativa</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Tentativa"</span><span class="p">,</span> <span class="n">tentativa</span><span class="p">)</span>
+</pre></div>
+<p>Qual é a última linha que aparece na tela?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> <code>Tentativa 4</code></li>
+<li><strong>B)</strong> <code>Tentativa 3</code></li>
+<li><strong>C)</strong> <code>Tentativa 1</code></li>
+<li><strong>D)</strong> <code>Tentativa 0</code></li>
+</ul>
+<p class="questao" id="questao-saep-lp8-2"><strong>Questão SAEP LP8.2 — Difícil.</strong> Um técnico escreveu o acesso a um painel de testes, que deve permitir no máximo 3 tentativas e parar assim que a senha estiver certa (a senha é fictícia):</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">tentativas</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">while</span> <span class="n">tentativas</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+    <span class="n">senha</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Senha: "</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">senha</span> <span class="o">==</span> <span class="s2">"teste123"</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Acesso liberado"</span><span class="p">)</span>
+</pre></div>
+<p>O programa nunca termina, mesmo quando a senha está certa. Qual alteração resolve os dois problemas?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Trocar <code>while</code> por <code>if</code>.</li>
+<li><strong>B)</strong> Trocar <code>tentativas &lt; 3</code> por <code>tentativas &lt;= 3</code>.</li>
+<li><strong>C)</strong> Colocar <code>break</code> depois do <code>print</code>, e nada mais.</li>
+<li><strong>D)</strong> Somar 1 em <code>tentativas</code> a cada volta e colocar <code>break</code> depois do <code>print</code>.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Manzano e Oliveira, <em>Algoritmos</em> (Érica).</strong> Capítulo 5, programação com laços: laço condicional pré-teste, pós-teste e laço incondicional. Compare cada tipo com o <code>while</code> e o <code>for</code> do Python.</li>
+<li><strong>Documentação oficial do Python</strong>, <a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>, <em>Tutorial</em>, seções 4.2 a 4.4 (<em>for</em>, <em>range()</em>, <em>break</em> e <em>continue</em>).</li>
+<li><strong>Documentação do VS Code</strong>, <a href="https://code.visualstudio.com/docs/python/debugging" rel="noopener">code.visualstudio.com/docs/python/debugging</a> (em inglês): tudo sobre o depurador de Python, incluindo pontos de parada com condição.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> o <code>fila.py</code> conta os chamados, mas esquece cada um assim que o próximo chega. Se o coordenador pedir a lista dos chamados de hoje, o programa não tem o que mostrar. No capítulo <a href="lp9.html">LP9</a> você aprende a <strong>guardar</strong> vários valores numa variável só, com listas, e a fila passa a existir de verdade na memória.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Laços e teste de mesa</span></div>
+<p>A capacidade é prever quantas vezes um laço roda e quando ele para. Na prova, aparece um script de tentativas de conexão ou um acesso com no máximo 3 senhas que nunca termina, e você faz o teste de mesa no papel para achar o erro. No fim do livro, a Preparação para o SAEP traz questões que misturam este assunto com as leituras repetidas da estação no <code>loop()</code> do ESP32.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="lp7.html"><span>Anterior</span><b>LP7</b> Decisão: if, elif e else</a><a class="prox" href="lp9.html"><span>Próximo</span><b>LP9</b> Listas e matrizes</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O while: repetir enquanto for preciso</a></li><li class="n3"><a href="#passo-2">2. Contador e acumulador</a></li><li class="n3"><a href="#passo-3">3. O for: repetir um número certo de vezes</a></li><li class="n3"><a href="#passo-4">4. Teste de mesa de um laço</a></li><li class="n3"><a href="#passo-5">5. O depurador do VS Code</a></li><li class="n3"><a href="#passo-6">6. Caça ao defeito com o depurador</a></li><li class="n3"><a href="#passo-7">7. A fila de chamados</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html" aria-current="page"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

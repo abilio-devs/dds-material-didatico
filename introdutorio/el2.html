@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EL2 Multímetro e Lei de Ohm | Introdutório</title>
+<meta name="description" content="EL2, Multímetro e Lei de Ohm. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">EL2</p>
+<h1>Multímetro e Lei de Ohm</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Semanas</dt><dd>4 a 7</dd></div><div><dt>Habilidades</dt><dd>H73, H74, H75</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Conheça o multímetro</a></li><li class="n3"><a href="#passo-2">2. Leia o resistor pelas cores e confira com o ohmímetro</a></li><li class="n3"><a href="#passo-3">3. A Lei de Ohm</a></li><li class="n3"><a href="#passo-4">4. Série, paralelo e divisor de tensão</a></li><li class="n3"><a href="#passo-5">5. Calcule o resistor do LED</a></li><li class="n3"><a href="#passo-6">6. Monte no Cirkit e meça</a></li><li class="n3"><a href="#passo-7">7. Medido × calculado</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capEL02">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O primeiro pedaço da estação de monitoramento que acende: um <strong>LED de “ligado”</strong> no pino de 3,3 V do ESP32, com o resistor <strong>calculado por você</strong>, montado no Cirkit Designer e <strong>medido</strong>. Entregue a tabela calculado × medido, com o erro de cada medida, e três programas Python curtos no GitHub.</p></div><div class="arquivos"><p><a class="botao" href="codigo/el2.zip" download>Baixar os arquivos do EL2</a></p><details><summary>Ver a lista (3 arquivos)</summary><ul><li><a href="codigo/el2/comparar.py">comparar.py</a></li><li><a href="codigo/el2/ohm.py">ohm.py</a></li><li><a href="codigo/el2/resistor_led.py">resistor_led.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No <a href="el1.html">EL1</a> você leu etiquetas e usou P = V × I. Mas a etiqueta diz o que o fabricante prometeu, não o que acontece agora. Para saber, o técnico <strong>mede</strong> com o multímetro e usa a <strong>Lei de Ohm</strong>: calcula antes, mede depois e explica a diferença.</p>
+<p>Em Lógica, você está no <a href="lp3.html">LP3</a> e no <a href="lp4.html">LP4</a>: os programas vão para o repositório com commit e push (<a href="lp3.html">LP3</a>), e “qual escala eu uso?” vira fluxograma no Flux Code (<a href="lp4.html">LP4</a>).</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Conheça o multímetro</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o que o multímetro mede</span></div>
+<p>O multímetro junta o <strong>voltímetro</strong> (tensão, em volts, V), o <strong>amperímetro</strong> (corrente, em ampères, A) e o <strong>ohmímetro</strong> (resistência, em ohms, Ω). Muitos também testam <strong>continuidade</strong>: apitam quando há caminho para a corrente entre as pontas. Partes: <strong>visor</strong>, <strong>seletor</strong> (a chave que gira), <strong>bornes</strong> (os furos das pontas) e <strong>pontas de prova</strong>, preta e vermelha.</p>
+</div>
+<p>Ache cada parte no multímetro da bancada (ou na <a href="el2.html#figura-el2-1">Figura EL2.1</a>). No seletor: <strong>V⎓</strong> é tensão contínua (pilhas, USB, ESP32); <strong>V~</strong> é alternada (tomada); <strong>Ω</strong> é resistência; <strong>A</strong> ou <strong>mA</strong> é corrente. A ponta <strong>preta</strong> vai sempre no <strong>COM</strong>. A <strong>vermelha</strong> vai no <strong>VΩ</strong> para tensão e resistência, e no <strong>mA</strong> ou <strong>10A</strong> para corrente.</p>
+<p>A regra mais importante do capítulo, no desenho da direita da <a href="el2.html#figura-el2-1">Figura EL2.1</a>:</p>
+<ul>
+<li><strong>Tensão:</strong> multímetro <strong>em paralelo</strong>, uma ponta de cada lado do componente, circuito <strong>ligado</strong>.</li>
+<li><strong>Corrente:</strong> multímetro <strong>em série</strong>. Você <strong>abre</strong> o circuito e a corrente passa <strong>por dentro</strong> do multímetro.</li>
+<li><strong>Resistência e continuidade:</strong> circuito <strong>desligado</strong>, de preferência com o componente solto. O ohmímetro usa corrente própria; com o circuito ligado, a leitura não vale e o aparelho pode estragar.</li>
+</ul>
+<figure id="figura-el2-1"><a aria-label="Ampliar a figura EL2.1" class="ampliar" href="figuras/figEL21.webp"><img alt="À esquerda, um multímetro digital com visor, seletor, os bornes 10A, mA, COM e VΩ e as pontas preta e vermelha, cada parte indicada por uma seta. À direita, três quadros com o circuito de um resistor e um LED: em “Tensão”, as pontas tocam os dois lados do LED, em paralelo, com o circuito ligado; em “Corrente”, o circuito está aberto e o multímetro fecha o caminho, em série, com a ponta vermelha no borne mA; em “Resistência”, a fonte está desligada e as pontas tocam as pernas do resistor solto.. As partes do multímetro e as três formas de ligar: tensão em paralelo, corrente em série, resistência com o circuito desligado." height="1058" loading="lazy" src="figuras/figEL21.webp" width="1800"/></a><figcaption><b>Figura EL2.1</b> As partes do multímetro e as três formas de ligar: tensão em paralelo, corrente em série, resistência com o circuito desligado.</figcaption></figure>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">volte a ponta vermelha para o VΩ</span></div>
+<p>O borne de corrente é quase um fio. Medir corrente e depois encostar as pontas numa fonte faz um <strong>curto-circuito</strong> pelo multímetro e queima o fusível. Hábito de técnico: <strong>acabou de medir corrente, ponta vermelha no VΩ e seletor em V</strong>. E nada de medir a tomada: tensão de rede (127 V ou 220 V) só o professor mede, numa demonstração, com o equipamento certo.</p>
+</div>
+<p>Desenhe no <strong>Flux Code</strong> o fluxograma “qual escala usar” (<a href="lp4.html">LP4</a>): entrada é a grandeza; a decisão, tensão, corrente ou resistência; cada saída diz o borne da ponta vermelha, o seletor, circuito ligado ou não, série ou paralelo. Sem escala automática? “Comece pela <strong>maior</strong> escala e vá descendo.” Guarde o link no README.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Leia o resistor pelas cores e confira com o ohmímetro</h3>
+<p>O valor do resistor vem em <strong>faixas coloridas</strong>: 1ª e 2ª são os algarismos, a 3ª é o <strong>multiplicador</strong> (quantos zeros) e a 4ª, separada, é a <strong>tolerância</strong>.</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Cor</th>
+<th scope="col">Preto</th>
+<th scope="col">Marrom</th>
+<th scope="col">Vermelho</th>
+<th scope="col">Laranja</th>
+<th scope="col">Amarelo</th>
+<th scope="col">Verde</th>
+<th scope="col">Azul</th>
+<th scope="col">Violeta</th>
+<th scope="col">Cinza</th>
+<th scope="col">Branco</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Algarismo (zeros, na 3ª faixa)</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+</tr>
+</tbody>
+</table></div>
+<p>Na 4ª faixa: <strong>dourado</strong> = ±5%, <strong>prateado</strong> = ±10%.</p>
+<p>Exemplo: <strong>marrom, verde, marrom, dourado</strong> é 1, 5 e um zero: <strong>150 Ω, ±5%</strong>. Com a 3ª faixa <strong>vermelha</strong>, são dois zeros: 1.500 Ω = <strong>1,5 kΩ</strong>, dez vezes mais.</p>
+<p>Separe três resistores do kit. Para cada um: (1) leia as cores e escreva o valor; (2) seletor em <strong>Ω</strong>, ponta vermelha no <strong>VΩ</strong>, pontas nas pernas, <strong>sem tocar nelas com os dedos</strong> (seu corpo entra em paralelo); (3) anote o medido. No Cirkit, mude o valor do resistor e veja as cores mudarem.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">tolerância</span></div>
+<p>Nenhum resistor tem exatamente 150 Ω. Com ±5%, ele pode ter de 150 − 7,5 = <strong>142,5 Ω</strong> a 150 + 7,5 = <strong>157,5 Ω</strong>: medir 148,6 Ω é normal. <strong>Fora</strong> dessa faixa, o resistor está errado ou estragado.</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> A Lei de Ohm</h3>
+<p>Pense num cano: a <strong>tensão</strong> é a pressão, a <strong>corrente</strong> é a água que passa, a <strong>resistência</strong> é o aperto do cano. Em números:</p>
+<p><strong>V = R × I</strong>, ou, isolando cada grandeza: <strong>I = V ÷ R</strong> e <strong>R = V ÷ I</strong></p>
+<p>com V em volts, R em ohms e I em <strong>ampères</strong>. Cuidado: 10 mA são <strong>0,010 A</strong>. Pôr 10 no lugar de 0,010 erra a conta por mil.</p>
+<p>Assim você mede a corrente <strong>sem abrir o circuito</strong>: mede a tensão no resistor (em paralelo) e divide pela resistência. Crie a pasta <code>estacao/eletro/</code> no repositório e, nela, <code>ohm.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1"># Lei de Ohm: calcula a corrente a partir da tensão e da resistência.</span>
+<span class="n">tensao</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Tensão (V): "</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">"."</span><span class="p">))</span>
+<span class="n">resistencia</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Resistência (ohms): "</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">"."</span><span class="p">))</span>
+
+<span class="n">corrente</span> <span class="o">=</span> <span class="n">tensao</span> <span class="o">/</span> <span class="n">resistencia</span>          <span class="c1"># em ampères</span>
+<span class="n">corrente_ma</span> <span class="o">=</span> <span class="n">corrente</span> <span class="o">*</span> <span class="mi">1000</span>            <span class="c1"># em miliampères</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Corrente: </span><span class="si">{</span><span class="n">corrente</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> A = </span><span class="si">{</span><span class="n">corrente_ma</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> mA"</span><span class="p">)</span>
+</pre></div>
+<p>O <code>.replace(",", ".")</code> troca a vírgula pelo ponto, que é o que o Python entende. Rode com 1,32 V em 150 Ω:</p>
+<div class="code plain"><pre tabindex="0">Tensão (V): 1,32
+Resistência (ohms): 150
+Corrente: 0.0088 A = 8.8 mA
+</pre></div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Série, paralelo e divisor de tensão</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">série e paralelo</span></div>
+<p>Em <strong>série</strong>, os componentes ficam num caminho só: a <strong>corrente é a mesma</strong> em todos e as tensões <strong>se somam</strong> até dar a tensão da fonte. Em <strong>paralelo</strong>, ficam ligados nos mesmos dois pontos: a <strong>tensão é a mesma</strong> e as correntes <strong>se somam</strong>. Por isso o voltímetro vai em paralelo e o amperímetro, em série.</p>
+</div>
+<p>Dois resistores em série formam um <strong>divisor de tensão</strong>: a tensão se divide na proporção das resistências. A saída é a tensão no de baixo (R2):</p>
+<p><strong>V saída = V entrada × R2 ÷ (R1 + R2)</strong></p>
+<p>No Cirkit, monte: 3V3 do ESP32 → 10 kΩ → 10 kΩ → GND. Meça cada resistor (1,65 V) e confira que a soma dá 3,3 V. Troque o R2 por 20 kΩ: a saída sobe para 2,2 V. No capítulo <a href="el6.html">EL6</a>, o sensor de luz (LDR) vai ser o R2 de um divisor.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Calcule o resistor do LED</h3>
+<p>O LED só acende perto da sua <strong>tensão direta</strong> (cerca de 2,0 V no vermelho); acima disso, a corrente dispara e, direto no 3,3 V, ele queima. O resistor em série <strong>limita a corrente</strong>. O LED por dentro fica para o <a href="el3.html">EL3</a>. Hoje bastam três números:</p>
+<ul>
+<li><strong>Fonte:</strong> 3,3 V, do pino <strong>3V3</strong>. O Arduino Uno usa 5 V; o ESP32, <strong>3,3 V</strong>. Conta feita para 5 V não serve.</li>
+<li><strong>Tensão direta do LED vermelho:</strong> 2,0 V, valor típico do datasheet (capítulo <a href="el6.html">EL6</a>).</li>
+<li><strong>Corrente:</strong> 10 mA. O LED aguenta uns 20 mA; com 10 mA brilha bem e dura mais.</li>
+</ul>
+<p>Em série, o que <strong>sobra</strong> fica no resistor: 3,3 − 2,0 = <strong>1,3 V</strong>, com os mesmos 0,010 A. Então <strong>R = 1,3 ÷ 0,010 = 130 Ω</strong>.</p>
+<p>Resistores vêm em <strong>valores comerciais</strong> (série E12: 100, 120, 150, 180, 220, 270, 330, 390, 470, 560, 680, 820, vezes 10, 100, 1.000…). Escolha o <strong>próximo valor acima</strong>, para a corrente ficar menor, nunca maior: <strong>150 Ω</strong>. Crie <code>resistor_led.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1"># Resistor do LED: calcula o resistor e confere o valor comercial escolhido.</span>
+<span class="n">fonte</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Tensão da fonte (V): "</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">"."</span><span class="p">))</span>
+<span class="n">tensao_led</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Tensão direta do LED (V): "</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">"."</span><span class="p">))</span>
+<span class="n">corrente_ma</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Corrente desejada (mA): "</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">"."</span><span class="p">))</span>
+
+<span class="n">sobra</span> <span class="o">=</span> <span class="n">fonte</span> <span class="o">-</span> <span class="n">tensao_led</span>               <span class="c1"># a tensão que fica no resistor</span>
+<span class="n">corrente</span> <span class="o">=</span> <span class="n">corrente_ma</span> <span class="o">/</span> <span class="mi">1000</span>            <span class="c1"># mA -&gt; A</span>
+<span class="n">r_ideal</span> <span class="o">=</span> <span class="n">sobra</span> <span class="o">/</span> <span class="n">corrente</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tensão no resistor: </span><span class="si">{</span><span class="n">sobra</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> V"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Resistor calculado: </span><span class="si">{</span><span class="n">r_ideal</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> ohms"</span><span class="p">)</span>
+
+<span class="n">r_comercial</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Resistor comercial escolhido (ohms): "</span><span class="p">))</span>
+<span class="n">corrente_real</span> <span class="o">=</span> <span class="n">sobra</span> <span class="o">/</span> <span class="n">r_comercial</span>
+<span class="n">potencia</span> <span class="o">=</span> <span class="n">sobra</span> <span class="o">*</span> <span class="n">corrente_real</span>         <span class="c1"># P = V x I, no resistor</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Corrente com </span><span class="si">{</span><span class="n">r_comercial</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> ohms: </span><span class="si">{</span><span class="n">corrente_real</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> mA"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Potência no resistor: </span><span class="si">{</span><span class="n">potencia</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> mW"</span><span class="p">)</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">Tensão da fonte (V): 3,3
+Tensão direta do LED (V): 2,0
+Corrente desejada (mA): 10
+Tensão no resistor: 1.30 V
+Resistor calculado: 130 ohms
+Resistor comercial escolhido (ohms): 150
+Corrente com 150 ohms: 8.7 mA
+Potência no resistor: 11.3 mW
+</pre></div>
+<p>O resistor do kit aguenta <strong>1/4 W</strong> (250 mW): 11,3 mW é nada.</p>
+<figure id="figura-el2-2"><a aria-label="Ampliar a figura EL2.2" class="ampliar" href="figuras/figEL22.webp"><img alt="Esquema: o pino 3V3 do ESP32 liga a um resistor de 150 ohms (faixas marrom, verde, marrom, dourado), que liga ao anodo de um LED vermelho; o catodo vai ao GND. Setas mostram 1,3 V no resistor, 2,0 V no LED e a mesma corrente de 8,7 mA em todo o caminho. Ao lado, a conta: 3,3 − 2,0 = 1,3 V; 1,3 ÷ 0,010 = 130 Ω; valor comercial 150 Ω; corrente real 8,7 mA.. O LED de “ligado” da estação: a tensão de 3,3 V se divide entre o resistor e o LED, e a corrente é a mesma nos dois." height="675" loading="lazy" src="figuras/figEL22.webp" width="1800"/></a><figcaption><b>Figura EL2.2</b> O LED de “ligado” da estação: a tensão de 3,3 V se divide entre o resistor e o LED, e a corrente é a mesma nos dois.</figcaption></figure>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Monte no Cirkit e meça</h3>
+<p>No <strong>Cirkit Designer</strong> (<a href="https://cirkitdesigner.com" rel="noopener">cirkitdesigner.com</a>), crie um projeto em branco com o <strong>ESP32</strong> (ESP32 DevKitC), um <strong>resistor</strong> (mude para <strong>150 Ω</strong> nas propriedades) e um <strong>LED</strong> vermelho. Ligações:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Componente</th>
+<th scope="col">Pino</th>
+<th scope="col">Liga em</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32</td>
+<td>3V3</td>
+<td>Resistor, pino 1</td>
+</tr>
+<tr>
+<td>Resistor 150 Ω</td>
+<td>pino 2</td>
+<td>LED, anodo (a perna mais longa, o lado do triângulo no símbolo)</td>
+</tr>
+<tr>
+<td>LED vermelho</td>
+<td>catodo (a perna curta, o lado da barra no símbolo)</td>
+<td>ESP32, GND</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aperte <strong>Play</strong> e deixe o código-modelo vazio (<code>setup()</code> e <code>loop()</code>): o 3V3 fica sempre ligado. Programar fica para o <a href="el4.html">EL4</a>.</p>
+<p>Meça, com a <a href="el2.html#figura-el2-1">Figura EL2.1</a> ao lado:</p>
+<ol>
+<li><strong>Tensão da fonte</strong>: entre 3V3 e GND. Use esse número, não o 3,3 da teoria, nas contas.</li>
+<li><strong>Tensão no resistor</strong>: nas duas pernas dele.</li>
+<li><strong>Tensão no LED</strong>: no anodo e no catodo.</li>
+<li><strong>Corrente</strong>: pare a simulação, tire o fio entre o resistor e o LED, ponta vermelha no <strong>mA</strong>, seletor em <strong>mA</strong>, e ligue o multímetro <strong>no lugar do fio</strong> (vermelha no resistor, preta no anodo). Ligue e leia.</li>
+<li>Desligue, devolva o fio e <strong>volte a ponta vermelha para o VΩ</strong>.</li>
+</ol>
+<p>No Cirkit, procure <em>multimeter</em> com o filtro <strong>Simulation Ready</strong>. Se não houver, meça na bancada: o mesmo circuito na protoboard, com duas pilhas AA (cerca de 3 V; refaça a conta do Passo 5) ou o 3V3 de um ESP32 na USB. Nunca na tomada.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Medido × calculado</h3>
+<p>Nenhuma medida bate certinho (tolerância do resistor, LED diferente, erro do multímetro). O técnico diz <strong>quanto</strong> errou e <strong>se é aceitável</strong>:</p>
+<p><strong>erro (%) = (medido − calculado) ÷ calculado × 100</strong></p>
+<p>Crie <code>comparar.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1"># Medido x calculado: o erro de cada medida, em porcentagem.</span>
+<span class="n">i_calc</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Corrente calculada (mA): "</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">"."</span><span class="p">))</span>
+<span class="n">i_med</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Corrente medida (mA): "</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">"."</span><span class="p">))</span>
+<span class="n">vr_calc</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Tensão no resistor, calculada (V): "</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">"."</span><span class="p">))</span>
+<span class="n">vr_med</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Tensão no resistor, medida (V): "</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">"."</span><span class="p">))</span>
+<span class="n">vled_calc</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Tensão no LED, calculada (V): "</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">"."</span><span class="p">))</span>
+<span class="n">vled_med</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Tensão no LED, medida (V): "</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">"."</span><span class="p">))</span>
+
+<span class="n">erro_i</span> <span class="o">=</span> <span class="p">(</span><span class="n">i_med</span> <span class="o">-</span> <span class="n">i_calc</span><span class="p">)</span> <span class="o">/</span> <span class="n">i_calc</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="n">erro_vr</span> <span class="o">=</span> <span class="p">(</span><span class="n">vr_med</span> <span class="o">-</span> <span class="n">vr_calc</span><span class="p">)</span> <span class="o">/</span> <span class="n">vr_calc</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="n">erro_vled</span> <span class="o">=</span> <span class="p">(</span><span class="n">vled_med</span> <span class="o">-</span> <span class="n">vled_calc</span><span class="p">)</span> <span class="o">/</span> <span class="n">vled_calc</span> <span class="o">*</span> <span class="mi">100</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Corrente:          erro de </span><span class="si">{</span><span class="n">erro_i</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tensão no resistor: erro de </span><span class="si">{</span><span class="n">erro_vr</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tensão no LED:     erro de </span><span class="si">{</span><span class="n">erro_vled</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Soma das tensões medidas: </span><span class="si">{</span><span class="n">vr_med</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">vled_med</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> V"</span><span class="p">)</span>
+</pre></div>
+<p>Medidas de uma bancada (as suas vão variar):</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">Corrente calculada (mA): 8,67
+Corrente medida (mA): 8,6
+Tensão no resistor, calculada (V): 1,30
+Tensão no resistor, medida (V): 1,32
+Tensão no LED, calculada (V): 2,00
+Tensão no LED, medida (V): 1,97
+Corrente:          erro de -0.8%
+Tensão no resistor: erro de 1.5%
+Tensão no LED:     erro de -1.5%
+Soma das tensões medidas: 3.29 V
+</pre></div>
+<p>Duas conferências: a <strong>soma das tensões</strong> dá a da fonte (1,32 + 1,97 = 3,29 V), como em todo circuito em série; e o <code>ohm.py</code> com 1,32 V em 150 Ω dá 8,8 mA, perto do amperímetro. Dentro de uns 5%, está certo; muito longe, veja o Erro comum. Faça commit dos três programas e de um <code>README.md</code> com a tabela (“Adiciona LED de ligado com resistor calculado e medido”) e push.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">medida tem unidade, instrumento e condição</span></div>
+<p>“Deu 1,97” não diz nada. Escreva: “Tensão no LED: <strong>1,97 V</strong>, multímetro na escala de 20 V⎓, alimentado pelo 3V3 do ESP32”. Assim um colega repete e confere. Na tabela do README, a unidade vai no título da coluna.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O visor mostra <strong>1</strong> ou <strong>OL</strong> ao medir resistência</td>
+<td>Valor maior que a escala, ou pontas sem contato</td>
+<td>Suba a escala; confira o contato das pontas</td>
+</tr>
+<tr>
+<td>A tensão aparece <strong>negativa</strong>, como −1,97 V</td>
+<td>Pontas invertidas</td>
+<td>Vermelha no +, preta no −; o sinal só indica o sentido</td>
+</tr>
+<tr>
+<td>Ao medir tensão, o visor mostra 0 e o fusível queimou</td>
+<td>A ponta vermelha ficou no borne de corrente: o multímetro virou um fio sobre a fonte</td>
+<td>O professor troca o fusível; depois de medir corrente, ponta vermelha de volta ao VΩ</td>
+</tr>
+<tr>
+<td>O LED não acende</td>
+<td>LED invertido (anodo no GND) ou circuito aberto</td>
+<td>Perna longa (anodo) do lado do resistor; confira cada fio</td>
+</tr>
+<tr>
+<td>O LED acende muito fraco</td>
+<td>O resistor é de 1,5 kΩ (marrom, verde, <strong>vermelho</strong>) em vez de 150 Ω (marrom, verde, <strong>marrom</strong>)</td>
+<td>Releia a 3ª faixa e confira com o ohmímetro, fora do circuito</td>
+</tr>
+<tr>
+<td>A conta do resistor dá 130000 Ω</td>
+<td>A corrente entrou como 10 (mA), e a fórmula pede ampères</td>
+<td>Converta: 10 mA = 0,010 A</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Pergunte a uma IA: “qual resistor devo usar para ligar um LED vermelho no ESP32?”. Procure na resposta a tensão da fonte, a tensão direta e a corrente. Muitas usam 5 V e 20 mA, do Arduino Uno: (5 − 2) ÷ 0,020 = 150 Ω. O número coincide, mas a conta não vale para o ESP32 (3,3 V e 20 mA dariam 65 Ω). Pergunte “de onde veio cada número?” e corrija.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Refaça a conta do Passo 5 na <strong>calculadora</strong> com 5 mA. Rode <code>ohm.py</code> e <code>resistor_led.py</code> no <strong>Pydroid 3</strong> e o fluxograma no <strong>Flux Code</strong>, testando cada grandeza. O <strong>Cirkit Designer</strong> abre no navegador. A <strong>lanterna</strong> e o zoom da <strong>câmera</strong> ajudam a ler faixas: vermelho e laranja se confundem com pouca luz.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multímetro / ponta de prova</td>
+<td>Multimeter / test lead</td>
+</tr>
+<tr>
+<td>Seletor / escala</td>
+<td>Selector / range</td>
+</tr>
+<tr>
+<td>Tensão / corrente / resistência</td>
+<td>Voltage / current / resistance</td>
+</tr>
+<tr>
+<td>Em série / em paralelo</td>
+<td>In series / in parallel</td>
+</tr>
+<tr>
+<td>Divisor de tensão</td>
+<td>Voltage divider</td>
+</tr>
+<tr>
+<td>Tensão direta (do LED)</td>
+<td>Forward voltage (Vf)</td>
+</tr>
+<tr>
+<td>Curto-circuito</td>
+<td>Short circuit</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Um LED azul de “transmitindo” vai <strong>em paralelo</strong> com o vermelho, no 3V3, cada um com seu resistor. (a) Com tensão direta de 3,0 V e 5 mA, calcule o resistor do azul, escolha o valor comercial e calcule a corrente real. (b) Qual a corrente total que sai do 3V3? (c) Se a tensão direta do azul chegar a 3,2 V, o que acontece com a corrente? Por que o azul fica “no limite” com 3,3 V? Monte no Cirkit e meça.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem, com o multímetro e o kit da bancada ou com o Cirkit Designer. Cada exercício diz como conferir sozinho: o valor que a conta ou a medida deve dar, o que o circuito deve fazer ou a saída que o programa deve mostrar. Anote tudo em <code>estacao/eletro/lista-el2.md</code>, uma seção por exercício, com número, unidade e instrumento, como pede a Comunicação técnica do Passo 7. Os programas novos ficam na mesma pasta. No fim da aula: commit, push e a rotina de saída do capítulo <a href="lp3.html">LP3</a>. A alimentação é sempre o 3V3 ou o 5V do ESP32 (no Cirkit ou na USB), ou as pilhas do kit. <strong>Nada na tomada.</strong> E o hábito do Passo 1: acabou de medir corrente, ponta vermelha de volta no VΩ.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>As cores do seu kit.</strong> Separe seis resistores do kit, diferentes dos que você já leu no Passo 2. Para cada um: leia as cores, escreva o valor e a faixa de tolerância (mínimo e máximo), meça com o ohmímetro, fora do circuito e sem tocar nas pernas. <em>Confira:</em> o valor medido cai dentro da faixa. Se o seu kit tiver estes, as faixas com ±5% são: 330 Ω, de 313,5 a 346,5 Ω; 470 Ω, de 446,5 a 493,5 Ω; 680 Ω, de 646 a 714 Ω; 2,2 kΩ, de 2.090 a 2.310 Ω; 47 kΩ, de 44.650 a 49.350 Ω; 100 kΩ, de 95 a 105 kΩ. Um medido fora da faixa: releia a 3ª faixa antes de culpar o resistor.</li>
+<li><strong><code>tolerancia.py</code>.</strong> Crie um programa que pergunta o valor nominal (ohms) e a tolerância (%) e mostra o mínimo e o máximo aceitáveis, com o <code>.replace(",", ".")</code> do <code>ohm.py</code>. Use-o para conferir as faixas do exercício 1. <em>Confira:</em> 330 e 5 dão mínimo 313.5 e máximo 346.5; 2200 e 10 dão 1980.0 e 2420.0; 47000 e 5 dão 44650.0 e 49350.0.</li>
+<li><strong>Pilhas em série.</strong> Seletor em <strong>V⎓</strong>. Meça uma pilha AA sozinha, a outra sozinha e as duas juntas no suporte; depois a bateria de 9 V. Por fim, inverta as pontas numa das medidas. <em>Confira:</em> uma AA nova marca entre 1,5 e 1,6 V (abaixo de 1,3 V, está gasta); as duas no suporte dão a <strong>soma</strong> das duas medidas separadas, com diferença de poucos centésimos, como diz o Fundamento do Passo 4; a bateria de 9 V nova fica entre 8,4 e 9,6 V; com as pontas invertidas, o mesmo número aparece com sinal de menos.</li>
+<li><strong>O mapa da protoboard.</strong> Seletor em continuidade (o símbolo do som). Descubra, apitando, quais furos da protoboard estão ligados entre si. Teste: dois furos da mesma coluna de 5; dois furos de colunas vizinhas; um furo de cada lado do canal do meio; dois pontos distantes do mesmo trilho lateral, um em cada metade da placa. Desenhe o mapa no caderno. <em>Confira:</em> a mesma coluna de 5 apita; colunas vizinhas não; o canal do meio separa as duas metades; o trilho apita ao longo do comprimento. Em algumas protoboards o trilho é cortado no meio e <strong>não</strong> apita de uma ponta à outra: se for o caso da sua, anote, porque é a causa de muito “circuito que não funciona”.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Ohm com três resistores.</strong> Monte, um de cada vez, 3V3 → resistor → GND, com 680 Ω, 2,2 kΩ e 6,8 kΩ. Antes de ligar, preveja a corrente com o <code>ohm.py</code>. Depois meça a tensão no resistor (em paralelo) e a corrente (em série, abrindo o circuito) e calcule R = V ÷ I com as duas medidas. <em>Confira:</em> o <code>ohm.py</code> com 3,3 V mostra <code>Corrente: 0.0049 A = 4.9 mA</code>, <code>Corrente: 0.0015 A = 1.5 mA</code> e <code>Corrente: 0.0005 A = 0.5 mA</code>; o R calculado com as medidas fica dentro dos 5% do valor das cores. O de 680 Ω é o que mais esquenta: 3,3 × 0,0049 ≈ 16 mW, ainda pouco para 1/4 W.</li>
+<li><strong>Série: a corrente é a mesma.</strong> Monte 3V3 → 1 kΩ → 2,2 kΩ → GND. Calcule a corrente com a resistência total (1.000 + 2.200 = 3.200 Ω) e a tensão em cada resistor (V = R × I). Meça a tensão em cada um e a corrente em <strong>dois</strong> lugares: antes do 1 kΩ e entre os dois resistores. <em>Confira:</em> o <code>ohm.py</code> com 3,3 V e 3200 Ω mostra <code>1.0 mA</code> (1,03 mA na conta sem arredondar); as tensões calculadas são 1,03 V e 2,27 V e somam 3,3 V; as duas correntes medidas são iguais, com diferença só no último dígito.</li>
+<li><strong>Paralelo: as correntes se somam.</strong> Monte o 1 kΩ e o 2,2 kΩ lado a lado, os dois entre o 3V3 e o GND. Calcule e meça a corrente de cada um e a corrente total, que sai do 3V3. Depois desligue, tire o par do circuito, ainda juntos, e meça a resistência dos dois com o ohmímetro. <em>Confira:</em> 3,3 mA no de 1 kΩ, 1,5 mA no de 2,2 kΩ e 4,8 mA no total; a resistência do par dá cerca de 688 Ω (de 653 a 722 Ω com a tolerância), que é 3,3 V ÷ 4,8 mA. Duas resistências em paralelo dão <strong>menos</strong> que a menor delas: escreva no caderno por quê, pensando em dois canos lado a lado.</li>
+<li><strong>A tensão direta de verdade.</strong> No circuito da entrega (3V3 → 150 Ω → LED → GND), troque o LED vermelho pelos de outras cores que o kit tiver (amarelo, verde), um de cada vez. Para cada cor, meça a tensão no LED e no resistor e calcule a corrente com o <code>ohm.py</code> (tensão no resistor e 150 Ω). Depois rode o <code>resistor_led.py</code> com a tensão direta <strong>medida</strong> e o 150 Ω. <em>Confira:</em> tensão no LED + tensão no resistor = tensão da fonte, para todas as cores; o vermelho fica entre 1,8 e 2,2 V; quanto maior a tensão direta, menor a corrente (com 2,0 V, 8,7 mA; com 2,1 V, 8,0 mA; com 2,2 V, 7,3 mA); e a corrente do <code>ohm.py</code> bate com a do <code>resistor_led.py</code>.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li><strong>Um divisor para proteger o ESP32.</strong> O pino de entrada do ESP32 não pode passar de 3,3 V, e um sensor do capítulo <a href="el6.html">EL6</a> vai mandar até 5 V. Com a fórmula do divisor do Passo 4, teste no <code>&gt;&gt;&gt;</code> estes pares (R1, R2) com 5 V na entrada: 10 kΩ e 20 kΩ; 10 kΩ e 18 kΩ; 22 kΩ e 33 kΩ. Escolha um que não passe de 3,3 V e monte no Cirkit: pino 5V do ESP32 → R1 → R2 → GND, medindo a saída. <em>Confira:</em> 10 kΩ e 20 kΩ dão 3,33 V, que passa do limite por pouco (reprovado); 10 kΩ e 18 kΩ dão 3,21 V; 22 kΩ e 33 kΩ dão 3,00 V. A medida fica a até 5% da conta. A corrente do divisor é de décimos de mA (5 ÷ 28.000 ≈ 0,18 mA): divisor de sensor gasta pouco.</li>
+<li><strong>Potência: o resistor que esquenta.</strong> Só no papel e no <code>&gt;&gt;&gt;</code>, <strong>sem montar</strong>: um resistor de 1/4 W (250 mW) direto entre o 5V e o GND. Calcule a corrente (I = V ÷ R) e a potência (P = V × I) para 100 Ω, 220 Ω e 330 Ω. Depois descubra o menor valor da série E12 que fica abaixo da <strong>metade</strong> do limite (125 mW). <em>Confira:</em> 100 Ω dá 50 mA e 0,25 W, exatamente no limite: esquenta até queimar o dedo, e por isso não se monta; 220 Ω dá 22,7 mA e cerca de 114 mW; 330 Ω, 15,2 mA e cerca de 76 mW. O menor da E12 abaixo de 125 mW é <strong>220 Ω</strong> (a conta dá 200 Ω, e o valor comercial acima é 220).</li>
+<li><strong>Fluxograma: o LED não acende.</strong> No Flux Code (capítulo <a href="lp4.html">LP4</a>), desenhe o diagnóstico do técnico, com três losangos, nesta ordem: “A tensão entre 3V3 e GND é perto de 3,3 V?” (Não: <code>Problema na alimentação: confira o USB e o pino 3V3</code>); “A tensão no LED é perto da tensão da fonte?” (Sim: <code>LED invertido ou aberto: vire o LED; se continuar, troque</code>); “A tensão no resistor é perto de 0?” (Sim: <code>Circuito aberto: procure o fio solto</code>; Não: <code>Circuito fechado: se o LED está fraco, confira a 3ª faixa do resistor</code>). Use o resultado de cada medida como resposta <code>s</code> ou <code>n</code>. <em>Confira:</em> são 3 losangos e 4 saídas. Rode quatro bancadas: fonte com 0 V; fonte 3,3 V, LED 3,3 V e resistor 0 V; fonte 3,3 V, LED 0 V e resistor 0 V; fonte 3,3 V, LED 1,80 V e resistor 1,50 V. O app responde alimentação, LED invertido, circuito aberto e resistor, nessa ordem, com 1, 2, 3 e 3 perguntas. Guarde o link no <code>lista-el2.md</code>.</li>
+<li><strong>Troca de cadeiras: o circuito mistério.</strong> Em dupla, na bancada. Um monta, escondido, dois resistores do kit entre o 3V3 e o GND, em série ou em paralelo, com as cores cobertas por fita, e anota os valores num papel dobrado. O outro descobre <strong>só medindo</strong>: mede cada resistor (desligado, com o ohmímetro), depois liga e mede a tensão e a corrente total, calcula a resistência equivalente (V ÷ I) e diz se é série ou paralelo. Troquem os papéis. <em>Confira:</em> a resistência equivalente fica a até 5% da conta feita com os valores do papel; maior que o maior resistor é série, menor que o menor é paralelo. Quem errou refaz o exercício 6 ou o 7.</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>O multímetro pela Arduino.</strong> A documentação oficial do Arduino tem o tutorial <em>Multimeter Basics</em> (docs.arduino.cc, seção <em>Learn</em> → <em>Electronics</em>, em inglês). Leia e compare com a <a href="el2.html#figura-el2-1">Figura EL2.1</a>: o tutorial usa o mesmo cuidado com o borne da corrente? Faça no caderno uma lista do que o tutorial ensina e o capítulo não ensinou.</li>
+<li><strong>O datasheet de um resistor.</strong> Abra o datasheet dos resistores de filme de carbono da série FCR da YAGEO (procure “YAGEO FCR datasheet”; o PDF é aberto). Ache a potência do modelo de 1/4 W, a que temperatura ela vale, as letras de tolerância (J e G) e a tabela de cores. A tabela do fabricante tem 4 ou 5 faixas? Leia um resistor de 5 faixas com ela e confira com o ohmímetro.</li>
+<li><strong>O ESP32 pelo fabricante.</strong> No datasheet do módulo ESP32-WROOM-32, da Espressif (<a href="https://documentation.espressif.com" rel="noopener">documentation.espressif.com</a>, seção 5, <em>Electrical Characteristics</em>), ache a faixa de alimentação recomendada (seção 5.2) e a corrente que um pino entrega em nível alto (seção 5.3). Refaça a corrente do LED de “ligado” (150 Ω, LED de 2,0 V) para a menor e a maior tensão dessa faixa. Por que o livro projeta com 10 mA, se o pino aguenta bem mais?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O fluxograma “qual escala usar” roda no Flux Code e o link está no README</li>
+<li>Três resistores lidos pelas cores e medidos, dentro da tolerância</li>
+<li>O resistor do LED calculado no <code>resistor_led.py</code>, com o valor comercial</li>
+<li>O circuito 3V3 → resistor → LED → GND montado no Cirkit, com o LED aceso</li>
+<li>Tensões e corrente medidas, com a ponta no borne certo em cada uma</li>
+<li>A tabela medido × calculado, com o erro e a soma das tensões, no README</li>
+<li>O commit está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Quais são as quatro partes do multímetro? Para que serve cada uma?</li>
+<li>Como o multímetro é ligado para medir tensão? E corrente? Por que é diferente?</li>
+<li>Por que a resistência é medida com o circuito desligado?</li>
+<li>Quais as cores de 220 Ω, ±5%? Qual o valor de marrom, preto, vermelho, dourado?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Um resistor de 330 Ω está ligado direto entre o 3V3 e o GND. Qual a corrente e a potência? Confira com o <code>ohm.py</code>.</li>
+<li>Um LED amarelo tem tensão direta de 2,1 V. Calcule o resistor para 10 mA no 3,3 V e escolha o valor da E12. Confira com o <code>resistor_led.py</code>.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Com ±5% no resistor de 150 Ω e 1,3 V nele, qual a menor e a maior corrente possíveis? 8,6 mA está dentro do esperado?</li>
+<li>Um colega ligou o amperímetro <strong>em paralelo com o LED</strong>. O LED apagou e o visor mostrou cerca de 22 mA. Explique com a Lei de Ohm. E se ele ligasse o amperímetro direto entre o 3V3 e o GND?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Cores, Ohm e o multímetro (no papel).</strong> (a) Escreva o valor de: marrom, verde, marrom, dourado; vermelho, vermelho, marrom, dourado; marrom, preto, vermelho, dourado; marrom, preto, laranja, dourado. Escreva as cores de 4,7 kΩ, ±5%. (b) Qual a corrente em 1 kΩ com 3,3 V? Que resistor tem 0,66 V com 2 mA? Qual a tensão em 220 Ω com 5 mA? (c) Desenhe o circuito da entrega e o multímetro duas vezes: medindo a tensão no resistor e medindo a corrente. Marque o borne da ponta vermelha em cada desenho.</p>
+<p><strong>Tarefa 2 — O divisor de tensão em Python (no celular ou no computador).</strong> No Pydroid 3 ou no VS Code, crie <code>divisor.py</code>: pede a tensão de entrada, R1 (o de cima) e R2 (o de baixo), e mostra a corrente em mA, a tensão em R1 e a saída (em R2). Rode com 3,3 V e: 10 kΩ e 10 kΩ; 10 kΩ e 20 kΩ; 4,7 kΩ e 10 kΩ. Depois descubra, testando, qual R2 dá 1,1 V com R1 = 20 kΩ. Envie o código e um print das quatro execuções.</p>
+<p><strong>Na correção, esteja pronto para:</strong> ler as cores de um resistor que o professor mostrar, dizer onde fica a ponta vermelha para medir corrente e por quê, e explicar a linha do seu código que calcula a corrente do divisor.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Código de cores</td>
+<td>Os quatro valores e as cores de 4,7 kΩ estão certos</td>
+</tr>
+<tr>
+<td>Lei de Ohm</td>
+<td>As três contas estão certas, com as unidades convertidas (mA para A)</td>
+</tr>
+<tr>
+<td>Uso do multímetro</td>
+<td>Os dois desenhos mostram tensão em paralelo e corrente em série, com a ponta no borne certo</td>
+</tr>
+<tr>
+<td>Divisor em Python</td>
+<td>O programa dá 1,65 V, 2,20 V e 2,24 V nos três casos e encontra o R2 de 1,1 V</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-el2-1"><strong>Questão SAEP EL2.1 — Média.</strong> Na bancada do laboratório, uma técnica quer saber quanta corrente o LED de “ligado” de uma placa está consumindo. O circuito é simples: a fonte de 3,3 V, um resistor e o LED, em série. O multímetro está com a ponta preta no borne COM. Qual é o procedimento correto?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Colocar a ponta vermelha no borne mA, o seletor em mA, e encostar as pontas nos dois lados do LED, com o circuito ligado.</li>
+<li><strong>B)</strong> Desligar o circuito, abrir a ligação entre o resistor e o LED, colocar a ponta vermelha no borne mA, o seletor em mA, ligar o multímetro no lugar do fio aberto e então religar o circuito.</li>
+<li><strong>C)</strong> Desligar o circuito, abrir a ligação entre o resistor e o LED, deixar a ponta vermelha no borne VΩ, o seletor em V⎓, ligar o multímetro no lugar do fio aberto e então religar o circuito.</li>
+<li><strong>D)</strong> Desligar a fonte, colocar a ponta vermelha no borne mA e encostar as pontas nos dois lados do LED, porque a corrente deve ser medida com o circuito desligado.</li>
+</ul>
+<p class="questao" id="questao-saep-el2-2"><strong>Questão SAEP EL2.2 — Difícil.</strong> Um estudante montou o LED de “ligado” da estação: 3V3 do ESP32 → resistor → LED vermelho → GND. Pelo cálculo, o resistor deveria ser de 150 Ω e a corrente, cerca de 8,7 mA. O LED acendeu, mas muito fraco. Ele mediu e anotou:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Medida</th>
+<th scope="col">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tensão entre 3V3 e GND</td>
+<td>3,30 V</td>
+</tr>
+<tr>
+<td>Tensão no resistor</td>
+<td>1,52 V</td>
+</tr>
+<tr>
+<td>Tensão no LED</td>
+<td>1,78 V</td>
+</tr>
+<tr>
+<td>Corrente</td>
+<td>1,0 mA</td>
+</tr>
+<tr>
+<td>Cores do resistor</td>
+<td>marrom, verde, vermelho, dourado</td>
+</tr>
+</tbody>
+</table></div>
+<p>Qual conclusão é coerente com <strong>todas</strong> essas medidas?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> O LED está ligado ao contrário: por isso a corrente é pequena e o brilho é fraco.</li>
+<li><strong>B)</strong> O pino 3V3 está entregando menos tensão do que deveria, e por isso falta tensão para o LED acender direito.</li>
+<li><strong>C)</strong> A diferença está dentro da tolerância de 5% do resistor, e o brilho fraco é normal para um LED vermelho.</li>
+<li><strong>D)</strong> O resistor montado é de 1,5 kΩ, e não de 150 Ω: com 1,52 V em cima dele, a corrente fica perto de 1 mA. É preciso trocá-lo por um de marrom, verde, marrom, dourado.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>SENAI, <em>Eletroeletrônica Aplicada</em> (2012).</strong> Cap. 3, seção 3.5, Lei de Ohm (p. 49), e 3.6, Multímetro (p. 50 a 53), com fotos de um aparelho real.</li>
+<li><strong>Platt, <em>Eletrônica para Makers</em> (Novatec).</strong> Cap. 1, Experimentos 1 a 4: multímetro, Lei de Ohm e o resistor do LED.</li>
+<li><strong>Malvino, <em>Eletrônica</em>, vol. 1, 8ª ed.</strong> Cap. 5, seção 5-8, Diodos emissores de luz: tensão direta e resistor em série.</li>
+<li><strong>Cirkit Designer</strong>, <a href="https://cirkitdesigner.com/docs" rel="noopener">cirkitdesigner.com/docs</a>: <em>Creating Your First Circuit</em>, <em>Simulating Your Circuit</em>, <em>Supported MCUs → ESP32</em>.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> de onde vêm os 3,3 V do ESP32? Da tomada de 127 V alternados, pelo carregador USB de 5 V e por um regulador na placa. No <a href="el3.html">EL3</a>, você segue esse caminho, conhece o diodo e o LED por dentro e mede as tensões da fonte da estação.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Medir com segurança</span></div>
+<p>A capacidade é usar o multímetro do jeito certo e aplicar a Lei de Ohm para entender um circuito. Na prova, a pergunta é onde ligar as pontas para medir a corrente de um LED, ou qual conclusão bate com uma tabela de medidas de um LED que acende fraco. Na Preparação para o SAEP, no fim do livro, há questões que juntam isso com o teste de mesa da Parte I: anotar valores e conferir um por um.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="el1.html"><span>Anterior</span><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a><a class="prox" href="el3.html"><span>Próximo</span><b>EL3</b> Fontes, diodos e LED</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Conheça o multímetro</a></li><li class="n3"><a href="#passo-2">2. Leia o resistor pelas cores e confira com o ohmímetro</a></li><li class="n3"><a href="#passo-3">3. A Lei de Ohm</a></li><li class="n3"><a href="#passo-4">4. Série, paralelo e divisor de tensão</a></li><li class="n3"><a href="#passo-5">5. Calcule o resistor do LED</a></li><li class="n3"><a href="#passo-6">6. Monte no Cirkit e meça</a></li><li class="n3"><a href="#passo-7">7. Medido × calculado</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html" aria-current="page"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD4 Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE | Introdutório</title>
+<meta name="description" content="BD4, Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">BD4</p>
+<h1>Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Semanas</dt><dd>29 a 31</dd></div><div><dt>Habilidades</dt><dd>H85, H86, H90, H92, H93</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Do lógico ao físico: tipo, tamanho e “pode ficar vazio?”</a></li><li class="n3"><a href="#passo-2">2. A conta no Neon</a></li><li class="n3"><a href="#passo-3">3. O DBeaver, sem instalar</a></li><li class="n3"><a href="#passo-4">4. A senha no .env, longe do Git</a></li><li class="n3"><a href="#passo-5">5. CREATE TABLE: o modelo vira comando</a></li><li class="n3"><a href="#passo-6">6. O banco confere</a></li><li class="n3"><a href="#passo-7">7. O mesmo banco em outro lugar: Docker, psql e Git</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capBD04">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O banco do help desk <strong>de verdade</strong>: as dez tabelas do modelo lógico do <a href="bd3.html">BD3</a> criadas num PostgreSQL na nuvem (Neon), com chaves primárias, chaves estrangeiras, <code>NOT NULL</code> e <code>DEFAULT</code>. Elas nascem de um script, o <code>sql/04_criar_tabelas.sql</code>, que fica no Git e recria o banco em segundos em qualquer PostgreSQL. A senha do banco mora no <code>.env</code>, fora do Git, e o programa <code>conferir_banco.py</code> lê o banco pela internet e diz se ele bate com o seu <code>logico.json</code>.</p></div><div class="arquivos"><p><a class="botao" href="codigo/bd4.zip" download>Baixar os arquivos do BD4</a></p><details><summary>Ver a lista (18 arquivos)</summary><ul><li><a href="codigo/bd4/.env.exemplo">.env.exemplo</a></li><li><a href="codigo/bd4/.gitignore">.gitignore</a></li><li><a href="codigo/bd4/bd3/logico_helpdesk.json">bd3/logico_helpdesk.json</a></li><li><a href="codigo/bd4/conectar.py">conectar.py</a></li><li><a href="codigo/bd4/conferir_banco.py">conferir_banco.py</a></li><li><a href="codigo/bd4/lista/biblioteca_erros.sql">lista/biblioteca_erros.sql</a></li><li><a href="codigo/bd4/lista/biblioteca_logico.json">lista/biblioteca_logico.json</a></li><li><a href="codigo/bd4/lista/estacao_insert.sql">lista/estacao_insert.sql</a></li><li><a href="codigo/bd4/lista/estacao_logico.json">lista/estacao_logico.json</a></li><li><a href="codigo/bd4/lista/helpdesk_embaralhado.sql">lista/helpdesk_embaralhado.sql</a></li><li><a href="codigo/bd4/lista/helpdesk_revisao.sql">lista/helpdesk_revisao.sql</a></li><li><a href="codigo/bd4/lista/notebooks_logico.json">lista/notebooks_logico.json</a></li><li><a href="codigo/bd4/ruff.toml">ruff.toml</a></li><li><a href="codigo/bd4/sql/00_teste_conexao.sql">sql/00_teste_conexao.sql</a></li><li><a href="codigo/bd4/sql/04_apagar_tabelas.sql">sql/04_apagar_tabelas.sql</a></li><li><a href="codigo/bd4/sql/04_criar_tabelas.sql">sql/04_criar_tabelas.sql</a></li><li><a href="codigo/bd4/sql/04_provar_fk.sql">sql/04_provar_fk.sql</a></li><li><a href="codigo/bd4/sql/conferir_estrutura.sql">sql/conferir_estrutura.sql</a></li></ul></details><p>Entregues em aula: <code>lista/academia_logico.json</code>, <code>lista/feira_logico.json</code>, <code>lista/idiomas_logico.json</code>, <code>lista/oficina_logico.json</code>.</p></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No gancho do <a href="bd3.html">BD3</a> você escreveu, para cada coluna das dez tabelas, um tipo e se ela pode ficar vazia. Guarde a folha: no Passo 1 ela vira o <strong>modelo físico</strong>, e no Passo 6 o próprio banco confere o que você decidiu.</p>
+<p>Até agora quem corrigia o modelo era você, com a ajuda dos conferidores. Hoje muda: o modelo vira comando, e <strong>quem corrige passa a ser o banco</strong>. Errou a ordem, o tipo ou a vírgula? Ele recusa na hora e diz por quê. Mensagem de erro não é castigo, é resposta, como os <code>Traceback</code> que você aprendeu a ler na Lógica.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copie para a pasta <code>helpdesk-bd</code> os arquivos do capítulo, que estão na pasta do capítulo no repositório do livro: os programas <code>conectar.py</code> e <code>conferir_banco.py</code>, o <code>.env.exemplo</code>, o <code>.gitignore</code> e as pastas <code>sql/</code>, <code>lista/</code> e <code>bd3/</code> (o modelo lógico da <a href="bd3.html#figura-bd3-2">Figura BD3.2</a>, para quem precisar). Se você já tem um <code>.gitignore</code>, junte as linhas dos dois.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Do lógico ao físico: tipo, tamanho e “pode ficar vazio?”</h3><p> O modelo lógico diz <strong>que</strong> colunas existem; o <strong>modelo físico</strong> diz <strong>como</strong> o banco guarda cada uma. Para cada coluna, três perguntas: que tipo? que tamanho? pode ficar vazia? Oito tipos do PostgreSQL resolvem quase tudo no help desk:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tipo</th>
+<th scope="col">Guarda</th>
+<th scope="col">No help desk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INTEGER</code></td>
+<td>número inteiro</td>
+<td><code>prazo</code> (em horas), <code>sequencia</code></td>
+</tr>
+<tr>
+<td><code>NUMERIC(p,s)</code></td>
+<td>número com casas exatas: <code>p</code> dígitos ao todo, <code>s</code> depois da vírgula</td>
+<td>preço de peça: <code>NUMERIC(8,2)</code> vai até 999999,99</td>
+</tr>
+<tr>
+<td><code>VARCHAR(n)</code></td>
+<td>texto de até <code>n</code> caracteres</td>
+<td><code>nome VARCHAR(100)</code>, <code>patrimonio VARCHAR(10)</code></td>
+</tr>
+<tr>
+<td><code>TEXT</code></td>
+<td>texto sem limite</td>
+<td><code>descricao</code>, <code>observacao</code></td>
+</tr>
+<tr>
+<td><code>DATE</code></td>
+<td>data, sem hora</td>
+<td><code>data_atendimento</code></td>
+</tr>
+<tr>
+<td><code>TIMESTAMP</code></td>
+<td>data e hora</td>
+<td><code>data_abertura</code>, <code>data_hora</code> do andamento</td>
+</tr>
+<tr>
+<td><code>BOOLEAN</code></td>
+<td>verdadeiro ou falso</td>
+<td>“o equipamento está na garantia?”</td>
+</tr>
+<tr>
+<td><code>INTEGER GENERATED ALWAYS AS IDENTITY</code></td>
+<td>inteiro que o banco numera sozinho</td>
+<td><code>id_usuario</code>, <code>id_categoria</code>, <code>numero</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Regra de bolso: <strong>o tipo certo é o que habilita a conta que você vai precisar fazer</strong>. Guarde a data de abertura como texto (<code>'21/12/2026 14:30'</code>) e o banco não consegue dizer há quantas horas o chamado está aberto; guarde o número do chamado como texto e ele ordena <code>1, 10, 100, 2</code>. E por que <code>TIMESTAMP</code>, e não <code>DATE</code>, na abertura? Porque o prazo da prioridade alta é de <strong>2 horas</strong>: sem a hora, não dá para saber se estourou.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">código não é número</span></div>
+<p>Patrimônio, CPF, telefone, CEP e matrícula <strong>parecem</strong> números, mas ninguém soma CPF nem tira a média de telefones. E, como número, o zero à esquerda some: o CPF <code>012.345.678-90</code> vira <code>1234567890</code>. Se não faz conta, é texto: <code>VARCHAR</code>. O mesmo vale para dinheiro ao contrário: preço faz conta, e conta de dinheiro tem de ser exata. <code>REAL</code> e <code>DOUBLE PRECISION</code> guardam valores <strong>aproximados</strong> (os centavos podem “escorregar” na soma); para dinheiro, <code>NUMERIC</code>.</p>
+</div>
+<p>Agora a coluna que o banco preenche. A PK <code>numero</code> do chamado não precisa ser digitada: o banco conta <code>1, 2, 3…</code> sozinho. Em material antigo, nos slides e nas respostas de IA você vai ver <code>SERIAL PRIMARY KEY</code>, que faz quase o mesmo. Neste livro usamos <strong><code>INTEGER GENERATED ALWAYS AS IDENTITY</code></strong>, por três motivos: é o jeito do <strong>padrão SQL</strong> (funciona igual em outros bancos), é o que a documentação do PostgreSQL recomenda para projeto novo, e o <code>ALWAYS</code> <strong>recusa</strong> um número digitado à mão. Com <code>SERIAL</code>, se alguém digitar o chamado 1, o contador do banco não fica sabendo, e o próximo chamado automático tenta ser o 1 de novo: erro de chave repetida no meio do expediente (o Vá além 1 mostra). Onde o mundo real já tem código, como a <code>matricula</code> do técnico e o <code>patrimonio</code> do equipamento, a PK <strong>não</strong> é IDENTITY: quem cadastra digita o código da etiqueta.</p>
+<p>Por último, o vazio. No banco, “não informado” se chama <strong><code>NULL</code></strong>. <code>NOT NULL</code> obriga a coluna a ter valor. Pergunte coluna por coluna: <strong>esse dado pode faltar?</strong> O chamado sem descrição não serve para nada: <code>NOT NULL</code>. O setor do usuário pode faltar (visitante não tem setor): fica opcional. E <strong><code>DEFAULT</code></strong> é o valor que o banco põe quando ninguém informa: todo chamado nasce <code>'aberto'</code>, com a data e a hora do momento (<code>CURRENT_TIMESTAMP</code>). O modelo físico do chamado fica assim:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Coluna</th>
+<th scope="col">Tipo</th>
+<th scope="col">Vazio?</th>
+<th scope="col">Padrão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>numero</code></td>
+<td><code>INTEGER</code> IDENTITY</td>
+<td>não (PK)</td>
+<td>o banco numera</td>
+</tr>
+<tr>
+<td><code>descricao</code></td>
+<td><code>TEXT</code></td>
+<td>não</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sala</code></td>
+<td><code>VARCHAR(20)</code></td>
+<td>não</td>
+<td></td>
+</tr>
+<tr>
+<td><code>nivel_prioridade</code></td>
+<td><code>VARCHAR(10)</code>, FK → <code>prioridade</code></td>
+<td>não</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>VARCHAR(20)</code></td>
+<td>não</td>
+<td><code>'aberto'</code></td>
+</tr>
+<tr>
+<td><code>data_abertura</code></td>
+<td><code>TIMESTAMP</code></td>
+<td>não</td>
+<td><code>CURRENT_TIMESTAMP</code></td>
+</tr>
+<tr>
+<td><code>id_usuario</code></td>
+<td><code>INTEGER</code>, FK → <code>usuario</code></td>
+<td>não</td>
+<td></td>
+</tr>
+<tr>
+<td><code>id_categoria</code></td>
+<td><code>INTEGER</code>, FK → <code>categoria</code></td>
+<td>sim: a triagem classifica depois</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Repare em duas coisas. A FK tem <strong>o mesmo tipo da PK</strong> para onde aponta: <code>nivel_prioridade</code> é <code>VARCHAR(10)</code> porque <code>prioridade.nivel</code> é <code>VARCHAR(10)</code>. E <code>id_usuario</code> é <code>INTEGER</code> comum na tabela <code>chamado</code>: quem gera o número é a tabela <code>usuario</code>; aqui só se guarda a cópia. Faça a tabela das outras nove no caderno, comparando com a folha do gancho, antes de seguir. Os exercícios 1 e 9 da Lista treinam isso.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> A conta no Neon</h3><p> O banco do help desk vai morar num <strong>servidor</strong>: um computador ligado o tempo todo, que guarda os dados e executa os comandos. O programa que você usa para mandar comandos é o <strong>cliente</strong>. Hoje você terá dois clientes, o DBeaver e o seu <code>conectar.py</code>, falando com o mesmo servidor. Pense no celular: o app do banco é o cliente, e os dados da sua conta não ficam no aparelho, ficam no servidor da empresa.</p>
+<p>O servidor é o <strong>Neon</strong>, um PostgreSQL de verdade na nuvem, com plano grátis permanente e sem cartão de crédito. Nada para instalar no laboratório, e o que você aprender vale em qualquer PostgreSQL. Faça junto com a turma (passos conferidos na documentação do Neon em 21/12/2026; se a tela mudou, a ideia continua a mesma):</p>
+<ol>
+<li>Entre em <strong><a href="https://neon.com" rel="noopener">neon.com</a></strong> e crie a sua conta entrando com a conta do GitHub que você usa desde o <a href="lp3.html">LP3</a> (o botão de entrar com o GitHub). Cada aluno tem a própria conta e o próprio projeto; não há senha nova para decorar, porque quem cuida do login é o GitHub.</li>
+<li>Clique em <strong>New Project</strong>. Nome: <code>helpdesk</code>. Região: <strong>AWS South America (São Paulo)</strong>, a mais perto da escola. Deixe a versão do PostgreSQL que vier marcada (a 18, em dezembro de 2026). Clique em <strong>Create project</strong>.</li>
+<li>O Neon cria o banco <code>neondb</code> e o usuário <code>neondb_owner</code>. Clique em <strong>Connect</strong>: aparece a <strong>string de conexão</strong>, parecida com esta (os dados aqui são inventados):</li>
+</ol>
+<div class="code plain"><pre tabindex="0">postgresql://neondb_owner:Senha%40Exemplo@ep-exemplo-123456.sa-east-1.aws.neon.tech/neondb?sslmode=require&amp;channel_binding=require
+</pre></div>
+<p>Leia a string por partes, porque é isso que o DBeaver vai pedir separado: <code>postgresql://</code> é o tipo de banco; <code>neondb_owner</code> é o usuário; depois dos dois-pontos vem a <strong>senha</strong> (aqui, o marcador <code>Senha@Exemplo</code>, com o <code>@</code> escrito <code>%40</code>, porque dentro da string o <code>@</code> separa a senha do servidor; ele <strong>não funcionaria</strong>: a senha do <code>neondb_owner</code> é gerada pelo Neon, comprida e aleatória, e uma senha criada por você precisa ter 12 caracteres ou mais, com minúscula, maiúscula, número e símbolo, como o <a href="bd8.html">BD8</a> explica); depois do <code>@</code> vem o <strong>servidor</strong> (host); a porta, quando não aparece, é a padrão do PostgreSQL, <strong>5432</strong>; <code>/neondb</code> é o banco; e <code>sslmode=require</code> manda a conversa ir <strong>criptografada</strong> (SSL), o que o Neon exige. Na janela do Connect, a opção de mostrar só os parâmetros separa host, banco, usuário e senha para você.</p>
+<p>No plano grátis, o Neon <strong>hiberna</strong> o banco depois de 5 minutos sem uso e acorda sozinho no primeiro comando: a primeira consulta da aula demora alguns segundos a mais. É normal.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O DBeaver, sem instalar</h3><p> O <strong>DBeaver</strong> é o cliente com tela: você escreve o comando, ele manda para o servidor e mostra a resposta. O DBeaver <strong>não é</strong> o banco; é o telefone. No laboratório você não tem permissão de administrador, por isso usamos a versão <strong>ZIP</strong> do DBeaver Community, que roda sem instalar (versão 26.3.1, de 20/12/2026, conferida no site oficial em 21/12/2026):</p>
+<ol>
+<li>Em <strong><a href="https://dbeaver.io/download" rel="noopener">dbeaver.io/download</a></strong>, baixe o <strong>ZIP archive</strong> do Windows (<code>dbeaver-ce-latest-windows-x86_64.zip</code>). Extraia numa pasta sua, por exemplo <code>Documentos\dbeaver</code>, e abra o <code>dbeaver.exe</code>. Se a professora já deixou a pasta no computador, pule esta parte.</li>
+<li>Menu <strong>Database → New Database Connection</strong>, escolha <strong>PostgreSQL</strong> e <strong>Next</strong>. Na primeira vez, o DBeaver pede para baixar o <strong>driver</strong> (o “tradutor” entre ele e o PostgreSQL): aceite.</li>
+<li>Na aba <strong>Main</strong>, deixe <strong>Connect by: Host</strong> e preencha com os dados do Connect do Neon: <strong>Host</strong> (o endereço que termina em <code>neon.tech</code>), <strong>Port</strong> <code>5432</code>, <strong>Database</strong> <code>neondb</code>, <strong>Username</strong> <code>neondb_owner</code> e <strong>Password</strong>. Não cole a string inteira no campo de URL: programas Java como o DBeaver nem sempre entendem usuário e senha dentro dela.</li>
+<li>Na aba <strong>Driver properties</strong>, procure <code>sslmode</code> e escolha <code>require</code>.</li>
+<li>Clique em <strong>Test Connection</strong>. Deu “Connected”? <strong>Finish</strong>.</li>
+</ol>
+<p>O computador do laboratório é compartilhado. Por isso, <strong>não</strong> marque <strong>Save password</strong>: o DBeaver guarda as conexões na pasta do usuário do Windows, e a próxima turma acharia a sua senha ali. Ele pede a senha quando você conectar; é o preço da segurança.</p>
+<p>Abra um editor SQL (botão <strong>SQL</strong> da barra, ou <code>Ctrl+]</code>), escreva o menor comando possível e rode com <code>Ctrl+Enter</code>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
+</pre></div>
+<p>Voltou uma coluna com o valor <code>1</code>? Está conectado. O arquivo <code>sql/00_teste_conexao.sql</code> faz o mesmo e mostra também o banco, o usuário e a versão. Não conectou? Na ordem: o host e a porta (copiou inteiro?), o usuário e a senha (espaço sobrando no fim?) e o SSL (o <code>require</code> do item 4). O terceiro é o que ninguém lembra e resolve a maioria. Se nada resolver, a rede da escola pode estar bloqueando a porta 5432: avise a professora.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> A senha no .env, longe do Git</h3><p> O DBeaver guarda a conexão dele. O Python precisa da string de conexão também, e ela tem <strong>a senha</strong>. No <a href="lp3.html">LP3</a> você aprendeu a regra: <strong>segredo não vai no código</strong>. Quem lê o seu repositório no GitHub não pode ler a senha do seu banco. O lugar é o arquivo <code>.env</code>, que o <code>.gitignore</code> deixa fora do Git.</p>
+<p>Copie o <code>.env.exemplo</code> para <code>.env</code> e troque a linha pela sua string do Neon:</p>
+<div class="code plain"><pre tabindex="0">DATABASE_URL=postgresql://neondb_owner:SuaSenhaDeVerdade@ep-....sa-east-1.aws.neon.tech/neondb?sslmode=require&amp;channel_binding=require
+</pre></div>
+<p>Rode <code>git status</code>: o <code>.env</code> <strong>não</strong> aparece na lista. É o <code>.gitignore</code> trabalhando (abra-o: a linha <code>.env</code> está lá). Agora o Python. O <code>conectar.py</code> usa o <strong>psycopg</strong>, a biblioteca que liga o Python ao PostgreSQL, que se instala com o pip. No laboratório, sem administrador, use um ambiente virtual, como na Lógica:</p>
+<div class="code plain"><pre tabindex="0">python -m venv .venv
+.venv\Scripts\activate
+pip install "psycopg[binary]"
+</pre></div>
+<p>(No Git Bash, a ativação é <code>source .venv/Scripts/activate</code>. Sem venv, <code>python -m pip install --user "psycopg[binary]"</code> também funciona sem administrador.) O coração do <code>conectar.py</code> é uma função que você já sabe escrever, porque é leitura de arquivo linha a linha, com <code>split</code>, como no <a href="lp10.html">LP10</a>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">ler_env</span><span class="p">(</span><span class="n">caminho</span><span class="o">=</span><span class="n">PASTA</span> <span class="o">/</span> <span class="s2">".env"</span><span class="p">):</span>
+    <span class="n">valores</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">caminho</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">arquivo</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">linha</span> <span class="ow">in</span> <span class="n">arquivo</span><span class="p">:</span>
+            <span class="n">linha</span> <span class="o">=</span> <span class="n">linha</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">linha</span> <span class="ow">or</span> <span class="n">linha</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"#"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"="</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">linha</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">chave</span><span class="p">,</span> <span class="n">valor</span> <span class="o">=</span> <span class="n">linha</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"="</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">valores</span><span class="p">[</span><span class="n">chave</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span> <span class="o">=</span> <span class="n">valor</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">'"'</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"'"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">valores</span>
+</pre></div>
+<p>O <code>split("=", 1)</code> corta só no <strong>primeiro</strong> <code>=</code>, porque a string de conexão tem outros <code>=</code> dentro dela (<code>sslmode=require</code>). Rode <code>python conectar.py</code>. No banco de teste do livro, a saída foi esta (no Neon, aparecem <code>neondb</code>, <code>neondb_owner</code> e a versão 18):</p>
+<div class="code plain"><pre tabindex="0">Conectando em postgresql://aluno:****@localhost:5432/helpdesk?sslmode=require
+Banco: helpdesk | usuário: aluno | SSL: sim
+PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu
+</pre></div>
+<p>Repare no <code>****</code>: o programa mostra a string sem a senha (a função <code>esconder_senha</code>). Nem na tela a senha aparece, porque tela vira print, e print vai parar no grupo da turma.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">senha vazou, senha trocada</span></div>
+<p>Se a senha escapou (foi num commit, num print, numa conversa com IA), não adianta apagar o commit: o histórico do Git e as cópias já existem. No painel do Neon, gere uma senha nova para o usuário (em <strong>Roles</strong>, no menu do <code>neondb_owner</code>, <strong>Reset password</strong>), atualize o <code>.env</code> e o DBeaver, e pronto: a senha velha não abre mais nada. É o que um técnico faz no trabalho, e sem vergonha nenhuma.</p>
+</div>
+<figure id="figura-bd4-1"><a aria-label="Ampliar a figura BD4.1" class="ampliar" href="figuras/figBD41.webp"><img alt="Da esquerda para a direita. No computador do laboratório, dois clientes: o DBeaver, com um editor mostrando SELECT 1, e o terminal rodando python conectar.py, que lê o arquivo .env. O .env aparece como um cartão com a linha DATABASE_URL quebrada em partes coloridas e legendadas: tipo postgresql://, usuário neondb_owner, senha (em vermelho), servidor ep-exemplo.neon.tech, banco neondb e sslmode=require; uma seta tracejada leva o .env até o terminal. Uma seta “git push” leva os arquivos para o GitHub, onde estão só o script .sql, o conectar.py, o .gitignore e o .env.exemplo, com a faixa vermelha “.env bloqueado pelo .gitignore”. Uma faixa azul com um cadeado, rotulada “internet · SSL · porta 5432”, liga os dois clientes ao servidor PostgreSQL do Neon, na região São Paulo, que guarda o banco neondb com as 10 tabelas e hiberna após 5 minutos sem uso. Embaixo, à direita, o computador do professor com um container Docker postgres:16, que recebe do GitHub o mesmo script e cria as mesmas 10 tabelas.. Cliente e servidor: o DBeaver e o Python falam com o PostgreSQL do Neon pela internet, com SSL; a senha fica no .env, que não vai para o Git." height="900" loading="lazy" src="figuras/figBD41.webp" width="1600"/></a><figcaption><b>Figura BD4.1</b> Cliente e servidor: o DBeaver e o Python falam com o PostgreSQL do Neon pela internet, com SSL; a senha fica no .env, que não vai para o Git.</figcaption></figure>
+<h3 class="passo" id="passo-5"><span class="num">5</span> CREATE TABLE: o modelo vira comando</h3><p> O SQL tem quatro famílias de comandos. Hoje é a <strong>DDL</strong> (<em>Data Definition Language</em>, linguagem de definição de dados), que cria e muda a <strong>estrutura</strong>: <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>. Mexer nos dados (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>) é a DML, do <a href="bd6.html">BD6</a>; consultar (<code>SELECT</code>) é a DQL, do <a href="bd6.html">BD6</a> e do <a href="bd7.html">BD7</a>; controlar acesso (<code>GRANT</code>), a DCL, do <a href="bd8.html">BD8</a>.</p>
+<p>Crie a pasta <code>sql/</code> no repositório e, dentro dela, o arquivo <code>04_criar_tabelas.sql</code> (o número diz a ordem dos scripts do projeto). Comece pela tabela mais simples, a que nasceu da 3FN:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">-- O dicionário prazos do LP10 virou tabela (3FN, BD3).</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">prioridade</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">nivel</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mf">10</span><span class="p">)</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w">      </span><span class="c1">-- alta, média, baixa</span>
+<span class="w">    </span><span class="n">prazo</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w">     </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w">          </span><span class="c1">-- em horas: alta = 2, média = 24, baixa = 120</span>
+<span class="p">);</span>
+</pre></div>
+<p>Selecione o comando e rode com <code>Ctrl+Enter</code>. O banco responde só <code>CREATE TABLE</code>: nenhuma linha volta, porque DDL não devolve dados. Quatro detalhes da sintaxe: as colunas ficam entre parênteses e separadas por vírgula; <strong>a última não tem vírgula</strong>; o comando termina com <code>;</code>; e <code>--</code> começa um comentário, que o banco ignora. Comente o <strong>porquê</strong>, não o quê: <code>prazo INTEGER</code> já se explica; “em horas” não.</p>
+<p>Agora uma tabela com IDENTITY e uma coluna opcional:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">-- Quem abre chamado. O id é gerado pelo banco: ninguém digita.</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id_usuario</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="k">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">nome</span><span class="w">       </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mf">100</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">email</span><span class="w">      </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mf">120</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">setor</span><span class="w">      </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mf">50</span><span class="p">)</span><span class="w">              </span><span class="c1">-- opcional: visitante e terceirizado não têm setor</span>
+<span class="p">);</span>
+</pre></div>
+<p>E a tabela do meio, com as FKs. No SQL, a FK se escreve <strong><code>REFERENCES tabela (coluna)</code></strong>, depois do tipo:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">numero</span><span class="w">           </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="k">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">descricao</span><span class="w">        </span><span class="nb">TEXT</span><span class="w">        </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">sala</span><span class="w">             </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mf">20</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">nivel_prioridade</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mf">10</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">prioridade</span><span class="w"> </span><span class="p">(</span><span class="n">nivel</span><span class="p">),</span>
+<span class="w">    </span><span class="n">status</span><span class="w">           </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mf">20</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">'aberto'</span><span class="p">,</span>
+<span class="w">    </span><span class="c1">-- TIMESTAMP, e não DATE: o prazo da prioridade alta é de 2 horas</span>
+<span class="w">    </span><span class="n">data_abertura</span><span class="w">    </span><span class="nb">TIMESTAMP</span><span class="w">   </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">,</span>
+<span class="w">    </span><span class="n">id_usuario</span><span class="w">       </span><span class="nb">INTEGER</span><span class="w">     </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="p">(</span><span class="n">id_usuario</span><span class="p">),</span>
+<span class="w">    </span><span class="n">id_categoria</span><span class="w">     </span><span class="nb">INTEGER</span><span class="w">     </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">categoria</span><span class="w"> </span><span class="p">(</span><span class="n">id_categoria</span><span class="p">)</span><span class="w">  </span><span class="c1">-- vazio até a triagem</span>
+<span class="p">);</span>
+</pre></div>
+<p>Rode. O banco responde:</p>
+<div class="code plain"><pre tabindex="0">ERROR:  relation "categoria" does not exist
+</pre></div>
+<p>A tabela <code>categoria</code> ainda não existe, e uma FK não pode apontar para o nada. É a <strong>ordem de criação</strong>: primeiro as tabelas que só são apontadas (o lado 1), depois as que apontam. Crie a <code>categoria</code> (<code>id_categoria</code> IDENTITY e <code>nome VARCHAR(50) NOT NULL</code>) e rode o <code>chamado</code> de novo. A <a href="bd4.html#figura-bd4-2">Figura BD4.2</a> mostra a ordem das dez tabelas em três camadas.</p>
+<p>Falta a <strong>PK composta</strong>. Quando a chave tem duas colunas, <code>PRIMARY KEY</code> não pode ir ao lado de cada uma (o banco recusaria: “<em>multiple primary keys</em>”). Ela vai numa linha própria, no fim, com as colunas entre parênteses:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">-- Associativa do N:N chamado-técnico.</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">chamado_tecnico</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">numero_chamado</span><span class="w">    </span><span class="nb">INTEGER</span><span class="w">     </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="p">(</span><span class="n">numero</span><span class="p">),</span>
+<span class="w">    </span><span class="n">matricula_tecnico</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mf">10</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">tecnico</span><span class="w"> </span><span class="p">(</span><span class="n">matricula</span><span class="p">),</span>
+<span class="w">    </span><span class="n">data_atendimento</span><span class="w">  </span><span class="nb">DATE</span><span class="w">        </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">CURRENT_DATE</span><span class="p">,</span>
+<span class="w">    </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">numero_chamado</span><span class="p">,</span><span class="w"> </span><span class="n">matricula_tecnico</span><span class="p">)</span>
+<span class="p">);</span>
+</pre></div>
+<p>As colunas da PK ficam <code>NOT NULL</code> sozinhas: PK nunca é vazia. Complete o script com as dez tabelas, na ordem da <a href="bd4.html#figura-bd4-2">Figura BD4.2</a>, cada uma com um comentário do porquê. A versão do livro está na pasta <code>sql/</code> do capítulo: compare <strong>depois</strong> de fazer a sua, não antes. Para rodar o arquivo inteiro no DBeaver, use <code>Alt+X</code> (executar script).</p>
+<figure id="figura-bd4-2"><a aria-label="Ampliar a figura BD4.2" class="ampliar" href="figuras/figBD42.webp"><img alt='As dez tabelas do help desk em três colunas, da esquerda para a direita, com um número laranja em cada uma dizendo a ordem de criação. Camada 1, tabelas sem FK: 1 usuario, 2 tecnico, 3 categoria, 4 prioridade (verde) e 5 equipamento. Camada 2: 6 telefone_usuario, com seta para usuario, e 7 chamado, com setas para usuario, categoria e prioridade. Camada 3: 8 chamado_equipamento, com setas para chamado e equipamento; 9 chamado_tecnico, com setas para chamado e tecnico; e 10 andamento, contorno duplo, com seta para chamado. Uma faixa azul em cima diz “CREATE TABLE: da esquerda para a direita, quem é apontado primeiro”; uma faixa laranja embaixo diz “DROP TABLE: da direita para a esquerda, quem aponta primeiro”. À direita, dois balões com as mensagens reais: relation "categoria" does not exist, ao criar chamado antes de categoria, e cannot drop table usuario because other objects depend on it, ao apagar usuario primeiro.. A ordem de criação: cada tabela vem depois das tabelas para onde as suas FKs apontam; para apagar, a ordem é a inversa.' height="900" loading="lazy" src="figuras/figBD42.webp" width="1600"/></a><figcaption><b>Figura BD4.2</b> A ordem de criação: cada tabela vem depois das tabelas para onde as suas FKs apontam; para apagar, a ordem é a inversa.</figcaption></figure>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O banco confere</h3><p> Com as dez tabelas criadas, rode o conferidor contra o seu modelo do <a href="bd3.html">BD3</a>: <code>python conferir_banco.py logico.json</code> (se o seu ficou diferente da <a href="bd3.html#figura-bd3-2">Figura BD3.2</a>, use <code>bd3/logico_helpdesk.json</code>). Ele lê o <strong>catálogo</strong> do banco, as tabelas que o próprio PostgreSQL descreve, e compara com o JSON. A saída do script do livro (cortada no meio):</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">OK: usuario tem as 4 colunas do modelo
+OK: usuario tem PK: id_usuario
+...
+OK: chamado tem PK: numero
+OK: em chamado, id_usuario REFERENCES usuario
+OK: em chamado, id_categoria REFERENCES categoria
+OK: em chamado, nivel_prioridade REFERENCES prioridade
+...
+OK: em andamento, numero_chamado REFERENCES chamado
+Resumo do banco: 10 tabela(s), 9 FK(s), 4 PK(s) composta(s), 30 coluna(s) NOT NULL
+Ficha do modelo físico:
+  ...
+  chamado
+    numero            integer       PK, IDENTITY
+    descricao         text          NOT NULL
+    sala              varchar(20)   NOT NULL
+    nivel_prioridade  varchar(10)   NOT NULL, FK→prioridade
+    status            varchar(20)   NOT NULL, DEFAULT 'aberto'
+    data_abertura     timestamp     NOT NULL, DEFAULT CURRENT_TIMESTAMP
+    id_usuario        integer       NOT NULL, FK→usuario
+    id_categoria      integer       FK→categoria
+</pre></div>
+<p>As mesmas <strong>10 tabelas, 9 FKs e 4 PKs compostas</strong> do resumo do <a href="bd3.html">BD3</a>: o modelo saiu do papel sem perder nada. Além de <code>FALTA</code> e <code>ATENÇÃO</code> de estrutura, o programa dá avisos de <strong>físico</strong>: data guardada como texto, código guardado como número, dinheiro em <code>REAL</code>, FK de tipo diferente da PK, tabela em que só a PK é obrigatória. Quem não tem Python à mão roda o <code>sql/conferir_estrutura.sql</code> no DBeaver: uma consulta pronta ao <code>information_schema</code> (as tabelas onde o banco descreve a si mesmo) que lista, para cada coluna, o tipo, se aceita vazio, o padrão e para onde aponta a FK. São 34 linhas, 9 delas com a FK preenchida.</p>
+<p>Agora a prova de que a FK funciona. Para ela precisamos de dados, e <code>INSERT</code> é assunto do <a href="bd6.html">BD6</a>; por isso os comandos vêm prontos no <code>sql/04_provar_fk.sql</code>. Rode <strong>um de cada vez</strong> (<code>Ctrl+Enter</code> com o cursor no comando). Primeiro entram uma prioridade e um usuário. Depois, um chamado com a prioridade <code>'urgente'</code>, que não existe:</p>
+<div class="code plain"><pre tabindex="0">ERROR:  insert or update on table "chamado" violates foreign key constraint "chamado_nivel_prioridade_fkey"
+DETAIL:  Key (nivel_prioridade)=(urgente) is not present in table "prioridade".
+</pre></div>
+<p>O banco recusou sozinho, e o <code>DETAIL</code> diz exatamente o quê. No <a href="bd3.html">BD3</a> era você quem caçava o chamado órfão; agora é impossível criar um. O comando seguinte tenta o usuário 99: mesma recusa. O quarto está certo e entra, e o <code>SELECT</code> mostra o que o banco preencheu sozinho:</p>
+<div class="code plain"><pre tabindex="0"> numero | nivel_prioridade | status |       data_abertura
+--------+------------------+--------+---------------------------
+      3 | alta             | aberto | 2026-12-21 19:07:20.81062
+</pre></div>
+<p><code>status</code> e <code>data_abertura</code> vieram do <code>DEFAULT</code>. E o <code>numero</code> é <strong>3</strong>, não 1: as duas tentativas recusadas gastaram os números 1 e 2, e o contador do IDENTITY não volta atrás. Buraco na numeração é normal e não é erro; por isso nunca se conta chamados pelo maior número. O último comando tenta digitar o número 50 e leva a recusa do <code>ALWAYS</code>: <code>cannot insert a non-DEFAULT value into column "numero"</code>.</p>
+<p>Por fim, o <strong><code>DROP TABLE</code></strong>, que apaga a tabela <strong>com todos os dados</strong>, sem lixeira e sem “desfazer”. Tente <code>DROP TABLE prioridade;</code> (está no script) ou <code>DROP TABLE usuario;</code>:</p>
+<div class="code plain"><pre tabindex="0">ERROR:  cannot drop table usuario because other objects depend on it
+DETAIL:  constraint telefone_usuario_id_usuario_fkey on table telefone_usuario depends on table usuario
+constraint chamado_id_usuario_fkey on table chamado depends on table usuario
+HINT:  Use DROP ... CASCADE to drop the dependent objects too.
+</pre></div>
+<p>A FK <strong>protege</strong> a tabela apontada: enquanto alguém aponta para o usuário, ele não some. O <code>HINT</code> sugere o <code>CASCADE</code>, que apaga também as FKs que dependem dela. Não use por reflexo: ele resolve o erro desligando justamente a proteção. Para recomeçar do zero, existe o <code>sql/04_apagar_tabelas.sql</code>, que apaga as dez tabelas <strong>na ordem inversa</strong> da criação. Rode-o e depois o <code>04_criar_tabelas.sql</code>: o banco volta limpo, com as dez tabelas vazias, em menos de um segundo. É para isso que serve o script versionado.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o banco como guarda das regras</span></div>
+<p><code>PRIMARY KEY</code>, <code>REFERENCES</code>, <code>NOT NULL</code> e o tipo de cada coluna são <strong>restrições</strong> (<em>constraints</em>): regras que o banco confere em todo comando, venha ele do DBeaver, do Python, de um colega ou de uma IA. Regra escrita no programa vale só para aquele programa; regra escrita no banco vale para todos. É a integridade referencial do <a href="bd3.html">BD3</a>, agora automática.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O mesmo banco em outro lugar: Docker, psql e Git</h3><p> A professora vai mostrar, no computador dela, um PostgreSQL rodando num <strong>container Docker</strong>: uma caixa isolada que traz o programa pronto, sem instalar no sistema. Um comando sobe o banco (<code>docker run … postgres:16</code>), outro copia o <strong>seu</strong> script para dentro dele, e o <code>psql</code>, o cliente de terminal do PostgreSQL, roda o arquivo:</p>
+<div class="code plain"><pre tabindex="0">$ docker exec pg-demo psql -U postgres -f /tmp/04_criar_tabelas.sql
+CREATE TABLE
+CREATE TABLE
+...
+$ docker exec pg-demo psql -U postgres -c "\dt"
+</pre></div>
+<p>As mesmas dez tabelas aparecem, sem mudar uma vírgula do script. O <code>\dt</code> lista as tabelas e o <code>\d chamado</code> mostra as colunas, as três FKs e quem aponta para o chamado. É por isso que o script vai para o Git: o banco do Neon, o do container e o do seu futuro emprego saem do mesmo arquivo. Docker você vai praticar no 3º ano, em Implantação de Sistemas; o laboratório não tem Docker e você não precisa instalar nada.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o modelo físico no repositório</span></div>
+<p>Crie <code>docs/modelo_fisico.md</code> com um título, a data, a ficha que o <code>conferir_banco.py</code> imprimiu (cole num bloco de código) e, embaixo, uma linha por decisão que não é óbvia: por que <code>data_abertura</code> é <code>TIMESTAMP</code>, por que <code>patrimonio</code> é texto, por que <code>id_categoria</code> pode ficar vazia. No README, ponha o link ao lado dos modelos conceitual e lógico, e escreva como recriar o banco: “rode <code>sql/04_apagar_tabelas.sql</code> e <code>sql/04_criar_tabelas.sql</code>”. Antes do commit, <code>git status</code>: o <code>.env</code> <strong>não</strong> pode aparecer. Commit com a mensagem “Cria as 10 tabelas do help desk no PostgreSQL” e push.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>relation "categoria" does not exist</code></td>
+<td>Criou a tabela com FK antes da tabela apontada</td>
+<td>Crie na ordem da <a href="bd4.html#figura-bd4-2">Figura BD4.2</a>: quem é apontado primeiro</td>
+</tr>
+<tr>
+<td><code>relation "usuario" already exists</code></td>
+<td>Rodou o script duas vezes</td>
+<td>Está tudo certo; para recriar, rode antes o <code>04_apagar_tabelas.sql</code></td>
+</tr>
+<tr>
+<td><code>syntax error at or near ")"</code></td>
+<td>Vírgula depois da última coluna</td>
+<td>Tire a vírgula da linha antes do <code>)</code></td>
+</tr>
+<tr>
+<td><code>multiple primary keys for table … are not allowed</code></td>
+<td><code>PRIMARY KEY</code> ao lado de duas colunas</td>
+<td>PK composta numa linha própria: <code>PRIMARY KEY (a, b)</code></td>
+</tr>
+<tr>
+<td><code>cannot use column reference in DEFAULT expression</code></td>
+<td>Texto sem aspas: <code>DEFAULT aberto</code></td>
+<td>Texto entre aspas simples: <code>DEFAULT 'aberto'</code></td>
+</tr>
+<tr>
+<td>Não conecta no DBeaver</td>
+<td>Host cortado, espaço na senha ou SSL desligado</td>
+<td>Confira host, porta 5432, senha e <code>sslmode = require</code></td>
+</tr>
+<tr>
+<td><code>data_abertura VARCHAR(20)</code></td>
+<td>“Guarda tudo como texto”</td>
+<td><code>TIMESTAMP</code>: o tipo habilita a conta de horas em aberto</td>
+</tr>
+<tr>
+<td><code>telefone INTEGER</code></td>
+<td>Parece número, mas é código</td>
+<td><code>VARCHAR(20)</code>: ninguém soma telefone, e o zero à esquerda some</td>
+</tr>
+<tr>
+<td>Nenhuma coluna <code>NOT NULL</code></td>
+<td>Medo de o cadastro travar</td>
+<td>Pergunte coluna por coluna: esse dado pode faltar?</td>
+</tr>
+<tr>
+<td><code>DROP TABLE usuario CASCADE</code> para “resolver”</td>
+<td>Seguiu o HINT sem ler</td>
+<td>O <code>CASCADE</code> derruba as FKs: apague na ordem inversa</td>
+</tr>
+<tr>
+<td>O <code>.env</code> apareceu no <code>git status</code></td>
+<td>Faltou a linha <code>.env</code> no <code>.gitignore</code></td>
+<td>Ponha a linha antes do commit; se já subiu, troque a senha no Neon</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “escreva o <code>CREATE TABLE</code> para PostgreSQL deste modelo lógico” e cole as dez linhas da notação do seu <code>docs/modelo_logico.md</code>. <strong>Nunca</strong> cole a string de conexão nem o <code>.env</code>: senha não vai para IA. A resposta costuma vir com <code>AUTO_INCREMENT</code> ou <code>DATETIME</code> (são do MySQL e dão erro no PostgreSQL), <code>SERIAL</code> em vez de IDENTITY, <code>VARCHAR(255)</code> em tudo, <code>FLOAT</code> para valores, <code>id</code> como nome de toda PK, FK sem o sufixo (<code>tecnico_id</code>), nenhum <code>NOT NULL</code> e as tabelas fora de ordem. Rode a resposta num <strong>esquema de rascunho</strong>, para não misturar com o seu banco (<code>CREATE SCHEMA rascunho; SET search_path TO rascunho;</code> antes do script), e passe o <code>conferir_banco.py logico.json --esquema rascunho</code>. Cada <code>FALTA</code> e cada <code>ATENÇÃO (físico)</code> é um ponto em que você corrige a IA. No fim, <code>DROP SCHEMA rascunho CASCADE;</code> apaga o rascunho inteiro (aqui o <code>CASCADE</code> é de propósito: o esquema todo é descartável).</p>
+<h2 id="no-celular">No celular</h2>
+<p>O Neon funciona no navegador do celular: entre no painel, abra o <strong>SQL Editor</strong> do projeto e rode o <code>SELECT 1;</code> ou o <code>conferir_estrutura.sql</code>. Dá para conferir se as tabelas estão lá e treinar <code>CREATE TABLE</code> no esquema de rascunho. O DBeaver não roda no celular, e o <code>conferir_banco.py</code> precisa do psycopg, que o Pydroid 3 nem sempre instala: no celular, confira pela consulta.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelo físico</td>
+<td>Physical data model</td>
+</tr>
+<tr>
+<td>Tipo de dado</td>
+<td>Data type</td>
+</tr>
+<tr>
+<td>Restrição</td>
+<td>Constraint</td>
+</tr>
+<tr>
+<td>Valor nulo (não informado), não nulo</td>
+<td>Null, not null</td>
+</tr>
+<tr>
+<td>Valor padrão</td>
+<td>Default value</td>
+</tr>
+<tr>
+<td>Coluna de identidade</td>
+<td>Identity column</td>
+</tr>
+<tr>
+<td>Linguagem de definição de dados</td>
+<td>Data Definition Language (DDL)</td>
+</tr>
+<tr>
+<td>Cliente, servidor</td>
+<td>Client, server</td>
+</tr>
+<tr>
+<td>String de conexão</td>
+<td>Connection string</td>
+</tr>
+<tr>
+<td>Criptografia na conexão</td>
+<td>SSL/TLS encryption</td>
+</tr>
+<tr>
+<td>Variável de ambiente, arquivo .env</td>
+<td>Environment variable, dotenv file</td>
+</tr>
+<tr>
+<td>Esquema (do banco)</td>
+<td>Schema</td>
+</tr>
+<tr>
+<td>Contêiner</td>
+<td>Container</td>
+</tr>
+<tr>
+<td>Integridade referencial</td>
+<td>Referential integrity</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) <strong>O script ao contrário.</strong> Antes de abrir o <code>04_apagar_tabelas.sql</code> do livro, escreva o seu, com um <code>DROP TABLE IF EXISTS</code> por tabela, na ordem certa. Teste: rode o seu e o <code>04_criar_tabelas.sql</code> duas vezes seguidas, sem nenhum erro. Por que o <code>IF EXISTS</code>? (b) <strong>Quatro colunas opcionais.</strong> No script do livro, só <code>setor</code>, <code>equipamento.sala</code>, <code>id_categoria</code> e <code>observacao</code> aceitam vazio. Para cada uma, escreva em uma linha uma situação real em que o dado falta. Depois, escolha uma coluna <code>NOT NULL</code> do livro que você deixaria opcional, ou o contrário, e defenda em até três linhas.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem. Cada exercício diz como conferir sozinho. Os exercícios 5 em diante criam tabelas em <strong>esquemas</strong> separados, que são como pastas dentro do banco: assim a academia e a escola de idiomas podem ter, cada uma, a sua tabela <code>aluno</code> sem misturar com o help desk. Comece cada script com <code>CREATE SCHEMA nome;</code> e <code>SET search_path TO nome;</code>, e confira com <code>python conferir_banco.py lista/nome_logico.json --esquema nome</code>. No DBeaver, depois de criar um esquema, aperte <code>F5</code> na conexão para ele aparecer. Cuidado: o <code>SET search_path</code> vale até você trocar. Antes de voltar a mexer no help desk, rode <code>SET search_path TO public;</code>, senão a tabela nova vai parar no esquema da academia.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li>Sem computador, dê o tipo de cada valor: (a) número do chamado, 17; (b) patrimônio <code>PAT-0311</code>; (c) prazo em horas, 24; (d) CPF <code>012.345.678-90</code>; (e) telefone <code>(11) 98765-4321</code>; (f) data de nascimento; (g) abertura <code>21/12/2026 14:30</code>; (h) preço da peça, R$ 35,90; (i) “o ventilador está ligado?”; (j) descrição do problema, com dois parágrafos; (k) temperatura de 24,6 °C; (l) CEP <code>01310-100</code>. <em>Confira:</em> saem 2 <code>INTEGER</code>, 4 <code>VARCHAR</code>, 2 <code>NUMERIC</code> e um de cada um dos outros quatro tipos da tabela do Passo 1 (contando o IDENTITY como <code>INTEGER</code>).</li>
+<li>Conecte pelos dois clientes: rode o <code>sql/00_teste_conexao.sql</code> no DBeaver e o <code>python conectar.py</code> no terminal. <em>Confira:</em> os dois mostram o banco <code>neondb</code> e o usuário <code>neondb_owner</code>; o Python diz <code>SSL: sim</code> e mostra a senha como <code>****</code>.</li>
+<li>O <code>lista/biblioteca_erros.sql</code> tem <strong>cinco</strong> erros, e o banco mostra um de cada vez. Rode, leia a mensagem, corrija só aquele erro e rode de novo (as linhas do começo limpam o esquema <code>biblioteca</code>). Anote as cinco mensagens. <em>Confira:</em> depois da quinta correção, o script roda inteiro e <code>python conferir_banco.py lista/biblioteca_logico.json --esquema biblioteca</code> dá só <code>OK</code> e <code>4 tabela(s), 3 FK(s), 1 PK(s) composta(s)</code>.</li>
+<li>Sem rodar: escreva a ordem para apagar as dez tabelas do help desk. Depois rode <code>DROP TABLE usuario;</code> e leia o <code>DETAIL</code>. <em>Confira:</em> o <code>DETAIL</code> cita duas tabelas, e as duas aparecem <strong>antes</strong> de <code>usuario</code> na sua ordem. Compare com o <code>sql/04_apagar_tabelas.sql</code>.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li>Crie no esquema <code>academia</code> as tabelas do <code>lista/academia_logico.json</code>, o modelo lógico da academia do <a href="bd3.html">BD3</a>, com tipos, <code>NOT NULL</code> e <code>DEFAULT</code> que você decidir (o valor do plano é dinheiro). <em>Confira:</em> só <code>OK</code>, nenhum <code>ATENÇÃO</code>, e <code>5 tabela(s), 4 FK(s), 1 PK(s) composta(s)</code>.</li>
+<li>O mesmo com a oficina (<code>lista/oficina_logico.json</code>, esquema <code>oficina</code>). <em>Confira:</em> <code>7 tabela(s), 6 FK(s), 2 PK(s) composta(s)</code>, sem <code>ATENÇÃO (físico)</code>: CPF e placa são texto.</li>
+<li>O mesmo com a escola de idiomas (<code>lista/idiomas_logico.json</code>, esquema <code>idiomas</code>). <em>Confira:</em> <code>6 tabela(s), 5 FK(s), 2 PK(s) composta(s)</code>.</li>
+<li><strong>As leituras da estação.</strong> O <code>leituras.csv</code> do <a href="el10.html">EL10</a> tem as colunas <code>sessao,t_s,temp_c,umid_pct,luz_pct,ventilador,alerta</code>; ventilador e alerta vêm como <code>0</code> ou <code>1</code>. Crie a tabela <code>leitura</code> no esquema <code>estacao</code> (modelo em <code>lista/estacao_logico.json</code>; a PK é <code>sessao + t_s</code>). Depois rode o <code>lista/estacao_insert.sql</code>, que tenta gravar quatro leituras prontas. <em>Confira:</em> o conferidor dá só <code>OK</code>; as três primeiras leituras entram; a quarta, com 1234,5 °C de um sensor com defeito, é recusada com <code>numeric field overflow</code>; e a ficha mostra 2 colunas <code>boolean</code>.</li>
+<li>Rode o <code>sql/conferir_estrutura.sql</code> no DBeaver. Troque <code>'public'</code> por <code>'academia'</code> e rode de novo. <em>Confira:</em> 34 linhas no help desk, 9 com <code>fk_para</code> preenchido; 18 linhas na academia, 4 com <code>fk_para</code>. Os tipos batem com a ficha do <code>conferir_banco.py</code>?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Revisão de código.</strong> Um colega mandou o <code>lista/helpdesk_revisao.sql</code> para você revisar. Ele roda sem erro, mas tem problemas. Rode e passe <code>python conferir_banco.py bd3/logico_helpdesk.json --esquema revisao</code>. <em>Confira:</em> aparecem 1 <code>FALTA</code> e 3 <code>ATENÇÃO (físico)</code>. Corrija o script do colega até só aparecer <code>OK</code>. Ele usou <code>SERIAL</code>: o conferidor não reclama. Por que funciona, e por que o livro preferiu IDENTITY?</li>
+<li><strong>A ordem.</strong> O <code>lista/helpdesk_embaralhado.sql</code> tem as dez tabelas em ordem alfabética. Rode uma vez e conte as mensagens de erro. Depois reordene os blocos, sem mudar nada dentro deles, até rodar sem erro. <em>Confira:</em> na primeira vez, 5 tabelas são recusadas com <code>does not exist</code>; reordenado, <code>python conferir_banco.py bd3/logico_helpdesk.json --esquema ordem</code> dá só <code>OK</code>. Existe só uma ordem certa?</li>
+<li><strong>A feira de ciências.</strong> Pegue o modelo normalizado da Tarefa 2 do Para casa do <a href="bd3.html">BD3</a> (ou o <code>lista/feira_logico.json</code>) e crie as tabelas no esquema <code>feira</code>. <em>Confira:</em> <code>4 tabela(s), 3 FK(s), 1 PK(s) composta(s)</code>, só <code>OK</code>.</li>
+<li><strong>Troca de cadeiras (em dupla).</strong> Cada um esconde dois erros no script da academia do outro: um que o banco recusa (ordem, vírgula, tipo escrito errado) e um que o banco aceita, mas o conferidor acusa (tipo ruim, FK sem <code>REFERENCES</code>, nada <code>NOT NULL</code>). Troquem, rodem e expliquem em voz alta cada mensagem. <em>Confiram:</em> cada um achou os dois erros e disse se quem pegou foi o banco ou o programa.</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>SERIAL × IDENTITY.</strong> Num esquema de rascunho, crie <code>t_serial (id SERIAL PRIMARY KEY, nome TEXT)</code>, insira uma linha com o <code>id</code> 1 digitado (<code>INSERT INTO t_serial (id, nome) VALUES (1, 'digitado');</code>) e depois uma sem <code>id</code> (<code>INSERT INTO t_serial (nome) VALUES ('automático');</code>). Leia o erro e rode o segundo <code>INSERT</code> de novo. O que aconteceu, e o que o IDENTITY <code>ALWAYS</code> faria? Documentação: <a href="https://postgresql.org/docs/current/ddl-identity-columns.html" rel="noopener">postgresql.org/docs/current/ddl-identity-columns.html</a>.</li>
+<li><strong>psql sem administrador.</strong> O <code>pgcli</code> é um cliente de terminal parecido com o <code>psql</code>, com autocompletar, e se instala com o pip, sem administrador: <code>pip install pgcli</code> no seu venv. Rode <code>pgcli "sua string do .env"</code> e use <code>\dt</code> e <code>\d chamado</code>, como na demonstração do Docker. Documentação: <a href="https://neon.com/docs/connect/connect-pgcli" rel="noopener">neon.com/docs/connect/connect-pgcli</a> e <a href="https://pgcli.com" rel="noopener">pgcli.com</a>.</li>
+<li><strong>O diagrama que o banco desenha.</strong> No DBeaver, abra o esquema <code>public</code> e a aba <strong>ER Diagram</strong>: ele desenha as tabelas e as FKs a partir do banco. Compare com a <a href="bd3.html#figura-bd3-2">Figura BD3.2</a>. Depois, clique com o botão direito numa tabela, <strong>Generate SQL → DDL</strong>, e compare com o seu script: o que o DBeaver escreveu diferente? Documentação: <a href="https://dbeaver.com/docs" rel="noopener">dbeaver.com/docs</a>, seção <em>ER Diagrams</em>.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>A conexão do DBeaver com o Neon funciona, com <code>sslmode = require</code> e <strong>sem</strong> senha salva</li>
+<li>O <code>.env</code> tem a <code>DATABASE_URL</code>, o <code>python conectar.py</code> mostra <code>SSL: sim</code>, e o <code>git status</code> não mostra o <code>.env</code></li>
+<li>O <code>sql/04_criar_tabelas.sql</code> cria as dez tabelas na ordem certa, com um comentário do porquê em cada uma</li>
+<li>O <code>conferir_banco.py logico.json</code> dá só <code>OK</code>: 10 tabelas, 9 FKs, 4 PKs compostas, nenhum <code>ATENÇÃO (físico)</code></li>
+<li>Você rodou o <code>04_provar_fk.sql</code> e explica as recusas e o número 3</li>
+<li>O <code>docs/modelo_fisico.md</code> tem a ficha e as decisões, com link no README</li>
+<li>O commit com a pasta <code>sql/</code> está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre o modelo lógico e o modelo físico? Dê um exemplo de algo que só aparece no físico.</li>
+<li>O que fazem <code>NOT NULL</code> e <code>DEFAULT</code>? Dê um exemplo de cada no help desk.</li>
+<li>Por que a senha do banco fica no <code>.env</code>, e o que impede o <code>.env</code> de ir para o GitHub?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="4">
+<li>Escreva o <code>CREATE TABLE</code> de <code>peca(codigo PK, descricao, preco, em_estoque)</code>, de uma loja de peças de informática, com tipos e <code>NOT NULL</code> justificados em comentários.</li>
+<li>Em que ordem você criaria <code>pedido(num PK, cpf_cliente→cliente)</code>, <code>cliente(cpf PK)</code>, <code>item(num_pedido PK→pedido, cod_produto PK→produto)</code> e <code>produto(cod PK)</code>? E em que ordem apagaria?</li>
+<li>Explique, com a saída do <code>04_provar_fk.sql</code>, por que o primeiro chamado que entrou ficou com o número 3.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Se o Python já confere se a prioridade existe antes de gravar, a FK no banco é desnecessária.” Concorda? Justifique.</li>
+<li>Um colega guardou <code>data_abertura</code> como <code>DATE</code> e <code>prazo</code> em dias. Que problema isso resolve e que problema cria no help desk?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — O carrinho de notebooks (no papel).</strong> A escola empresta os notebooks do carrinho aos alunos. O modelo lógico, já na 3FN:</p>
+<div class="code plain"><pre tabindex="0">aluno(matricula PK, nome, turma)
+notebook(patrimonio PK, modelo, com_carregador)
+emprestimo(id_emprestimo PK, retirada, devolucao, patrimonio_notebook→notebook, matricula_aluno→aluno)
+</pre></div>
+<p>(a) Faça a tabela do modelo físico das três tabelas, como a do chamado no Passo 1: coluna, tipo, se pode ficar vazia e padrão. (b) Qual PK é IDENTITY e quais não são? Por quê? (c) Em que ordem as tabelas são criadas, e o que o banco responde se alguém tentar <code>DROP TABLE aluno;</code> com as três criadas? (d) A coluna <code>devolucao</code> pode ficar vazia? Em que situação?</p>
+<p><strong>Tarefa 2 — Do papel ao banco (no SQL Editor do Neon, pelo celular, ou no computador).</strong> Escreva o <code>CREATE TABLE</code> das três tabelas, com um comentário do porquê em cada decisão que não é óbvia, e rode no esquema <code>notebooks</code>. Mande o script e um print da árvore do esquema no DBeaver ou da lista de tabelas no Neon. Quem fizer no computador roda também <code>python conferir_banco.py lista/notebooks_logico.json --esquema notebooks</code> e manda o resumo.</p>
+<p><strong>Na correção, esteja pronto para:</strong> explicar o tipo de <code>retirada</code> e o de <code>patrimonio</code>, e dizer o que o banco faz se alguém emprestar o notebook <code>PAT-9999</code>, que não existe.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tipos</td>
+<td>Cada coluna com o tipo que habilita a conta certa: data e hora onde precisa de hora, código como texto, sim/não como <code>BOOLEAN</code></td>
+</tr>
+<tr>
+<td>Vazio e padrão</td>
+<td><code>NOT NULL</code> onde o dado não pode faltar, <code>devolucao</code> opcional com o porquê, <code>DEFAULT</code> onde faz sentido</td>
+</tr>
+<tr>
+<td>Chaves e ordem</td>
+<td>PK em toda tabela, FK com <code>REFERENCES</code> e o mesmo tipo da PK, ordem de criação certa</td>
+</tr>
+<tr>
+<td>Script</td>
+<td>Roda sem erro no esquema <code>notebooks</code>, com comentários do porquê</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-bd4-1"><strong>Questão SAEP BD4.1 — Fácil.</strong> O help desk precisa saber se um chamado de prioridade alta passou do prazo de 2 horas. Para isso, a coluna que guarda o momento da abertura precisa permitir a conta de horas entre a abertura e agora. Qual definição de coluna atende?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> <code>data_abertura TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP</code></li>
+<li><strong>B)</strong> <code>data_abertura VARCHAR(20) NOT NULL</code>, guardando o texto <code>'21/12/2026 14:30'</code></li>
+<li><strong>C)</strong> <code>data_abertura DATE NOT NULL DEFAULT CURRENT_DATE</code></li>
+<li><strong>D)</strong> <code>data_abertura INTEGER NOT NULL</code>, guardando <code>20261221</code></li>
+</ul>
+<p class="questao" id="questao-saep-bd4-2"><strong>Questão SAEP BD4.2 — Média.</strong> Uma técnica precisa recriar a tabela <code>usuario</code> do help desk e roda <code>DROP TABLE usuario;</code>. As tabelas <code>chamado</code> e <code>telefone_usuario</code> têm FK com <code>REFERENCES usuario (id_usuario)</code>. O banco responde <code>cannot drop table usuario because other objects depend on it</code>. Qual análise está correta?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> O banco recusou porque a tabela tem linhas; com a tabela vazia, o <code>DROP</code> funcionaria.</li>
+<li><strong>B)</strong> Falta permissão de administrador no computador do laboratório; é preciso pedir à TI.</li>
+<li><strong>C)</strong> As FKs de <code>chamado</code> e <code>telefone_usuario</code> dependem de <code>usuario</code>; é preciso apagar antes as tabelas que apontam para ela, na ordem inversa da criação.</li>
+<li><strong>D)</strong> Basta usar <code>DROP TABLE usuario CASCADE;</code>, que apaga só o <code>usuario</code> e mantém as FKs das outras tabelas funcionando.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Documentação do PostgreSQL</strong> (<a href="https://postgresql.org/docs" rel="noopener">postgresql.org/docs</a>, em inglês): capítulo 8, <em>Data Types</em>; seção 5.3, <em>Identity Columns</em>; seção 5.5, <em>Constraints</em>; e o comando <code>CREATE TABLE</code>.</li>
+<li><strong>Documentação do Neon</strong>, <a href="https://neon.com/docs" rel="noopener">neon.com/docs</a>: <em>Connect a GUI application</em> (o DBeaver passo a passo) e <em>Connection errors</em>.</li>
+<li><strong>Documentação do DBeaver</strong>, <a href="https://dbeaver.com/docs" rel="noopener">dbeaver.com/docs</a>: <em>PostgreSQL</em> e <em>Workspace location</em> (onde ficam as conexões salvas).</li>
+<li><strong>Documentação do psycopg 3</strong>, <a href="https://psycopg.org/psycopg3/docs" rel="noopener">psycopg.org/psycopg3/docs</a>: <em>Installation</em> e <em>Basic module usage</em>. Ele volta no <a href="bd7.html">BD7</a>.</li>
+<li><strong>SENAI, <em>Tecnólogo: Banco de Dados</em>.</strong> Capítulo de modelo físico e linguagem SQL (DDL).</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> o banco já recusa a prioridade <code>'urgente'</code>. Mas ele aceita, sem reclamar, uma prioridade <code>'alta'</code> com prazo de <strong>-5</strong> horas, e duas categorias chamadas <code>'rede'</code> e <code>'Rede'</code>. E o técnico quer guardar detalhes que mudam de chamado para chamado: o ponto de rede num, a versão do programa noutro. Como ensinar essas regras ao banco <strong>sem apagar as tabelas que você criou hoje</strong>? Anote um palpite. No capítulo <a href="bd5.html">BD5</a>, <code>CHECK</code>, <code>UNIQUE</code>, <code>ALTER TABLE</code> e o primeiro documento JSON dentro de uma tabela.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Tipo certo, tabela certa</span></div>
+<p>O SAEP pergunta pela definição das colunas e pelo efeito das chaves estrangeiras. Na prova, você escolhe o tipo de coluna que permite contar as horas de um chamado, ou explica por que o banco recusou um <code>DROP TABLE</code>. No fim do livro, a Preparação para o SAEP traz questões que misturam este assunto com o <code>.env</code> e o Git da Parte I.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="bd3.html"><span>Anterior</span><b>BD3</b> Modelo lógico e normalização</a><a class="prox" href="bd5.html"><span>Próximo</span><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Do lógico ao físico: tipo, tamanho e “pode ficar vazio?”</a></li><li class="n3"><a href="#passo-2">2. A conta no Neon</a></li><li class="n3"><a href="#passo-3">3. O DBeaver, sem instalar</a></li><li class="n3"><a href="#passo-4">4. A senha no .env, longe do Git</a></li><li class="n3"><a href="#passo-5">5. CREATE TABLE: o modelo vira comando</a></li><li class="n3"><a href="#passo-6">6. O banco confere</a></li><li class="n3"><a href="#passo-7">7. O mesmo banco em outro lugar: Docker, psql e Git</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html" aria-current="page"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

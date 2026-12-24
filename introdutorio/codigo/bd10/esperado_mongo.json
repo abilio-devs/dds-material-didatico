@@ -1,0 +1,168 @@
+{
+ "base": {
+  "chamados": "dados/chamados.json",
+  "tecnicos": "dados/tecnicos.json"
+ },
+ "exercicios": {
+  "1": {
+   "tipo": "contar",
+   "colecao": "chamados",
+   "assinatura": "5f9c4ab08cac7457"
+  },
+  "2": {
+   "tipo": "buscar",
+   "colecao": "chamados",
+   "assinatura": "5ace33fb3cb7edda",
+   "quantos": 15,
+   "sem_ordem": "880c68e71f408cf7"
+  },
+  "3": {
+   "tipo": "contar",
+   "colecao": "chamados",
+   "assinatura": "6b51d431df5d7f14"
+  },
+  "4": {
+   "tipo": "buscar",
+   "colecao": "chamados",
+   "assinatura": "095131467aab000b",
+   "quantos": 5,
+   "sem_ordem": "a9ccb8b1758a2fbe"
+  },
+  "5": {
+   "tipo": "contar",
+   "colecao": "chamados",
+   "assinatura": "9400f1b21cb527d7"
+  },
+  "6": {
+   "tipo": "buscar",
+   "colecao": "chamados",
+   "assinatura": "6fb6cfb355495a38",
+   "quantos": 6,
+   "sem_ordem": "9578ae92cfc7a0bb"
+  },
+  "7": {
+   "tipo": "contar",
+   "colecao": "chamados",
+   "assinatura": "e7f6c011776e8db7"
+  },
+  "8": {
+   "tipo": "buscar",
+   "colecao": "chamados",
+   "assinatura": "d2d4dfe5f770eb72",
+   "quantos": 5,
+   "sem_ordem": "e0979aaff3bf8a11"
+  },
+  "9": {
+   "tipo": "contar",
+   "colecao": "chamados",
+   "assinatura": "2c624232cdd22177"
+  },
+  "10": {
+   "tipo": "alterar",
+   "colecao": "chamados",
+   "foco": {
+    "campo": "numero",
+    "valor": 79,
+    "assinatura": "0b3ca16a9da6d092"
+   },
+   "assinatura": "197ee5ad723b7963"
+  },
+  "11": {
+   "tipo": "alterar",
+   "colecao": "chamados",
+   "assinatura": "144a4e33b9ad00c3"
+  },
+  "12": {
+   "tipo": "agregar",
+   "colecao": "chamados",
+   "assinatura": "81e534be1aa8c212",
+   "quantos": 4,
+   "sem_ordem": "4ca92ddf75bf89f9"
+  },
+  "13": {
+   "tipo": "agregar",
+   "colecao": "chamados",
+   "assinatura": "2d86fde3d16fc274",
+   "quantos": 3,
+   "sem_ordem": "470d983abb72ec9b"
+  },
+  "14": {
+   "tipo": "validador",
+   "colecao": "tecnicos",
+   "casos": [
+    {
+     "deve": "aceitar",
+     "motivo": "técnico completo",
+     "documento": {
+      "matricula": "T-040",
+      "nome": "Igor Santos",
+      "email": "igor.santos@example.com"
+     }
+    },
+    {
+     "deve": "aceitar",
+     "motivo": "campo a mais é permitido",
+     "documento": {
+      "matricula": "T-041",
+      "nome": "Jéssica Prado",
+      "email": "jessica.prado@example.com",
+      "telefone": "(11) 98765-0041"
+     }
+    },
+    {
+     "deve": "recusar",
+     "motivo": "sem e-mail",
+     "documento": {
+      "matricula": "T-042",
+      "nome": "Kátia Reis"
+     }
+    },
+    {
+     "deve": "recusar",
+     "motivo": "matrícula em minúscula",
+     "documento": {
+      "matricula": "t-043",
+      "nome": "Lucas Melo",
+      "email": "lucas.melo@example.com"
+     }
+    },
+    {
+     "deve": "recusar",
+     "motivo": "matrícula com 2 dígitos",
+     "documento": {
+      "matricula": "T-44",
+      "nome": "Mara Dias",
+      "email": "mara.dias@example.com"
+     }
+    },
+    {
+     "deve": "recusar",
+     "motivo": "matrícula como número",
+     "documento": {
+      "matricula": 45,
+      "nome": "Nina Rocha",
+      "email": "nina.rocha@example.com"
+     }
+    },
+    {
+     "deve": "recusar",
+     "motivo": "e-mail sem @",
+     "documento": {
+      "matricula": "T-046",
+      "nome": "Otto Lima",
+      "email": "otto.lima.example.com"
+     }
+    },
+    {
+     "deve": "recusar",
+     "motivo": "nome vazio",
+     "documento": {
+      "matricula": "T-047",
+      "nome": "",
+      "email": "sem.nome@example.com"
+     }
+    }
+   ]
+  }
+ }
+}

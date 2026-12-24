@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD3 Modelo lógico e normalização | Introdutório</title>
+<meta name="description" content="BD3, Modelo lógico e normalização. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">BD3</p>
+<h1>Modelo lógico e normalização</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Semanas</dt><dd>28 a 29</dd></div><div><dt>Habilidades</dt><dd>H84, H88</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Quatro palavras novas e a primeira regra</a></li><li class="n3"><a href="#passo-2">2. 1:N vira FK no lado N</a></li><li class="n3"><a href="#passo-3">3. N:N vira tabela; fraca e multivalorado também mudam</a></li><li class="n3"><a href="#passo-4">4. O modelo lógico em JSON, conferido por um programa</a></li><li class="n3"><a href="#passo-5">5. Por que a planilha não serve: as três anomalias</a></li><li class="n3"><a href="#passo-6">6. Dependência funcional, 1FN e 2FN</a></li><li class="n3"><a href="#passo-7">7. 3FN e o modelo final</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capBD03">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O <strong>modelo lógico</strong> do help desk: a lista de tabelas que sai do diagrama do <a href="bd2.html">BD2</a>, cada uma com a <strong>chave primária</strong> e as <strong>chaves estrangeiras</strong>, normalizada até a <strong>terceira forma normal (3FN)</strong>. Ele fica no <code>logico.json</code>, conferido pelo programa <code>conferir_logico.py</code>, que também escreve as tabelas na notação do livro para o seu README. Junto vai um teste com <code>sqlite3</code> que mostra o banco “discordando de si mesmo” na planilha e não na versão normalizada.</p></div><div class="arquivos"><p><a class="botao" href="codigo/bd3.zip" download>Baixar os arquivos do BD3</a></p><details><summary>Ver a lista (16 arquivos)</summary><ul><li><a href="codigo/bd3/anomalia.py">anomalia.py</a></li><li><a href="codigo/bd3/bd2/modelo.json">bd2/modelo.json</a></li><li><a href="codigo/bd3/chamados_1fn.csv">chamados_1fn.csv</a></li><li><a href="codigo/bd3/chamados_planilha.csv">chamados_planilha.csv</a></li><li><a href="codigo/bd3/conferir_logico.py">conferir_logico.py</a></li><li><a href="codigo/bd3/conferir_modelo.py">conferir_modelo.py</a></li><li><a href="codigo/bd3/df.py">df.py</a></li><li><a href="codigo/bd3/lista/alunos.json">lista/alunos.json</a></li><li><a href="codigo/bd3/lista/boletim.json">lista/boletim.json</a></li><li><a href="codigo/bd3/lista/funcionarios.json">lista/funcionarios.json</a></li><li><a href="codigo/bd3/lista/ordens.json">lista/ordens.json</a></li><li><a href="codigo/bd3/lista/pedido.json">lista/pedido.json</a></li><li><a href="codigo/bd3/logico_inicio.json">logico_inicio.json</a></li><li><a href="codigo/bd3/primeira_fn.py">primeira_fn.py</a></li><li><a href="codigo/bd3/ruff.toml">ruff.toml</a></li><li><a href="codigo/bd3/test_anomalia.py">test_anomalia.py</a></li></ul></details><p>Entregues em aula: <code>bd2/academia.json</code>.</p></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No gancho do <a href="bd2.html">BD2</a> você arriscou quantas tabelas iam sair do diagrama. Guarde o número: no Passo 4 o programa conta.</p>
+<p>A outra pergunta era onde mora “qual chamado envolveu qual equipamento”. No <a href="lp9.html">LP9</a> você guardaria isso numa lista: <code>["PAT-0311", "PAT-0312", "PAT-0313", "PAT-0314"]</code>. Numa variável Python, ótimo. Numa célula de tabela, é exatamente o defeito que o <code>repeticoes.py</code> achou no chamado nº 12. Hoje você aprende a regra que proíbe isso, a <strong>primeira forma normal</strong>, e mais duas.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copie para a pasta <code>helpdesk-bd</code> os arquivos do capítulo, que estão na pasta do capítulo no repositório do livro: os programas <code>conferir_logico.py</code>, <code>df.py</code>, <code>primeira_fn.py</code> e <code>anomalia.py</code>, o <code>test_anomalia.py</code>, o <code>logico_inicio.json</code> e as pastas <code>lista/</code> e <code>bd2/</code> (o modelo da <a href="bd2.html#figura-bd2-2">Figura BD2.2</a> e os cenários da Lista do <a href="bd2.html">BD2</a>).</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Quatro palavras novas e a primeira regra</h3><p> O modelo conceitual fala do negócio; o <strong>lógico</strong> fala de estrutura. Quatro palavras fazem a ponte:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">No conceitual (<a href="bd2.html">BD2</a>)</th>
+<th scope="col">No lógico (hoje)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entidade</td>
+<td><strong>Tabela</strong></td>
+</tr>
+<tr>
+<td>Atributo</td>
+<td><strong>Coluna</strong></td>
+</tr>
+<tr>
+<td>Identificador</td>
+<td><strong>Chave primária (PK)</strong></td>
+</tr>
+<tr>
+<td>Relacionamento</td>
+<td><strong>Chave estrangeira (FK)</strong> ou uma tabela nova</td>
+</tr>
+</tbody>
+</table></div>
+<p>A FK é a única palavra sem par no conceitual: é a coluna que guarda a PK de <strong>outra</strong> tabela, como o “ponteiro” que liga uma linha a outra. A primeira regra é direta: <strong>cada entidade vira uma tabela</strong>, cada atributo vira uma coluna e o identificador sublinhado vira a PK. O técnico fica assim:</p>
+<div class="code plain"><pre tabindex="0">tecnico(matricula PK, nome, email)
+</pre></div>
+<p>Essa é a <strong>notação do livro</strong>: nome da tabela, colunas entre parênteses, <code>PK</code> depois da chave primária e <code>→tabela</code> depois de cada FK. No caderno, sublinhe a PK, como no diagrama.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> 1:N vira FK no lado N</h3><p> O losango <code>abre</code> liga usuário (1) e chamado (N). Ele não vira tabela: a PK do lado <strong>1</strong> é copiada para a tabela do lado <strong>N</strong>, onde passa a ser FK.</p>
+<div class="code plain"><pre tabindex="0">usuario(id_usuario PK, nome, email, setor)
+chamado(numero PK, descricao, sala, prioridade, prazo, status, data_abertura, id_usuario→usuario)
+</pre></div>
+<p>Por que no chamado, e não no usuário? Teste o contrário: se o usuário ganhasse uma coluna <code>numero_chamado</code>, cada linha teria lugar para <strong>um</strong> chamado só, e o Caio Nunes, com seis, não caberia. A regra prática: <strong>a FK vai onde cabe um valor só por linha</strong>. No chamado, a FK repete: o <code>id_usuario</code> do Caio aparece em seis linhas, e isso está certo, é o “vários” do 1:N. O que não repete mais é o e-mail dele.</p>
+<p>Faça o mesmo com <code>classifica</code>: o chamado ganha <code>id_categoria→categoria</code>. O <code>atende</code> é N:N e fica para o Passo 3.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">chave primária e chave estrangeira</span></div>
+<p>A <strong>PK</strong> identifica cada linha: nunca se repete e nunca fica vazia. A <strong>FK</strong> é uma coluna cujo valor tem de existir como PK na tabela apontada. Um chamado com <code>id_usuario = 99</code>, quando não existe usuário 99, é um chamado órfão. No <a href="bd4.html">BD4</a> o banco passa a recusar esse valor sozinho; hoje, quem confere é você, com a ajuda do programa.</p>
+</div>
+
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">a FK diz de onde vem</span></div>
+<p>O nome da chave estrangeira <strong>termina com o nome da tabela</strong> para onde ela aponta. A PK continua com o nome dela; a cópia que desce para outra tabela ganha o sufixo: a <code>matricula</code> do técnico vira <code>matricula_tecnico</code>, o <code>numero</code> do chamado vira <code>numero_chamado</code>, o <code>patrimonio</code> do equipamento vira <code>patrimonio_equipamento</code>. Quem lê <code>andamento(numero_chamado, sequencia, …)</code> sabe que aquele número é do chamado, e não do andamento, sem abrir o diagrama. Se a PK já termina com <code>_</code> e o nome da tabela, como <code>id_usuario</code> e <code>id_categoria</code>, a FK fica com o mesmo nome: ela já diz de onde vem. Fora isso, não há exceção: a FK <strong>sempre</strong> carrega o sufixo, mesmo quando a coluna original tem o nome da tabela (no Passo 7, a prioridade do chamado vira <code>nivel_prioridade</code>). A regra vale daqui até o fim do livro, no <code>CREATE TABLE</code> (<a href="bd4.html">BD4</a>), no Python e no MongoDB, e o <code>conferir_logico.py</code> avisa com <code>ATENÇÃO</code> quando uma FK não diz de onde vem.</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> N:N vira tabela; fraca e multivalorado também mudam</h3><p> No <code>envolve</code>, os dois lados são N. FK no chamado não serve (cabe um patrimônio só); FK no equipamento também não (o PAT-0212 está em três chamados). A saída é a única regra que <strong>cria tabela nova</strong>: a <strong>tabela associativa</strong>, com as PKs das duas pontas como FK. As duas juntas formam a PK, porque cada linha é <strong>um par</strong>. O atributo do losango, <code>observacao</code>, mora nela:</p>
+<div class="code plain"><pre tabindex="0">chamado_equipamento(numero_chamado PK→chamado, patrimonio_equipamento PK→equipamento, observacao)
+</pre></div>
+<p>O chamado nº 12 vira quatro linhas nessa tabela, uma por computador, cada uma com a sua observação. O <code>atende</code> vira, do mesmo jeito, <code>chamado_tecnico(numero_chamado PK→chamado, matricula_tecnico PK→tecnico, data_atendimento)</code>, uma linha por técnico em cada chamado. Repare nos nomes: as PKs das pontas desceram com o sufixo da Boa prática do Passo 2.</p>
+<p>A <strong>entidade fraca</strong> <code>andamento</code> recebe a PK da dona como FK (<code>numero_chamado</code>) e junta com o identificador parcial: a PK fica <code>numero_chamado + sequencia</code>. É essa PK composta que impede um andamento sem chamado. E o <strong>multivalorado</strong> <code>telefone</code> vira uma tabela própria, um telefone por linha: <code>telefone_usuario(id_usuario PK→usuario, telefone PK)</code>. A <a href="bd3.html#figura-bd3-1">Figura BD3.1</a> resume as cinco regras.</p>
+<figure id="figura-bd3-1"><a aria-label="Ampliar a figura BD3.1" class="ampliar" href="figuras/figBD31.webp"><img alt="Seis cartões em duas colunas. Em cinco deles, uma peça do diagrama de Chen à esquerda, uma seta e a tabela que ela vira à direita: TECNICO com matricula sublinhada vira tecnico(matricula PK, nome, email); USUARIO 1, ABRE, N CHAMADO vira chamado com id_usuario FK apontando para usuario; CHAMADO N, ENVOLVE com observacao, N EQUIPAMENTO vira, em laranja, chamado_equipamento com numero_chamado e patrimonio_equipamento como PK e FK e a observacao; CHAMADO 1, REGISTRA duplo, N ANDAMENTO fraca vira andamento com numero_chamado PK e FK e sequencia PK; USUARIO com a elipse dupla telefone vira, em laranja, telefone_usuario com id_usuario e telefone na PK. O sexto cartão é um checklist de seis perguntas, uma delas “Toda FK termina com o nome da tabela de onde vem?”, e a conta “6 entidades + 2 N:N + 1 multivalorado = 9 tabelas”.. As regras de conversão do conceitual para o lógico, com as peças do help desk." height="1070" loading="lazy" src="figuras/figBD31.webp" width="1600"/></a><figcaption><b>Figura BD3.1</b> As regras de conversão do conceitual para o lógico, com as peças do help desk.</figcaption></figure>
+<h3 class="passo" id="passo-4"><span class="num">4</span> O modelo lógico em JSON, conferido por um programa</h3><p> Como no <a href="bd2.html">BD2</a>, escreva o modelo como dados antes de desenhar. Abra o <code>logico_inicio.json</code>: ele já tem as duas tabelas do Passo 2. Cada tabela tem <code>pk</code>, <code>colunas</code> e, se tiver, <code>fk</code>, um dicionário que diz para onde aponta cada FK:</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nt">"chamado"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"pk"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"numero"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"colunas"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"numero"</span><span class="p">,</span><span class="w"> </span><span class="s2">"descricao"</span><span class="p">,</span><span class="w"> </span><span class="s2">"sala"</span><span class="p">,</span><span class="w"> </span><span class="s2">"prioridade"</span><span class="p">,</span><span class="w"> </span><span class="s2">"prazo"</span><span class="p">,</span><span class="w"> </span><span class="s2">"status"</span><span class="p">,</span>
+<span class="w">              </span><span class="s2">"data_abertura"</span><span class="p">,</span><span class="w"> </span><span class="s2">"id_usuario"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"fk"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"id_usuario"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usuario"</span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>Rode <code>python conferir_logico.py logico_inicio.json</code>: três linhas <code>OK</code> e a notação. Agora peça para ele comparar com o diagrama do <a href="bd2.html">BD2</a>: <code>python conferir_logico.py logico_inicio.json --conceitual modelo.json</code> (se o seu <code>modelo.json</code> ficou diferente da <a href="bd2.html#figura-bd2-2">Figura BD2.2</a>, use <code>bd2/modelo.json</code>):</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">OK: a entidade usuario virou a tabela usuario
+FALTA: o multivalorado telefone de usuario precisa de uma tabela com FK para usuario (id_usuario) e telefone na PK
+FALTA: a entidade tecnico não virou tabela
+OK: a entidade chamado virou a tabela chamado
+FALTA: a entidade categoria não virou tabela
+FALTA: a entidade equipamento não virou tabela
+FALTA: a entidade andamento não virou tabela
+OK: abre (1:N): a FK id_usuario em chamado aponta para usuario
+FALTA: atende (N:N) sem tabela associativa: crie uma tabela com as PKs de tecnico e chamado como FK (matricula_tecnico e numero_chamado), as duas na PK
+FALTA: classifica (1:N) sem FK: chamado precisa de uma coluna que aponte para categoria (id_categoria)
+FALTA: envolve (N:N) sem tabela associativa: crie uma tabela com as PKs de chamado e equipamento como FK (numero_chamado e patrimonio_equipamento), as duas na PK
+FALTA: registra (1:N) sem FK: andamento precisa de uma coluna que aponte para chamado (numero_chamado)
+Resumo: 2 tabela(s), 1 FK(s), 0 PK(s) composta(s), 0 dependência(s) declarada(s)
+</pre></div>
+<p>(As linhas de nomes e PKs foram cortadas.) Os nove <code>FALTA</code> são a sua lista de tarefas, e os de ligação já sugerem, entre parênteses, o nome da FK com o sufixo. Salve uma cópia como <code>logico.json</code> e resolva um por um, rodando depois de cada tabela nova. Quando acabar, a saída tem só <code>OK</code> e o resumo <code>9 tabela(s), 8 FK(s), 4 PK(s) composta(s)</code>. Bateu com o número que você arriscou no <a href="bd2.html">BD2</a>?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Por que a planilha não serve: as três anomalias</h3><p> A planilha do <a href="bd2.html">BD2</a> tem tudo numa tabela só, e “funciona”. Rode <code>python anomalia.py</code>. Ele monta dois bancos SQLite na memória com os mesmos 24 chamados: um igual à planilha e um com <code>usuario</code> e <code>chamado</code> separados. Nos dois, a Denise Lopes trocou de e-mail; na planilha, a secretária corrigiu só no chamado que estava na tela, o nº 24. Depois, nos dois, apaga o chamado nº 23, o único da Lia Prado:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">Planilha (uma tabela só)
+  e-mails da Denise Lopes depois da correção: 2
+    denise.lopes@example.com (5 chamado(s))
+    denise.l@example.com (1 chamado(s))
+  apagado o chamado 23, e-mails da Lia Prado que sobraram: 0
+Normalizado (usuario + chamado)
+  e-mails da Denise Lopes depois da correção: 1
+    denise.l@example.com (6 chamado(s))
+  apagado o chamado 23, e-mails da Lia Prado que sobraram: 1
+</pre></div>
+<p>Na planilha, a Denise tem dois e-mails, e o banco não sabe qual vale: é a <strong>anomalia de atualização</strong>. A Lia sumiu junto com o chamado: <strong>anomalia de exclusão</strong>. E um usuário novo, que ainda não abriu chamado, não tem onde ser cadastrado sem inventar um chamado falso: <strong>anomalia de inserção</strong>. Agora rode <code>pytest test_anomalia.py -v</code>: os quatro testes, como os do <a href="lp12.html">LP12</a>, passam e provam as duas versões. O SQL dentro do <code>anomalia.py</code> vem pronto; você escreve <code>CREATE TABLE</code> no <a href="bd4.html">BD4</a>, <code>UPDATE</code> e <code>DELETE</code> no <a href="bd6.html">BD6</a> e <code>JOIN</code> no <a href="bd7.html">BD7</a>.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o problema não é espaço</span></div>
+<p>Repetir dado gasta disco, mas isso é o de menos. O problema é o banco <strong>discordar de si mesmo</strong>: duas respostas para a mesma pergunta. <strong>Normalizar</strong> é pôr cada fato num lugar só, para que corrigir seja mexer numa linha só.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Dependência funcional, 1FN e 2FN</h3><p> Para saber o que separar, falta uma ideia. Se, sabendo o valor de A, só existe <strong>um</strong> valor possível para B, então <strong>B depende funcionalmente de A</strong>, e se escreve <code>A → B</code> (lê-se “A determina B”). O <code>df.py</code> testa isso nos dados. Rode <code>python df.py prioridade prazo</code> e <code>python df.py setor solicitante</code>:</p>
+<div class="code plain"><pre tabindex="0">prioridade → prazo: vale nas 24 linhas (3 valores de prioridade)
+setor → solicitante: NÃO vale. Professores aparece com Caio Nunes e com Denise Lopes
+</pre></div>
+<p>Cuidado com a primeira: os dados só conseguem <strong>derrubar</strong> uma dependência. Quem confirma a regra é o negócio. Aqui o negócio confirma: no <a href="lp10.html">LP10</a>, o prazo saía do dicionário <code>prazos = {"alta": 2, "média": 24, "baixa": 120}</code>.</p>
+<p>Agora as formas normais, uma de cada vez e sempre na ordem.</p>
+<p><strong>1FN — um valor por célula.</strong> Toda célula guarda um valor só; nada de lista dentro do campo. A solução é criar <strong>linhas</strong>, nunca colunas <code>patrimonio1</code>, <code>patrimonio2</code>… (o quinto equipamento quebraria a tabela). Rode <code>python primeira_fn.py</code>. Ele faz o que você faria com o <code>split</code> do <a href="lp9.html">LP9</a>: separa a célula no <code>;</code> e cria uma linha por valor:</p>
+<div class="code plain"><pre tabindex="0">24 linhas na planilha, 29 linhas em chamados_1fn.csv
+  chamado 4: 3 linhas (PAT-0101, PAT-0102, PAT-0103)
+  chamado 12: 4 linhas (PAT-0311, PAT-0312, PAT-0313, PAT-0314)
+  sem patrimônio: chamados 7, 19, 23
+</pre></div>
+<p>A tabela cresceu em linhas, e é para crescer mesmo. Mas <code>python df.py numero patrimonio --arquivo chamados_1fn.csv</code> dá <code>NÃO vale</code>. O número sozinho deixou de identificar a linha; a chave agora é <code>numero + patrimonio</code>, uma <strong>PK composta</strong>.</p>
+<p><strong>2FN — depender da chave inteira.</strong> Estando na 1FN, toda coluna tem de depender da PK <strong>inteira</strong>, nunca de um pedaço dela. Rode <code>python df.py numero descricao --arquivo chamados_1fn.csv</code>: vale. A descrição depende só do <code>numero</code>, metade da chave. É uma <strong>dependência parcial</strong>, e por causa dela “Nenhum computador liga” está escrito quatro vezes. O mesmo vale para sala, prioridade, solicitante… A solução: o que depende só do <code>numero</code> volta para a tabela <code>chamado</code>, e fica numa tabela própria só o que é do par: <code>chamado_equipamento(numero_chamado, patrimonio_equipamento, observacao)</code>, com as duas FKs já com o sufixo. É a mesma tabela associativa do Passo 3, achada pelo outro caminho. A 2FN só aparece com PK composta: tabela com PK de uma coluna já está na 2FN.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">uma forma normal de cada vez</span></div>
+<p>Primeiro procure listas (1FN), depois PK composta com dependência parcial (2FN), depois coluna comum mandando em outra (3FN). Tentar as três de uma vez é o caminho mais curto para perder uma coluna ou esquecer uma FK. A pista universal é a mesma do <a href="bd2.html">BD2</a>: <strong>dado que se repete</strong> nas linhas.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> 3FN e o modelo final</h3><p> <strong>3FN — só a chave manda.</strong> Estando na 2FN, nenhuma coluna comum pode depender de <strong>outra coluna comum</strong>. Na tabela <code>chamado</code>, <code>numero → prioridade</code> e <code>prioridade → prazo</code>: o prazo depende do número só <strong>através</strong> da prioridade. É uma <strong>dependência transitiva</strong>. Se a coordenação mudar o prazo da prioridade alta de 2 para 4 horas, é preciso corrigir todos os chamados de prioridade alta, e o primeiro esquecido faz o banco mentir.</p>
+<p>Para o programa enxergar isso, você declara no <code>logico.json</code> as dependências que o negócio confirma, numa lista <code>dependencias</code> no fim do arquivo:</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nt">"dependencias"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"de"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"id_usuario"</span><span class="p">],</span><span class="w"> </span><span class="nt">"para"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"nome"</span><span class="p">,</span><span class="w"> </span><span class="s2">"email"</span><span class="p">,</span><span class="w"> </span><span class="s2">"setor"</span><span class="p">]},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"de"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"prioridade"</span><span class="p">],</span><span class="w"> </span><span class="nt">"para"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"prazo"</span><span class="p">]}</span>
+<span class="p">]</span>
+</pre></div>
+<p>Rode o <code>conferir_logico.py</code>. Aparece:</p>
+<div class="code plain"><pre tabindex="0">FALTA (3FN): em chamado, prazo depende de prioridade, que não é a PK (dependência transitiva)
+</pre></div>
+<p>Crie a tabela <code>prioridade(nivel PK, prazo)</code>, que é aquele dicionário <code>prazos</code> do <a href="lp10.html">LP10</a> virando tabela: o <code>nivel</code> é a chave do dicionário (<code>alta</code>, <code>média</code>, <code>baixa</code>) e o <code>prazo</code>, o valor. Tire o <code>prazo</code> do chamado e troque a coluna <code>prioridade</code> do chamado pela FK <code>nivel_prioridade</code>, com o sufixo, como manda a Boa prática do Passo 2 (se esquecer o sufixo, o programa dá <code>ATENÇÃO</code> e sugere o nome). As dependências declaradas não mudam: o programa sabe que o <code>nivel</code> é a prioridade. Rode com <code>--conceitual modelo.json</code>: sobra um <code>ATENÇÃO</code> dizendo que a tabela <code>prioridade</code> não vem do diagrama. É verdade: a normalização achou uma entidade que o <a href="bd2.html">BD2</a> não viu. Volte ao <code>modelo.json</code>, crie a entidade <code>prioridade</code> (identificador <code>nivel</code>, atributos <code>nivel</code> e <code>prazo</code>), tire os dois atributos do chamado e ligue com <code>"define"</code>, prioridade 1:N chamado. O modelo vai e volta: o <code>conferir_modelo.py</code> mostra <code>7 entidades, 6 relacionamentos</code>, e o <code>conferir_logico.py</code>, só <code>OK</code>:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">OK: prioridade → prazo mora em prioridade, onde quem manda é a PK
+Resumo: 10 tabela(s), 9 FK(s), 4 PK(s) composta(s), 2 dependência(s) declarada(s)
+Notação:
+  usuario(id_usuario PK, nome, email, setor)
+  telefone_usuario(id_usuario PK→usuario, telefone PK)
+  tecnico(matricula PK, nome, email)
+  categoria(id_categoria PK, nome)
+  prioridade(nivel PK, prazo)
+  chamado(numero PK, descricao, sala, nivel_prioridade→prioridade, status, data_abertura, id_usuario→usuario, id_categoria→categoria)
+  equipamento(patrimonio PK, tipo, sala)
+  chamado_equipamento(numero_chamado PK→chamado, patrimonio_equipamento PK→equipamento, observacao)
+  chamado_tecnico(numero_chamado PK→chamado, matricula_tecnico PK→tecnico, data_atendimento)
+  andamento(numero_chamado PK→chamado, sequencia PK, data_hora, texto)
+</pre></div>
+<p>Dez tabelas, cada fato num lugar só, e cada FK dizendo de onde vem. Até a prioridade do chamado segue a regra: <code>nivel_prioridade</code> é o nível que vem da tabela <code>prioridade</code>. Os dois caminhos, converter o diagrama e normalizar a planilha, chegaram ao mesmo lugar: quando concordam, o modelo está firme.</p>
+<figure id="figura-bd3-2"><a aria-label="Ampliar a figura BD3.2" class="ampliar" href="figuras/figBD32.webp"><img alt="As dez tabelas do help desk como caixas com as colunas, PK sublinhada e marcas PK e FK. No centro, chamado, com três FKs, cada uma com uma seta para a sua tabela: usuario à esquerda; prioridade (em verde, nasceu da 3FN) e categoria à direita. telefone_usuario (laranja) aponta para usuario; andamento, de contorno duplo, aponta para chamado. Embaixo, as duas associativas, em laranja: chamado_tecnico aponta para chamado e para tecnico; chamado_equipamento, para chamado e para equipamento.. O modelo lógico do help desk na 3FN: dez tabelas, nove chaves estrangeiras e quatro chaves primárias compostas." height="930" loading="lazy" src="figuras/figBD32.webp" width="1600"/></a><figcaption><b>Figura BD3.2</b> O modelo lógico do help desk na 3FN: dez tabelas, nove chaves estrangeiras e quatro chaves primárias compostas.</figcaption></figure>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o modelo lógico no README</span></div>
+<p>Crie <code>docs/modelo_logico.md</code> com um título, a data, as dez linhas da notação copiadas da saída do programa e, embaixo, as dependências declaradas, uma por linha, com uma frase do porquê (“o prazo é definido pela prioridade, regra da coordenação”). No README, ponha o link para esse arquivo ao lado do link do diagrama do <a href="bd2.html">BD2</a>. Faça commit com a mensagem “Modelo lógico do help desk na 3FN” e push.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tabela <code>abertura</code> só com <code>id_usuario</code> e <code>numero_chamado</code></td>
+<td>Tabela nova para um 1:N</td>
+<td>Tabela nova só para N:N; no 1:N, basta a FK no lado N</td>
+</tr>
+<tr>
+<td><code>numero_chamado</code> dentro do <code>usuario</code></td>
+<td>FK no lado errado</td>
+<td>A FK vai onde cabe um valor só por linha: no lado N</td>
+</tr>
+<tr>
+<td><code>telefone1</code>, <code>telefone2</code>, <code>telefone3</code></td>
+<td>Parece 1FN, mas esconde a lista</td>
+<td>Valor que se repete vira linha numa tabela própria</td>
+</tr>
+<tr>
+<td>FK <code>matricula</code> na <code>chamado_tecnico</code></td>
+<td>O nome não diz de que tabela ela vem; o programa dá <code>ATENÇÃO</code></td>
+<td>Termine com o nome da tabela: <code>matricula_tecnico</code></td>
+</tr>
+<tr>
+<td>Separou <code>usuario</code>, mas o chamado não aponta para ele</td>
+<td>FK esquecida ao quebrar a tabela</td>
+<td>Toda tabela separada deixa uma FK no lugar de onde saiu</td>
+</tr>
+<tr>
+<td>Procurou 2FN numa tabela de PK simples</td>
+<td>2FN só existe com PK composta</td>
+<td>Com PK de uma coluna, pule para a 3FN</td>
+</tr>
+<tr>
+<td>Tabela só para <code>status</code>, só para <code>sala</code>…</td>
+<td>Normalizar demais</td>
+<td>Separe o que gera anomalia; o resto fica onde está</td>
+</tr>
+<tr>
+<td>“Os dados mostram que vale, então é regra”</td>
+<td>Dados só derrubam dependência</td>
+<td>Confirme a regra com o negócio antes de separar</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “normalize esta planilha até a 3FN” e cole <strong>só o cabeçalho</strong> do <code>chamados_planilha.csv</code>, nunca os dados (LGPD). A resposta costuma vir com <code>AUTO_INCREMENT</code> (do MySQL), nomes em inglês, FKs como <code>tecnico_id</code> (o sufixo ao contrário: no livro é <code>matricula_tecnico</code>), um <code>id</code> inventado onde já existia o patrimônio, uma tabela para <code>status</code>, ou sem a dependência do prazo. Passe a resposta para o formato do <code>logico.json</code>, declare as dependências que <strong>você</strong> sabe que valem e rode o <code>conferir_logico.py</code> com <code>--conceitual</code>. Cada <code>FALTA</code> é um ponto em que você corrige a IA, e não o contrário.</p>
+<h2 id="no-celular">No celular</h2>
+<p>O <code>conferir_logico.py</code> e o <code>df.py</code> rodam no Pydroid 3: copie os programas, os JSON e o CSV para a mesma pasta. O <code>anomalia.py</code> também (o <code>sqlite3</code> vem com o Python). Sem pytest no celular, <code>python anomalia.py</code> mostra o mesmo resultado.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelo lógico</td>
+<td>Logical data model</td>
+</tr>
+<tr>
+<td>Tabela, coluna, linha</td>
+<td>Table, column, row</td>
+</tr>
+<tr>
+<td>Chave primária, chave estrangeira</td>
+<td>Primary key (PK), foreign key (FK)</td>
+</tr>
+<tr>
+<td>Chave composta</td>
+<td>Composite key</td>
+</tr>
+<tr>
+<td>Tabela associativa</td>
+<td>Associative (junction) table</td>
+</tr>
+<tr>
+<td>Dependência funcional, parcial, transitiva</td>
+<td>Functional, partial, transitive dependency</td>
+</tr>
+<tr>
+<td>Primeira, segunda, terceira forma normal</td>
+<td>First, second, third normal form (1NF, 2NF, 3NF)</td>
+</tr>
+<tr>
+<td>Anomalia de atualização, inserção, exclusão</td>
+<td>Update, insertion, deletion anomaly</td>
+</tr>
+<tr>
+<td>Normalização, desnormalização</td>
+<td>Normalization, denormalization</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) <strong>A avaliação 1:1.</strong> No Desafio do <a href="bd2.html">BD2</a>, a avaliação podia ser entidade ligada ao chamado (1:1) ou atributos do chamado. Converta os dois jeitos. No primeiro, onde fica a FK, e o que impede duas avaliações para o mesmo chamado? Rode o <code>conferir_logico.py</code> e explique por que ele recusa o segundo jeito, mesmo sendo um bom modelo. (b) <strong>Desnormalizar de propósito.</strong> Um colega quer pôr o nome do técnico dentro da <code>chamado_tecnico</code>, “para o relatório ficar mais rápido”. Em até cinco linhas: o que se perde e quando valeria a pena?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem. Cada exercício diz como conferir sozinho. Os pontos de partida estão na pasta <code>lista/</code>: copie o arquivo antes de mexer. Neles, algumas tabelas têm <code>exemplo</code>, com linhas de dados; ao separar uma tabela, leve as linhas junto, um valor por célula, e <strong>não mude os nomes das colunas</strong>, porque as dependências declaradas usam esses nomes. A exceção é a FK: a coluna que passa a apontar para outra tabela ganha o sufixo (<code>cpf</code> vira <code>cpf_cliente</code>). Não precisa mexer nas dependências: o programa sabe que <code>cpf_cliente</code> guarda o <code>cpf</code> do cliente.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li>Rode o <code>df.py</code> com <code>prioridade prazo</code>, <code>setor solicitante</code>, <code>tecnico categoria</code> e <code>solicitante setor</code>. <em>Confira:</em> duas valem e duas não. Para as que não valem, copie o contraexemplo.</li>
+<li>Sem computador: quantas tabelas saem de cada caso? (a) turma 1:N aluno; (b) professor N:N disciplina; (c) pedido 1:N item, com item fraca; (d) cliente com telefone multivalorado e cliente 1:N pedido. <em>Confira:</em> a soma dá 10.</li>
+<li>Erre de propósito no seu <code>logico.json</code> do Passo 4, um erro de cada vez, desfazendo antes do próximo: (a) apague <code>"matricula_tecnico": "tecnico"</code> do <code>fk</code> da <code>chamado_tecnico</code>; (b) troque <code>"categoria"</code> por <code>"categorias"</code> no <code>fk</code>; (c) apague a tabela <code>chamado_equipamento</code>; (d) na <code>chamado_tecnico</code>, troque <code>matricula_tecnico</code> por <code>matricula</code> nos três lugares (<code>pk</code>, <code>colunas</code> e <code>fk</code>). <em>Confira:</em> aparecem, nessa ordem, “não está marcada como FK”, “que não existe”, “sem tabela associativa” e um <code>ATENÇÃO</code> com “não diz de que tabela ela vem”.</li>
+<li>Diga qual forma normal cada caso fere: (a) <code>equipamentos = "PAT-0101; PAT-0102"</code>; (b) colunas <code>telefone1</code> e <code>telefone2</code>; (c) em <code>item(num_pedido, cod_produto, nome_produto)</code>, com PK nas duas primeiras; (d) em <code>nota(matricula, cod_curso, valor, nome_aluno)</code>, com PK nas duas primeiras; (e) em <code>chamado(numero PK, id_categoria, nome_categoria)</code>; (f) em <code>funcionario(matricula PK, cod_depto, ramal_depto)</code>. <em>Confira:</em> duas de cada forma normal.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li>Converta o <code>bd2/academia.json</code> (ou o seu, do <a href="bd2.html">BD2</a>) num <code>academia_logico.json</code> e rode <code>python conferir_logico.py academia_logico.json --conceitual bd2/academia.json</code>. <em>Confira:</em> só <code>OK</code> e <code>5 tabela(s), 4 FK(s), 1 PK(s) composta(s)</code>; <code>series</code> e <code>repeticoes</code> ficaram na associativa.</li>
+<li>Faça o mesmo com a oficina. <em>Confira:</em> <code>7 tabela(s), 6 FK(s), 2 PK(s) composta(s)</code>, e o veículo usa a placa como PK.</li>
+<li>E com a escola de idiomas. <em>Confira:</em> <code>6 tabela(s), 5 FK(s), 2 PK(s) composta(s)</code>; uma das compostas é a da aula.</li>
+<li><code>lista/alunos.json</code>: cadastro com os telefones numa célula. Leve até a 1FN. <em>Confira:</em> só <code>OK</code> e <code>2 tabela(s)</code>.</li>
+<li><code>lista/pedido.json</code>: itens de pedido com PK composta. Leve até a 2FN. <em>Confira:</em> <code>2 tabela(s), 1 FK(s)</code>, e o preço do mouse aparece numa linha só.</li>
+<li><code>lista/funcionarios.json</code>: leve até a 3FN. <em>Confira:</em> <code>2 tabela(s), 1 FK(s), 0 PK(s) composta(s)</code>.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="11">
+<li><code>lista/boletim.json</code>: aqui aparecem a 2FN e a 3FN. Primeiro a 2FN, depois a 3FN. <em>Confira:</em> <code>4 tabela(s), 3 FK(s), 1 PK(s) composta(s)</code>, só <code>OK</code>.</li>
+<li><code>lista/ordens.json</code>: ordens de serviço da oficina. Passe pelas três formas normais. <em>Confira:</em> <code>4 tabela(s), 3 FK(s), 1 PK(s) composta(s)</code>. A 2FN foi necessária aqui? Por quê?</li>
+<li><strong>Um técnico responsável.</strong> O exercício 12 do <a href="bd2.html">BD2</a> criou o relacionamento do técnico responsável (técnico 1:N chamado; no modelo de referência, <code>responde_por</code>). Ponha o <code>responde_por</code> numa cópia do <code>modelo.json</code> final (<code>modelo_v2.json</code>) e converta num <code>logico_v2.json</code>. <em>Confira:</em> <code>10 tabela(s), 10 FK(s), 4 PK(s) composta(s)</code>, e duas FKs <code>matricula_tecnico</code> apontam para <code>tecnico</code>, uma no <code>chamado</code> e outra na <code>chamado_tecnico</code>. Por que o responsável não ganhou tabela?</li>
+<li><strong>Troca de cadeiras (em dupla).</strong> Cada um esconde dois erros no <code>logico.json</code> do outro, sem contar quais. Troquem, rodem o conferidor e expliquem em voz alta cada <code>FALTA</code>. <em>Confiram:</em> cada um achou os dois erros e disse qual regra foi quebrada. Algum erro passou sem <code>FALTA</code>? Anotem: é um limite do programa.</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Do JSON ao CREATE TABLE.</strong> Escreva <code>para_sql.py</code>, que lê o <code>logico.json</code> e imprime um <code>CREATE TABLE</code> por tabela, com <code>PRIMARY KEY</code> e <code>REFERENCES</code>, todas as colunas como <code>TEXT</code>. Rode o resultado no SQLite (<code>python -m sqlite3</code>, como no Vá além do <a href="bd1.html">BD1</a>). É a prévia do <a href="bd4.html">BD4</a>. Documentação: <a href="https://sqlite.org/lang_createtable.html" rel="noopener">sqlite.org/lang_createtable.html</a>.</li>
+<li><strong>Além da 3FN.</strong> Pesquise a <strong>forma normal de Boyce-Codd (FNBC)</strong> e a 4FN. Ache um exemplo em que uma tabela está na 3FN e não na FNBC. Ponto de partida: o verbete “Normalização de dados” da Wikipédia em português.</li>
+<li><strong>O lógico desenhado.</strong> Escreva o help desk em Mermaid <code>erDiagram</code>, agora com as colunas e as marcas <code>PK</code> e <code>FK</code>, e veja no GitHub. Compare com a <a href="bd3.html#figura-bd3-2">Figura BD3.2</a>. Documentação: <a href="https://mermaid.js.org" rel="noopener">mermaid.js.org</a>, seção <em>Entity Relationship Diagrams</em>, item <em>Attributes</em>.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O <code>logico.json</code> passa no <code>conferir_logico.py --conceitual modelo.json</code> só com <code>OK</code>: 10 tabelas, 9 FKs, 4 PKs compostas</li>
+<li>Toda FK termina com o nome da tabela de onde vem (<code>numero_chamado</code>, <code>matricula_tecnico</code>), sem nenhum <code>ATENÇÃO</code></li>
+<li>As dependências <code>id_usuario → nome, email, setor</code> e <code>prioridade → prazo</code> estão declaradas</li>
+<li>O <code>modelo.json</code> tem a entidade <code>prioridade</code> e passa no <code>conferir_modelo.py</code></li>
+<li>O <code>pytest test_anomalia.py</code> passa, e você explica a diferença entre as duas versões</li>
+<li>O <code>docs/modelo_logico.md</code> tem a notação e o porquê de cada dependência, com link no README</li>
+<li>O commit está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre chave primária e chave estrangeira? Dê um exemplo de cada no help desk.</li>
+<li>Por que a FK de um 1:N fica no lado N?</li>
+<li>Diga, em uma frase cada, o que pedem a 1FN, a 2FN e a 3FN.</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="4">
+<li>Converta para o lógico, na notação do livro: biblioteca com livro (<code>isbn</code>, título), exemplar (fraca, numerada dentro do livro) e empréstimo de exemplares a alunos, com data.</li>
+<li>A tabela <code>matricula_oficina(matricula, cod_oficina, nome_aluno, nome_oficina, instrutor, frequencia)</code> tem PK <code>matricula + cod_oficina</code>, e cada oficina tem um instrutor. Normalize até a 3FN.</li>
+<li>Explique, com o resultado do <code>anomalia.py</code>, as três anomalias.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Normalizar sempre deixa as consultas mais rápidas.” Verdadeiro ou falso? Justifique.</li>
+<li>O <code>df.py</code> diz que <code>numero + patrimonio → descricao</code> vale, mas a 2FN manda separar. Explique por que as duas coisas são verdade ao mesmo tempo.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Feira de ciências (no papel).</strong> A coordenação controla as inscrições da feira numa planilha, com PK <code>cod_projeto</code>. Cada projeto tem um orientador e é de uma área; cada área fica num bloco da escola.</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">cod_projeto</th>
+<th scope="col">titulo</th>
+<th scope="col">integrantes</th>
+<th scope="col">orientador</th>
+<th scope="col">email_orientador</th>
+<th scope="col">area</th>
+<th scope="col">bloco</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P01</td>
+<td>Horta automática</td>
+<td>A01; A07; A12</td>
+<td>Sônia Lima</td>
+<td>sonia.lima@example.com</td>
+<td>Robótica</td>
+<td>B</td>
+</tr>
+<tr>
+<td>P02</td>
+<td>App da cantina</td>
+<td>A03; A05</td>
+<td>Tiago Mendes</td>
+<td>tiago.mendes@example.com</td>
+<td>Software</td>
+<td>C</td>
+</tr>
+<tr>
+<td>P03</td>
+<td>Estação do tempo</td>
+<td>A02; A07</td>
+<td>Sônia Lima</td>
+<td>sonia.lima@example.com</td>
+<td>Robótica</td>
+<td>B</td>
+</tr>
+<tr>
+<td>P04</td>
+<td>Jogo de Libras</td>
+<td>A09</td>
+<td>Tiago Mendes</td>
+<td>tiago.mendes@example.com</td>
+<td>Software</td>
+<td>C</td>
+</tr>
+</tbody>
+</table></div>
+<p>(a) Escreva as dependências funcionais que o negócio confirma. (b) Diga qual forma normal cada problema fere e por quê. (c) Escreva as tabelas finais na notação do livro, com PK e FK (a FK com o sufixo da tabela de onde vem). (d) O aluno A07 está em dois projetos: em que tabela isso aparece, e em quantas linhas?</p>
+<p><strong>Tarefa 2 — Conferido pelo programa (no Pydroid 3 ou no computador).</strong> Escreva o <code>feira.json</code> da Tarefa 1: primeiro a tabela crua, com um <code>exemplo</code> que tenha a lista e as dependências declaradas; rode e guarde os <code>FALTA</code>. Depois, a versão normalizada, até só aparecer <code>OK</code>. Envie os dois JSON e um print do resumo final.</p>
+<p><strong>Na correção, esteja pronto para:</strong> dizer, para cada tabela nova, qual dependência a fez nascer, e explicar por que o orientador não pode ser identificado pelo nome.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dependências</td>
+<td>Todas as dependências do negócio escritas, sem inventar regra que os dados não sustentam</td>
+</tr>
+<tr>
+<td>Formas normais</td>
+<td>Cada problema ligado à forma normal certa, com o porquê</td>
+</tr>
+<tr>
+<td>Tabelas</td>
+<td>PK em toda tabela, FK no lugar certo, nenhuma lista em célula, nenhuma coluna perdida</td>
+</tr>
+<tr>
+<td>Modelo conferido</td>
+<td>A versão crua mostra os <code>FALTA</code> esperados e a final, só <code>OK</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-bd3-1"><strong>Questão SAEP BD3.1 — Média.</strong> No modelo conceitual da escola, professor e turma estão ligados por um relacionamento N:N, e a coordenação guarda a carga horária de cada professor em cada turma. Ao converter para o modelo lógico, qual estrutura está correta?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> <code>professor(id_professor PK, nome, cod_turma→turma, carga_horaria)</code>.</li>
+<li><strong>B)</strong> <code>turma(cod_turma PK, curso, professores)</code>, com os códigos dos professores separados por vírgula.</li>
+<li><strong>C)</strong> <code>professor_turma(id_professor→professor, cod_turma→turma, carga_horaria)</code>, sem chave primária.</li>
+<li><strong>D)</strong> <code>professor_turma(id_professor PK→professor, cod_turma PK→turma, carga_horaria)</code>.</li>
+</ul>
+<p class="questao" id="questao-saep-bd3-2"><strong>Questão SAEP BD3.2 — Difícil.</strong> Um chamado difícil pode ser atendido por vários técnicos, e cada chamado tem uma categoria. A equipe montou a tabela <code>atendimento(numero_chamado, matricula_tecnico, nome_tecnico, id_categoria, nome_categoria, minutos)</code>, com PK <code>numero_chamado + matricula_tecnico</code>, em que <code>minutos</code> é o tempo que aquele técnico gastou naquele chamado. Qual análise está correta?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> A tabela está na 3FN, porque todas as colunas dependem da chave primária composta.</li>
+<li><strong>B)</strong> <code>nome_tecnico</code> e <code>id_categoria</code> dependem só de parte da chave, ferindo a 2FN; <code>nome_categoria</code> depende de <code>id_categoria</code>, ferindo a 3FN; <code>minutos</code> depende da chave inteira e fica.</li>
+<li><strong>C)</strong> A tabela fere só a 1FN, porque a chave primária tem duas colunas.</li>
+<li><strong>D)</strong> A tabela fere só a 3FN: basta criar a tabela <code>categoria</code>, e <code>nome_tecnico</code> pode ficar, porque depende de uma coluna da chave.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>SENAI, <em>Tecnólogo: Banco de Dados</em>.</strong> Capítulo de modelagem de dados: modelo lógico, chaves e normalização.</li>
+<li><strong>E. F. Codd</strong>, “A Relational Model of Data for Large Shared Data Banks”, <em>Communications of the ACM</em>, 1970: o artigo que criou o modelo relacional e, logo depois, as formas normais.</li>
+<li><strong>Documentação do SQLite</strong>, <a href="https://sqlite.org/foreignkeys.html" rel="noopener">sqlite.org/foreignkeys.html</a>: como o banco confere as chaves estrangeiras (prévia do <a href="bd4.html">BD4</a>).</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> o seu modelo lógico diz que <code>prazo</code> existe, mas não diz se é número ou texto. E <code>data_abertura</code>, é data ou é texto “21/12”? Para cada coluna das dez tabelas, escreva o tipo que você acha certo e se ela pode ficar vazia. No capítulo <a href="bd4.html">BD4</a>, o modelo sai do papel: você cria as tabelas de verdade, no PostgreSQL na nuvem, e o banco passa a recusar sozinho a FK que aponta para o nada.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Tabelas sem repetição</span></div>
+<p>A prova cobra a passagem do diagrama para o modelo lógico e as formas normais. Pode ser o N:N entre professor e turma, que pede uma tabela associativa, ou uma tabela de atendimento em que o nome do técnico depende só de parte da chave. Para treinar, vá à Preparação para o SAEP, no fim do livro: lá há questões que juntam isso com as matrizes de chamados do capítulo <a href="lp9.html">LP9</a>.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="bd2.html"><span>Anterior</span><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a><a class="prox" href="bd4.html"><span>Próximo</span><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Quatro palavras novas e a primeira regra</a></li><li class="n3"><a href="#passo-2">2. 1:N vira FK no lado N</a></li><li class="n3"><a href="#passo-3">3. N:N vira tabela; fraca e multivalorado também mudam</a></li><li class="n3"><a href="#passo-4">4. O modelo lógico em JSON, conferido por um programa</a></li><li class="n3"><a href="#passo-5">5. Por que a planilha não serve: as três anomalias</a></li><li class="n3"><a href="#passo-6">6. Dependência funcional, 1FN e 2FN</a></li><li class="n3"><a href="#passo-7">7. 3FN e o modelo final</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html" aria-current="page"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

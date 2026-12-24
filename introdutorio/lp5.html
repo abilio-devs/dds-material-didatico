@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP5 Sintaxe do Python: variáveis, tipos, entrada e saída | Introdutório</title>
+<meta name="description" content="LP5, Sintaxe do Python: variáveis, tipos, entrada e saída. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">LP5</p>
+<h1>Sintaxe do Python: variáveis, tipos, entrada e saída</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Semanas</dt><dd>7 a 9</dd></div><div><dt>Habilidades</dt><dd>H61, H62, H63</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O modo interativo</a></li><li class="n3"><a href="#passo-2">2. Variáveis</a></li><li class="n3"><a href="#passo-3">3. Os quatro tipos básicos</a></li><li class="n3"><a href="#passo-4">4. Entrada com input()</a></li><li class="n3"><a href="#passo-5">5. Saída com f-string</a></li><li class="n3"><a href="#passo-6">6. Indentação</a></li><li class="n3"><a href="#passo-7">7. Como ler uma mensagem de erro</a></li><li class="n3"><a href="#passo-8">8. O programa do chamado</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capLP05">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O programa <code>chamado.py</code>, que pergunta os dados de um chamado para o usuário, faz uma conta com eles e mostra a ficha pronta na tela. Ele é o pseudocódigo do capítulo <a href="lp4.html">LP4</a> virando Python de verdade, testado com os chamados da Abertura e salvo no GitHub.</p></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No pseudocódigo do capítulo <a href="lp4.html">LP4</a> você usou caixinhas como <code>descricao</code> e <code>prioridade</code>, e comandos como <code>leia</code> e <code>escreva</code>. Tudo isso existe no Python, com outros nomes. Neste capítulo você aprende esses nomes, entende por que o Python às vezes acha que <code>3 + 4</code> dá <code>34</code> e, o mais importante para um técnico, aprende a ler uma mensagem de erro sem entrar em pânico.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> O modo interativo</h3><p> No terminal do VS Code, com o venv ativo, digite só <code>python</code> e aperte Enter. Aparece o sinal <code>&gt;&gt;&gt;</code>: o Python está esperando uma linha, que ele roda na hora. É o melhor lugar para testar uma ideia em segundos. Digite cada linha e veja o que volta:</p>
+<div class="code repl"><div class="cbar"><span>Python interativo</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="pp">&gt;&gt;&gt;</span><span class="pin"> 3 + 4</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> "3" + "4"</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> "=" * 10</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> type(204)</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> type("204")</span>
+</pre></div>
+<p>Para sair, digite <code>exit()</code>. Guarde a pergunta: por que <code>3 + 4</code> e <code>"3" + "4"</code> deram resultados diferentes? A resposta está no Passo 3.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Variáveis</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">variável</span></div>
+<p>Uma variável é um <strong>nome</strong> que aponta para um <strong>valor</strong> guardado na memória do computador. O sinal <code>=</code> não quer dizer “é igual”: quer dizer <strong>guarde</strong>. <code>sala = "204"</code> se lê “guarde o texto 204 com o nome sala”. É o <code>&lt;-</code> do pseudocódigo.</p>
+</div>
+<p>Crie o arquivo <code>variaveis.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">aberto_por</span> <span class="o">=</span> <span class="s2">"Coordenação"</span>
+<span class="n">sala</span> <span class="o">=</span> <span class="s2">"204"</span>
+<span class="n">pessoas_afetadas</span> <span class="o">=</span> <span class="mi">25</span>
+<span class="n">horas_parado</span> <span class="o">=</span> <span class="mf">1.5</span>
+<span class="n">resolvido</span> <span class="o">=</span> <span class="kc">False</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">aberto_por</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pessoas_afetadas</span><span class="p">)</span>
+
+<span class="n">pessoas_afetadas</span> <span class="o">=</span> <span class="mi">30</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pessoas_afetadas</span><span class="p">)</span>
+</pre></div>
+<p>Rode e observe: na última vez, <code>pessoas_afetadas</code> mostra 30. Uma variável <strong>varia</strong>: quando você guarda um valor novo, o antigo é esquecido.</p>
+<figure id="figura-lp5-1"><a aria-label="Ampliar a figura LP5.1" class="ampliar" href="figuras/fig51.webp"><img alt='Cinco nomes de variáveis apontando para valores na memória, cada um com seu tipo: aberto_por para "Coordenação" (str), sala para "204" (str), pessoas_afetadas para 25 (int), horas_parado para 1.5 (float), resolvido para False (bool). Embaixo, pessoas_afetadas passa a apontar para 30, com o 25 riscado.. Cada variável é um nome que aponta para um valor, e todo valor tem um tipo.' height="1046" loading="lazy" src="figuras/fig51.webp" width="1800"/></a><figcaption><b>Figura LP5.1</b> Cada variável é um nome que aponta para um valor, e todo valor tem um tipo.</figcaption></figure>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">nomes que explicam</span></div>
+<p>O guia de estilo oficial do Python, a <strong>PEP 8</strong>, pede nomes em letras minúsculas com palavras separadas por <code>_</code> (o chamado <em>snake_case</em>). Use nomes que digam o que a variável guarda, sem acento e sem espaço. <code>pessoas_afetadas</code> é melhor que <code>pa</code>, <code>x</code> ou <code>PessoasAfetadas</code>. Você escreve o código uma vez e ele é lido dezenas de vezes, por você e pelos colegas.</p>
+</div>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Nome</th>
+<th scope="col">Funciona?</th>
+<th scope="col">Comentário</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pessoas_afetadas</code></td>
+<td>Sim</td>
+<td>Bom: diz o que guarda</td>
+</tr>
+<tr>
+<td><code>x</code></td>
+<td>Sim</td>
+<td>Ruim: daqui a uma semana ninguém sabe o que é</td>
+</tr>
+<tr>
+<td><code>sala 204</code></td>
+<td>Não</td>
+<td>Espaço não é permitido em nome</td>
+</tr>
+<tr>
+<td><code>2sala</code></td>
+<td>Não</td>
+<td>Nome não pode começar com número</td>
+</tr>
+<tr>
+<td><code>descrição</code></td>
+<td>Sim</td>
+<td>Evite: acento em nome causa problema em outros sistemas</td>
+</tr>
+<tr>
+<td><code>print</code></td>
+<td>Sim</td>
+<td>Perigoso: você apaga o comando <code>print</code> daquele programa</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Os quatro tipos básicos</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">tipo</span></div>
+<p>Todo valor tem um <strong>tipo</strong>, e o tipo decide o que dá para fazer com ele. Números se somam. Textos se juntam. Por isso <code>3 + 4</code> dá <code>7</code> e <code>"3" + "4"</code> dá <code>"34"</code>: as aspas transformam o 3 em texto.</p>
+</div>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tipo</th>
+<th scope="col">Nome em Python</th>
+<th scope="col">Exemplos</th>
+<th scope="col">Para que serve no help desk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Texto</td>
+<td><code>str</code> (<em>string</em>)</td>
+<td><code>"projetor"</code>, <code>"204"</code>, <code>""</code></td>
+<td>Nome, sala, descrição</td>
+</tr>
+<tr>
+<td>Inteiro</td>
+<td><code>int</code> (<em>integer</em>)</td>
+<td><code>25</code>, <code>0</code>, <code>-3</code></td>
+<td>Número do chamado, pessoas afetadas</td>
+</tr>
+<tr>
+<td>Real</td>
+<td><code>float</code></td>
+<td><code>1.5</code>, <code>0.25</code></td>
+<td>Horas, temperatura</td>
+</tr>
+<tr>
+<td>Lógico</td>
+<td><code>bool</code> (<em>boolean</em>)</td>
+<td><code>True</code>, <code>False</code></td>
+<td>Resolvido ou não</td>
+</tr>
+</tbody>
+</table></div>
+<p>Duas regras práticas para escolher o tipo:</p>
+<ol>
+<li>Se você vai <strong>fazer conta</strong> com o valor, ele é <code>int</code> ou <code>float</code>.</li>
+<li>Se ele só <strong>identifica</strong> alguma coisa, é <code>str</code>, mesmo que tenha só dígitos. Sala, telefone e CEP são textos: ninguém soma duas salas, e a sala pode ser “Lab 3”.</li>
+</ol>
+<p>No Flux Code, os mesmos tipos aparecem com nomes em português: <code>cadeia</code> é o <code>str</code>, <code>inteiro</code> é o <code>int</code>, <code>real</code> é o <code>float</code> e <code>logico</code> é o <code>bool</code>. O app também tem o tipo <code>caracter</code>, para uma letra só. No Python não existe esse tipo: uma letra é só um <code>str</code> de tamanho 1.</p>
+<p>Agora você entende o <code>"=" * 40</code> do capítulo <a href="lp1.html">LP1</a>: texto vezes inteiro repete o texto. Repare também que o número real usa <strong>ponto</strong>, não vírgula: <code>1.5</code>. Isso vale em toda linguagem de programação.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Entrada com input()</h3><p> O <code>leia</code> do pseudocódigo em Python é o <code>input()</code>. Ele mostra uma pergunta, espera o usuário digitar e apertar Enter, e devolve o que foi digitado:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">nome</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Seu nome: "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Olá,"</span><span class="p">,</span> <span class="n">nome</span><span class="p">)</span>
+</pre></div>
+<p>Agora tente isto, que parece certo, mas não é:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">afetados</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Quantas pessoas foram afetadas? "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">afetados</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+<p>O Python responde com um erro que termina em <code>TypeError: can only concatenate str (not "int") to str</code>. O motivo: <strong><code>input()</code> sempre devolve texto</strong>, mesmo quando o usuário digita um número. Para fazer conta, converta:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">afetados</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Quantas pessoas foram afetadas? "</span><span class="p">))</span>
+<span class="n">horas</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Há quantas horas? "</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">afetados</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Função</th>
+<th scope="col">Converte para</th>
+<th scope="col">Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int()</code></td>
+<td>Inteiro</td>
+<td><code>int("25")</code> dá <code>25</code></td>
+</tr>
+<tr>
+<td><code>float()</code></td>
+<td>Real</td>
+<td><code>float("1.5")</code> dá <code>1.5</code></td>
+</tr>
+<tr>
+<td><code>str()</code></td>
+<td>Texto</td>
+<td><code>str(204)</code> dá <code>"204"</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">a pergunta do input()</span></div>
+<p>O usuário não vê o seu código, só a pergunta. “Digite:” não ajuda ninguém. “Quantas pessoas estão sem conseguir trabalhar?” diz o que você quer e em que formato. Termine a pergunta com um espaço depois dos dois-pontos ou do ponto de interrogação, para a resposta não grudar no texto.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Saída com f-string</h3><p> Montar uma frase com vários <code>print</code> e vírgulas fica confuso. A <strong>f-string</strong> resolve: coloque um <code>f</code> antes das aspas e escreva as variáveis entre chaves.</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">sala</span> <span class="o">=</span> <span class="s2">"204"</span>
+<span class="n">afetados</span> <span class="o">=</span> <span class="mi">25</span>
+<span class="n">horas</span> <span class="o">=</span> <span class="mf">1.5</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Sala </span><span class="si">{</span><span class="n">sala</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">afetados</span><span class="si">}</span><span class="s2"> pessoas paradas há </span><span class="si">{</span><span class="n">horas</span><span class="si">}</span><span class="s2"> horas"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Horas de trabalho perdidas: </span><span class="si">{</span><span class="n">afetados</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">horas</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p>O <code>:.1f</code> depois da conta quer dizer “mostre com uma casa depois do ponto”. Sem o <code>f</code> antes das aspas, o Python mostra as chaves como texto: <code>Sala {sala}</code>. É um dos erros mais comuns da turma.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Indentação</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">indentação e bloco</span></div>
+<p>Indentação é o espaço no começo da linha. Em muitas linguagens ela é só estética. No Python ela é <strong>regra</strong>: as linhas com o mesmo recuo formam um <strong>bloco</strong>, e é assim que o Python sabe o que está dentro de uma decisão ou de uma repetição. No capítulo <a href="lp7.html">LP7</a> você vai escrever blocos de verdade. Por enquanto, todas as linhas do programa começam encostadas na margem.</p>
+</div>
+<p>Faça o teste: coloque dois espaços antes de um <code>print</code> do <code>variaveis.py</code> e rode. O Python responde <code>IndentationError: unexpected indent</code>, porque encontrou um recuo que não pertence a nenhum bloco. Só para você ver como um bloco aparece, este é o começo da triagem do capítulo <a href="lp4.html">LP4</a>, que você vai escrever no capítulo <a href="lp7.html">LP7</a>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">if</span> <span class="n">sala_inteira</span> <span class="o">==</span> <span class="s2">"s"</span><span class="p">:</span>
+    <span class="n">prioridade</span> <span class="o">=</span> <span class="s2">"alta"</span>
+</pre></div>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">quatro espaços</span></div>
+<p>A PEP 8 pede <strong>4 espaços</strong> por nível de recuo. O VS Code já troca o Tab por 4 espaços nos arquivos <code>.py</code>. Nunca misture Tab e espaços no mesmo arquivo: para você parece igual, para o Python não é.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Como ler uma mensagem de erro</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">traceback</span></div>
+<p>Quando o programa quebra, o Python mostra um <strong>traceback</strong>: o caminho que ele fez até o erro. Ele parece assustador, mas tem sempre a mesma forma. A <strong>última linha</strong> diz o tipo do erro e o que aconteceu. As linhas de cima dizem <strong>em que arquivo e em que linha</strong> foi.</p>
+</div>
+<figure id="figura-lp5-2"><a aria-label="Ampliar a figura LP5.2" class="ampliar" href="figuras/fig52.webp"><img alt="Traceback de um ValueError com quatro marcas: 1 na última linha, com o tipo e a mensagem do erro; 2 na linha com o arquivo chamado.py e a linha 9; 3 na linha do código; 4 nos sinais ~ e ^ que marcam o int(). Abaixo, quatro cartões explicam cada marca.. As partes de uma mensagem de erro. Comece sempre pela última linha." height="855" loading="lazy" src="figuras/fig52.webp" width="1800"/></a><figcaption><b>Figura LP5.2</b> As partes de uma mensagem de erro. Comece sempre pela última linha.</figcaption></figure>
+<p>Use sempre o mesmo método, nesta ordem:</p>
+<ol>
+<li>Leia a <strong>última linha</strong>: qual é o tipo do erro e a mensagem.</li>
+<li>Suba até <code>File ... line ...</code>: abra o arquivo nessa linha (<code>Ctrl + G</code> no VS Code leva direto para a linha).</li>
+<li>Olhe a linha indicada <strong>e a de cima</strong>: um parêntese ou aspas que faltam numa linha costumam aparecer como erro na seguinte.</li>
+<li>Mude <strong>uma coisa só</strong> e rode de novo. Mudar várias coisas ao mesmo tempo esconde qual delas resolveu.</li>
+</ol>
+<p>Estes são os cinco erros que você mais vai ver neste começo:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tipo</th>
+<th scope="col">Quando acontece</th>
+<th scope="col">Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SyntaxError</code></td>
+<td>O código não segue a gramática do Python</td>
+<td><code>print("Sala 204)</code>: faltou fechar as aspas</td>
+</tr>
+<tr>
+<td><code>NameError</code></td>
+<td>Você usou um nome que não existe</td>
+<td><code>print(Sala)</code> com a variável criada como <code>sala</code></td>
+</tr>
+<tr>
+<td><code>TypeError</code></td>
+<td>A operação não serve para aquele tipo</td>
+<td><code>"204" + 1</code></td>
+</tr>
+<tr>
+<td><code>ValueError</code></td>
+<td>O tipo é certo, mas o valor não serve</td>
+<td><code>int("dois")</code></td>
+</tr>
+<tr>
+<td><code>IndentationError</code></td>
+<td>O recuo está errado</td>
+<td>Espaços no começo de uma linha solta</td>
+</tr>
+</tbody>
+</table></div>
+<p>Em dupla, joguem a <strong>caça ao erro</strong>: um colega coloca <strong>um</strong> erro no <code>variaveis.py</code> do outro, sem contar qual. O dono do código tem de achar e corrigir só lendo o traceback, falando em voz alta os quatro passos do método. Depois invertam. Façam três rodadas cada.</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> O programa do chamado</h3><p> Agora junte tudo. Compare o seu pseudocódigo com o Python:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Pseudocódigo</th>
+<th scope="col">Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>leia descricao</code></td>
+<td><code>descricao = input("Descreva o problema: ")</code></td>
+</tr>
+<tr>
+<td><code>escreva "Prioridade: ", prioridade</code></td>
+<td><code>print(f"Prioridade: {prioridade}")</code></td>
+</tr>
+<tr>
+<td><code>prioridade &lt;- "alta"</code></td>
+<td><code>prioridade = "alta"</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Abra o fluxograma da triagem no Flux Code, toque na aba <strong>Código</strong> e escolha <strong>Python</strong>. O app mostra o mesmo programa em Python, e tocar num bloco do fluxograma destaca a linha correspondente. Use isso para conferir a sua tradução. Mas não copie sem ler: o seu <code>chamado.py</code> tem de ter os seus nomes, as suas perguntas e o <code>int()</code> onde você vai fazer conta.</p>
+<p>Crie <code>chamado.py</code> na pasta <code>triagem</code>:</p>
+<div class="code py"><div class="cbar"><span>chamado.py</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1"># chamado.py - lê os dados de um chamado e mostra a ficha</span>
+<span class="c1"># Autor: seu nome - Data: dd/mm/aaaa</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"=== ABERTURA DE CHAMADO ==="</span><span class="p">)</span>
+<span class="n">numero</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Número do chamado: "</span><span class="p">))</span>
+<span class="n">aberto_por</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Seu nome: "</span><span class="p">)</span>
+<span class="n">sala</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Sala: "</span><span class="p">)</span>
+<span class="n">descricao</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Descreva o problema: "</span><span class="p">)</span>
+<span class="n">afetados</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Quantas pessoas estão sem conseguir trabalhar? "</span><span class="p">))</span>
+<span class="n">horas_parado</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Há quantas horas o problema começou? "</span><span class="p">))</span>
+
+<span class="n">horas_perdidas</span> <span class="o">=</span> <span class="n">afetados</span> <span class="o">*</span> <span class="n">horas_parado</span>
+
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">44</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CHAMADO Nº </span><span class="si">{</span><span class="n">numero</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">44</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Aberto por: </span><span class="si">{</span><span class="n">aberto_por</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Sala: </span><span class="si">{</span><span class="n">sala</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Problema: </span><span class="si">{</span><span class="n">descricao</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Pessoas afetadas: </span><span class="si">{</span><span class="n">afetados</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Horas de trabalho perdidas até agora: </span><span class="si">{</span><span class="n">horas_perdidas</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">44</span><span class="p">)</span>
+</pre></div>
+<p>Rode com <code>python chamado.py</code> e responda com os dados de um chamado da Abertura. O que deve aparecer no fim, com 25 pessoas paradas há 1,5 hora, é a linha <code>Horas de trabalho perdidas até agora: 37.5</code>.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">horas perdidas</span></div>
+<p>“A rede caiu” é um problema. “A rede caiu e já são 37,5 horas de trabalho perdidas” é um argumento. Quando você precisar pedir prioridade para um chamado ao seu coordenador, um número bem calculado convence mais do que qualquer adjetivo.</p>
+</div>
+<p>Teste com três chamados diferentes, incluindo um em que você digita uma resposta errada de propósito (por exemplo, “dois” no lugar de 2). Anote no caderno o erro que aparece: ele vai voltar mais adiante no livro, quando você aprender a tratar a resposta do usuário. Faça commit com a mensagem “Adiciona programa que lê o chamado” e push.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TypeError: can only concatenate str (not "int") to str</code></td>
+<td>Você juntou texto e número com <code>+</code></td>
+<td>Use f-string ou converta com <code>str()</code></td>
+</tr>
+<tr>
+<td><code>ValueError: invalid literal for int() with base 10: 'dois'</code></td>
+<td>O usuário digitou texto onde o programa espera número</td>
+<td>Digite o número em algarismos. Mais adiante você aprende a tratar isso no código</td>
+</tr>
+<tr>
+<td><code>NameError: name 'Sala' is not defined</code></td>
+<td>Maiúscula e minúscula são nomes diferentes, ou a variável foi usada antes de ser criada</td>
+<td>Confira a grafia e se a linha que cria a variável vem antes</td>
+</tr>
+<tr>
+<td>A tela mostra <code>{sala}</code> em vez da sala</td>
+<td>Faltou o <code>f</code> antes das aspas</td>
+<td><code>print(f"Sala: {sala}")</code></td>
+</tr>
+<tr>
+<td><code>ValueError</code> ao digitar <code>1,5</code></td>
+<td>O Python usa ponto como separador decimal</td>
+<td>Digite <code>1.5</code></td>
+</tr>
+<tr>
+<td><code>IndentationError: unexpected indent</code></td>
+<td>Sobrou espaço no começo da linha</td>
+<td>Encoste a linha na margem</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Quando um erro travar você, peça a uma IA: “explique este erro do Python para um iniciante, <strong>sem me dar o código corrigido</strong>”. Cole o traceback e só as linhas do código que ele aponta, nunca o arquivo inteiro com dados de outras pessoas. Antes de corrigir, diga em voz alta qual dos cinco tipos da tabela do Passo 7 é o erro. Pedir a explicação, e não a correção, é o que faz você precisar cada vez menos da IA.</p>
+<h2 id="no-celular">No celular</h2>
+<p>No Pydroid 3 (Android) o <code>input()</code> funciona igual: o teclado do celular abre para você responder. Rode o <code>chamado.py</code> no celular e mostre a ficha para alguém da sua casa preencher. Observe onde a pessoa hesitou: aquela pergunta do <code>input()</code> precisa ficar mais clara.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variável</td>
+<td>Variable</td>
+</tr>
+<tr>
+<td>Atribuição</td>
+<td>Assignment</td>
+</tr>
+<tr>
+<td>Tipo</td>
+<td>Type</td>
+</tr>
+<tr>
+<td>Texto</td>
+<td>String</td>
+</tr>
+<tr>
+<td>Inteiro</td>
+<td>Integer</td>
+</tr>
+<tr>
+<td>Lógico</td>
+<td>Boolean</td>
+</tr>
+<tr>
+<td>Entrada e saída</td>
+<td>Input and output</td>
+</tr>
+<tr>
+<td>Indentação, recuo</td>
+<td>Indentation</td>
+</tr>
+<tr>
+<td>Mensagem de erro</td>
+<td>Error message, traceback</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Faça o programa calcular também o <strong>prazo</strong> do chamado em minutos, a partir de um prazo em horas que o usuário digita (por exemplo, 2 horas viram 120 minutos), e mostrar uma linha de resumo do tipo <code>Chamado 7 | Sala 204 | 25 pessoas | prazo 120 min</code>. Use uma única f-string e faça as colunas ficarem alinhadas mesmo quando a sala tem nomes de tamanhos diferentes. Dica: procure na documentação do Python como funciona <code>{sala:&lt;10}</code>.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem, com o venv da <code>triagem</code> ativo. Dentro de <code>triagem</code>, crie a pasta <code>lista_lp5</code> e um arquivo para cada exercício (<code>ex01.py</code>, <code>ex02.py</code>…), todos com o comentário de cabeçalho. Cada exercício diz como conferir sozinho. Quando a conferência é uma saída esperada, a sua tem de sair <strong>igual</strong>, espaço por espaço; nos programas com <code>input()</code>, digite exatamente as respostas indicadas. Quando aparecer um erro, use os quatro passos do Passo 7 antes de mexer no código. No fim da aula, commit, push e a rotina de saída do capítulo <a href="lp3.html">LP3</a>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li>
+<p><strong>Que tipo é?</strong> No modo interativo, escreva no caderno o tipo que você espera para cada linha e só depois digite: <code>type(3 + 4)</code>, <code>type("3" + "4")</code>, <code>type(10 / 2)</code>, <code>type(4 * 1.5)</code>, <code>type(int("25"))</code>, <code>type(str(25))</code> e <code>type("Lab " * 2)</code>. <em>Confira:</em> o Python responde <code>&lt;class 'int'&gt;</code>, <code>&lt;class 'str'&gt;</code> ou <code>&lt;class 'float'&gt;</code>. São 2 <code>int</code>, 3 <code>str</code> e 2 <code>float</code>. Se errou o <code>10 / 2</code>, releia o exercício 6 do capítulo <a href="lp1.html">LP1</a>: a pergunta do <code>.0</code> foi respondida agora.</p>
+</li>
+<li>
+<p><strong>Estoque do dia.</strong> O almoxarifado começa com 25 mouses. Faça o <code>ex02.py</code> com uma variável <code>estoque</code>. Tire os 7 emprestados com <code>estoque = estoque - emprestados</code> e mostre; depois some os 3 devolvidos do mesmo jeito e mostre de novo, sempre com f-string. <em>Confira:</em> a saída é <code>Depois dos empréstimos: 18</code> e <code>Estoque final: 21</code>. O número 25 aparece uma única vez no arquivo. Leia em voz alta a linha <code>estoque = estoque - emprestados</code>, do jeito do Passo 2: “guarde em <code>estoque</code> o valor de <code>estoque</code> menos <code>emprestados</code>”.</p>
+</li>
+<li>
+<p><strong>Ficha do patrimônio.</strong> No <code>ex03.py</code>, guarde <code>patrimonio = 1530</code>, <code>tipo = "notebook"</code>, <code>sala = "Lab 3"</code> e <code>valor = 3499.9</code>, e mostre tudo numa única f-string, com o valor em duas casas decimais. <em>Confira:</em> a saída é exatamente <code>Patrimônio 1530 | notebook | Lab 3 | R$ 3499.90</code>. Apague o <code>f</code> antes das aspas e rode: aparecem as chaves, como na quarta linha do Erro comum. Ponha o <code>f</code> de volta.</p>
+</li>
+<li>
+<p><strong>Nomes que atrapalham.</strong> Copie para o <code>ex04.py</code> e rode:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">PessoasAfetadas</span> <span class="o">=</span> <span class="mi">12</span>
+<span class="n">x</span> <span class="o">=</span> <span class="mf">2.5</span>
+<span class="nb">print</span> <span class="o">=</span> <span class="s2">"Sala 204"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">PessoasAfetadas</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span>
+</pre></div>
+<p><em>Confira:</em> a última linha do erro é <code>TypeError: 'str' object is not callable</code>: a linha 3 trocou o comando <code>print</code> por um texto, a última linha da tabela de nomes do Passo 2. Renomeie as três variáveis seguindo a PEP 8 (<code>pessoas_afetadas</code>, <code>horas_parado</code>, <code>sala</code>) e mostre a sala e a conta. A saída fica <code>Sala 204</code> e <code>30.0</code>.</p>
+</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li>
+<p><strong>Quando 12 + 9 dá 129.</strong> Copie para o <code>ex05.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">semana1</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Chamados na semana 1: "</span><span class="p">)</span>
+<span class="n">semana2</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Chamados na semana 2: "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total: </span><span class="si">{</span><span class="n">semana1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">semana2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p>Rode respondendo 12 e 9. <em>Confira:</em> aparece <code>Total: 129</code>, sem nenhuma mensagem de erro. Esse é o pior tipo de defeito: o programa “funciona” e mostra um número errado. Explique no caderno, em uma frase, o que o <code>+</code> fez. Corrija com <code>int()</code> só nas duas linhas do <code>input()</code>: agora aparece <code>Total: 21</code>.</p>
+</li>
+<li>
+<p><strong>Média da manhã na estação.</strong> O <code>ex06.py</code> pergunta três temperaturas da estação do laboratório (às 8h, às 10h e às 12h), calcula a média e mostra <code>Média da manhã:</code> com uma casa decimal e <code>°C</code>. Atenção aos parênteses na conta: lembre-se do <a href="lp1.html">LP1</a>, a divisão é feita antes da soma. <em>Confira:</em> com 24, 25.5 e 26, a saída termina em <code>Média da manhã: 25.2 °C</code>; com 23, 24 e 25, em <code>Média da manhã: 24.0 °C</code>. Rode mais uma vez digitando <code>24,5</code> e leia a última linha do erro: é a penúltima linha do Erro comum.</p>
+</li>
+<li>
+<p><strong>O traceback de outra pessoa.</strong> Este programa, que você não escreveu, quebra na última linha. Copie para o <code>ex07.py</code> e rode:</p>
+<div class="code py"><div class="cbar"><span>ex07.py</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1"># ex07.py - quanto do toner já foi usado</span>
+<span class="n">paginas_impressas</span> <span class="o">=</span> <span class="mi">1200</span>
+<span class="n">paginas_por_toner</span> <span class="o">=</span> <span class="mi">1500</span>
+<span class="n">usado</span> <span class="o">=</span> <span class="n">paginas_impressas</span> <span class="o">/</span> <span class="n">paginas_por_toner</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Impressora da coordenação"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Toner usado: "</span> <span class="o">+</span> <span class="n">usado</span> <span class="o">+</span> <span class="s2">"%"</span><span class="p">)</span>
+</pre></div>
+<p>Antes de mexer, escreva no caderno as respostas dos quatro passos: o tipo do erro, a mensagem, o arquivo e a linha, e o que há de errado nessa linha. <em>Confira:</em> o erro é um <code>TypeError</code> na linha 6, e o <code>print</code> da linha 5 aparece <strong>antes</strong> dele, porque o programa rodou até quebrar. Corrija com uma f-string e uma casa decimal: a saída fica <code>Impressora da coordenação</code> e <code>Toner usado: 80.0%</code>.</p>
+</li>
+<li>
+<p><strong>Recibo de empréstimo.</strong> O <code>ex08.py</code> pergunta o item, a quantidade (<code>int</code>), o valor unitário (<code>float</code>) e a sala de destino, e mostra o recibo. Responda <code>mouse USB</code>, <code>4</code>, <code>29.90</code> e <code>Sala 105</code>. <em>Confira:</em> depois das perguntas, a saída é exatamente esta:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">==============================
+RECIBO DE EMPRÉSTIMO
+==============================
+Item: mouse USB
+Quantidade: 4
+Destino: Sala 105
+Valor total: R$ 119.60
+------------------------------
+</pre></div>
+<p>Antes da primeira moldura fica uma linha em branco, que vem de um <code>print()</code> vazio. As molduras têm 30 sinais, feitos com repetição. O total veio de uma conta, não foi digitado.</p>
+</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li>
+<p><strong>Quanto demora o backup?</strong> A pasta de projetos do laboratório vai ser copiada pela rede. O <code>ex09.py</code> pergunta o tamanho em GB e a velocidade da rede em MB/s e mostra o tempo em segundos e em minutos, os dois com uma casa decimal. Use 1 GB = 1024 MB. <em>Confira:</em> 12 GB a 40 MB/s dá <code>Tempo estimado: 307.2 s (5.1 min)</code>; <code>1.5</code> GB a 100 MB/s dá <code>Tempo estimado: 15.4 s (0.3 min)</code>. Escreva a conta numa linha só e depois em duas (primeiro os segundos, depois os minutos): qual das duas versões um colega entende mais rápido?</p>
+</li>
+<li>
+<p><strong>Conversões em cadeia.</strong> Escreva no caderno o que cada linha mostra. Depois copie para o <code>ex10.py</code> e rode.</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">numero</span> <span class="o">=</span> <span class="s2">"0204"</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">numero</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">numero</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="s2">"3"</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="mf">3.9</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sala "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="mi">204</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="s2">"3.9"</span><span class="p">))</span>
+</pre></div>
+<p><em>Confira:</em> aparecem cinco linhas (<code>204</code>, <code>204</code>, <code>4.0</code>, <code>3</code> e <code>Sala 204</code>) e, na sexta, um <code>ValueError</code>. Duas surpresas para explicar no caderno: o zero da frente de <code>"0204"</code> sumiu na volta para texto (e por isso CEP e patrimônio com zero na frente são <code>str</code>); e o <code>int(3.9)</code> deu 3, não 4. O <code>int()</code> de um número real corta a parte decimal, não arredonda. Por fim, explique por que o <code>int("3.9")</code> dá erro se o <code>int(3.9)</code> funcionou.</p>
+</li>
+<li>
+<p><strong>Refatorar: mesmo resultado, código melhor.</strong> Este programa funciona, mas ninguém gosta de ler:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">a</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Nome do equipamento: "</span><span class="p">)</span>
+<span class="n">b</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Quantidade: "</span><span class="p">))</span>
+<span class="n">c</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Preço: "</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Equipamento: "</span> <span class="o">+</span> <span class="n">a</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total: R$ "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">b</span> <span class="o">*</span> <span class="n">c</span><span class="p">))</span>
+</pre></div>
+<p>Rode respondendo <code>teclado ABNT2</code>, <code>10</code> e <code>45.5</code> e anote a saída. Reescreva no <code>ex11.py</code> com comentário de cabeçalho, nomes da PEP 8, uma pergunta mais clara para o preço, f-strings e total com duas casas. <em>Confira:</em> antes, a última linha era <code>Total: R$ 455.0</code>; depois, <code>Total: R$ 455.00</code>, e a linha do equipamento não mudou. Esse trabalho tem nome: <strong>refatorar</strong> é melhorar o código sem mudar o que ele faz.</p>
+</li>
+<li>
+<p><strong>Troca de cadeiras: o usuário que digita errado.</strong> Em dupla, troquem de computador. Cada um roda o <code>ex08.py</code> do colega quatro vezes, com uma resposta estranha por vez: <code>três</code> na quantidade; só Enter, sem digitar nada, na quantidade; <code>29,90</code> no valor; e <code>4</code> com um espaço antes e outro depois, na quantidade. Para cada uma, o colega anota se o programa quebrou e a última linha do erro. <em>Confira:</em> três das quatro quebram com <code>ValueError</code>, e a mensagem mostra entre aspas o que foi digitado (até o <code>''</code> vazio). A com espaços funciona e dá o mesmo recibo do exercício 8: o <code>int()</code> ignora espaços nas pontas. De volta ao seu computador, melhore as perguntas do <code>input()</code> para evitar os erros, por exemplo <code>Valor unitário (use ponto, ex.: 29.90):</code>, como pede a Comunicação técnica do Passo 4.</p>
+</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Mais truques de formatação.</strong> A f-string tem uma minilinguagem própria. Descubra como mostrar o patrimônio <code>204</code> como <code>0204</code> (com zeros à esquerda, em 4 casas), o valor <code>3499.9</code> como <code>3,499.90</code> (com separador de milhar) e a porcentagem <code>0.8</code> como <code>80.0%</code>. Leitura: documentação oficial do Python em português, módulo <code>string</code>, seção <em>Minilinguagem de especificação de formato</em> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/library/string.html).</li>
+<li><strong>Um revisor automático de estilo.</strong> Instale o <code>ruff</code> no venv da <code>triagem</code> com <code>pip install ruff</code> e rode <code>ruff check lista_lp5</code> e <code>ruff format --diff lista_lp5</code>. Leia o que ele aponta e o que ele mudaria, e decida o que aceitar. Leitura: documentação do Ruff (docs.astral.sh/ruff, em inglês), páginas <em>The Ruff Linter</em> e <em>The Ruff Formatter</em>. Lembre de atualizar o <code>requirements.txt</code>, como no capítulo <a href="lp2.html">LP2</a>.</li>
+<li><strong>Não quebrar quando o usuário erra.</strong> Faça o recibo do exercício 8 mostrar <code>Quantidade inválida: digite só algarismos</code> em vez do traceback quando alguém digita <code>três</code>. O recurso é o <code>try</code>/<code>except</code>, que o livro ainda não ensinou. Leitura: Tutorial oficial do Python em português, seção 8.3, <em>Tratamento de exceções</em> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/tutorial/errors.html).</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O <code>chamado.py</code> pede os seis dados com perguntas claras</li>
+<li>Número do chamado e pessoas afetadas são <code>int</code>; horas são <code>float</code>; sala é <code>str</code></li>
+<li>A ficha usa f-strings e mostra as horas perdidas com uma casa decimal</li>
+<li>Os nomes das variáveis seguem a PEP 8</li>
+<li>Você testou com três chamados e anotou o erro da resposta errada</li>
+<li>O commit está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que o sinal <code>=</code> faz no Python? Por que ele não quer dizer “é igual”?</li>
+<li>Qual é o tipo de cada valor: <code>"204"</code>, <code>204</code>, <code>2.04</code>, <code>False</code>, <code>"False"</code>?</li>
+<li>Por que o <code>input()</code> precisa de <code>int()</code> em volta quando você vai fazer conta com a resposta?</li>
+<li>Quais são os quatro passos para ler uma mensagem de erro?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Sem rodar, diga o que este código mostra. Depois rode e confira:</li>
+</ol>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">a</span> <span class="o">=</span> <span class="s2">"5"</span>
+<span class="n">b</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">b</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span>
+</pre></div>
+<ol start="6">
+<li>Este código tem três erros. Ache, corrija e diga o tipo de cada um:</li>
+</ol>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">sala</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Sala: "</span><span class="p">)</span>
+<span class="n">pessoas</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Pessoas afetadas: "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Sala </span><span class="si">{</span><span class="n">sala</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">pessoas</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2"> pessoas"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Aberto por: </span><span class="si">{</span><span class="n">nome</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+  <span class="nb">print</span><span class="p">(</span><span class="s2">"Fim"</span><span class="p">)</span>
+</pre></div>
+<ol start="7">
+<li>Escreva <code>conversor.py</code>, que pergunta quantos minutos um técnico gastou num atendimento e mostra o tempo em horas com duas casas decimais.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="8">
+<li>No modo interativo, rode <code>0.1 + 0.2</code>. O resultado é o que você esperava? Pesquise “ponto flutuante” e explique por que isso acontece e em que tipo de sistema esse detalhe pode virar um problema sério.</li>
+<li>Escreva <code>custo_parada.py</code>: o programa pergunta quantas pessoas estão paradas, há quantas horas e o valor da hora de trabalho de cada uma, e mostra o custo da parada em reais, com duas casas. Use o seu programa para defender, numa frase, a prioridade de um chamado da Abertura.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Tipos e erros (no papel).</strong> (a) Para cada informação, escreva o tipo que você usaria no Python e por quê: CEP; número de alunos da turma; valor da hora técnica; nome do laboratório, como “Lab 3”; temperatura da sala; se o chamado está resolvido. (b) Para cada última linha de traceback, diga o tipo do erro, o que provavelmente aconteceu e como corrigir:</p>
+<div class="code plain"><pre tabindex="0">NameError: name 'Prioridade' is not defined
+ValueError: invalid literal for int() with base 10: '2,5'
+TypeError: can only concatenate str (not "float") to str
+</pre></div>
+<p><strong>Tarefa 2 — Orçamento de serviço (no celular ou no computador).</strong> Escreva <code>orcamento.py</code>: o programa pergunta o nome do cliente, as horas de serviço e o valor da hora, e mostra a ficha do orçamento com o total em reais, com duas casas decimais. Teste com 2,5 horas a R$ 80,00 por hora: o total deve ser R$ 200,00. Envie no canal da turma o código e um print do teste.</p>
+<p><strong>Na correção, esteja pronto para:</strong> ler em voz alta um traceback novo usando os quatro passos do Passo 7.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tipos</td>
+<td>Os seis tipos estão certos e justificados</td>
+</tr>
+<tr>
+<td>Leitura de erro</td>
+<td>Nos três erros, você diz o tipo, a causa e a correção</td>
+</tr>
+<tr>
+<td>Programa</td>
+<td>Converte as entradas com <code>float()</code> e mostra o total com <code>:.2f</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-lp5-1"><strong>Questão SAEP LP5.1 — Média.</strong> Um programa pergunta quantos computadores serão formatados e calcula quantos pendrives de instalação seriam necessários, dois por computador:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">qtd</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Quantos computadores? "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">qtd</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+<p>O usuário digita <code>3</code> e a tela mostra <code>33</code>. Isso acontece porque:</p>
+<ul class="alternativas">
+<li><strong>A)</strong> o Python multiplica errado quando o número tem um só dígito.</li>
+<li><strong>B)</strong> o <code>input</code> devolve texto, e texto multiplicado por 2 é repetido duas vezes.</li>
+<li><strong>C)</strong> o sinal de multiplicação em Python é <code>x</code>, e não <code>*</code>.</li>
+<li><strong>D)</strong> faltaram aspas em <code>qtd</code>, e por isso o Python juntou os números.</li>
+</ul>
+<p class="questao" id="questao-saep-lp5-2"><strong>Questão SAEP LP5.2 — Média.</strong> Ao rodar um programa de orçamento, aparece este erro na linha <code>total = horas + extra</code>:</p>
+<div class="code plain"><pre tabindex="0">TypeError: unsupported operand type(s) for +: 'int' and 'str'
+</pre></div>
+<p>Antes dessa linha, o código tem <code>horas = int(input("Horas: "))</code> e <code>extra = input("Horas extras: ")</code>. Qual correção faz o programa somar as horas corretamente?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Converter <code>horas</code> com <code>str()</code>, para as duas variáveis ficarem do mesmo tipo.</li>
+<li><strong>B)</strong> Colocar <code>total</code> entre aspas.</li>
+<li><strong>C)</strong> Trocar o <code>+</code> por uma vírgula.</li>
+<li><strong>D)</strong> Converter <code>extra</code> com <code>int()</code>, como foi feito com <code>horas</code>.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Manzano e Oliveira, <em>Algoritmos</em> (Érica).</strong> Capítulo 3: tipos de dados, variáveis, entrada, processamento e saída. Faça três exercícios de fim de capítulo, primeiro em pseudocódigo e depois em Python.</li>
+<li><strong>Documentação oficial do Python</strong>, <a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>, <em>Tutorial</em>, seções 7.1 (<em>Fancier Output Formatting</em>, sobre f-strings) e 8 (<em>Errors and Exceptions</em>, sobre mensagens de erro).</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> o seu programa já sabe quantas pessoas estão paradas. Mas como ele decide, sozinho, se 25 pessoas é “a sala inteira”? No capítulo <a href="lp6.html">LP6</a> você escreve perguntas que o Python responde com <code>True</code> ou <code>False</code>, e descobre como o computador guarda esses valores por dentro, em zeros e uns.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Tipos e conversão</span></div>
+<p>O SAEP gosta do erro de tipo: o <code>input()</code> devolve texto, e por isso 3 computadores vezes 2 pendrives viram “33” na tela. Uma questão mostra o programa que repete o número, ou a mensagem de erro de um orçamento, e você escolhe a conversão que resolve. Na Preparação para o SAEP, no fim do livro, este assunto aparece junto com o tipo certo de cada coluna numa tabela do banco, como na Parte III.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="lp4.html"><span>Anterior</span><b>LP4</b> Do problema ao algoritmo</a><a class="prox" href="lp6.html"><span>Próximo</span><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O modo interativo</a></li><li class="n3"><a href="#passo-2">2. Variáveis</a></li><li class="n3"><a href="#passo-3">3. Os quatro tipos básicos</a></li><li class="n3"><a href="#passo-4">4. Entrada com input()</a></li><li class="n3"><a href="#passo-5">5. Saída com f-string</a></li><li class="n3"><a href="#passo-6">6. Indentação</a></li><li class="n3"><a href="#passo-7">7. Como ler uma mensagem de erro</a></li><li class="n3"><a href="#passo-8">8. O programa do chamado</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html" aria-current="page"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

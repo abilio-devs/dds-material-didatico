@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD2 Modelo conceitual: entidades, atributos e relacionamentos | Introdutório</title>
+<meta name="description" content="BD2, Modelo conceitual: entidades, atributos e relacionamentos. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">BD2</p>
+<h1>Modelo conceitual: entidades, atributos e relacionamentos</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Semanas</dt><dd>26 a 27</dd></div><div><dt>Habilidades</dt><dd>H87, H88</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A planilha que mistura tudo</a></li><li class="n3"><a href="#passo-2">2. Entidades: o teste das várias ocorrências</a></li><li class="n3"><a href="#passo-3">3. Atributos e seus tipos</a></li><li class="n3"><a href="#passo-4">4. Identificadores</a></li><li class="n3"><a href="#passo-5">5. Relacionamentos e cardinalidade</a></li><li class="n3"><a href="#passo-6">6. O modelo em JSON, conferido por um programa</a></li><li class="n3"><a href="#passo-7">7. Desenhar no draw.io e exportar o PNG</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capBD02">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O <strong>diagrama entidade-relacionamento</strong> (diagrama ER) do help desk: usuário, técnico, chamado, categoria, equipamento do laboratório e o histórico de cada chamado, com os atributos, os identificadores e a cardinalidade de cada ligação. Você desenha no <strong><a href="https://draw.io" rel="noopener">draw.io</a></strong>, exporta como PNG e guarda no repositório <code>helpdesk-bd</code>. Junto vai o <code>modelo.json</code>, o mesmo modelo escrito como dicionário, que o programa <code>conferir_modelo.py</code> confere e lê em voz alta.</p></div><div class="arquivos"><p><a class="botao" href="codigo/bd2.zip" download>Baixar os arquivos do BD2</a></p><details><summary>Ver a lista (5 arquivos)</summary><ul><li><a href="codigo/bd2/chamados_planilha.csv">chamados_planilha.csv</a></li><li><a href="codigo/bd2/conferir_modelo.py">conferir_modelo.py</a></li><li><a href="codigo/bd2/modelo_inicio.json">modelo_inicio.json</a></li><li><a href="codigo/bd2/repeticoes.py">repeticoes.py</a></li><li><a href="codigo/bd2/ruff.toml">ruff.toml</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No capítulo <a href="bd1.html">BD1</a>, a tabela <code>chamado</code> tinha cinco colunas, e nenhuma dizia quem pediu nem quem atendeu. Se você só acrescentasse <code>solicitante</code> e <code>email</code>, a planilha do Bruno voltava inteira, com a Marta Reis digitada três vezes. Pegue as três coisas que você anotou no gancho do <a href="bd1.html">BD1</a>: elas são o começo do modelo.</p>
+<p>Você já fez isso sem dar nome. No <code>como_documento.py</code> do <a href="bd1.html">BD1</a>, o chamado nº 7 carregava um dicionário <code>solicitante</code> e uma lista de <code>comentarios</code>, como no <a href="lp10.html">LP10</a>. Agora, cada dicionário que “mora dentro” do chamado vira uma coisa com nome próprio no desenho, e cada lista vira uma ligação. Primeiro se desenha; tabela, só no <a href="bd4.html">BD4</a>.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copie para a pasta <code>helpdesk-bd</code> os arquivos do capítulo, que estão na pasta do capítulo no repositório do livro: <code>chamados_planilha.csv</code> (os chamados do <a href="bd1.html">BD1</a>, já corrigidos, com mais colunas), <code>repeticoes.py</code>, <code>conferir_modelo.py</code> e <code>modelo_inicio.json</code>. Crie a pasta <code>docs</code>, onde fica o diagrama.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> A planilha que mistura tudo</h3><p> A coordenação juntou num arquivo só tudo o que sabe de cada chamado: o que o <a href="bd1.html">BD1</a> já tinha e mais quem pediu (<code>solicitante</code>, <code>email</code>, <code>setor</code>), quem atendeu (<code>tecnico</code>), a <code>categoria</code> e o número de <code>patrimonio</code> do equipamento. Rode <code>python repeticoes.py solicitante</code>:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">24 linhas, 6 valores diferentes em solicitante
+  Caio Nunes: 6 linha(s)
+  Denise Lopes: 6 linha(s)
+  Jonas Pires: 4 linha(s)
+  Rui Gomes: 4 linha(s)
+  Marta Reis: 3 linha(s)
+  Lia Prado: 1 linha(s)
+Sempre iguais quando solicitante se repete: email, setor
+Célula com mais de um valor: chamado 4, patrimonio = PAT-0101; PAT-0102; PAT-0103
+Célula com mais de um valor: chamado 12, patrimonio = PAT-0311; PAT-0312; PAT-0313; PAT-0314
+</pre></div>
+<p>São 24 chamados, mas só 6 pessoas. O e-mail e o setor do Caio estão copiados seis vezes e <strong>andam juntos</strong> com o nome: sinal de que “quem pede” é uma coisa separada do chamado, com dados próprios. E as duas últimas linhas mostram vários equipamentos numa célula só, separados por <code>;</code>. Guarde as duas pistas.</p>
+<p>Agora rode com <code>tecnico</code>, <code>categoria</code>, <code>patrimonio</code> e <code>prioridade</code>. Com <code>patrimonio</code>, aparecem <code>sala</code> e <code>setor</code>: a sala faz sentido (o computador PAT-0212 fica sempre na 204), mas o setor é coincidência, porque setor é de quem pede, não do computador. O programa acha <strong>candidatos</strong>; quem decide é você. Com <code>prioridade</code>, aparece <code>prazo</code>: guarde para o <a href="bd3.html">BD3</a>.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">modelo conceitual</span></div>
+<p>Modelar é decidir <strong>o que</strong> o sistema guarda e <strong>como as partes se ligam</strong>, antes de pensar em tabela ou em SQL, como a planta vem antes da obra. São três níveis: o <strong>conceitual</strong> fala do negócio (este capítulo), o <strong>lógico</strong> fala de tabelas e chaves (<a href="bd3.html">BD3</a>) e o <strong>físico</strong> fala do SGBD escolhido, com tipos e comandos (<a href="bd4.html">BD4</a>). O conceitual é desenhado no <strong>diagrama entidade-relacionamento</strong>, proposto por Peter Chen em 1976. Modelar é classificar antes de desenhar: as <strong>coisas</strong> são entidades, as <strong>características</strong> são atributos e as <strong>ligações</strong> são relacionamentos.</p>
+</div>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Entidades: o teste das várias ocorrências</h3><p> Uma <strong>entidade</strong> é uma coisa do mundo real sobre a qual o sistema guarda dados e que tem <strong>várias ocorrências</strong>, todas com os mesmos campos. Chamado é entidade: existem centenas, e todos têm número, descrição e prioridade. Cada chamado concreto, como o nº 12, é uma <strong>ocorrência</strong>. No diagrama, entidade é um <strong>retângulo</strong>. Teste cada palavra da planilha antes de desenhar:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Palavra</th>
+<th scope="col">É entidade?</th>
+<th scope="col">Por quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>chamado</td>
+<td>Sim</td>
+<td>Muitas ocorrências, todas com os mesmos campos</td>
+</tr>
+<tr>
+<td>nome do usuário</td>
+<td>Não, é <strong>atributo</strong></td>
+<td>É uma característica do usuário</td>
+</tr>
+<tr>
+<td>abrir chamado</td>
+<td>Não, é <strong>relacionamento</strong></td>
+<td>É uma ação que liga duas coisas</td>
+</tr>
+<tr>
+<td>Marta Reis</td>
+<td>Não, é <strong>ocorrência</strong></td>
+<td>É um usuário, um dado, não o tipo de coisa</td>
+</tr>
+<tr>
+<td>categoria</td>
+<td>Sim</td>
+<td>“rede”, “impressora”, “computador”…, cada uma com nome, e a lista cresce</td>
+</tr>
+</tbody>
+</table></div>
+<p>Faça a lista no caderno, a partir das colunas da planilha e das duas pistas do Passo 1. Devem sair cinco entidades: <code>usuario</code>, <code>tecnico</code>, <code>chamado</code>, <code>categoria</code> e <code>equipamento</code>. E a <code>sala</code>? Ela poderia ser entidade (tem prédio, andar, responsável), mas hoje só precisamos do nome: fica como atributo. Na Lista de prática você a promove a entidade.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Atributos e seus tipos</h3><p> <strong>Atributo</strong> é uma característica da entidade, desenhado como <strong>elipse</strong> ligada ao retângulo. Pense no dicionário do <a href="lp10.html">LP10</a>: as chaves do dicionário de um chamado (<code>"numero"</code>, <code>"descricao"</code>, <code>"sala"</code>…) são os atributos; os valores de um chamado são uma ocorrência. Três tipos aparecem no help desk:</p>
+<ul>
+<li><strong>Simples:</strong> não se divide. <code>prioridade</code>, <code>descricao</code>.</li>
+<li><strong>Composto:</strong> abre em partes que fazem sentido sozinhas. Um endereço guardado como <code>"Rua Sete, 120 — Vitória"</code> não deixa contar chamados por cidade; separado em <code>rua</code> e <code>cidade</code>, deixa. Separe quando o negócio precisar consultar a parte.</li>
+<li><strong>Multivalorado:</strong> vários valores do mesmo atributo para a mesma ocorrência. O usuário pode ter dois telefones, os dois válidos. Desenho: <strong>elipse dupla</strong>.</li>
+</ul>
+<p>E aquela célula <code>PAT-0311; PAT-0312; PAT-0313; PAT-0314</code>? Não é atributo multivalorado do chamado, porque cada equipamento tem dados próprios (tipo, sala) e aparece em outros chamados. Equipamento é entidade, e “o chamado envolve equipamentos” é uma ligação (Passo 5).</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">um valor por campo, nomes sem acento</span></div>
+<p>Um valor por campo, sempre. E os nomes seguem o padrão do projeto, o mesmo do Python: minúsculas, sem acento e com <code>_</code> no lugar do espaço, como <code>data_abertura</code>. O nome vira coluna no <a href="bd4.html">BD4</a>, e acento em nome de coluna dá problema em muito programa.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Identificadores</h3><p> Duas técnicas se chamam Ana Souza. Como o sistema não confunde as duas? O <strong>identificador</strong> é o atributo, ou o conjunto de atributos, cujo valor nunca se repete entre as ocorrências. No diagrama, o nome dele vem <strong>sublinhado</strong>. Para escolher, aplique três testes:</p>
+<ol>
+<li><strong>É único?</strong> O nome falha aqui: duas Ana Souza.</li>
+<li><strong>Sempre existe?</strong> O e-mail falha: tem gente cadastrada sem e-mail.</li>
+<li><strong>Nunca muda?</strong> O telefone falha: a pessoa troca de chip, e os chamados dela ficam sem dono.</li>
+</ol>
+<p>O identificador quase sempre é um <strong>código</strong>, não uma descrição: a <code>matricula</code> do técnico, o <code>numero</code> do chamado. E se o mundo real já tem um código, use: o equipamento já vem com o número de <strong>patrimônio</strong> na etiqueta, então não invente um <code>id_equipamento</code>. Para usuário e categoria, que não têm código, crie um: <code>id_usuario</code>, <code>id_categoria</code>.</p>
+<p>Às vezes um atributo só não basta. Se a escola tem dois prédios, “sala 12” existe no A e no B. O identificador passa a ser <code>predio + sala</code>, <strong>um identificador composto</strong>: um só, com duas partes, e não dois identificadores.</p>
+<p>E existe a entidade que não se identifica sozinha. O histórico do chamado é feito de <strong>andamentos</strong>: “1 — aberto pela Denise”, “2 — Ana trocou a fonte do PAT-0311”, “3 — aguardando peça”. O andamento 1 existe em todo chamado; ele só é único <strong>dentro</strong> do chamado dele. É uma <strong>entidade fraca</strong>: não existe sem a forte e só se identifica junto com ela. Desenho: retângulo com <strong>contorno duplo</strong>, ligado ao chamado por um losango também duplo. O identificador dela, <code>sequencia</code>, é parcial.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Relacionamentos e cardinalidade</h3><p> <strong>Relacionamento</strong> é o verbo entre duas entidades, desenhado como <strong>losango</strong>. Se a frase “sujeito, verbo, objeto” faz sentido no negócio, ele existe: “usuário <strong>abre</strong> chamado”, “técnico <strong>atende</strong> chamado”, “categoria <strong>classifica</strong> chamado”, “chamado <strong>envolve</strong> equipamento”, “chamado <strong>registra</strong> andamento”. Só se liga o que acontece: “usuário conserta equipamento” não é o nosso negócio.</p>
+<p>A <strong>cardinalidade</strong> diz quantas ocorrências de um lado se ligam a quantas do outro, e é escrita perto de cada ponta da linha. Para descobrir, siga três passos, sem pular nenhum:</p>
+<ol>
+<li><strong>Fixe um:</strong> “pego <strong>um</strong> usuário…”</li>
+<li><strong>Conte o outro:</strong> “…quantos chamados ele abre?” Vários: <strong>N</strong>.</li>
+<li><strong>Inverta e repita:</strong> “e <strong>um</strong> chamado, é aberto por quantos usuários?” Um só: <strong>1</strong>.</li>
+</ol>
+<p>Resultado: usuário <strong>1:N</strong> chamado. Confira nos dados do Passo 1: Caio Nunes aparece em seis chamados (o lado 1 repete), e nenhum chamado tem dois solicitantes (o lado N não repete). O erro campeão é fazer só a terceira pergunta, “cada chamado tem um usuário”, e marcar 1:1. Duas perguntas, dois números, sempre.</p>
+<p>Agora faça com equipamento. Um chamado envolve quantos equipamentos? O nº 12 envolve quatro. Um equipamento aparece em quantos chamados? Rode <code>python repeticoes.py patrimonio</code>: o PAT-0212 está em três. Vários dos dois lados: <strong>N:N</strong>. É a ligação que a planilha não conseguia guardar, e por isso alguém enfiou quatro números numa célula. Com o técnico, a planilha esconde o mesmo caso: na coluna <code>tecnico</code> só cabe um nome, mas o chamado nº 12 teve três técnicos, e cada técnico atende vários chamados. Técnico <strong>N:N</strong> chamado. Existe também o <strong>1:1</strong>, o mais raro: se cada técnico tem um armário e cada armário é de um técnico, técnico <strong>1:1</strong> armário.</p>
+<p>Falta um detalhe. O técnico quer anotar o que fez <strong>em cada equipamento</strong> do chamado: “PAT-0311: fonte trocada”, “PAT-0313: limpeza”. Essa <code>observacao</code> não é do chamado (ele tem quatro equipamentos) nem do equipamento (ele passa por vários chamados). Ela é do <strong>par</strong> chamado e equipamento, então é atributo <strong>do relacionamento</strong>: a elipse fica ligada ao losango <code>envolve</code>. Do mesmo jeito, a <code>data_atendimento</code> (quando cada técnico entrou no chamado) é do par e fica presa ao losango <code>atende</code>.</p>
+<figure id="figura-bd2-1"><a aria-label="Ampliar a figura BD2.1" class="ampliar" href="figuras/figBD21.webp"><img alt="À esquerda, o quadro “Notação do diagrama (Chen)”, com o desenho e o nome de cada peça: retângulo (entidade), retângulo de contorno duplo (entidade fraca), elipse (atributo), elipse com texto sublinhado (identificador), elipse dupla (multivalorado), losango (relacionamento), losango duplo (relacionamento da entidade fraca) e uma linha com 1 e N nas pontas (cardinalidade). À direita, o exemplo USUARIO, losango ABRE e CHAMADO, com 1 perto do usuário e N perto do chamado, cada entidade com suas elipses. Abaixo, três cartões: “Fixe um”, “Conte o outro”, “Inverta e repita”. Embaixo, uma tabela com os chamados 1, 3, 6 e 18 do Caio Nunes e o 2 da Denise Lopes, com a nota “o lado 1 repete, o lado N não”.. A notação usada no livro e nos slides, e o 1:N de usuário e chamado descoberto com as duas perguntas e conferido nos dados." height="830" loading="lazy" src="figuras/figBD21.webp" width="1600"/></a><figcaption><b>Figura BD2.1</b> A notação usada no livro e nos slides, e o 1:N de usuário e chamado descoberto com as duas perguntas e conferido nos dados.</figcaption></figure>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O modelo em JSON, conferido por um programa</h3><p> Antes de desenhar, escreva o modelo como dados. Abra o <code>modelo_inicio.json</code>: ele já tem duas entidades e uma ligação, num formato que você conhece do <a href="lp10.html">LP10</a>, dicionários e listas:</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span>
+<span class="w">  </span><span class="nt">"entidades"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"usuario"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"identificador"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"id_usuario"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"atributos"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"id_usuario"</span><span class="p">,</span><span class="w"> </span><span class="s2">"nome"</span><span class="p">,</span><span class="w"> </span><span class="s2">"email"</span><span class="p">,</span><span class="w"> </span><span class="s2">"setor"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"chamado"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"identificador"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"numero"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"atributos"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"numero"</span><span class="p">,</span><span class="w"> </span><span class="s2">"descricao"</span><span class="p">,</span><span class="w"> </span><span class="s2">"sala"</span><span class="p">,</span><span class="w"> </span><span class="s2">"prioridade"</span><span class="p">,</span><span class="w"> </span><span class="s2">"prazo"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"relacionamentos"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"nome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"abre"</span><span class="p">,</span><span class="w"> </span><span class="nt">"liga"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"usuario"</span><span class="p">,</span><span class="w"> </span><span class="s2">"chamado"</span><span class="p">],</span><span class="w"> </span><span class="nt">"cardinalidade"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"N"</span><span class="p">]}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+<p>A cardinalidade vai na mesma ordem do <code>liga</code>: o <code>"1"</code> é do usuário, o <code>"N"</code> é do chamado. Rode <code>python conferir_modelo.py modelo_inicio.json</code>:</p>
+<div class="code plain"><pre tabindex="0">OK: todos os nomes em minúsculas, sem acento e sem espaço
+OK: usuario tem identificador: id_usuario
+OK: chamado tem identificador: numero
+OK: abre liga usuario e chamado (1:N)
+Resumo: 2 entidades, 1 relacionamentos (1:1: 0, 1:N: 1, N:N: 0), 0 entidade(s) fraca(s)
+Leia em voz alta:
+  abre: cada usuario -&gt; vários chamado; cada chamado -&gt; um só usuario
+</pre></div>
+<p>Leia a última linha em voz alta: se a frase soar errada para o negócio, o modelo está errado, não a frase. Agora erre de propósito: ponha <code>"id_usuario"</code> na lista de atributos do chamado e rode de novo. Aparece uma linha <code>FALTA</code>, dizendo que, no conceitual, a ligação é um losango, não um atributo. Quem cuida dessa coluna é o modelo lógico, no <a href="bd3.html">BD3</a>. Desfaça o erro.</p>
+<p>Salve uma cópia como <code>modelo.json</code> e complete com <code>tecnico</code>, <code>categoria</code>, <code>equipamento</code> e <code>andamento</code>, os relacionamentos dos Passos 4 e 5, a <code>observacao</code> no <code>envolve</code> e a <code>data_atendimento</code> no <code>atende</code> (um relacionamento pode ter <code>"atributos": [...]</code>, como as entidades). Para o telefone, use <code>"multivalorados": ["telefone"]</code>; para a entidade fraca, <code>"fraca_de": "chamado"</code>. Os exercícios 5 a 7 da Lista fazem isso por partes.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Desenhar no draw.io e exportar o PNG</h3><p> O <a href="https://draw.io" rel="noopener">draw.io</a> (também chamado <a href="https://diagrams.net" rel="noopener">diagrams.net</a>) é gratuito, roda no navegador e não pede conta. Ele já traz as formas da notação de Chen, a mesma dos slides da professora.</p>
+<ol>
+<li>Abra <strong><a href="https://app.diagrams.net" rel="noopener">app.diagrams.net</a></strong>. Quando ele perguntar onde salvar, escolha <strong>Dispositivo</strong> (<em>Device</em>). Não escolha “Navegador”: o computador do laboratório é compartilhado, e o desenho fica preso naquele navegador.</li>
+<li>No painel da esquerda, clique em <strong>+ Mais formas</strong> e marque a biblioteca <strong>Entity Relation</strong> (no menu em português ela pode aparecer traduzida). Use <em>Entity</em>, <em>Weak Entity</em>, <em>Attribute</em>, <em>Key Attribute</em> (já vem sublinhado), <em>Multivalue Attribute</em>, <em>Relationship</em> e <em>Identifying Relationship</em>.</li>
+<li>Arraste as formas, dê duplo clique para escrever o nome e ligue as formas puxando a seta azul que aparece na borda. Para a cardinalidade, dê duplo clique na linha, escreva <code>1</code> ou <code>N</code> e arraste o texto para perto da ponta certa.</li>
+<li>Salve como <code>docs/modelo_conceitual.drawio</code>. Depois, <strong>Arquivo → Exportar como → PNG</strong>, marque <strong>Incluir uma cópia do meu diagrama</strong> e salve como <code>docs/modelo_conceitual.png</code>. Com essa opção, o próprio PNG abre de novo no <a href="https://draw.io" rel="noopener">draw.io</a> para editar.</li>
+</ol>
+<figure id="figura-bd2-2"><a aria-label="Ampliar a figura BD2.2" class="ampliar" href="figuras/figBD22.webp"><img alt="Diagrama ER do help desk na notação de Chen, com o título “Help desk do laboratório · modelo conceitual”. No centro, CHAMADO, com as elipses numero (sublinhado), descricao, sala, prioridade, prazo, status e data_abertura. À esquerda, USUARIO (id_usuario sublinhado, nome, email, setor e a elipse dupla telefone), ligado pelo losango ABRE, 1 no usuário e N no chamado. À direita, TECNICO (matricula sublinhado, nome, email), pelo losango laranja ATENDE, N nas duas pontas, com a elipse data_atendimento presa ao losango. Embaixo à esquerda, CATEGORIA (id_categoria, nome), pelo losango CLASSIFICA, 1 e N. Embaixo à direita, EQUIPAMENTO (patrimonio sublinhado, tipo, sala), pelo losango laranja ENVOLVE, N nas duas pontas, com a elipse observacao presa ao losango. Embaixo no centro, ANDAMENTO, de contorno duplo (sequencia com sublinhado tracejado, data_hora, texto), pelo losango duplo REGISTRA, 1 no chamado e N no andamento. Num canto, a legenda.. O modelo conceitual do help desk: seis entidades, cinco relacionamentos, dois deles N:N com atributo próprio, e uma entidade fraca." height="1030" loading="lazy" src="figuras/figBD22.webp" width="1600"/></a><figcaption><b>Figura BD2.2</b> O modelo conceitual do help desk: seis entidades, cinco relacionamentos, dois deles N:N com atributo próprio, e uma entidade fraca.</figcaption></figure>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o diagrama se explica sozinho</span></div>
+<p>Ponha no diagrama um título (“Help desk do laboratório — modelo conceitual”), a data e uma legenda pequena (sublinhado = identificador, contorno duplo = entidade fraca). No README, cole o link do PNG e as frases que o <code>conferir_modelo.py</code> leu em voz alta: elas são a descrição do modelo para quem não lê diagrama.</p>
+</div>
+<p>Confira o desenho contra o <code>modelo.json</code>: as mesmas entidades, os mesmos losangos e os mesmos números. Faça commit com a mensagem “Modelo conceitual do help desk” e push.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>telefone</code> ou <code>endereco</code> virou retângulo</td>
+<td>Característica tratada como coisa</td>
+<td>Faça o teste das várias ocorrências: é dado <strong>de</strong> alguém? É atributo</td>
+</tr>
+<tr>
+<td>Usuário 1:1 chamado</td>
+<td>Só uma das duas perguntas foi feita</td>
+<td>Fixe um, conte o outro, <strong>inverta e repita</strong></td>
+</tr>
+<tr>
+<td><code>matricula_tecnico</code> dentro do chamado</td>
+<td>Chave estrangeira é do modelo lógico (<a href="bd3.html">BD3</a>), e o chamado tem vários técnicos</td>
+<td>No conceitual, a ligação é o losango <code>atende</code></td>
+</tr>
+<tr>
+<td><code>"PAT-0311; PAT-0312"</code> num atributo</td>
+<td>Dois valores num campo</td>
+<td>Equipamento vira entidade, ligada por um N:N</td>
+</tr>
+<tr>
+<td><code>nome</code> como identificador</td>
+<td>Atributo descritivo repete</td>
+<td>Use um código: matrícula, número, patrimônio</td>
+</tr>
+<tr>
+<td><code>observacao</code> dentro do equipamento</td>
+<td>Dado do par jogado numa das pontas</td>
+<td>Atributo do relacionamento, preso ao losango</td>
+</tr>
+<tr>
+<td>O desenho sumiu no dia seguinte</td>
+<td>Salvo em “Navegador” num PC compartilhado</td>
+<td>Salve em <strong>Dispositivo</strong> e faça commit do <code>.drawio</code> e do <code>.png</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “faça o modelo de dados de um help desk”. Quase sempre vem um diagrama com tabelas, colunas como <code>user_id</code> dentro de <code>ticket</code> e as pontas em “pé de galinha” (Mermaid <code>erDiagram</code>). Isso já é o <strong>modelo lógico</strong>, com chave estrangeira, e em inglês. Compare com o seu: a IA pôs o equipamento? Inventou um <code>id</code> onde já existia o patrimônio? Fez o N:N? Passe a resposta para o formato do <code>modelo.json</code> e rode o <code>conferir_modelo.py</code>: os <code>FALTA</code> mostram onde ela pulou o conceitual. E nunca cole chamados reais numa IA (LGPD).</p>
+<h2 id="no-celular">No celular</h2>
+<p>O <a href="https://draw.io" rel="noopener">draw.io</a> funciona no navegador do celular, com o dedo, e exporta PNG do mesmo jeito. O <code>conferir_modelo.py</code> roda no Pydroid 3: copie o programa e o seu JSON para a mesma pasta.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelo conceitual, lógico, físico</td>
+<td>Conceptual, logical, physical data model</td>
+</tr>
+<tr>
+<td>Diagrama entidade-relacionamento (DER)</td>
+<td>Entity-relationship diagram (ERD)</td>
+</tr>
+<tr>
+<td>Entidade, ocorrência</td>
+<td>Entity, instance</td>
+</tr>
+<tr>
+<td>Atributo simples, composto, multivalorado</td>
+<td>Simple, composite, multivalued attribute</td>
+</tr>
+<tr>
+<td>Identificador</td>
+<td>Identifier (key)</td>
+</tr>
+<tr>
+<td>Entidade fraca</td>
+<td>Weak entity</td>
+</tr>
+<tr>
+<td>Relacionamento</td>
+<td>Relationship</td>
+</tr>
+<tr>
+<td>Cardinalidade</td>
+<td>Cardinality</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) <strong>Avaliação do atendimento.</strong> Ao fechar o chamado, o usuário dá uma nota de 1 a 5 e um comentário, uma vez só. Modele de dois jeitos: como entidade <code>avaliacao</code> ligada ao chamado e como atributos do próprio chamado. Rode o <code>conferir_modelo.py</code> nos dois e escreva qual você escolhe, e por quê. <em>Confira:</em> no primeiro jeito, o resumo mostra <code>1:1: 1</code>. (b) <strong>Empréstimo de notebooks.</strong> O laboratório empresta notebooks a professores. O mesmo professor pega o mesmo notebook várias vezes, em datas diferentes, e cada empréstimo tem data de retirada e de devolução. Um N:N entre usuário e equipamento resolve? Teste com dois empréstimos do mesmo par e descubra o problema.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem. Cada exercício diz como conferir sozinho. Os modelos novos vão em arquivos <code>.json</code> próprios, conferidos com <code>python conferir_modelo.py arquivo.json</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li>Rode o <code>repeticoes.py</code> com <code>tecnico</code> e com <code>categoria</code>. <em>Confira:</em> 3 técnicos com 8 chamados cada; 6 categorias. Por que nenhuma coluna “anda junto” com o técnico? O que falta na planilha sobre ele?</li>
+<li>Classifique como entidade, atributo, relacionamento ou ocorrência: <code>equipamento</code>, <code>PAT-0212</code>, <code>patrimonio</code>, <code>envolve</code>, <code>email</code>, <code>técnico</code>, <code>Bruno Dias</code>, <code>atende</code>, <code>prioridade</code>, <code>categoria</code>. <em>Confira:</em> 3 entidades, 3 atributos, 2 relacionamentos e 2 ocorrências.</li>
+<li>Faça as duas perguntas e escreva a cardinalidade: técnico e chamado (o nº 12 teve três técnicos); categoria e chamado; turma e aluno (cada aluno é de uma turma só); professor e disciplina (um professor dá várias disciplinas, e a mesma disciplina tem vários professores). <em>Confira:</em> dois 1:N e dois N:N.</li>
+<li>Numa lista de usuários há <code>id_usuario</code>, <code>nome</code>, <code>email</code>, <code>telefone</code> e <code>data_cadastro</code>. Passe os três testes em cada coluna. <em>Confira:</em> só uma passa nos três. Diga em qual teste cada uma das outras falha.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li>No <code>modelo.json</code>, acrescente <code>tecnico</code> e o relacionamento <code>atende</code>, com a <code>data_atendimento</code>. <em>Confira:</em> só linhas <code>OK</code> e o resumo <code>3 entidades, 2 relacionamentos (1:1: 0, 1:N: 1, N:N: 1)</code>.</li>
+<li>Acrescente <code>categoria</code>, <code>equipamento</code> e os relacionamentos <code>classifica</code> e <code>envolve</code>, com <code>observacao</code>. <em>Confira:</em> <code>5 entidades, 4 relacionamentos (1:1: 0, 1:N: 2, N:N: 2)</code>, e a leitura do <code>envolve</code> diz “vários” nos dois sentidos.</li>
+<li>Acrescente o <code>telefone</code> multivalorado e o <code>andamento</code> fraco, com o <code>registra</code>. <em>Confira:</em> <code>6 entidades, 5 relacionamentos (1:1: 0, 1:N: 3, N:N: 2), 1 entidade(s) fraca(s)</code>, só <code>OK</code>. Escreva o <code>registra</code> ao contrário (<code>["andamento", "chamado"]</code>) e veja o <code>FALTA</code>.</li>
+<li>Desenhe o modelo no <a href="https://draw.io" rel="noopener">draw.io</a> e exporte o PNG. <em>Confira contando no desenho:</em> 6 retângulos (1 duplo), 5 losangos (1 duplo), 10 números de cardinalidade, 6 identificadores sublinhados (o do andamento, tracejado, com a forma <em>Weak Key Attribute</em>) e as elipses <code>observacao</code> e <code>data_atendimento</code> presas a losangos.</li>
+<li><strong>Academia.</strong> Cada aluno assina um plano, e o mesmo plano serve vários alunos. O aluno faz vários treinos; cada treino é de um aluno só. Um treino reúne vários exercícios, e o mesmo exercício aparece em muitos treinos. Para cada exercício dentro do treino, anote séries e repetições. Faça o <code>academia.json</code>. <em>Confira:</em> 4 entidades, 1 N:N, e <code>series</code> e <code>repeticoes</code> ficam no relacionamento.</li>
+<li><strong>Oficina.</strong> O cliente pode ter vários veículos; cada veículo é de um cliente. Cada veículo gera várias ordens de serviço. Uma ordem inclui vários serviços do catálogo e pode ser executada por mais de um mecânico. <em>Confira:</em> 5 entidades e 2 N:N. A placa identifica o veículo: você não inventou código?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="11">
+<li><strong>Escola de idiomas.</strong> Cada turma é de um idioma e tem um professor. O aluno se matricula em várias turmas, e a turma tem vários alunos. As aulas são numeradas dentro de cada turma: aula 1, aula 2… <em>Confira:</em> 5 entidades, 1 N:N e 1 entidade fraca.</li>
+<li><strong>Um técnico responsável.</strong> Entre os técnicos de cada chamado, a coordenação quer saber quem responde pelo prazo: exatamente um por chamado. Faça o <code>modelo_v2.json</code>, sem mexer no <code>atende</code>. <em>Confira:</em> <code>6 entidades, 6 relacionamentos (1:1: 0, 1:N: 4, N:N: 2)</code> e duas frases entre técnico e chamado na leitura. Um colega pôs um atributo <code>papel</code> (“responsável” ou “apoio”) no <code>atende</code>: o que esse jeito não garante?</li>
+<li><strong>A sala vira entidade.</strong> Os prédios A e B têm salas com o mesmo número. Crie a entidade <code>local</code>, com identificador composto <code>predio</code> + <code>sala</code>, e ligue chamado e equipamento a ela. <em>Confira:</em> o programa mostra <code>local tem identificador: predio + sala</code>, o resumo tem 7 entidades e 2 relacionamentos a mais que antes, e nenhum <code>FALTA</code>.</li>
+<li><strong>O mesmo caso como documento (em dupla, só conversa).</strong> No <a href="bd1.html">BD1</a> você viu o chamado como documento JSON. Escrevam no caderno como ficaria o chamado nº 12 como <strong>um documento só</strong>: o que vai dentro dele (andamentos? equipamentos? o usuário inteiro?) e o que fica como referência. <em>Confiram respondendo:</em> se a sala do PAT-0312 mudar, em quantos documentos é preciso corrigir? E se a Denise trocar de e-mail? No <a href="bd10.html">BD10</a> vocês modelam isso no MongoDB.</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>brModelo Web.</strong> Ferramenta brasileira de modelagem feita para o ensino, com a notação de Chen e conversão automática do conceitual para o lógico. A versão em <a href="https://app.brmodeloweb.com" rel="noopener">app.brmodeloweb.com</a> pede cadastro: combine antes com a professora. Redesenhe o help desk e veja as tabelas que ela gera: é a prévia do <a href="bd3.html">BD3</a>. Documentação: <a href="https://github.com/brmodeloweb" rel="noopener">github.com/brmodeloweb</a>.</li>
+<li><strong>Diagrama como texto.</strong> O GitHub desenha diagramas escritos em Mermaid dentro do README. Escreva o help desk como <code>erDiagram</code> e compare com o seu desenho: o Mermaid usa “pé de galinha”, a notação do modelo lógico. Documentação: <a href="https://mermaid.js.org" rel="noopener">mermaid.js.org</a>, seção <em>Entity Relationship Diagrams</em>.</li>
+<li><strong>Do JSON para o Mermaid.</strong> Escreva <code>para_mermaid.py</code>, que lê o <code>modelo.json</code> e imprime o <code>erDiagram</code>. Dica: <code>"1"</code> vira <code>||</code> e <code>"N"</code> vira <code>o{</code> (ou <code>}o</code>, do lado esquerdo).</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O <code>modelo.json</code> passa no <code>conferir_modelo.py</code> só com <code>OK</code>, com 6 entidades, os dois N:N e a entidade fraca</li>
+<li>O <code>docs/modelo_conceitual.png</code> tem título, legenda e cardinalidade nas duas pontas de cada ligação</li>
+<li>O <code>docs/modelo_conceitual.drawio</code> está no repositório</li>
+<li>Você explica, para cada ligação, as duas perguntas da cardinalidade</li>
+<li>O README tem o link do PNG e as frases lidas em voz alta</li>
+<li>O commit está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre entidade, atributo e ocorrência? Dê um exemplo de cada no help desk.</li>
+<li>Quais são os três testes de um identificador? Por que o e-mail falha num deles?</li>
+<li>Por que se fazem duas perguntas para descobrir uma cardinalidade?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="4">
+<li>Desenhe no papel: biblioteca da escola, com livro, exemplar (a biblioteca tem três exemplares do mesmo livro), aluno e empréstimo. Escreva a cardinalidade de cada ligação.</li>
+<li>Dê um exemplo de atributo composto e um de multivalorado que <strong>não</strong> estejam no capítulo.</li>
+<li>Por que a <code>observacao</code> do Passo 5 não pode ficar na entidade <code>chamado</code>?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Pesquise a notação “pé de galinha” (<em>crow's foot</em>) e desenhe nela o usuário 1:N chamado. O que ela mostra que a de Chen, do jeito que usamos, não mostra?</li>
+<li>Um colega quer pular o modelo e “criar as tabelas direto, que é mais rápido”. Responda em até cinco linhas, com um problema do Passo 1 que o modelo teria evitado.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Manutenção preventiva (no papel).</strong> Os técnicos fazem visitas de manutenção nos laboratórios. Cada visita é feita por um técnico, num laboratório, numa data. Cada laboratório tem vários equipamentos. Numa visita, o técnico verifica vários equipamentos e anota o estado de cada um (“ok”, “limpeza”, “trocar”). O mesmo equipamento é verificado em muitas visitas. (a) Liste as entidades, com atributos e o identificador sublinhado. (b) Desenhe o diagrama na notação do capítulo e, ao lado de cada ligação, escreva as duas perguntas e as respostas. (c) Onde fica o <code>estado</code>? Explique em uma frase.</p>
+<p><strong>Tarefa 2 — O modelo que passa no programa (no Pydroid 3 ou no computador).</strong> Escreva o <code>manutencao.json</code> da Tarefa 1 e rode o <code>conferir_modelo.py</code> até só aparecer <code>OK</code>. Envie o JSON e um print com o resumo e a leitura em voz alta. Se tiver tempo, desenhe no <a href="https://draw.io" rel="noopener">draw.io</a> e envie o PNG também.</p>
+<p><strong>Na correção, esteja pronto para:</strong> ler em voz alta cada ligação do seu modelo e explicar por que o <code>estado</code> não está no equipamento.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entidades e identificadores</td>
+<td>As entidades certas, sem atributo virando retângulo, cada uma com um identificador que passa nos três testes</td>
+</tr>
+<tr>
+<td>Cardinalidade</td>
+<td>Toda ligação tem número nas duas pontas, com as duas perguntas escritas</td>
+</tr>
+<tr>
+<td>Atributo do relacionamento</td>
+<td>O <code>estado</code> está no relacionamento, com a explicação certa</td>
+</tr>
+<tr>
+<td>Modelo conferido</td>
+<td>O <code>conferir_modelo.py</code> mostra só <code>OK</code>, e o resumo bate com o desenho do papel</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-bd2-1"><strong>Questão SAEP BD2.1 — Fácil.</strong> Ao levantar os requisitos do help desk da escola, a equipe anotou quatro termos: “nome do usuário”, “abrir chamado”, “usuário” e “Marta Reis”. No diagrama entidade-relacionamento, qual desses termos deve ser representado como <strong>entidade</strong> (retângulo)?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Nome do usuário.</li>
+<li><strong>B)</strong> Abrir chamado.</li>
+<li><strong>C)</strong> Usuário.</li>
+<li><strong>D)</strong> Marta Reis.</li>
+</ul>
+<p class="questao" id="questao-saep-bd2-2"><strong>Questão SAEP BD2.2 — Média.</strong> A escola vai controlar as oficinas de contraturno. Cada aluno pode se inscrever em várias oficinas, e cada oficina recebe vários alunos. A coordenação precisa guardar a frequência de cada aluno em cada oficina. Qual modelagem conceitual atende ao caso?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Aluno e oficina ligados por um relacionamento N:N, com a frequência como atributo do relacionamento.</li>
+<li><strong>B)</strong> Aluno e oficina ligados por um relacionamento 1:N, com a frequência como atributo da oficina.</li>
+<li><strong>C)</strong> Aluno e oficina ligados por um relacionamento N:N, com a frequência como atributo do aluno.</li>
+<li><strong>D)</strong> Só a entidade aluno, com as oficinas e as frequências como atributos multivalorados.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>SENAI, <em>Tecnólogo: Banco de Dados</em>.</strong> Capítulo de modelagem de dados: modelo entidade-relacionamento, cardinalidade e entidade fraca.</li>
+<li><strong><a href="https://draw.io" rel="noopener">draw.io</a></strong>, <a href="https://drawio.com/docs" rel="noopener">drawio.com/docs</a>, página <em>Entity relationship tables</em> e as formas da biblioteca <em>Entity Relation</em>.</li>
+<li><strong>brModelo Web</strong>, <a href="https://github.com/brmodeloweb" rel="noopener">github.com/brmodeloweb</a>: ferramenta brasileira de modelagem conceitual e lógica, feita para o ensino.</li>
+<li><strong>Peter Chen</strong>, “The Entity-Relationship Model: Toward a Unified View of Data”, <em>ACM Transactions on Database Systems</em>, 1976: o artigo que criou o diagrama.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> o seu diagrama tem seis entidades e cinco losangos. Quantas tabelas vão sair dele? Arrisque um número e anote. E pense no <code>envolve</code>: o chamado nº 12 tem quatro equipamentos, e uma coluna guarda um valor só. Onde vai morar “qual chamado envolveu qual equipamento”? No capítulo <a href="bd3.html">BD3</a> você transforma o desenho em tabelas, com chaves, e descobre por que algumas repetem o mesmo dado três vezes.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Entidade, atributo, relacionamento</span></div>
+<p>A capacidade é modelar um caso real: achar as entidades, os atributos e a cardinalidade de cada relacionamento. Uma questão típica pede para separar “usuário” de “nome do usuário”, ou para decidir onde guardar a frequência de um aluno em várias oficinas. Na Preparação para o SAEP, no fim do livro, há questões que juntam isso com a estação de Eletro, cujas leituras também viram uma entidade.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="bd1.html"><span>Anterior</span><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a><a class="prox" href="bd3.html"><span>Próximo</span><b>BD3</b> Modelo lógico e normalização</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A planilha que mistura tudo</a></li><li class="n3"><a href="#passo-2">2. Entidades: o teste das várias ocorrências</a></li><li class="n3"><a href="#passo-3">3. Atributos e seus tipos</a></li><li class="n3"><a href="#passo-4">4. Identificadores</a></li><li class="n3"><a href="#passo-5">5. Relacionamentos e cardinalidade</a></li><li class="n3"><a href="#passo-6">6. O modelo em JSON, conferido por um programa</a></li><li class="n3"><a href="#passo-7">7. Desenhar no draw.io e exportar o PNG</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html" aria-current="page"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

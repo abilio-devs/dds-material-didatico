@@ -1,0 +1,34 @@
+{
+  "tabelas": {
+    "item_pedido": {
+      "pk": ["num_pedido", "cod_produto"],
+      "colunas": ["num_pedido", "cod_produto", "nome_produto", "preco", "quantidade"],
+      "exemplo": [
+        {
+          "num_pedido": 500,
+          "cod_produto": "P1",
+          "nome_produto": "Mouse",
+          "preco": 49.9,
+          "quantidade": 2
+        },
+        {
+          "num_pedido": 500,
+          "cod_produto": "P2",
+          "nome_produto": "Teclado",
+          "preco": 129.0,
+          "quantidade": 1
+        },
+        {
+          "num_pedido": 501,
+          "cod_produto": "P1",
+          "nome_produto": "Mouse",
+          "preco": 49.9,
+          "quantidade": 5
+        }
+      ]
+    }
+  },
+  "dependencias": [
+    {"de": ["cod_produto"], "para": ["nome_produto", "preco"]}
+  ]
+}

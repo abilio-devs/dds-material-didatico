@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EL8 Temperatura e umidade | Introdutório</title>
+<meta name="description" content="EL8, Temperatura e umidade. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">EL8</p>
+<h1>Temperatura e umidade</h1>
+<dl><div><dt>Tempo</dt><dd>9 aulas</dd></div><div><dt>Semanas</dt><dd>23 a 26</dd></div><div><dt>Habilidades</dt><dd>H72</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Temperatura, umidade e as escalas</a></li><li class="n3"><a href="#passo-2">2. Os instrumentos e a faixa da sala</a></li><li class="n3"><a href="#passo-3">3. O DHT22 e o fio único</a></li><li class="n3"><a href="#passo-4">4. Ler no Monitor Serial</a></li><li class="n3"><a href="#passo-5">5. O sensor está certo? Comparar com a referência</a></li><li class="n3"><a href="#passo-6">6. Calibrar com offset e testar</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capEL08">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>A estação <strong>lê temperatura e umidade</strong> com um DHT22 no ESP32, no Cirkit Designer, e mostra as leituras no Monitor Serial em CSV. Depois você <strong>confere o sensor</strong>: compara com o termo-higrômetro do laboratório, monta a tabela de erros em Python, calcula a correção (<em>offset</em>) e põe a correção no código. No fim, a estação liga o ventilador do capítulo <a href="el4.html">EL4</a> quando a sala passa de 27 °C.</p></div><div class="arquivos"><p><a class="botao" href="codigo/el8.zip" download>Baixar os arquivos do EL8</a></p><details><summary>Ver a lista (6 arquivos)</summary><ul><li><a href="codigo/el8/calibracao.py">calibracao.py</a></li><li><a href="codigo/el8/comparacao.csv">comparacao.csv</a></li><li><a href="codigo/el8/conversoes.py">conversoes.py</a></li><li><a href="codigo/el8/estacao_calibrada/estacao_calibrada.ino">estacao_calibrada/estacao_calibrada.ino</a></li><li><a href="codigo/el8/estacao_dht/estacao_dht.ino">estacao_dht/estacao_dht.ino</a></li><li><a href="codigo/el8/test_calibracao.py">test_calibracao.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No capítulo <a href="el7.html">EL7</a> a tensão do sensor analógico entrou no ADC, virou um número de 0 a 4095 e, com uma conta, virou °C. O DHT22 faz esse trabalho <strong>dentro dele</strong> e manda o número pronto, em bits, por um fio só. Para você sobra a pergunta de todo técnico: <strong>esse número está certo?</strong></p>
+<p>Em Lógica, você está no projeto final (capítulo <a href="lp14.html">LP14</a>) e já tem o que precisa para tratar as leituras: listas (<a href="lp9.html">LP9</a>), CSV (<a href="lp10.html">LP10</a>), funções (<a href="lp11.html">LP11</a>) e pytest (<a href="lp12.html">LP12</a>).</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Temperatura, umidade e as escalas</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">temperatura e umidade relativa</span></div>
+<p><strong>Temperatura</strong> mede o quanto as partículas de um corpo estão agitadas. No Brasil usamos <strong>Celsius</strong> (°C: a água congela em 0 e ferve em 100). A ciência usa o <strong>kelvin</strong> (K), que começa no zero absoluto: K = °C + 273,15. Os Estados Unidos usam <strong>Fahrenheit</strong>: °F = °C × 9 ÷ 5 + 32, que aparece em datasheet e em aparelho importado. <strong>Umidade relativa</strong> (UR, em %) diz quanto vapor de água o ar tem, comparado com o máximo que ele aguentaria naquela temperatura. Com 100 %, o ar está saturado e a água condensa. Por isso ela muda quando a temperatura muda, mesmo sem entrar água na sala.</p>
+</div>
+<p>Crie <code>conversoes.py</code> com três funções, como no capítulo <a href="lp11.html">LP11</a>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">c_para_f</span><span class="p">(</span><span class="n">celsius</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Converte graus Celsius em graus Fahrenheit."""</span>
+    <span class="k">return</span> <span class="n">celsius</span> <span class="o">*</span> <span class="mi">9</span> <span class="o">/</span> <span class="mi">5</span> <span class="o">+</span> <span class="mi">32</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">c_para_k</span><span class="p">(</span><span class="n">celsius</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Converte graus Celsius em kelvin."""</span>
+    <span class="k">return</span> <span class="n">celsius</span> <span class="o">+</span> <span class="mf">273.15</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">27</span><span class="p">,</span> <span class="mi">100</span><span class="p">]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2"> °C = </span><span class="si">{</span><span class="n">c_para_f</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2"> °F = </span><span class="si">{</span><span class="n">c_para_k</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="si">:</span><span class="s2">6.2f</span><span class="si">}</span><span class="s2"> K"</span><span class="p">)</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">  0.0 °C =  32.0 °F = 273.15 K
+ 18.0 °C =  64.4 °F = 291.15 K
+ 27.0 °C =  80.6 °F = 300.15 K
+100.0 °C = 212.0 °F = 373.15 K
+</pre></div>
+<p>Escreva também <code>f_para_c(fahrenheit)</code>, a conta ao contrário. Guarde o 18 e o 27: eles voltam no Passo 2.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Os instrumentos e a faixa da sala</h3><p> Os instrumentos do técnico:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Instrumento</th>
+<th scope="col">Mede</th>
+<th scope="col">Onde aparece</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Termômetro digital (ou de álcool)</td>
+<td>Temperatura</td>
+<td>Bancada, ambiente</td>
+</tr>
+<tr>
+<td>Higrômetro</td>
+<td>Umidade relativa</td>
+<td>Almoxarifado, sala de papel</td>
+</tr>
+<tr>
+<td><strong>Termo-higrômetro digital</strong></td>
+<td>Temperatura e umidade</td>
+<td>Parede do laboratório e da sala de servidores</td>
+</tr>
+<tr>
+<td>Termopar (com multímetro ou leitor)</td>
+<td>Temperatura, até centenas de °C</td>
+<td>Forno, dissipador, motor</td>
+</tr>
+<tr>
+<td>Câmera térmica</td>
+<td>Temperatura da superfície, sem encostar</td>
+<td>Achar cabo, disjuntor ou servidor esquentando</td>
+</tr>
+</tbody>
+</table></div>
+<p>Por que o laboratório se preocupa? Calor encurta a vida de processadores, discos e baterias. Umidade alta condensa e oxida contatos; umidade baixa facilita a descarga eletrostática (ESD, capítulo <a href="el1.html">EL1</a>). A referência para salas de equipamentos é a <strong>ASHRAE</strong> (associação americana de climatização): de <strong>18 °C a 27 °C</strong>, com umidade relativa até cerca de <strong>60 %</strong>.</p>
+<p>Leia o termo-higrômetro do laboratório e anote hora, temperatura e umidade: é a sua primeira <strong>leitura de referência</strong>.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O DHT22 e o fio único</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">sensor digital de um fio</span></div>
+<p>O DHT22 (ou AM2302) tem dentro um sensor de umidade capacitivo, um termistor e um chip que mede e converte. Ele conversa com o ESP32 por <strong>um fio de dados</strong>: o ESP32 pede a leitura com um pulso, e o sensor responde com <strong>40 bits</strong>: 16 de umidade, 16 de temperatura e 8 de <strong>soma de conferência</strong> (<em>checksum</em>). Se a soma não bate, a leitura chegou estragada e é descartada. Como não passa pelo ADC, o DHT22 vai em qualquer pino digital.</p>
+</div>
+<figure id="figura-el8-1"><a aria-label="Ampliar a figura EL8.1" class="ampliar" href="figuras/figEL81.webp"><img alt="Dois painéis. À esquerda, o esquema de ligação: o ESP32 DevKitC com o pino 3V3 ligado ao VCC do DHT22, o GPIO 4 ligado ao DATA e o GND ligado ao GND; um resistor de pull-up de 10 kΩ entre DATA e 3,3 V, com a nota “no Cirkit, já vem dentro do sensor”. À direita, os 40 bits que o sensor manda, em três caixas: umidade, 00000010 01100010, que é 0x0262 = 610, ou seja, 61,0 %; temperatura, 00000000 11110101, 0x00F5 = 245, ou seja, 24,5 °C; soma de conferência, 01011001, 0x59, que é 0x02 + 0x62 + 0x00 + 0xF5 com só os 8 bits de baixo.. O DHT22 precisa de três fios. Por um deles, chegam 40 bits: a umidade e a temperatura multiplicadas por 10, e a soma que confere se nada se perdeu no caminho." height="754" loading="lazy" src="figuras/figEL81.webp" width="1800"/></a><figcaption><b>Figura EL8.1</b> O DHT22 precisa de três fios. Por um deles, chegam 40 bits: a umidade e a temperatura multiplicadas por 10, e a soma que confere se nada se perdeu no caminho.</figcaption></figure>
+<p>Confira a ficha do datasheet (Aosong, AM2302), como no capítulo <a href="el6.html">EL6</a>:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Característica</th>
+<th scope="col">DHT22</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alimentação</td>
+<td>3,3 V a 6 V (no ESP32, use 3,3 V)</td>
+</tr>
+<tr>
+<td>Faixa</td>
+<td>−40 °C a 80 °C; 0 % a 100 % UR</td>
+</tr>
+<tr>
+<td>Exatidão</td>
+<td>±0,5 °C; ±2 % UR (típica)</td>
+</tr>
+<tr>
+<td>Resolução</td>
+<td>0,1 °C; 0,1 % UR</td>
+</tr>
+<tr>
+<td>Intervalo mínimo entre leituras</td>
+<td>2 segundos</td>
+</tr>
+</tbody>
+</table></div>
+<p>No Cirkit, coloque um <strong>ESP32 DevKitC</strong> e um <strong>DHT22</strong> e ligue:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Componente</th>
+<th scope="col">Pino</th>
+<th scope="col">Liga em</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DHT22</td>
+<td>VCC (+)</td>
+<td>3V3 do ESP32</td>
+</tr>
+<tr>
+<td>DHT22</td>
+<td>DATA</td>
+<td>GPIO 4 do ESP32</td>
+</tr>
+<tr>
+<td>DHT22</td>
+<td>GND (−)</td>
+<td>GND do ESP32</td>
+</tr>
+</tbody>
+</table></div>
+<p>No sensor de verdade vai também um <strong>pull-up</strong> de 10 kΩ entre DATA e 3,3 V (como o do botão, no capítulo <a href="el5.html">EL5</a>). Muitos módulos já trazem, e o DHT22 do Cirkit também. O GPIO 23 continua com o ventilador do capítulo <a href="el4.html">EL4</a>.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Ler no Monitor Serial</h3><p> O código usa a biblioteca <strong>DHT sensor library</strong>, da Adafruit, que o Cirkit já traz. Ela faz o protocolo de 40 bits por você (arquivo completo em <code>codigo/estacao_dht/</code>):</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;DHT.h&gt;</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PINO_DHT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w">  </span><span class="c1">// fio de dados (DATA) do DHT22</span>
+<span class="n">DHT</span><span class="w"> </span><span class="nf">dht</span><span class="p">(</span><span class="n">PINO_DHT</span><span class="p">,</span><span class="w"> </span><span class="n">DHT22</span><span class="p">);</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<span class="w">  </span><span class="n">dht</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"temp_c,umid_pct"</span><span class="p">);</span><span class="w">  </span><span class="c1">// cabeçalho, como num CSV</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">2000</span><span class="p">);</span><span class="w">  </span><span class="c1">// o DHT22 só tem leitura nova a cada 2 segundos</span>
+
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">temp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dht</span><span class="p">.</span><span class="n">readTemperature</span><span class="p">();</span><span class="w">  </span><span class="c1">// em °C</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">umid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dht</span><span class="p">.</span><span class="n">readHumidity</span><span class="p">();</span><span class="w">     </span><span class="c1">// em % de umidade relativa</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isnan</span><span class="p">(</span><span class="n">temp</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">isnan</span><span class="p">(</span><span class="n">umid</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Falha na leitura do DHT22. Confira o fio de dados."</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="p">;</span><span class="w">  </span><span class="c1">// volta para o começo do loop()</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">temp</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">  </span><span class="c1">// 1 casa decimal, a resolução do sensor</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">","</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">umid</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<p>Rode a simulação. Clique no DHT22: aparecem os controles de temperatura e umidade. Ponha os valores que você leu no termo-higrômetro:</p>
+<div class="code plain"><pre tabindex="0">temp_c,umid_pct
+24.5,61.0
+24.5,61.0
+</pre></div>
+<p>Arraste a temperatura até 30 °C e veja a linha mudar. Depois <strong>quebre de propósito</strong>: tire o fio do DATA e veja a mensagem de falha. Recoloque o fio.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">confira antes de usar</span></div>
+<p>Quando a leitura falha, a biblioteca devolve <code>NaN</code> (<em>not a number</em>, “não é um número”). Um <code>NaN</code> no CSV estraga a média depois, e um <code>if (temp &gt; 27)</code> com <code>NaN</code> dá falso sem avisar ninguém. Por isso o <code>isnan()</code> vem <strong>antes</strong> de qualquer conta. É a mesma ideia de conferir a fila vazia antes do <code>popleft()</code>, no capítulo <a href="lp13.html">LP13</a>.</p>
+</div>
+
+<blockquote>
+<p><strong>Plano B.</strong> Sem DHT22 no seu Cirkit? Use o <strong>DHT11</strong>: mesmas ligações, trocando <code>DHT22</code> por <code>DHT11</code> no código. Ele lê só inteiros, de 0 °C a 50 °C e de 20 % a 80 % UR. Se nada funcionar, siga do Passo 5 com o arquivo de exemplo.</p>
+</blockquote>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O sensor está certo? Comparar com a referência</h3><p> O DHT22 do Cirkit responde <strong>exatamente</strong> o valor que você põe no controle: simulador não tem erro. O de verdade tem. Na bancada da professora há um DHT22 real ao lado do termo-higrômetro do laboratório. A turma anota as duas leituras a cada meia hora, durante uma manhã. O arquivo <code>codigo/comparacao.csv</code> tem um exemplo dessa tabela, com as colunas <code>hora,dht_temp,ref_temp,dht_umid,ref_umid</code> (dados de exemplo; troque pelos da sua turma).</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">exatidão, precisão e resolução</span></div>
+<p>São três palavras diferentes, que muita gente mistura. <strong>Exatidão</strong> (<em>accuracy</em>) é o quanto a leitura chega perto do valor de verdade, que é o do instrumento de referência. <strong>Precisão</strong> (<em>precision</em>) é o quanto as leituras repetidas concordam entre si, certas ou erradas. <strong>Resolução</strong> é o menor passo que o instrumento mostra: 0,1 °C no DHT22. Um sensor pode ser muito preciso e pouco exato: ele erra sempre igual. Esse é o melhor erro que existe, porque dá para corrigir. O <strong>erro</strong> de cada leitura é: medida − referência.</p>
+</div>
+<figure id="figura-el8-2"><a aria-label="Ampliar a figura EL8.2" class="ampliar" href="figuras/figEL82.webp"><img alt="Três réguas de temperatura, de 23 °C a 27 °C, cada uma com uma linha verde vertical na referência de 25,0 °C e cinco pontos de leituras. Sensor A, exato e preciso: os cinco pontos juntos em cima da linha verde. Sensor B, preciso mas não exato: os cinco pontos juntos, mas todos perto de 25,8 °C, com uma seta indicando erro de +0,8 °C, “dá para corrigir com offset de −0,8 °C”. Sensor C, nem preciso nem exato: os pontos espalhados de 23,8 °C a 26,6 °C, “o offset não resolve”. Embaixo, uma nota: resolução é o menor passo do mostrador, 0,1 °C no DHT22.. Exatidão é chegar perto da referência; precisão é repetir o mesmo valor. O sensor B erra sempre igual, e um erro assim se corrige com um número." height="889" loading="lazy" src="figuras/figEL82.webp" width="1800"/></a><figcaption><b>Figura EL8.2</b> Exatidão é chegar perto da referência; precisão é repetir o mesmo valor. O sensor B erra sempre igual, e um erro assim se corrige com um número.</figcaption></figure>
+<p>Crie <code>calibracao.py</code>. As funções usam listas e <code>for</code> (<a href="lp8.html">LP8</a> e <a href="lp9.html">LP9</a>), e o CSV é lido com <code>csv.DictReader</code> (<a href="lp10.html">LP10</a>):</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">media</span><span class="p">(</span><span class="n">valores</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve a média de uma lista de números."""</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">valores</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">valores</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">desvio</span><span class="p">(</span><span class="n">valores</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve o desvio padrão: o quanto os valores se espalham em volta da média."""</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">media</span><span class="p">(</span><span class="n">valores</span><span class="p">)</span>
+    <span class="n">soma</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">valores</span><span class="p">:</span>
+        <span class="n">soma</span> <span class="o">=</span> <span class="n">soma</span> <span class="o">+</span> <span class="p">(</span><span class="n">v</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">soma</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">valores</span><span class="p">))</span> <span class="o">**</span> <span class="mf">0.5</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">erros</span><span class="p">(</span><span class="n">medidas</span><span class="p">,</span> <span class="n">referencias</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve a lista de erros: medida menos referência, leitura por leitura."""</span>
+    <span class="n">lista</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">medidas</span><span class="p">)):</span>
+        <span class="n">lista</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">medidas</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">referencias</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">lista</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">offset</span><span class="p">(</span><span class="n">medidas</span><span class="p">,</span> <span class="n">referencias</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve a correção a somar em cada leitura: o contrário do erro médio."""</span>
+    <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="o">-</span><span class="n">media</span><span class="p">(</span><span class="n">erros</span><span class="p">(</span><span class="n">medidas</span><span class="p">,</span> <span class="n">referencias</span><span class="p">)),</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+<p>O arquivo completo, em <code>codigo/</code>, tem também <code>carregar()</code>, que lê o CSV para listas, e <code>relatorio()</code>, que mostra o resumo. Rode:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">--- Temperatura (°C) ---
+Erros: [0.8, 0.8, 0.8, 0.8, 0.8, 0.9, 0.8, 0.9]
+Erro médio: +0.83 °C
+Desvio dos erros: 0.04 °C
+Offset para corrigir: -0.83 °C
+--- Umidade (%) ---
+Erros: [-2.6, -2.6, -2.8, -3.3, -3.1, -3.1, -3.2, -2.9]
+Erro médio: -2.95 %
+Desvio dos erros: 0.25 %
+Offset para corrigir: +2.95 %
+</pre></div>
+<p>Leia como técnico. Na temperatura, o sensor marca uns 0,8 °C <strong>a mais</strong>, sempre: o desvio é quase zero, então ele é preciso e pouco exato, como o sensor B da <a href="el8.html#figura-el8-2">Figura EL8.2</a>, e passou dos ±0,5 °C do datasheet. Na umidade, marca uns 3 % <strong>a menos</strong>. Sensor colado no ESP32 costuma ler mais quente, porque a placa esquenta.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Calibrar com offset e testar</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">calibração</span></div>
+<p>Calibrar é comparar o instrumento com uma referência confiável e registrar a diferença. A correção mais simples é o <strong>offset</strong>: um número somado a toda leitura. Só funciona quando o erro é parecido em toda a faixa, como aqui. Em empresa, a referência tem <strong>certificado de calibração</strong>, com validade.</p>
+</div>
+<p>Antes de mexer na placa, teste as contas. Crie <code>test_calibracao.py</code> (como no capítulo <a href="lp12.html">LP12</a>):</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">calibracao</span><span class="w"> </span><span class="kn">import</span> <span class="n">carregar</span><span class="p">,</span> <span class="n">erros</span><span class="p">,</span> <span class="n">offset</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_erro_e_medida_menos_referencia</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">erros</span><span class="p">([</span><span class="mf">25.0</span><span class="p">,</span> <span class="mf">26.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">24.0</span><span class="p">,</span> <span class="mf">27.0</span><span class="p">])</span> <span class="o">==</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_offset_tem_sinal_contrario_ao_erro</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">offset</span><span class="p">([</span><span class="mf">25.8</span><span class="p">,</span> <span class="mf">26.8</span><span class="p">],</span> <span class="p">[</span><span class="mf">25.0</span><span class="p">,</span> <span class="mf">26.0</span><span class="p">])</span> <span class="o">==</span> <span class="o">-</span><span class="mf">0.8</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_offset_do_arquivo_de_exemplo</span><span class="p">():</span>
+    <span class="n">dados</span> <span class="o">=</span> <span class="n">carregar</span><span class="p">(</span><span class="s2">"comparacao.csv"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">offset</span><span class="p">(</span><span class="n">dados</span><span class="p">[</span><span class="s2">"dht_temp"</span><span class="p">],</span> <span class="n">dados</span><span class="p">[</span><span class="s2">"ref_temp"</span><span class="p">])</span> <span class="o">==</span> <span class="o">-</span><span class="mf">0.83</span>
+</pre></div>
+<p>O arquivo em <code>codigo/</code> tem mais testes, da média, do desvio e das conversões. Rode <code>pytest</code> até tudo passar. Agora a placa (<code>codigo/estacao_calibrada/</code>): o <code>loop()</code> soma os offsets e decide o ventilador (GPIO 23, como no capítulo <a href="el4.html">EL4</a>):</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">OFFSET_T</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">-0.83</span><span class="p">;</span><span class="w">  </span><span class="c1">// °C, saiu do calibracao.py</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">OFFSET_U</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.95</span><span class="p">;</span><span class="w">   </span><span class="c1">// %</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">LIMITE_T</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">27.0</span><span class="p">;</span><span class="w">   </span><span class="c1">// °C: topo da faixa da ASHRAE</span>
+
+<span class="c1">// dentro do loop(), depois do isnan():</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">temp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bruta_t</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">OFFSET_T</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">umid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bruta_u</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">OFFSET_U</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">umid</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">100.0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">umid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">100.0</span><span class="p">;</span><span class="w">  </span><span class="c1">// umidade relativa nunca passa de 100 %</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="c1">// ...mostra temp e umid e decide:</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">temp</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">LIMITE_T</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">PINO_RELE</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">",ligado"</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">PINO_RELE</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">",desligado"</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+</pre></div>
+<p>Ponha 28,0 °C no controle: a corrigida é 27,2 °C e o ventilador liga. Com 27,5 °C, a corrigida é 26,7 °C e ele desliga; sem offset, teria ligado. Faça commit com “Estação lê DHT22 com calibração” e push.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">leitura sem unidade e sem referência não vale</span></div>
+<p>“Está 25” não diz nada. Escreva: “24,5 °C, DHT22 nº 1, offset de −0,83 °C, comparado com o termo-higrômetro da sala em 20/03, 8 leituras”. Quem abrir o CSV daqui a um ano sabe de onde saiu o número.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O Monitor mostra só “Falha na leitura do DHT22”</td>
+<td>DATA solto, pino errado no código, ou falta o pull-up no sensor de verdade</td>
+<td>Confira a tabela de ligações e o <code>PINO_DHT</code>; no real, ponha 10 kΩ entre DATA e 3,3 V</td>
+</tr>
+<tr>
+<td><code>nan</code> no CSV, e a média em Python dá <code>nan</code></td>
+<td>A leitura falhou e o código gravou assim mesmo</td>
+<td>Mantenha o <code>isnan()</code> antes de mostrar ou gravar</td>
+</tr>
+<tr>
+<td>Erro de compilação <code>DHT.h: No such file or directory</code></td>
+<td>A biblioteca não está no projeto</td>
+<td>Inclua a “DHT sensor library”, da Adafruit</td>
+</tr>
+<tr>
+<td>A leitura repete o mesmo valor, ou falha de vez em quando</td>
+<td>Leituras com menos de 2 s de intervalo</td>
+<td><code>delay(2000)</code> ou mais no <code>loop()</code></td>
+</tr>
+<tr>
+<td>Depois da “calibração”, o erro dobrou</td>
+<td>Somou o erro em vez de subtrair: o offset tem o <strong>sinal contrário</strong> do erro</td>
+<td>Offset = −(erro médio); confira com o teste</td>
+</tr>
+<tr>
+<td>O sensor real marca 2 °C a mais que a sala</td>
+<td>Está colado na placa, que esquenta</td>
+<td>Afaste o sensor da placa, do sol e do ar-condicionado</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “código Arduino para ESP32 que lê DHT22 e liga um relé acima de 27 °C”. Confira: ela usou os pinos que você montou? Testa <code>isnan()</code>? Lê com intervalo de 2 s ou mais? Depois pergunte “qual a exatidão do DHT22?” e compare com o datasheet. Muitas respostas dizem “precisão de ±0,5 °C”, misturando as palavras do Passo 5. Por fim, peça para ela calcular o offset do seu CSV e confira o sinal com o seu teste.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Abra o projeto no Cirkit pelo navegador do celular, mexa nos controles do DHT22 e veja o ventilador ligar. No Pydroid 3, rode o <code>conversoes.py</code> e o <code>calibracao.py</code> com o seu CSV. No app de clima, compare a umidade de fora (da estação meteorológica) com a do laboratório: por que são diferentes?</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Umidade relativa</td>
+<td>Relative humidity (RH)</td>
+</tr>
+<tr>
+<td>Termo-higrômetro</td>
+<td>Thermo-hygrometer</td>
+</tr>
+<tr>
+<td>Termopar</td>
+<td>Thermocouple</td>
+</tr>
+<tr>
+<td>Câmera térmica</td>
+<td>Thermal camera</td>
+</tr>
+<tr>
+<td>Exatidão</td>
+<td>Accuracy</td>
+</tr>
+<tr>
+<td>Precisão</td>
+<td>Precision</td>
+</tr>
+<tr>
+<td>Resolução</td>
+<td>Resolution</td>
+</tr>
+<tr>
+<td>Calibração</td>
+<td>Calibration</td>
+</tr>
+<tr>
+<td>Deslocamento (correção)</td>
+<td>Offset</td>
+</tr>
+<tr>
+<td>Soma de conferência</td>
+<td>Checksum</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) O ventilador liga e desliga sem parar quando a sala fica em 27,0 °C, porque a leitura oscila 0,1 °C para cima e para baixo. Faça uma <strong>histerese</strong>: liga acima de 27,0 °C e só desliga abaixo de 26,0 °C. Dica: uma variável <code>bool ligado</code>, como no Desafio do capítulo <a href="el4.html">EL4</a>. (b) Escreva <code>fora_da_faixa(leituras)</code> em Python, que recebe uma lista de temperaturas e devolve quantas estão acima de 27 °C, com teste pytest. (c) Escreva <code>decodificar(b)</code>, que recebe os 5 bytes da <a href="el8.html#figura-el8-1">Figura EL8.1</a> e devolve umidade e temperatura, ou <code>None</code> se a soma não bater.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem, com o computador, o Cirkit Designer e o kit da bancada. Cada exercício diz como conferir sozinho: a saída que o programa deve mostrar, o teste que o <code>pytest</code> deve passar ou o que o Monitor Serial deve dar. Anote em <code>estacao/eletro/lista-el8.md</code>, uma seção por exercício. Os programas Python e os sketches novos (cada um na subpasta com o nome dele, como <code>estacao_falhas/estacao_falhas.ino</code>) ficam na mesma pasta, ao lado do seu <code>conversoes.py</code>, do <code>calibracao.py</code> e do <code>comparacao.csv</code>, que vários exercícios importam. No fim da aula: commit, push e a rotina de saída do capítulo <a href="lp3.html">LP3</a>. O DHT22 vai no 3V3 do ESP32, e o ventilador continua sendo o motor de 5 V do capítulo <a href="el4.html">EL4</a>, ligado pelo relé: nada de tomada.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Frio de geladeira em 40 bits.</strong> O DHT22 de uma câmara fria mandou os bytes <code>0x01 0x90 0x80 0x65</code>. Na temperatura, o bit mais alto do primeiro byte é o <strong>sinal</strong>: 1 quer dizer negativo, e o resto do número vale como sempre. No papel ou no <code>&gt;&gt;&gt;</code>, calcule a umidade, a temperatura e a soma de conferência que o sensor deve mandar em seguida (os 8 bits de baixo da soma dos quatro bytes, com <code>% 256</code>). <em>Confira:</em> <code>40,0 %</code>, <code>−10,1 °C</code> e soma <code>0x76</code>. Escreva por que <code>0x80 0x65</code> não é 3286,9 °C.</li>
+<li><strong>Quantos valores cabem na faixa?</strong> O DHT22 mede de −40 °C a 80 °C com resolução de 0,1 °C. No <code>&gt;&gt;&gt;</code>, calcule quantos valores diferentes de temperatura ele pode mostrar e o menor número de bits que guarda todos eles (use <code>2 ** bits</code> até passar). <em>Confira:</em> <code>1201</code> valores e <code>11</code> bits (2¹¹ = 2048). O sensor usa 16 bits na temperatura: diga para que serve um dos que sobram (exercício 1) e compare com os 12 bits do ADC do capítulo <a href="el7.html">EL7</a>.</li>
+<li><strong>As escalas no pytest.</strong> Crie <code>test_escalas.py</code>, que importa as três funções do seu <code>conversoes.py</code>, com três testes: −40 °C dá −40 °F; para cada temperatura da lista <code>[-12.5, 0, 18, 24.5, 27, 100]</code>, converter para °F e voltar dá o mesmo número (com <code>abs(... - c) &lt; 1e-9</code>, porque o <code>float</code> arredonda); e −273,15 °C dá 0 K. <em>Confira:</em> <code>3 passed</code>. Escreva por que o segundo teste usa uma tolerância em vez de <code>==</code>.</li>
+<li><strong>Qual erro se espalha mais?</strong> Crie <code>umidade_erros.py</code>: carregue o <code>comparacao.csv</code> com o <code>carregar</code> do <code>calibracao.py</code> e, para a temperatura e para a umidade, calcule a lista de erros com o <code>erros</code>, o maior, o menor e a <strong>amplitude</strong> (maior − menor, 2 casas). <em>Confira:</em> temperatura de <code>0.8</code> a <code>0.9</code>, amplitude <code>0.1</code>; umidade de <code>-3.3</code> a <code>-2.6</code>, amplitude <code>0.7</code>. Qual das duas medidas é mais precisa? Compare a amplitude da umidade com o ±2 % UR da ficha do Passo 3.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li>
+<p><strong>O offset em Fahrenheit.</strong> O técnico de uma empresa americana quer o offset do seu DHT22 em °F. Crie <code>erro_fahrenheit.py</code>: converta as duas colunas de temperatura do <code>comparacao.csv</code> com o <code>c_para_f</code> e calcule o offset em °F com o <code>offset</code>. Mostre também <code>c_para_f(-0.83)</code> com 2 casas. <em>Confira:</em> offset em °C <code>-0.83</code>, em °F <code>-1.48</code>, e <code>c_para_f(-0.83)</code> dá <code>30.51</code>. Explique por que o 30,51 está errado como offset: um erro (uma <strong>diferença</strong> de temperatura) se converte só com o × 9 ÷ 5, sem o + 32.</p>
+</li>
+<li>
+<p><strong>Quando o offset não basta.</strong> Um sensor Z foi comparado com a referência em dois pontos: na sala fria, leu 15,2 °C com a referência em 15,0; perto do forno da bancada da professora, leu 36,2 com a referência em 35,0. O erro cresce com a temperatura, e o Fundamento do Passo 6 avisa que o offset só serve quando o erro é parecido em toda a faixa. Crie <code>dois_pontos.py</code> com <code>corrige(lido)</code>, que leva a leitura para a reta que passa pelos dois pontos (<code>15.0 + (lido - 15.2) * ganho</code>, com <code>ganho = (35.0 - 15.0) / (36.2 - 15.2)</code>), e <code>corrige_offset(lido)</code>, que só subtrai a média dos dois erros. Escreva <code>test_dois_pontos.py</code>. <em>Confira:</em> com <code>corrige</code>, 15,2 vira <code>15.00</code>, 30,95 vira <code>30.00</code> e 36,2 vira <code>35.00</code>; com <code>corrige_offset</code>, 15,2 vira <code>14.50</code> e 36,2 vira <code>35.50</code>, meio grau errado nas pontas. É a calibração de dois pontos do capítulo <a href="el7.html">EL7</a> (a luz), agora em °C.</p>
+</li>
+<li>
+<p><strong>A tabela do ventilador.</strong> Antes de simular, preencha no caderno uma tabela com o que o <code>estacao_calibrada.ino</code> mostra para os valores do controle de temperatura <code>26,0</code>, <code>27,5</code>, <code>27,8</code>, <code>27,9</code>, <code>28,0</code> e <code>30,0</code> °C: a temperatura corrigida, com uma casa, e o ventilador. Depois ponha cada valor no Cirkit e compare com o Monitor. <em>Confira:</em> <code>25.2</code>, <code>26.7</code> e <code>27.0</code> com o ventilador <strong>desligado</strong>; <code>27.1</code>, <code>27.2</code> e <code>29.2</code> <strong>ligado</strong>. A linha <code>27.0,...,desligado</code> não é defeito: escreva por quê, com a conta 27,8 − 0,83. Ponha também a umidade em 98 %: o Monitor deve mostrar <code>100.0</code>, e não 100,95.</p>
+</li>
+<li>
+<p><strong>Limpando o Monitor.</strong> Copie para <code>monitor_sujo.txt</code> as linhas que uma estação deixou no Monitor numa manhã de fio mal encaixado:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">temp_c,umid_pct
+24.5,61.0
+Falha na leitura do DHT22. Confira o fio de dados.
+24.6,60.8
+nan,61.2
+24,7,60,2
+24.7;60.2
+24.8,60.5
+24.9,60.9
+</pre></div>
+<p>Crie <code>limpar.py</code> com a função <code>ler_linha(texto)</code>, que devolve <code>(temp, umid)</code> ou <code>None</code>: <code>None</code> se a linha não tem exatamente dois valores separados por vírgula ou se algum é <code>nan</code> (<code>math.isnan</code>). Pule o cabeçalho, mostre cada linha descartada e, no fim, quantas sobraram e a média das boas. <em>Confira:</em> 4 linhas descartadas, <code>válidas: 4 de 8</code> e <code>média: 24.7 °C, 60.8 %</code>. A linha <code>24,7,60,2</code> tem os números certos, escritos com a vírgula decimal do Brasil: por que o programa não pode adivinhar o que ela quer dizer? E a <code>24.7;60.2</code>, de que programa ela parece ter vindo?</p>
+</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li><strong>Uma leitura maluca.</strong> Uma estação mandou <code>24.5, 24.6, 24.5, 31.0, 24.6, 24.7, 24.6, 24.8</code>: o 31,0 foi uma leitura ruim, que passou pela soma de conferência. Crie <code>suaviza.py</code> com uma <code>deque(maxlen=3)</code> (capítulo <a href="lp13.html">LP13</a>): a cada leitura, ponha na janela e, quando ela tiver 3, mostre a <strong>média</strong> da janela e a <strong>mediana</strong> (o do meio, <code>sorted(janela)[1]</code>), com uma casa. <em>Confira:</em> 6 linhas; quando chega o 31,0, a média pula para <code>26.7</code> (e fica lá por três linhas: <code>26.7</code>, <code>26.7</code>, <code>26.8</code>), e a mediana mostra <code>24.6</code>, <code>24.6</code>, <code>24.7</code>, sem susto. Com o ventilador ligando acima de 27 °C, qual das duas você usaria, e por quê? E se a sala esquentasse de verdade, de uma vez, para 31 °C: quantas leituras a mediana demoraria para mostrar?</li>
+<li><strong>A água que aparece no cano.</strong> A umidade alta condensa (Passo 2) quando o ar encosta numa superfície mais fria que o <strong>ponto de orvalho</strong>. Crie <code>orvalho.py</code> com a função <code>ponto_de_orvalho(temp, umid)</code> pela fórmula de Magnus, com as constantes de Sonntag (b = 17,62 e c = 243,12 °C): <code>gama = math.log(umid / 100) + b * temp / (c + temp)</code> e o orvalho é <code>c * gama / (b - gama)</code>. Escreva <code>test_orvalho.py</code> com três testes. <em>Confira:</em> o laboratório do Passo 4 (24,5 °C e 61 %) tem orvalho em <code>16.5</code> °C; a sala de servidores no limite da ASHRAE (27 °C e 60 %), em <code>18.6</code> °C; o ar saturado (25 °C e 100 %), em <code>25.0</code> °C, a própria temperatura. O duto do ar-condicionado passa a 15 °C pelo laboratório: ele vai “suar”? E uma lata a 18 °C?</li>
+<li><strong>Sensor fora, ventilador ligado.</strong> Faça uma cópia do <code>estacao_calibrada.ino</code> (<code>estacao_falhas.ino</code>) com uma variável <code>int falhas</code>, que conta as falhas <strong>seguidas</strong> do DHT22 e mostra “Falha na leitura do DHT22 (N seguidas).”. Quando chegar a 3, o relé liga e o Monitor mostra “Sensor fora: ventilador ligado por seguranca”. Uma leitura boa zera a contagem, e o ventilador volta a seguir a temperatura. <em>Confira:</em> no Cirkit, com o controle em 25 °C, tire o fio do DATA: depois de três falhas (cerca de 6 s), a mensagem de segurança aparece uma vez só, e o ventilador liga; recoloque o fio: a linha volta a dizer <code>desligado</code>. Escreva por que, aqui, ligar o ventilador é o estado <strong>seguro</strong>, e dê um exemplo de máquina em que o seguro seria desligar.</li>
+<li><strong>°C ou °F no toque do botão.</strong> Faça uma cópia do <code>estacao_calibrada.ino</code> (<code>estacao_unidade.ino</code>), só com a temperatura, e acrescente o botão do capítulo <a href="el6.html">EL6</a> (GPIO 25 até o GND, com <code>INPUT_PULLUP</code> e debounce). Cada toque troca a unidade do Monitor e mostra “Unidade: F” ou “Unidade: C”; as leituras passam a sair como <code>23.7 C</code> ou <code>74.6 F</code>. O <code>delay(2000)</code> tem de virar um relógio com <code>millis()</code>, como no <code>estacao_luz.ino</code>, senão o botão só é lido a cada 2 segundos. <em>Confira:</em> com o controle em 24,5 °C, o Monitor mostra <code>23.7 C</code>; um toque, “Unidade: F” na hora e <code>74.6 F</code> na leitura seguinte; três toques terminam em °F. A conta em °F tem de bater com o <code>c_para_f</code> do seu <code>conversoes.py</code>.</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>A sensação térmica.</strong> O exemplo <code>DHTtester</code> da biblioteca da Adafruit (<a href="https://github.com/adafruit/DHT-sensor-library" rel="noopener">github.com/adafruit/DHT-sensor-library</a>, pasta <em>examples</em>) calcula o <strong>índice de calor</strong> com <code>dht.computeHeatIndex(t, h, false)</code>: a temperatura que o corpo sente, juntando calor e umidade. Acrescente essa linha ao seu <code>estacao_dht.ino</code> e monte uma tabela no Cirkit: 27 °C com 40 %, 60 % e 90 % de umidade. Quanto a sensação passa da temperatura em cada caso?</li>
+<li><strong>Os 40 bits no tempo.</strong> O datasheet do DHT22 (a cópia da SparkFun: <a href="https://cdn.sparkfun.com" rel="noopener">cdn.sparkfun.com</a>, arquivo <em>DHT22.pdf</em>) diz quanto tempo o fio fica em nível alto para um bit 0 e para um bit 1, depois dos 50 µs em nível baixo do começo de cada bit. Ache os dois tempos e escreva em Python uma função que recebe a lista dos 40 tempos em nível alto (em µs) e devolve os 5 bytes. Monte a lista dos 40 tempos da <a href="el8.html#figura-el8-1">Figura EL8.1</a> e confira com a sua função <code>decodificar</code> do Desafio.</li>
+<li><strong>A estação do INMET.</strong> O portal do Instituto Nacional de Meteorologia (<a href="https://portal.inmet.gov.br" rel="noopener">portal.inmet.gov.br</a>) tem o mapa das estações automáticas, com temperatura e umidade de hora em hora, e o banco de dados históricos. Ache a estação automática mais perto da escola, anote temperatura e umidade na hora da aula e calcule o ponto de orvalho de lá e o do laboratório com o seu <code>orvalho.py</code> (exercício 10). A umidade relativa de fora é diferente da de dentro; o orvalho também?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O <code>conversoes.py</code> converte entre °C, °F e K, e os resultados batem com o Passo 1</li>
+<li>O DHT22 está ligado no 3V3, GND e GPIO 4, e o Monitor mostra <code>temp_c,umid_pct</code> e as leituras</li>
+<li>O código testa <code>isnan()</code> e avisa quando o fio de dados sai</li>
+<li>A tabela de comparação tem a sua leitura do termo-higrômetro e o erro de cada leitura</li>
+<li>O <code>calibracao.py</code> calcula o erro médio, o desvio e o offset, e o <code>pytest</code> passa</li>
+<li>A estação corrigida liga o ventilador acima de 27 °C, com commit e push</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Converta 25 °C para °F e para K.</li>
+<li>O que é umidade relativa? Por que ela muda quando a sala esquenta, mesmo sem entrar água?</li>
+<li>Que instrumento acha um disjuntor esquentando sem encostar nele? E qual vigia a sala de servidores o dia todo?</li>
+<li>Explique a diferença entre exatidão, precisão e resolução com o exemplo do DHT22.</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Um termômetro leu 26,1, 26,0, 26,2 e 26,1 °C, e a referência marcava 25,0 °C nas quatro vezes. Calcule os erros, o erro médio, o desvio e o offset no <code>calibracao.py</code>. Ele é preciso? É exato?</li>
+<li>Escreva <code>f_para_k(fahrenheit)</code> usando as funções do <code>conversoes.py</code>, sem fórmula nova, e um teste pytest para ela.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>O DHT22 mandou os bytes <code>0x01 0xF4 0x00 0xDC</code> e a soma <code>0xD1</code>. Calcule a umidade, a temperatura e confira a soma. A leitura vale?</li>
+<li>Pesquise o sensor BME280 (I2C). Compare com o DHT22: exatidão, intervalo entre leituras e fios. Qual você escolheria para a estação?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Contas e conferência (no papel).</strong> (a) Converta 30 °C para °F e para K, e 77 °F para °C. (b) Um sensor e um termo-higrômetro leram a mesma sala três vezes: sensor 22,4, 22,6 e 22,5 °C; referência 23,0, 23,1 e 23,0 °C. Calcule o erro de cada leitura, o erro médio e o offset. Com o offset, quanto o sensor mostraria se lesse 26,7 °C? O ventilador (limite 27 °C) ligaria antes ou depois da correção? (c) O DHT22 mandou, para a umidade, os bytes <code>00000010 10001100</code>, e para a temperatura, <code>00000001 00010101</code>. Quanto é a umidade? E a temperatura? (Lembre: os dois vêm multiplicados por 10.)</p>
+<p><strong>Tarefa 2 — A sala está na faixa? (no celular ou no computador).</strong> No Pydroid 3 ou no VS Code, crie <code>conforto.py</code> com a função <code>situacao(temp, umid)</code>, que devolve “quente demais” acima de 27 °C, “frio demais” abaixo de 18 °C, “úmido demais” acima de 60 % e “dentro da faixa” no resto, e a função <code>contar_fora(leituras)</code>, que recebe uma lista de pares <code>(temp, umid)</code> e conta quantos estão fora da faixa. Crie <code>test_conforto.py</code> com pelo menos quatro testes, incluindo os limites (27,0 °C e 18,0 °C ainda estão dentro). Envie os dois arquivos e um print do <code>pytest</code> passando.</p>
+<p><strong>Na correção, esteja pronto para:</strong> explicar por que o offset tem o sinal contrário do erro, e mostrar no seu <code>conforto.py</code> qual teste vem primeiro e o que acontece com uma leitura de 28 °C e 70 % de umidade.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escalas</td>
+<td>As três conversões estão certas, com unidade</td>
+</tr>
+<tr>
+<td>Erro e offset</td>
+<td>Os três erros, o erro médio, o offset e a leitura corrigida estão certos, e a decisão do ventilador foi justificada</td>
+</tr>
+<tr>
+<td>Bits do DHT22</td>
+<td>Umidade e temperatura certas, mostrando a conversão de binário para decimal</td>
+</tr>
+<tr>
+<td>Programa</td>
+<td>Duas funções com docstring, os limites tratados, quatro ou mais testes passando</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-el8-1"><strong>Questão SAEP EL8.1 — Muito fácil.</strong> O chefe do help desk pediu a uma técnica que vigie a temperatura <strong>e</strong> a umidade da sala de servidores, com um instrumento que fique na parede e mostre os dois valores ao mesmo tempo. Qual instrumento ela deve instalar?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Um termopar ligado a um multímetro.</li>
+<li><strong>B)</strong> Uma câmera térmica.</li>
+<li><strong>C)</strong> Um higrômetro.</li>
+<li><strong>D)</strong> Um termo-higrômetro digital.</li>
+</ul>
+<p class="questao" id="questao-saep-el8-2"><strong>Questão SAEP EL8.2 — Média.</strong> Para escolher o sensor da estação, um técnico comparou dois sensores com o termo-higrômetro calibrado do laboratório, que marcou 24,0 °C nas quatro medições. As leituras foram:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Medição</th>
+<th scope="col">1</th>
+<th scope="col">2</th>
+<th scope="col">3</th>
+<th scope="col">4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sensor X (°C)</td>
+<td>25,9</td>
+<td>26,0</td>
+<td>26,1</td>
+<td>26,0</td>
+</tr>
+<tr>
+<td>Sensor Y (°C)</td>
+<td>22,6</td>
+<td>25,4</td>
+<td>25,1</td>
+<td>22,9</td>
+</tr>
+</tbody>
+</table></div>
+<p>O que ele pode concluir?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> O sensor X é exato, porque as quatro leituras dele ficaram muito próximas umas das outras.</li>
+<li><strong>B)</strong> O sensor X é preciso, mas não é exato, e pode ser corrigido subtraindo 2,0 °C de cada leitura.</li>
+<li><strong>C)</strong> O sensor Y é o melhor, porque a média das leituras dele é igual à referência, então ele é exato e preciso.</li>
+<li><strong>D)</strong> O sensor X é preciso, mas não é exato, e pode ser corrigido somando 2,0 °C a cada leitura.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>SENAI, <em>Eletroeletrônica Aplicada</em>.</strong> Capítulo 3, seções 3.4.2 “Temperatura” (p. 46) e 3.4.3 “Umidade” (p. 48): as escalas termométricas e a diferença entre umidade absoluta e relativa.</li>
+<li><strong>Aosong, <em>Digital-output relative humidity &amp; temperature sensor AM2302/DHT22</em></strong> (datasheet): faixa, exatidão, intervalo de leitura e o formato dos 40 bits.</li>
+<li><strong>Cirkit Designer</strong>, <a href="https://cirkitdesigner.com/learn/dht11-vs-dht22" rel="noopener">cirkitdesigner.com/learn/dht11-vs-dht22</a>: como o DHT22 e o DHT11 se comportam no simulador e como mudar a temperatura e a umidade.</li>
+<li><strong>Adafruit, DHT sensor library</strong> (<a href="https://github.com/adafruit/DHT-sensor-library" rel="noopener">github.com/adafruit/DHT-sensor-library</a>): o exemplo <code>DHTtester</code>.</li>
+<li><strong>ASHRAE, <em>Thermal Guidelines for Data Processing Environments</em></strong>: a faixa recomendada para salas de equipamentos.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> a estação já mede temperatura, umidade e luz, e sabe quando está certa. Só que as leituras ficam presas no Monitor Serial do seu computador. No capítulo <a href="el9.html">EL9</a> elas viajam: pela serial e pelo Wi-Fi, em JSON, até um programa Python que grava tudo num CSV. É a primeira vez que a estação conversa com outro computador.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Precisão não é exatidão</span></div>
+<p>A prova cobra a escolha do instrumento e a diferença entre resolução, precisão e exatidão. Uma questão traz dois sensores comparados com um termo-higrômetro calibrado, e você decide qual repete bem, qual acerta o valor e o que dá para corrigir. Para treinar, vá à Preparação para o SAEP, no fim do livro: lá há questões que juntam isso com médias e consultas sobre as leituras guardadas no banco.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="el7.html"><span>Anterior</span><b>EL7</b> Conversão analógico-digital</a><a class="prox" href="el9.html"><span>Próximo</span><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Temperatura, umidade e as escalas</a></li><li class="n3"><a href="#passo-2">2. Os instrumentos e a faixa da sala</a></li><li class="n3"><a href="#passo-3">3. O DHT22 e o fio único</a></li><li class="n3"><a href="#passo-4">4. Ler no Monitor Serial</a></li><li class="n3"><a href="#passo-5">5. O sensor está certo? Comparar com a referência</a></li><li class="n3"><a href="#passo-6">6. Calibrar com offset e testar</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html" aria-current="page"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

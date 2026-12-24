@@ -1,0 +1,3 @@
+-- ARQUIVO ANTIGO, mantido só para quem já tinha baixado.
+-- Desde 22/12/2026 o JSONB do capítulo fica no chamado (coluna detalhes_tecnicos), e não
+-- mais no equipamento. Para o exercício 12 da Lista, use o lista/chamados_novos.sql.

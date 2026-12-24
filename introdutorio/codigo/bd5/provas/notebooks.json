@@ -1,0 +1,51 @@
+{
+ "titulo": "Carrinho de notebooks (capítulo BD5, Lista 8)",
+ "preparo": [
+  "INSERT INTO aluno (matricula, nome, turma) VALUES ('A9999', 'Aluno Conferidor', '2DS-Z')",
+  "INSERT INTO notebook (patrimonio, modelo) VALUES ('PAT-9999', 'Modelo Conferidor')",
+  "INSERT INTO emprestimo (retirada, patrimonio_notebook, matricula_aluno) VALUES ('2026-12-21 07:30', 'PAT-9999', 'A9999')"
+ ],
+ "provas": [
+  {
+   "descricao": "devolução antes da retirada",
+   "sql": "UPDATE emprestimo SET devolucao = '2026-12-21 07:00' WHERE id_emprestimo = (SELECT max(id_emprestimo) FROM emprestimo WHERE matricula_aluno = 'A9999')",
+   "espera": "check"
+  },
+  {
+   "descricao": "devolução depois da retirada",
+   "sql": "UPDATE emprestimo SET devolucao = '2026-12-21 11:50' WHERE id_emprestimo = (SELECT max(id_emprestimo) FROM emprestimo WHERE matricula_aluno = 'A9999')",
+   "espera": "aceita"
+  },
+  {
+   "descricao": "aluno com e-mail",
+   "sql": "UPDATE aluno SET email = 'conferidor@example.com' WHERE matricula = 'A9999'",
+   "espera": "aceita"
+  },
+  {
+   "descricao": "dois alunos com o mesmo e-mail",
+   "sql": [
+    "UPDATE aluno SET email = 'conferidor@example.com' WHERE matricula = 'A9999'",
+    "INSERT INTO aluno (matricula, nome, turma, email) VALUES ('A9998', 'Outro', '2DS-Z', 'conferidor@example.com')"
+   ],
+   "espera": "unique"
+  },
+  {
+   "descricao": "dois alunos sem e-mail (vazio não repete)",
+   "sql": [
+    "INSERT INTO aluno (matricula, nome, turma) VALUES ('A9997', 'Sem E-mail 1', '2DS-Z')",
+    "INSERT INTO aluno (matricula, nome, turma) VALUES ('A9996', 'Sem E-mail 2', '2DS-Z')"
+   ],
+   "espera": "aceita"
+  },
+  {
+   "descricao": "modelo com 50 caracteres",
+   "sql": "UPDATE notebook SET modelo = repeat('x', 50) WHERE patrimonio = 'PAT-9999'",
+   "espera": "aceita"
+  },
+  {
+   "descricao": "apagar aluno com empréstimo",
+   "sql": "DELETE FROM aluno WHERE matricula = 'A9999'",
+   "espera": "fk"
+  }
+ ]
+}

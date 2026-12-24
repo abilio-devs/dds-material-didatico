@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD8 Views, permissões (DCL) e LGPD | Introdutório</title>
+<meta name="description" content="BD8, Views, permissões (DCL) e LGPD. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">BD8</p>
+<h1>Views, permissões (DCL) e LGPD</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Semanas</dt><dd>35 a 36</dd></div><div><dt>Habilidades</dt><dd>H89, H91, H92, H94</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. CREATE VIEW: a consulta com nome</a></li><li class="n3"><a href="#passo-2">2. Os relatórios do BD7 viram views, e o CREATE OR REPLACE</a></li><li class="n3"><a href="#passo-3">3. A view que esconde o dado pessoal</a></li><li class="n3"><a href="#passo-4">4. Papéis e GRANT: quem pode o quê</a></li><li class="n3"><a href="#passo-5">5. Vestir o papel: SET ROLE e o “permission denied”</a></li><li class="n3"><a href="#passo-6">6. Perfis e usuários no Neon</a></li><li class="n3"><a href="#passo-7">7. LGPD para quem desenvolve: auditar o banco do help desk</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capBD08">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>Duas proteções que todo banco de verdade tem, e que o do help desk ainda não tem. A primeira são as <strong>views</strong>: as consultas que o help desk mais usa (a fila dos abertos, os chamados com prazo estourado, o relatório por técnico do <a href="bd7.html">BD7</a>) guardadas <strong>com nome, dentro do banco</strong>, para todo mundo usar a mesma, e duas views que mostram o cadastro dos usuários <strong>com</strong> e <strong>sem</strong> o contato pessoal. Elas ficam no <code>sql/08_views.sql</code>. A segunda são os <strong>perfis de acesso</strong>: atendente, técnico e gestor, cada um com <strong>só</strong> o que o trabalho exige, criados com os comandos da <strong>DCL</strong> (<code>CREATE ROLE</code>, <code>GRANT</code>, <code>REVOKE</code>) no <code>sql/08_permissoes.sql</code>, e quatro pessoas com login próprio, inclusive o programa de chamados do <a href="bd7.html">BD7</a>, que deixa de entrar no banco como dono. Você vai <strong>testar</strong> cada perfil e ver o banco dizer não (<code>permission denied</code>), à mão e com o <code>conferir_permissoes.py</code>. E vai fazer o que a lei pede a quem desenvolve: uma <strong>auditoria LGPD</strong> do banco do help desk, coluna por coluna (o que é dado pessoal, para que serve, quem precisa ver), que justifica cada view e cada <code>GRANT</code>.</p></div><div class="arquivos"><p><a class="botao" href="codigo/bd8.zip" download>Baixar os arquivos do BD8</a></p><details><summary>Ver a lista (23 arquivos)</summary><ul><li><a href="codigo/bd8/.env.exemplo">.env.exemplo</a></li><li><a href="codigo/bd8/casa.sql">casa.sql</a></li><li><a href="codigo/bd8/conectar.py">conectar.py</a></li><li><a href="codigo/bd8/conferir_consultas.py">conferir_consultas.py</a></li><li><a href="codigo/bd8/conferir_permissoes.py">conferir_permissoes.py</a></li><li><a href="codigo/bd8/esperado.json">esperado.json</a></li><li><a href="codigo/bd8/esperado_casa.json">esperado_casa.json</a></li><li><a href="codigo/bd8/lista/lgpd.py">lista/lgpd.py</a></li><li><a href="codigo/bd8/lista/test_lgpd.py">lista/test_lgpd.py</a></li><li><a href="codigo/bd8/permissoes.json">permissoes.json</a></li><li><a href="codigo/bd8/permissoes_lista.sql">permissoes_lista.sql</a></li><li><a href="codigo/bd8/pytest.ini">pytest.ini</a></li><li><a href="codigo/bd8/requirements.txt">requirements.txt</a></li><li><a href="codigo/bd8/respostas.sql">respostas.sql</a></li><li><a href="codigo/bd8/ruff.toml">ruff.toml</a></li><li><a href="codigo/bd8/sql/04_apagar_tabelas.sql">sql/04_apagar_tabelas.sql</a></li><li><a href="codigo/bd8/sql/04_criar_tabelas.sql">sql/04_criar_tabelas.sql</a></li><li><a href="codigo/bd8/sql/05_restricoes.sql">sql/05_restricoes.sql</a></li><li><a href="codigo/bd8/sql/06_popular.sql">sql/06_popular.sql</a></li><li><a href="codigo/bd8/sql/08_apagar_perfis.sql">sql/08_apagar_perfis.sql</a></li><li><a href="codigo/bd8/sql/08_apagar_views.sql">sql/08_apagar_views.sql</a></li><li><a href="codigo/bd8/sql/08_permissoes.sql">sql/08_permissoes.sql</a></li><li><a href="codigo/bd8/sql/08_views.sql">sql/08_views.sql</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>O gancho do <a href="bd7.html">BD7</a> deixou três problemas. O primeiro: a consulta da fila, com três <code>JOIN</code>, está copiada no DBeaver, no <code>chamados_bd.py</code> e no README. Você já resolveu esse problema em Python, no <a href="lp11.html">LP11</a>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">fila_abertos</span><span class="p">(</span><span class="n">chamados</span><span class="p">):</span>                  <span class="c1"># escrevo uma vez...</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">chamados</span> <span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"fechado"</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">fila_abertos</span><span class="p">(</span><span class="n">chamados</span><span class="p">)))</span>           <span class="c1"># ...e chamo pelo nome em todo lugar</span>
+</pre></div>
+<p>Código repetido vira <strong>função</strong>: escreve uma vez, dá um nome, e todo mundo chama pelo nome. Se a regra mudar, muda num lugar só. No banco, a consulta repetida vira <strong>view</strong>, e a ideia é a mesma: <code>CREATE VIEW vw_fila_abertos AS SELECT …</code>, e daí em diante <code>SELECT * FROM vw_fila_abertos</code>.</p>
+<p>O segundo problema: o programa entra no banco com o usuário dono, o que cria e apaga tabelas. Você também já viu isso, no <a href="lp3.html">LP3</a>: no GitHub, quem é só <strong>colaborador</strong> de um repositório não pode apagar o repositório, e o <code>.env</code> com a senha nunca sobe. Cada um com o acesso de que precisa. No banco, isso se chama <strong>permissão</strong>, e os comandos que dão e tiram permissão formam a quarta família do SQL. Você já conhece três: a <strong>DDL</strong> (<code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>: a estrutura), a <strong>DML</strong> (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>: os dados) e a <strong>DQL</strong> (<code>SELECT</code>: a consulta). A quarta é a <strong>DCL</strong> (<em>Data Control Language</em>, linguagem de controle de dados): <code>GRANT</code> (conceder) e <code>REVOKE</code> (revogar, retirar).</p>
+<p>E o terceiro: o telefone do Caio. Ele está no banco desde o <a href="bd6.html">BD6</a>, na tabela <code>telefone_usuario</code>, e qualquer pessoa com o <code>.env</code> do balcão consegue ler. A <strong>LGPD</strong> (Lei Geral de Proteção de Dados) diz que isso tem regra: o dado de uma pessoa só pode ser usado para uma finalidade, só o necessário, e com segurança. As views e as permissões deste capítulo são justamente as ferramentas que fazem a regra valer dentro do banco.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copie para a pasta <code>helpdesk-bd</code> os arquivos do capítulo, que estão na pasta do capítulo no repositório do livro: os scripts novos da pasta <code>sql/</code> (todos começam com <code>08_</code>), o <code>conferir_consultas.py</code> e o <code>esperado.json</code> novos (substituem os do <a href="bd7.html">BD7</a>: o conferidor agora também confere views), o <code>conferir_permissoes.py</code> com o <code>permissoes.json</code>, o <code>respostas.sql</code>, o <code>permissoes_lista.sql</code>, o <code>casa.sql</code>, o <code>esperado_casa.json</code> e a pasta <code>lista/</code>. O <code>conectar.py</code> e o <code>.env</code> continuam os mesmos do <a href="bd4.html">BD4</a>.</p>
+<p>Antes de tudo, <strong>todo mundo com o mesmo banco</strong>: rode o <code>sql/06_popular.sql</code> (<code>Alt+X</code>). Ele devolve o banco do livro: 80 chamados (63 fechados, 9 em atendimento, 8 abertos), 15 usuários, 8 técnicos. Todas as saídas deste capítulo são desse banco. Neste capítulo, você vai ser o <strong>administrador</strong> do banco: conecte no DBeaver com o usuário dono (<code>neondb_owner</code>, o da string do <code>.env</code>), como sempre.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> CREATE VIEW: a consulta com nome</h3><p> A fila do help desk é a consulta que todo mundo pede: os chamados que ainda não fecharam, com quem abriu, a prioridade e o <strong>limite</strong> para atender (a abertura mais o prazo da prioridade, a conta que você fez no Desafio do <a href="bd7.html">BD7</a>). Em SQL puro, são dois <code>JOIN</code> e uma conta com <code>INTERVAL</code>, e ninguém quer reescrever isso toda vez. Abra o <code>sql/08_views.sql</code> e leia a primeira view:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">vw_fila_abertos</span><span class="w"> </span><span class="k">AS</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="p">,</span>
+<span class="w">       </span><span class="n">c</span><span class="mf">.</span><span class="n">descricao</span><span class="p">,</span>
+<span class="w">       </span><span class="n">c</span><span class="mf">.</span><span class="n">sala</span><span class="p">,</span>
+<span class="w">       </span><span class="n">c</span><span class="mf">.</span><span class="n">status</span><span class="p">,</span>
+<span class="w">       </span><span class="n">c</span><span class="mf">.</span><span class="n">nivel_prioridade</span><span class="p">,</span>
+<span class="w">       </span><span class="n">p</span><span class="mf">.</span><span class="n">prazo</span><span class="p">,</span>
+<span class="w">       </span><span class="n">c</span><span class="mf">.</span><span class="n">data_abertura</span><span class="p">,</span>
+<span class="w">       </span><span class="n">c</span><span class="mf">.</span><span class="n">data_abertura</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p</span><span class="mf">.</span><span class="n">prazo</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">INTERVAL</span><span class="w"> </span><span class="s1">'1 hour'</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">limite</span><span class="p">,</span>
+<span class="w">       </span><span class="n">u</span><span class="mf">.</span><span class="n">nome</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">usuario</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="n">c</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">prioridade</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">p</span><span class="mf">.</span><span class="n">nivel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">nivel_prioridade</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">u</span><span class="mf">.</span><span class="n">id_usuario</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">id_usuario</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">status</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="s1">'fechado'</span><span class="p">;</span>
+</pre></div>
+<p>Embaixo do <code>AS</code> está uma consulta que você já sabe escrever desde o <a href="bd7.html">BD7</a>. A única linha nova é a primeira: <strong><code>CREATE VIEW nome AS</code></strong> guarda a consulta no banco com um nome (o <code>OR REPLACE</code> você entende no Passo 2). Uma <strong>view</strong> (visão) é isso: <strong>uma consulta salva com nome, que se usa como se fosse uma tabela</strong>. O prefixo <code>vw_</code> é combinado do projeto, como o <code>ck_</code> e o <code>uq_</code> das regras do <a href="bd5.html">BD5</a>: quem lê <code>vw_fila_abertos</code> numa consulta sabe que não é uma tabela de verdade. Rode o arquivo inteiro (<code>Alt+X</code>): ele cria as cinco views do capítulo, e o DBeaver mostra cada uma na pasta <em>Views</em> do esquema <code>public</code> (aperte <code>F5</code> na árvore). Agora, a fila inteira, pelo limite:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">descricao</span><span class="p">,</span><span class="w"> </span><span class="n">nivel_prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">limite</span><span class="p">,</span><span class="w"> </span><span class="n">usuario</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">vw_fila_abertos</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">limite</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> numero |               descricao               | nivel_prioridade |       limite        |     usuario
+--------+---------------------------------------+------------------+---------------------+-----------------
+     15 | Webcam não reconhecida                | baixa            | 2026-09-23 08:30:00 | Jonas Pires
+     47 | Nobreak da secretaria apitando        | média            | 2026-11-07 08:15:00 | Sônia Araújo
+     52 | Webcam da coordenação sem imagem      | baixa            | 2026-11-18 15:30:00 | Carolina Duarte
+     55 | Projetor do 204 sem foco              | baixa            | 2026-11-23 13:00:00 | Caio Nunes
+     63 | Diário de classe recusa o login       | alta             | 2026-12-01 11:40:00 | Otávio Rocha
+     68 | Teclado com teclas presas             | média            | 2026-12-08 10:00:00 | Caio Nunes
+     65 | Fone do laboratório sem microfone     | baixa            | 2026-12-08 10:30:00 | Beatriz Lima
+     66 | Atualizar o navegador da secretaria   | baixa            | 2026-12-09 15:20:00 | Sônia Araújo
+     69 | Projetor desligando sozinho           | média            | 2026-12-11 08:00:00 | Denise Lopes
+     73 | Rede lenta no laboratório             | média            | 2026-12-15 10:10:00 | Paulo Teixeira
+     74 | Computador 7 com tela preta           | alta             | 2026-12-15 10:30:00 | Caio Nunes
+     70 | Impressora não imprime frente e verso | baixa            | 2026-12-15 14:30:00 | Marta Reis
+     78 | Impressora da secretaria offline      | alta             | 2026-12-17 10:05:00 | Sônia Araújo
+     77 | Imagem amarelada no projetor          | média            | 2026-12-17 13:20:00 | Jonas Pires
+     80 | Computador 12 não liga de novo        | alta             | 2026-12-18 09:35:00 | Caio Nunes
+     79 | Instalar Python nos computadores      | média            | 2026-12-18 16:45:00 | Paulo Teixeira
+     75 | Leitor de código de barras falhando   | baixa            | 2026-12-20 15:00:00 | Marta Reis
+(17 rows)
+</pre></div>
+<p>Dezessete chamados na fila (8 abertos e 9 em atendimento), do limite mais antigo para o mais novo. Repare: <strong>nenhum <code>JOIN</code> na consulta</strong>. Os dois <code>JOIN</code> continuam lá, mas escondidos dentro da view. Para quem consulta, <code>vw_fila_abertos</code> é uma tabela com nove colunas, e tudo o que você aprendeu no <a href="bd6.html">BD6</a> e no <a href="bd7.html">BD7</a> vale nela: <code>WHERE</code>, <code>ORDER BY</code>, <code>GROUP BY</code>, até <code>JOIN</code> com outra tabela.</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">usuario</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">na_fila</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">vw_fila_abertos</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">usuario</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">na_fila</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">usuario</span>
+<span class="k">LIMIT</span><span class="w"> </span><span class="mf">3</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">   usuario    | na_fila
+--------------+---------
+ Caio Nunes   |       4
+ Sônia Araújo |       3
+ Jonas Pires  |       2
+(3 rows)
+</pre></div>
+<p>O Caio tem quatro chamados esperando. Agora a pergunta mais importante sobre views: <strong>onde ficam os dados dela?</strong> Em lugar nenhum. A view <strong>não guarda dados</strong>: ela guarda só a consulta, e cada <code>SELECT</code> na view roda a consulta de novo, com os dados de agora. Prove, dentro de uma transação que você desfaz no fim (o roteiro seguro do <a href="bd6.html">BD6</a>):</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">BEGIN</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span><span class="p">,</span><span class="w"> </span><span class="n">data_fechamento</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2026-12-21 11:00'</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">15</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">vw_fila_abertos</span><span class="p">;</span>
+<span class="k">ROLLBACK</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">BEGIN
+UPDATE 1
+ count
+-------
+    16
+(1 row)
+
+ROLLBACK
+</pre></div>
+<p>Você mexeu <strong>só na tabela</strong> <code>chamado</code>, e a view já mostrou 16. A view é uma <strong>janela</strong>, e não uma cópia: olhando pela janela, você vê a sala como ela está agora. (Depois do <code>ROLLBACK</code>, a fila volta a ter 17.) Por isso a view nunca fica desatualizada, e por isso ela não ocupa espaço: o banco guarda o texto da consulta, e você pode lê-lo com <code>SELECT pg_get_viewdef('vw_fila_abertos');</code> ou, no DBeaver, na aba <em>Source</em> (código-fonte) da view.</p>
+<p>Repare também no que a view <strong>não</strong> tem: <code>ORDER BY</code>. O PostgreSQL até aceita <code>ORDER BY</code> dentro de uma view, mas é mau hábito: quem consulta quase sempre quer outra ordem, e a ordem de dentro só atrapalha. A view entrega as linhas; quem consulta escolhe a ordem, como sempre.</p>
+<p>Agora, os dois erros que todo mundo comete na primeira view. Rode de novo um <code>CREATE VIEW</code> (sem o <code>OR REPLACE</code>) com um nome que já existe:</p>
+<div class="code plain"><pre tabindex="0">ERROR:  relation "vw_usuario_publico" already exists
+</pre></div>
+<p>“A relação já existe”: para o banco, view e tabela moram na mesma lista de nomes (as <strong>relações</strong>), e não pode haver duas com o mesmo nome. O segundo erro aparece quando a consulta da view tem duas colunas com o mesmo nome, como numa view que junta usuário e técnico sem apelido:</p>
+<div class="code plain"><pre tabindex="0">ERROR:  column "nome" specified more than once
+</pre></div>
+<p>Uma consulta solta aceita duas colunas <code>nome</code> no resultado (o DBeaver mostra as duas), mas uma view é uma tabela de mentira, e tabela não tem duas colunas com o mesmo nome. A correção é a do <a href="bd7.html">BD7</a>: <code>u.nome AS usuario, t.nome AS tecnico</code>. <strong>Na view, toda coluna precisa de um nome único</strong>, e toda conta precisa de um apelido (sem <code>AS limite</code>, a coluna da conta se chamaria <code>?column?</code>).</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">view é uma consulta com nome, não uma tabela</span></div>
+<p>A tabela guarda as linhas no disco; a view guarda só o <code>SELECT</code>. Consultar a view é o mesmo que rodar a consulta que está dentro dela (o banco até junta as duas numa só antes de executar). Três consequências: a view está <strong>sempre atualizada</strong>; a view <strong>não deixa nada mais rápido</strong> (a consulta de dentro roda inteira a cada vez); e a view <strong>depende das tabelas</strong>: se uma coluna que ela usa sumir, a view para de funcionar, e por isso o banco protege as tabelas que têm view em cima (você vai ver isso no Passo 2).</p>
+</div>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Os relatórios do BD7 viram views, e o CREATE OR REPLACE</h3><p> Duas perguntas que a coordenação faz toda segunda-feira: “quais chamados já passaram do prazo?” e “como está cada técnico?”. A segunda já tem resposta: o relatório por técnico (o R1 do <code>07_relatorios.sql</code>). A primeira é a fila com um filtro a mais, e aqui aparece um recurso bonito: <strong>uma view pode ler outra view</strong>.</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">vw_prazo_estourado</span><span class="w"> </span><span class="k">AS</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span>
+<span class="w">       </span><span class="n">descricao</span><span class="p">,</span>
+<span class="w">       </span><span class="n">sala</span><span class="p">,</span>
+<span class="w">       </span><span class="n">nivel_prioridade</span><span class="p">,</span>
+<span class="w">       </span><span class="n">limite</span><span class="p">,</span>
+<span class="w">       </span><span class="n">date_trunc</span><span class="p">(</span><span class="s1">'minute'</span><span class="p">,</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">limite</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">atraso</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">vw_fila_abertos</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">limite</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">;</span>
+</pre></div>
+<p>A <code>vw_prazo_estourado</code> reaproveita a fila (com os dois <code>JOIN</code> e a conta do limite) e só acrescenta o filtro e a coluna <code>atraso</code>: quanto tempo já passou do limite, cortado no minuto (o <code>date_trunc</code> do <a href="bd7.html">BD7</a>). O <strong><code>CURRENT_TIMESTAMP</code></strong> é o relógio do servidor <strong>na hora do <code>SELECT</code></strong>, e não na hora do <code>CREATE VIEW</code>: o resultado muda sozinho com o tempo. Os três mais atrasados:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">nivel_prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">limite</span><span class="p">,</span><span class="w"> </span><span class="n">atraso</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">vw_prazo_estourado</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">atraso</span><span class="w"> </span><span class="k">DESC</span>
+<span class="k">LIMIT</span><span class="w"> </span><span class="mf">3</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> numero | nivel_prioridade |       limite        |      atraso
+--------+------------------+---------------------+------------------
+     15 | baixa            | 2026-09-23 08:30:00 | 89 days 16:59:00
+     47 | média            | 2026-11-07 08:15:00 | 44 days 17:14:00
+     52 | baixa            | 2026-11-18 15:30:00 | 33 days 09:59:00
+(3 rows)
+</pre></div>
+<p>O livro rodou essa consulta em 22 de dezembro de 2026, de madrugada (o servidor usa o horário UTC, três horas à frente de Brasília); no seu banco, o atraso é maior, porque o tempo passou. A webcam do chamado 15 está quase <strong>90 dias</strong> atrasada. E quantos estão estourados? <code>SELECT count(*) FROM vw_prazo_estourado;</code> dá <strong>17</strong>: todos os chamados da fila. O último limite era o do 75, em 20 de dezembro às 15h; depois disso, nenhum chamado em aberto está dentro do prazo. É exatamente o tipo de número que a view deixa à vista toda manhã, sem ninguém precisar lembrar da consulta.</p>
+<p>O relatório por técnico vira a <code>vw_chamados_por_tecnico</code>: é o R1 do <a href="bd7.html">BD7</a> inteirinho, sem o <code>ORDER BY</code> (pelo motivo do Passo 1). Quem quiser o relatório agora escreve uma linha:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">vw_chamados_por_tecnico</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">atendimentos</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">tecnico</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">    tecnico     | atendimentos | em_andamento | horas_media
+----------------+--------------+--------------+-------------
+ Elaine Freitas |           16 |            1 |        22.4
+ Diego Ramos    |           15 |            1 |        10.0
+ Ana Souza      |           12 |            1 |        47.5
+ Bruno Dias     |           11 |            2 |        42.3
+ Carla Mota     |           11 |            2 |        34.6
+ Fábio Lima     |           11 |            0 |        31.9
+ Henrique Alves |            6 |            2 |         1.4
+ Gisele Matos   |            0 |            0 |
+(8 rows)
+</pre></div>
+<p>Os mesmos números do <a href="bd7.html">BD7</a>, com a Gisele no zero (o <code>LEFT JOIN</code> e o <code>count(c.numero)</code> continuam lá dentro, cuidando dela). O <code>SELECT *</code>, que o <a href="bd6.html">BD6</a> desaconselhou nas tabelas, aqui é aceitável: quem desenhou a view já escolheu as colunas.</p>
+<p>Agora o <strong><code>CREATE OR REPLACE VIEW</code></strong> (criar ou substituir). Se a view não existe, ele cria; se já existe, ele <strong>troca a consulta e mantém o nome</strong>, e mantém também as permissões que você vai dar no Passo 4. Por isso o <code>08_views.sql</code> inteiro usa <code>CREATE OR REPLACE</code>: pode rodar de novo quantas vezes quiser. Mas a troca tem uma regra: as colunas que já existem têm de continuar <strong>com o mesmo nome, o mesmo tipo e na mesma ordem</strong>. Só dá para <strong>acrescentar colunas no fim</strong>. O livro testou as três situações na <code>vw_usuario_publico</code> (que tem <code>id_usuario</code>, <code>nome</code> e <code>setor</code>):</p>
+<div class="code plain"><pre tabindex="0">-- tirar a coluna setor:
+ERROR:  cannot drop columns from view
+-- trocar a ordem de nome e setor:
+ERROR:  cannot change name of view column "nome" to "setor"
+HINT:  Use ALTER VIEW ... RENAME COLUMN ... to change name of view column instead.
+-- acrescentar o email no fim:
+CREATE VIEW
+</pre></div>
+<p>A terceira <strong>funcionou</strong>, e é aqui que mora o perigo: a view que existia para <strong>esconder</strong> o e-mail passou a mostrar o e-mail. E para desfazer? Tirar a coluna dá o primeiro erro. A saída é apagar a view e criar de novo:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">DROP</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">vw_usuario_publico</span><span class="p">;</span>
+<span class="c1">-- e rode de novo o 08_views.sql</span>
+</pre></div>
+<p>Guarde o custo: o <code>DROP VIEW</code> apaga também as <strong>permissões</strong> que estavam na view. Quem tinha acesso perde, e você tem de dar de novo (no Passo 4, isso é rodar outra vez os <code>GRANT</code>). Por isso, antes de um <code>CREATE OR REPLACE</code>, leia a lista de colunas duas vezes.</p>
+<p>E a proteção que o Fundamento prometeu. Tente apagar a tabela <code>usuario</code>, que tem três views em cima:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">ERROR:  cannot drop table usuario because other objects depend on it
+DETAIL:  constraint telefone_usuario_id_usuario_fkey on table telefone_usuario depends on table usuario
+constraint chamado_id_usuario_fkey on table chamado depends on table usuario
+view vw_fila_abertos depends on table usuario
+view vw_prazo_estourado depends on view vw_fila_abertos
+view vw_usuario_publico depends on table usuario
+view vw_contato_usuario depends on table usuario
+HINT:  Use DROP ... CASCADE to drop the dependent objects too.
+</pre></div>
+<p>O banco recusa e lista quem depende de quem: as duas FKs do <a href="bd4.html">BD4</a> e as views (inclusive a <code>vw_prazo_estourado</code>, que depende da <code>usuario</code> através da fila). A dica sugere <code>CASCADE</code>, que apagaria tudo junto: <strong>não use</strong> sem ler a lista. Na prática, isso muda uma coisa na sua rotina: o <code>04_apagar_tabelas.sql</code> do <a href="bd4.html">BD4</a> agora dá esse erro. Para recriar o banco do zero, rode antes o <strong><code>sql/08_apagar_views.sql</code></strong> (que apaga as views, na ordem certa: primeiro a que lê outra view), depois o <code>04_apagar_tabelas</code>, o <code>04_criar</code>, o <code>05</code>, o <code>06</code> e o <code>08_views</code>. Só para recomeçar os dados, o <code>06_popular.sql</code> continua bastando: o <code>TRUNCATE</code> esvazia as tabelas e não mexe nas views.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">quando vale a pena criar uma view</span></div>
+<p>Crie uma view quando a consulta (1) se repete em mais de um lugar (DBeaver, programa, README), (2) tem uma regra do negócio que não pode variar (o que é “estourado”, como se calcula o limite) ou (3) vai ser a porta de entrada de alguém que não deve ver a tabela inteira (o Passo 3). Dê nome com <code>vw_</code> e com o que ela mostra (<code>vw_prazo_estourado</code>, e não <code>vw_relatorio2</code>), não ponha <code>ORDER BY</code> dentro, dê apelido a toda conta, e guarde o <code>CREATE OR REPLACE</code> num script versionado no Git, como as tabelas.</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> A view que esconde o dado pessoal</h3><p> Quem precisa ver o quê, no cadastro dos usuários? O <strong>atendente</strong> do balcão fala com as pessoas: liga de volta, manda e-mail avisando que o chamado fechou. Ele precisa do contato. O <strong>técnico</strong> precisa saber <strong>quem</strong> abriu o chamado e <strong>onde</strong> a pessoa trabalha (o setor), para achar o computador certo; ele não precisa do telefone pessoal de ninguém. E a <strong>coordenação</strong> olha números, e não pessoas. Três necessidades diferentes, uma tabela só. A resposta são duas views, as duas últimas do <code>08_views.sql</code>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">vw_usuario_publico</span><span class="w"> </span><span class="k">AS</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">id_usuario</span><span class="p">,</span><span class="w"> </span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="n">setor</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">usuario</span><span class="p">;</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="n">vw_contato_usuario</span><span class="w"> </span><span class="k">AS</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">u</span><span class="mf">.</span><span class="n">id_usuario</span><span class="p">,</span>
+<span class="w">       </span><span class="n">u</span><span class="mf">.</span><span class="n">nome</span><span class="p">,</span>
+<span class="w">       </span><span class="n">u</span><span class="mf">.</span><span class="n">setor</span><span class="p">,</span>
+<span class="w">       </span><span class="n">u</span><span class="mf">.</span><span class="n">email</span><span class="p">,</span>
+<span class="w">       </span><span class="n">string_agg</span><span class="p">(</span><span class="n">tu</span><span class="mf">.</span><span class="n">telefone</span><span class="p">,</span><span class="w"> </span><span class="s1">', '</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">tu</span><span class="mf">.</span><span class="n">telefone</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">telefones</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="n">u</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">telefone_usuario</span><span class="w"> </span><span class="n">tu</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">tu</span><span class="mf">.</span><span class="n">id_usuario</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="mf">.</span><span class="n">id_usuario</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">u</span><span class="mf">.</span><span class="n">id_usuario</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="mf">.</span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="mf">.</span><span class="n">setor</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="mf">.</span><span class="n">email</span><span class="p">;</span>
+</pre></div>
+<p>A primeira é a mais simples possível: uma tabela, três colunas. O que ela faz de importante é o que ela <strong>não</strong> tem: o <code>email</code> ficou de fora, e a <code>telefone_usuario</code> nem aparece. A segunda junta o contato completo, e traz uma função nova, a <strong><code>string_agg</code></strong> (agregar texto): é uma função de agregação, como o <code>count</code> do <a href="bd7.html">BD7</a>, só que, em vez de contar as linhas do grupo, ela <strong>cola os textos</strong> do grupo, com o separador que você escolher (aqui, vírgula e espaço). O Jonas, que tem dois telefones na <code>telefone_usuario</code>, vira uma linha só:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">vw_contato_usuario</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id_usuario</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mf">4</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> id_usuario |     nome     |    setor    |          email           |            telefones
+------------+--------------+-------------+--------------------------+---------------------------------
+          1 | Caio Nunes   | Professores | caio.nunes@example.com   |
+          2 | Denise Lopes | Professores | denise.lopes@example.com | (11) 98765-0002
+          3 | Jonas Pires  | Coordenação | jonas.pires@example.com  | (11) 3456-0103, (11) 98765-0003
+          4 | Rui Gomes    | Secretaria  | rui.gomes@example.com    |
+(4 rows)
+</pre></div>
+<p>O <code>LEFT JOIN</code> é o do <a href="bd7.html">BD7</a>: quem não cadastrou telefone (o Caio, o Rui) continua na lista, com o telefone vazio. São 15 usuários, e só 9 com telefone. Agora compare com a outra view, que tem a mesma pessoa e só o que o técnico precisa:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">vw_usuario_publico</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id_usuario</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mf">4</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> id_usuario |     nome     |    setor
+------------+--------------+-------------
+          1 | Caio Nunes   | Professores
+          2 | Denise Lopes | Professores
+          3 | Jonas Pires  | Coordenação
+          4 | Rui Gomes    | Secretaria
+(4 rows)
+</pre></div>
+<p>Mesmas pessoas, menos informação. Mas cuidado com uma ilusão: <strong>por enquanto, a view não protege nada</strong>. Você está conectado como dono do banco, e o dono pode ler a tabela <code>usuario</code> inteira, com ou sem view. A view só vira proteção quando alguém <strong>só tem permissão na view, e não na tabela</strong>: aí ela funciona como um <strong>portão</strong>, que deixa passar só as colunas (e as linhas) que estão no <code>SELECT</code> dela. Dar a permissão certa a cada pessoa é o assunto do Passo 4.</p>
+<figure id="figura-bd8-1"><a aria-label="Ampliar a figura BD8.1" class="ampliar" href="figuras/figBD81.webp"><img alt="O título é “Uma tabela, três janelas · cada perfil vê só o que precisa”. À esquerda, a tabela usuario, com as colunas id_usuario (com uma chave), nome, setor e email, e, ligada a ela pelo id_usuario, a tabela telefone_usuario, com id_usuario e telefone; as colunas email e telefone estão destacadas em laranja, com a legenda “dado pessoal de contato”. À direita, três janelas empilhadas, cada uma com um cadeado, o nome do perfil e o nome da view. A primeira, azul, “atendente_role · vw_contato_usuario”, com a frase “precisa ligar e escrever para a pessoa”, mostra nome, setor, email e telefones de Denise Lopes e Jonas Pires. A segunda, verde, “tecnico_role · vw_usuario_publico”, com a frase “precisa saber quem abriu e onde trabalha”, mostra id_usuario, nome e setor das mesmas pessoas; as colunas email e telefones aparecem riscadas em vermelho. A terceira, roxa, “gestor_role · vw_chamados_por_tecnico”, com a frase “precisa de números, não de pessoas”, mostra tecnico, atendimentos e em_andamento (Elaine Freitas 16 e 1, Diego Ramos 15 e 1), sem nenhum dado de usuário. Embaixo, uma faixa: “GRANT na view, nunca na tabela: a view vira portão. Quem só tem a view não enxerga o resto da tabela.”. A mesma tabela vista por três perfis: cada view mostra só as colunas de que o perfil precisa, e o GRANT vai na view, e não na tabela." height="900" loading="lazy" src="figuras/figBD81.webp" width="1600"/></a><figcaption><b>Figura BD8.1</b> A mesma tabela vista por três perfis: cada view mostra só as colunas de que o perfil precisa, e o GRANT vai na view, e não na tabela.</figcaption></figure>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o nome diz o que a view mostra</span></div>
+<p><code>vw_usuario_publico</code> e <code>vw_contato_usuario</code> dizem, no nome, que uma serve para qualquer perfil e a outra tem contato. Num banco com 40 views, ninguém abre uma por uma para descobrir qual delas tem o telefone. Escreva também, no comentário do script, <strong>para quem</strong> a view existe (“só para quem precisa ligar ou escrever para a pessoa: o balcão”): é a decisão de negócio que justifica a view, e é o que a auditoria do Passo 7 vai pedir.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Papéis e GRANT: quem pode o quê</h3><p> Hoje, todo mundo que tem o <code>.env</code> entra no banco como dono: o programa do balcão, você, e quem roubar o <code>.env</code>. O dono pode tudo, inclusive <code>DELETE FROM usuario;</code> e <code>DROP TABLE chamado;</code>. Uma pergunta para pensar antes de seguir: <strong>o técnico deveria poder apagar o cadastro de um usuário?</strong> Se a resposta é não, o banco precisa saber <strong>quem</strong> está conectado e <strong>o que</strong> cada um pode.</p>
+<p>No PostgreSQL, quem entra no banco e quem recebe permissão é a mesma coisa: um <strong>papel</strong> (<em>role</em>). Um papel pode ser de dois tipos, e a diferença é uma palavra:</p>
+<ul>
+<li><strong>Papel de grupo</strong> (o <strong>perfil</strong>): junta as permissões de um cargo, como “técnico”. <strong>Não entra no banco</strong> (<code>NOLOGIN</code>). É como o crachá de uma função na fábrica: quem abre a porta é o crachá, e não a pessoa.</li>
+<li><strong>Papel com login</strong> (o <strong>usuário</strong>, a pessoa): tem <code>LOGIN</code> (e uma senha), entra no banco e <strong>herda</strong> tudo o que os grupos dela podem.</li>
+</ul>
+<p>A regra do projeto, que é a regra do mercado: <strong>permissão vai no perfil, nunca na pessoa</strong>. Se a escola contratar o 31º técnico, é uma linha (“põe ele no perfil de técnico”), e não trinta <code>GRANT</code>. Se a regra do técnico mudar, muda no perfil, e vale para todos. E o desenho dos perfis segue o <strong>princípio do menor privilégio</strong>: cada perfil recebe <strong>só</strong> o que o trabalho exige, nada “por via das dúvidas”.</p>
+<p>Antes de escrever qualquer comando, desenhe a <strong>matriz de permissões</strong>: uma linha por perfil, uma coluna por objeto (tabela ou view), e em cada casa o que o perfil pode fazer. É o projeto; os comandos são a construção. A do help desk ficou assim (o “col.” quer dizer “só algumas colunas”, como você vai ver):</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Perfil</th>
+<th scope="col"><code>chamado</code></th>
+<th scope="col"><code>usuario</code>, <code>telefone_usuario</code></th>
+<th scope="col">views de usuário</th>
+<th scope="col">views de fila e relatório</th>
+<th scope="col">outras tabelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>atendente_role</code></td>
+<td><code>INSERT</code> col. e <code>SELECT</code> col.</td>
+<td>nada</td>
+<td><code>vw_contato_usuario</code></td>
+<td><code>vw_fila_abertos</code></td>
+<td><code>SELECT</code> em <code>prioridade</code></td>
+</tr>
+<tr>
+<td><code>tecnico_role</code></td>
+<td><code>SELECT</code>, <code>UPDATE</code> col.</td>
+<td>nada</td>
+<td><code>vw_usuario_publico</code></td>
+<td><code>vw_fila_abertos</code></td>
+<td><code>SELECT</code> nas tabelas do chamado; <code>INSERT</code> em <code>andamento</code> e <code>chamado_tecnico</code>; <code>SELECT</code> col. em <code>tecnico</code></td>
+</tr>
+<tr>
+<td><code>gestor_role</code></td>
+<td>nada</td>
+<td>nada</td>
+<td>nada</td>
+<td><code>vw_chamados_por_tecnico</code>, <code>vw_prazo_estourado</code></td>
+<td>nada</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ninguém tem <code>DELETE</code>: chamado não se apaga (o histórico é da escola, a decisão do <code>RESTRICT</code> no <a href="bd5.html">BD5</a>). Agora abra o <code>sql/08_permissoes.sql</code> e leia por partes. Primeiro, os perfis:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">atendente_role</span><span class="w"> </span><span class="n">NOLOGIN</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">tecnico_role</span><span class="w"> </span><span class="n">NOLOGIN</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">gestor_role</span><span class="w"> </span><span class="n">NOLOGIN</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="n">atendente_role</span><span class="p">,</span><span class="w"> </span><span class="n">tecnico_role</span><span class="p">,</span><span class="w"> </span><span class="n">gestor_role</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="k">CURRENT_USER</span><span class="p">;</span>
+</pre></div>
+<p>O <strong><code>CREATE ROLE</code></strong> cria o papel. O <code>NOLOGIN</code> é o padrão (sem ele, dá o mesmo), mas escrito deixa claro que é um perfil. O sufixo <code>_role</code> é o combinado do projeto para perfil, e separa o <code>tecnico_role</code> (o perfil) da tabela <code>tecnico</code> (os dados). A quarta linha é um detalhe das versões novas do PostgreSQL, que o Passo 5 explica: o dono entra nos três perfis para poder testá-los.</p>
+<p>Agora, o <strong><code>GRANT</code></strong>, que se lê como uma frase: <strong>concede</strong> o quê, <strong>em</strong> qual objeto, <strong>para</strong> quem.</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">vw_contato_usuario</span><span class="p">,</span><span class="w"> </span><span class="n">vw_fila_abertos</span><span class="p">,</span><span class="w"> </span><span class="n">prioridade</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">atendente_role</span><span class="p">;</span>
+<span class="c1">--    o quê  em     quais objetos (vírgula)                    para quem</span>
+</pre></div>
+<p>Um <code>GRANT</code> pode listar vários objetos, separados por vírgula, e várias permissões: <code>GRANT SELECT, INSERT ON …</code>. As permissões de tabela que você vai usar são as dos comandos que você já conhece: <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> (existem outras, como <code>TRUNCATE</code>; a Lista mostra por que elas importam). E repare que <strong>o <code>GRANT</code> na view é igual ao <code>GRANT</code> na tabela</strong>: para o banco, a view é uma relação como outra qualquer. Quem tem <code>SELECT</code> na <code>vw_contato_usuario</code> lê a view, <strong>sem</strong> ter permissão nenhuma na <code>usuario</code> nem na <code>telefone_usuario</code>, porque a view lê as tabelas com os direitos do <strong>dono da view</strong>, e não de quem consulta. É isso que transforma a view em portão.</p>
+<p>O segundo recurso é a <strong>permissão em colunas</strong>: entre parênteses, depois da permissão, as colunas que ela vale.</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">GRANT</span><span class="w"> </span><span class="k">INSERT</span><span class="w"> </span><span class="p">(</span><span class="n">descricao</span><span class="p">,</span><span class="w"> </span><span class="n">sala</span><span class="p">,</span><span class="w"> </span><span class="n">nivel_prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">id_usuario</span><span class="p">)</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">atendente_role</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="p">(</span><span class="n">numero</span><span class="p">)</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">atendente_role</span><span class="p">;</span>
+</pre></div>
+<p>O atendente abre chamado preenchendo <strong>só</strong> as quatro colunas que o balcão sabe: descrição, sala, prioridade e quem pediu. O status começa em <code>'aberto'</code> sozinho (o <code>DEFAULT</code> do <a href="bd4.html">BD4</a>), a data de abertura também, o número vem do IDENTITY. Categoria, detalhes técnicos e fechamento são trabalho do técnico, e o atendente não consegue nem tentar preenchê-los. A segunda linha parece estranha (por que o atendente precisaria ler o número?), e a resposta é o <code>RETURNING numero</code> do <a href="bd6.html">BD6</a>, que o programa de chamados usa para dizer “chamado 81 aberto”: devolver uma coluna é <strong>ler</strong> a coluna. O livro testou sem ela: o <code>INSERT … RETURNING numero</code> do atendente é recusado com <code>permission denied for table chamado</code>. Com ela, o atendente lê o número, e só o número: um <code>SELECT * FROM chamado</code> continua proibido.</p>
+<p>O técnico recebe leitura nas tabelas do atendimento e <strong>atualização em quatro colunas</strong>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">chamado</span><span class="p">,</span><span class="w"> </span><span class="n">categoria</span><span class="p">,</span><span class="w"> </span><span class="n">prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">chamado_tecnico</span><span class="p">,</span><span class="w"> </span><span class="n">andamento</span><span class="p">,</span>
+<span class="w">                </span><span class="n">equipamento</span><span class="p">,</span><span class="w"> </span><span class="n">chamado_equipamento</span><span class="p">,</span><span class="w"> </span><span class="n">vw_usuario_publico</span><span class="p">,</span><span class="w"> </span><span class="n">vw_fila_abertos</span>
+<span class="w">      </span><span class="k">TO</span><span class="w"> </span><span class="n">tecnico_role</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="p">(</span><span class="n">matricula</span><span class="p">,</span><span class="w"> </span><span class="n">nome</span><span class="p">)</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">tecnico</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">tecnico_role</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">data_fechamento</span><span class="p">,</span><span class="w"> </span><span class="n">id_categoria</span><span class="p">,</span><span class="w"> </span><span class="n">detalhes_tecnicos</span><span class="p">)</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">tecnico_role</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">INSERT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">andamento</span><span class="p">,</span><span class="w"> </span><span class="n">chamado_tecnico</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">tecnico_role</span><span class="p">;</span>
+</pre></div>
+<p>Ele faz a triagem (categoria), anota os detalhes técnicos no JSONB do <a href="bd5.html">BD5</a>, muda o status e fecha. Não muda a descrição que o usuário escreveu, nem a data de abertura, nem quem abriu: isso é o registro do pedido, e mexer nele seria apagar história. Dos colegas, ele vê matrícula e nome, e não o e-mail (que também é dado pessoal, de um funcionário). E o gestor fica com o que o cargo dele pede, os relatórios:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">vw_chamados_por_tecnico</span><span class="p">,</span><span class="w"> </span><span class="n">vw_prazo_estourado</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">gestor_role</span><span class="p">;</span>
+</pre></div>
+<p>Depois, as <strong>pessoas</strong>, cada uma no seu perfil. Repare que o <code>GRANT</code> de um papel para outro <strong>não tem <code>ON</code></strong>: “põe a Rita no perfil de atendente”.</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">rita_lopes</span><span class="w"> </span><span class="n">LOGIN</span><span class="p">;</span><span class="w">        </span><span class="c1">-- atendente do balcão</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">ana_souza</span><span class="w"> </span><span class="n">LOGIN</span><span class="p">;</span><span class="w">         </span><span class="c1">-- técnica (T-011)</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">jonas_pires</span><span class="w"> </span><span class="n">LOGIN</span><span class="p">;</span><span class="w">       </span><span class="c1">-- coordenador</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">app_chamados</span><span class="w"> </span><span class="n">LOGIN</span><span class="p">;</span><span class="w">      </span><span class="c1">-- o programa chamados_bd.py (BD7), que fica no balcão</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="n">atendente_role</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">rita_lopes</span><span class="p">,</span><span class="w"> </span><span class="n">app_chamados</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="n">tecnico_role</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">ana_souza</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="n">gestor_role</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">jonas_pires</span><span class="p">;</span>
+</pre></div>
+<p>O quarto login é o do <strong>programa</strong>. O <code>chamados_bd.py</code> do <a href="bd7.html">BD7</a> fica no computador do balcão, e é dele o <code>.env</code> que mais corre risco de vazar. Com um login próprio, no perfil de atendente, quem roubar aquele <code>.env</code> consegue, no máximo, abrir chamados e ler a fila: não apaga nada, não lê o JSONB, não cria tabela. Uma pessoa (ou um programa), um login: <strong>nada de login compartilhado</strong>. Se cinco técnicos usarem o mesmo login, ninguém sabe quem fez o quê.</p>
+<p>E a senha? <strong>Não está no arquivo</strong>, e não é esquecimento: o <code>08_permissoes.sql</code> vai para o GitHub, e senha no GitHub é senha vazada (a regra do <a href="lp3.html">LP3</a>, que vale para o <code>.env</code>, vale para os scripts). Um papel com <code>LOGIN</code> e sem senha existe, mas não consegue entrar. A senha vem depois, gerada e digitada uma vez só, no Passo 5.</p>
+<p>Rode o <code>08_permissoes.sql</code> inteiro (<code>Alt+X</code>). Para conferir o que ficou gravado, o banco tem um catálogo com todas as permissões, o <code>information_schema</code> (o “esquema de informações”, que todo banco SQL tem):</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">grantee</span><span class="p">,</span><span class="w"> </span><span class="n">table_name</span><span class="p">,</span><span class="w"> </span><span class="n">privilege_type</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">information_schema</span><span class="mf">.</span><span class="n">role_table_grants</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">grantee</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'%_role'</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">grantee</span><span class="p">,</span><span class="w"> </span><span class="n">table_name</span><span class="p">,</span><span class="w"> </span><span class="n">privilege_type</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">    grantee     |       table_name        | privilege_type
+----------------+-------------------------+----------------
+ atendente_role | prioridade              | SELECT
+ atendente_role | vw_contato_usuario      | SELECT
+ atendente_role | vw_fila_abertos         | SELECT
+ gestor_role    | vw_chamados_por_tecnico | SELECT
+ gestor_role    | vw_prazo_estourado      | SELECT
+ tecnico_role   | andamento               | INSERT
+ tecnico_role   | andamento               | SELECT
+ tecnico_role   | categoria               | SELECT
+ tecnico_role   | chamado                 | SELECT
+ tecnico_role   | chamado_equipamento     | SELECT
+ tecnico_role   | chamado_tecnico         | INSERT
+ tecnico_role   | chamado_tecnico         | SELECT
+ tecnico_role   | equipamento             | SELECT
+ tecnico_role   | prioridade              | SELECT
+ tecnico_role   | vw_fila_abertos         | SELECT
+ tecnico_role   | vw_usuario_publico      | SELECT
+(16 rows)
+</pre></div>
+<p>A coluna <code>grantee</code> é quem recebeu (o “concedido”). As permissões <strong>em coluna</strong> não aparecem aqui: elas moram em outra visão do catálogo, a <code>information_schema.column_privileges</code>, que lista uma linha por coluna (as quatro do <code>INSERT</code> do atendente, as quatro do <code>UPDATE</code> do técnico, e assim por diante). Compare a tabela de cima com a matriz: cada <code>SELECT</code> da matriz tem a sua linha, e não há nenhum <code>DELETE</code> em lugar nenhum.</p>
+<p>Para tirar uma permissão, o <strong><code>REVOKE</code></strong>, que é o espelho do <code>GRANT</code>, com uma troca de palavra que derruba muita gente:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">GRANT</span><span class="w">  </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">TO</span><span class="w">   </span><span class="n">gestor_role</span><span class="p">;</span><span class="w">   </span><span class="c1">-- concede PARA</span>
+<span class="k">REVOKE</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">gestor_role</span><span class="p">;</span><span class="w">   </span><span class="c1">-- retira DE</span>
+</pre></div>
+<p>Escrever <code>REVOKE … TO</code> dá <code>syntax error at or near "TO"</code>, com o ponteiro na palavra errada. <strong><code>GRANT … TO</code>, <code>REVOKE … FROM</code>. Sempre.</strong> E um detalhe: tirar o que o perfil não tinha não dá erro nenhum (o banco responde só <code>REVOKE</code>). O <code>REVOKE</code> não confirma que havia algo para tirar: quem confirma é o catálogo, ou o teste do Passo 5.</p>
+<figure id="figura-bd8-2"><a aria-label="Ampliar a figura BD8.2" class="ampliar" href="figuras/figBD82.webp"><img alt="O título é “Pessoa → perfil → permissão · o crachá abre a porta, não a pessoa”. Três colunas: pessoas (LOGIN), perfis (grupo) e o que o perfil pode (GRANT). Na primeira linha, rita_lopes (ícone de pessoa) e app_chamados (ícone de computador) apontam para o crachá azul atendente_role, com as fichas SELECT vw_contato_usuario, SELECT vw_fila_abertos, SELECT prioridade, INSERT (descricao, sala, nivel_prioridade, id_usuario) chamado e SELECT (numero) chamado. Na segunda, ana_souza aponta para o crachá verde tecnico_role, com as fichas SELECT chamado, categoria, prioridade, chamado_tecnico, andamento, equipamento, chamado_equipamento, vw_usuario_publico, vw_fila_abertos; SELECT (matricula, nome) tecnico; UPDATE (status, data_fechamento, id_categoria, detalhes_tecnicos) chamado; INSERT andamento; INSERT chamado_tecnico. Na terceira, jonas_pires aponta para o crachá roxo gestor_role, com SELECT vw_chamados_por_tecnico e SELECT vw_prazo_estourado. Cada crachá traz a nota “NOLOGIN · não entra no banco”. Embaixo, à esquerda, um terminal escuro: SET ROLE tecnico_role; SELECT count(*) FROM chamado; com a resposta 80 em verde; DELETE FROM chamado WHERE numero = 63; com a resposta “ERROR: permission denied for table chamado” em vermelho; RESET ROLE;. À direita, três frases: “Mudou a regra? Muda no perfil.”, “Pessoa nova? Uma linha: GRANT tecnico_role TO bruno_dias;”, “Ninguém tem DELETE: chamado não se apaga.”, e uma nota cinza com uma chave de boca: “neondb_owner: o dono, só para administrar”.. A pessoa entra no banco com o próprio login e herda as permissões do perfil; o perfil recebe só o que o cargo exige, e o SET ROLE mostra, na prática, o que cada perfil pode e o que o banco recusa." height="720" loading="lazy" src="figuras/figBD82.webp" width="1600"/></a><figcaption><b>Figura BD8.2</b> A pessoa entra no banco com o próprio login e herda as permissões do perfil; o perfil recebe só o que o cargo exige, e o SET ROLE mostra, na prática, o que cada perfil pode e o que o banco recusa.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o menor privilégio</span></div>
+<p>Dar tudo “para não dar erro” (<code>GRANT ALL ON ALL TABLES IN SCHEMA public TO tecnico_role;</code>) parece prático: ninguém reclama de <code>permission denied</code>. Até o dia em que um técnico roda <code>DELETE FROM usuario;</code> sem <code>WHERE</code>, por engano, e o banco deixa. Ou o computador dele é invadido, e quem invadiu herda tudo o que ele podia. O princípio do <strong>menor privilégio</strong> inverte a lógica: começa do zero e concede só o que o trabalho exige, uma permissão por vez, justificada. O <code>permission denied</code> deixa de ser um problema e vira o banco fazendo o trabalho dele. Desenhe a matriz <strong>antes</strong> do <code>GRANT</code>.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Vestir o papel: SET ROLE e o “permission denied”</h3><p> Permissão que ninguém testou é um palpite. O dono do banco pode “vestir” um perfil, por um tempo, com o <strong><code>SET ROLE</code></strong>, e daí em diante o banco o trata como se fosse aquele perfil. Teste o técnico, uma linha por vez no DBeaver (<code>Ctrl+Enter</code>):</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SET</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">tecnico_role</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="n">setor</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">vw_usuario_publico</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id_usuario</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">vw_contato_usuario</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">tecnico</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">matricula</span><span class="p">,</span><span class="w"> </span><span class="n">nome</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">tecnico</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">matricula</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mf">2</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">SET
+ count
+-------
+    80
+(1 row)
+
+ERROR:  permission denied for table usuario
+    nome    |    setor
+------------+-------------
+ Caio Nunes | Professores
+(1 row)
+
+ERROR:  permission denied for view vw_contato_usuario
+ERROR:  permission denied for table tecnico
+ matricula |    nome
+-----------+------------
+ T-011     | Ana Souza
+ T-014     | Bruno Dias
+(2 rows)
+</pre></div>
+<p>Leia linha por linha, comparando com a matriz. O técnico lê os 80 chamados. A tabela <code>usuario</code>, não: <strong>“permissão negada para a tabela usuario”</strong>. Pela view sem contato, sim: ele sabe que o Caio é dos Professores. A view <strong>com</strong> contato, não (repare que a mensagem diz <em>view</em>). E a tabela <code>tecnico</code> inteira, não (o <code>*</code> pede o e-mail, que ele não pode ler), mas as duas colunas liberadas, sim. Agora, as escritas, dentro de uma transação:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">BEGIN</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span><span class="p">,</span><span class="w"> </span><span class="n">data_fechamento</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2026-12-21 11:30'</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">63</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">data_abertura</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2026-12-01 08:00'</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">63</span><span class="p">;</span>
+<span class="k">ROLLBACK</span><span class="p">;</span>
+<span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">63</span><span class="p">;</span>
+<span class="k">RESET</span><span class="w"> </span><span class="k">ROLE</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">BEGIN
+UPDATE 1
+ERROR:  permission denied for table chamado
+ROLLBACK
+ERROR:  permission denied for table chamado
+RESET
+</pre></div>
+<p>Fechar o chamado 63: <code>UPDATE 1</code>, funcionou (e o <code>ROLLBACK</code> desfez, porque era só um teste). Mudar a data de abertura: recusado, porque <code>data_abertura</code> não está na lista do <code>UPDATE</code> do técnico. Apagar o chamado: recusado. <strong>Recusado também é resultado certo</strong>: é o banco dizendo não, e a permissão funcionando. E a última linha é a mais importante: <strong><code>RESET ROLE</code></strong> tira a fantasia e devolve você ao dono.</p>
+<p>Esquecer o <code>RESET ROLE</code> é o erro mais comum do capítulo, e ele aparece disfarçado. Você testa o técnico, esquece, e vai dar uma permissão nova ao gestor:</p>
+<div class="code plain"><pre tabindex="0">ERROR:  permission denied for table usuario
+</pre></div>
+<p>“Permissão negada” rodando um <code>GRANT</code>? Você continua vestido de técnico, e técnico não concede nada. <strong>Erro de permissão “do nada”? Confira quem você é</strong>: <code>SELECT current_user;</code> mostra o papel atual (e <code>session_user</code>, quem conectou de verdade). No DBeaver, desconectar e conectar de novo também volta ao dono.</p>
+<p>Agora, o detalhe da quarta linha do <code>08_permissoes.sql</code>, o <code>GRANT … TO CURRENT_USER</code>. Sem ela, o <code>SET ROLE</code> dá um erro que parece absurdo, já que foi você quem criou o perfil:</p>
+<div class="code plain"><pre tabindex="0">ERROR:  permission denied to set role "teste_role"
+</pre></div>
+<p>Desde o PostgreSQL 16 (e o Neon usa versões recentes: confira a sua com <code>SELECT version();</code>), quem cria um papel ganha o direito de <strong>administrá-lo</strong> (dar e tirar o papel de outras pessoas, mudar senha, apagar), mas <strong>não</strong> o de vesti-lo. Para testar, o dono precisa se pôr no perfil, como faria com qualquer pessoa: <code>GRANT teste_role TO CURRENT_USER;</code> (o <code>CURRENT_USER</code> é você, quem está rodando). A documentação do Neon recomenda exatamente isso (ver Passo 6).</p>
+<p>Testar à mão é bom para entender; para conferir <strong>tudo</strong>, há o <code>conferir_permissoes.py</code>. Ele lê no <code>permissoes.json</code> a matriz do livro, escrita como testes (“o atendente <strong>pode</strong> ler a <code>vw_contato_usuario</code>”, “o atendente <strong>não pode</strong> ler a <code>usuario</code>”), veste cada perfil, roda cada comando numa transação que se desfaz no fim e mostra o resultado: <strong>OK</strong> quando o banco fez o que devia, <strong>FALTA</strong> quando o perfil devia poder e o banco recusou (falta um <code>GRANT</code>), <strong>A MAIS</strong> quando o perfil não devia poder e o banco deixou (falta um <code>REVOKE</code>). Para as pessoas, confere se têm <code>LOGIN</code>, se estão no perfil certo e se não receberam permissão direto. Rode com o banco do livro e o <code>08_permissoes.sql</code> aplicado:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">$ python conferir_permissoes.py --perfil gestor_role
+Conferindo permissões no banco helpdesk8, como neondb_owner. Nada fica gravado.
+
+gestor_role (perfil, Passo 4)
+  OK         pode     SELECT * FROM vw_chamados_por_tecnico
+  OK         pode     SELECT * FROM vw_prazo_estourado
+  OK         não pode SELECT * FROM chamado
+  OK         não pode SELECT * FROM vw_fila_abertos
+  OK         não pode SELECT * FROM vw_usuario_publico
+  OK         não pode SELECT * FROM vw_contato_usuario
+  OK         não pode UPDATE chamado SET status = status
+
+Resumo: 7 OK, 0 FALTA, 0 A MAIS, 0 ERRO, 0 NÃO EXISTE
+</pre></div>
+<p>Sem o <code>--perfil</code>, ele confere todos (o livro deu <code>44 OK</code> nos perfis e nas pessoas do capítulo, e <code>NÃO EXISTE</code> nos cinco perfis da Lista e do Para casa, que você ainda não criou). Para ver o conferidor pegando um erro, o livro estragou duas coisas de propósito: tirou o <code>SELECT (numero)</code> do atendente e deu <code>SELECT</code> na <code>usuario</code> direto para a Rita.</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">atendente_role (perfil, Passo 4)
+  OK         pode     SELECT nome, email, telefones FROM vw_contato_usuario
+  OK         pode     SELECT * FROM vw_fila_abertos
+  OK         pode     SELECT nivel, prazo FROM prioridade
+  FALTA      pode     INSERT INTO chamado (descricao, sala, nivel_prioridade, id_usuario) VALUES ('teste do conferidor', 'Lab 3', 'baixa', 1) RETURNING numero
+           -&gt; o banco recusou: permission denied for table chamado
+  ...
+rita_lopes (pessoa, Passo 4)
+  OK         tem LOGIN
+  OK         está no perfil atendente_role
+  A MAIS     permissão direto na pessoa (SELECT em usuario): mova para o perfil
+</pre></div>
+<p>O primeiro é o <code>RETURNING</code> de novo; o segundo é a regra “permissão no perfil, nunca na pessoa” (e, de quebra, a Rita estaria lendo os e-mails pela tabela, passando por cima da view). Desfaça os dois (<code>GRANT SELECT (numero) ON chamado TO atendente_role;</code> e <code>REVOKE SELECT ON usuario FROM rita_lopes;</code>) e rode de novo, até zerar o <code>FALTA</code> e o <code>A MAIS</code>.</p>
+<p>Por fim, o teste de verdade: <strong>entrar como a pessoa</strong>. O <code>SET ROLE</code> simula; o login prova. Primeiro, a senha. Gere uma senha forte no terminal, com o módulo <code>secrets</code> do Python (o gerador de números aleatórios feito para segurança):</p>
+<div class="code plain"><pre tabindex="0">$ python -c "import secrets; print(secrets.token_urlsafe(16))"
+</pre></div>
+<p>Ele escreve 22 letras, números, <code>-</code> e <code>_</code> sorteados (cada um gera a sua; nunca use a de um colega, nem a de um livro). No DBeaver, rode <strong>sem salvar no arquivo</strong>, trocando o <code>'Senha@Exemplo'</code> pela senha que você gerou:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">ALTER</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">ana_souza</span><span class="w"> </span><span class="k">PASSWORD</span><span class="w"> </span><span class="s1">'Senha@Exemplo'</span><span class="p">;</span>
+</pre></div>
+<p>O <code>'Senha@Exemplo'</code> está aí só para mostrar <strong>onde</strong> a senha vai, entre aspas simples, depois de <code>PASSWORD</code>. Ele <strong>não é uma senha</strong>: é um marcador de lugar (<em>placeholder</em>), e no Neon <strong>não funcionaria</strong> (o Neon recusa senha fraca, e o Passo 6 explica por que esta não passa). No PostgreSQL de uma máquina qualquer, que não confere a força da senha, ele seria aceito, e aí é pior: uma senha impressa num livro é a primeira que alguém tenta.</p>
+<p>O <strong><code>ALTER ROLE</code></strong> muda um papel que já existe (a senha, o <code>LOGIN</code>, o <code>VALID UNTIL</code> com uma data de validade). Feche a aba sem salvar: a senha não fica em script nenhum, nem no histórico do Git. Agora crie uma conexão nova no DBeaver (ou use o <code>psql</code> no terminal), com o usuário <code>ana_souza</code> e essa senha, e rode:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="k">current_user</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">vw_fila_abertos</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">email</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">usuario</span><span class="p">;</span>
+<span class="k">SET</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">gestor_role</span><span class="p">;</span>
+</pre></div>
+<p>O livro entrou pelo <code>psql</code> (<code>psql -h localhost -U ana_souza helpdesk8</code>), e o banco respondeu:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> current_user
+--------------
+ ana_souza
+(1 row)
+
+ count
+-------
+    17
+(1 row)
+
+ERROR:  permission denied for table usuario
+ERROR:  permission denied to set role "gestor_role"
+</pre></div>
+<p>A Ana é ela mesma (<code>current_user</code>), lê a fila pelo perfil de técnico (que ela herdou), não lê os e-mails, e não consegue se promover a gestor: o <code>SET ROLE</code> só funciona para os papéis de que a pessoa faz parte. A Rita, que ainda não tem senha, nem entra: <code>password authentication failed for user "rita_lopes"</code>.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">quatro regras de acesso</span></div>
+<p>(1) <strong>Um perfil por cargo</strong>, e permissão no perfil, nunca na pessoa. (2) <strong>Uma pessoa, um login</strong>: login compartilhado é igual a ninguém saber quem fez o quê. (3) <strong>Dono só para administrar</strong>: no dia a dia, até você entra com o seu login de técnico; o <code>neondb_owner</code> é para criar tabela, view e perfil. (4) <strong>Menor privilégio</strong>: comece do zero, conceda o que a matriz manda, e teste o que pode <strong>e</strong> o que não pode. E a quinta, que vem do <a href="lp3.html">LP3</a>: <strong>senha não entra em arquivo versionado</strong>.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Perfis e usuários no Neon</h3><p> Tudo o que você fez até aqui roda igual no Neon, pelo DBeaver ou pelo <strong>SQL Editor</strong> do painel. Mas o Neon tem duas portas para criar papéis, e elas não dão o mesmo resultado. O que segue foi conferido na documentação oficial do Neon, página <em>Manage roles</em> (<a href="https://neon.com/docs/manage/roles" rel="noopener">neon.com/docs/manage/roles</a>), atualizada em 18/12/2026 e consultada em 22/12/2026; o painel e as regras mudam de vez em quando, e vale conferir de novo.</p>
+<ul>
+<li>
+<p><strong>Pelo painel (Console).</strong> No projeto, escolha o branch, depois <em>Roles</em> (no grupo do banco Postgres) e <em>Add role</em>: digite o nome e clique em <em>Create</em>. A senha é gerada pelo Neon e <strong>aparece uma vez só</strong>, na hora: copie direto para o <code>.env</code> de quem vai usar. O detalhe que muda tudo: o papel criado pelo painel entra no <strong><code>neon_superuser</code></strong>, o grupo de administrador do Neon, que pode criar banco, criar papel e ler e escrever <strong>todos</strong> os dados. É o tipo de papel certo para um <strong>colega administrador</strong>, e o errado para um técnico ou um programa.</p>
+</li>
+<li>
+<p><strong>Pelo SQL</strong> (<code>CREATE ROLE … LOGIN PASSWORD '…'</code>, no DBeaver ou no SQL Editor). O papel nasce <strong>sem permissão nenhuma</strong> além do básico do esquema <code>public</code>: recebe só o que você der com <code>GRANT</code>. É o caminho para os perfis do help desk, e é o que o <code>08_permissoes.sql</code> faz (sem a senha). A forma do comando, com o marcador no lugar da senha, é esta:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">ana_souza</span><span class="w"> </span><span class="n">LOGIN</span><span class="w"> </span><span class="k">PASSWORD</span><span class="w"> </span><span class="s1">'Senha@Exemplo'</span><span class="p">;</span><span class="w">   </span><span class="c1">-- marcador: NÃO funciona no Neon</span>
+</pre></div>
+<p>A senha definida por SQL tem uma exigência que o PostgreSQL da sua máquina não tem: o Neon recusa senha fraca. A documentação pede <strong>pelo menos 60 bits de <em>entropia</em></strong> (a medida de quão difícil é adivinhar) e dá as regras para chegar lá: <strong>pelo menos 12 caracteres</strong>; <strong>letras minúsculas, maiúsculas, números e símbolos</strong> (como <code>!@#$%^&amp;*</code>) misturados; <strong>nada previsível</strong> (sequências como <code>1234</code>, <code>abcd</code>, <code>qwerty</code>, palavras comuns, palavras de dicionário); e <strong>nenhum caractere repetido mais de duas vezes seguidas</strong>. O Neon confere a senha quando a transação termina: se ela for fraca, o <code>CREATE ROLE</code> (ou o <code>ALTER ROLE … PASSWORD</code>) falha e nada muda. O <code>'Senha@Exemplo'</code> cai em duas regras: <strong>não tem número</strong> e é feito de duas palavras de dicionário (senha e exemplo), as primeiras que alguém tenta. Ter 13 caracteres, maiúscula e <code>@</code> não salva uma senha previsível. Já o <code>secrets.token_urlsafe(16)</code> (22 caracteres sorteados) passa com folga; se o Neon recusar uma gerada (por acaso, sem número ou sem símbolo), gere outra.</p>
+</li>
+</ul>
+<p>O que muda em relação ao PostgreSQL local:</p>
+<ul>
+<li><strong>Não existe superusuário para você.</strong> No Postgres instalado numa máquina, existe o <code>postgres</code>, que pode tudo e passa por cima de qualquer permissão. No Neon, nem o <code>neondb_owner</code> é superusuário: ele é membro do <code>neon_superuser</code>, que tem muitos poderes, mas não todos. Por isso o <code>GRANT perfil TO CURRENT_USER</code> do Passo 5 é necessário no Neon (a documentação recomenda exatamente esse comando para destravar o <code>SET ROLE</code> em papéis criados por SQL).</li>
+<li><strong>Os papéis são do branch.</strong> Cada branch tem a sua lista de papéis (até 500). Como cada aluno da turma tem o <strong>próprio projeto Neon</strong>, o seu <code>tecnico_role</code> não esbarra no do colega: todos usam os mesmos nomes do livro. Um branch novo copia os papéis do branch de onde saiu. No <a href="bd9.html">BD9</a>, quando você criar um branch para testar uma restauração, os perfis vão junto.</li>
+<li><strong>Login é uma string de conexão diferente.</strong> Para a Ana entrar, a string do <code>.env</code> dela troca o usuário e a senha: <code>postgresql://ana_souza:SENHA@…/neondb?sslmode=require</code>. O servidor e o banco são os mesmos. No painel, o botão <em>Connect</em> monta a string para o papel que você escolher.</li>
+<li><strong>Senha esquecida.</strong> Papel com senha pode ter a senha trocada pelo painel (<em>Reset password</em>, que gera uma nova) ou por SQL (<code>ALTER ROLE … PASSWORD</code>). Um papel criado por SQL <strong>sem</strong> senha só ganha a primeira senha por SQL.</li>
+<li><strong>Apagar.</strong> Um papel criado pelo painel não se apaga por SQL (só pelo painel); um criado por SQL se apaga por SQL, pelo dono que o criou (o <code>08_apagar_perfis.sql</code>).</li>
+<li><strong>Nomes proibidos.</strong> Nada que comece com <code>pg_</code>, nem <code>neon_superuser</code>, <code>public</code> e alguns outros nomes internos.</li>
+</ul>
+<p>Na prática, para a turma: <strong>todos os perfis e pessoas do help desk por SQL</strong>, pelo <code>08_permissoes.sql</code>, com as senhas definidas à mão no DBeaver. O painel fica só para olhar a lista de papéis (os criados por SQL também aparecem lá) e para gerar a string de conexão de cada um.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> LGPD para quem desenvolve: auditar o banco do help desk</h3><p> Um comando, e o CPF de todo mundo está no banco:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">cpf</span><span class="w"> </span><span class="nb">CHAR</span><span class="p">(</span><span class="mf">11</span><span class="p">);</span>
+</pre></div>
+<p>O banco aceita. Mas <strong>pode</strong>? Quem responde é a <strong>LGPD</strong>, a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709, de 2018), que diz o que uma empresa, uma escola ou um governo pode fazer com dados de pessoas. Ela parece assunto de advogado, mas boa parte dela cai em cima de quem desenvolve: quem escreve o <code>CREATE TABLE</code> decide o que a escola vai guardar, e quem escreve o <code>GRANT</code> decide quem vai ver. Os conceitos que você precisa, com o artigo da lei entre parênteses (cada um conferido no texto oficial; o endereço está no Para aprofundar):</p>
+<ul>
+<li><strong>Tratamento</strong> (art. 5º, X): <strong>toda</strong> operação com dado pessoal. Coletar é <code>INSERT</code>, guardar é <code>CREATE TABLE</code>, consultar é <code>SELECT</code>, compartilhar é mandar o resultado para alguém, eliminar é <code>DELETE</code>. Tudo o que você fez desde o <a href="bd4.html">BD4</a> é tratamento.</li>
+<li><strong>Dado pessoal</strong> (art. 5º, I): informação relacionada a uma pessoa natural (gente, e não empresa) <strong>identificada ou identificável</strong>. Não é só o nome e o CPF: e-mail, telefone, matrícula, placa do carro, foto, o IP do computador de casa, tudo o que leva a alguém, sozinho ou <strong>combinado</strong> com outra informação. A pergunta-teste: <strong>com isso, dá para chegar em alguém?</strong></li>
+<li><strong>Dado pessoal sensível</strong> (art. 5º, II): o que pode gerar discriminação, e por isso tem regras mais duras: origem racial ou étnica, religião, opinião política, filiação a sindicato ou a organização de caráter religioso, filosófico ou político, saúde, vida sexual, dado genético e biométrico (a digital do ponto, o rosto da catraca).</li>
+<li><strong>Titular</strong> (art. 5º, V): a pessoa a quem o dado se refere (o Caio). O <strong>controlador</strong> (art. 5º, VI) é quem decide o que fazer com o dado (aqui, a escola); quem desenvolve trabalha para ele.</li>
+<li><strong>Crianças e adolescentes</strong> (art. 14): o tratamento deve ser feito no <strong>melhor interesse</strong> deles. Numa escola, isso importa: se os alunos também abrirem chamados, os dados deles pedem cuidado redobrado.</li>
+</ul>
+<p>E os princípios (art. 6º), que são a parte mais prática para quem desenvolve. São dez; três deles você aplica a cada coluna:</p>
+<ol>
+<li><strong>Finalidade</strong>: para que serve esse dado? Tem de haver um propósito legítimo e informado à pessoa. A finalidade do banco do help desk é <strong>atender os chamados de TI do laboratório</strong>.</li>
+<li><strong>Necessidade</strong> (o “mínimo necessário”): o sistema funciona sem ele? Se funciona, ele não deve ser coletado. A lei fala em limitar o tratamento ao mínimo necessário para a finalidade.</li>
+<li><strong>Segurança</strong>: quem pode ver? Medidas técnicas para proteger o dado de acesso não autorizado, perda ou vazamento. As views e os <code>GRANT</code> deste capítulo são exatamente isso, e o artigo 46 pede essas medidas de quem trata dado pessoal.</li>
+</ol>
+<p>Com as três perguntas, o CPF cai na segunda: o <code>id_usuario</code> já identifica a pessoa dentro do sistema, e nenhum chamado precisa de CPF. A coluna <strong>não entra</strong>. Esse é o erro que a professora chama de <strong>“vai que um dia precisa”</strong>: uma tabela <code>usuario</code> com <code>cpf</code>, <code>data_nascimento</code>, <code>religiao</code> e <code>tipo_sanguineo</code>, “só para garantir”. No dia do vazamento, vaza tudo, inclusive o que ninguém usava, e dois deles são sensíveis. <strong>O dado mais seguro é o que não foi coletado.</strong></p>
+<p>Agora, a auditoria. A professora faz esse exercício em grupo: pegar o banco, coluna por coluna, e responder às quatro perguntas (é pessoal? é sensível? precisa? quem vê?). O banco do help desk tem 36 colunas nas 10 tabelas; as que importam para a LGPD são estas:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Coluna</th>
+<th scope="col">Dado pessoal?</th>
+<th scope="col">Para quê</th>
+<th scope="col">Precisa?</th>
+<th scope="col">Quem vê (depois deste capítulo)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>usuario.nome</code></td>
+<td>Sim</td>
+<td>Saber quem pediu</td>
+<td>Sim</td>
+<td>Atendente e técnico, pelas views</td>
+</tr>
+<tr>
+<td><code>usuario.email</code></td>
+<td>Sim (tem o nome da pessoa)</td>
+<td>Avisar a pessoa</td>
+<td>Sim</td>
+<td>Só o atendente (<code>vw_contato_usuario</code>)</td>
+</tr>
+<tr>
+<td><code>telefone_usuario.telefone</code></td>
+<td>Sim</td>
+<td>Ligar de volta</td>
+<td>Sim, opcional (o Caio não tem)</td>
+<td>Só o atendente</td>
+</tr>
+<tr>
+<td><code>usuario.setor</code></td>
+<td>Às vezes: setor com uma pessoa só identifica</td>
+<td>Achar o local</td>
+<td>Sim</td>
+<td>Atendente e técnico</td>
+</tr>
+<tr>
+<td><code>usuario.id_usuario</code>, <code>chamado.id_usuario</code></td>
+<td>Sim, indireto: é um <strong>pseudônimo</strong> (leva à pessoa pela tabela <code>usuario</code>)</td>
+<td>Ligar o chamado à pessoa</td>
+<td>Sim</td>
+<td>Técnico e atendente</td>
+</tr>
+<tr>
+<td><code>tecnico.nome</code>, <code>tecnico.matricula</code></td>
+<td>Sim (de funcionário também é dado pessoal)</td>
+<td>Saber quem atendeu</td>
+<td>Sim</td>
+<td>Técnico; o gestor vê o nome no relatório</td>
+</tr>
+<tr>
+<td><code>tecnico.email</code></td>
+<td>Sim</td>
+<td>Contato interno</td>
+<td>Para a administração</td>
+<td>Só o dono</td>
+</tr>
+<tr>
+<td><code>chamado_tecnico</code> (quem atendeu, quando)</td>
+<td>Sim, indireto: mede o trabalho de uma pessoa</td>
+<td>Distribuir e acompanhar</td>
+<td>Sim</td>
+<td>Técnico; o gestor vê só o total</td>
+</tr>
+<tr>
+<td><code>chamado.descricao</code>, <code>andamento.texto</code></td>
+<td><strong>Pode ter</strong>: é texto livre</td>
+<td>Descrever o problema</td>
+<td>Sim</td>
+<td>Técnico (e o atendente escreve a descrição)</td>
+</tr>
+<tr>
+<td><code>chamado.detalhes_tecnicos</code> (ponto, IP)</td>
+<td>Em geral não: é o IP da máquina do laboratório</td>
+<td>Diagnóstico</td>
+<td>Sim</td>
+<td>Técnico</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nenhuma coluna do help desk é <strong>sensível</strong>, e é bom que seja assim: a finalidade não pede. Mas repare nas duas linhas que mais pegam gente experiente. O <strong>setor</strong>: o Hugo é o único usuário sem setor, e a Biblioteca tem só duas pessoas; um relatório “chamados por setor” com uma linha “Biblioteca: 14” fala, na prática, de duas pessoas identificáveis (a Lista volta a isso). E o <strong>texto livre</strong>: a coluna <code>descricao</code> não foi feita para dado pessoal, mas qualquer um escreve nela o que quiser. Procure no banco do livro: o andamento do chamado 63 diz “Conta bloqueada por tentativas erradas; aguardando a secretaria”, e a descrição do 28 é “Senha do professor bloqueada”. Hoje, inofensivo. Amanhã, alguém escreve “a professora Fulana, que está de licença médica, pediu…”, e um dado <strong>sensível</strong> (saúde) entrou numa coluna que o técnico, o relatório e a IA leem. Texto livre se trata como dado pessoal.</p>
+<p>Para fechar a auditoria, pergunte ao próprio banco <strong>quem vê o contato</strong>, com o catálogo do Passo 4:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">grantee</span><span class="p">,</span><span class="w"> </span><span class="n">table_name</span><span class="p">,</span><span class="w"> </span><span class="n">privilege_type</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">information_schema</span><span class="mf">.</span><span class="n">role_table_grants</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">table_name</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'usuario'</span><span class="p">,</span><span class="w"> </span><span class="s1">'telefone_usuario'</span><span class="p">,</span><span class="w"> </span><span class="s1">'vw_contato_usuario'</span><span class="p">)</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">grantee</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="k">current_user</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">grantee</span><span class="p">,</span><span class="w"> </span><span class="n">table_name</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">    grantee     |     table_name     | privilege_type
+----------------+--------------------+----------------
+ atendente_role | vw_contato_usuario | SELECT
+(1 row)
+</pre></div>
+<p>Uma linha: o único perfil que alcança e-mail e telefone é o do balcão, e pela view. Esse é o resultado que a auditoria deve mostrar, e é o tipo de prova que um técnico leva para a reunião com o encarregado de dados da escola: “quem vê o telefone? Só o balcão, pela <code>vw_contato_usuario</code>; está no catálogo, e o <code>conferir_permissoes.py</code> testa”. <strong>A ferramenta é a mesma do Passo 4. O motivo, agora, é a lei.</strong></p>
+<p>Três ideias da lei que viram decisão de banco:</p>
+<p><strong>Anonimização × pseudonimização.</strong> <strong>Anonimizar</strong> (art. 5º, XI) é tirar do dado a possibilidade de chegar na pessoa, de um jeito que não tem volta com os meios razoáveis disponíveis. Dado anonimizado <strong>deixa de ser dado pessoal</strong> (art. 12). Exemplo: “o setor Professores abriu 41 chamados” (seis pessoas, nenhuma identificável). <strong>Pseudonimizar</strong> (a definição está no art. 13, § 4º, dentro do artigo sobre pesquisas em saúde pública, mas é a que todo mundo usa) é trocar o identificador por um código, guardando <strong>em outro lugar, protegido</strong> a tabela que desfaz a troca. O dado pseudonimizado <strong>continua sendo dado pessoal</strong>, porque quem tem a tabela volta à pessoa. O banco do help desk já é pseudonimizado por natureza: o chamado guarda o <code>id_usuario</code> (15), e não o nome (Carolina Duarte); quem não tem acesso à <code>usuario</code> vê só o número. Cuidado com a falsa anonimização: tirar o nome não basta se sobra o resto. “O chamado da webcam da Coordenação, aberto em 13 de novembro às 15h30” só pode ser de uma pessoa, mesmo sem o nome.</p>
+<p><strong>Retenção.</strong> A lei diz quando o tratamento <strong>termina</strong> (arts. 15 e 16): quando a finalidade foi alcançada ou o dado deixou de ser necessário, ele deve ser eliminado (ou anonimizado), salvo exceções, como uma obrigação legal de guardar. Para o help desk, isso pede uma <strong>política de retenção</strong>, escrita e decidida pela escola: por exemplo, “chamado fechado há mais de um ano perde o vínculo com a pessoa”. A consulta que encontra os candidatos você já sabe escrever (a Lista pede uma versão com 90 dias). A decisão do prazo não é de quem desenvolve; executá-la direito, é.</p>
+<p><strong>Os direitos do titular</strong> (art. 18). O Caio pode pedir à escola: confirmar se ela tem dados dele, <strong>acessar</strong> esses dados, <strong>corrigir</strong> o que estiver errado e pedir a eliminação do que for desnecessário, entre outros. Em SQL, isso é um <code>SELECT</code>, um <code>UPDATE</code> e uma decisão sobre o <code>DELETE</code> (que, no help desk, esbarra no <code>RESTRICT</code> do <a href="bd5.html">BD5</a>: o histórico do chamado fica, e o vínculo com a pessoa pode sair). O Desafio pede o “dossiê” do Caio. E se a escola errar? A <strong>ANPD</strong> (Autoridade Nacional de Proteção de Dados) fiscaliza e aplica sanções (art. 55-J, IV), e as sanções estão no art. 52: da advertência à multa de até 2% do faturamento, limitada a R$ 50 milhões por infração. O prejuízo maior, porém, é a confiança de quem entregou o dado.</p>
+<p>E a regra que este livro segue desde a primeira página ganha agora o nome certo. <strong>Dados reais de chamados nunca vão para uma IA nem para o GitHub.</strong> O banco do livro é inventado do começo ao fim: os nomes não são de ninguém, os e-mails usam o domínio <code>example.com</code> (reservado, no mundo todo, para exemplos) e os telefones foram montados com o <code>id_usuario</code> no final. Num help desk de verdade, colar linhas da tabela <code>usuario</code> num chat de IA é <strong>compartilhar</strong> dado pessoal com uma empresa de fora, sem finalidade combinada com o titular; e um <code>pg_dump</code> do banco no GitHub fica no histórico do repositório para sempre, mesmo depois de apagado. Para pedir ajuda a uma IA, mande a <strong>estrutura</strong> (os <code>CREATE TABLE</code> e o <code>CREATE VIEW</code>) e dados inventados; se precisar de um exemplo parecido com o real, pseudonimize <strong>antes</strong> (o exercício 14 da Lista faz isso em Python) e releia o texto livre. E o <code>.env</code> com a senha do dono continua onde sempre esteve: fora do Git e fora de qualquer chat.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">finalidade, necessidade e segurança, coluna por coluna</span></div>
+<p>Antes de criar uma coluna: <strong>para que</strong> ela serve (finalidade)? O sistema funciona <strong>sem</strong> ela (necessidade)? <strong>Quem</strong> pode vê-la (segurança)? Se a coluna é pessoal e o sistema precisa dela, ela fica, e o banco controla o acesso: uma view para cada necessidade, um <code>GRANT</code> para cada perfil. Se o sistema não precisa, ela não entra. Classificar, cortar, proteger: a LGPD na hora do <code>CREATE TABLE</code>.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>relation "vw_…" already exists</code></td>
+<td><code>CREATE VIEW</code> rodado de novo, ou o nome já é de uma tabela</td>
+<td><code>CREATE OR REPLACE VIEW</code> (ou outro nome)</td>
+</tr>
+<tr>
+<td><code>column "nome" specified more than once</code></td>
+<td>Duas colunas com o mesmo nome no <code>SELECT</code> da view</td>
+<td>Apelido em cada uma: <code>u.nome AS usuario, t.nome AS tecnico</code></td>
+</tr>
+<tr>
+<td>A coluna da conta se chama <code>?column?</code></td>
+<td>Conta sem apelido na view</td>
+<td><code>… AS limite</code></td>
+</tr>
+<tr>
+<td><code>cannot drop columns from view</code> / <code>cannot change name of view column</code></td>
+<td>O <code>CREATE OR REPLACE</code> só acrescenta colunas no fim</td>
+<td>Para tirar ou reordenar: <code>DROP VIEW</code> e criar de novo (e dar os <code>GRANT</code> de novo)</td>
+</tr>
+<tr>
+<td>A view que escondia o e-mail passou a mostrar</td>
+<td>Um <code>CREATE OR REPLACE</code> acrescentou a coluna, e o banco aceitou</td>
+<td>Leia a lista de colunas antes; <code>DROP VIEW</code> e o script certo</td>
+</tr>
+<tr>
+<td><code>cannot drop table … because other objects depend on it</code></td>
+<td>Há views (ou FKs) que usam a tabela</td>
+<td>Rode o <code>08_apagar_views.sql</code> antes do <code>04_apagar_tabelas.sql</code>; <code>CASCADE</code> só lendo a lista</td>
+</tr>
+<tr>
+<td><code>cannot insert into view "vw_fila_abertos"</code></td>
+<td>View com <code>JOIN</code> não aceita <code>INSERT</code></td>
+<td>Grave na tabela (com a permissão certa); a view é para ler</td>
+</tr>
+<tr>
+<td><code>syntax error at or near "TO"</code> num <code>REVOKE</code></td>
+<td><code>REVOKE … TO</code></td>
+<td><code>GRANT … TO</code>, <code>REVOKE … FROM</code></td>
+</tr>
+<tr>
+<td><code>role "atendente" does not exist</code></td>
+<td>O nome não bate com o do <code>CREATE ROLE</code> (faltou o <code>_role</code>)</td>
+<td>Use o nome exato: <code>atendente_role</code></td>
+</tr>
+<tr>
+<td><code>role "atendente_role" already exists</code></td>
+<td>O <code>08_permissoes.sql</code> rodou duas vezes</td>
+<td>Siga (o papel está lá) ou rode o <code>08_apagar_perfis.sql</code> antes</td>
+</tr>
+<tr>
+<td><code>permission denied to set role "…"</code></td>
+<td>No PostgreSQL 16 e no Neon, quem cria o papel não o veste sozinho</td>
+<td><code>GRANT perfil TO CURRENT_USER;</code></td>
+</tr>
+<tr>
+<td><code>permission denied for table …</code> rodando um <code>GRANT</code></td>
+<td>Você continua de <code>SET ROLE</code> (esqueceu o <code>RESET ROLE</code>)</td>
+<td><code>RESET ROLE;</code> e confira com <code>SELECT current_user;</code></td>
+</tr>
+<tr>
+<td><code>permission denied for table chamado</code> no <code>INSERT … RETURNING numero</code></td>
+<td>Devolver o número é ler a coluna</td>
+<td><code>GRANT SELECT (numero) ON chamado TO atendente_role;</code></td>
+</tr>
+<tr>
+<td><code>UPDATE</code> recusado, mas o perfil tem <code>UPDATE (status)</code></td>
+<td>O <code>WHERE numero = …</code> lê o <code>numero</code>, e o perfil não pode ler</td>
+<td>O perfil precisa de <code>SELECT</code> nas colunas do <code>WHERE</code></td>
+</tr>
+<tr>
+<td>O <code>REVOKE</code> respondeu <code>REVOKE</code>, mas o perfil continua podendo</td>
+<td>Tirou de quem não tinha (ou de outro objeto): o banco não avisa</td>
+<td>Confira no catálogo ou com o <code>conferir_permissoes.py</code></td>
+</tr>
+<tr>
+<td><code>TRUNCATE</code> aparece como <code>A MAIS</code></td>
+<td>O <code>GRANT ALL</code> inclui <code>TRUNCATE</code>, <code>REFERENCES</code> e <code>TRIGGER</code>, e o <code>REVOKE</code> tirou só três</td>
+<td><code>REVOKE ALL ON … FROM …</code> e conceda de novo só o necessário</td>
+</tr>
+<tr>
+<td><code>permission denied to drop objects</code> no <code>DROP OWNED BY</code></td>
+<td>O dono não está no perfil</td>
+<td><code>GRANT perfil TO CURRENT_USER;</code> antes</td>
+</tr>
+<tr>
+<td><code>role "…" cannot be dropped because some objects depend on it</code></td>
+<td>O papel ainda tem permissões</td>
+<td><code>DROP OWNED BY perfil;</code> (ou <code>REVOKE</code>) antes do <code>DROP ROLE</code></td>
+</tr>
+<tr>
+<td><code>password authentication failed for user "rita_lopes"</code></td>
+<td>O papel tem <code>LOGIN</code>, mas ainda não tem senha (ou a senha está errada)</td>
+<td><code>ALTER ROLE rita_lopes PASSWORD '…';</code> com uma senha gerada</td>
+</tr>
+<tr>
+<td>O Neon recusa a senha do <code>CREATE ROLE</code> (ou do <code>ALTER ROLE</code>)</td>
+<td>Senha fraca: o Neon pede pelo menos 60 bits de entropia (12 caracteres ou mais, com minúscula, maiúscula, número e símbolo, sem sequência nem palavra). O marcador <code>'Senha@Exemplo'</code> do livro é recusado</td>
+<td><code>python -c "import secrets; print(secrets.token_urlsafe(16))"</code> e cole a senha gerada no lugar do marcador</td>
+</tr>
+<tr>
+<td>A senha da Ana apareceu no GitHub</td>
+<td>O <code>ALTER ROLE … PASSWORD</code> foi salvo no <code>08_permissoes.sql</code></td>
+<td>Troque a senha <strong>na hora</strong> e tire a linha do script (o histórico do Git guarda a antiga)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “crie em PostgreSQL os perfis de acesso de um help desk: atendente, técnico e gestor”, e cole <strong>só</strong> os <code>CREATE TABLE</code> (nunca linhas da tabela <code>usuario</code>, nunca o <code>.env</code>). Antes de rodar, procure os vícios: <code>GRANT ALL</code> ou <code>GRANT ALL ON ALL TABLES IN SCHEMA public</code> “para simplificar” (o contrário do menor privilégio); perfil com <code>LOGIN</code> e senha escrita no script (<code>CREATE ROLE tecnico WITH LOGIN PASSWORD 'tecnico123'</code>), o que junta dois erros, login compartilhado e senha no Git; <code>GRANT</code> direto para a pessoa; <code>REVOKE … TO</code>; <code>DELETE</code> para o técnico “caso precise corrigir”; <code>SELECT</code> na tabela <code>usuario</code> para o técnico, em vez de uma view sem contato; e sintaxe de outro banco (<code>GRANT … IDENTIFIED BY</code>, do MySQL e do Oracle antigo, ou <code>CREATE USER</code> com opções que o PostgreSQL não tem). Peça depois “uma view que esconda os dados pessoais do usuário” e confira se ela não usa <code>SELECT *</code> (que traria o e-mail) e se a IA lembrou que, sem o <code>GRANT</code> só na view, a view não esconde nada. A IA não sabe a finalidade do <strong>seu</strong> sistema: a matriz de permissões é decisão sua. Rode o script num banco de teste, passe pelo <code>conferir_permissoes.py</code> e leia cada <code>A MAIS</code>. E repare em você mesmo: se, para explicar o problema, deu vontade de colar dados reais no chat, pare. A estrutura e dados inventados bastam.</p>
+<h2 id="no-celular">No celular</h2>
+<p>O <strong>SQL Editor</strong> do Neon roda no navegador do celular, e tudo deste capítulo funciona lá: o <code>08_views.sql</code>, o <code>08_permissoes.sql</code>, o <code>SET ROLE</code> e o <code>RESET ROLE</code> (rode um comando por vez e leia cada <code>permission denied</code>). O painel do Neon no celular também mostra a lista de papéis do branch (<em>Roles</em>): confira se os sete do capítulo aparecem. A senha, gere no computador ou no <strong>Pydroid 3</strong> (o <code>import secrets</code> funciona igual) e defina com <code>ALTER ROLE … PASSWORD</code> no SQL Editor; não mande a senha por mensagem para si mesmo. O exercício 14 da Lista (Python puro, sem banco) roda inteiro no Pydroid 3, com o <code>pytest</code> instalado pelo menu <em>Pip</em>.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visão (view)</td>
+<td>View</td>
+</tr>
+<tr>
+<td>Criar ou substituir</td>
+<td>Create or replace</td>
+</tr>
+<tr>
+<td>Linguagem de controle de dados</td>
+<td>Data Control Language (DCL)</td>
+</tr>
+<tr>
+<td>Conceder, revogar</td>
+<td>Grant, revoke</td>
+</tr>
+<tr>
+<td>Papel, perfil (papel de grupo), usuário</td>
+<td>Role, group role, user</td>
+</tr>
+<tr>
+<td>Permissão, privilégio</td>
+<td>Permission, privilege</td>
+</tr>
+<tr>
+<td>Princípio do menor privilégio</td>
+<td>Principle of least privilege</td>
+</tr>
+<tr>
+<td>Permissão negada</td>
+<td>Permission denied</td>
+</tr>
+<tr>
+<td>Vestir o papel, voltar ao papel original</td>
+<td>Set role, reset role</td>
+</tr>
+<tr>
+<td>Catálogo de informações</td>
+<td>Information schema</td>
+</tr>
+<tr>
+<td>Concedido (quem recebeu)</td>
+<td>Grantee</td>
+</tr>
+<tr>
+<td>Dado pessoal, dado pessoal sensível</td>
+<td>Personal data, sensitive personal data</td>
+</tr>
+<tr>
+<td>Titular, controlador, encarregado</td>
+<td>Data subject, controller, data protection officer (DPO)</td>
+</tr>
+<tr>
+<td>Anonimização, pseudonimização</td>
+<td>Anonymization, pseudonymization</td>
+</tr>
+<tr>
+<td>Retenção (tempo de guarda)</td>
+<td>Data retention</td>
+</tr>
+<tr>
+<td>LGPD</td>
+<td>Equivalente europeu: GDPR</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) <strong>O programa com o perfil certo.</strong> No <a href="bd7.html">BD7</a>, o <code>chamados_bd.py</code> entrava como dono. Defina uma senha para o <code>app_chamados</code> (gerada, como no Passo 5), crie um <code>.env.balcao</code> com a string de conexão dele (o mesmo servidor, outro usuário e outra senha; e ponha o <code>.env.balcao</code> no <code>.gitignore</code>) e faça o programa usá-lo (<code>conectar(PASTA / ".env.balcao")</code>). Rode as quatro funções. O livro testou: só o <code>abrir_chamado</code> funciona; o <code>buscar_usuario</code> dá <code>permission denied for table usuario</code>, o <code>listar_abertos</code> dá <code>permission denied for table chamado</code> e o <code>relatorio_por_tecnico</code> dá <code>permission denied for table tecnico</code>. <strong>Não resolva dando mais permissão ao perfil</strong>: reescreva as funções para usar as views que o atendente pode ler (qual view tem o e-mail? qual tem a fila com o prazo?). O relatório por técnico é o único caso em que a pergunta é outra: o balcão <strong>precisa</strong> desse relatório? Decida, justifique em duas linhas no README e, se a resposta for sim, escreva o <code>GRANT</code> (em qual view?). No fim, os testes do <a href="bd7.html">BD7</a> (<code>pytest</code>) têm de continuar passando, e o <code>conferir_permissoes.py --perfil atendente_role</code> também.</p>
+<p>(b) <strong>O dossiê do titular.</strong> O Caio Nunes pediu à escola, com base no artigo 18 da LGPD, “todos os dados que vocês têm sobre mim”. Escreva as consultas que respondem: o cadastro dele (com o contato), os chamados que ele abriu (número, descrição, sala, status, abertura) e os andamentos desses chamados. <em>Confira:</em> 1 linha de cadastro, 10 chamados e 3 andamentos. Depois responda: (1) qual dos perfis do capítulo consegue rodar as três consultas? (Nenhum consegue sozinho: por quê? E isso é um problema ou uma proteção?) (2) Os nomes dos técnicos que atenderam o Caio entram no dossiê dele? (Dica: de quem é esse dado?) (3) Se o Caio pedir para <strong>apagar</strong> os dados, o que o banco do help desk deixa fazer, e o que a escola deveria fazer com os chamados antigos dele?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem. Antes de começar, rode o <code>06_popular.sql</code>, o <code>08_views.sql</code> e o <code>08_permissoes.sql</code> (se ainda não rodou). Há três jeitos de conferir, e cada exercício diz qual: (1) <strong>as consultas e as views</strong> vão no <code>respostas.sql</code>, embaixo do marcador do exercício, <strong>um comando por marcador</strong>, e se conferem com <code>python conferir_consultas.py respostas.sql</code> (ou só um: <code>--so 5</code>). Nos exercícios de view, o conferidor roda o seu <code>CREATE VIEW</code> no rascunho e consulta a view criada; o nome da view tem de ser exatamente o do enunciado, e os nomes das colunas não contam, só o conteúdo e a ordem delas. (2) <strong>As permissões</strong> vão no <code>permissoes_lista.sql</code>, que você roda no seu banco (<code>Alt+X</code>), e se conferem com <code>python conferir_permissoes.py --perfil nome_do_perfil</code>. (3) <strong>O Python</strong> se confere com <code>pytest lista</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li>Da <code>vw_fila_abertos</code>: número, descrição e limite dos chamados de prioridade <strong>alta</strong>, do limite mais antigo para o mais novo. <em>Confira</em> (<code>conferir_consultas.py</code>): 4 linhas, começando pelo 63. Quantos <code>JOIN</code> você escreveu? Quantos o banco rodou?</li>
+<li>Crie a view <code>vw_chamados_por_status</code>, com o status, quantos chamados e a porcentagem do total (uma casa): é o R2 do <a href="bd7.html">BD7</a> com nome. <em>Confira:</em> a view tem 3 linhas e 3 colunas. Se o conferidor disser “a quantidade de linhas bate, mas o conteúdo não”, confira o <code>100.0</code> do <a href="bd7.html">BD7</a>.</li>
+<li>Da <code>vw_usuario_publico</code>: setor e quantas pessoas há em cada setor, da maior para a menor; no empate, pelo setor. <em>Confira:</em> 5 linhas, e a última é a do setor vazio, com 1. Que setores identificam uma pessoa, ou quase? Por que isso importa para um relatório “chamados por setor”?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="4">
+<li>Crie a view <code>vw_chamados_por_categoria</code>: o relatório por categoria do <a href="bd7.html">BD7</a> (o R4 do <code>07_relatorios.sql</code>, com o <code>(sem triagem)</code>), sem o <code>ORDER BY</code>. <em>Confira:</em> 8 linhas e 4 colunas.</li>
+<li>A coordenação quer a categoria na fila. Com <code>CREATE OR REPLACE VIEW</code>, acrescente à <code>vw_fila_abertos</code> a coluna <code>categoria</code> (o nome da categoria, ou <code>(sem triagem)</code> para os que ainda não passaram pela triagem). <em>Confira:</em> a view continua com 17 linhas, agora com 10 colunas. Tente antes pôr a categoria <strong>no meio</strong> das colunas e leia o erro. E responda: as permissões que o atendente e o técnico tinham na view continuam lá? Como você confere?</li>
+<li>Crie a view <code>vw_chamados_para_analise</code>, para uma análise da coordenação sobre o tempo de atendimento, <strong>sem nenhum dado de pessoa</strong>: número, categoria (com o <code>(sem triagem)</code>), sala, prioridade, status, o <strong>dia</strong> da abertura (sem a hora: <code>data_abertura::date</code>) e as horas até o fechamento (uma casa, vazio para os não fechados). <em>Confira:</em> 80 linhas e 7 colunas. Se voltarem 77, você perdeu alguém no <code>JOIN</code>. Depois, responda: essa view é anonimizada ou pseudonimizada? Ainda dá para chegar em alguém por ela? (Pense no chamado 52, “Webcam da coordenação”.)</li>
+<li><strong>Perfil de auditoria.</strong> Crie o perfil <code>auditor_role</code> (sem login), que lê <strong>só</strong> as quatro views de relatório: <code>vw_chamados_por_tecnico</code>, <code>vw_prazo_estourado</code> e as dos exercícios 2 e 4. <em>Confira</em> (<code>conferir_permissoes.py --perfil auditor_role</code>): 8 OK. Se aparecer “não consegui vestir o perfil”, você esqueceu uma linha do Passo 5.</li>
+<li><strong>O estagiário que recebeu tudo.</strong> O <code>permissoes_lista.sql</code> começa com três linhas que alguém escreveu “para não dar erro”: <code>CREATE ROLE estagiario_role NOLOGIN;</code>, <code>GRANT estagiario_role TO CURRENT_USER;</code> e <code>GRANT ALL ON chamado, usuario TO estagiario_role;</code>. Rode-as. O estagiário só precisa <strong>ler os chamados</strong>. Com <code>REVOKE</code> e <code>GRANT</code>, deixe o perfil com o mínimo. <em>Confira:</em> 7 OK. Tente primeiro tirar só <code>INSERT</code>, <code>UPDATE</code> e <code>DELETE</code> do <code>chamado</code> e veja o que o conferidor diz sobre o <code>TRUNCATE</code>.</li>
+<li><strong>A triagem.</strong> Crie o perfil <code>triagem_role</code>: lê os chamados e as categorias e <strong>classifica</strong> o chamado (muda a categoria e a prioridade), sem mexer em mais nenhuma coluna. <em>Confira:</em> 8 OK.</li>
+<li><strong>Uma pessoa nova.</strong> O técnico Bruno Dias (T-014) vai usar o banco. Crie o login <code>bruno_dias</code>, ponha-o no perfil certo e defina uma senha gerada (sem salvar no arquivo). <em>Confira</em> (<code>--perfil bruno_dias</code>): 3 OK. Depois, entre no DBeaver com ele (conexão nova) e tente ler a <code>vw_contato_usuario</code>. O que acontece?</li>
+<li><strong>Auditoria pelo catálogo.</strong> Escreva duas consultas no <code>information_schema</code>: (a) todas as permissões de tabela e view do <code>tecnico_role</code> (objeto e permissão); (b) as colunas em que o <code>tecnico_role</code> tem <code>UPDATE</code> (na <code>column_privileges</code>). <em>Confira:</em> (a) 11 linhas; (b) 4 linhas. (Este se confere pelo número de linhas, porque depende das permissões do seu banco.)</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="12">
+<li><strong>Relatório sem grupo pequeno.</strong> Crie a view <code>vw_movimento_por_setor</code>: setor, quantos chamados e quantas <strong>pessoas diferentes</strong> abriram chamado, <strong>só dos setores com 3 pessoas ou mais</strong> (um setor de 1 ou 2 pessoas, num relatório, identifica a pessoa). <em>Confira:</em> 3 linhas. Se voltarem 4, o filtro está contando chamados, e não pessoas.</li>
+<li><strong>Retenção.</strong> Supondo uma política de retenção de 90 dias: número, sala e data de fechamento dos chamados <strong>fechados há mais de 90 dias</strong>, do mais antigo para o mais recente (no empate, pelo número: o 8 e o 11 fecharam no mesmo minuto). Use <code>CURRENT_DATE</code> (o conferidor congela o relógio no “hoje” do livro, 21/12/2026). <em>Confira:</em> 14 linhas. Escreva no comentário o que a escola faria com esses chamados, se a política fosse de verdade (apagar? anonimizar? o quê, exatamente?).</li>
+<li><strong>Python: preparar dados sem expor pessoas.</strong> No <code>lista/lgpd.py</code>, complete (a) <code>mascarar_email</code>, que transforma <code>caio.nunes@example.com</code> em <code>c***@example.com</code>; (b) <code>mascarar_telefone</code>, que troca por <code>*</code> todos os dígitos menos os 4 últimos (<code>(11) 98765-0002</code> vira <code>(**) *****-0002</code>); e (c) <code>pseudonimizar(chamados)</code>, que troca o usuário por <code>U01</code>, <code>U02</code>… (o mesmo usuário, o mesmo código), tira o nome e o e-mail e devolve também a tabela que desfaz a troca, sem mudar a lista recebida (o <code>dict</code> novo do <a href="lp10.html">LP10</a>). <em>Confira:</em> <code>pytest lista</code> passa os 8 testes. Onde você guardaria a tabela de pseudônimos? E por que a descrição do chamado ainda precisa ser lida por uma pessoa antes de sair do banco?</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes. Teste tudo dentro de <code>BEGIN</code> … <code>ROLLBACK</code>.</p>
+<ol>
+<li><strong>Cada um vê só as suas linhas (Row-Level Security).</strong> O <code>GRANT</code> controla tabelas e colunas; as <strong>políticas de segurança por linha</strong> controlam <strong>linhas</strong>. Com <code>ALTER TABLE chamado ENABLE ROW LEVEL SECURITY;</code> e <code>CREATE POLICY triagem_so_abertos ON chamado FOR SELECT TO triagem_role USING (status = 'aberto');</code>, a triagem passa a ver só os 8 abertos. Mas o técnico, que não tem política nenhuma, passa a ver <strong>zero</strong> chamados: descubra por quê e crie a política que devolve os 80 a ele. Documentação: <a href="https://postgresql.org/docs/current/ddl-rowsecurity.html" rel="noopener">postgresql.org/docs/current/ddl-rowsecurity.html</a>.</li>
+<li><strong>View com os direitos de quem consulta.</strong> Por padrão, a view lê as tabelas com os direitos do dono (por isso ela é portão). Desde o PostgreSQL 15, <code>ALTER VIEW vw_chamados_por_tecnico SET (security_invoker = true);</code> faz a view usar os direitos de <strong>quem consulta</strong>. Teste com o gestor e explique o <code>permission denied</code> que aparece. Quando isso seria útil? Documentação: <a href="https://postgresql.org/docs/current/sql-createview.html" rel="noopener">postgresql.org/docs/current/sql-createview.html</a>.</li>
+<li><strong>Permissão para o que ainda vai existir.</strong> Toda view nova do relatório precisa de um <code>GRANT</code> novo para o gestor. O <code>ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO gestor_role;</code> concede <strong>de antemão</strong> o <code>SELECT</code> em toda tabela e view que o dono criar daqui para a frente. Teste com uma view nova. Por que isso é perigoso para o menor privilégio (pense na próxima tabela com dado pessoal)? Documentação: <a href="https://postgresql.org/docs/current/sql-alterdefaultprivileges.html" rel="noopener">postgresql.org/docs/current/sql-alterdefaultprivileges.html</a>.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li><code>sql/08_views.sql</code> cria as cinco views, roda de novo sem erro e está no Git</li>
+<li>Sei o que a view guarda (a consulta) e o que não guarda (os dados), e por que ela não leva <code>ORDER BY</code></li>
+<li>Sei o que o <code>CREATE OR REPLACE VIEW</code> aceita (coluna nova no fim) e o que exige <code>DROP VIEW</code></li>
+<li>Desenhei a matriz de permissões antes de escrever os <code>GRANT</code></li>
+<li><code>sql/08_permissoes.sql</code> cria os três perfis e as quatro pessoas, sem nenhuma senha no arquivo</li>
+<li>Uso <code>GRANT</code> em tabela, em coluna e em view, e <code>REVOKE … FROM</code></li>
+<li>Testei cada perfil com <code>SET ROLE</code> e voltei com <code>RESET ROLE</code>; entrei no banco com o login de uma pessoa</li>
+<li>O <code>conferir_permissoes.py</code> dá zero <code>FALTA</code> e zero <code>A MAIS</code> nos perfis do capítulo</li>
+<li>Sei explicar dado pessoal, dado sensível, finalidade, necessidade, anonimização, pseudonimização e retenção com exemplos do help desk</li>
+<li>A auditoria LGPD do banco está no README (a tabela de colunas e quem vê o quê)</li>
+<li>O <code>conferir_consultas.py respostas.sql</code> dá pelo menos 6 de 8 certos e o <code>pytest lista</code> passa</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Uma colega diz: “a view é uma cópia da tabela, por isso ocupa espaço e fica desatualizada”. O que está errado na frase?</li>
+<li>Qual a diferença entre <code>CREATE ROLE tecnico_role NOLOGIN;</code> e <code>CREATE ROLE ana_souza LOGIN;</code>? Por que a permissão vai no primeiro, e não no segundo?</li>
+<li>Classifique, para o help desk, como dado pessoal, dado pessoal sensível ou não pessoal: o e-mail do usuário, o tipo sanguíneo, o prazo da prioridade alta, o setor “Biblioteca” (com duas pessoas), a digital do ponto.</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="4">
+<li>Escreva a view <code>vw_andamentos_recentes</code> (número do chamado, data e hora, texto) com os andamentos de dezembro de 2026 e o <code>GRANT</code> que deixa o técnico lê-la. Quantas linhas ela tem no banco do livro?</li>
+<li>Um colega escreveu: <code>CREATE ROLE suporte LOGIN PASSWORD 'suporte123'; GRANT ALL ON ALL TABLES IN SCHEMA public TO suporte;</code> e vai mandar o script para o GitHub. Aponte quatro problemas e reescreva do jeito do projeto.</li>
+<li>A Rita (atendente) tentou fechar um chamado e recebeu <code>permission denied for table chamado</code>. Isso é um erro do banco, um erro do script ou o comportamento certo? O que você responde para ela?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Se o <code>id_usuario</code> já é um número, o banco do help desk está anonimizado e a LGPD não vale para ele.” Concorde ou discorde, usando os artigos 5º, 12 e 13 da lei.</li>
+<li>O gestor pediu: “quero ver a fila com o nome de quem abriu, para cobrar os técnicos”. Decida, com os princípios da finalidade e da necessidade, se o gestor deve receber <code>SELECT</code> na <code>vw_fila_abertos</code>. Se não, proponha uma view que atenda à necessidade dele sem o dado pessoal.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Auditoria LGPD da cantina (no papel).</strong> A cantina da escola vai vender lanche com cartão pré-pago e avisar o responsável quando o saldo acabar. O colega que modelou o banco propôs esta tabela:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">cliente: coluna</th>
+<th scope="col">exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id_cliente</td>
+<td>7</td>
+</tr>
+<tr>
+<td>nome</td>
+<td>Bia Torres</td>
+</tr>
+<tr>
+<td>turma</td>
+<td>2º B</td>
+</tr>
+<tr>
+<td>email_responsavel</td>
+<td>resp.bia@example.com</td>
+</tr>
+<tr>
+<td>telefone_responsavel</td>
+<td>(11) 98765-1007</td>
+</tr>
+<tr>
+<td>cpf</td>
+<td>123.456.789-00</td>
+</tr>
+<tr>
+<td>data_nascimento</td>
+<td>2010-03-14</td>
+</tr>
+<tr>
+<td>religiao</td>
+<td>(texto)</td>
+</tr>
+<tr>
+<td>alergias</td>
+<td>amendoim</td>
+</tr>
+<tr>
+<td>saldo</td>
+<td>12.50</td>
+</tr>
+</tbody>
+</table></div>
+<p>A finalidade é: <strong>vender o lanche certo para cada aluno e avisar o responsável do saldo</strong>. (a) Para cada coluna, diga se é dado pessoal, dado pessoal sensível ou não pessoal. (b) Para cada coluna, decida <strong>fica</strong> ou <strong>sai</strong>, com o motivo em uma linha (finalidade, necessidade). Atenção à coluna <code>alergias</code>: ela é sensível (saúde) e, mesmo assim, pode ser <strong>necessária</strong>. Por quê? (c) Escreva a view <code>vw_cliente_caixa</code>, que o caixa da cantina usa para vender: só o que o caixa precisa. (d) Escreva os comandos que criam o perfil <code>caixa_role</code> e o login <code>seu_jorge</code> (sem senha no papel!), com acesso <strong>só</strong> à view, e o que tiraria o acesso do caixa se ele mudasse de função. (e) Os clientes são adolescentes: que artigo da LGPD isso puxa, e o que ele pede?</p>
+<p><strong>Tarefa 2 — Views e um perfil novo (no SQL Editor do Neon, pelo celular, ou no computador).</strong> No arquivo <code>casa.sql</code> (está na pasta do capítulo no repositório do livro, com os marcadores): (1) crie a view <code>vw_atendimentos_dezembro</code>, com o nome de <strong>cada</strong> técnico e quantos atendimentos teve em dezembro de 2026, <strong>inclusive quem não teve nenhum</strong> (o exercício 14 do <a href="bd7.html">BD7</a>, agora com nome); (2) da <code>vw_fila_abertos</code>, sala e quantos chamados ela tem na fila, do maior para o menor, no empate pela sala. (3) No <code>permissoes_lista.sql</code>, crie o perfil <code>painel_role</code>, para a TV do corredor que mostra só os chamados com prazo estourado: ela lê a <code>vw_prazo_estourado</code> e mais nada. Rode tudo no banco do livro e mande um print de cada resultado e do <code>SET ROLE painel_role</code> lendo a view (e sendo recusado na <code>vw_fila_abertos</code>). Quem fizer no computador roda também <code>python conferir_consultas.py casa.sql --esperado esperado_casa.json</code> e <code>python conferir_permissoes.py --perfil painel_role</code>, e manda os resumos.</p>
+<p><strong>Na correção, esteja pronto para:</strong> explicar por que a <code>alergias</code> fica e o <code>cpf</code> sai na Tarefa 1, dizer por que o <code>GRANT</code> do caixa vai na view e não na tabela, e explicar o que o <code>LEFT JOIN</code> e o filtro no <code>ON</code> fazem pela Gisele na view (1) da Tarefa 2.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classificação LGPD</td>
+<td>Classificou cada coluna (pessoal, sensível, não pessoal) e justificou fica/sai pela finalidade e pela necessidade</td>
+</tr>
+<tr>
+<td>View</td>
+<td>A view mostra só o que o perfil precisa, com nome <code>vw_</code>, apelidos e sem <code>ORDER BY</code>; na Tarefa 2, a Gisele aparece com zero</td>
+</tr>
+<tr>
+<td>Permissões</td>
+<td>Perfil sem login, pessoa no perfil, <code>GRANT</code> só na view, <code>REVOKE … FROM</code> certo, nenhuma senha escrita</td>
+</tr>
+<tr>
+<td>Teste</td>
+<td>Mostrou o perfil podendo <strong>e</strong> sendo recusado (<code>SET ROLE</code> ou conferidor)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-bd8-1"><strong>Questão SAEP BD8.1 — Fácil.</strong> No banco do help desk, a coordenação decidiu que o perfil <code>atendente_role</code> deve apenas <strong>consultar</strong> a tabela <code>chamado</code>, sem incluir, alterar nem excluir registros. O perfil ainda não tem nenhuma permissão nessa tabela. Qual comando atende exatamente à decisão?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> <code>REVOKE SELECT ON chamado TO atendente_role;</code></li>
+<li><strong>B)</strong> <code>GRANT ALL ON chamado TO atendente_role;</code></li>
+<li><strong>C)</strong> <code>GRANT SELECT ON chamado FROM atendente_role;</code></li>
+<li><strong>D)</strong> <code>GRANT SELECT ON chamado TO atendente_role;</code></li>
+</ul>
+<p class="questao" id="questao-saep-bd8-2"><strong>Questão SAEP BD8.2 — Média.</strong> A tabela <code>usuario</code> do help desk tem as colunas <code>id_usuario</code>, <code>nome</code>, <code>setor</code> e <code>email</code>. Os técnicos precisam saber quem abriu cada chamado e em que setor a pessoa trabalha, mas, pelo princípio da necessidade da LGPD, <strong>não devem ter acesso ao e-mail</strong>. O balcão, que avisa as pessoas por e-mail, continua precisando dele. Qual solução atende aos dois lados?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> <code>GRANT SELECT ON usuario TO tecnico_role;</code> e uma orientação por escrito para os técnicos não consultarem a coluna <code>email</code>.</li>
+<li><strong>B)</strong> <code>CREATE VIEW vw_usuario_publico AS SELECT id_usuario, nome, setor FROM usuario;</code> e <code>GRANT SELECT ON vw_usuario_publico TO tecnico_role;</code>, sem permissão na tabela <code>usuario</code>.</li>
+<li><strong>C)</strong> <code>CREATE VIEW vw_usuario_publico AS SELECT * FROM usuario;</code> e <code>GRANT SELECT ON vw_usuario_publico TO tecnico_role;</code>, sem permissão na tabela <code>usuario</code>.</li>
+<li><strong>D)</strong> <code>ALTER TABLE usuario DROP COLUMN email;</code>, porque dado que não existe não vaza.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Documentação do PostgreSQL</strong> (<a href="https://postgresql.org/docs" rel="noopener">postgresql.org/docs</a>, em inglês): os comandos <code>CREATE VIEW</code>, <code>GRANT</code>, <code>REVOKE</code>, <code>CREATE ROLE</code>, <code>ALTER ROLE</code> e <code>SET ROLE</code> (na parte <em>SQL Commands</em>); no capítulo 5, a seção <em>Privileges</em> (a tabela com todas as permissões e o que cada uma deixa fazer); e o capítulo <em>Database Roles</em> (papéis, <em>Role Membership</em> e a diferença entre <code>LOGIN</code> e grupo).</li>
+<li><strong>Documentação do Neon</strong> (<a href="https://neon.com/docs" rel="noopener">neon.com/docs</a>, em inglês): <em>Manage roles</em> (papéis pelo painel e por SQL, <code>neon_superuser</code>, exigência de senha, PostgreSQL 16) e <em>Manage database access</em> (como montar perfis só de leitura e de aplicação, com o mesmo raciocínio deste capítulo).</li>
+<li><strong>Lei nº 13.709/2018 (LGPD)</strong>, texto compilado oficial no site do Planalto (<a href="https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" rel="noopener">planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm</a>), consultado em 22/12/2026, que é a fonte de todos os artigos citados no Passo 7: 5º (definições, incisos I, II, V, VI, X e XI), 6º (os dez princípios), 12 (anonimizado não é dado pessoal), 13, § 4º (pseudonimização), 14 (crianças e adolescentes), 15 e 16 (término do tratamento e eliminação), 18 (direitos do titular), 46 (medidas de segurança), 52 (sanções) e 55-J (o que a ANPD faz). Leia o texto inteiro dos capítulos I (disposições preliminares), II (tratamento) e III (direitos do titular): são curtos e escritos para qualquer pessoa. E os guias orientativos da <strong>ANPD</strong> (<a href="https://gov.br/anpd" rel="noopener">gov.br/anpd</a>), em português, escritos para quem trabalha com dados.</li>
+<li><strong>SENAI, <em>Tecnólogo: Banco de Dados</em>.</strong> O capítulo de linguagem SQL (visões e comandos de controle de acesso) e a parte de segurança e administração do banco.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> os perfis estão prontos, e o técnico só pode mudar o status, a categoria, o detalhe técnico e o fechamento. Mas repare no que ainda depende de gente: o técnico muda o status para <code>'fechado'</code> e esquece de preencher a <code>data_fechamento</code>, e o relatório de tempo médio do <a href="bd7.html">BD7</a> fica errado. A regra “fechou, grava a hora” está no README, e não no banco. E o dono? O <code>GRANT</code> não protege o banco de quem tem todas as permissões: um <code>DELETE FROM chamado;</code> sem <code>WHERE</code>, rodado pelo <code>neondb_owner</code> com pressa, apaga a história da escola. Como fazer o <strong>banco</strong> agir sozinho quando um chamado fecha, sem ninguém lembrar? E como voltar o banco para as 9h da manhã de ontem? Anote um palpite. No capítulo <a href="bd9.html">BD9</a>, triggers, PL/pgSQL e backup.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Acesso na medida</span></div>
+<p>O SAEP cobra permissões e proteção de dados pessoais. Na prova, você escolhe o comando que deixa um perfil só consultar, ou a solução que tira o e-mail da vista dos técnicos e o mantém para o balcão, como pede o princípio da necessidade da LGPD. Para treinar, vá à Preparação para o SAEP, no fim do livro: lá há questões que juntam isso com o <code>.env</code> que não pode ir para o GitHub.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="bd7.html"><span>Anterior</span><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a><a class="prox" href="bd9.html"><span>Próximo</span><b>BD9</b> Triggers, PL/pgSQL e backup</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. CREATE VIEW: a consulta com nome</a></li><li class="n3"><a href="#passo-2">2. Os relatórios do BD7 viram views, e o CREATE OR REPLACE</a></li><li class="n3"><a href="#passo-3">3. A view que esconde o dado pessoal</a></li><li class="n3"><a href="#passo-4">4. Papéis e GRANT: quem pode o quê</a></li><li class="n3"><a href="#passo-5">5. Vestir o papel: SET ROLE e o “permission denied”</a></li><li class="n3"><a href="#passo-6">6. Perfis e usuários no Neon</a></li><li class="n3"><a href="#passo-7">7. LGPD para quem desenvolve: auditar o banco do help desk</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html" aria-current="page"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

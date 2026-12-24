@@ -1,0 +1,44 @@
+{
+ "titulo": "Reservas de sala (capítulo BD5, Para casa)",
+ "preparo": [
+  "INSERT INTO sala (codigo, capacidade) VALUES ('CONF-1', 10)",
+  "INSERT INTO reserva (codigo_sala, professor, inicio, fim) VALUES ('CONF-1', 'Prof. Conferidor', '2026-12-23 07:30', '2026-12-23 09:10')"
+ ],
+ "provas": [
+  {
+   "descricao": "sala com capacidade 0",
+   "sql": "INSERT INTO sala (codigo, capacidade) VALUES ('CONF-2', 0)",
+   "espera": "check"
+  },
+  {
+   "descricao": "reserva que termina antes de começar",
+   "sql": "INSERT INTO reserva (codigo_sala, professor, inicio, fim) VALUES ('CONF-1', 'Prof. Conferidor', '2026-12-23 10:00', '2026-12-23 09:00')",
+   "espera": "check"
+  },
+  {
+   "descricao": "reserva com status 'adiada'",
+   "sql": "INSERT INTO reserva (codigo_sala, professor, inicio, fim, status) VALUES ('CONF-1', 'Prof. Conferidor', '2026-12-23 13:00', '2026-12-23 14:00', 'adiada')",
+   "espera": "check"
+  },
+  {
+   "descricao": "reserva cancelada",
+   "sql": "INSERT INTO reserva (codigo_sala, professor, inicio, fim, status) VALUES ('CONF-1', 'Prof. Conferidor', '2026-12-23 13:00', '2026-12-23 14:00', 'cancelada')",
+   "espera": "aceita"
+  },
+  {
+   "descricao": "mesma sala, mesmo início",
+   "sql": "INSERT INTO reserva (codigo_sala, professor, inicio, fim) VALUES ('CONF-1', 'Prof. Conferidor', '2026-12-23 07:30', '2026-12-23 08:20')",
+   "espera": "unique"
+  },
+  {
+   "descricao": "apagar sala com reserva",
+   "sql": "DELETE FROM sala WHERE codigo = 'CONF-1'",
+   "espera": "fk"
+  },
+  {
+   "descricao": "recursos da sala em JSON",
+   "sql": "UPDATE sala SET recursos = '{\"projetor\": true, \"computadores\": 10}' WHERE codigo = 'CONF-1'",
+   "espera": "aceita"
+  }
+ ]
+}

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP4 Do problema ao algoritmo | Introdutório</title>
+<meta name="description" content="LP4, Do problema ao algoritmo. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">LP4</p>
+<h1>Do problema ao algoritmo</h1>
+<dl><div><dt>Tempo</dt><dd>11 aulas</dd></div><div><dt>Semanas</dt><dd>5 a 7</dd></div><div><dt>Habilidades</dt><dd>H58, H59, H60</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Algoritmos que você já segue</a></li><li class="n3"><a href="#passo-2">2. Abstração: o que importa para decidir</a></li><li class="n3"><a href="#passo-3">3. Regras claras</a></li><li class="n3"><a href="#passo-4">4. O fluxograma</a></li><li class="n3"><a href="#passo-5">5. O pseudocódigo</a></li><li class="n3"><a href="#passo-6">6. Teste de mesa</a></li><li class="n3"><a href="#passo-7">7. Revisão em dupla</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capLP04">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>As regras de triagem do help desk escritas de três jeitos: em frases claras, num fluxograma e em pseudocódigo. Tudo testado com os chamados que você abriu na Abertura, revisado por um colega e salvo na pasta <code>docs</code> do seu repositório.</p></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Você já tem a oficina pronta: Python instalado, ambiente organizado e o projeto no GitHub. Agora vem a parte que separa quem digita código de quem resolve problemas: <strong>pensar antes de programar</strong>. Na Abertura, a sua turma decidiu prioridades “no olho”, e cada grupo decidiu de um jeito. Um programa não pode fazer isso. Ele precisa de regras que qualquer pessoa, ou qualquer computador, siga e chegue ao mesmo resultado.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Algoritmos que você já segue</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">algoritmo</span></div>
+<p>Um algoritmo é uma sequência <strong>finita</strong> e <strong>ordenada</strong> de passos <strong>sem ambiguidade</strong> para resolver um problema. Finita: em algum momento termina. Ordenada: a ordem importa. Sem ambiguidade: duas pessoas que seguem os mesmos passos fazem a mesma coisa.</p>
+</div>
+<p>Você segue algoritmos o dia todo: a receita do miojo, o passo a passo para recuperar a senha de uma rede social, as regras de uma partida ranqueada. Em dupla, escreva o algoritmo para “entrar no Wi-Fi da escola pelo celular”, em passos numerados. Depois troque com outra dupla: ela tenta seguir <strong>exatamente</strong> o que está escrito, sem completar nada de cabeça. Onde travou, o algoritmo estava ambíguo.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Abstração: o que importa para decidir</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">abstração e decomposição</span></div>
+<p><strong>Abstrair</strong> é separar o que importa para o problema do que não importa. Para decidir a prioridade de um chamado, a cor do computador não importa; saber se a sala inteira parou, sim. <strong>Decompor</strong> é quebrar um problema grande em partes menores: receber o chamado, classificar, mostrar o resultado.</p>
+</div>
+<p>Pegue os chamados em papel da Abertura. Para cada informação do modelo (número, data, quem abriu, sala, descrição, categoria), marque: ela muda a prioridade? O que sobrar é o que o seu algoritmo precisa perguntar.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Regras claras</h3><p> A turma vai usar estas três regras, nesta ordem:</p>
+<ol>
+<li>Se o problema afeta <strong>a sala inteira</strong> (rede, projetor, energia), a prioridade é <strong>alta</strong>.</li>
+<li>Senão, se o problema <strong>impede alguém de trabalhar</strong> (computador, acesso, senha), a prioridade é <strong>média</strong>.</li>
+<li>Senão, a prioridade é <strong>baixa</strong>.</li>
+</ol>
+<p>Repare na palavra “senão”: a regra 2 só é olhada se a regra 1 não valeu. A ordem faz parte do algoritmo.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> O fluxograma</h3><p> O fluxograma desenha o algoritmo com símbolos que qualquer técnico do mundo entende:</p>
+<figure id="figura-lp4-1"><a aria-label="Ampliar a figura LP4.1" class="ampliar" href="figuras/fig41.webp"><img alt="Símbolos do fluxograma: terminal, entrada e saída, processo, decisão e seta. Os cinco símbolos básicos do fluxograma." height="450" loading="lazy" src="figuras/fig41.webp" width="1800"/></a><figcaption><b>Figura LP4.1</b> Os cinco símbolos básicos do fluxograma.</figcaption></figure>
+<p>Este é o fluxograma das três regras:</p>
+<figure id="figura-lp4-2"><a aria-label="Ampliar a figura LP4.2" class="ampliar" href="figuras/fig42.webp"><img alt="Fluxograma: início, leia a descrição, afeta a sala inteira? sim alta; não, impede alguém de trabalhar? sim média; não baixa; mostre a ficha; fim. O fluxograma das três regras de triagem." height="1508" loading="lazy" src="figuras/fig42.webp" width="1800"/></a><figcaption><b>Figura LP4.2</b> O fluxograma das três regras de triagem.</figcaption></figure>
+<p>Primeiro desenhe no papel. Depois monte o mesmo fluxograma no <strong>Flux Code</strong> (<a href="https://abilio-devs.github.io/flux-code" rel="noopener">abilio-devs.github.io/flux-code</a>), um app feito para praticar lógica de programação no celular ou no navegador do computador, sem instalar nada. No Flux Code o fluxograma <strong>roda</strong>: você responde às perguntas e vê por qual caminho o algoritmo passa. Fotografe o papel e salve como <code>docs/triagem.jpg</code>. No app, gere o link de compartilhamento do fluxograma e cole no README, numa seção “Fluxograma”.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">salve fora do navegador</span></div>
+<p>O Flux Code guarda os programas no navegador do aparelho em que você está. No laboratório, o computador é compartilhado: antes de sair, gere o link de compartilhamento e guarde no README ou envie no canal da turma. Sem o link, o seu trabalho fica naquela máquina.</p>
+</div>
+
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">um caminho para cada resposta</span></div>
+<p>Todo losango tem exatamente duas saídas, Sim e Não, e as duas estão escritas na seta. Todo caminho chega no Fim. Se existe um caminho que não termina, ou um losango com uma saída só, o algoritmo está incompleto.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O pseudocódigo</h3><p> Pseudocódigo é o algoritmo escrito com palavras, num formato parecido com uma linguagem de programação, mas em português. Crie o arquivo <code>docs/triagem.txt</code>:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">algoritmo triagem
+inicio
+    escreva "Descreva o problema:"
+    leia descricao
+    escreva "O problema afeta a sala inteira? (s/n)"
+    leia sala_inteira
+    se sala_inteira = "s" entao
+        prioridade &lt;- "alta"
+    senao
+        escreva "Impede alguém de trabalhar? (s/n)"
+        leia impede
+        se impede = "s" entao
+            prioridade &lt;- "media"
+        senao
+            prioridade &lt;- "baixa"
+        fimse
+    fimse
+    escreva "Chamado: ", descricao
+    escreva "Prioridade: ", prioridade
+fim
+</pre></div>
+<p>O símbolo <code>&lt;-</code> quer dizer “guarde este valor”: <code>prioridade &lt;- "alta"</code> guarda a palavra alta na caixinha chamada prioridade. No capítulo <a href="lp5.html">LP5</a> essas caixinhas ganham nome de verdade (variáveis) e, no capítulo <a href="lp7.html">LP7</a>, este pseudocódigo vira Python quase linha por linha.</p>
+<p>No Flux Code, abra o seu fluxograma e toque na aba <strong>Código</strong>, em <strong>Portugol</strong>: o app escreve o pseudocódigo a partir do desenho. Compare com o seu <code>triagem.txt</code>. Se forem diferentes, descubra qual dos dois está mais claro e por quê.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Teste de mesa</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">teste de mesa</span></div>
+<p>Testar um algoritmo sem computador: você “executa” cada passo no papel, anotando o valor de cada informação, como se fosse o computador. Se o resultado não for o esperado, o erro está no algoritmo, e é muito mais barato achar agora do que depois de programar.</p>
+</div>
+<p>Copie a tabela no caderno e preencha as duas últimas colunas seguindo o pseudocódigo, passo a passo:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Nº</th>
+<th scope="col">Chamado</th>
+<th scope="col">Sala inteira?</th>
+<th scope="col">Impede alguém?</th>
+<th scope="col">Prioridade esperada</th>
+<th scope="col">Prioridade do algoritmo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A rede da sala 204 caiu durante a aula</td>
+<td>s</td>
+<td></td>
+<td>alta</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>O computador 12 liga, mas a tela fica preta</td>
+<td>n</td>
+<td>s</td>
+<td>média</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>O projetor da sala 105 não liga</td>
+<td>s</td>
+<td></td>
+<td>alta</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Um aluno esqueceu a senha do portal</td>
+<td>n</td>
+<td>s</td>
+<td>média</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Pedido para instalar um programa no mês que vem</td>
+<td>n</td>
+<td>n</td>
+<td>baixa</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>A impressora da coordenação está sem tinta</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>O chamado 6 é de propósito: a turma precisa decidir. Se a coordenação tem outra impressora, ninguém está impedido de trabalhar. Se é a única e hoje é dia de imprimir as provas, a história muda. Quando uma regra depende de “depende”, ela precisa de mais uma pergunta. Escreva qual seria.</p>
+<p>Depois de preencher a tabela no papel, confira no Flux Code. Toque em <strong>Passo</strong> para rodar o fluxograma um bloco de cada vez e abra a aba <strong>Teste de mesa</strong>: o app vai anotando o valor de cada variável, como você fez no caderno. Rode os cinco primeiros chamados. Se o resultado do app for diferente do seu, um dos dois está errado, e vale descobrir qual.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Revisão em dupla</h3><p> Troque de cadeira com o colega e revise o fluxograma e o pseudocódigo dele com esta lista:</p>
+<ul class="checks">
+<li>Tem Início e Fim</li>
+<li>Todo losango tem as saídas Sim e Não</li>
+<li>Todo caminho chega no Fim</li>
+<li>O fluxograma e o pseudocódigo dizem a mesma coisa</li>
+<li>Os seis chamados do teste de mesa dão o resultado esperado</li>
+</ul>
+<p>Devolva com os problemas anotados. Corrija os seus, faça commit da pasta <code>docs</code> com a mensagem “Adiciona fluxograma e pseudocódigo da triagem” e faça push.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Um losango tem só a seta do Sim</td>
+<td>A resposta Não ficou sem caminho</td>
+<td>Desenhe a seta do Não, mesmo que ela só siga em frente</td>
+</tr>
+<tr>
+<td>O fluxograma tem um passo “verificar o problema”</td>
+<td>O passo é ambíguo: verificar como?</td>
+<td>Troque por uma pergunta de sim ou não, ou por uma ação clara</td>
+</tr>
+<tr>
+<td>Um chamado cai em duas regras ao mesmo tempo</td>
+<td>As regras se sobrepõem e a ordem não foi definida</td>
+<td>Use “senão” e defina qual regra vem primeiro</td>
+</tr>
+<tr>
+<td>O pseudocódigo pede uma informação que nunca usa</td>
+<td>Sobrou coisa da abstração</td>
+<td>Apague a pergunta ou use a informação numa regra</td>
+</tr>
+<tr>
+<td>O caminho volta para trás e nunca chega no Fim</td>
+<td>Faltou a condição de parada</td>
+<td>Toda volta precisa de uma pergunta que, em algum momento, sai dela</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “escreva em Mermaid o fluxograma destas regras de triagem” e cole as três regras do Passo 3. Mermaid é um jeito de descrever diagramas em texto, e o GitHub desenha o diagrama sozinho quando ele está num README dentro de um bloco assim:</p>
+<div class="code plain"><pre tabindex="0">```mermaid
+flowchart TD
+  A([Início]) --&gt; B[/Leia a descrição/]
+  B --&gt; C{Afeta a sala inteira?}
+  C -- Sim --&gt; D[prioridade = alta]
+```
+</pre></div>
+<p>Compare o diagrama da IA com o seu. Ela respeitou a ordem das regras? Todo losango tem Sim e Não? Se você encontrar um erro no diagrama da IA, você entendeu o assunto.</p>
+<h2 id="no-celular">No celular</h2>
+<p>O Flux Code foi pensado para o celular. Monte no ônibus os fluxogramas dos exercícios de fixação e mande o link ou o QR Code do programa para um colega rodar e revisar. Sem o app, desenhe no papel, fotografe e suba a foto pelo app do GitHub, na pasta <code>docs</code>.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Algoritmo</td>
+<td>Algorithm</td>
+</tr>
+<tr>
+<td>Fluxograma</td>
+<td>Flowchart</td>
+</tr>
+<tr>
+<td>Pseudocódigo</td>
+<td>Pseudocode</td>
+</tr>
+<tr>
+<td>Decisão</td>
+<td>Decision</td>
+</tr>
+<tr>
+<td>Teste de mesa</td>
+<td>Desk check, dry run</td>
+</tr>
+<tr>
+<td>Abstração</td>
+<td>Abstraction</td>
+</tr>
+<tr>
+<td>Decomposição</td>
+<td>Decomposition</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Estenda o seu algoritmo para também definir o <strong>prazo</strong> do chamado (o SLA da Abertura): alta, 2 horas; média, 1 dia; baixa, 5 dias. E mais uma regra: se a prioridade é alta, o chamado vai direto para o técnico de nível 2. Atualize o fluxograma, o pseudocódigo e o teste de mesa.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem, no Flux Code (<a href="https://abilio-devs.github.io/flux-code" rel="noopener">abilio-devs.github.io/flux-code</a>), pelo navegador. Cada exercício vira um fluxograma no app. Ao terminar um, gere o link de compartilhamento e cole no arquivo <code>docs/lista-lp4.md</code> da <code>triagem</code>, numa linha do tipo <code>- Exercício 1: &lt;link&gt;</code>. No fim da aula, commit, push e a rotina de saída do capítulo <a href="lp3.html">LP3</a>: o Flux Code guarda tudo no navegador, e o computador é de outra turma amanhã. Cada exercício diz como conferir sozinho, rodando o fluxograma com os valores dados e olhando a saída e a aba <strong>Teste de mesa</strong>. Se o app pedir o tipo de uma variável, escolha <strong>inteiro</strong> para quantidades, <strong>real</strong> para números com ponto (como <code>1.5</code>) e <strong>cadeia</strong> para texto; o capítulo <a href="lp5.html">LP5</a> explica esses nomes. Duas novidades para esta lista: o losango pode comparar números com <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code> (menor ou igual) e <code>&gt;=</code> (maior ou igual), como na matemática; e um retângulo de processamento pode fazer conta, como <code>total &lt;- total + caixa</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li>
+<p><strong>Etiqueta do almoxarifado.</strong> Monte um fluxograma só com sequência: Início, leia <code>item</code>, leia <code>prateleira</code>, uma saída que escreve <code>Item:</code> e o item, outra que escreve <code>Prateleira:</code> e a prateleira, Fim. <em>Confira:</em> o fluxograma tem 6 blocos e nenhum losango. Rodando com <code>cabo HDMI</code> e <code>B3</code>, a saída mostra as duas linhas, e a aba Teste de mesa mostra as duas variáveis com esses valores. Rode de novo com <code>mouse USB</code> e <code>C1</code>: a saída muda sem você mexer no desenho. É isso que faz de um algoritmo uma receita, e não uma resposta pronta.</p>
+</li>
+<li>
+<p><strong>Horas perdidas, antes do Python.</strong> Leia <code>pessoas</code> e <code>horas</code>, calcule <code>horas_perdidas &lt;- pessoas * horas</code> num retângulo de processamento e escreva o resultado. <em>Confira:</em> 25 pessoas paradas há <code>1.5</code> hora dão 37,5 horas de trabalho perdidas; 4 pessoas há 2 horas, 8; 30 pessoas há <code>0.5</code> hora, 15. Na aba Teste de mesa, <code>horas_perdidas</code> só ganha valor <strong>depois</strong> das duas leituras. No capítulo <a href="lp5.html">LP5</a> você vai escrever esta conta em Python.</p>
+</li>
+<li>
+<p><strong>Papel na impressora.</strong> Leia quantas <code>folhas</code> sobraram. Se <code>folhas &lt; 100</code>, escreva <code>Pedir papel ao almoxarifado</code>; senão, <code>Estoque de papel ok</code>. <em>Confira:</em> 40 e 99 pedem papel; 100 e 500 dão estoque ok. Agora a coordenação muda a regra para “peça quando tiver 100 folhas <strong>ou menos</strong>”: troque o <code>&lt;</code> por <code>&lt;=</code> e rode o 100 de novo, que agora pede papel. Escreva no caderno por que testar o valor exato da fronteira (o 100) é o teste mais importante.</p>
+</li>
+<li>
+<p><strong>A pergunta que sobra.</strong> Monte no Flux Code este pseudocódigo, do jeito que está:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">algoritmo projetor
+inicio
+    escreva "Sala:"
+    leia sala
+    escreva "Andar da sala:"
+    leia andar
+    escreva "O projetor liga? (s/n)"
+    leia liga
+    se liga = "s" entao
+        escreva "Sala ", sala, ": confira o cabo HDMI e a entrada escolhida no projetor"
+    senao
+        escreva "Sala ", sala, ": confira a tomada e o botão de liga do projetor"
+    fimse
+fim
+</pre></div>
+<p>Rode duas vezes, com <code>s</code> e com <code>n</code>, e olhe a aba Teste de mesa. <em>Confira:</em> uma das variáveis recebe valor e não aparece em mais nenhum passo. É a quarta linha do Erro comum. Tire a pergunta e a leitura dela e rode de novo: a saída é a mesma de antes nos dois casos, com uma pergunta a menos para quem abre o chamado.</p>
+</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Bateria do notebook de empréstimo.</strong> Leia a <code>carga</code> da bateria, em porcentagem. Se <code>carga &gt;= 80</code>, escreva <code>Pode emprestar</code>; senão, se <code>carga &gt;= 30</code>, <code>Emprestar com o carregador</code>; senão, <code>Deixar carregando</code>. <em>Confira:</em> rode com 95, 80, 79, 30, 29 e 5. Os dois primeiros dão <code>Pode emprestar</code>, os dois do meio, <code>Emprestar com o carregador</code>, e os dois últimos, <code>Deixar carregando</code>. Os valores 80, 79, 30 e 29 estão aí de propósito: são as fronteiras.</li>
+<li><strong>A ordem das perguntas.</strong> Duplique o fluxograma do 5 e troque a ordem dos losangos: primeiro <code>carga &gt;= 30</code>, depois <code>carga &gt;= 80</code>. <em>Confira:</em> com 95, a saída agora é <code>Emprestar com o carregador</code>. Tente achar uma carga que dê <code>Pode emprestar</code>: não existe. Siga no Teste de mesa e explique no caderno por que o segundo losango nunca chega a responder Sim. É o “senão” do Passo 3: a ordem faz parte do algoritmo.</li>
+<li><strong>O chamado está atrasado?</strong> Leia <code>horas_aberto</code> (há quantas horas o chamado foi aberto) e <code>prazo</code> (em horas). Se <code>horas_aberto &gt; prazo</code>, escreva <code>Atrasado há</code>, a diferença e <code>horas</code>; senão, escreva <code>No prazo, faltam</code>, a diferença e <code>horas</code>. Cada caminho faz a sua conta. <em>Confira:</em> 30 e 24 dão atrasado há 6 horas; 3 e 24, faltam 21; 50 e 48, atrasado há 2. E 24 e 24? Dá <code>No prazo, faltam 0 horas</code>. Decida com a dupla se chamado com zero hora de folga está no prazo, e escreva a decisão como comentário no <code>docs/lista-lp4.md</code>.</li>
+<li><strong>Diagnóstico de rede.</strong> Um computador está sem internet. Monte o roteiro do técnico com três losangos, um dentro do caminho do outro: “O cabo de rede está conectado?” (Não: <code>Conecte o cabo e teste de novo</code>); se sim, “A luz da placa de rede pisca?” (Não: <code>Troque o cabo pelo de reserva</code>); se sim, “Outro computador da sala tem internet?” (Não: <code>Abra chamado: prioridade alta</code>; Sim: <code>Abra chamado: prioridade média</code>). <em>Confira:</em> são 3 losangos, 4 saídas diferentes, e os 4 caminhos chegam ao mesmo Fim. Rode os quatro casos (<code>n</code>; <code>s</code> e <code>n</code>; <code>s</code>, <code>s</code> e <code>n</code>; <code>s</code>, <code>s</code> e <code>s</code>): o app faz 1, 2, 3 e 3 perguntas, nessa ordem. Quando o cabo está solto, ninguém precisa responder às outras duas.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li>
+<p><strong>Contagem dos mouses.</strong> O almoxarifado conta os mouses caixa por caixa. Comece com <code>total &lt;- 0</code>, leia a quantidade da primeira caixa e, enquanto ela não for 0, some ao total e leia a próxima. No fluxograma, é um losango “caixa = 0?” com uma seta que <strong>volta</strong> para ele. Quando a resposta for Sim, escreva o total. <em>Confira:</em> com 12, 8, 5 e 0, a saída é 25, e na aba Teste de mesa o <code>total</code> passa por 0, 12, 20 e 25. Com 0 logo de cara, o total é 0. Sem rodar, responda pelo teste de mesa: o que acontece se você esquecer a leitura <strong>dentro</strong> da volta? Compare com a última linha do Erro comum.</p>
+</li>
+<li>
+<p><strong>PIN do armário de notebooks.</strong> O armário abre com um PIN e bloqueia depois de 3 erros. Comece com <code>tentativas &lt;- 0</code>. Leia o <code>pin</code> e some 1 em <code>tentativas</code>. Se <code>pin = "4821"</code>, escreva <code>Armário liberado</code> e vá para o Fim. Senão, se <code>tentativas = 3</code>, escreva <code>Armário bloqueado: procure a coordenação</code> e vá para o Fim. Senão, escreva <code>PIN errado</code> e volte para a leitura. <em>Confira:</em> com <code>4821</code>, libera na primeira, com <code>tentativas</code> valendo 1. Com <code>1111</code> e <code>4821</code>, aparece um <code>PIN errado</code> e depois libera, com 2. Com <code>1111</code>, <code>2222</code> e <code>3333</code>, aparecem dois <code>PIN errado</code> e o bloqueio, com 3, e o app <strong>não pede</strong> uma quarta tentativa. Com <code>1111</code>, <code>2222</code> e <code>4821</code>, libera na terceira. O <code>4821</code> é um exemplo do livro: um PIN de verdade nunca fica escrito num fluxograma nem vai para o GitHub, pelo mesmo motivo do <code>.env</code> do capítulo <a href="lp3.html">LP3</a>.</p>
+</li>
+<li>
+<p><strong>Do pseudocódigo para o fluxograma.</strong> Este algoritmo conta quantos chamados do dia são de prioridade alta. O <code>enquanto … faca</code> quer dizer: repita o bloco de dentro enquanto a pergunta for verdadeira. No fluxograma, é um losango com a seta que volta.</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">algoritmo conta_altas
+inicio
+    altas &lt;- 0
+    contador &lt;- 0
+    escreva "Quantos chamados?"
+    leia n
+    enquanto contador &lt; n faca
+        escreva "Prioridade:"
+        leia prioridade
+        se prioridade = "alta" entao
+            altas &lt;- altas + 1
+        fimse
+        contador &lt;- contador + 1
+    fimenquanto
+    escreva "Chamados de prioridade alta: ", altas
+fim
+</pre></div>
+<p>Desenhe o fluxograma no Flux Code a partir do texto, sem olhar o de um colega. <em>Confira:</em> com 5 chamados (<code>alta</code>, <code>baixa</code>, <code>alta</code>, <code>media</code>, <code>alta</code>), a saída é 3. Com 0 chamados, o app não pergunta nenhuma prioridade e mostra 0. Agora rode com 3 chamados, digitando <code>Alta</code>, <code>alta</code> e <code>ALTA</code>: a saída é 1. Por quê? Guarde a resposta, que o capítulo <a href="lp6.html">LP6</a> resolve. Por fim, abra a aba Código, em Portugol, e confira se o app escreveu um laço parecido com o <code>enquanto</code> do texto.</p>
+</li>
+<li>
+<p><strong>Troca de cadeiras: quebre o algoritmo do colega.</strong> Em dupla, mandem um para o outro o link do exercício 5. A missão é achar uma carga que dê uma resposta sem sentido. Dica: uma bateria vai de 0 a 100. Anote no <code>docs/lista-lp4.md</code> os valores que quebraram o seu. Depois, conserte o seu fluxograma com dois losangos novos, <strong>antes</strong> dos outros: se <code>carga &lt; 0</code>, ou se <code>carga &gt; 100</code>, escreva <code>Valor inválido: a carga vai de 0 a 100</code>. <em>Confira:</em> -5 e 150 dão <code>Valor inválido…</code>; 0 e 100 não dão. Os seis valores do exercício 5 continuam com a mesma resposta de antes. Devolva o link para o colega, que tenta quebrar de novo.</p>
+</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Mermaid escrito à mão.</strong> Escreva você mesmo, sem IA, o fluxograma do exercício 8 em Mermaid, no README da <code>triagem</code>, e veja o GitHub desenhar. Use losango (<code>{…}</code>) para as perguntas e escreva <code>Sim</code> e <code>Não</code> nas setas. Leitura: <em>Criando diagramas</em>, na documentação do GitHub em português (<a href="https://docs.github.com/pt" rel="noopener">docs.github.com/pt</a>, seção <em>Escrever no GitHub</em>), e a página <em>Flowcharts Syntax</em> da documentação do Mermaid (<a href="https://mermaid.js.org" rel="noopener">mermaid.js.org</a>, em inglês).</li>
+<li><strong>Portugol de verdade.</strong> O Portugol Webstudio (<a href="https://portugol.dev" rel="noopener">portugol.dev</a>) roda Portugol no navegador, sem instalar nada. Escreva nele o algoritmo do exercício 11 e rode com os mesmos chamados. Compare com o Portugol que o Flux Code gera: o que muda na forma de escrever o laço e a leitura?</li>
+<li><strong>Pseudocódigo em Harvard.</strong> O curso CS50x, da Universidade Harvard, é aberto na web e tem a aula da Semana 0 com áudio e legendas em português (<a href="https://cs50.harvard.edu/x" rel="noopener">cs50.harvard.edu/x</a>, <em>Week 0 Scratch</em>). Assista ao trecho sobre algoritmos e pseudocódigo. Depois escreva o pseudocódigo para achar o patrimônio 1530 numa pilha de 40 fichas <strong>fora de ordem</strong>, olhando uma ficha por vez. No pior caso, quantas fichas você olha? E se a pilha estivesse em ordem, o que mudaria?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>As três regras de triagem estão escritas em frases, na ordem certa</li>
+<li>O fluxograma usa os símbolos corretos e todo caminho chega no Fim</li>
+<li>O pseudocódigo faz o mesmo que o fluxograma</li>
+<li>O teste de mesa com os seis chamados está preenchido, com uma decisão para o chamado 6</li>
+<li>Um colega revisou com a lista do Passo 7</li>
+<li>A pasta <code>docs</code> está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Quais são as três características de um algoritmo? Dê um exemplo de algoritmo que não tem uma delas.</li>
+<li>Desenhe os cinco símbolos do fluxograma e escreva para que serve cada um.</li>
+<li>O que é abstração? Dê um exemplo do help desk.</li>
+<li>Para que serve o teste de mesa, se depois o programa vai ser testado no computador?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva o algoritmo, o fluxograma e o pseudocódigo para decidir se um aluno pode entrar no laboratório: ele precisa estar com o crachá e a aula precisa ser na sala dele.</li>
+<li>Este passo está ambíguo: “se o computador estiver ruim, chame alguém”. Reescreva em passos claros, com perguntas de sim ou não.</li>
+<li>Faça o teste de mesa do seu algoritmo do exercício 5 com quatro casos: com e sem crachá, sala certa e errada.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="8">
+<li>Escreva o algoritmo do jogo “adivinhe o número de 1 a 100”, em que a cada palpite você responde “maior” ou “menor”. Qual é a melhor estratégia para acertar com menos palpites? Quantos palpites ela precisa, no pior caso?</li>
+<li>Desenhe o fluxograma do exercício 8. Ele tem um caminho que volta para trás: qual é a condição de parada?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Empréstimo de notebook (no Flux Code ou no papel).</strong> A escola empresta notebooks para os alunos levarem para casa. A regra é: o aluno só pode pegar um notebook se entregou o termo assinado pelo responsável <strong>e</strong> não está com outro notebook atrasado. Se não puder, o programa diz qual foi o motivo. Faça o fluxograma e o pseudocódigo, e o teste de mesa com os quatro casos possíveis. Envie no canal da turma o link do Flux Code ou a foto do papel.</p>
+<p><strong>Tarefa 2 — Instruções sem ambiguidade (no papel).</strong> Reescreva cada instrução como passos claros, com perguntas de sim ou não quando precisar: “reinicie o computador se ele travar muito”; “limpe o computador”; “veja se a internet está boa”.</p>
+<p><strong>Na correção, esteja pronto para:</strong> trocar o caderno com um colega e seguir em voz alta o fluxograma dele, exatamente como está escrito.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fluxograma</td>
+<td>Usa os símbolos certos, todo losango tem Sim e Não e todo caminho chega no Fim</td>
+</tr>
+<tr>
+<td>Teste de mesa</td>
+<td>Os quatro casos estão lá e o resultado bate com a regra</td>
+</tr>
+<tr>
+<td>Sem ambiguidade</td>
+<td>As três instruções viraram passos que qualquer pessoa segue do mesmo jeito</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-lp4-1"><strong>Questão SAEP LP4.1 — Muito fácil.</strong> Num fluxograma do processo de atendimento, aparece um losango com o texto “O equipamento liga?”. Esse símbolo representa:</p>
+<ul class="alternativas">
+<li><strong>A)</strong> uma decisão, com um caminho para Sim e outro para Não.</li>
+<li><strong>B)</strong> a entrada de um dado digitado pelo usuário.</li>
+<li><strong>C)</strong> o início ou o fim do algoritmo.</li>
+<li><strong>D)</strong> um cálculo feito pelo programa.</li>
+</ul>
+<p class="questao" id="questao-saep-lp4-2"><strong>Questão SAEP LP4.2 — Média.</strong> Um algoritmo calcula a diferença, em horas, entre a abertura de dois chamados:</p>
+<div class="code plain"><pre tabindex="0">leia a, b
+se a &gt; b entao
+  escreva a - b
+senao
+  escreva b - a
+fimse
+</pre></div>
+<p>Fazendo o teste de mesa com <code>a = 3</code> e <code>b = 8</code>, o algoritmo escreve:</p>
+<ul class="alternativas">
+<li><strong>A)</strong> -5</li>
+<li><strong>B)</strong> 3</li>
+<li><strong>C)</strong> 5</li>
+<li><strong>D)</strong> 8</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Manzano e Oliveira, <em>Algoritmos</em> (Érica).</strong> Capítulos 2 e 3: algoritmos, diagramas de blocos e programação sequencial. Os exercícios de fim de capítulo são ótimos para treinar teste de mesa.</li>
+<li><strong>Bhargava, <em>Entendendo Algoritmos</em> (Novatec).</strong> Capítulo 1, sobre busca binária: é a resposta do exercício 8, explicada com desenhos.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> o seu pseudocódigo usa caixinhas como <code>descricao</code>, <code>sala_inteira</code> e <code>prioridade</code>, e comandos como <code>leia</code> e <code>escreva</code>. No capítulo <a href="lp5.html">LP5</a> você descobre como o Python chama essas coisas e escreve o primeiro programa que conversa com o usuário.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Fluxograma e algoritmo</span></div>
+<p>A capacidade aqui é representar a solução antes de programar: os símbolos do fluxograma, a ordem dos passos e o resultado de um algoritmo seguido à mão. Na prova, aparece o fluxograma de um atendimento, com o losango “O equipamento liga?”, ou um pseudocódigo para você calcular a diferença de horas entre dois chamados. Treine na Preparação para o SAEP, no fim do livro, onde há questões que cruzam este capítulo com o alarme do laboratório da Parte II, que também decide por caminhos.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="lp3.html"><span>Anterior</span><b>LP3</b> Git e GitHub desde o primeiro dia</a><a class="prox" href="lp5.html"><span>Próximo</span><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Algoritmos que você já segue</a></li><li class="n3"><a href="#passo-2">2. Abstração: o que importa para decidir</a></li><li class="n3"><a href="#passo-3">3. Regras claras</a></li><li class="n3"><a href="#passo-4">4. O fluxograma</a></li><li class="n3"><a href="#passo-5">5. O pseudocódigo</a></li><li class="n3"><a href="#passo-6">6. Teste de mesa</a></li><li class="n3"><a href="#passo-7">7. Revisão em dupla</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html" aria-current="page"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

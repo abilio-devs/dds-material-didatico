@@ -1,0 +1,11 @@
+src = [".", "solucoes_guia", "lista", "casa"]
+
+[lint.per-file-ignores]
+# As datas do livro são sem fuso, como as colunas TIMESTAMP do PostgreSQL e as datas do MongoDB.
+"**/test_*.py" = ["DTZ001"]
+"solucoes_guia/*.py" = ["DTZ001"]
+"respostas_estacao_mongo.py" = ["DTZ001"]
+# Sem fuso também nos scripts que criam datas do livro (o início das sessões).
+"etl_leituras.py" = ["DTZ007"]
+"gerar_leituras.py" = ["DTZ001"]
+"casa/casa_estacao.py" = ["DTZ001"]

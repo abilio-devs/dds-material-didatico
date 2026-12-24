@@ -1,0 +1,318 @@
+{
+  "sobre": "Testes do conferir_permissoes.py (BD8). Cada teste: [\"pode\" ou \"nao_pode\", comando]. Não é gabarito: é a matriz de permissões do livro.",
+  "papeis": {
+    "atendente_role": {
+      "tipo": "perfil",
+      "onde": "Passo 4",
+      "testes": [
+        [
+          "pode",
+          "SELECT nome, email, telefones FROM vw_contato_usuario"
+        ],
+        [
+          "pode",
+          "SELECT * FROM vw_fila_abertos"
+        ],
+        [
+          "pode",
+          "SELECT nivel, prazo FROM prioridade"
+        ],
+        [
+          "pode",
+          "INSERT INTO chamado (descricao, sala, nivel_prioridade, id_usuario) VALUES ('teste do conferidor', 'Lab 3', 'baixa', 1) RETURNING numero"
+        ],
+        [
+          "nao_pode",
+          "SELECT * FROM chamado"
+        ],
+        [
+          "nao_pode",
+          "SELECT email FROM usuario"
+        ],
+        [
+          "nao_pode",
+          "SELECT * FROM telefone_usuario"
+        ],
+        [
+          "nao_pode",
+          "INSERT INTO chamado (descricao, sala, nivel_prioridade, id_usuario, status) VALUES ('teste do conferidor', 'Lab 3', 'baixa', 1, 'fechado')"
+        ],
+        [
+          "nao_pode",
+          "UPDATE chamado SET status = 'fechado' WHERE numero = 80"
+        ],
+        [
+          "nao_pode",
+          "DELETE FROM chamado WHERE numero = 80"
+        ]
+      ]
+    },
+    "tecnico_role": {
+      "tipo": "perfil",
+      "onde": "Passo 4",
+      "testes": [
+        [
+          "pode",
+          "SELECT * FROM chamado"
+        ],
+        [
+          "pode",
+          "SELECT * FROM vw_fila_abertos"
+        ],
+        [
+          "pode",
+          "SELECT nome, setor FROM vw_usuario_publico"
+        ],
+        [
+          "pode",
+          "SELECT matricula, nome FROM tecnico"
+        ],
+        [
+          "pode",
+          "UPDATE chamado SET status = 'em atendimento' WHERE numero = 80"
+        ],
+        [
+          "pode",
+          "UPDATE chamado SET id_categoria = 1 WHERE numero = 80"
+        ],
+        [
+          "pode",
+          "INSERT INTO andamento (numero_chamado, sequencia, texto) VALUES (80, 1, 'teste do conferidor')"
+        ],
+        [
+          "pode",
+          "INSERT INTO chamado_tecnico (numero_chamado, matricula_tecnico) VALUES (80, 'T-011')"
+        ],
+        [
+          "nao_pode",
+          "SELECT * FROM usuario"
+        ],
+        [
+          "nao_pode",
+          "SELECT * FROM vw_contato_usuario"
+        ],
+        [
+          "nao_pode",
+          "SELECT * FROM telefone_usuario"
+        ],
+        [
+          "nao_pode",
+          "SELECT email FROM tecnico"
+        ],
+        [
+          "nao_pode",
+          "UPDATE chamado SET data_abertura = data_abertura WHERE numero = 80"
+        ],
+        [
+          "nao_pode",
+          "INSERT INTO chamado (descricao, sala, nivel_prioridade, id_usuario) VALUES ('teste do conferidor', 'Lab 3', 'baixa', 1)"
+        ],
+        [
+          "nao_pode",
+          "DELETE FROM chamado WHERE numero = 80"
+        ]
+      ]
+    },
+    "gestor_role": {
+      "tipo": "perfil",
+      "onde": "Passo 4",
+      "testes": [
+        [
+          "pode",
+          "SELECT * FROM vw_chamados_por_tecnico"
+        ],
+        [
+          "pode",
+          "SELECT * FROM vw_prazo_estourado"
+        ],
+        [
+          "nao_pode",
+          "SELECT * FROM chamado"
+        ],
+        [
+          "nao_pode",
+          "SELECT * FROM vw_fila_abertos"
+        ],
+        [
+          "nao_pode",
+          "SELECT * FROM vw_usuario_publico"
+        ],
+        [
+          "nao_pode",
+          "SELECT * FROM vw_contato_usuario"
+        ],
+        [
+          "nao_pode",
+          "UPDATE chamado SET status = status"
+        ]
+      ]
+    },
+    "rita_lopes": {
+      "tipo": "pessoa",
+      "onde": "Passo 4",
+      "perfis": [
+        "atendente_role"
+      ]
+    },
+    "app_chamados": {
+      "tipo": "pessoa",
+      "onde": "Passo 4",
+      "perfis": [
+        "atendente_role"
+      ]
+    },
+    "ana_souza": {
+      "tipo": "pessoa",
+      "onde": "Passo 4",
+      "perfis": [
+        "tecnico_role"
+      ]
+    },
+    "jonas_pires": {
+      "tipo": "pessoa",
+      "onde": "Passo 4",
+      "perfis": [
+        "gestor_role"
+      ]
+    },
+    "auditor_role": {
+      "tipo": "perfil",
+      "onde": "Lista, exercício 7",
+      "testes": [
+        [
+          "pode",
+          "SELECT * FROM vw_chamados_por_tecnico"
+        ],
+        [
+          "pode",
+          "SELECT * FROM vw_prazo_estourado"
+        ],
+        [
+          "pode",
+          "SELECT * FROM vw_chamados_por_status"
+        ],
+        [
+          "pode",
+          "SELECT * FROM vw_chamados_por_categoria"
+        ],
+        [
+          "nao_pode",
+          "SELECT * FROM chamado"
+        ],
+        [
+          "nao_pode",
+          "SELECT * FROM vw_fila_abertos"
+        ],
+        [
+          "nao_pode",
+          "SELECT * FROM vw_contato_usuario"
+        ],
+        [
+          "nao_pode",
+          "SELECT * FROM usuario"
+        ]
+      ]
+    },
+    "estagiario_role": {
+      "tipo": "perfil",
+      "onde": "Lista, exercício 8",
+      "testes": [
+        [
+          "pode",
+          "SELECT * FROM chamado"
+        ],
+        [
+          "nao_pode",
+          "SELECT * FROM usuario"
+        ],
+        [
+          "nao_pode",
+          "INSERT INTO chamado (descricao, sala, nivel_prioridade, id_usuario) VALUES ('teste do conferidor', 'Lab 3', 'baixa', 1)"
+        ],
+        [
+          "nao_pode",
+          "UPDATE chamado SET status = 'fechado' WHERE numero = 80"
+        ],
+        [
+          "nao_pode",
+          "DELETE FROM chamado WHERE numero = 80"
+        ],
+        [
+          "nao_pode",
+          "TRUNCATE chamado"
+        ],
+        [
+          "nao_pode",
+          "UPDATE usuario SET setor = setor"
+        ]
+      ]
+    },
+    "triagem_role": {
+      "tipo": "perfil",
+      "onde": "Lista, exercício 9",
+      "testes": [
+        [
+          "pode",
+          "SELECT * FROM chamado"
+        ],
+        [
+          "pode",
+          "SELECT * FROM categoria"
+        ],
+        [
+          "pode",
+          "UPDATE chamado SET id_categoria = 1 WHERE numero = 80"
+        ],
+        [
+          "pode",
+          "UPDATE chamado SET nivel_prioridade = 'média' WHERE numero = 80"
+        ],
+        [
+          "nao_pode",
+          "UPDATE chamado SET status = 'fechado' WHERE numero = 80"
+        ],
+        [
+          "nao_pode",
+          "UPDATE chamado SET descricao = 'outra' WHERE numero = 80"
+        ],
+        [
+          "nao_pode",
+          "SELECT * FROM usuario"
+        ],
+        [
+          "nao_pode",
+          "DELETE FROM chamado WHERE numero = 80"
+        ]
+      ]
+    },
+    "bruno_dias": {
+      "tipo": "pessoa",
+      "onde": "Lista, exercício 10",
+      "perfis": [
+        "tecnico_role"
+      ]
+    },
+    "painel_role": {
+      "tipo": "perfil",
+      "onde": "Para casa, Tarefa 2",
+      "testes": [
+        [
+          "pode",
+          "SELECT numero, nivel_prioridade, atraso FROM vw_prazo_estourado"
+        ],
+        [
+          "nao_pode",
+          "SELECT * FROM vw_fila_abertos"
+        ],
+        [
+          "nao_pode",
+          "SELECT * FROM vw_chamados_por_tecnico"
+        ],
+        [
+          "nao_pode",
+          "SELECT * FROM chamado"
+        ]
+      ]
+    }
+  }
+}

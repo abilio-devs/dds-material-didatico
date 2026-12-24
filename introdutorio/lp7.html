@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP7 Decisão: if, elif e else | Introdutório</title>
+<meta name="description" content="LP7, Decisão: if, elif e else. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">LP7</p>
+<h1>Decisão: if, elif e else</h1>
+<dl><div><dt>Tempo</dt><dd>11 aulas</dd></div><div><dt>Semanas</dt><dd>10 a 12</dd></div><div><dt>Habilidades</dt><dd>H66</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O if</a></li><li class="n3"><a href="#passo-2">2. O else: o outro caminho</a></li><li class="n3"><a href="#passo-3">3. O elif: várias saídas em ordem</a></li><li class="n3"><a href="#passo-4">4. Do fluxograma ao Python</a></li><li class="n3"><a href="#passo-5">5. O prazo</a></li><li class="n3"><a href="#passo-6">6. Respostas que não fazem sentido</a></li><li class="n3"><a href="#passo-7">7. Testar todos os caminhos</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capLP07">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O programa <code>triagem.py</code>, o classificador de prioridade: ele faz só as perguntas necessárias, decide se o chamado é de prioridade alta, média ou baixa, mostra o prazo de atendimento e avisa quando a resposta não faz sentido. Junto, uma tabela de testes que passa por <strong>todos</strong> os caminhos do programa.</p></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No capítulo <a href="lp6.html">LP6</a>, o <code>regras.py</code> perguntava se alguém estava impedido de trabalhar mesmo quando a sala inteira já tinha parado. O fluxograma do capítulo <a href="lp4.html">LP4</a> não fazia isso: no losango, o caminho se dividia, e cada resposta levava a um lugar diferente. Agora o Python vai fazer o mesmo. Esta é a estrutura que dá “inteligência” a um programa, e você vai usá-la em todo programa que escrever daqui para a frente.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> O if</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">estrutura de decisão</span></div>
+<p>Uma estrutura de decisão executa um bloco de código <strong>só se</strong> uma condição for verdadeira. A <strong>condição</strong> é uma expressão booleana, como as do capítulo <a href="lp6.html">LP6</a>. O <strong>bloco</strong> são as linhas recuadas logo abaixo do <code>if</code>. É o losango do fluxograma escrito em Python.</p>
+</div>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">afetados</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Quantas pessoas estão sem conseguir trabalhar? "</span><span class="p">))</span>
+
+<span class="k">if</span> <span class="n">afetados</span> <span class="o">&gt;=</span> <span class="mi">20</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Atenção: avise a coordenação agora."</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Muitas pessoas paradas."</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Chamado registrado."</span><span class="p">)</span>
+</pre></div>
+<p>Rode duas vezes: com 25 e com 3. Com 25, as três mensagens aparecem. Com 3, só a última, porque ela está <strong>fora</strong> do bloco: não tem recuo. Repare nos detalhes que o Python exige: os <strong>dois-pontos</strong> no fim da linha do <code>if</code> e o recuo de <strong>4 espaços</strong> em todas as linhas do bloco.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> O else: o outro caminho</h3><p> O <code>else</code> (senão) é o bloco que roda quando a condição é falsa. Ele não tem condição própria.</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">resposta</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"O chamado já foi resolvido? (s/n) "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+<span class="k">if</span> <span class="n">resposta</span> <span class="o">==</span> <span class="s2">"s"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Ótimo! Peça para quem abriu confirmar."</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"O chamado continua na fila."</span><span class="p">)</span>
+</pre></div>
+<p>Um dos dois blocos sempre roda, e <strong>nunca</strong> os dois. É o Sim e o Não do losango.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O elif: várias saídas em ordem</h3><p> Quando existem mais de dois caminhos, use <code>elif</code> (abreviação de <em>else if</em>, “senão, se”). O Python testa as condições <strong>de cima para baixo</strong> e roda <strong>só o primeiro</strong> bloco cuja condição for verdadeira. As outras nem são olhadas.</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">prioridade</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Prioridade (alta, média ou baixa): "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+<span class="k">if</span> <span class="n">prioridade</span> <span class="o">==</span> <span class="s2">"alta"</span><span class="p">:</span>
+    <span class="n">prazo_horas</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="k">elif</span> <span class="n">prioridade</span> <span class="o">==</span> <span class="s2">"média"</span><span class="p">:</span>
+    <span class="n">prazo_horas</span> <span class="o">=</span> <span class="mi">24</span>
+<span class="k">elif</span> <span class="n">prioridade</span> <span class="o">==</span> <span class="s2">"baixa"</span><span class="p">:</span>
+    <span class="n">prazo_horas</span> <span class="o">=</span> <span class="mi">120</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">prazo_horas</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Prioridade desconhecida."</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Prazo de atendimento: </span><span class="si">{</span><span class="n">prazo_horas</span><span class="si">}</span><span class="s2"> horas"</span><span class="p">)</span>
+</pre></div>
+<p>São os prazos do desafio do capítulo <a href="lp4.html">LP4</a>: alta, 2 horas; média, 1 dia; baixa, 5 dias.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">a ordem importa</span></div>
+<p>Num <code>if</code> com <code>elif</code>, o primeiro teste verdadeiro vence. Imagine <code>if afetados &gt;= 1:</code> antes de <code>elif afetados &gt;= 20:</code>. Com 25 pessoas, o primeiro teste já é verdadeiro, e o segundo bloco nunca roda, para nenhum valor. Coloque sempre o caso <strong>mais específico</strong> primeiro.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Do fluxograma ao Python</h3><p> Volte ao fluxograma da triagem (<a href="lp4.html#figura-lp4-2">Figura LP4.2</a>). Cada losango vira um <code>if</code>, cada saída Não vira um <code>else</code>, e um losango dentro do caminho Não vira um <code>if</code> <strong>dentro</strong> do <code>else</code>. O recuo mostra quem está dentro de quem.</p>
+<figure id="figura-lp7-1"><a aria-label="Ampliar a figura LP7.1" class="ampliar" href="figuras/fig71.webp"><img alt="Lado a lado, os blocos do fluxograma da triagem e as linhas de Python correspondentes: o losango Afeta a sala inteira vira if, a saída Sim vira prioridade = alta com recuo, a saída Não vira else, a leitura e o segundo losango ficam dentro do else, e média e baixa ficam com dois níveis de recuo. Faixas coloridas marcam cada nível.. Cada losango vira um if, cada Não vira um else, e o recuo mostra o que está dentro de cada bloco." height="1013" loading="lazy" src="figuras/fig71.webp" width="1800"/></a><figcaption><b>Figura LP7.1</b> Cada losango vira um if, cada Não vira um else, e o recuo mostra o que está dentro de cada bloco.</figcaption></figure>
+<p>Crie <code>triagem.py</code> na pasta do projeto:</p>
+<div class="code py"><div class="cbar"><span>triagem.py</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1"># triagem.py - classifica a prioridade de um chamado</span>
+<span class="c1"># Autor: seu nome - Data: dd/mm/aaaa</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"=== TRIAGEM DE CHAMADO ==="</span><span class="p">)</span>
+<span class="n">descricao</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Descreva o problema: "</span><span class="p">)</span>
+<span class="n">sala_inteira</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"O problema afeta a sala inteira? (s/n) "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+<span class="k">if</span> <span class="n">sala_inteira</span> <span class="o">==</span> <span class="s2">"s"</span><span class="p">:</span>
+    <span class="n">prioridade</span> <span class="o">=</span> <span class="s2">"alta"</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">impede</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Impede alguém de trabalhar? (s/n) "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">impede</span> <span class="o">==</span> <span class="s2">"s"</span><span class="p">:</span>
+        <span class="n">prioridade</span> <span class="o">=</span> <span class="s2">"média"</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">prioridade</span> <span class="o">=</span> <span class="s2">"baixa"</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Chamado: </span><span class="si">{</span><span class="n">descricao</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Prioridade: </span><span class="si">{</span><span class="n">prioridade</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p>Rode com o chamado “a rede da sala 204 caiu” e responda <strong>s</strong>. O programa não faz a segunda pergunta. Rode de novo com “esqueci a senha do portal”, respondendo <strong>n</strong> e <strong>s</strong>. Agora ele faz.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">decisão aninhada</span></div>
+<p>Um <code>if</code> dentro de outro é uma decisão <strong>aninhada</strong>. Ela serve quando a segunda pergunta só faz sentido depois da primeira resposta. Evite passar de três níveis: o código fica difícil de ler. Muitas vezes um <code>elif</code> resolve com menos recuo.</p>
+</div>
+<p>No Flux Code, abra o seu fluxograma do capítulo <a href="lp4.html">LP4</a>, toque na aba <strong>Código</strong> e escolha <strong>Python</strong>. Compare como o app escreveu as decisões com o seu <code>triagem.py</code>.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O prazo</h3><p> Acrescente ao fim do <code>triagem.py</code> o <code>if</code>/<code>elif</code>/<code>else</code> do Passo 3, usando a variável <code>prioridade</code> que o programa já calculou, no lugar do <code>input()</code>. Mostre a ficha com o prazo:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">if</span> <span class="n">prioridade</span> <span class="o">==</span> <span class="s2">"alta"</span><span class="p">:</span>
+    <span class="n">prazo_horas</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="k">elif</span> <span class="n">prioridade</span> <span class="o">==</span> <span class="s2">"média"</span><span class="p">:</span>
+    <span class="n">prazo_horas</span> <span class="o">=</span> <span class="mi">24</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">prazo_horas</span> <span class="o">=</span> <span class="mi">120</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Prazo de atendimento: </span><span class="si">{</span><span class="n">prazo_horas</span><span class="si">}</span><span class="s2"> horas"</span><span class="p">)</span>
+</pre></div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Respostas que não fazem sentido</h3><p> Rode o programa e responda “talvez”. Ele classifica o chamado como baixa, porque “talvez” não é “s” e cai no <code>else</code>. Um chamado de rede pode ficar na fila de baixa prioridade só porque alguém digitou errado. Um técnico não deixa isso acontecer: o programa tem de <strong>validar</strong> a resposta. Troque o bloco de decisão por este:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">if</span> <span class="n">sala_inteira</span> <span class="o">==</span> <span class="s2">"s"</span><span class="p">:</span>
+    <span class="n">prioridade</span> <span class="o">=</span> <span class="s2">"alta"</span>
+<span class="k">elif</span> <span class="n">sala_inteira</span> <span class="o">==</span> <span class="s2">"n"</span><span class="p">:</span>
+    <span class="n">impede</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Impede alguém de trabalhar? (s/n) "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">impede</span> <span class="o">==</span> <span class="s2">"s"</span><span class="p">:</span>
+        <span class="n">prioridade</span> <span class="o">=</span> <span class="s2">"média"</span>
+    <span class="k">elif</span> <span class="n">impede</span> <span class="o">==</span> <span class="s2">"n"</span><span class="p">:</span>
+        <span class="n">prioridade</span> <span class="o">=</span> <span class="s2">"baixa"</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">prioridade</span> <span class="o">=</span> <span class="s2">"inválida"</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">prioridade</span> <span class="o">=</span> <span class="s2">"inválida"</span>
+</pre></div>
+<p>E, no lugar do bloco do prazo, use:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">if</span> <span class="n">prioridade</span> <span class="o">==</span> <span class="s2">"inválida"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Não entendi a resposta. Responda só s ou n e rode o programa de novo."</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">prioridade</span> <span class="o">==</span> <span class="s2">"alta"</span><span class="p">:</span>
+        <span class="n">prazo_horas</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="k">elif</span> <span class="n">prioridade</span> <span class="o">==</span> <span class="s2">"média"</span><span class="p">:</span>
+        <span class="n">prazo_horas</span> <span class="o">=</span> <span class="mi">24</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">prazo_horas</span> <span class="o">=</span> <span class="mi">120</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Chamado: </span><span class="si">{</span><span class="n">descricao</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Prioridade: </span><span class="si">{</span><span class="n">prioridade</span><span class="si">}</span><span class="s2"> | Prazo: </span><span class="si">{</span><span class="n">prazo_horas</span><span class="si">}</span><span class="s2"> horas"</span><span class="p">)</span>
+</pre></div>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">mensagem de erro para o usuário</span></div>
+<p>Uma boa mensagem diz <strong>o que aconteceu</strong> e <strong>o que fazer</strong>. “Erro!” não ajuda ninguém. “Não entendi a resposta. Responda só s ou n” resolve. Escreva as mensagens do seu programa pensando em quem vai usar, não em quem programou.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Testar todos os caminhos</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">caso de teste e caminho</span></div>
+<p>Cada combinação de respostas leva o programa por um <strong>caminho</strong> diferente. Um <strong>caso de teste</strong> é uma entrada com o resultado esperado. Um programa só está testado quando <strong>todo caminho</strong> foi percorrido por pelo menos um caso de teste. O caminho que ninguém testou é exatamente onde o defeito costuma estar escondido.</p>
+</div>
+<figure id="figura-lp7-2"><a aria-label="Ampliar a figura LP7.2" class="ampliar" href="figuras/fig72.webp"><img alt="Árvore de caminhos do triagem.py. Afeta a sala inteira: s leva a alta, 2 horas (casos 1 e 6); outra resposta leva a inválida (caso 4); n leva a Impede alguém, que com s leva a média, 24 horas (caso 2), com n a baixa, 120 horas (caso 3), e com outra resposta a inválida (caso 5).. Os cinco caminhos do triagem.py e o caso de teste que passa por cada um." height="900" loading="lazy" src="figuras/fig72.webp" width="1800"/></a><figcaption><b>Figura LP7.2</b> Os cinco caminhos do triagem.py e o caso de teste que passa por cada um.</figcaption></figure>
+<p>Rode o <code>triagem.py</code> com cada caso da tabela e preencha a última coluna:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Caso</th>
+<th scope="col">Respostas</th>
+<th scope="col">Resultado esperado</th>
+<th scope="col">Resultado obtido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>s</td>
+<td>alta, 2 horas, sem a segunda pergunta</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>n, s</td>
+<td>média, 24 horas</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>n, n</td>
+<td>baixa, 120 horas</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>talvez</td>
+<td>mensagem de resposta inválida</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>n, x</td>
+<td>mensagem de resposta inválida</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>S</code> (com espaços)</td>
+<td>alta, 2 horas</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Se algum resultado obtido for diferente do esperado, use o método do capítulo <a href="lp5.html">LP5</a> e corrija. Depois troque de computador com um colega: ele roda os seis casos no seu programa e você, no dele. Salve a tabela preenchida em <code>docs/testes-triagem.md</code>, faça commit com a mensagem “Adiciona classificador de prioridade com prazo” e push.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">condições limpas</span></div>
+<p>Escreva <code>if resolvido:</code> e não <code>if resolvido == True:</code>. A variável já é <code>True</code> ou <code>False</code>. Deixe um espaço de cada lado do <code>==</code> e do <code>&gt;=</code>, como pede a PEP 8. E, se a condição ficou longa demais para ler de uma vez, guarde as partes em variáveis com bons nomes antes do <code>if</code>.</p>
+</div>
+<p>Em Eletroeletrônica, você vai usar exatamente esta estrutura para ligar um ventilador quando a temperatura do laboratório passar de um limite: <code>if temperatura &gt; 28:</code>.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SyntaxError: expected ':'</code></td>
+<td>Faltaram os dois-pontos no fim do <code>if</code>, <code>elif</code> ou <code>else</code></td>
+<td><code>if prioridade == "alta":</code></td>
+</tr>
+<tr>
+<td><code>IndentationError: expected an indented block</code></td>
+<td>A linha depois do <code>if</code> não tem recuo</td>
+<td>Recue o bloco com 4 espaços</td>
+</tr>
+<tr>
+<td><code>SyntaxError: invalid syntax</code> num <code>if</code> com <code>=</code></td>
+<td>Um <code>=</code> guarda, não compara</td>
+<td>Use <code>==</code></td>
+</tr>
+<tr>
+<td><code>SyntaxError: expected ':'</code> numa linha <code>else prioridade == "baixa":</code></td>
+<td>O <code>else</code> não aceita condição</td>
+<td>Use <code>elif</code> quando quiser uma condição</td>
+</tr>
+<tr>
+<td><code>NameError: name 'prazo_horas' is not defined</code></td>
+<td>Algum caminho não deu valor à variável</td>
+<td>Confira se <strong>todo</strong> caminho guarda um valor nela</td>
+</tr>
+<tr>
+<td>Um bloco do <code>elif</code> nunca roda</td>
+<td>Uma condição mais geral veio antes</td>
+<td>Coloque o caso mais específico primeiro</td>
+</tr>
+<tr>
+<td><code>"Média"</code> não é reconhecida</td>
+<td>Maiúscula, acento ou espaço diferente</td>
+<td>Limpe com <code>.strip().lower()</code> e compare com o mesmo texto</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Cole o seu <code>triagem.py</code> numa IA e peça: “liste casos de teste que passem por todos os caminhos deste programa, com o resultado esperado de cada um”. Compare com a sua tabela do Passo 7. A IA achou algum caminho que você esqueceu? Algum caso dela está errado? Lembre: quem responde pelo programa é você. Se a IA disser que um caso dá “média” e o seu programa der “baixa”, rode e descubra quem está certo antes de mudar qualquer coisa.</p>
+<h2 id="no-celular">No celular</h2>
+<p>No Flux Code, monte um fluxograma com três saídas para a temperatura do laboratório: acima de 28 graus, ligar o ar; abaixo de 18, desligar; entre os dois, tudo certo. Rode com 30, 15 e 22 usando o <strong>Passo</strong>, e veja o caminho acender no fluxograma. Depois gere o QR Code e mande para um colega testar com 18 e 28. O que acontece nos limites?</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estrutura de decisão</td>
+<td>Conditional statement</td>
+</tr>
+<tr>
+<td>Condição</td>
+<td>Condition</td>
+</tr>
+<tr>
+<td>Senão, se</td>
+<td>Else if</td>
+</tr>
+<tr>
+<td>Bloco</td>
+<td>Block</td>
+</tr>
+<tr>
+<td>Aninhado</td>
+<td>Nested</td>
+</tr>
+<tr>
+<td>Caminho</td>
+<td>Path, branch</td>
+</tr>
+<tr>
+<td>Caso de teste</td>
+<td>Test case</td>
+</tr>
+<tr>
+<td>Validação</td>
+<td>Validation</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Junte ao <code>triagem.py</code> a regra de segurança do desafio do capítulo <a href="lp6.html">LP6</a>: se o problema é de <strong>segurança</strong> (vírus, conta invadida, senha vazada), a prioridade é alta, seja qual for o resto. Toda prioridade alta deve mostrar também “Encaminhar para o técnico de nível 2”. Onde a nova pergunta deve entrar para o programa continuar fazendo só as perguntas necessárias? Atualize a tabela de testes para cobrir os caminhos novos.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem, com o venv da <code>triagem</code> ativo. Dentro de <code>triagem</code>, crie a pasta <code>lista_lp7</code> e um arquivo para cada exercício (<code>ex01.py</code>, <code>ex02.py</code>…), com o comentário de cabeçalho. Cada exercício diz como conferir sozinho: rode com os valores indicados e compare com a saída esperada. Toda resposta de <code>s</code> ou <code>n</code> passa pelo <code>.strip().lower()</code>, como no <code>triagem.py</code>. Quando o exercício pede previsão ou tabela de testes, escreva no caderno <strong>antes</strong> de rodar: a tabela feita depois do código só confirma o que você já pensou. No fim da aula, commit, push e a rotina de saída do capítulo <a href="lp3.html">LP3</a>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li>
+<p><strong>Previsão do caminho.</strong> Copie para o <code>ex01.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">toner</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Toner da impressora (%): "</span><span class="p">))</span>
+<span class="k">if</span> <span class="n">toner</span> <span class="o">&lt;=</span> <span class="mi">5</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Trocar agora"</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">toner</span> <span class="o">&lt;=</span> <span class="mi">20</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Pedir cartucho novo"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Toner ok"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Conferência feita"</span><span class="p">)</span>
+</pre></div>
+<p>Escreva no caderno o que aparece para 3, 5, 6, 20, 21 e 100 e só depois rode. <em>Confira:</em> 3 e 5 dão <code>Trocar agora</code>; 6 e 20, <code>Pedir cartucho novo</code>; 21 e 100, <code>Toner ok</code>. Em todos os casos, a última linha é <code>Conferência feita</code>, porque ela está fora do bloco. Os valores 5, 6, 20 e 21 estão aí de propósito: são as fronteiras, como no exercício 5 da Lista do capítulo <a href="lp4.html">LP4</a>.</p>
+</li>
+<li>
+<p><strong>O recuo decide.</strong> Faça duas versões. No <code>ex02a.py</code>, as duas mensagens ficam dentro do bloco:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">pendentes</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Chamados pendentes: "</span><span class="p">))</span>
+<span class="k">if</span> <span class="n">pendentes</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Há chamados na fila."</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Confira o painel."</span><span class="p">)</span>
+</pre></div>
+<p>No <code>ex02b.py</code>, tire o recuo da última linha, e só dela. Rode as duas versões com 0 e com 4. <em>Confira:</em> com 4, as duas mostram as duas mensagens. Com 0, a versão A não mostra nada depois da pergunta, e a versão B mostra <code>Confira o painel.</code>. Quatro espaços mudaram o que o programa faz, e nenhuma das versões deu erro: o Python não tem como saber qual das duas você queria.</p>
+</li>
+<li>
+<p><strong>Comparação exata.</strong> O <code>ex03.py</code> pergunta o sistema do computador e, se a resposta for <code>windows</code>, mostra <code>Use o Git Bash</code>; senão, <code>Use o terminal do sistema</code>. Limpe a resposta com <code>.strip().lower()</code> antes do <code>if</code>. Rode com <code>Windows</code>, <code>WINDOWS</code> (com espaços), <code>linux</code>, <code>windows 11</code> e <code>Win</code>. <em>Confira:</em> só as duas primeiras dão <code>Use o Git Bash</code>. As outras três caem no <code>else</code>. A limpeza tira espaços das pontas e as maiúsculas, mas não adivinha o que a pessoa quis dizer: o <code>==</code> compara o texto inteiro, letra por letra.</p>
+</li>
+<li>
+<p><strong>Três erros novos.</strong> Copie cada trecho num arquivo, rode e anote a última linha da mensagem e o número da linha que ela aponta:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">toner</span> <span class="o">=</span> <span class="mi">50</span>
+<span class="k">if</span> <span class="n">toner</span> <span class="o">&lt;=</span> <span class="mi">20</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Pedir cartucho"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Toner ok"</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">toner</span> <span class="o">&lt;=</span> <span class="mi">5</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Trocar agora"</span><span class="p">)</span>
+</pre></div>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">toner</span> <span class="o">=</span> <span class="mi">50</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Conferindo o toner"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Toner ok"</span><span class="p">)</span>
+</pre></div>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">toner</span> <span class="o">=</span> <span class="mi">50</span>
+<span class="k">if</span> <span class="n">toner</span> <span class="o">&lt;=</span> <span class="mi">20</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Pedir cartucho"</span><span class="p">)</span>
+  <span class="nb">print</span><span class="p">(</span><span class="s2">"Avise o almoxarifado"</span><span class="p">)</span>
+</pre></div>
+<p><em>Confira:</em> o primeiro dá <code>SyntaxError: invalid syntax</code> na linha 6 (o <code>elif</code> depois do <code>else</code>); o segundo, <code>SyntaxError: invalid syntax</code> na linha 3 (um <code>else</code> sem <code>if</code>); o terceiro, <code>IndentationError: unindent does not match any outer indentation level</code> na linha 4 (2 espaços, quando o bloco usava 4). Nenhum deles está na tabela do Erro comum. Conserte os três no <code>ex04.py</code>: o primeiro com o <code>elif</code> antes do <code>else</code>. Depois mude o <code>toner</code> para 3 e rode: a primeira linha tem de ser <code>Trocar agora</code>. Se apareceu <code>Pedir cartucho</code>, releia o Fundamento “a ordem importa”.</p>
+</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O chamado está atrasado?</strong> O <code>ex05.py</code> pergunta a prioridade (<code>alta</code>, <code>média</code> ou <code>baixa</code>) e há quantas horas o chamado foi aberto. Use o <code>if</code>/<code>elif</code>/<code>else</code> do Passo 3 para achar o prazo e mostre <code>ATRASADO: passou X h do prazo</code> ou <code>No prazo: faltam X h</code>. Prioridade desconhecida mostra <code>Prioridade desconhecida: responda alta, média ou baixa.</code> e nada mais. <em>Confira:</em> <code>alta</code> e 5 dá <code>ATRASADO: passou 3 h do prazo</code>; <code>média</code> e 30, <code>passou 6 h</code>; <code>baixa</code> e 100, <code>No prazo: faltam 20 h</code>; <code>Baixa</code> e 121, <code>passou 1 h</code>; <code>urgente</code> e 3, a mensagem de prioridade desconhecida. E <code>alta</code> com 2? Dá <code>No prazo: faltam 0 h</code>. É a mesma pergunta do exercício 7 da Lista do <a href="lp4.html">LP4</a>: a sua dupla decidiu que zero hora de folga está no prazo? O código tem de seguir a decisão.</li>
+<li><strong>Em que fileira?</strong> O laboratório tem 30 computadores, 10 por fileira: do 1 ao 10 na fileira 1, do 11 ao 20 na fileira 2, do 21 ao 30 na fileira 3. O <code>ex06.py</code> pergunta o número e mostra <code>Computador N: fileira F</code>. Número fora da faixa mostra <code>Não existe computador N neste laboratório.</code>. Monte primeiro a tabela de testes no caderno, com os limites. <em>Confira:</em> 1 e 10 dão fileira 1; 11 e 20, fileira 2; 21 e 30, fileira 3; 0, 31 e -4 dão a mensagem de que não existe. Se o 10 caiu na fileira 2, troque <code>&lt;</code> por <code>&lt;=</code> no lugar certo. A validação vem <strong>primeiro</strong>: por quê? Para ver, mova a validação para o último <code>elif</code>, logo antes do <code>else</code>, e rode com -4: ele cai na fileira 1. Depois volte a validação para o começo.</li>
+<li><strong>A tabela antes do código.</strong> A coordenação reserva o laboratório para outras turmas. Ele tem 32 lugares e 30 computadores. O <code>ex07.py</code> pergunta quantas pessoas vêm e se a atividade usa computador (<code>s</code> ou <code>n</code>) e responde: resposta diferente de <code>s</code> ou <code>n</code>, <code>Não entendi. Responda só s ou n.</code>; mais de 32 pessoas, <code>Não cabe: o laboratório tem 32 lugares.</code>; usa computador e mais de 30 pessoas, <code>Faltam X computadores: parte da turma faz em dupla.</code>; nos outros casos, <code>Reserva aceita.</code>. <strong>Antes</strong> de escrever o código, monte no caderno a tabela de testes, com um caso para cada caminho e os limites 30, 31, 32 e 33. <em>Confira:</em> 25 e <code>x</code> dá a mensagem de resposta inválida; 40 e <code>s</code>, e 33 e <code>n</code>, dão <code>Não cabe</code>; 32 e <code>s</code> dá <code>Faltam 2 computadores</code>; 31 e <code>S</code>, <code>Faltam 1 computadores</code>; 30 e <code>s</code> e 32 e <code>n</code> dão <code>Reserva aceita.</code>. A sua tabela tinha um caso para cada uma dessas quatro mensagens? O <code>Faltam 1 computadores</code> está feio: se quiser, trate o 1 à parte com mais um <code>if</code>.</li>
+<li><strong>Do fluxograma do <a href="lp4.html">LP4</a> ao Python.</strong> Abra o fluxograma do diagnóstico de rede, o exercício 8 da Lista do capítulo <a href="lp4.html">LP4</a>, pelo link no <code>docs/lista-lp4.md</code>. Escreva o <code>ex08.py</code> seguindo o Passo 4: cada losango vira um <code>if</code>, e um losango dentro do caminho Sim vira um <code>if</code> dentro do bloco. Acrescente a validação do Passo 6: resposta diferente de <code>s</code> ou <code>n</code>, em qualquer pergunta, mostra <code>Não entendi. Responda só s ou n.</code> e termina. <em>Confira:</em> <code>n</code> dá <code>Conecte o cabo e teste de novo</code>, com 1 pergunta; <code>s</code> e <code>n</code>, <code>Troque o cabo pelo de reserva</code>, com 2; <code>s</code>, <code>s</code> e <code>n</code>, <code>Abra chamado: prioridade alta</code>, com 3; <code>s</code>, <code>s</code> e <code>s</code>, <code>Abra chamado: prioridade média</code>, com 3. São os mesmos 4 caminhos e o mesmo número de perguntas do Flux Code. <code>talvez</code> na primeira pergunta e <code>x</code> na segunda dão a mensagem de resposta inválida. Compare o seu código com o da aba Código do Flux Code, em Python.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li>
+<p><strong>Lendo o byte da estação.</strong> No exercício 9 da Lista do <a href="lp6.html">LP6</a>, você montou o estado da estação num número de 0 a 15: ventilador vale 8, alerta 4, luz 2 e porta 1. Agora faça o caminho contrário. O <code>ex09.py</code> pergunta o estado e mostra, uma por linha, só o que está ligado: <code>Ventilador ligado</code>, <code>Alerta ligado</code>, <code>Luz acesa</code>, <code>Porta aberta</code>. Dica: <code>estado // 8 % 2</code> é 1 quando o ventilador está ligado, e <code>estado // 4 % 2</code> faz o mesmo para o alerta. Use quatro <code>if</code> separados, sem <code>elif</code>: aqui, mais de um bloco pode rodar. Estado 0 mostra <code>Tudo desligado.</code>; fora de 0 a 15, <code>Estado inválido: vai de 0 a 15.</code>. <em>Confira:</em> 10 dá <code>Ventilador ligado</code> e <code>Luz acesa</code>; 15, as quatro linhas; 1, só <code>Porta aberta</code>; 6, <code>Alerta ligado</code> e <code>Luz acesa</code>; 0, <code>Tudo desligado.</code>; 16, a mensagem de inválido. Por que aqui o certo é <code>if</code> separado, e no prazo do Passo 3 é <code>elif</code>? Escreva a resposta no caderno.</p>
+</li>
+<li>
+<p><strong>A IA errou o limite.</strong> Alguém pediu a uma IA um programa de garantia: até 12 meses de uso, <code>Garantia do fabricante</code>; de 13 a 36 meses, <code>Garantia estendida da escola</code>; acima de 36, <code>Sem garantia</code>. A IA entregou:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">meses</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Meses de uso: "</span><span class="p">))</span>
+<span class="k">if</span> <span class="n">meses</span> <span class="o">&lt;</span> <span class="mi">12</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Garantia do fabricante"</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">meses</span> <span class="o">&gt;</span> <span class="mi">12</span> <span class="ow">and</span> <span class="n">meses</span> <span class="o">&lt;=</span> <span class="mi">36</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Garantia estendida da escola"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Sem garantia"</span><span class="p">)</span>
+</pre></div>
+<p>Monte a tabela de testes com 0, 11, 12, 13, 36, 37 e -3, com o resultado esperado pela regra, e só depois rode o código da IA. <em>Confira:</em> o código da IA acerta 0, 11, 13, 36 e 37, mas dá <code>Sem garantia</code> para 12, e aceita -3 como <code>Garantia do fabricante</code>. Corrija no <code>ex10.py</code>: 12 tem de dar <code>Garantia do fabricante</code>, e um número negativo, <code>Valor inválido: meses de uso não pode ser negativo.</code>. Na sua versão, o <code>meses &gt; 12 and</code> continua necessário? Explique, com o Fundamento “a ordem importa”, por que dá para tirar.</p>
+</li>
+<li>
+<p><strong>Só as perguntas necessárias.</strong> A regra da impressão colorida, do exercício 6 da Lista do <a href="lp6.html">LP6</a>: pode imprimir quem pede <strong>até 10 páginas</strong> e é da coordenação <strong>ou</strong> está imprimindo trabalho escolar. Faça o <code>ex11.py</code> com decisões aninhadas, que pergunta as páginas primeiro e só faz as outras perguntas quando elas mudam a resposta. Ele mostra o motivo: <code>Negado: o limite é de 10 páginas coloridas.</code>, <code>Liberado: coordenação.</code>, <code>Liberado: trabalho escolar.</code> ou <code>Negado: só coordenação ou trabalho escolar.</code>; resposta diferente de <code>s</code> ou <code>n</code> dá <code>Não entendi. Responda só s ou n.</code>. <em>Confira:</em> 30 e 11 páginas dão o primeiro <code>Negado</code>, sem nenhuma pergunta de <code>s</code> ou <code>n</code>; 10 e <code>s</code>, <code>Liberado: coordenação.</code>, com 1 pergunta; 5, <code>n</code> e <code>s</code>, <code>Liberado: trabalho escolar.</code>, com 2; 5, <code>n</code> e <code>n</code>, o segundo <code>Negado</code>, com 2. Rode os mesmos casos no <code>ex06.py</code> do <a href="lp6.html">LP6</a>: onde ele mostrou <code>True</code>, o seu tem de mostrar <code>Liberado</code>. Qual dos dois um usuário prefere? E qual é mais fácil de testar?</p>
+</li>
+<li>
+<p><strong>Troca de cadeiras: o turno do chamado.</strong> Cada um escreve o seu <code>ex12.py</code>: ele pergunta a hora (0 a 23) e o minuto (0 a 59) em que o chamado foi aberto e mostra <code>Turno da manhã</code> (das 7h às 12h59), <code>Turno da tarde</code> (das 13h às 18h59), <code>Turno da noite</code> (das 19h às 22h59) ou <code>Fora do expediente</code>. Hora ou minuto fora da faixa dá <code>Horário inválido.</code>. Troquem de computador: o colega roda o seu programa com os casos abaixo e marca os que erraram. <em>Confira:</em> 7 e 0, e 12 e 59, dão manhã; 13 e 0, e 18 e 59, tarde; 19 e 0, e 22 e 59, noite; 23 e 0, 6 e 59, e 0 e 0, fora do expediente; 24 e 0, 10 e 60, e -1 e 30, horário inválido. Se o colega achar um erro, ele diz em que caso errou, e não como consertar: quem conserta é o dono do código. Precisou do minuto para decidir o turno?</p>
+</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>O <code>match</code>.</strong> Desde a versão 3.10, o Python tem uma estrutura que escolhe um caminho pelo valor de uma variável: o <code>match</code>, com um <code>case</code> para cada valor e <code>case _:</code> para “qualquer outro”. Reescreva o prazo do Passo 3 com <code>match</code> e confira que <code>alta</code>, <code>média</code>, <code>baixa</code> e <code>x</code> dão 2, 24, 120 e 0. Qual das duas versões você acha mais fácil de ler? O <code>match</code> serve para <code>toner &lt;= 20</code>? Leitura: documentação oficial do Python em português, <em>Tutorial</em>, seção 4.7, <em>Instruções <code>match</code></em> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/tutorial/controlflow.html).</li>
+<li><strong>Comparações encadeadas.</strong> Em Python, <code>1 &lt;= numero &lt;= 30</code> quer dizer o mesmo que <code>numero &gt;= 1 and numero &lt;= 30</code>, como na matemática. Reescreva as faixas do exercício 6 e do 12 desse jeito, rode de novo todos os casos e confira que nada mudou. Leitura: documentação oficial do Python em português, <em>Referência da linguagem</em>, seção 6.10, <em>Comparações</em> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/reference/expressions.html).</li>
+<li><strong>Decisão numa linha.</strong> A expressão condicional escolhe um valor numa linha só: <code>situacao = "baixo" if toner &lt;= 20 else "ok"</code>. Rode no modo interativo com <code>toner = 15</code> e com <code>toner = 60</code>. Depois reescreva o <code>ex03.py</code> com ela. Quando ela ajuda e quando atrapalha a leitura? Tente escrever o prazo do Passo 3 assim e veja. Leitura: documentação oficial do Python em português, <em>Referência da linguagem</em>, seção 6.13, <em>Expressões condicionais</em> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/reference/expressions.html).</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O <code>triagem.py</code> só faz a segunda pergunta quando ela é necessária</li>
+<li>O programa mostra prioridade e prazo para as três prioridades</li>
+<li>Respostas diferentes de s e n geram uma mensagem clara</li>
+<li>A tabela com os seis casos está preenchida e todos passam</li>
+<li>Um colega rodou os seis casos no seu programa</li>
+<li>O commit está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que é uma condição? Dê dois exemplos do help desk.</li>
+<li>Qual é a diferença entre um <code>if</code> com <code>else</code> e um <code>if</code> com <code>elif</code>?</li>
+<li>Por que a ordem dos <code>elif</code> importa? Dê um exemplo em que a ordem errada causa um defeito.</li>
+<li>O que quer dizer “testar todos os caminhos”?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva <code>bateria.py</code>: o programa lê a carga da bateria de um notebook, de 0 a 100, e mostra “ok” acima de 50, “atenção” de 20 a 50 e “crítico” abaixo de 20. Monte a tabela de testes incluindo os limites 20 e 50.</li>
+<li>Este código tem dois defeitos de lógica, sem nenhum erro de sintaxe. Ache e corrija:</li>
+</ol>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">pessoas</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Pessoas afetadas: "</span><span class="p">))</span>
+<span class="k">if</span> <span class="n">pessoas</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">:</span>
+    <span class="n">nivel</span> <span class="o">=</span> <span class="s2">"pequeno"</span>
+<span class="k">elif</span> <span class="n">pessoas</span> <span class="o">&gt;=</span> <span class="mi">10</span><span class="p">:</span>
+    <span class="n">nivel</span> <span class="o">=</span> <span class="s2">"médio"</span>
+<span class="k">elif</span> <span class="n">pessoas</span> <span class="o">&gt;=</span> <span class="mi">30</span><span class="p">:</span>
+    <span class="n">nivel</span> <span class="o">=</span> <span class="s2">"grande"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">nivel</span><span class="p">)</span>
+</pre></div>
+<ol start="7">
+<li>Faça o fluxograma do <code>bateria.py</code> no Flux Code e compare o código Python gerado com o seu.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="8">
+<li>Escreva <code>bissexto.py</code>: um ano é bissexto se é divisível por 4, exceto os divisíveis por 100, que só são bissextos se forem divisíveis por 400. Teste com 2024, 2026, 1900 e 2000. Quantos caminhos o seu programa tem?</li>
+<li>Reescreva o Passo 6 sem nenhum <code>if</code> dentro de outro, só com <code>if</code>, <code>elif</code> e <code>else</code> e expressões com <code>and</code>. Qual das duas versões é mais fácil de ler? Qual faz menos perguntas ao usuário?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Velocidade da internet (no Flux Code ou no papel).</strong> Faça o fluxograma de um programa que lê a velocidade da internet em Mbps e mostra: abaixo de 10, “lenta: abrir chamado”; de 10 até 50, “ok para a aula”; acima de 50, “boa”. Monte a tabela de testes com pelo menos 5 casos, incluindo os limites 10 e 50.</p>
+<p><strong>Tarefa 2 — Entrada no laboratório (no celular ou no computador).</strong> Escreva <code>acesso_lab.py</code>: o programa pergunta se a pessoa é aluno ou professor e que horas são (só a hora, de 0 a 23). Professores entram das 7h às 22h. Alunos, das 7h às 17h. Fora do horário, o programa nega e diz o horário permitido. Se a pessoa não responder aluno nem professor, avisa que a resposta é inválida. Monte a tabela de testes que passa por todos os caminhos.</p>
+<p><strong>Na correção, esteja pronto para:</strong> dizer, sem rodar, por qual caminho do seu programa passa um caso que o professor inventar. Depois, rodar para conferir.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Limites</td>
+<td>Os valores 10, 50, 7, 17 e 22 caem na faixa certa</td>
+</tr>
+<tr>
+<td>Caminhos</td>
+<td>A tabela de testes passa por todos os caminhos dos dois programas</td>
+</tr>
+<tr>
+<td>Validação</td>
+<td>Resposta inválida gera uma mensagem clara</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-lp7-1"><strong>Questão SAEP LP7.1 — Média.</strong> Um programa controla a refrigeração do rack de servidores:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">temp</span> <span class="o">=</span> <span class="mi">30</span>
+<span class="k">if</span> <span class="n">temp</span> <span class="o">&gt;</span> <span class="mi">25</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"ligar ventilador"</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">temp</span> <span class="o">&gt;</span> <span class="mi">28</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"ligar ar"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"ok"</span><span class="p">)</span>
+</pre></div>
+<p>O que aparece na tela?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> só <code>ligar ventilador</code></li>
+<li><strong>B)</strong> <code>ligar ventilador</code> e, na linha de baixo, <code>ligar ar</code></li>
+<li><strong>C)</strong> só <code>ligar ar</code></li>
+<li><strong>D)</strong> só <code>ok</code></li>
+</ul>
+<p class="questao" id="questao-saep-lp7-2"><strong>Questão SAEP LP7.2 — Difícil.</strong> A regra do help desk diz: um chamado é de prioridade alta quando o sistema está parado <strong>e</strong> afeta pelo menos 20 pessoas, <strong>ou</strong> quando foi aberto pela diretoria. As variáveis são <code>parado</code> (booleano), <code>afetados</code> (inteiro) e <code>diretoria</code> (booleano). Qual condição implementa a regra?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> <code>parado and (afetados &gt;= 20 or diretoria)</code></li>
+<li><strong>B)</strong> <code>(parado and afetados &gt;= 20) or diretoria</code></li>
+<li><strong>C)</strong> <code>(parado and afetados &gt; 20) or diretoria</code></li>
+<li><strong>D)</strong> <code>parado or (afetados &gt;= 20 and diretoria)</code></li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Manzano e Oliveira, <em>Algoritmos</em> (Érica).</strong> Capítulo 4, programação com tomada de decisão: desvio simples, composto, encadeado e por seleção. Faça os exercícios de desvio encadeado em Python.</li>
+<li><strong>Documentação oficial do Python</strong>, <a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>, <em>Tutorial</em>, seção 4.1 (<em>if Statements</em>).</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> quando o usuário responde errado, o <code>triagem.py</code> pede para “rodar o programa de novo”. E se o próprio programa perguntasse de novo, quantas vezes fossem necessárias? E se ele pudesse receber vários chamados seguidos, sem fechar? No capítulo <a href="lp8.html">LP8</a> você aprende a fazer o programa <strong>repetir</strong>.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">A condição certa</span></div>
+<p>Aqui o SAEP cobra se você traduz uma regra de trabalho numa condição, com <code>if</code>, <code>elif</code>, <code>else</code>, <code>and</code> e <code>or</code>, na ordem certa. Uma questão típica traz a regra da prioridade alta e quatro condições quase iguais: só uma tem os parênteses no lugar. Para treinar, vá à Preparação para o SAEP, no fim do livro: lá há questões que juntam isso com o <code>WHERE</code> de uma consulta SQL, que também é uma condição.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="lp6.html"><span>Anterior</span><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a><a class="prox" href="lp8.html"><span>Próximo</span><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O if</a></li><li class="n3"><a href="#passo-2">2. O else: o outro caminho</a></li><li class="n3"><a href="#passo-3">3. O elif: várias saídas em ordem</a></li><li class="n3"><a href="#passo-4">4. Do fluxograma ao Python</a></li><li class="n3"><a href="#passo-5">5. O prazo</a></li><li class="n3"><a href="#passo-6">6. Respostas que não fazem sentido</a></li><li class="n3"><a href="#passo-7">7. Testar todos os caminhos</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html" aria-current="page"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

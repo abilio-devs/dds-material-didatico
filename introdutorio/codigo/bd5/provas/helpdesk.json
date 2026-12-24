@@ -1,0 +1,120 @@
+{
+ "titulo": "Help desk depois da migração 05 (capítulo BD5)",
+ "preparo": [
+  "INSERT INTO prioridade (nivel, prazo) VALUES ('conf', 1)",
+  "INSERT INTO usuario (nome, email) VALUES ('Conferidor', 'conferidor@example.com')",
+  "INSERT INTO usuario (nome, email) VALUES ('Conferidor Dois', 'conferidor2@example.com')",
+  "INSERT INTO telefone_usuario (id_usuario, telefone) VALUES ((SELECT id_usuario FROM usuario WHERE email = 'conferidor2@example.com'), '(11) 90000-0002')",
+  "INSERT INTO tecnico (matricula, nome, email) VALUES ('T-999', 'Técnico Conferidor', 'tec.conferidor@example.com')",
+  "INSERT INTO categoria (nome) VALUES ('conferencia')",
+  "INSERT INTO chamado (descricao, sala, nivel_prioridade, data_abertura, id_usuario) VALUES ('Chamado do conferidor', 'Lab 0', 'conf', '2026-12-21 10:00', (SELECT id_usuario FROM usuario WHERE email = 'conferidor@example.com'))",
+  "INSERT INTO andamento (numero_chamado, sequencia, texto) VALUES ((SELECT numero FROM chamado WHERE descricao = 'Chamado do conferidor'), 1, 'andamento do conferidor')"
+ ],
+ "provas": [
+  {
+   "descricao": "prioridade com prazo -5",
+   "sql": "INSERT INTO prioridade (nivel, prazo) VALUES ('conf2', -5)",
+   "espera": "check"
+  },
+  {
+   "descricao": "prioridade com prazo 0",
+   "sql": "INSERT INTO prioridade (nivel, prazo) VALUES ('conf2', 0)",
+   "espera": "check"
+  },
+  {
+   "descricao": "prioridade com prazo 48",
+   "sql": "INSERT INTO prioridade (nivel, prazo) VALUES ('conf2', 48)",
+   "espera": "aceita"
+  },
+  {
+   "descricao": "chamado com status 'Fechado' (maiúsculo)",
+   "sql": "UPDATE chamado SET status = 'Fechado' WHERE numero = (SELECT numero FROM chamado WHERE descricao = 'Chamado do conferidor')",
+   "espera": "check"
+  },
+  {
+   "descricao": "chamado com status 'resolvido'",
+   "sql": "UPDATE chamado SET status = 'resolvido' WHERE numero = (SELECT numero FROM chamado WHERE descricao = 'Chamado do conferidor')",
+   "espera": "check"
+  },
+  {
+   "descricao": "chamado com status 'em atendimento'",
+   "sql": "UPDATE chamado SET status = 'em atendimento' WHERE numero = (SELECT numero FROM chamado WHERE descricao = 'Chamado do conferidor')",
+   "espera": "aceita"
+  },
+  {
+   "descricao": "usuário com e-mail repetido",
+   "sql": "INSERT INTO usuario (nome, email) VALUES ('Outro', 'conferidor@example.com')",
+   "espera": "unique"
+  },
+  {
+   "descricao": "técnico com e-mail repetido",
+   "sql": "INSERT INTO tecnico (matricula, nome, email) VALUES ('T-998', 'Outro', 'tec.conferidor@example.com')",
+   "espera": "unique"
+  },
+  {
+   "descricao": "usuário com e-mail de 200 caracteres",
+   "sql": "INSERT INTO usuario (nome, email) VALUES ('Longo', repeat('a', 188) || '@example.com')",
+   "espera": "aceita"
+  },
+  {
+   "descricao": "categoria 'Conferencia' (maiúscula)",
+   "sql": "INSERT INTO categoria (nome) VALUES ('Conferencia')",
+   "espera": "check"
+  },
+  {
+   "descricao": "categoria ' wi-fi' (espaço no começo)",
+   "sql": "INSERT INTO categoria (nome) VALUES (' wi-fi')",
+   "espera": "check"
+  },
+  {
+   "descricao": "categoria 'conferencia' repetida",
+   "sql": "INSERT INTO categoria (nome) VALUES ('conferencia')",
+   "espera": "unique"
+  },
+  {
+   "descricao": "fechamento antes da abertura",
+   "sql": "UPDATE chamado SET data_fechamento = '2026-12-20 10:00' WHERE numero = (SELECT numero FROM chamado WHERE descricao = 'Chamado do conferidor')",
+   "espera": "check"
+  },
+  {
+   "descricao": "fechamento depois da abertura",
+   "sql": "UPDATE chamado SET data_fechamento = '2026-12-21 11:30' WHERE numero = (SELECT numero FROM chamado WHERE descricao = 'Chamado do conferidor')",
+   "espera": "aceita"
+  },
+  {
+   "descricao": "detalhes técnicos com JSON mal escrito (vírgula no fim)",
+   "sql": "UPDATE chamado SET detalhes_tecnicos = '{\"sistema\": \"Excel\",}' WHERE numero = (SELECT numero FROM chamado WHERE descricao = 'Chamado do conferidor')",
+   "espera": "json"
+  },
+  {
+   "descricao": "detalhes técnicos que são uma lista, e não um objeto",
+   "sql": "UPDATE chamado SET detalhes_tecnicos = '[\"tomada\", \"cabo\"]' WHERE numero = (SELECT numero FROM chamado WHERE descricao = 'Chamado do conferidor')",
+   "espera": "check"
+  },
+  {
+   "descricao": "detalhes técnicos com um objeto JSON",
+   "sql": "UPDATE chamado SET detalhes_tecnicos = '{\"sistema\": \"Excel\", \"versao\": \"2021\"}' WHERE numero = (SELECT numero FROM chamado WHERE descricao = 'Chamado do conferidor')",
+   "espera": "aceita"
+  },
+  {
+   "descricao": "apagar usuário que abriu chamado",
+   "sql": "DELETE FROM usuario WHERE id_usuario = (SELECT id_usuario FROM usuario WHERE email = 'conferidor@example.com')",
+   "espera": "fk",
+   "restricao": "chamado_id_usuario_fkey"
+  },
+  {
+   "descricao": "apagar usuário sem chamado leva o telefone junto",
+   "sql": "DELETE FROM usuario WHERE email = 'conferidor2@example.com'",
+   "espera": "aceita",
+   "confere": "SELECT count(*) FROM telefone_usuario WHERE telefone = '(11) 90000-0002'",
+   "resultado": 0
+  },
+  {
+   "descricao": "apagar chamado leva o andamento junto",
+   "sql": "DELETE FROM chamado WHERE numero = (SELECT numero FROM chamado WHERE descricao = 'Chamado do conferidor')",
+   "espera": "aceita",
+   "confere": "SELECT count(*) FROM andamento WHERE texto = 'andamento do conferidor'",
+   "resultado": 0
+  }
+ ]
+}

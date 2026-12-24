@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD5 Restrições, ALTER e JSONB: o primeiro documento dentro da tabela | Introdutório</title>
+<meta name="description" content="BD5, Restrições, ALTER e JSONB: o primeiro documento dentro da tabela. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">BD5</p>
+<h1>Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</h1>
+<dl><div><dt>Tempo</dt><dd>8 aulas</dd></div><div><dt>Semanas</dt><dd>31 a 32</dd></div><div><dt>Habilidades</dt><dd>H90, H92</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. CHECK: a regra que o banco confere em cada linha</a></li><li class="n3"><a href="#passo-2">2. UNIQUE: o valor que não se repete</a></li><li class="n3"><a href="#passo-3">3. ALTER TABLE: mudar a tabela sem perder os dados</a></li><li class="n3"><a href="#passo-4">4. ON DELETE: o que acontece com quem aponta</a></li><li class="n3"><a href="#passo-5">5. A migração: tudo num script, tudo ou nada</a></li><li class="n3"><a href="#passo-6">6. JSONB: um documento dentro da tabela</a></li><li class="n3"><a href="#passo-7">7. Coluna normal ou JSONB?</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capBD05">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O banco do help desk <strong>mais exigente</strong>, sem apagar nada do que você criou no <a href="bd4.html">BD4</a>. Um script novo, o <code>sql/05_restricoes.sql</code>, ensina ao banco as regras que ainda faltavam: prazo só positivo, status só da lista combinada, e-mail sem repetição, categoria sempre em minúsculas e sem duplicata, data de fechamento nunca antes da abertura, e o que acontece com os telefones e os andamentos quando alguém apaga o dono deles. O chamado ganha a coluna <code>detalhes_tecnicos</code>, do tipo <strong>JSONB</strong>: um pequeno documento JSON, como os do <a href="lp10.html">LP10</a>, guardado dentro da tabela, com os detalhes técnicos que mudam conforme a categoria do chamado: o componente e o sintoma de um defeito de hardware, o ponto de rede e o IP de um problema de rede, o sistema e a mensagem de erro de um problema de software. E o programa <code>conferir_restricoes.py</code> tenta gravar dados errados de propósito e diz se o banco recusou cada um deles.</p></div><div class="arquivos"><p><a class="botao" href="codigo/bd5.zip" download>Baixar os arquivos do BD5</a></p><details><summary>Ver a lista (39 arquivos)</summary><ul><li><a href="codigo/bd5/.env.exemplo">.env.exemplo</a></li><li><a href="codigo/bd5/.gitignore">.gitignore</a></li><li><a href="codigo/bd5/bd3/logico_helpdesk.json">bd3/logico_helpdesk.json</a></li><li><a href="codigo/bd5/conectar.py">conectar.py</a></li><li><a href="codigo/bd5/conferir_banco.py">conferir_banco.py</a></li><li><a href="codigo/bd5/conferir_restricoes.py">conferir_restricoes.py</a></li><li><a href="codigo/bd5/lista/chamados_novos.sql">lista/chamados_novos.sql</a></li><li><a href="codigo/bd5/lista/equipamentos_novos.sql">lista/equipamentos_novos.sql</a></li><li><a href="codigo/bd5/lista/estacao_bd4.sql">lista/estacao_bd4.sql</a></li><li><a href="codigo/bd5/lista/estacao_leituras.sql">lista/estacao_leituras.sql</a></li><li><a href="codigo/bd5/lista/estacao_procurar.sql">lista/estacao_procurar.sql</a></li><li><a href="codigo/bd5/lista/fichas.json">lista/fichas.json</a></li><li><a href="codigo/bd5/lista/gerar_update.py">lista/gerar_update.py</a></li><li><a href="codigo/bd5/lista/jsons.sql">lista/jsons.sql</a></li><li><a href="codigo/bd5/lista/notebooks_bd4.sql">lista/notebooks_bd4.sql</a></li><li><a href="codigo/bd5/lista/notebooks_dados.sql">lista/notebooks_dados.sql</a></li><li><a href="codigo/bd5/lista/reservas_bd4.sql">lista/reservas_bd4.sql</a></li><li><a href="codigo/bd5/lista/restricoes_revisao.sql">lista/restricoes_revisao.sql</a></li><li><a href="codigo/bd5/lista/test_gerar_update.py">lista/test_gerar_update.py</a></li><li><a href="codigo/bd5/logico_bd5.json">logico_bd5.json</a></li><li><a href="codigo/bd5/provas/estacao.json">provas/estacao.json</a></li><li><a href="codigo/bd5/provas/extra.json">provas/extra.json</a></li><li><a href="codigo/bd5/provas/helpdesk.json">provas/helpdesk.json</a></li><li><a href="codigo/bd5/provas/notebooks.json">provas/notebooks.json</a></li><li><a href="codigo/bd5/provas/reservas.json">provas/reservas.json</a></li><li><a href="codigo/bd5/pytest.ini">pytest.ini</a></li><li><a href="codigo/bd5/ruff.toml">ruff.toml</a></li><li><a href="codigo/bd5/sql/00_teste_conexao.sql">sql/00_teste_conexao.sql</a></li><li><a href="codigo/bd5/sql/04_apagar_tabelas.sql">sql/04_apagar_tabelas.sql</a></li><li><a href="codigo/bd5/sql/04_criar_tabelas.sql">sql/04_criar_tabelas.sql</a></li><li><a href="codigo/bd5/sql/05_corrigir_dados.sql">sql/05_corrigir_dados.sql</a></li><li><a href="codigo/bd5/sql/05_dados_exemplo.sql">sql/05_dados_exemplo.sql</a></li><li><a href="codigo/bd5/sql/05_ensaio_alter.sql">sql/05_ensaio_alter.sql</a></li><li><a href="codigo/bd5/sql/05_jsonb_consultas.sql">sql/05_jsonb_consultas.sql</a></li><li><a href="codigo/bd5/sql/05_jsonb_detalhes.sql">sql/05_jsonb_detalhes.sql</a></li><li><a href="codigo/bd5/sql/05_procurar_problemas.sql">sql/05_procurar_problemas.sql</a></li><li><a href="codigo/bd5/sql/05_provar_on_delete.sql">sql/05_provar_on_delete.sql</a></li><li><a href="codigo/bd5/sql/05_restricoes.sql">sql/05_restricoes.sql</a></li><li><a href="codigo/bd5/sql/conferir_regras.sql">sql/conferir_regras.sql</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No gancho do <a href="bd4.html">BD4</a> ficou uma pergunta: o banco recusa a prioridade <code>'urgente'</code>, mas aceita, sem reclamar, um prazo de <strong>-5</strong> horas e duas categorias chamadas <code>'rede'</code> e <code>'Rede'</code>. Como ensinar essas regras ao banco <strong>sem apagar as tabelas</strong>? Hoje você responde com três ferramentas: <code>CHECK</code> e <code>UNIQUE</code> (as regras), <code>ALTER TABLE</code> (mudar a tabela com os dados dentro) e um script de <strong>migração</strong>, que leva o banco de uma versão para a outra.</p>
+<p>O gancho falava também de detalhes que mudam de um caso para outro. É a mesma situação do <a href="lp10.html">LP10</a>, quando cada chamado virou um <strong>dicionário</strong> e depois um arquivo JSON: cada registro com as chaves de que precisava. Hoje esse dicionário entra <strong>dentro de uma coluna</strong> do PostgreSQL. Guarde a ideia: no <a href="bd10.html">BD10</a>, no MongoDB, o registro inteiro vai ser um documento assim.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copie para a pasta <code>helpdesk-bd</code> os arquivos do capítulo, que estão na pasta do capítulo no repositório do livro: o programa <code>conferir_restricoes.py</code>, as pastas <code>provas/</code> e <code>lista/</code>, o <code>logico_bd5.json</code>, o <code>pytest.ini</code> e os scripts novos da pasta <code>sql/</code> (todos começam com <code>05_</code>). O <code>conectar.py</code>, o <code>conferir_banco.py</code> e o <code>.env</code> do <a href="bd4.html">BD4</a> continuam os mesmos.</p>
+<p>Antes de começar, o banco precisa de dados, porque regra nova em tabela vazia não ensina nada. No DBeaver, rode o <code>sql/04_apagar_tabelas.sql</code>, o <code>sql/04_criar_tabelas.sql</code> e o <code>sql/05_dados_exemplo.sql</code> (<code>Alt+X</code> em cada um). O último simula <strong>uma semana de uso</strong> do help desk: 3 prioridades, 7 categorias, 7 usuários, 3 técnicos, 9 equipamentos, 6 chamados, com atendimentos e andamentos. Os <code>INSERT</code> vêm prontos (você aprende a escrevê-los no <a href="bd6.html">BD6</a>) e escondem <strong>quatro problemas</strong> que o banco do <a href="bd4.html">BD4</a> deixou passar. Você vai achar cada um deles hoje.</p>
+<p>Crie também o arquivo <code>sql/05_restricoes.sql</code>, vazio. Cada regra que você testar nos passos 1 a 4 vai para ele, e no Passo 5 ele roda inteiro.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> CHECK: a regra que o banco confere em cada linha</h3><p> O <a href="bd4.html">BD4</a> deu ao banco quatro restrições: <code>PRIMARY KEY</code>, <code>REFERENCES</code>, <code>NOT NULL</code> e o próprio tipo. Nenhuma delas sabe que prazo negativo não existe. Para isso há o <strong><code>CHECK</code></strong>: uma condição, entre parênteses, que <strong>toda linha</strong> tem de cumprir. Como a tabela <code>prioridade</code> já existe, a regra entra com <code>ALTER TABLE … ADD CONSTRAINT</code>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">prioridade</span>
+<span class="w">    </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">ck_prioridade_prazo</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">prazo</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+</pre></div>
+<p>Leia em voz alta: “altere a tabela prioridade, acrescente a restrição chamada <code>ck_prioridade_prazo</code>, que confere se o prazo é maior que zero”. O nome é seu: neste livro, <code>ck_</code> para <code>CHECK</code>, depois a tabela e a coluna. Rode. O banco responde:</p>
+<div class="code plain"><pre tabindex="0">ERROR:  check constraint "ck_prioridade_prazo" of relation "prioridade" is violated by some row
+</pre></div>
+<p>Não é erro de sintaxe: é o primeiro problema escondido. Antes de criar a regra, o banco confere <strong>as linhas que já estão lá</strong>, e alguma quebra a regra. Ele não cria uma regra que os próprios dados desobedecem. Quem é? O <code>sql/05_procurar_problemas.sql</code> traz quatro consultas prontas, uma para cada regra nova do capítulo. Rode a primeira:</p>
+<div class="code plain"><pre tabindex="0"> nivel | prazo
+-------+-------
+ baixa |  -120
+(1 row)
+</pre></div>
+<p>Alguém digitou o sinal de menos. Esse é o caminho de todo técnico que põe regra em banco com dados: <strong>procurar, corrigir, depois criar a regra</strong>. A correção também vem pronta, no <code>sql/05_corrigir_dados.sql</code> (o <code>UPDATE</code> é do <a href="bd6.html">BD6</a>). Por enquanto, rode só o primeiro <code>UPDATE</code> (<code>UPDATE prioridade SET prazo = 120 WHERE nivel = 'baixa';</code>) e depois o <code>ALTER TABLE</code> de novo: agora ele responde <code>ALTER TABLE</code>. Teste a regra tentando o dado errado:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">prioridade</span><span class="w"> </span><span class="p">(</span><span class="n">nivel</span><span class="p">,</span><span class="w"> </span><span class="n">prazo</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'urgente'</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">5</span><span class="p">);</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">ERROR:  new row for relation "prioridade" violates check constraint "ck_prioridade_prazo"
+DETAIL:  Failing row contains (urgente, -5).
+</pre></div>
+<p>O nome que você escolheu aparece na mensagem. É por isso que vale a pena dar nome: <code>ck_prioridade_prazo</code> diz para quem lê o erro <strong>qual</strong> regra e <strong>onde</strong>. Sem nome, o banco inventa um (<code>prioridade_prazo_check</code>), que serve, mas não segue o padrão do projeto.</p>
+<p>Agora o <code>status</code>. O <a href="bd4.html">BD4</a> deu <code>DEFAULT 'aberto'</code>, mas o banco aceita qualquer texto: <code>'Fechado'</code>, <code>'resolvido'</code>, <code>'feito'</code>. A equipe combinou três valores, e o <code>CHECK</code> com <strong><code>IN</code></strong> (“está na lista”) guarda o combinado:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">chamado</span>
+<span class="w">    </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">ck_chamado_status</span>
+<span class="w">    </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'aberto'</span><span class="p">,</span><span class="w"> </span><span class="s1">'em atendimento'</span><span class="p">,</span><span class="w"> </span><span class="s1">'fechado'</span><span class="p">));</span>
+</pre></div>
+<p>Rode e leia o erro: é o segundo problema. A consulta 2 do <code>05_procurar_problemas.sql</code> acha o chamado 5 com <code>'resolvido'</code>; a segunda linha do <code>05_corrigir_dados.sql</code> troca para <code>'fechado'</code>; e o <code>ALTER TABLE</code> passa. Repare que o <code>CHECK</code> diferencia maiúscula de minúscula: <code>'Fechado'</code> também é recusado. Outras formas úteis de condição: <code>BETWEEN 0 AND 100</code> (entre 0 e 100, com as pontas), <code>&lt;&gt;</code> (diferente), <code>AND</code> e <code>OR</code> para juntar duas condições, e funções como <code>length(telefone) &gt;= 8</code>.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">CHECK com lista ou tabela com FK?</span></div>
+<p>O status virou <code>CHECK</code> com lista; a categoria, no <a href="bd3.html">BD3</a>, virou <strong>tabela</strong> com FK. Por quê? A regra é: lista <strong>curta e que quase nunca muda</strong>, e que nenhum outro dado acompanha, vai num <code>CHECK</code>. Lista que <strong>cresce</strong> (amanhã chega a categoria <code>'impressora 3D'</code>) ou que tem dados próprios (a prioridade tem prazo) vira tabela: para acrescentar uma opção, basta um <code>INSERT</code>, sem mexer na estrutura. Status muda quando o processo da equipe muda; categoria muda toda semana.</p>
+</div>
+<p>Por último, o que o <code>CHECK</code> faz com o <strong>vazio</strong>. A condição <code>prazo &gt; 0</code> com o prazo vazio (<code>NULL</code>) não dá verdadeiro nem falso: dá “não sei”. E o <code>CHECK</code> só recusa o que dá <strong>falso</strong>. Por isso, numa coluna opcional, o <code>CHECK</code> deixa o vazio passar, e quem obriga a ter valor continua sendo o <code>NOT NULL</code>. Você vai usar isso no Passo 3.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> UNIQUE: o valor que não se repete</h3><p> O terceiro problema está nos usuários. Rode a consulta 3 do <code>05_procurar_problemas.sql</code>:</p>
+<div class="code plain"><pre tabindex="0">         email          | vezes
+------------------------+-------
+ caio.nunes@example.com |     2
+</pre></div>
+<p>O Caio foi cadastrado duas vezes. Os dois cadastros têm <code>id_usuario</code> diferentes (1 e 7), então a PK não reclama: para o banco, são pessoas diferentes. Só que um e-mail identifica uma pessoa; dois cadastros com o mesmo e-mail viram dois históricos de chamados pela metade. A restrição que proíbe repetir é a <strong><code>UNIQUE</code></strong>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">usuario</span>
+<span class="w">    </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">uq_usuario_email</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="p">(</span><span class="n">email</span><span class="p">);</span>
+</pre></div>
+<p>Rode, leia o erro (<code>could not create unique index "uq_usuario_email"</code>, com o <code>DETAIL</code> mostrando o e-mail repetido), apague o cadastro 7 com a terceira linha do <code>05_corrigir_dados.sql</code> e rode o <code>ALTER TABLE</code> de novo. Agora tente cadastrar o Caio outra vez:</p>
+<div class="code plain"><pre tabindex="0">ERROR:  duplicate key value violates unique constraint "uq_usuario_email"
+DETAIL:  Key (email)=(caio.nunes@example.com) already exists.
+</pre></div>
+<p>Faça o mesmo no <code>tecnico</code> (<code>uq_tecnico_email</code>). E qual a diferença entre <code>UNIQUE</code> e <code>PRIMARY KEY</code>, se os dois proíbem repetir? A PK é <strong>a</strong> identidade da linha: uma só por tabela, nunca vazia, e é para ela que as FKs apontam. <code>UNIQUE</code> só proíbe repetir: pode haver várias numa tabela, e a coluna pode ser opcional. Um detalhe que surpreende: <strong>vazio não repete</strong>. Dois alunos sem e-mail (<code>NULL</code>) passam pelo <code>UNIQUE</code>, porque “não sei” não é igual a “não sei” (o exercício 11 da Lista mostra).</p>
+<p>Agora o quarto problema, o do gancho: <code>'rede'</code> e <code>'Rede'</code>. Tente só o <code>UNIQUE</code> na categoria (<code>ADD CONSTRAINT uq_categoria_nome UNIQUE (nome)</code>): ele <strong>passa</strong>. Para o banco, <code>'rede'</code> e <code>'Rede'</code> são textos diferentes, como <code>'rede'</code> e <code>'rede '</code>, com um espaço no fim. O <code>UNIQUE</code> sozinho não padroniza. A solução tem duas partes: um <code>CHECK</code> que exige o nome <strong>sempre em minúsculas e sem espaço sobrando</strong>, e o <code>UNIQUE</code>, que então pega a repetição de verdade:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">categoria</span>
+<span class="w">    </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">ck_categoria_nome</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">nome</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lower</span><span class="p">(</span><span class="n">btrim</span><span class="p">(</span><span class="n">nome</span><span class="p">)));</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">categoria</span>
+<span class="w">    </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">uq_categoria_nome</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="p">(</span><span class="n">nome</span><span class="p">);</span>
+</pre></div>
+<p>A função <code>lower</code> passa o texto para minúsculas e <code>btrim</code> tira os espaços das pontas, como o <code>.lower()</code> e o <code>.strip()</code> do Python. A condição diz: “o nome tem de ser igual à versão arrumada dele”. Se o <code>UNIQUE</code> já entrou, apague-o antes (<code>ALTER TABLE categoria DROP CONSTRAINT uq_categoria_nome;</code>) para manter a ordem do script. O <code>CHECK</code> acusa a linha <code>'Rede'</code> (consulta 4 do <code>05_procurar_problemas.sql</code>); o <code>05_corrigir_dados.sql</code> passa o chamado 3, que usava a categoria 7, para a 2, e depois apaga a 7 (a FK não deixaria apagar antes). Agora sim, o banco recusa <code>'Rede'</code> (pelo <code>CHECK</code>) e um segundo <code>'rede'</code> (pelo <code>UNIQUE</code>): as <strong>categorias estão padronizadas</strong>.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> ALTER TABLE: mudar a tabela sem perder os dados</h3><p> Até o <a href="bd4.html">BD4</a>, errar uma coluna era apagar tudo e criar de novo. Com as tabelas cheias, isso significa perder uma semana de chamados. O <strong><code>ALTER TABLE</code></strong> muda a estrutura de uma tabela que já existe, <strong>com os dados dentro</strong>. Você já usou uma forma dele (<code>ADD CONSTRAINT</code>). As outras estão no <code>sql/05_ensaio_alter.sql</code>, um ensaio na tabela <code>tecnico</code> que termina com a tabela do jeito que começou. Rode <strong>um comando de cada vez</strong> e leia cada resposta:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Comando</th>
+<th scope="col">O que faz</th>
+<th scope="col">No ensaio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ADD COLUMN coluna tipo</code></td>
+<td>acrescenta uma coluna; quem já existia ganha a coluna <strong>vazia</strong></td>
+<td><code>ADD COLUMN telefone VARCHAR(20)</code></td>
+</tr>
+<tr>
+<td><code>RENAME COLUMN velho TO novo</code></td>
+<td>troca o nome; os dados ficam</td>
+<td>era o ramal da sala, não o celular: <code>RENAME COLUMN telefone TO ramal</code></td>
+</tr>
+<tr>
+<td><code>ALTER COLUMN coluna TYPE tipo</code></td>
+<td>troca o tipo ou o tamanho; o banco confere <strong>linha por linha</strong> se cabe</td>
+<td><code>TYPE VARCHAR(3)</code> recusado, <code>VARCHAR(6)</code> aceito</td>
+</tr>
+<tr>
+<td><code>DROP COLUMN coluna</code></td>
+<td>apaga a coluna <strong>com os dados dela</strong>, sem lixeira</td>
+<td><code>DROP COLUMN ramal</code></td>
+</tr>
+<tr>
+<td><code>ADD CONSTRAINT nome …</code></td>
+<td>acrescenta uma regra (<code>CHECK</code>, <code>UNIQUE</code>, <code>FOREIGN KEY</code>)</td>
+<td>Passos 1, 2 e 4</td>
+</tr>
+<tr>
+<td><code>DROP CONSTRAINT nome</code></td>
+<td>apaga uma regra; a coluna e os dados ficam</td>
+<td>Passo 4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Três respostas do ensaio merecem atenção, porque são o banco protegendo os dados que já estão lá:</p>
+<div class="code plain"><pre tabindex="0">ERROR:  value too long for type character varying(3)
+ERROR:  column "ramal" cannot be cast automatically to type integer
+HINT:  You might need to specify "USING ramal::integer".
+ERROR:  column "turno" of relation "tecnico" contains null values
+</pre></div>
+<p>A primeira: o ramal da Ana é <code>'2041'</code>, com 4 caracteres, e não cabe em <code>VARCHAR(3)</code>. O banco não corta o dado para caber: recusa a mudança. A segunda: de texto para número, o banco não converte sozinho; o <code>HINT</code> ensina o caminho (<code>USING</code>), mas aqui a recusa é bem-vinda, porque ramal é código, não conta (<a href="bd4.html">BD4</a>). A terceira: <code>ADD COLUMN turno VARCHAR(10) NOT NULL</code> numa tabela com três técnicos deixaria os três com o turno vazio, o que o <code>NOT NULL</code> proíbe. A saída é dar um padrão: <code>ADD COLUMN turno VARCHAR(10) NOT NULL DEFAULT 'manhã'</code> passa, e os três ganham <code>'manhã'</code>.</p>
+<p>Depois do ensaio, as mudanças <strong>de verdade</strong>, que vão para o <code>05_restricoes.sql</code>. A primeira é um <code>ALTER TYPE</code>: o <a href="bd4.html">BD4</a> deu ao e-mail 120 caracteres, mas um e-mail pode ter até <strong>254</strong>, e um e-mail institucional comprido seria cortado no cadastro. Aumentar o tamanho nunca perde dado:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="k">ALTER</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">email</span><span class="w"> </span><span class="k">TYPE</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mf">254</span><span class="p">);</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tecnico</span><span class="w"> </span><span class="k">ALTER</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">email</span><span class="w"> </span><span class="k">TYPE</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mf">254</span><span class="p">);</span>
+</pre></div>
+<p>A segunda é uma coluna nova, para o <a href="bd9.html">BD9</a> (que vai fechar chamados sozinho com um <em>trigger</em>) e para os relatórios de tempo de atendimento: <strong>quando</strong> o chamado foi fechado. Fica vazia enquanto o chamado está aberto. E ganha um <code>CHECK</code> que compara <strong>duas colunas</strong> da mesma linha, porque fechar antes de abrir é impossível:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">data_fechamento</span><span class="w"> </span><span class="nb">TIMESTAMP</span><span class="p">;</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">chamado</span>
+<span class="w">    </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">ck_chamado_fechamento</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">data_fechamento</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">data_abertura</span><span class="p">);</span>
+</pre></div>
+<p>Aqui entra a regra do vazio do Passo 1: chamado aberto tem <code>data_fechamento</code> vazia, a conta dá “não sei”, e o <code>CHECK</code> deixa passar. Não é preciso escrever <code>data_fechamento IS NULL OR …</code>.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">ALTER, e não DROP TABLE</span></div>
+<p><code>DROP TABLE</code> não é atalho para consertar uma coluna: ele leva os dados junto e, no help desk, nem roda, porque as FKs protegem as tabelas apontadas (<a href="bd4.html">BD4</a>). Pense no <code>ALTER TABLE</code> como reforma com o morador dentro: você troca a janela sem demolir a casa. E toda reforma vai para um script, para que o banco do colega, o do Neon e o do servidor da escola passem pela mesma reforma.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> ON DELETE: o que acontece com quem aponta</h3><p> Até aqui, o banco tinha uma única resposta para “apagar uma linha que alguém aponta”: <strong>não</strong>. É o comportamento padrão da FK, chamado <code>NO ACTION</code>. Ele é bom para quase tudo, mas nem sempre faz sentido. Os telefones da Lia só existem por causa da Lia; se o cadastro dela sai, os telefones deviam sair junto. A cláusula <strong><code>ON DELETE</code></strong>, escrita na FK, decide:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Opção</th>
+<th scope="col">O que o banco faz ao apagar a linha apontada</th>
+<th scope="col">Quando usar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NO ACTION</code> (o padrão) ou <code>RESTRICT</code></td>
+<td>recusa o <code>DELETE</code> enquanto alguém aponta</td>
+<td>quase sempre: o histórico importa (usuário com chamado, equipamento com chamado)</td>
+</tr>
+<tr>
+<td><code>CASCADE</code></td>
+<td>apaga junto as linhas que apontam</td>
+<td>só quando a linha de baixo é <strong>parte</strong> da de cima e não faz sentido sem ela</td>
+</tr>
+<tr>
+<td><code>SET NULL</code></td>
+<td>deixa a FK vazia em quem apontava</td>
+<td>quando a FK é opcional e o dado de baixo continua valendo sozinho</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>NO ACTION</code> e <code>RESTRICT</code> dão o mesmo resultado no dia a dia (a diferença aparece em transações avançadas, fora deste livro). Escrever <code>RESTRICT</code> serve para <strong>documentar</strong> que foi uma decisão, e não esquecimento.</p>
+<p>A pergunta que decide o <code>CASCADE</code> é uma só: <strong>essa linha é parte do dono?</strong> O telefone é parte do usuário (era o atributo multivalorado do <a href="bd2.html">BD2</a>). O andamento é parte do chamado (entidade fraca do <a href="bd3.html">BD3</a>: a sequência 2 não existe sem o chamado). As linhas das associativas <code>chamado_tecnico</code> e <code>chamado_equipamento</code> são pares que só existem enquanto o chamado existe. Já o chamado <strong>não</strong> é parte do usuário: se a Marta sai da escola, os chamados dela continuam sendo a história do laboratório. Por isso, das nove FKs do help desk, quatro viram <code>CASCADE</code>, uma ganha <code>RESTRICT</code> escrito e quatro ficam como estão.</p>
+<p>Não existe <code>ALTER</code> para mudar uma FK por dentro. Ela sai e volta, com o mesmo nome, agora com o <code>ON DELETE</code>. O nome é o que o banco deu sozinho no <a href="bd4.html">BD4</a> (<code>tabela_coluna_fkey</code>), e aparece no <code>\d</code> do <code>psql</code>, nas abas <em>Constraints</em> e <em>Foreign Keys</em> da tabela no DBeaver e no <code>sql/conferir_regras.sql</code>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">telefone_usuario</span>
+<span class="w">    </span><span class="k">DROP</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">telefone_usuario_id_usuario_fkey</span><span class="p">;</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">telefone_usuario</span>
+<span class="w">    </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">telefone_usuario_id_usuario_fkey</span>
+<span class="w">    </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">id_usuario</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="p">(</span><span class="n">id_usuario</span><span class="p">)</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">CASCADE</span><span class="p">;</span>
+</pre></div>
+<p>Repare na forma longa da FK: <code>FOREIGN KEY (coluna daqui) REFERENCES tabela (coluna de lá)</code>. É o mesmo <code>REFERENCES</code> do <a href="bd4.html">BD4</a>, agora escrito depois de a tabela existir. Faça o mesmo para <code>andamento</code>, <code>chamado_equipamento</code> e <code>chamado_tecnico</code> (as três pelo <code>numero_chamado</code>) e, com <code>ON DELETE RESTRICT</code>, para <code>chamado_id_usuario_fkey</code>. Depois, prove com o <code>sql/05_provar_on_delete.sql</code>, um comando de cada vez (o <code>DELETE</code>, que apaga <strong>linhas</strong>, vem pronto; ele é do <a href="bd6.html">BD6</a>). No banco de teste do livro:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> telefones | andamentos | atendimentos
+-----------+------------+--------------
+         5 |          4 |            4
+
+ERROR:  update or delete on table "usuario" violates foreign key constraint "chamado_id_usuario_fkey" on table "chamado"
+DETAIL:  Key (id_usuario)=(5) is still referenced from table "chamado".
+DELETE 1
+DELETE 1
+
+ telefones | andamentos | atendimentos
+-----------+------------+--------------
+         4 |          3 |            3
+</pre></div>
+<p>A Marta abriu o chamado 5: <code>RESTRICT</code>, recusado. E o telefone dela? Continua lá: o comando falhou <strong>inteiro</strong>, não pela metade. A Lia não abriu chamado: ela sai, e o telefone dela sai junto (de 5 para 4). O chamado 6 foi aberto em dobro: ele sai e leva o andamento e o atendimento (de 4 para 3). O último comando tenta apagar o projetor <code>PAT-0350</code>, que está no chamado 2, e leva a recusa da FK que ficou como o <a href="bd4.html">BD4</a> criou: equipamento com histórico não some, “dá baixa” (o Desafio pensa nisso).</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">DROP ou DELETE?</span></div>
+<p>São quatro “apagar” diferentes, e confundir custa caro. <code>DELETE FROM tabela WHERE …</code> apaga <strong>linhas</strong> (<a href="bd6.html">BD6</a>) e passa pelas FKs e pelo <code>ON DELETE</code>. <code>ALTER TABLE … DROP COLUMN</code> apaga <strong>uma coluna</strong> de todas as linhas. <code>ALTER TABLE … DROP CONSTRAINT</code> apaga <strong>uma regra</strong>, e os dados ficam. <code>DROP TABLE</code> apaga <strong>a tabela inteira</strong>, estrutura e dados. Nenhum deles tem lixeira.</p>
+</div>
+<figure id="figura-bd5-1"><a aria-label="Ampliar a figura BD5.1" class="ampliar" href="figuras/figBD51.webp"><img alt="No alto, o título “Quem passa pela porta do banco? e o que acontece ao apagar”. No alto, o cartão “linha nova” (INSERT, UPDATE) e o selo verde “passou nos 5? a linha entra”. Embaixo deles, cinco portões lado a lado, numerados, cada um com o nome da restrição, a pergunta que ele faz e a mensagem real de recusa embaixo, em vermelho: tipo (“cabe no tipo?”, value too long for type character varying(10)), NOT NULL (“tem valor?”, null value in column descricao violates not-null constraint), CHECK (“a condição dá verdadeiro?”, violates check constraint ck_prioridade_prazo), UNIQUE (“já existe igual?”, duplicate key value violates unique constraint uq_usuario_email) e FK (“o apontado existe?”, violates foreign key constraint chamado_nivel_prioridade_fkey). Embaixo, uma nota diz que o vazio passa pelo CHECK e pelo UNIQUE, e um quadro laranja tracejado lembra que, na migração, o ADD CONSTRAINT confere também as linhas que já estão na tabela (is violated by some row): procure, corrija, crie a regra. À direita, o painel “E ao apagar?”: o usuário Lia, com uma seta CASCADE verde levando junto o telefone dela; a usuária Marta, com uma seta RESTRICT vermelha bloqueada pelo chamado 5; e o chamado 6, com setas CASCADE para o andamento, o atendimento e o equipamento do chamado. Embaixo, a pergunta-guia: “Essa linha é parte do dono? Sim: CASCADE. Não: RESTRICT”.. As restrições como portões que a linha atravessa antes de entrar no banco, com as mensagens reais, e o que o ON DELETE faz ao apagar." height="900" loading="lazy" src="figuras/figBD51.webp" width="1600"/></a><figcaption><b>Figura BD5.1</b> As restrições como portões que a linha atravessa antes de entrar no banco, com as mensagens reais, e o que o ON DELETE faz ao apagar.</figcaption></figure>
+<h3 class="passo" id="passo-5"><span class="num">5</span> A migração: tudo num script, tudo ou nada</h3><p> Junte no <code>sql/05_restricoes.sql</code> tudo o que entrou nos passos 1 a 4, na ordem, com um comentário do porquê em cada bloco, e acrescente o bloco do Passo 6 (a coluna <code>detalhes_tecnicos</code>, que você conhece daqui a pouco). Um script assim, que leva o banco <strong>da versão 04 para a versão 05</strong> sem apagar nada, se chama <strong>migração</strong>. É assim que se mexe em banco de verdade: ninguém digita <code>ALTER TABLE</code> direto no banco da escola; escreve o script, testa num banco de ensaio, põe no Git e roda.</p>
+<p>O script do livro tem 7 blocos e começa e termina assim:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">BEGIN</span><span class="p">;</span>
+
+<span class="c1">-- 1. CHECK: prazo só positivo (o BD4 aceitava -5 horas).</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">prioridade</span>
+<span class="w">    </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">ck_prioridade_prazo</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">prazo</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+<span class="mf">...</span>
+<span class="k">COMMIT</span><span class="p">;</span>
+</pre></div>
+<p><code>BEGIN</code> e <code>COMMIT</code> abrem e fecham uma <strong>transação</strong>: tudo o que está entre eles vale junto ou não vale nada. Se o décimo comando falhar, os nove de antes são desfeitos. Sem isso, uma migração que falha no meio deixa o banco numa versão “4 e meio”, que não é nenhuma das duas. O PostgreSQL faz isso até com <code>ALTER TABLE</code> (nem todo banco faz).</p>
+<p>Agora o <strong>ensaio geral</strong>, que prova o script do jeito que ele vai rodar no banco do Neon de um colega, com dados velhos. Rode, em ordem: <code>04_apagar_tabelas.sql</code>, <code>04_criar_tabelas.sql</code> e <code>05_dados_exemplo.sql</code> (os quatro problemas estão de volta). Antes de migrar, passe o conferidor, que tenta gravar 20 dados, certos e errados, e diz o que o banco fez com cada um:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">$ python conferir_restricoes.py provas/helpdesk.json
+FALTA: prioridade com prazo -5: o banco ACEITOU. Falta a regra de CHECK
+...
+FALTA: fechamento antes da abertura: coluna inexistente. Rodou a migração? Confira o nome da tabela e da coluna
+...
+OK: apagar usuário que abriu chamado: o banco recusou (chamado_id_usuario_fkey)
+FALTA: apagar usuário sem chamado leva o telefone junto: era para o banco aceitar, e ele recusou por FK (telefone_usuario_id_usuario_fkey)
+Resumo: 20 prova(s), 3 OK, 17 FALTA
+</pre></div>
+<p>O conferidor roda tudo dentro de uma transação e, no fim, desfaz: <strong>o seu banco não muda</strong>. (Um efeito colateral: os números do IDENTITY que ele gastou não voltam. Depois de rodá-lo, o próximo chamado pode pular alguns números. É o mesmo buraco do <a href="bd4.html">BD4</a>, e não é erro.) Agora rode o <code>05_restricoes.sql</code> inteiro (<code>Alt+X</code>):</p>
+<div class="code plain"><pre tabindex="0">BEGIN
+psql:sql/05_restricoes.sql:11: ERROR:  check constraint "ck_prioridade_prazo" of relation "prioridade" is violated by some row
+psql:sql/05_restricoes.sql:16: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+...
+ROLLBACK
+</pre></div>
+<p>O primeiro comando falhou e os outros foram <strong>ignorados</strong> (“a transação foi abortada”); o <code>COMMIT</code> do fim virou <code>ROLLBACK</code>, desfazer. Confira no DBeaver: nenhuma regra nova, nenhuma coluna nova. Tudo ou nada, como prometido. É por isso que o script começa com o comentário “antes, rode o <code>05_procurar_problemas.sql</code>”. Rode as quatro consultas, rode o <code>05_corrigir_dados.sql</code> inteiro e rode a migração de novo: agora são 22 respostas <code>ALTER TABLE</code> entre o <code>BEGIN</code> e o <code>COMMIT</code>. O conferidor confirma:</p>
+<div class="code plain"><pre tabindex="0">OK: prioridade com prazo -5: o banco recusou (ck_prioridade_prazo)
+OK: prioridade com prazo 48: o banco aceitou
+OK: chamado com status 'em atendimento': o banco aceitou
+OK: categoria 'Conferencia' (maiúscula): o banco recusou (ck_categoria_nome)
+OK: apagar usuário sem chamado leva o telefone junto: o banco aceitou
+...
+Resumo: 20 prova(s), 20 OK, 0 FALTA
+</pre></div>
+<p>Repare que ele confere os dois lados: o banco tem de <strong>recusar o errado</strong> e <strong>aceitar o certo</strong>. Uma regra apertada demais (um status <code>'em atendimento'</code> esquecido na lista) é tão ruim quanto a falta de regra, porque trava o trabalho da equipe. E a recusa tem de vir <strong>pela regra certa</strong>: se o banco recusa apagar a Marta por um motivo diferente do <code>RESTRICT</code> (a Lista 13 mostra um caso), o conferidor acusa. Por último, rode a migração uma terceira vez:</p>
+<div class="code plain"><pre tabindex="0">ERROR:  constraint "ck_prioridade_prazo" for relation "prioridade" already exists
+</pre></div>
+<p>Migração roda <strong>uma vez</strong> em cada banco. Rodar de novo não estraga nada (a transação desfaz tudo), mas também não faz nada. Para recomeçar do zero, a sequência é sempre a mesma: <code>04_apagar_tabelas</code>, <code>04_criar_tabelas</code>, <code>05_restricoes</code> (com dados velhos no meio, o <code>05_corrigir_dados</code> antes da migração).</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">a migração no repositório</span></div>
+<p>No README, troque “como recriar o banco” por: “rode <code>sql/04_apagar_tabelas.sql</code>, <code>sql/04_criar_tabelas.sql</code> e <code>sql/05_restricoes.sql</code>, nessa ordem”. Os scripts têm número para isso: a ordem está no nome. <strong>Nunca</strong> edite o <code>04_criar_tabelas.sql</code> para pôr as regras novas: o banco do Neon já passou por ele, e quem ler o histórico do Git precisa ver a mudança como um passo novo. Commit com a mensagem “Acrescenta regras CHECK, UNIQUE, ON DELETE e a coluna detalhes_tecnicos (migração 05)” e push.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> JSONB: um documento dentro da tabela</h3><p> A equipe quer guardar os <strong>detalhes técnicos</strong> de cada chamado, o que o técnico precisa saber antes de sair da sala dele. Só que os detalhes mudam com a <strong>categoria</strong> do chamado. Num defeito de <strong>hardware</strong> (computador, impressora, projetor, periférico), interessam o componente, o sintoma e o que já foi testado; num problema de <strong>rede</strong>, o ponto de rede, o IP, o sintoma e quantas máquinas pararam; num problema de <strong>software</strong> (no help desk, a categoria acesso e senha), o sistema, a versão e a mensagem de erro. Uma coluna para cada detalhe daria uns 10 campos, com 6 ou 7 vazios em cada linha, e a primeira categoria nova pediria um <code>ALTER TABLE</code> novo:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">numero</th>
+<th scope="col">categoria</th>
+<th scope="col">componente</th>
+<th scope="col">sintoma</th>
+<th scope="col">testes</th>
+<th scope="col">ponto</th>
+<th scope="col">ip</th>
+<th scope="col">maquinas_afetadas</th>
+<th scope="col">sistema</th>
+<th scope="col">versao</th>
+<th scope="col">mensagem_erro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>computador</td>
+<td>fonte</td>
+<td>não liga</td>
+<td>tomada, cabo de força</td>
+<td><code>NULL</code></td>
+<td><code>NULL</code></td>
+<td><code>NULL</code></td>
+<td><code>NULL</code></td>
+<td><code>NULL</code></td>
+<td><code>NULL</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>rede</td>
+<td><code>NULL</code></td>
+<td>sem internet</td>
+<td><code>NULL</code></td>
+<td>P-105-01</td>
+<td><code>NULL</code></td>
+<td>30</td>
+<td><code>NULL</code></td>
+<td><code>NULL</code></td>
+<td><code>NULL</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>acesso e senha</td>
+<td><code>NULL</code></td>
+<td><code>NULL</code></td>
+<td><code>NULL</code></td>
+<td><code>NULL</code></td>
+<td><code>NULL</code></td>
+<td><code>NULL</code></td>
+<td>Portal do aluno</td>
+<td>3.2</td>
+<td>Senha expirada</td>
+</tr>
+</tbody>
+</table></div>
+<p>Você já conhece um formato em que <strong>cada registro tem só as chaves de que precisa</strong>: o JSON do <a href="lp10.html">LP10</a>. Lá, um chamado era um dicionário do Python e virava texto com <code>json.dump</code>. Os detalhes do chamado 1, como dicionário e como JSON:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">detalhes</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"componente"</span><span class="p">:</span> <span class="s2">"fonte"</span><span class="p">,</span> <span class="s2">"sintoma"</span><span class="p">:</span> <span class="s2">"não liga"</span><span class="p">,</span> <span class="s2">"testes"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"tomada"</span><span class="p">,</span> <span class="s2">"cabo de força"</span><span class="p">]}</span>
+</pre></div>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span><span class="nt">"componente"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fonte"</span><span class="p">,</span><span class="w"> </span><span class="nt">"sintoma"</span><span class="p">:</span><span class="w"> </span><span class="s2">"não liga"</span><span class="p">,</span><span class="w"> </span><span class="nt">"testes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"tomada"</span><span class="p">,</span><span class="w"> </span><span class="s2">"cabo de força"</span><span class="p">]}</span>
+</pre></div>
+<p>Quase iguais. As diferenças que derrubam quem vem do Python: no JSON, <strong>só aspas duplas</strong>; <code>true</code>, <code>false</code> e <code>null</code> em minúsculas (o <code>True</code> do Python não vale); e nada de vírgula depois do último par. Dentro de um JSON cabem texto, número, verdadeiro/falso, <strong>lista</strong> (<code>["tomada", "cabo de força"]</code>) e <strong>outro objeto</strong> (<code>{"andar": 1, "porta": 12}</code>).</p>
+<p>O PostgreSQL tem um tipo de coluna para guardar JSON: o <strong><code>JSONB</code></strong>. O B é de <em>binary</em>: o banco não guarda o texto como você escreveu; ele <strong>confere</strong> se é JSON válido, <strong>desmonta</strong> em chaves e valores e guarda num formato que dá para consultar por dentro. A coluna <code>detalhes_tecnicos</code> entrou no bloco 6 da migração, <strong>sem <code>NOT NULL</code></strong> (chamado sem detalhe técnico pode existir: o que acabou de chegar no balcão ainda não foi olhado por ninguém) e com um <code>CHECK</code> que exige um <strong>objeto</strong> (<code>{ }</code>), e não uma lista ou um número solto:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">detalhes_tecnicos</span><span class="w"> </span><span class="nb">JSONB</span><span class="p">;</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">chamado</span>
+<span class="w">    </span><span class="k">ADD</span><span class="w"> </span><span class="k">CONSTRAINT</span><span class="w"> </span><span class="n">ck_chamado_detalhes_tecnicos</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">jsonb_typeof</span><span class="p">(</span><span class="n">detalhes_tecnicos</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'object'</span><span class="p">);</span>
+</pre></div>
+<p>O banco confere o seu JSON até sem tabela. O <code>::jsonb</code> converte um texto em JSONB, e é o jeito mais rápido de testar um JSON escrito à mão (o exercício 1 da Lista treina):</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="s1">'{"sistema": "Excel", "versao": "2016", "versao": "2021"}'</span><span class="o">::</span><span class="nb">jsonb</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">                 jsonb
+----------------------------------------
+ {"versao": "2021", "sistema": "Excel"}
+</pre></div>
+<p>Repare no que o B fez: ficou só a <strong>última</strong> <code>versao</code> (chave repetida não existe num objeto) e a ordem das chaves é a do banco, não a sua. No JSONB, a ordem das chaves não importa, como num dicionário. JSON quebrado é recusado com <code>invalid input syntax for type json</code>, e o <code>DETAIL</code> aponta o lugar.</p>
+<p>Agora os detalhes. O <code>sql/05_jsonb_detalhes.sql</code> traz pronto um <code>UPDATE</code> para cada um dos chamados 1 a 5 e um <code>INSERT</code> com três chamados novos, já com o detalhe. O chamado 6, o repetido, fica sem: vazio é permitido. Leia antes de rodar:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="p">(</span><span class="n">descricao</span><span class="p">,</span><span class="w"> </span><span class="n">sala</span><span class="p">,</span><span class="w"> </span><span class="n">nivel_prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">data_abertura</span><span class="p">,</span><span class="w"> </span><span class="n">id_usuario</span><span class="p">,</span><span class="w"> </span><span class="n">id_categoria</span><span class="p">,</span><span class="w"> </span><span class="n">detalhes_tecnicos</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span>
+<span class="w">    </span><span class="p">(</span><span class="s1">'Wi-Fi caindo na biblioteca'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Biblioteca'</span><span class="p">,</span><span class="w"> </span><span class="s1">'média'</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-12-18 09:00'</span><span class="p">,</span><span class="w"> </span><span class="mf">3</span><span class="p">,</span><span class="w"> </span><span class="mf">2</span><span class="p">,</span>
+<span class="w">     </span><span class="s1">'{"ponto": "AP-BIB-01", "ip": "10.0.9.1", "sintoma": "cai a cada 10 minutos", "maquinas_afetadas": 9}'</span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="s1">'Bancada 2 sem internet'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Lab 3'</span><span class="p">,</span><span class="w"> </span><span class="s1">'alta'</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-12-18 10:30'</span><span class="p">,</span><span class="w"> </span><span class="mf">2</span><span class="p">,</span><span class="w"> </span><span class="mf">2</span><span class="p">,</span>
+<span class="w">     </span><span class="s1">'{"ponto": "P-LAB3-07", "ip": "10.0.3.47", "sintoma": "sem internet", "maquinas_afetadas": 12, "switch": {"andar": 2, "porta": 7}}'</span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="s1">'Diário de classe recusa o login'</span><span class="p">,</span><span class="w"> </span><span class="s1">'204'</span><span class="p">,</span><span class="w"> </span><span class="s1">'média'</span><span class="p">,</span><span class="w"> </span><span class="s1">'2026-12-18 11:15'</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<span class="w">     </span><span class="s1">'{"sistema": "Diário de classe", "versao": "2.8", "mensagem_erro": "Usuário bloqueado"}'</span><span class="p">);</span>
+</pre></div>
+<p>A regra das aspas: <strong>simples por fora</strong> (para o SQL, o JSON é um texto) e <strong>duplas por dentro</strong> (para o JSON, é assim que se escreve chave e texto). Rode o arquivo e veja a tabela: a mesma coluna, com chaves diferentes em cada linha, conforme a categoria (1 é computador, 2 é rede, 3 é impressora, 4 é projetor e som, 6 é acesso e senha).</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> numero | id_categoria |                                          detalhes_tecnicos
+--------+--------------+------------------------------------------------------------------------------------------------------------
+      1 |            1 | {"testes": ["tomada", "cabo de força"], "sintoma": "não liga", "componente": "fonte"}
+      2 |            4 | {"testes": ["cabo hdmi", "tomada"], "sintoma": "sem imagem", "componente": "lâmpada"}
+      3 |            2 | {"ponto": "P-105-01", "switch": {"andar": 1, "porta": 12}, "sintoma": "sem internet", "maquinas_afetadas": 30}
+      4 |            3 | {"testes": ["papel novo"], "sintoma": "atola papel", "garantia": true, "componente": "rolo de tração"}
+      5 |            6 | {"versao": "3.2", "sistema": "Portal do aluno", "mensagem_erro": "Senha expirada"}
+      6 |              |
+ ...
+(9 rows)
+</pre></div>
+<p>Os três chamados novos aparecem depois do 6, com os números que o IDENTITY deu a eles no seu banco (se você rodou o conferidor antes, eles pulam alguns números; no banco de teste do livro, foram 7, 8 e 9).</p>
+<p>Consultar por dentro pede três operadores. O <code>SELECT</code> completo é do <a href="bd6.html">BD6</a>; o <code>sql/05_jsonb_consultas.sql</code> traz as consultas prontas, e você só precisa entender o que cada operador faz:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Operador</th>
+<th scope="col">O que devolve</th>
+<th scope="col">Parece com, no Python</th>
+<th scope="col">Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;&gt; 'chave'</code></td>
+<td>o valor, como <strong>texto</strong></td>
+<td><code>detalhes["sistema"]</code></td>
+<td><code>detalhes_tecnicos -&gt;&gt; 'sistema'</code> dá <code>Portal do aluno</code></td>
+</tr>
+<tr>
+<td><code>-&gt; 'chave'</code></td>
+<td>o valor, como <strong>JSON</strong> (para entrar mais fundo)</td>
+<td><code>detalhes["switch"]</code></td>
+<td><code>detalhes_tecnicos -&gt; 'switch' -&gt;&gt; 'porta'</code> dá <code>12</code></td>
+</tr>
+<tr>
+<td><code>@&gt; '{…}'</code></td>
+<td>verdadeiro se o JSON <strong>contém</strong> o pedaço</td>
+<td>todos os pares do pedaço estão nos detalhes?</td>
+<td><code>detalhes_tecnicos @&gt; '{"garantia": true}'</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Rode as consultas uma a uma. Os chamados de software (<code>id_categoria = 6</code>) mostram o sistema e a mensagem de erro: dois, o Portal do aluno e o Diário de classe. Os de equipamento na garantia (<code>@&gt; '{"garantia": true}'</code>) são um, o chamado 4. Os chamados em que o técnico já testou a tomada (<code>@&gt; '{"testes": ["tomada"]}'</code>) são dois, o 1 e o 2, porque o <code>@&gt;</code> também procura <strong>dentro de lista</strong>: “a lista de testes contém <code>tomada</code>?”. E uma chave que não existe não é erro: <code>detalhes_tecnicos -&gt;&gt; 'sistema'</code> de um chamado de hardware volta vazia.</p>
+<p>Agora a armadilha, que vale um <code>Erro comum</code> inteiro. A consulta 6 procura os problemas de rede que pararam <strong>8 máquinas ou mais</strong>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">detalhes_tecnicos</span><span class="w"> </span><span class="o">-&gt;&gt;</span><span class="w"> </span><span class="s1">'maquinas_afetadas'</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">maquinas</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">detalhes_tecnicos</span><span class="w"> </span><span class="o">-&gt;&gt;</span><span class="w"> </span><span class="s1">'maquinas_afetadas'</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="s1">'8'</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">numero</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> numero | maquinas
+--------+----------
+      7 | 9
+(1 row)
+</pre></div>
+<p>Faltaram justamente os dois maiores: a sala 105 inteira (30 máquinas) e a bancada do Lab 3 (12). O <code>-&gt;&gt;</code> devolve <strong>texto</strong>, e texto se compara letra por letra, como no dicionário: <code>'30'</code> começa com <code>3</code> e <code>'12'</code> com <code>1</code>, que vêm antes de <code>8</code>, então <code>'30' &lt; '8'</code> e <code>'12' &lt; '8'</code>. É o mesmo <code>1, 10, 100, 2</code> do <a href="bd4.html">BD4</a>. O certo é converter para número antes de comparar, com <code>::int</code>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">detalhes_tecnicos</span><span class="w"> </span><span class="o">-&gt;&gt;</span><span class="w"> </span><span class="s1">'maquinas_afetadas'</span><span class="p">)</span><span class="o">::</span><span class="nb">int</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">maquinas</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="p">(</span><span class="n">detalhes_tecnicos</span><span class="w"> </span><span class="o">-&gt;&gt;</span><span class="w"> </span><span class="s1">'maquinas_afetadas'</span><span class="p">)</span><span class="o">::</span><span class="nb">int</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">8</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">numero</span><span class="p">;</span>
+</pre></div>
+<p>Agora voltam 3 linhas (30, 9 e 12 máquinas). Dentro do JSONB, o número é número (<code>30</code>, sem aspas); é o <code>-&gt;&gt;</code> que o devolve como texto.</p>
+<figure id="figura-bd5-2"><a aria-label="Ampliar a figura BD5.2" class="ampliar" href="figuras/figBD52.webp"><img alt="No alto, a tabela chamado com cinco linhas: o cabeçalho das colunas numero e categoria em azul, e o da coluna detalhes_tecnicos (JSONB), em laranja, mais larga, com a nota “as chaves mudam com a categoria”. Em cada linha, a célula detalhes_tecnicos mostra um cartão de documento JSON diferente, e a categoria tem uma etiqueta com a família: chamado 1, computador (hardware), com componente fonte, sintoma não liga e a lista testes com tomada e cabo de força; chamado 4, impressora (hardware), com componente rolo de tração, sintoma atola papel e garantia true; chamado 3, rede, com ponto P-105-01, sintoma sem internet, maquinas_afetadas 30 e um objeto switch com andar 1 e porta 12 dentro do documento; chamado 5, acesso e senha (software), com sistema Portal do aluno, versao 3.2 e mensagem_erro Senha expirada; chamado 6, sem categoria, com a célula NULL e a nota “chamado sem detalhe técnico pode existir”. Embaixo da tabela, a nota: o patrimônio do equipamento não entra no JSON, porque já está na chamado_equipamento, com FK. À direita da tabela, quatro quadros com consultas: detalhes_tecnicos -&gt;&gt; 'sistema' devolve o texto Portal do aluno; detalhes_tecnicos @&gt; '{&quot;garantia&quot;: true}' encontra só o chamado 4; detalhes_tecnicos @&gt; '{&quot;testes&quot;: [&quot;tomada&quot;]}' procura dentro da lista e encontra os chamados 1 e 2; e um quadro vermelho de alerta mostra (detalhes_tecnicos -&gt;&gt; 'maquinas_afetadas')::int &gt;= 8, lembrando que -&gt;&gt; devolve texto e, sem o ::int, '30' fica menor que '8'. Embaixo, à esquerda, o quadro “Coluna normal ou JSONB?” com as três perguntas e duas etiquetas: algum sim, coluna normal; três não, JSONB. Embaixo, à direita, uma faixa com três etapas ligadas por setas: dicionário do Python no LP10, documento dentro de uma coluna JSONB no BD5, documento inteiro numa coleção do MongoDB no BD10.. A coluna detalhes_tecnicos guarda um documento JSON diferente em cada chamado, conforme a categoria; os operadores -&gt;&gt; e @&gt; consultam por dentro; e o critério para decidir entre coluna normal e JSONB." height="900" loading="lazy" src="figuras/figBD52.webp" width="1600"/></a><figcaption><b>Figura BD5.2</b> A coluna detalhes_tecnicos guarda um documento JSON diferente em cada chamado, conforme a categoria; os operadores -&gt;&gt; e @&gt; consultam por dentro; e o critério para decidir entre coluna normal e JSONB.</figcaption></figure>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Coluna normal ou JSONB?</h3><p> O JSONB é tentador: nada de <code>ALTER TABLE</code>, cabe tudo. Só que, dentro dele, o banco <strong>não confere quase nada</strong>: não há <code>NOT NULL</code> por chave, não há tipo (<code>"maquinas_afetadas": "trinta"</code> entra), não há FK. É exatamente o que o banco do <a href="bd1.html">BD1</a> ao BD5 aprendeu a fazer, jogado fora. Por isso, antes de pôr um dado no JSONB, faça três perguntas:</p>
+<ol>
+<li><strong>Todo registro tem (ou devia ter) esse dado?</strong></li>
+<li><strong>O banco precisa garantir alguma regra sobre ele?</strong> Obrigatório, tipo, lista de valores, não repetir, apontar para outra tabela.</li>
+<li><strong>Você vai filtrar, ordenar, juntar ou somar por ele toda hora?</strong></li>
+</ol>
+<p><strong>Algum “sim”: coluna normal.</strong> Três “não”: JSONB. No chamado, <code>descricao</code>, <code>sala</code>, <code>status</code>, <code>nivel_prioridade</code>, <code>id_categoria</code> e <code>data_abertura</code> são colunas: todo chamado tem, o status tem lista de valores, a prioridade e a categoria apontam para outra tabela, e a sala e a data viram filtro em todo relatório. O componente, o IP do ponto de rede e a mensagem de erro vão para o <code>detalhes_tecnicos</code>: cada um só existe numa família de categoria, nenhuma regra do help desk depende deles, e servem para <strong>mostrar</strong> ao técnico o que já se sabe do problema.</p>
+<p>E o <strong>patrimônio</strong> do equipamento com defeito? O primeiro impulso é pô-lo no JSON (<code>{"patrimonio": "PAT-0212"}</code>), e num banco sem a tabela <code>equipamento</code> isso faria sentido. No nosso modelo, ele já tem lugar: a associativa <code>chamado_equipamento</code> do <a href="bd3.html">BD3</a>, com FK para o equipamento. Pela pergunta 2, o banco precisa garantir que o equipamento <strong>existe</strong> (um patrimônio digitado errado no JSON entraria sem reclamação), e o mesmo chamado pode envolver dois equipamentos. Repetir o patrimônio dentro do JSON seria guardar o mesmo dado em dois lugares, um conferido e outro não: no dia em que os dois discordarem, qual vale? Por isso o <code>05_jsonb_detalhes.sql</code> não tem a chave <code>patrimonio</code>. Do mesmo jeito, se um dia a coordenação precisar <strong>somar</strong> as máquinas paradas por problema de rede no relatório do mês, a resposta à pergunta 3 muda, e a chave <code>maquinas_afetadas</code> “sobe” para uma coluna (o Vá além 3 mostra como).</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o JSONB é um documento dentro de uma tabela</span></div>
+<p>O banco relacional fixa as colunas <strong>antes</strong> dos dados e confere cada uma. O banco de documentos, como o MongoDB do <a href="bd10.html">BD10</a>, guarda cada registro como um documento JSON, com as chaves que ele quiser, e deixa a conferência para o programa (<a href="bd1.html">BD1</a>). O JSONB é o meio-termo: a tabela continua relacional, com PK, FK e <code>CHECK</code>, e <strong>uma coluna</strong> guarda um documento flexível: o detalhe técnico do chamado é um documento dentro da tabela. No <a href="bd10.html">BD10</a> você vai ver o chamado inteiro como documento, e vai reconhecer os <code>{ }</code>, as listas e os objetos de dentro, e até o “contém” do <code>@&gt;</code>, que lá se escreve de outro jeito.</p>
+</div>
+<p>Feche o capítulo atualizando a documentação. O modelo ganhou duas colunas, as duas no chamado: o <code>logico_bd5.json</code> é o <code>logico.json</code> do <a href="bd3.html">BD3</a> com <code>data_fechamento</code> e <code>detalhes_tecnicos</code>. Passe o conferidor do <a href="bd4.html">BD4</a> com ele (<code>python conferir_banco.py logico_bd5.json</code>): só <code>OK</code>, as mesmas 10 tabelas, 9 FKs e 4 PKs compostas, e a ficha mostra <code>email varchar(254)</code>, <code>data_fechamento timestamp</code> e <code>detalhes_tecnicos jsonb</code>. Cole a ficha nova no <code>docs/modelo_fisico.md</code> e, embaixo, a saída do <code>python conferir_restricoes.py provas/helpdesk.json --regras</code>, que lista as 17 regras do banco (5 <code>CHECK</code>, 3 <code>UNIQUE</code> e 9 FKs, com o <code>ON DELETE</code> de cada uma). Atualize o seu <code>logico.json</code> e o <code>docs/modelo_logico.md</code>: documentação que não bate com o banco engana mais do que ajuda.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>check constraint … is violated by some row</code> ao criar a regra</td>
+<td>Algum dado que já está na tabela quebra a regra nova</td>
+<td>Procure a linha (<code>05_procurar_problemas.sql</code>), corrija o dado e crie a regra de novo</td>
+</tr>
+<tr>
+<td><code>could not create unique index …</code> com <code>is duplicated</code></td>
+<td>Já existe valor repetido na coluna</td>
+<td>Ache a repetição, decida qual linha fica, corrija; depois o <code>UNIQUE</code></td>
+</tr>
+<tr>
+<td>O <code>UNIQUE</code> aceitou <code>'rede'</code> e <code>'Rede'</code></td>
+<td>Para o banco são textos diferentes</td>
+<td><code>CHECK (nome = lower(btrim(nome)))</code> junto com o <code>UNIQUE</code></td>
+</tr>
+<tr>
+<td>O <code>CHECK</code> do status recusou <code>'em atendimento'</code></td>
+<td>Esqueceu um valor certo na lista</td>
+<td>A regra tem de aceitar todo dado certo: confira com o <code>conferir_restricoes.py</code></td>
+</tr>
+<tr>
+<td><code>column … contains null values</code> ao criar coluna <code>NOT NULL</code></td>
+<td>Quem já existia ficaria vazio</td>
+<td>Dê um <code>DEFAULT</code>, ou crie opcional, preencha e só depois ponha o <code>NOT NULL</code></td>
+</tr>
+<tr>
+<td><code>value too long for type character varying(n)</code> no <code>ALTER TYPE</code></td>
+<td>Algum dado não cabe no tamanho novo</td>
+<td>Diminuir tamanho exige olhar os dados; aumentar nunca perde nada</td>
+</tr>
+<tr>
+<td><code>current transaction is aborted, commands ignored…</code></td>
+<td>Um comando falhou dentro do <code>BEGIN</code>; o resto foi ignorado</td>
+<td>Leia o <strong>primeiro</strong> erro, corrija, rode a migração inteira de novo</td>
+</tr>
+<tr>
+<td><code>constraint … already exists</code></td>
+<td>Rodou a migração duas vezes</td>
+<td>Nada mudou (a transação desfez). Migração roda uma vez por banco</td>
+</tr>
+<tr>
+<td><code>ON DELETE CASCADE</code> em todas as FKs “para o DELETE funcionar”</td>
+<td>Seguiu o erro, não a regra do negócio</td>
+<td><code>CASCADE</code> só onde a linha é parte do dono; o resto fica <code>RESTRICT</code></td>
+</tr>
+<tr>
+<td><code>invalid input syntax for type json</code></td>
+<td>Vírgula no último par, chave sem aspas, <code>True</code> do Python</td>
+<td>O <code>DETAIL</code> aponta o lugar; <code>true</code> e <code>false</code> minúsculos</td>
+</tr>
+<tr>
+<td><code>syntax error at or near "{"</code></td>
+<td>Faltaram as aspas simples em volta do JSON</td>
+<td>O JSON inteiro é um texto para o SQL: <code>'{"sistema": …}'</code></td>
+</tr>
+<tr>
+<td><code>syntax error at or near "sistema"</code></td>
+<td>Aspas simples <strong>dentro</strong> do JSON: o SQL acha que o texto acabou ali</td>
+<td>Aspas simples por fora, duplas por dentro</td>
+</tr>
+<tr>
+<td><code>detalhes_tecnicos -&gt;&gt; 'maquinas_afetadas' &gt;= '8'</code> some com o de 30 máquinas</td>
+<td><code>-&gt;&gt;</code> devolve texto, e <code>'30' &lt; '8'</code> no texto</td>
+<td>Converta: <code>(detalhes_tecnicos -&gt;&gt; 'maquinas_afetadas')::int &gt;= 8</code></td>
+</tr>
+<tr>
+<td>Tudo virou JSONB “porque é flexível”</td>
+<td>Dentro do JSONB o banco não confere tipo, <code>NOT NULL</code> nem FK</td>
+<td>As três perguntas do Passo 7: algum “sim”, coluna normal</td>
+</tr>
+<tr>
+<td>O patrimônio foi parar dentro do JSON</td>
+<td>O mesmo dado em dois lugares, e o do JSON sem FK</td>
+<td>Equipamento do chamado é na <code>chamado_equipamento</code> (Passo 7)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “escreva uma migração em PostgreSQL que acrescente estas regras ao meu banco” e cole a lista em português do Passo 5 (prazo positivo, status da lista, e-mail único…) e as linhas de <code>CREATE TABLE</code> do <code>04_criar_tabelas.sql</code>. <strong>Não</strong> cole o <code>.env</code> nem dados de usuários. Antes de rodar, procure os vícios comuns: <code>ALTER TABLE … ADD CONSTRAINT … CHECK</code> sem nome (o banco inventa um), <code>ENUM</code> ou <code>VARCHAR</code> em vez do <code>CHECK</code> combinado, <code>ON DELETE CASCADE</code> em todas as FKs, <code>JSON</code> em vez de <code>JSONB</code>, <code>MODIFY COLUMN</code> (é do MySQL; no PostgreSQL é <code>ALTER COLUMN … TYPE</code>), nenhuma linha de <code>BEGIN</code>/<code>COMMIT</code>, e regras que esquecem os dados que já estão lá. Rode a resposta num esquema de ensaio (o <code>lista/restricoes_revisao.sql</code> mostra como montar um) e passe o <code>conferir_restricoes.py provas/helpdesk.json --esquema</code> com o nome do esquema. Cada <code>FALTA</code> é um ponto em que você corrige a IA. Peça também “quais dados da minha tabela quebrariam essas regras?”: a IA não vê o seu banco, então a resposta certa é uma consulta como as do <code>05_procurar_problemas.sql</code>, não uma lista inventada.</p>
+<h2 id="no-celular">No celular</h2>
+<p>No <strong>SQL Editor</strong> do Neon, pelo navegador do celular, dá para rodar os scripts do capítulo colando o texto, e ver as respostas do banco: tente os <code>INSERT</code> errados do Passo 1 e do Passo 2 e leia as mensagens. O <code>sql/conferir_regras.sql</code> mostra as 17 regras do banco sem Python. Para treinar JSON sem banco nenhum, o Pydroid 3 roda <code>import json</code> e <code>json.loads('{"sistema": "Excel"}')</code>: se o texto não é JSON válido, o Python também recusa.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Restrição de verificação</td>
+<td>Check constraint</td>
+</tr>
+<tr>
+<td>Restrição de unicidade</td>
+<td>Unique constraint</td>
+</tr>
+<tr>
+<td>Alterar tabela</td>
+<td>Alter table</td>
+</tr>
+<tr>
+<td>Acrescentar, renomear, apagar coluna</td>
+<td>Add, rename, drop column</td>
+</tr>
+<tr>
+<td>Ação ao apagar (em cascata, restringir)</td>
+<td>On delete (cascade, restrict)</td>
+</tr>
+<tr>
+<td>Migração (de esquema)</td>
+<td>Schema migration</td>
+</tr>
+<tr>
+<td>Transação, confirmar, desfazer</td>
+<td>Transaction, commit, rollback</td>
+</tr>
+<tr>
+<td>Dado semiestruturado</td>
+<td>Semi-structured data</td>
+</tr>
+<tr>
+<td>JSON binário</td>
+<td>JSONB (binary JSON)</td>
+</tr>
+<tr>
+<td>Contém</td>
+<td>Contains (<code>@&gt;</code>)</td>
+</tr>
+<tr>
+<td>Converter o tipo</td>
+<td>Cast (<code>::int</code>)</td>
+</tr>
+<tr>
+<td>Banco de documentos</td>
+<td>Document database</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) <strong>Fechado tem data, aberto não tem.</strong> Escreva um <code>CHECK</code> que obrigue: chamado com status <code>'fechado'</code> tem <code>data_fechamento</code> preenchida, e chamado com outro status tem <code>data_fechamento</code> vazia. Dica: compare dois verdadeiro/falso, <code>(status = 'fechado') = (data_fechamento IS NOT NULL)</code>. Tente criar no seu banco e leia o erro. Que chamados do <code>05_dados_exemplo.sql</code> quebram a regra, e o que você faria com eles antes de criar a regra? (b) <strong>Dar baixa.</strong> O Passo 4 mostrou que o projetor <code>PAT-0350</code> não pode ser apagado, porque tem histórico. Mas ele queimou e foi para o descarte. Proponha, em até cinco linhas, uma mudança na tabela <code>equipamento</code> que registre a baixa <strong>sem apagar</strong> a linha (que coluna, que tipo, que <code>CHECK</code> ou <code>DEFAULT</code>) e escreva o <code>ALTER TABLE</code>. Pelas três perguntas do Passo 7, a baixa é coluna normal ou chave de um JSONB?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem. Cada exercício diz como conferir sozinho. Os exercícios 10, 11 e 13 usam <strong>esquemas</strong> separados, como no <a href="bd4.html">BD4</a>: o script de partida da pasta <code>lista/</code> cria o esquema e as tabelas, e o conferidor recebe <code>--esquema nome</code>. Antes de voltar ao help desk, <code>SET search_path TO public;</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li>Abra o <code>lista/jsons.sql</code>. Antes de rodar, marque no caderno se cada JSON, de (a) a (h), é válido ou recusado. Depois rode linha por linha. <em>Confira:</em> 5 válidos e 3 recusados. Para cada recusado, escreva o defeito em poucas palavras. E o (g) entrou, mas tem um problema que o banco não vê: qual?</li>
+<li>Rode o <code>sql/conferir_regras.sql</code> no DBeaver. <em>Confira:</em> 17 linhas, 5 do tipo <code>CHECK</code>, 3 <code>UNIQUE</code> e 9 <code>FK</code>; 4 definições terminam com <code>ON DELETE CASCADE</code> e 1 com <code>ON DELETE RESTRICT</code>. Ache, na lista, as quatro regras que nasceram por causa dos quatro problemas do <code>05_dados_exemplo.sql</code>.</li>
+<li>No caderno, coluna normal ou chave do <code>detalhes_tecnicos</code>? (a) o patrimônio do equipamento com defeito; (b) a mensagem de erro que apareceu na tela; (c) a prioridade do chamado; (d) o IP do computador sem rede; (e) o custo da peça trocada, que entra no relatório de gastos do mês; (f) a versão do sistema que travou; (g) a data prevista de solução, que todo chamado tem e vira o filtro dos “atrasados”; (h) a lista do que o técnico já testou. <em>Confira:</em> 4 de cada. Para cada coluna normal, diga qual das três perguntas teve “sim”.</li>
+<li>Ligue cada mensagem ao tipo de regra (tipo, <code>NOT NULL</code>, <code>CHECK</code>, <code>UNIQUE</code>, FK, JSON): (a) <code>duplicate key value violates unique constraint "uq_categoria_nome"</code>; (b) <code>new row for relation "prioridade" violates check constraint "ck_prioridade_prazo"</code>; (c) <code>insert or update on table "chamado" violates foreign key constraint "chamado_nivel_prioridade_fkey"</code>; (d) <code>null value in column "descricao" of relation "chamado" violates not-null constraint</code>; (e) <code>invalid input syntax for type json</code>; (f) <code>value too long for type character varying(10)</code>. <em>Confira:</em> cada tipo aparece uma vez. Para cada uma, escreva um comando que provoca a mensagem e rode para ver se acertou.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Pôr e tirar regra.</strong> Rode <code>python conferir_restricoes.py provas/extra.json</code>: duas provas dão <code>FALTA</code>. Crie as duas regras que faltam, com os nomes do padrão do livro: a sequência do andamento só positiva e o telefone com pelo menos 8 caracteres (<code>length(telefone) &gt;= 8</code>). <em>Confira:</em> <code>Resumo: 4 prova(s), 4 OK, 0 FALTA</code>. Depois apague as duas com <code>DROP CONSTRAINT</code> e rode de novo: volta a <code>2 OK, 2 FALTA</code>, e o <code>conferir_regras.sql</code> volta a 17 linhas.</li>
+<li><strong>Consultas no JSONB.</strong> Copie as consultas do <code>sql/05_jsonb_consultas.sql</code> e troque a chave e o valor para responder: (a) quantos chamados têm a chave <code>componente</code> (os de hardware)? (dica: <code>detalhes_tecnicos -&gt;&gt; 'componente' IS NOT NULL</code>) (b) quantos chamados de rede pararam <strong>mais de 10</strong> máquinas? (c) em quantos chamados o técnico já testou o <code>cabo hdmi</code>? (d) quantos chamados estão <strong>sem</strong> detalhe técnico? (e) quantos chamados de rede são de um switch do 2º andar? (dica: o <code>@&gt;</code> entra em objeto de dentro: <code>'{"switch": {"andar": 2}}'</code>) <em>Confira:</em> 3, 2, 1, 1 e 1 linhas.</li>
+<li><strong>A armadilha, de novo.</strong> Escreva a consulta dos problemas de rede com <strong>menos de 10</strong> máquinas paradas, primeiro comparando texto (<code>detalhes_tecnicos -&gt;&gt; 'maquinas_afetadas' &lt; '10'</code>), depois com <code>::int</code>. <em>Confira:</em> a de texto devolve 0 linhas e a com <code>::int</code>, 1. Explique, letra por letra, por que <code>'9'</code> ficou de fora no texto, e por que <code>'30'</code> e <code>'12'</code> também ficaram (com razão, desta vez).</li>
+<li><strong>ALTER TYPE com dados.</strong> Tente diminuir o nome da categoria para <code>VARCHAR(13)</code>, depois para <code>VARCHAR(14)</code>, e por fim volte para <code>VARCHAR(50)</code>. <em>Confira:</em> o 13 é recusado com <code>value too long for type character varying(13)</code> e o 14 passa. Qual categoria decidiu o tamanho mínimo? (Há duas.)</li>
+<li><strong>ON DELETE no papel.</strong> A academia do <a href="bd4.html">BD4</a> tem quatro FKs: <code>aluno → plano</code>, <code>treino → aluno</code>, <code>treino_exercicio → treino</code> e <code>treino_exercicio → exercicio</code>. Para cada uma, escreva <code>CASCADE</code> ou <code>RESTRICT</code> e a resposta à pergunta “essa linha é parte do dono?”. <em>Confira:</em> <code>treino_exercicio → treino</code> é <code>CASCADE</code> e <code>aluno → plano</code> é <code>RESTRICT</code> (não se apaga um plano com alunos); as outras duas dependem do seu argumento, e o argumento é o que vale na correção.</li>
+<li><strong>A estação com sensor com defeito.</strong> Rode o <code>lista/estacao_bd4.sql</code> e o <code>lista/estacao_leituras.sql</code> (6 leituras). Rode <code>python conferir_restricoes.py provas/estacao.json --esquema estacao</code>. Escreva a migração com <code>BEGIN</code>/<code>COMMIT</code> e quatro <code>CHECK</code>: temperatura entre -40 e 80 °C e umidade entre 0 e 100 % (a faixa do DHT22 do <a href="el10.html">EL10</a>), luz entre 0 e 100 % e <code>t_s</code> nunca negativo. <em>Confira:</em> antes, <code>3 OK, 6 FALTA</code>; a primeira tentativa da migração é recusada (por quê?); o <code>lista/estacao_procurar.sql</code> acha uma leitura; depois de apagá-la, a migração passa, o conferidor dá <code>9 OK</code> e sobram 5 leituras.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="11">
+<li><strong>A migração do carrinho de notebooks.</strong> Rode o <code>lista/notebooks_bd4.sql</code> e o <code>lista/notebooks_dados.sql</code>. Escreva o <code>05_notebooks.sql</code>: devolução nunca antes da retirada; coluna nova <code>email</code> no aluno, opcional, até 254 caracteres e sem repetição; <code>modelo</code> com até 60 caracteres; e aluno com empréstimo não pode ser apagado (<code>RESTRICT</code> escrito). <em>Confira:</em> <code>python conferir_restricoes.py provas/notebooks.json --esquema notebooks</code> dá <code>3 OK, 4 FALTA</code> antes e <code>7 OK</code> depois. Uma das provas põe dois alunos <strong>sem</strong> e-mail e espera que o banco aceite: por que o <code>UNIQUE</code> deixa?</li>
+<li><strong>Do dicionário ao banco (Python).</strong> Na pasta <code>lista/</code>, complete as duas funções do <code>gerar_update.py</code>, que transformam um dicionário do Python num <code>UPDATE</code> com o JSON dos detalhes técnicos (use <code>json.dumps(detalhes, ensure_ascii=False)</code>, como no <a href="lp10.html">LP10</a>, e dobre as aspas simples de dentro do texto). <em>Confira:</em> <code>pytest test_gerar_update.py</code> (dentro de <code>lista/</code>) passa os 4 testes. Depois rode o <code>lista/chamados_novos.sql</code> (três chamados sem detalhe, com os números 901, 902 e 903 fixos só para este exercício), rode <code>python gerar_update.py fichas.json</code> e cole os três <code>UPDATE</code> no DBeaver: cada um responde <code>UPDATE 1</code>; só o chamado 6 continua sem detalhe (<code>detalhes_tecnicos IS NULL</code> dá 1 linha) e os chamados com a chave <code>componente</code> passam a ser 4. Qual dos três <code>UPDATE</code> daria <code>syntax error</code> se a aspa não fosse dobrada?</li>
+<li><strong>Revisão de código.</strong> Um colega mandou a migração <code>lista/restricoes_revisao.sql</code>. Ela roda sem erro, num esquema <code>revisao</code>. Passe <code>python conferir_restricoes.py provas/helpdesk.json --esquema revisao</code>. <em>Confira:</em> <code>13 OK, 7 FALTA</code>. Uma das <code>FALTA</code> diz que o banco recusou apagar o usuário, <strong>mas pela regra errada</strong>: explique por que o <code>CASCADE</code> do colega é perigoso mesmo assim. Corrija o script, rode de novo (ele recria o esquema) até dar <code>20 OK</code>.</li>
+<li><strong>Troca de cadeiras (em dupla).</strong> Cada um copia o <code>provas/estacao.json</code> (ou o <code>notebooks.json</code>) e escreve <strong>três provas novas</strong> para a migração do colega: um dado errado que deve ser recusado, um dado certo que deve ser aceito e um dado <strong>na fronteira</strong> (exatamente 80 °C, exatamente 100 %). Troquem os arquivos e rodem. <em>Confiram:</em> cada um explica em voz alta cada <code>FALTA</code>, e decide se o erro está na migração ou na prova.</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Índice para o JSONB.</strong> Com 9 chamados, o banco lê a tabela inteira para responder um <code>@&gt;</code>. Com 50 mil, isso pesa. Crie um índice GIN (<code>CREATE INDEX ix_chamado_detalhes_tecnicos ON chamado USING GIN (detalhes_tecnicos);</code>) e compare o plano da consulta dos chamados na garantia com <code>EXPLAIN</code> antes e depois (com tabela pequena, o banco pode preferir não usar o índice: rode <code>SET enable_seqscan = off;</code> para forçar, só para ver). Documentação: <a href="https://postgresql.org/docs/current/datatype-json.html" rel="noopener">postgresql.org/docs/current/datatype-json.html</a>, seção <em>jsonb Indexing</em>.</li>
+<li><strong>Um empréstimo aberto por notebook.</strong> No carrinho, o mesmo notebook não pode estar emprestado duas vezes ao mesmo tempo, mas pode ter vários empréstimos já devolvidos. Um <code>UNIQUE</code> comum não resolve. Pesquise o <strong>índice único parcial</strong>: <code>CREATE UNIQUE INDEX uq_emprestimo_aberto ON emprestimo (patrimonio_notebook) WHERE devolucao IS NULL;</code>. Teste emprestar o <code>PAT-0702</code>, que está fora. Documentação: <a href="https://postgresql.org/docs/current/indexes-partial.html" rel="noopener">postgresql.org/docs/current/indexes-partial.html</a>.</li>
+<li><strong>A chave que vira coluna.</strong> Se as máquinas paradas por problema de rede passarem a entrar no relatório do mês, elas deixam de ser detalhe. Num esquema de rascunho, copie a tabela (<code>CREATE TABLE rascunho.chamado AS SELECT * FROM public.chamado;</code>), crie a coluna <code>maquinas_afetadas INTEGER</code>, preencha a partir do JSON (<code>UPDATE rascunho.chamado SET maquinas_afetadas = (detalhes_tecnicos -&gt;&gt; 'maquinas_afetadas')::int;</code>) e tire a chave do documento (<code>UPDATE rascunho.chamado SET detalhes_tecnicos = detalhes_tecnicos - 'maquinas_afetadas';</code>). Some a nova coluna: 51 máquinas (52, se você já fez o exercício 12). Documentação: <a href="https://postgresql.org/docs/current/functions-json.html" rel="noopener">postgresql.org/docs/current/functions-json.html</a> (o operador <code>-</code>).</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>Achei e corrigi os quatro problemas do <code>05_dados_exemplo.sql</code> e sei dizer que regra cada um quebrava</li>
+<li>O <code>sql/05_restricoes.sql</code> tem <code>BEGIN</code>/<code>COMMIT</code>, os 7 blocos e um comentário do porquê em cada um</li>
+<li>O ensaio geral do Passo 5 funciona: falha com dado sujo sem mudar nada, passa depois da correção</li>
+<li>O <code>conferir_restricoes.py provas/helpdesk.json</code> dá <code>20 OK, 0 FALTA</code></li>
+<li>A coluna <code>detalhes_tecnicos</code> tem os detalhes do <code>05_jsonb_detalhes.sql</code>, e eu explico o <code>-&gt;&gt;</code>, o <code>@&gt;</code>, o <code>::int</code> e por que o patrimônio não está no JSON</li>
+<li>O <code>conferir_banco.py logico_bd5.json</code> dá só <code>OK</code>; <code>docs/modelo_fisico.md</code> e <code>logico.json</code> atualizados</li>
+<li>Commit da migração no GitHub, com o README dizendo a ordem dos scripts</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual a diferença entre <code>CHECK</code>, <code>UNIQUE</code> e <code>PRIMARY KEY</code>? Dê um exemplo de cada no help desk.</li>
+<li>Por que o banco recusou criar o <code>ck_prioridade_prazo</code> na primeira vez, se o comando estava certo?</li>
+<li>O que fazem os operadores <code>-&gt;&gt;</code> e <code>@&gt;</code>? Dê um exemplo de cada com a coluna <code>detalhes_tecnicos</code>.</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="4">
+<li>Escreva o <code>ALTER TABLE</code> que garante que o <code>prazo</code> da prioridade fique entre 1 e 720 horas, com nome no padrão do livro.</li>
+<li>Escreva, em JSON, os detalhes técnicos de um chamado de software: o sistema de notas, versão 4.1, mostra a mensagem <code>Erro 500</code> e já foi testado em dois navegadores (Chrome e Firefox). Depois escreva o <code>UPDATE</code> que os grava no chamado 7, com as aspas certas.</li>
+<li>Explique, com o <code>05_provar_on_delete.sql</code>, por que apagar a Lia levou o telefone dela e apagar a Marta não apagou nada.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Com o JSONB, não preciso mais de <code>ALTER TABLE</code>: é só pôr tudo no <code>detalhes_tecnicos</code>.” Concorda? Use as três perguntas do Passo 7 e um exemplo do help desk.</li>
+<li>Um colega pôs <code>ON DELETE CASCADE</code> em <code>chamado → usuario</code> “para o <code>DELETE</code> do usuário funcionar”. Descreva o que acontece no banco quando alguém apaga um professor que abriu 30 chamados, e o que se perde.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — As reservas das salas (no papel).</strong> A coordenação reserva o laboratório e as salas para as aulas. O banco já tem as tabelas (do jeito do <a href="bd4.html">BD4</a>, sem regras novas):</p>
+<div class="code plain"><pre tabindex="0">sala(codigo PK, capacidade)
+reserva(id_reserva PK IDENTITY, codigo_sala→sala, professor, inicio TIMESTAMP, fim TIMESTAMP, status DEFAULT 'confirmada')
+</pre></div>
+<p>(a) Escreva três <code>CHECK</code> que impeçam dados absurdos (pense em capacidade, horário e status: os status são só <code>confirmada</code> e <code>cancelada</code>). (b) Que <code>UNIQUE</code> impede duas reservas da mesma sala começando na mesma hora? (Dica: o <code>UNIQUE</code> pode ter duas colunas, como a PK composta.) Que caso de conflito esse <code>UNIQUE</code> <strong>não</strong> pega? (c) A FK <code>codigo_sala</code>: <code>CASCADE</code> ou <code>RESTRICT</code>? Por quê? (d) A escola quer guardar os recursos de cada sala: projetor, ar-condicionado, lousa digital, número de computadores. Coluna normal ou JSONB? Responda às três perguntas do Passo 7 para “número de computadores”.</p>
+<p><strong>Tarefa 2 — A migração das reservas (no SQL Editor do Neon, pelo celular, ou no computador).</strong> Rode o <code>lista/reservas_bd4.sql</code>, que cria o esquema <code>reservas</code> com duas salas e duas reservas. Escreva o <code>05_reservas.sql</code> com <code>BEGIN</code>/<code>COMMIT</code>, as regras da Tarefa 1 e uma coluna <code>recursos JSONB</code> na sala, sempre objeto. Rode. Mande o script e um print da resposta do banco a dois <code>INSERT</code> errados à sua escolha. Quem fizer no computador roda também <code>python conferir_restricoes.py provas/reservas.json --esquema reservas</code> e manda o resumo.</p>
+<p><strong>Na correção, esteja pronto para:</strong> explicar por que o seu <code>UNIQUE</code> tem duas colunas, e dizer o que o banco responde se alguém tentar apagar a sala <code>LAB-3</code>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regras</td>
+<td>Três <code>CHECK</code> certos (capacidade, horário, status) e o <code>UNIQUE (codigo_sala, inicio)</code>, com nomes no padrão</td>
+</tr>
+<tr>
+<td>ON DELETE</td>
+<td>Decisão justificada pela pergunta “é parte do dono?”, e a FK refeita com <code>DROP</code>/<code>ADD CONSTRAINT</code></td>
+</tr>
+<tr>
+<td>JSONB</td>
+<td>Coluna <code>recursos</code> com o <code>CHECK</code> de objeto, e a decisão coluna × JSONB defendida com as três perguntas</td>
+</tr>
+<tr>
+<td>Migração</td>
+<td>Roda sem erro, entre <code>BEGIN</code> e <code>COMMIT</code>, com comentários do porquê</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-bd5-1"><strong>Questão SAEP BD5.1 — Média.</strong> No help desk, a tabela <code>categoria</code> tem as linhas <code>'rede'</code>, <code>'Rede'</code> e <code>'rede '</code> (com espaço no fim), e os relatórios contam três categorias onde deveria haver uma. Depois de juntar as três em <code>'rede'</code>, a equipe quer que o <strong>banco</strong> impeça esse problema de voltar, venha o dado do DBeaver, do Python ou de outro sistema. Qual solução atende?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> <code>ALTER TABLE categoria ADD CONSTRAINT uq_categoria_nome UNIQUE (nome);</code></li>
+<li><strong>B)</strong> <code>ALTER TABLE categoria ADD CONSTRAINT ck_categoria_nome CHECK (nome = lower(btrim(nome)));</code> e, em seguida, <code>ALTER TABLE categoria ADD CONSTRAINT uq_categoria_nome UNIQUE (nome);</code></li>
+<li><strong>C)</strong> <code>ALTER TABLE categoria ALTER COLUMN nome SET NOT NULL;</code></li>
+<li><strong>D)</strong> Mudar o programa em Python para passar o nome para minúsculas com <code>.lower().strip()</code> antes de gravar.</li>
+</ul>
+<p class="questao" id="questao-saep-bd5-2"><strong>Questão SAEP BD5.2 — Difícil.</strong> No banco do help desk, as FKs foram definidas assim: <code>telefone_usuario → usuario</code> com <code>ON DELETE CASCADE</code>; <code>chamado → usuario</code> com <code>ON DELETE RESTRICT</code>; <code>andamento → chamado</code> com <code>ON DELETE CASCADE</code>. O usuário 8 tem dois telefones e abriu um chamado, que tem três andamentos. Um técnico roda <code>DELETE FROM usuario WHERE id_usuario = 8;</code>. Qual análise está correta?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> O banco apaga o usuário e os dois telefones; o chamado fica no banco sem dono, porque o <code>RESTRICT</code> só protege o próprio chamado.</li>
+<li><strong>B)</strong> O banco apaga o usuário, os telefones, o chamado e os três andamentos, porque o <code>CASCADE</code> do telefone se espalha para todas as tabelas ligadas ao usuário.</li>
+<li><strong>C)</strong> O banco apaga primeiro os dois telefones e depois para no chamado, com erro; o usuário fica, mas sem os telefones.</li>
+<li><strong>D)</strong> O banco recusa o comando por causa do <code>RESTRICT</code> em <code>chamado</code>, e nada é apagado: nem o usuário nem os telefones, porque o comando falha por inteiro.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Documentação do PostgreSQL</strong> (<a href="https://postgresql.org/docs" rel="noopener">postgresql.org/docs</a>, em inglês): seção 5.5, <em>Constraints</em> (<code>CHECK</code>, <code>UNIQUE</code>, <code>ON DELETE</code>); seção 5.7, <em>Modifying Tables</em> (<code>ALTER TABLE</code>); seção 8.14, <em>JSON Types</em>; e a seção 9.16, <em>JSON Functions and Operators</em> (<code>-&gt;</code>, <code>-&gt;&gt;</code>, <code>@&gt;</code>).</li>
+<li><strong>Documentação do PostgreSQL:</strong> comando <code>ALTER TABLE</code> (todas as formas) e o capítulo 3.4, <em>Transactions</em> (<code>BEGIN</code>, <code>COMMIT</code>, <code>ROLLBACK</code>).</li>
+<li><strong>Documentação do Neon</strong>, <a href="https://neon.com/docs" rel="noopener">neon.com/docs</a>: <em>SQL Editor</em> (para rodar os scripts pelo navegador) e <em>Branching</em>, que você vai usar no <a href="bd9.html">BD9</a> para testar migração numa cópia do banco.</li>
+<li><strong><a href="https://json.org/json-pt.html" rel="noopener">json.org/json-pt.html</a></strong>: a definição do JSON em uma página, em português.</li>
+<li><strong>SENAI, <em>Tecnólogo: Banco de Dados</em>.</strong> Capítulo de linguagem SQL (DDL: restrições e alteração de tabelas).</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> o banco agora recusa prazo negativo, status inventado, e-mail repetido e categoria fora do padrão, e guarda o detalhe técnico de cada chamado. Mas todo dado que entrou até aqui veio pronto, num script de outra pessoa. E se chegar um chamado novo agora, pelo balcão? E se o técnico precisar mudar o status do chamado 4 para <code>'em atendimento'</code>, ou saber quais chamados da sala 204 ainda estão abertos, do mais antigo para o mais novo? Anote como você faria isso em Python, com a lista de dicionários do <a href="lp10.html">LP10</a>. No capítulo <a href="bd6.html">BD6</a>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> e <code>SELECT</code> com <code>WHERE</code> e <code>ORDER BY</code>: você passa a escrever os comandos que hoje vieram prontos.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Regras dentro do banco</span></div>
+<p>A capacidade é pôr as regras do negócio no próprio banco, com restrições e com as ações das chaves estrangeiras. Uma questão traz as categorias <code>'rede'</code>, <code>'Rede'</code> e <code>'rede '</code>, ou um <code>DELETE</code> de usuário que esbarra numa mistura de <code>CASCADE</code> e <code>RESTRICT</code>. Treine na Preparação para o SAEP, no fim do livro, onde há questões que cruzam este capítulo com a validação da entrada feita em Python na Parte I.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="bd4.html"><span>Anterior</span><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a><a class="prox" href="bd6.html"><span>Próximo</span><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. CHECK: a regra que o banco confere em cada linha</a></li><li class="n3"><a href="#passo-2">2. UNIQUE: o valor que não se repete</a></li><li class="n3"><a href="#passo-3">3. ALTER TABLE: mudar a tabela sem perder os dados</a></li><li class="n3"><a href="#passo-4">4. ON DELETE: o que acontece com quem aponta</a></li><li class="n3"><a href="#passo-5">5. A migração: tudo num script, tudo ou nada</a></li><li class="n3"><a href="#passo-6">6. JSONB: um documento dentro da tabela</a></li><li class="n3"><a href="#passo-7">7. Coluna normal ou JSONB?</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html" aria-current="page"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

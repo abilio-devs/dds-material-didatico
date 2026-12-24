@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP6 Expressões, lógica booleana e sistemas de numeração | Introdutório</title>
+<meta name="description" content="LP6, Expressões, lógica booleana e sistemas de numeração. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">LP6</p>
+<h1>Expressões, lógica booleana e sistemas de numeração</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Semanas</dt><dd>9 a 10</dd></div><div><dt>Habilidades</dt><dd>H62</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Operadores aritméticos</a></li><li class="n3"><a href="#passo-2">2. Operadores relacionais: perguntas de sim ou não</a></li><li class="n3"><a href="#passo-3">3. Operadores lógicos: and, or e not</a></li><li class="n3"><a href="#passo-4">4. Ordem e parênteses</a></li><li class="n3"><a href="#passo-5">5. As regras de triagem como expressões</a></li><li class="n3"><a href="#passo-6">6. Por que o computador conta em binário</a></li><li class="n3"><a href="#passo-7">7. Hexadecimal: binário para gente ler</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capLP06">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O programa <code>regras.py</code>, com as três regras de triagem escritas como expressões que o Python responde com <code>True</code> ou <code>False</code>, e a tabela-verdade que prova que cada chamado cai em uma prioridade, e só uma. De bônus, você vai saber ler um número em binário e uma cor em hexadecimal.</p></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>O <code>chamado.py</code> do capítulo <a href="lp5.html">LP5</a> já faz conta. Mas, para fazer triagem, o programa precisa <strong>comparar</strong> e <strong>combinar</strong> respostas: a sala inteira parou? Alguém está impedido de trabalhar? As duas coisas ao mesmo tempo? Neste capítulo você aprende a escrever essas perguntas como expressões. E, como toda resposta de um computador acaba virando 0 ou 1, você também vai ver como ele guarda números por dentro.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Operadores aritméticos</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">expressão</span></div>
+<p>Uma expressão é qualquer combinação de valores, variáveis e operadores que o Python <strong>calcula</strong> e transforma em um único valor. <code>25 * 1.5</code> é uma expressão que vale <code>37.5</code>. Uma expressão pode estar sozinha numa linha, dentro de um <code>print()</code> ou do lado direito de um <code>=</code>.</p>
+</div>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Operador</th>
+<th scope="col">O que faz</th>
+<th scope="col">Exemplo</th>
+<th scope="col">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code> <code>-</code> <code>*</code></td>
+<td>Soma, subtração, multiplicação</td>
+<td><code>25 * 2</code></td>
+<td><code>50</code></td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>Divisão, sempre com resultado real</td>
+<td><code>10 / 2</code></td>
+<td><code>5.0</code></td>
+</tr>
+<tr>
+<td><code>//</code></td>
+<td>Divisão inteira: quantas vezes cabe</td>
+<td><code>135 // 60</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>Resto da divisão inteira</td>
+<td><code>135 % 60</code></td>
+<td><code>15</code></td>
+</tr>
+<tr>
+<td><code>**</code></td>
+<td>Potência</td>
+<td><code>2 ** 8</code></td>
+<td><code>256</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>O <code>//</code> e o <code>%</code> andam juntos. Um atendimento de 135 minutos durou <code>135 // 60</code> horas e <code>135 % 60</code> minutos: 2 h 15 min. Teste no modo interativo e depois crie <code>tempo.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">minutos</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Duração do atendimento em minutos: "</span><span class="p">))</span>
+<span class="n">horas</span> <span class="o">=</span> <span class="n">minutos</span> <span class="o">//</span> <span class="mi">60</span>
+<span class="n">resto</span> <span class="o">=</span> <span class="n">minutos</span> <span class="o">%</span> <span class="mi">60</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"O atendimento durou </span><span class="si">{</span><span class="n">horas</span><span class="si">}</span><span class="s2"> h </span><span class="si">{</span><span class="n">resto</span><span class="si">}</span><span class="s2"> min"</span><span class="p">)</span>
+</pre></div>
+<p>A ordem das contas é a da matemática: primeiro <code>**</code>, depois <code>*</code> <code>/</code> <code>//</code> <code>%</code>, por último <code>+</code> e <code>-</code>. Na dúvida, use parênteses. Eles nunca atrapalham e deixam a intenção clara para quem lê.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Operadores relacionais: perguntas de sim ou não</h3><p> Uma comparação também é uma expressão. O resultado dela é um <code>bool</code>: <code>True</code> ou <code>False</code>.</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Operador</th>
+<th scope="col">Pergunta</th>
+<th scope="col">Exemplo</th>
+<th scope="col">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>==</code></td>
+<td>É igual?</td>
+<td><code>"s" == "s"</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>!=</code></td>
+<td>É diferente?</td>
+<td><code>"204" != "105"</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>&gt;</code> <code>&lt;</code></td>
+<td>É maior? É menor?</td>
+<td><code>25 &gt; 30</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>&gt;=</code> <code>&lt;=</code></td>
+<td>É maior ou igual? Menor ou igual?</td>
+<td><code>25 &gt;= 25</code></td>
+<td><code>True</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">= não é ==</span></div>
+<p>Um sinal de igual <strong>guarda</strong> um valor. Dois sinais <strong>perguntam</strong> se dois valores são iguais. <code>sala = "204"</code> muda a variável; <code>sala == "204"</code> só pergunta e não muda nada. Leia em voz alta: “sala recebe 204” e “sala é igual a 204?”.</p>
+</div>
+<p>Faça o teste no modo interativo: <code>"s" == "S"</code> dá <code>False</code>. Para o Python, maiúscula e minúscula são letras diferentes, e um espaço a mais também conta. Por isso, toda resposta de sim ou não que vem do usuário passa por uma limpeza:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">resposta</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"O problema afeta a sala inteira? (s/n) "</span><span class="p">)</span>
+<span class="n">afeta_sala</span> <span class="o">=</span> <span class="n">resposta</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"s"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">afeta_sala</span><span class="p">)</span>
+</pre></div>
+<p>O <code>.strip()</code> tira os espaços do começo e do fim, e o <code>.lower()</code> passa tudo para minúsculas. Assim, <code>" S "</code>, <code>"S"</code> e <code>"s"</code> viram <code>"s"</code>. São <strong>métodos</strong> de texto: comandos que vêm grudados num valor, com um ponto. Você vai ver muitos outros.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Operadores lógicos: and, or e not</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">álgebra booleana</span></div>
+<p>É a matemática dos valores <code>True</code> e <code>False</code>, criada por George Boole no século XIX, muito antes dos computadores. Ela tem só três operações: <strong>E</strong> (<code>and</code>), que é verdadeira quando as duas partes são verdadeiras; <strong>OU</strong> (<code>or</code>), que é verdadeira quando pelo menos uma parte é verdadeira; e <strong>NÃO</strong> (<code>not</code>), que inverte o valor. Todo processador do mundo é feito de milhões de circuitos que fazem essas três operações.</p>
+</div>
+<figure id="figura-lp6-1"><a aria-label="Ampliar a figura LP6.1" class="ampliar" href="figuras/fig61.webp"><img alt="Dois circuitos com bateria e lâmpada. Em cima, and: interruptores A e B em série, ao lado da tabela-verdade em que só True e True dá True. Embaixo, or: interruptores A e B em paralelo, ao lado da tabela-verdade em que só False e False dá False.. O and e o or como circuitos: interruptor fechado é True, lâmpada acesa é True." height="1283" loading="lazy" src="figuras/fig61.webp" width="1800"/></a><figcaption><b>Figura LP6.1</b> O and e o or como circuitos: interruptor fechado é True, lâmpada acesa é True.</figcaption></figure>
+<p>A <strong>tabela-verdade</strong> mostra o resultado para todas as combinações possíveis. Copie no caderno e confira cada linha no modo interativo, digitando por exemplo <code>True and False</code>:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">A</th>
+<th scope="col">B</th>
+<th scope="col"><code>A and B</code></th>
+<th scope="col"><code>A or B</code></th>
+<th scope="col"><code>not A</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>False</code></td>
+<td><code>False</code></td>
+<td><code>False</code></td>
+<td><code>False</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>False</code></td>
+<td><code>True</code></td>
+<td><code>False</code></td>
+<td><code>True</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>True</code></td>
+<td><code>False</code></td>
+<td><code>False</code></td>
+<td><code>True</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>True</code></td>
+<td><code>True</code></td>
+<td><code>True</code></td>
+<td><code>True</code></td>
+<td><code>False</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Na <a href="lp6.html#figura-lp6-1">Figura LP6.1</a>, o E é um circuito com dois interruptores <strong>em série</strong>, e o OU, com dois interruptores <strong>em paralelo</strong>. Você vai montar esses circuitos de verdade em Eletroeletrônica.</p>
+<p>No Flux Code e no Portugol, os operadores aparecem em português: <code>e</code>, <code>ou</code> e <code>nao</code>. Monte no app um fluxograma que lê dois valores lógicos e mostra o resultado de <code>A e B</code> e de <code>A ou B</code>. Rode as quatro combinações e confira com a tabela.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Ordem e parênteses</h3><p> Numa expressão lógica, o Python resolve primeiro o <code>not</code>, depois o <code>and</code> e por último o <code>or</code>. Compare:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">afeta_sala</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">impede</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">seguranca</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">afeta_sala</span> <span class="ow">or</span> <span class="n">impede</span> <span class="ow">and</span> <span class="n">seguranca</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">afeta_sala</span> <span class="ow">or</span> <span class="n">impede</span><span class="p">)</span> <span class="ow">and</span> <span class="n">seguranca</span><span class="p">)</span>
+</pre></div>
+<p>As duas linhas dão <code>True</code> aqui, mas por caminhos diferentes. Troque <code>seguranca</code> para <code>False</code> e rode de novo: agora a primeira dá <code>False</code> e a segunda também. Troque <code>afeta_sala</code> para <code>True</code>: a primeira dá <code>True</code> e a segunda dá <code>False</code>. Moral: <strong>quando misturar <code>and</code> e <code>or</code>, use parênteses</strong>, mesmo que o resultado pareça igual.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> As regras de triagem como expressões</h3><p> Volte às três regras do capítulo <a href="lp4.html">LP4</a>. Elas viram três expressões, uma para cada prioridade. Crie <code>regras.py</code>:</p>
+<div class="code py"><div class="cbar"><span>regras.py</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1"># regras.py - as regras de triagem escritas como expressões booleanas</span>
+<span class="c1"># Autor: seu nome - Data: dd/mm/aaaa</span>
+
+<span class="n">afeta_sala</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"O problema afeta a sala inteira? (s/n) "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"s"</span>
+<span class="n">impede</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Impede alguém de trabalhar? (s/n) "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"s"</span>
+
+<span class="n">alta</span> <span class="o">=</span> <span class="n">afeta_sala</span>
+<span class="n">media</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">afeta_sala</span> <span class="ow">and</span> <span class="n">impede</span>
+<span class="n">baixa</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">afeta_sala</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">impede</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"alta: </span><span class="si">{</span><span class="n">alta</span><span class="si">}</span><span class="s2"> | média: </span><span class="si">{</span><span class="n">media</span><span class="si">}</span><span class="s2"> | baixa: </span><span class="si">{</span><span class="n">baixa</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p>Repare como o “senão” do pseudocódigo virou <code>not afeta_sala</code>: a regra da média só vale quando a regra da alta <strong>não</strong> valeu.</p>
+<p>Agora prove que as regras estão certas. Rode o programa quatro vezes, uma para cada combinação de respostas, e preencha:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Afeta a sala?</th>
+<th scope="col">Impede alguém?</th>
+<th scope="col"><code>alta</code></th>
+<th scope="col"><code>media</code></th>
+<th scope="col"><code>baixa</code></th>
+<th scope="col">Quantos <code>True</code>?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n</td>
+<td>n</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>n</td>
+<td>s</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>s</td>
+<td>n</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>s</td>
+<td>s</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>A última coluna tem de dar <strong>1</strong> em todas as linhas. Se der 0, existe um chamado sem prioridade. Se der 2, existe um chamado com duas prioridades ao mesmo tempo. Os dois casos são defeitos das regras, não do Python. Você acabou de fazer o teste de mesa do capítulo <a href="lp4.html">LP4</a>, agora com o computador.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">True vale 1</span></div>
+<p>Para o Python, <code>True</code> também é o número 1 e <code>False</code> é o 0. Então <code>alta + media + baixa</code> conta quantas prioridades deram <code>True</code>. Acrescente esta linha ao <code>regras.py</code> e rode as quatro combinações de novo: <code>print(f"Prioridades verdadeiras: {alta + media + baixa}")</code>.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Por que o computador conta em binário</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">bit e byte</span></div>
+<p>Dentro do computador, cada informação é guardada em componentes que só têm dois estados: com tensão ou sem tensão, ligado ou desligado. Cada um desses estados é um <strong>bit</strong>, escrito como 1 ou 0. Um grupo de 8 bits é um <strong>byte</strong>. É por isso que o computador usa a base 2, o <strong>binário</strong>: com dois símbolos, ele representa qualquer número. Em Eletroeletrônica, você vai ver esses dois estados como <code>HIGH</code> e <code>LOW</code> nos pinos do ESP32.</p>
+</div>
+<p>No sistema decimal, cada posição vale 10 vezes a anterior: unidade, dezena, centena. No binário, cada posição vale <strong>2 vezes</strong> a anterior: 1, 2, 4, 8, 16, 32, 64, 128. Para ler um número binário, some o valor das posições que têm 1.</p>
+<figure id="figura-lp6-2"><a aria-label="Ampliar a figura LP6.2" class="ampliar" href="figuras/fig62.webp"><img alt="Um byte com as posições 128, 64, 32, 16, 8, 4, 2 e 1 e os bits 1 1 0 0 1 1 0 0; as posições com 1 estão destacadas. 128 + 64 + 8 + 4 = 204. Embaixo, os dois grupos 1100 viram C e C em hexadecimal: 204 = 0b11001100 = 0xCC.. O número 204 em binário e em hexadecimal." height="776" loading="lazy" src="figuras/fig62.webp" width="1800"/></a><figcaption><b>Figura LP6.2</b> O número 204 em binário e em hexadecimal.</figcaption></figure>
+<p>Para converter um número decimal para binário, comece pela posição de maior valor. Se o número cabe nela, escreva 1 e subtraia. Se não cabe, escreva 0. Siga até a última posição. Para 204: cabe 128 (sobra 76), cabe 64 (sobra 12), não cabe 32, não cabe 16, cabe 8 (sobra 4), cabe 4 (sobra 0), não cabe 2, não cabe 1. Resultado: <code>11001100</code>.</p>
+<p>Atividade em grupo, sem computador: cada pessoa da fila segura um cartão com o valor de uma posição (128, 64, 32, 16, 8, 4, 2, 1). O professor fala um número de 0 a 255 e quem precisa ficar “ligado” levanta o cartão. Depois confira no Python:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">print</span><span class="p">(</span><span class="nb">bin</span><span class="p">(</span><span class="mi">204</span><span class="p">))</span>            <span class="c1"># 0b11001100</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="s2">"11001100"</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>  <span class="c1"># 204</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">hex</span><span class="p">(</span><span class="mi">204</span><span class="p">))</span>            <span class="c1"># 0xcc</span>
+</pre></div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Hexadecimal: binário para gente ler</h3><p> Escrever 8 zeros e uns é cansativo e fácil de errar. O <strong>hexadecimal</strong> (base 16) resolve: cada grupo de 4 bits vira um único símbolo, de <code>0</code> a <code>9</code> e de <code>A</code> (10) a <code>F</code> (15). O byte <code>1100 1100</code> vira <code>CC</code>. Um técnico encontra hexadecimal o tempo todo:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Onde aparece</th>
+<th scope="col">Exemplo</th>
+<th scope="col">O que é</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cores na web e no design</td>
+<td><code>#E7490E</code></td>
+<td>Três bytes: quantidade de vermelho, verde e azul. É o laranja deste livro</td>
+</tr>
+<tr>
+<td>Endereço MAC de uma placa de rede</td>
+<td><code>3C:52:82:1A:F0:07</code></td>
+<td>Seis bytes que identificam a placa</td>
+</tr>
+<tr>
+<td>Endereço IPv4 (em decimal)</td>
+<td><code>192.168.0.204</code></td>
+<td>Quatro bytes. Por isso cada parte vai de 0 a 255</td>
+</tr>
+<tr>
+<td>Mensagens de erro do sistema</td>
+<td><code>0x80070005</code></td>
+<td>O código do erro, em hexadecimal</td>
+</tr>
+</tbody>
+</table></div>
+<p>No laboratório, abra a Calculadora do Windows e mude para o modo <strong>Programador</strong>: ela mostra o mesmo número em decimal (DEC), hexadecimal (HEX) e binário (BIN) ao mesmo tempo. Digite 204 e confira.</p>
+<p>Por fim, faça o commit com a mensagem “Adiciona regras de triagem como expressões” e o push. Fotografe a tabela-verdade preenchida e salve em <code>docs/tabela-verdade.jpg</code>.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A variável mudou de valor quando você só queria perguntar</td>
+<td>Você usou <code>=</code>, que guarda, no lugar de <code>==</code>, que compara</td>
+<td><code>sala == "204"</code></td>
+</tr>
+<tr>
+<td><code>sala == "204" or "205"</code> num <code>if</code>: o <code>if</code> sempre entra</td>
+<td>O Python lê <code>"205"</code> sozinho, e um texto não vazio conta como verdadeiro</td>
+<td><code>sala == "204" or sala == "205"</code></td>
+</tr>
+<tr>
+<td><code>"S" == "s"</code> dá <code>False</code></td>
+<td>Maiúscula e minúscula são diferentes</td>
+<td>Limpe a resposta com <code>.strip().lower()</code></td>
+</tr>
+<tr>
+<td><code>"10" &gt; "9"</code> dá <code>False</code></td>
+<td>Textos são comparados letra a letra, como no dicionário</td>
+<td>Converta com <code>int()</code> antes de comparar números</td>
+</tr>
+<tr>
+<td><code>10 / 2</code> mostra <code>5.0</code></td>
+<td>A divisão <code>/</code> sempre dá <code>float</code></td>
+<td>Use <code>//</code> quando quiser um inteiro</td>
+</tr>
+<tr>
+<td>A expressão dá um resultado inesperado</td>
+<td><code>and</code> é resolvido antes de <code>or</code></td>
+<td>Coloque parênteses em volta de cada parte</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “monte a tabela-verdade da expressão <code>not afeta_sala and impede</code>”. Depois confira cada linha rodando o seu <code>regras.py</code>. Faça o mesmo com uma conversão: “converta 173 para binário e hexadecimal”, e confira com <code>bin(173)</code> e <code>hex(173)</code>. IAs costumam errar contas desse tipo com muita confiança. Regra deste livro: <strong>o que dá para conferir rodando, você confere rodando.</strong></p>
+<h2 id="no-celular">No celular</h2>
+<p>Pesquise “color picker” no navegador do celular. Escolha uma cor e veja o código dela em hexadecimal e em RGB, que são os três bytes em decimal. Descubra o código hexadecimal do azul deste livro: os três bytes, em decimal, são 21, 65 e 147.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expressão</td>
+<td>Expression</td>
+</tr>
+<tr>
+<td>Operador</td>
+<td>Operator</td>
+</tr>
+<tr>
+<td>Resto da divisão</td>
+<td>Remainder, modulo</td>
+</tr>
+<tr>
+<td>E, OU, NÃO</td>
+<td>AND, OR, NOT</td>
+</tr>
+<tr>
+<td>Tabela-verdade</td>
+<td>Truth table</td>
+</tr>
+<tr>
+<td>Binário</td>
+<td>Binary</td>
+</tr>
+<tr>
+<td>Hexadecimal</td>
+<td>Hexadecimal, hex</td>
+</tr>
+<tr>
+<td>Bit, byte</td>
+<td>Bit, byte</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A coordenação pediu uma regra nova: todo problema de <strong>segurança</strong> (vírus, conta invadida, senha vazada) é prioridade alta, mesmo que afete uma pessoa só. Acrescente a pergunta ao <code>regras.py</code>, reescreva as três expressões e monte a nova tabela-verdade, agora com <strong>8 linhas</strong>. Por que dobrou? A coluna “Quantos <code>True</code>?” continua dando 1 em todas?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem, com o venv da <code>triagem</code> ativo. Dentro de <code>triagem</code>, crie a pasta <code>lista_lp6</code> e um arquivo para cada exercício (<code>ex01.py</code>, <code>ex02.py</code>…), com o comentário de cabeçalho. Nada de <code>if</code> nesta lista: toda resposta de sim ou não sai de uma expressão que vale <code>True</code> ou <code>False</code>, como no <code>regras.py</code>. Cada exercício diz como conferir sozinho; nos programas com <code>input()</code>, digite exatamente as respostas indicadas, e toda resposta de <code>s</code> ou <code>n</code> passa pelo <code>.strip().lower()</code> do Passo 2. Quando o exercício pede previsão, escreva no caderno <strong>antes</strong> de rodar: errar a previsão faz parte, esconder o erro não. No fim da aula, commit, push e a rotina de saída do capítulo <a href="lp3.html">LP3</a>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Previsão de contas.</strong> Escreva no caderno o resultado de cada expressão e só depois confira no modo interativo: <code>48 // 12</code>, <code>50 % 12</code>, <code>2 ** 10</code>, <code>10 - 2 * 3</code>, <code>(10 - 2) * 3</code> e <code>9 / 3</code>. <em>Confira:</em> o Python mostra <code>4</code>, <code>2</code>, <code>1024</code>, <code>4</code>, <code>24</code> e <code>3.0</code>. Para cada erro, escreva ao lado qual regra do Passo 1 você esqueceu: a ordem das contas, o <code>.0</code> da <code>/</code> ou a diferença entre <code>//</code> e <code>%</code>.</li>
+<li><strong>Bancada par.</strong> No laboratório, os computadores de número par ficam na bancada A. O <code>ex02.py</code> pergunta o número do computador e mostra <code>Bancada A?</code> seguido de <code>True</code> ou <code>False</code>. Use o resto da divisão por 2. <em>Confira:</em> 12 e 30 dão <code>Bancada A? True</code>; 7 dá <code>Bancada A? False</code>. E o 0? Dá <code>True</code>, porque o resto de 0 por 2 é 0, e zero é par.</li>
+<li><strong>Comparações que enganam.</strong> Escreva a previsão e depois rode no modo interativo, uma de cada vez: <code>"10" &gt; "9"</code>, <code>10 &gt; 9</code>, <code>"abc" == "ABC"</code>, <code>"Lab 3".lower() == "lab 3"</code>, <code>" s ".strip() == "s"</code>, <code>5 == 5.0</code> e <code>"5" == 5</code>. <em>Confira:</em> a sequência é <code>False</code>, <code>True</code>, <code>False</code>, <code>True</code>, <code>True</code>, <code>True</code>, <code>False</code>. Explique no caderno a primeira e a última: o que o Python comparou em cada uma? Duas delas estão no Erro comum do capítulo.</li>
+<li><strong>Binário à mão, Python confere.</strong> Converta à mão para binário, com 8 bits, pelo método do Passo 6: 42 e 150. Depois converta <code>10000000</code> para decimal. <em>Confira</em> no modo interativo: <code>bin(42)</code> dá <code>0b101010</code> (os dois zeros da frente do seu <code>00101010</code> o Python não mostra), <code>bin(150)</code> dá <code>0b10010110</code> e <code>int("10000000", 2)</code> dá <code>128</code>. Confira também na Calculadora do Windows, no modo Programador. Por fim, rode <code>hex(42)</code> e <code>hex(150)</code>: dão <code>0x2a</code> e <code>0x96</code>. Faça a conta de um deles à mão, de 4 em 4 bits, como no Passo 7.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li>
+<p><strong>Rodízio de técnicos.</strong> Os chamados do dia são divididos entre 3 técnicos em rodízio: o 1 vai para o técnico 1, o 2 para o 2, o 3 para o 3, o 4 volta para o técnico 1, e assim por diante. O <code>ex05.py</code> pergunta o número do chamado e mostra <code>Chamado N vai para o técnico T</code>, com <code>tecnico = (numero - 1) % 3 + 1</code>. <em>Confira:</em> 1, 2 e 3 vão para os técnicos 1, 2 e 3; 4 e 10 vão para o 1; 11, para o 2; 30, para o 3. Explique no caderno, testando no modo interativo, por que a fórmula tem o <code>- 1</code> e o <code>+ 1</code>: o que acontece com o chamado 3 se você usar só <code>numero % 3</code>?</p>
+</li>
+<li>
+<p><strong>Impressão colorida.</strong> A regra da coordenação: pode imprimir colorido quem pede <strong>até 10 páginas</strong> e é da coordenação <strong>ou</strong> está imprimindo trabalho escolar. O <code>ex06.py</code> pergunta as páginas, se é da coordenação e se é trabalho escolar, e mostra duas linhas: <code>Pode imprimir colorido?</code> com <code>paginas &lt;= 10 and (coordenacao or trabalho)</code> e <code>Sem parênteses:</code> com a mesma expressão sem os parênteses. <em>Confira:</em> com 5, <code>n</code> e <code>s</code>, as duas dão <code>True</code>; com 5, <code>n</code> e <code>n</code>, as duas dão <code>False</code>; com 30, <code>n</code> e <code>s</code>, a primeira dá <code>False</code> e a segunda dá <code>True</code>: sem parênteses, quem pede 30 páginas de trabalho escolar consegue imprimir colorido. Com 10, <code>s</code> e <code>n</code>, as duas dão <code>True</code> (o 10 entra, por causa do <code>&lt;=</code>). Escreva no caderno, com o Passo 4, por que a versão sem parênteses errou.</p>
+</li>
+<li>
+<p><strong>As leis de De Morgan.</strong> Duas frases dizem a mesma coisa: “a sala <strong>não</strong> está com rede <strong>e</strong> energia” e “a sala está <strong>sem</strong> rede <strong>ou sem</strong> energia”. Faça o <code>ex07.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">a</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">b</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="nb">print</span><span class="p">(</span><span class="ow">not</span> <span class="p">(</span><span class="n">a</span> <span class="ow">and</span> <span class="n">b</span><span class="p">),</span> <span class="ow">not</span> <span class="n">a</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="ow">not</span> <span class="p">(</span><span class="n">a</span> <span class="ow">or</span> <span class="n">b</span><span class="p">),</span> <span class="ow">not</span> <span class="n">a</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">b</span><span class="p">)</span>
+</pre></div>
+<p>Rode quatro vezes, trocando <code>a</code> e <code>b</code> para as quatro combinações da tabela-verdade do Passo 3, e anote as linhas no caderno. <em>Confira:</em> em toda linha, os dois valores são iguais. A primeira linha dá <code>True</code> em três combinações e <code>False</code> só quando <code>a</code> e <code>b</code> são <code>True</code>; a segunda dá <code>True</code> só quando os dois são <code>False</code>. Escreva a regra com suas palavras: o <code>not</code> de fora entra nos parênteses e troca o <code>and</code> pelo <code>or</code> (e o contrário). Ela ajuda a reescrever uma regra de triagem sem mudar o que ela decide.</p>
+</li>
+<li>
+<p><strong>Cores do painel de chamados.</strong> O painel vai mostrar a prioridade alta em vermelho, com os bytes RGB 220, 53 e 69. Converta cada um para hexadecimal com <code>hex()</code> e monte o código da cor, no formato <code>#RRGGBB</code>, com letras maiúsculas. Depois faça o caminho contrário com o laranja deste livro, <code>#E7490E</code>, usando <code>int("E7", 16)</code> e os outros dois pares, como o <code>int(…, 2)</code> do Passo 6, agora com base 16. <em>Confira:</em> a cor alta é <code>#DC3545</code>. O laranja dá 231, 73 e 14. Confira os dois num seletor de cores, como no No celular do capítulo: a cor tem de aparecer igual.</p>
+</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li><strong>O byte de estado da estação.</strong> A estação do laboratório guarda quatro estados num número só: ventilador (vale 8), alerta (4), luz acesa (2) e porta aberta (1). O <code>ex09.py</code> faz as quatro perguntas, guarda cada resposta como <code>True</code> ou <code>False</code> e calcula <code>estado = ventilador * 8 + alerta * 4 + luz * 2 + porta * 1</code>, usando o Fundamento “<code>True</code> vale 1”. Mostre o estado em decimal, com <code>bin()</code> e com <code>hex()</code>, numa única linha. <em>Confira:</em> com <code>s</code>, <code>n</code>, <code>s</code>, <code>n</code>, a saída é <code>Estado: 10 | binário: 0b1010 | hexadecimal: 0xa</code>; com tudo <code>s</code>, <code>15</code>, <code>0b1111</code>, <code>0xf</code>; com só a porta aberta, <code>1</code>, <code>0b1</code>, <code>0x1</code>. Leia o binário do primeiro caso da direita para a esquerda: porta 0, luz 1, alerta 0, ventilador 1. É o mesmo raciocínio da Questão SAEP LP6.2, ao contrário.</li>
+<li><strong>Precedência traiçoeira.</strong> Escreva a previsão de cada linha e depois rode no modo interativo: <code>2 ** 3 ** 2</code>, <code>-2 ** 2</code>, <code>10 - 4 - 3</code>, <code>100 / 10 / 2</code>, <code>10 - 2 ** 2 * 2</code> e <code>True + True * 2</code>. <em>Confira:</em> <code>512</code>, <code>-4</code>, <code>3</code>, <code>5.0</code>, <code>2</code> e <code>3</code>. Para cada uma, reescreva no caderno com parênteses que mostrem a ordem que o Python usou e rode a versão com parênteses: o resultado tem de ser o mesmo. As duas primeiras são as surpresas: a potência é feita da direita para a esquerda, e o sinal de menos da frente só entra depois da potência.</li>
+<li><strong>Ano bissexto.</strong> O sistema de reservas do laboratório precisa saber se fevereiro tem 29 dias. A regra do calendário: o ano é bissexto se é divisível por 4 e <strong>não</strong> é divisível por 100, <strong>ou</strong> se é divisível por 400. O <code>ex11.py</code> pergunta o ano e mostra <code>ANO é bissexto?</code> com <code>True</code> ou <code>False</code>, numa expressão só, com <code>%</code>, <code>==</code>, <code>!=</code>, <code>and</code> e <code>or</code>. <em>Confira:</em> 2024, 2028 e 2000 dão <code>True</code>; 2026 e 2100 dão <code>False</code>. Se o 2100 deu <code>True</code>, faltou a parte do “não divisível por 100”; se o 2000 deu <code>False</code>, faltou o “ou divisível por 400”, ou faltaram parênteses.</li>
+<li><strong>Troca de cadeiras: hora extra.</strong> Regra nova: o técnico pode fazer hora extra se trabalhou <strong>menos de 44 horas</strong> na semana <strong>e</strong> o chamado é de prioridade alta, <strong>ou</strong> se a coordenação autorizou. Cada um escreve o seu <code>ex12.py</code>, que pergunta as horas da semana, a prioridade (limpa com <code>.strip().lower()</code>) e se a coordenação autorizou, e mostra <code>Pode fazer hora extra?</code> com <code>True</code> ou <code>False</code>. Troquem de computador: o colega roda o seu programa com os casos abaixo e marca os que erraram. <em>Confira:</em> 40, <code>alta</code>, <code>n</code> dá <code>True</code>; 40, <code>media</code>, <code>n</code> dá <code>False</code>; 46, <code>alta</code>, <code>n</code> dá <code>False</code>; 46, <code>baixa</code>, <code>s</code> dá <code>True</code>; 44, <code>Alta</code>, <code>n</code> dá <code>False</code> (44 não é menos de 44). Se o colega achar um erro, ele diz em que caso errou, e não como consertar: quem conserta é o dono do código.</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Operadores bit a bit.</strong> O Python tem operadores que trabalham direto nos bits: <code>&amp;</code> (E bit a bit), <code>|</code> (OU bit a bit) e <code>&gt;&gt;</code> (desloca para a direita). Rode <code>0x29 &amp; 0b1000</code>, <code>0b1010 | 0b0001</code> e <code>204 &gt;&gt; 4</code> e explique cada resultado. Depois descubra uma expressão com <code>&amp;</code> que diga, com <code>True</code> ou <code>False</code>, se a porta 4 está aberta no byte <code>0x29</code> da Questão SAEP LP6.2. Leitura: documentação oficial do Python, <em>Referência da linguagem</em>, capítulo 6, <em>Expressões</em>, seções 6.8, <em>Operações de deslocamento</em>, e 6.9, <em>Operações binárias bit a bit</em> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/reference/expressions.html).</li>
+<li><strong>O que conta como verdadeiro.</strong> O Erro comum diz que um texto não vazio “conta como verdadeiro”. Teste no modo interativo <code>bool("")</code>, <code>bool("0")</code>, <code>bool(0)</code>, <code>bool(0.0)</code> e <code>bool(" ")</code>, e explique por que <code>sala == "204" or "205"</code> mostra <code>'205'</code> quando a sala é outra. Leitura: documentação oficial do Python em português, <em>Tipos embutidos</em>, seção <em>Teste do valor verdade</em> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/library/stdtypes.html).</li>
+<li><strong>Texto também é número.</strong> Todo caractere tem um número, e é por isso que <code>"10" &gt; "9"</code> dá <code>False</code>. Rode <code>ord("1")</code>, <code>ord("9")</code>, <code>ord("A")</code>, <code>ord("a")</code> e <code>chr(65)</code>, e use os resultados para explicar no caderno, de novo, a primeira linha do exercício 3 e por que <code>"S" == "s"</code> dá <code>False</code>. Leitura: a aula da Semana 0 do CS50x, da Universidade Harvard, aberta na web, com áudio e legendas em português (<a href="https://cs50.harvard.edu/x" rel="noopener">cs50.harvard.edu/x</a>, <em>Week 0 Scratch</em>, trecho sobre ASCII e Unicode).</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O <code>regras.py</code> limpa as respostas com <code>.strip().lower()</code></li>
+<li>As três prioridades são expressões booleanas, sem nenhum <code>if</code></li>
+<li>A tabela-verdade das quatro combinações está preenchida e cada linha tem exatamente um <code>True</code></li>
+<li>Você converteu 204 para binário à mão e conferiu no Python</li>
+<li>O commit e a foto da tabela estão no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre <code>/</code>, <code>//</code> e <code>%</code>? Dê um exemplo de cada um com os números 17 e 5.</li>
+<li>Qual é a diferença entre <code>=</code> e <code>==</code>?</li>
+<li>Complete sem rodar: <code>True and False</code>, <code>True or False</code>, <code>not True</code>, <code>not (False or False)</code>.</li>
+<li>Por que o computador usa o sistema binário?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva a expressão para cada frase, usando as variáveis <code>pessoas</code> (int) e <code>sala</code> (str): “mais de 20 pessoas afetadas”; “a sala é o laboratório 1 ou o laboratório 2”; “nem a sala 204 nem a 205”.</li>
+<li>Converta para binário à mão e confira no Python: 5, 18, 100, 255. Por que 255 é o maior número que cabe em um byte?</li>
+<li>Escreva <code>atendimento.py</code>, que lê a duração de um atendimento em segundos e mostra em horas, minutos e segundos, usando <code>//</code> e <code>%</code>.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="8">
+<li>O endereço IP <code>192.168.0.204</code> tem quatro bytes. Escreva cada byte em binário. Quantos endereços diferentes existem com quatro bytes? Pesquise por que o mundo precisou criar o IPv6.</li>
+<li>Quantas linhas tem a tabela-verdade de uma expressão com 5 variáveis? E com 10? Escreva a regra geral e explique a ligação com o binário.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Tabela-verdade e binário (no papel).</strong> (a) Monte a tabela-verdade completa, com 8 linhas, de <code>pode_atender = tecnico_livre and (prioridade_alta or fila_vazia)</code>. Em quantas linhas o técnico pode atender? (b) Converta à mão para binário, com 8 bits: 13, 77 e 200. Escreva também 200 em hexadecimal.</p>
+<p><strong>Tarefa 2 — Cabo de rede (no celular ou no computador).</strong> Escreva <code>cabos.py</code>: o técnico informa quantos metros de cabo de rede sobraram, e cada ponto de rede usa 3 metros. O programa mostra quantos pontos dá para montar, quantos metros sobram e, como <code>True</code> ou <code>False</code>, se a sobra dá para um cabo de pelo menos 1 metro. Teste com 20 metros e com 9 metros.</p>
+<p><strong>Na correção, esteja pronto para:</strong> explicar uma linha da sua tabela-verdade escolhida pelo professor e converter um número para binário no quadro.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tabela-verdade</td>
+<td>As 8 linhas estão certas</td>
+</tr>
+<tr>
+<td>Conversões</td>
+<td>Os três binários e o hexadecimal estão certos, com o cálculo</td>
+</tr>
+<tr>
+<td>Programa</td>
+<td>Usa <code>//</code> e <code>%</code> e mostra a comparação como <code>True</code> ou <code>False</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-lp6-1"><strong>Questão SAEP LP6.1 — Fácil.</strong> Para calcular a média de duas avaliações de um atendimento, notas 10 e 4, um técnico escreveu <code>media = 10 + 4 / 2</code>. O programa mostrou <code>12.0</code> em vez de <code>7.0</code>. O que aconteceu e como corrigir?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> A divisão é feita antes da soma; o certo é <code>media = (10 + 4) / 2</code>.</li>
+<li><strong>B)</strong> O Python calcula da direita para a esquerda; basta inverter para <code>4 / 2 + 10</code>.</li>
+<li><strong>C)</strong> A barra <code>/</code> sempre devolve um número inteiro; o certo é usar <code>//</code>.</li>
+<li><strong>D)</strong> Faltou converter os números para <code>float</code> antes da conta.</li>
+</ul>
+<p class="questao" id="questao-saep-lp6-2"><strong>Questão SAEP LP6.2 — Muito difícil.</strong> Um ESP32 monitora as 8 portas do bloco de laboratórios. Ele guarda o estado num único byte: cada bit vale 1 quando a porta está aberta. O bit 0, o da direita, é a porta 1; o bit 1 é a porta 2; e assim por diante. O painel mostra o valor <code>0x29</code>, em hexadecimal. Quais portas estão abertas?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Três portas: 3, 5 e 8.</li>
+<li><strong>B)</strong> Duas portas: 2 e 9.</li>
+<li><strong>C)</strong> Três portas: 1, 4 e 6.</li>
+<li><strong>D)</strong> Vinte e nove portas, pois o valor é 29.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Manzano e Oliveira, <em>Algoritmos</em> (Érica).</strong> Capítulo 3, operadores aritméticos e expressões; capítulo 4, operadores relacionais e lógicos e as tabelas-verdade.</li>
+<li><strong>CS Unplugged</strong>, <a href="https://csunplugged.org" rel="noopener">csunplugged.org</a>, atividade <em>Binary Numbers</em> (em inglês): a atividade dos cartões do Passo 6, com variações para treinar.</li>
+<li><strong>Documentação oficial do Python</strong>, <a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>, <em>Tutorial</em>, seção 3.1.1 (<em>Numbers</em>).</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> o <code>regras.py</code> faz a pergunta “impede alguém de trabalhar?” mesmo quando a sala inteira já parou, e a resposta não muda nada. É perda de tempo para quem abre o chamado. No capítulo <a href="lp7.html">LP7</a> o programa aprende a <strong>decidir</strong> qual pergunta fazer e qual caminho seguir, com <code>if</code>, <code>elif</code> e <code>else</code>.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Expressões e bits</span></div>
+<p>A prova cobra a ordem das operações, as expressões booleanas e a conversão entre binário, decimal e hexadecimal. Pode ser a média que deu 12.0 por falta de parênteses, ou o byte 0x29 do ESP32 que diz quais portas do bloco estão abertas. Na Preparação para o SAEP, no fim do livro, há questões que juntam isso com as portas lógicas e o alarme da Parte II.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="lp5.html"><span>Anterior</span><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a><a class="prox" href="lp7.html"><span>Próximo</span><b>LP7</b> Decisão: if, elif e else</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Operadores aritméticos</a></li><li class="n3"><a href="#passo-2">2. Operadores relacionais: perguntas de sim ou não</a></li><li class="n3"><a href="#passo-3">3. Operadores lógicos: and, or e not</a></li><li class="n3"><a href="#passo-4">4. Ordem e parênteses</a></li><li class="n3"><a href="#passo-5">5. As regras de triagem como expressões</a></li><li class="n3"><a href="#passo-6">6. Por que o computador conta em binário</a></li><li class="n3"><a href="#passo-7">7. Hexadecimal: binário para gente ler</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html" aria-current="page"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

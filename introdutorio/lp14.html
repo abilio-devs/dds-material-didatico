@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP14 Projeto final: Triagem de chamados 1.0 | Introdutório</title>
+<meta name="description" content="LP14, Projeto final: Triagem de chamados 1.0. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">LP14</p>
+<h1>Projeto final: Triagem de chamados 1.0</h1>
+<dl><div><dt>Tempo</dt><dd>12 aulas</dd></div><div><dt>Semanas</dt><dd>23 a 24</dd></div><div><dt>Habilidades</dt><dd>H68, H69, H70</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Definir o que é a versão 1.0</a></li><li class="n3"><a href="#passo-2">2. Organizar o repositório</a></li><li class="n3"><a href="#passo-3">3. Revisão automática com o Ruff</a></li><li class="n3"><a href="#passo-4">4. O relatório e os testes que faltavam</a></li><li class="n3"><a href="#passo-5">5. O README</a></li><li class="n3"><a href="#passo-6">6. Marcar a versão 1.0.0</a></li><li class="n3"><a href="#passo-7">7. Apresentar a entrega</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capLP14">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>A <strong>Triagem de chamados 1.0</strong>: o help desk completo, com tudo o que você construiu na Parte I, revisado pelo Ruff, com todos os testes passando, um README que explica como instalar e usar, uma versão marcada no GitHub e uma apresentação de 5 minutos para a turma.</p></div><div class="arquivos"><p><a class="botao" href="codigo/lp14.zip" download>Baixar os arquivos do LP14</a></p><details><summary>Ver a lista (16 arquivos)</summary><ul><li><a href="codigo/lp14/.gitignore">.gitignore</a></li><li><a href="codigo/lp14/README.md">README.md</a></li><li><a href="codigo/lp14/arquivo.py">arquivo.py</a></li><li><a href="codigo/lp14/atendimento.py">atendimento.py</a></li><li><a href="codigo/lp14/busca.py">busca.py</a></li><li><a href="codigo/lp14/chamados.py">chamados.py</a></li><li><a href="codigo/lp14/pastas.py">pastas.py</a></li><li><a href="codigo/lp14/regras.py">regras.py</a></li><li><a href="codigo/lp14/relatorio.py">relatorio.py</a></li><li><a href="codigo/lp14/requirements.txt">requirements.txt</a></li><li><a href="codigo/lp14/test_arquivo.py">test_arquivo.py</a></li><li><a href="codigo/lp14/test_atendimento.py">test_atendimento.py</a></li><li><a href="codigo/lp14/test_busca.py">test_busca.py</a></li><li><a href="codigo/lp14/test_pastas.py">test_pastas.py</a></li><li><a href="codigo/lp14/test_regras.py">test_regras.py</a></li><li><a href="codigo/lp14/test_relatorio.py">test_relatorio.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Nos últimos treze capítulos você escreveu o programa aos pedaços: o menu, a classificação, o arquivo CSV, os módulos, a busca, a fila e o desfazer. No trabalho, ninguém entrega pedaços. Entregar é deixar o programa pronto para outra pessoa instalar, usar, testar e entender sem você do lado. Este capítulo quase não tem conteúdo novo de Python. O novo aqui é o jeito de fechar uma entrega como um técnico.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Definir o que é a versão 1.0</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">requisito e escopo</span></div>
+<p>Um <strong>requisito</strong> é algo que o programa precisa fazer, escrito de um jeito que dá para conferir: “o técnico consegue desfazer o último atendimento”. O <strong>escopo</strong> é a lista de requisitos de uma entrega. O que fica fora do escopo não é esquecido: é anotado para a próxima versão. Sem escopo fechado, o projeto nunca termina.</p>
+</div>
+<p>Copie a tabela no caderno e preencha a última coluna com o nome do teste que confere cada requisito:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Requisito</th>
+<th scope="col">Onde está</th>
+<th scope="col">Teste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abrir chamado com prioridade e prazo calculados</td>
+<td>Opção 1</td>
+<td><code>test_regras.py</code></td>
+</tr>
+<tr>
+<td>A fila continua lá quando o programa fecha</td>
+<td><code>arquivo.py</code></td>
+<td>?</td>
+</tr>
+<tr>
+<td>Atender por ordem de chegada</td>
+<td>Opção 3</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Desfazer o último atendimento</td>
+<td>Opção 6</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Buscar pelo número e ver por prazo</td>
+<td>Opções 4 e 5</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Resumo por prioridade e exportação para JSON</td>
+<td>Opção 7</td>
+<td>?</td>
+</tr>
+</tbody>
+</table></div>
+<p>As duas últimas linhas ainda não têm código nem teste: são o trabalho dos próximos passos. Fora do escopo da 1.0: guardar o histórico, vários técnicos ao mesmo tempo e números que nunca se repetem. Tudo isso fica para a versão 2.0, com banco de dados.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Organizar o repositório</h3><p> A <a href="lp14.html#figura-lp14-1">Figura LP14.1</a> mostra como o projeto fica no fim. Cada módulo tem uma responsabilidade e um arquivo de teste. O <code>chamados.py</code> só conversa com o usuário.</p>
+<figure id="figura-lp14-1"><a aria-label="Ampliar a figura LP14.1" class="ampliar" href="figuras/figLP141.webp"><img alt="Mapa do projeto Triagem de chamados 1.0. No topo, chamados.py, o menu, que só conversa com o usuário e chama os módulos. Embaixo, cinco módulos, cada um com o seu arquivo de teste: arquivo.py, lê e grava o CSV, capítulos LP10 e LP11, test_arquivo.py; regras.py, prioridade e prazo, capítulos LP11 e LP12, test_regras.py; busca.py, busca e ordenação, capítulo LP12, test_busca.py; atendimento.py, fila e desfazer, capítulo LP13, test_atendimento.py; relatorio.py, resumo e JSON, capítulo LP14, test_relatorio.py. No rodapé, três arquivos de apoio: README.md, o que é, como instalar, usar e testar; requirements.txt, as bibliotecas, pytest; .gitignore, o que não vai para o GitHub, o .venv e os dados dos chamados.. Cada módulo da Triagem de chamados veio de um capítulo e tem o seu arquivo de testes. O menu só chama os módulos." height="675" loading="lazy" src="figuras/figLP141.webp" width="1800"/></a><figcaption><b>Figura LP14.1</b> Cada módulo da Triagem de chamados veio de um capítulo e tem o seu arquivo de testes. O menu só chama os módulos.</figcaption></figure>
+<p>Crie o arquivo <code>.gitignore</code> na pasta do projeto. Cada linha é um arquivo ou pasta que o Git deve ignorar:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"># ambiente virtual e caches do Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# dados dos chamados: podem ter nomes e salas de pessoas reais (LGPD)
+chamados.csv
+chamados.json
+</pre></div>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">dados reais nunca vão para o repositório</span></div>
+<p>O <code>chamados.csv</code> do laboratório tem descrições escritas por pessoas reais, com nomes e salas. Pela LGPD, esses dados só podem ser usados para o atendimento, e um repositório público no GitHub pode ser lido por qualquer pessoa no mundo. Se o arquivo já foi enviado antes, o <code>.gitignore</code> sozinho não resolve: rode <code>git rm --cached chamados.csv</code> para tirá-lo do repositório sem apagar do seu computador, e faça commit. Ele continua no histórico antigo; num projeto de verdade, quem tem dados sensíveis no histórico precisa avisar o responsável e limpar o histórico com ferramentas próprias.</p>
+</div>
+<p>Confira também se o <code>requirements.txt</code> do capítulo <a href="lp12.html">LP12</a> tem o pytest.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Revisão automática com o Ruff</h3><p> No capítulo <a href="lp11.html">LP11</a> você conheceu a extensão Ruff do VS Code. Agora rode o Ruff no terminal, no projeto inteiro, como os times fazem antes de cada entrega:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">pip<span class="w"> </span>install<span class="w"> </span>ruff
+ruff<span class="w"> </span>check<span class="w"> </span>.
+</pre></div>
+<div class="code plain"><pre tabindex="0">chamados.py:2:1: I001 [*] Import block is un-sorted or un-formatted
+regras.py:33:9: PLR1730 [*] Replace `if` statement with `maior = max(maior, chamado["numero"])`
+Found 2 errors.
+[*] 2 fixable with the `--fix` option.
+</pre></div>
+<p>Leia cada aviso antes de corrigir. O primeiro diz que os <code>import</code> estão fora de ordem: a convenção é colocar primeiro os da biblioteca do Python, como <code>collections</code>, depois os seus, em ordem alfabética. O segundo sugere trocar o <code>if</code> do <code>proximo_numero</code> pela função <code>max()</code>, que faz a mesma coisa numa linha. As duas mudanças não alteram o que o programa faz. O <code>[*]</code> indica que o Ruff consegue corrigir sozinho:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">ruff<span class="w"> </span>check<span class="w"> </span>--fix<span class="w"> </span>.
+pytest
+</pre></div>
+<p>Rode o <code>pytest</code> depois de toda correção automática. A ferramenta garante o estilo; quem garante que o programa continua certo são os seus testes. A versão do Ruff da sua máquina pode mostrar avisos diferentes destes: leia, entenda e só então corrija.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> O relatório e os testes que faltavam</h3><p> Crie <code>relatorio.py</code>. A função <code>exportar_json</code> é o script do capítulo <a href="lp10.html">LP10</a>, agora dentro de uma função que dá para testar:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="sd">"""Relatórios da fila de chamados."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">regras</span><span class="w"> </span><span class="kn">import</span> <span class="n">PRAZOS</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">resumo_por_prioridade</span><span class="p">(</span><span class="n">fila</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve um dicionário com quantos chamados há em cada prioridade.</span>
+
+<span class="sd">    Toda prioridade aparece no resultado, mesmo com zero chamados.</span>
+<span class="sd">    """</span>
+    <span class="n">resumo</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">prioridade</span> <span class="ow">in</span> <span class="n">PRAZOS</span><span class="p">:</span>
+        <span class="n">resumo</span><span class="p">[</span><span class="n">prioridade</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="n">fila</span><span class="p">:</span>
+        <span class="n">resumo</span><span class="p">[</span><span class="n">chamado</span><span class="p">[</span><span class="s2">"prioridade"</span><span class="p">]]</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">resumo</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">exportar_json</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">caminho</span><span class="o">=</span><span class="s2">"chamados.json"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Grava a fila num arquivo JSON e devolve quantos chamados gravou."""</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">caminho</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">arquivo</span><span class="p">:</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">fila</span><span class="p">),</span> <span class="n">arquivo</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span>
+</pre></div>
+<p>No <code>chamados.py</code>, importe as duas funções e acrescente a opção 7 ao menu:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">        <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s2">"7"</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">prioridade</span><span class="p">,</span> <span class="n">total</span> <span class="ow">in</span> <span class="n">resumo_por_prioridade</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prioridade</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">total</span> <span class="o">=</span> <span class="n">exportar_json</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2"> chamado(s) exportado(s) para chamados.json"</span><span class="p">)</span>
+</pre></div>
+<p>O <code>.items()</code> percorre o dicionário devolvendo a chave e o valor de cada vez. Crie <code>test_relatorio.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">relatorio</span><span class="w"> </span><span class="kn">import</span> <span class="n">exportar_json</span><span class="p">,</span> <span class="n">resumo_por_prioridade</span>
+
+<span class="n">FILA</span> <span class="o">=</span> <span class="n">deque</span><span class="p">([</span>
+    <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Rede caiu"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"204"</span><span class="p">,</span>
+     <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"alta"</span><span class="p">,</span> <span class="s2">"prazo"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Senha do portal"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"105"</span><span class="p">,</span>
+     <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"média"</span><span class="p">,</span> <span class="s2">"prazo"</span><span class="p">:</span> <span class="mi">24</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Projetor sem cor"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"204"</span><span class="p">,</span>
+     <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"alta"</span><span class="p">,</span> <span class="s2">"prazo"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span>
+<span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_resumo_conta_cada_prioridade</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">resumo_por_prioridade</span><span class="p">(</span><span class="n">FILA</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"alta"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"média"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"baixa"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_resumo_da_fila_vazia_tem_zeros</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">resumo_por_prioridade</span><span class="p">([])</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"alta"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"média"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"baixa"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_exportar_json_grava_tudo</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">):</span>
+    <span class="n">caminho</span> <span class="o">=</span> <span class="n">tmp_path</span> <span class="o">/</span> <span class="s2">"saida.json"</span>
+    <span class="k">assert</span> <span class="n">exportar_json</span><span class="p">(</span><span class="n">FILA</span><span class="p">,</span> <span class="n">caminho</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span>
+    <span class="n">dados</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">caminho</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+    <span class="k">assert</span> <span class="n">dados</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="s2">"descricao"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Senha do portal"</span>
+</pre></div>
+<p>O <code>arquivo.py</code> ainda não tinha testes: até agora ele era testado só usando o programa. Crie <code>test_arquivo.py</code>. O primeiro teste usa uma descrição com vírgulas de propósito, o problema que o módulo <code>csv</code> resolve desde o capítulo <a href="lp10.html">LP10</a>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">arquivo</span><span class="w"> </span><span class="kn">import</span> <span class="n">carregar_fila</span><span class="p">,</span> <span class="n">salvar_fila</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_salvar_e_carregar_devolve_a_mesma_fila</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">):</span>
+    <span class="n">caminho</span> <span class="o">=</span> <span class="n">tmp_path</span> <span class="o">/</span> <span class="s2">"chamados.csv"</span>
+    <span class="n">fila</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">7</span><span class="p">,</span> <span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Mouse, teclado e cabo"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"204"</span><span class="p">,</span>
+             <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"baixa"</span><span class="p">,</span> <span class="s2">"prazo"</span><span class="p">:</span> <span class="mi">120</span><span class="p">}]</span>
+    <span class="n">salvar_fila</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">caminho</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">carregar_fila</span><span class="p">(</span><span class="n">caminho</span><span class="p">)</span> <span class="o">==</span> <span class="n">fila</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_arquivo_que_nao_existe_devolve_fila_vazia</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">carregar_fila</span><span class="p">(</span><span class="n">tmp_path</span> <span class="o">/</span> <span class="s2">"nao_existe.csv"</span><span class="p">)</span> <span class="o">==</span> <span class="p">[]</span>
+</pre></div>
+<p>Rode o <code>pytest</code>. São 25 testes, todos passando:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">collected 25 items
+
+test_arquivo.py ..                                                       [  8%]
+test_atendimento.py .....                                                [ 28%]
+test_busca.py ......                                                     [ 52%]
+test_pastas.py ...                                                       [ 64%]
+test_regras.py ......                                                    [ 88%]
+test_relatorio.py ...                                                    [100%]
+
+25 passed in 0.06s
+</pre></div>
+<p>Volte à tabela do Passo 1 e complete a coluna de testes.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O README</h3><p> O README é a primeira coisa que alguém vê no seu repositório. Ele responde quatro perguntas: o que é, como instalar, como usar e como testar. Crie <code>README.md</code> e adapte ao seu projeto:</p>
+<div class="code plain long"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"># Triagem de chamados 1.0
+
+Programa de terminal para o help desk da escola. Registra chamados de suporte,
+classifica a prioridade, organiza a fila por ordem de chegada e gera relatórios.
+
+## O que ele faz
+
+- Abre chamados com descrição e sala, e classifica a prioridade (alta, média ou baixa) com o prazo de atendimento
+- Atende por ordem de chegada e permite desfazer o último atendimento
+- Busca um chamado pelo número e mostra a fila ordenada por prazo
+- Mostra o resumo por prioridade e exporta a fila para `chamados.json`
+- Guarda a fila em `chamados.csv`, que continua lá quando o programa fecha
+- Ferramenta extra: `pastas.py` mede o tamanho de uma pasta e das subpastas
+
+## Como instalar
+
+Precisa do Python 3.12 ou mais novo.
+
+```bash
+git clone https://github.com/SEU-USUARIO/triagem-chamados.git
+cd triagem-chamados
+python -m venv .venv
+# Windows (PowerShell):
+.venv\Scripts\Activate.ps1
+# Linux:
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Como usar
+
+```bash
+python chamados.py
+```
+
+## Como testar
+
+```bash
+pytest
+```
+
+## Limitações conhecidas
+
+- O histórico do desfazer some quando o programa fecha.
+- Dois técnicos não podem usar a mesma fila ao mesmo tempo.
+- Depois de atender o chamado de maior número, um número pode ser reaproveitado.
+
+Essas três ficam para a versão 2.0, com banco de dados.
+
+## Autoria
+
+Feito por NOME DO ESTUDANTE, 2º ano do Técnico em Desenvolvimento de Sistemas.
+</pre></div>
+<p>Repare na seção de limitações. Dizer o que o programa <strong>não</strong> faz não é confessar defeito: é poupar o tempo de quem vai usar e mostrar que você conhece o próprio programa. Abra o repositório no GitHub e confira se o README aparece formatado na página inicial.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Marcar a versão 1.0.0</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">versionamento semântico</span></div>
+<p>O número de versão tem três partes: <strong>MAIOR.MENOR.CORREÇÃO</strong>, como 1.0.0. Corrigiu um erro sem mudar o que o programa faz: sobe a correção (1.0.1). Acrescentou uma função nova que não quebra nada: sobe a menor (1.1.0). Mudou algo que quebra o jeito antigo de usar, como trocar o CSV por banco de dados: sobe a maior (2.0.0). Este livro usa a mesma ideia: a versão dele aparece na capa.</p>
+</div>
+<p>No começo do <code>chamados.py</code>, crie a constante e mostre a versão quando o programa abre:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">VERSAO</span> <span class="o">=</span> <span class="s2">"1.0.0"</span>
+
+<span class="c1"># no começo do main:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Triagem de chamados </span><span class="si">{</span><span class="n">VERSAO</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p>Faça commit com a mensagem “Prepara a versão 1.0.0” e marque esse commit com uma <strong>tag</strong>, uma etiqueta que aponta para ele para sempre:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>v1.0.0<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Triagem de chamados 1.0.0"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>v1.0.0
+</pre></div>
+<p>No GitHub, abra <strong>Releases</strong>, clique em <strong>Draft a new release</strong>, escolha a tag <code>v1.0.0</code> e escreva em três linhas o que esta versão faz. Quem quiser a versão 1.0.0 daqui a um ano vai achar exatamente o código de hoje, mesmo que você continue mudando o projeto.</p>
+<figure id="figura-lp14-2"><a aria-label="Ampliar a figura LP14.2" class="ampliar" href="figuras/fig142.webp"><img alt="Roteiro da apresentação da entrega, 5 minutos em cinco partes. 1, 30 segundos, O problema: quem usa o programa e que dor ele resolve, em uma frase. 2, 2 minutos, Demonstração: ao vivo, abrir 2 chamados, atender, desfazer, buscar e gerar o relatório, ensaiada antes. 3, 1 minuto, Por dentro: rodar o pytest na frente da turma e explicar uma decisão, por que deque. 4, 30 segundos, Limitações: o que ainda não faz e o que vem na versão 2.0. 5, 1 minuto, Perguntas: responder com calma; não sei, vou pesquisar, é resposta de técnico. Uma barra colorida mostra a proporção de tempo de cada parte. Rodapé: plano B, se o computador falhar, tenha prints da demonstração no celular ou no GitHub.. A apresentação tem tempo marcado para cada parte. A demonstração é a maior, e precisa ser ensaiada." height="574" loading="lazy" src="figuras/fig142.webp" width="1800"/></a><figcaption><b>Figura LP14.2</b> A apresentação tem tempo marcado para cada parte. A demonstração é a maior, e precisa ser ensaiada.</figcaption></figure>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Apresentar a entrega</h3><p> Cada estudante apresenta em 5 minutos, seguindo o roteiro da <a href="lp14.html#figura-lp14-2">Figura LP14.2</a>. Ensaie com o cronômetro do celular pelo menos duas vezes. Antes de apresentar, abra o programa num <code>chamados.csv</code> vazio, para a demonstração não depender dos dados de outra aula.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">fale para quem vai usar</span></div>
+<p>Na apresentação, comece pelo problema, não pelo código: “o técnico perdia chamados no papel; agora ele vê a fila por prazo e pode desfazer um atendimento errado”. Código e testes entram na parte 3, para mostrar que dá para confiar. Quem está ouvindo quer saber primeiro o que muda na vida dele.</p>
+</div>
+<p>A turma avalia cada apresentação com a mesma tabela do professor:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problema</td>
+<td>Disse em uma frase quem usa e para quê</td>
+</tr>
+<tr>
+<td>Demonstração</td>
+<td>Mostrou as opções sem travar e dentro do tempo</td>
+</tr>
+<tr>
+<td>Por dentro</td>
+<td>O <code>pytest</code> passou ao vivo e a decisão técnica foi explicada com o problema</td>
+</tr>
+<tr>
+<td>Limitações</td>
+<td>Citou pelo menos uma, com o que vem na 2.0</td>
+</tr>
+<tr>
+<td>Perguntas</td>
+<td>Respondeu com segurança, ou disse com honestidade que vai pesquisar</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O <code>chamados.csv</code> continua aparecendo no GitHub</td>
+<td>Ele foi enviado antes de existir o <code>.gitignore</code></td>
+<td><code>git rm --cached chamados.csv</code>, commit e push</td>
+</tr>
+<tr>
+<td><code>ruff: command not found</code></td>
+<td>O Ruff não está instalado no ambiente virtual ativado</td>
+<td>Ative o <code>.venv</code> e rode <code>pip install ruff</code></td>
+</tr>
+<tr>
+<td>Depois do <code>ruff check --fix</code>, um teste falhou</td>
+<td>A correção automática mudou algo que o teste conferia</td>
+<td>Leia o aviso, desfaça a correção daquela linha e ajuste à mão</td>
+</tr>
+<tr>
+<td><code>KeyError: 'urgente'</code> no relatório</td>
+<td>Um chamado no CSV tem uma prioridade que não existe em <code>PRAZOS</code></td>
+<td>Corrija o CSV; no Desafio você protege a função</td>
+</tr>
+<tr>
+<td>A tag não aparece no GitHub</td>
+<td><code>git push</code> sozinho não envia as tags</td>
+<td><code>git push origin v1.0.0</code></td>
+</tr>
+<tr>
+<td>O README aparece com <code>#</code> e <code>-</code> em vez de formatado</td>
+<td>O arquivo foi salvo como <code>README.txt</code></td>
+<td>Renomeie para <code>README.md</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “escreva o README deste projeto” e cole o <code>chamados.py</code>. Compare com o seu. Em geral a IA escreve um README bonito, mas inventa: comandos de instalação que o projeto não usa, funções que não existem, uma licença que você não escolheu. Confira cada comando do README dela rodando no terminal. O que não roda, sai. Depois peça: “revise o meu código como um desenvolvedor experiente” e escolha só <strong>uma</strong> sugestão para aplicar. Explique na apresentação por que escolheu aquela.</p>
+<h2 id="no-celular">No celular</h2>
+<p>O GitHub funciona no navegador do celular. Abra o seu repositório e confira três coisas: o README aparece formatado na página inicial, a tag <code>v1.0.0</code> aparece em <strong>Releases</strong>, e o <code>chamados.csv</code> <strong>não</strong> aparece na lista de arquivos. Tire um print de cada uma: é o seu plano B da apresentação.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requisito</td>
+<td>Requirement</td>
+</tr>
+<tr>
+<td>Escopo</td>
+<td>Scope</td>
+</tr>
+<tr>
+<td>Entrega / versão publicada</td>
+<td>Release</td>
+</tr>
+<tr>
+<td>Etiqueta (do Git)</td>
+<td>Tag</td>
+</tr>
+<tr>
+<td>Versionamento semântico</td>
+<td>Semantic versioning</td>
+</tr>
+<tr>
+<td>Revisão de código</td>
+<td>Code review</td>
+</tr>
+<tr>
+<td>Analisador de estilo</td>
+<td>Linter</td>
+</tr>
+<tr>
+<td>Demonstração</td>
+<td>Demo</td>
+</tr>
+<tr>
+<td>Limitações conhecidas</td>
+<td>Known issues</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) Proteja o <code>resumo_por_prioridade</code> contra uma prioridade desconhecida no CSV: em vez de <code>KeyError</code>, ela é contada numa chave <code>"outras"</code>. Escreva o teste antes de mudar a função. (b) Faça a versão 1.1.0: escolha um requisito pequeno e útil, como buscar por sala (capítulo <a href="lp12.html">LP12</a>, Desafio), implemente com teste, atualize o README e marque a tag <code>v1.1.0</code>. Por que é 1.1.0, e não 1.0.1 nem 2.0.0?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem, com o venv da <code>triagem</code> ativo, o pytest e o Ruff instalados (Passo 3) e o <code>pytest.ini</code> da Lista do <a href="lp13.html">LP13</a> na pasta <code>triagem</code>. Dentro de <code>triagem</code>, crie a pasta <code>lista_lp14</code> e trabalhe nela (<code>cd lista_lp14</code>): as funções de cada exercício ficam no <code>exNN.py</code>, com docstring, e os testes no <code>test_exNN.py</code>, na mesma pasta. Para conferir, rode <code>pytest</code> dentro da <code>lista_lp14</code>; na pasta <code>triagem</code>, o <code>pytest</code> continua rodando só os testes do projeto. Quando o exercício traz um teste pronto, copie sem mudar nada; quando traz só os casos, escreva você os testes, com nomes que dizem o que deveria acontecer. Os dados dos exercícios são inventados, como manda a Boa prática do Passo 2. No fim da aula, rode o <code>pytest</code> e o <code>ruff check .</code> do projeto, faça commit e push e a rotina de saída do capítulo <a href="lp3.html">LP3</a>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li>
+<p><strong>A lista dos testes.</strong> Depois do Passo 4, na pasta <code>triagem</code>, rode <code>pytest --collect-only -q</code>: o pytest só lista os testes, sem rodar. <em>Confira:</em> uma linha por teste, no formato <code>test_arquivo.py::test_salvar_e_carregar_devolve_a_mesma_fila</code>, e no fim <code>25 tests collected</code>. Agora rode <code>pytest -k desfazer</code> e <code>pytest -k "relatorio or arquivo"</code>. <em>Confira:</em> <code>3 passed, 22 deselected</code> e <code>5 passed, 20 deselected</code>. O <code>-k</code> também olha o nome do arquivo: por isso o segundo pega os 3 testes do <code>test_relatorio.py</code> e os 2 do <code>test_arquivo.py</code>. Use a lista para preencher, na tabela do Passo 1, a coluna Teste de cada requisito com o nome <strong>completo</strong> de um teste que existe de verdade.</p>
+</li>
+<li>
+<p><strong>O Ruff aponta, você entende.</strong> Crie o <code>ex02.py</code> com este código, de propósito cheio de sobras:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">contar_abertos</span><span class="p">(</span><span class="n">fila</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve quantos chamados da fila ainda não foram atendidos."""</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">atendidos</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="n">fila</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">chamado</span><span class="p">[</span><span class="s2">"atendido"</span><span class="p">]</span> <span class="o">==</span> <span class="kc">False</span><span class="p">:</span>
+            <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">total</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">contar_abertos</span><span class="p">([{</span><span class="s2">"atendido"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span> <span class="p">{</span><span class="s2">"atendido"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span> <span class="p">{</span><span class="s2">"atendido"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}]))</span>
+</pre></div>
+<p>Rode <code>python ex02.py</code> e anote a saída. Antes de rodar o Ruff, marque no caderno as três linhas que sobram no código. Depois rode <code>ruff check ex02.py</code>. <em>Confira:</em> três avisos, dois <code>F401</code> (o <code>json</code> e o <code>deque</code> importados e nunca usados) e um <code>F841</code> (a variável <code>atendidos</code>, que recebe valor e nunca é usada), e a última linha diz que 2 têm correção automática. Rode <code>ruff check --fix ex02.py</code>. <em>Confira:</em> <code>Found 3 errors (2 fixed, 1 remaining).</code>: os dois <code>import</code> sumiram, mas o <code>F841</code> ficou, porque apagar uma variável pode mudar o que o programa faz, e o Ruff deixa essa decisão com você. Apague a linha à mão, rode o Ruff até não sobrar aviso e rode <code>python ex02.py</code> de novo. <em>Confira:</em> a saída é <code>2</code> antes e depois de todas as correções.</p>
+</li>
+<li>
+<p><strong>Etiquetas num repositório de treino.</strong> Fora da <code>triagem</code>, para não misturar com o projeto, crie a pasta <code>~/treino/versoes</code>, entre nela e rode <code>git init</code> e os dois <code>git config</code> do capítulo <a href="lp3.html">LP3</a>, sem <code>--global</code>. Grave <code>echo "0.1.0" &gt; versao.txt</code>, faça <code>git add</code> e o commit “Primeira versão do treino” e marque com <code>git tag -a v0.1.0 -m "Versão 0.1.0"</code>. Depois troque o conteúdo para <code>0.2.0</code> (com <code>&gt;</code>), faça o commit “Sobe para a versão 0.2.0” e marque <code>v0.2.0</code> do mesmo jeito. Rode <code>git tag</code>, <code>git show v0.1.0:versao.txt</code>, <code>cat versao.txt</code> e <code>git log --oneline --decorate</code>. <em>Confira:</em> <code>v0.1.0</code> e <code>v0.2.0</code>, um em cada linha; <code>0.1.0</code>; <code>0.2.0</code>; e duas linhas no log, a de cima com <code>(HEAD -&gt; main, tag: v0.2.0)</code> (ou <code>master</code>, conforme o seu Git) e a de baixo com <code>(tag: v0.1.0)</code>. O <code>git show</code> com a tag e o nome do arquivo mostra o arquivo como ele era naquela versão, sem mudar nada na sua pasta. Agora tente marcar de novo: <code>git tag -a v0.2.0 -m "de novo"</code>. <em>Confira:</em> <code>fatal: tag 'v0.2.0' already exists</code>. Escreva no caderno por que uma versão publicada nunca é reaproveitada.</p>
+</li>
+<li>
+<p><strong>O JSON exportado por dentro.</strong> Na pasta <code>triagem</code>, no modo interativo, rode <code>from relatorio import exportar_json</code> e <code>exportar_json([{"numero": 1, "descricao": "Monitor sem imagem", "prioridade": "média"}], "lista_lp14/teste.json")</code>. <em>Confira:</em> aparece <code>1</code>. Abra o <code>teste.json</code> no VS Code. <em>Confira:</em> 7 linhas, com 2 espaços de recuo por nível (o <code>indent=2</code>), <code>"numero": 1</code> sem aspas e <code>"média"</code> com acento (o <code>ensure_ascii=False</code>). Exporte uma fila vazia, <code>exportar_json(deque(), "lista_lp14/vazio.json")</code>, depois de <code>from collections import deque</code>. <em>Confira:</em> <code>0</code>, e o arquivo tem só <code>[]</code>. Por fim, rode <code>import json</code> e <code>json.dumps(deque([1, 2]))</code>. <em>Confira:</em> <code>TypeError: Object of type deque is not JSON serializable</code>. Escreva no caderno para que serve o <code>list(fila)</code> dentro do <code>exportar_json</code>.</p>
+</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li>
+<p><strong>Percentual por prioridade.</strong> Para a apresentação, o resumo fica mais claro em porcentagem. No <code>ex05.py</code>, copie o <code>PRAZOS</code> do <code>regras.py</code> e escreva <code>percentual_por_prioridade(fila)</code>: comece como o <code>resumo_por_prioridade</code> do Passo 4 e, depois de contar, percorra o resumo com <code>.items()</code> e guarde, num dicionário novo, a porcentagem de cada prioridade com uma casa decimal (<code>round(…, 1)</code>, capítulo <a href="lp11.html">LP11</a>). Toda prioridade aparece; com a fila vazia, todas valem <code>0.0</code>. Escreva os testes. <em>Confira:</em> a fila com duas altas e uma média dá <code>{"alta": 66.7, "média": 33.3, "baixa": 0.0}</code>; uma fila com duas baixas, uma alta e uma média dá <code>{"alta": 25.0, "média": 25.0, "baixa": 50.0}</code>; a vazia dá <code>{"alta": 0.0, "média": 0.0, "baixa": 0.0}</code>. Se você esquecer da fila vazia, qual erro o pytest mostra?</p>
+</li>
+<li>
+<p><strong>A próxima versão.</strong> No <code>ex06.py</code>, guarde a versão como lista, <code>[1, 0, 0]</code>, e escreva <code>proxima_versao(versao, mudanca)</code>, que devolve uma lista <strong>nova</strong> com a próxima versão, pela regra do Fundamento do Passo 6: <code>"correcao"</code> sobe a última parte; <code>"nova"</code> sobe a do meio e zera a correção; <code>"quebra"</code> sobe a primeira e zera as outras duas. Escreva também <code>texto_versao(versao)</code>, que devolve o texto, como <code>"1.0.0"</code>, com f-string. Copie este teste pronto para o <code>test_ex06.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">ex06</span><span class="w"> </span><span class="kn">import</span> <span class="n">proxima_versao</span><span class="p">,</span> <span class="n">texto_versao</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_correcao_sobe_o_ultimo</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">proxima_versao</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"correcao"</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_funcao_nova_sobe_o_do_meio_e_zera_a_correcao</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">proxima_versao</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="s2">"nova"</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_quebra_sobe_o_primeiro_e_zera_os_outros</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">proxima_versao</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="s2">"quebra"</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_nao_muda_a_versao_original</span><span class="p">():</span>
+    <span class="n">versao</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="n">proxima_versao</span><span class="p">(</span><span class="n">versao</span><span class="p">,</span> <span class="s2">"nova"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">versao</span> <span class="o">==</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_texto_da_versao</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">texto_versao</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span> <span class="o">==</span> <span class="s2">"1.10.0"</span>
+</pre></div>
+<p><em>Confira:</em> <code>5 passed</code>. O erro mais comum é não zerar: se a sua função nova devolve <code>[1, 5, 2]</code>, o pytest mostra <code>assert [1, 5, 2] == [1, 5, 0]</code>. Responda no caderno, com a função: o Desafio (b) do capítulo leva a 1.0.0 para qual versão?</p>
+</li>
+<li>
+<p><strong>O README tem tudo?</strong> No <code>ex07.py</code>, crie a constante <code>SECOES</code> com os cinco títulos que o Checklist pede, escritos como no README do Passo 5 (<code>"## O que ele faz"</code>, <code>"## Como instalar"</code>, <code>"## Como usar"</code>, <code>"## Como testar"</code> e <code>"## Limitações conhecidas"</code>), e escreva <code>secoes_faltando(texto)</code>, que devolve a lista das seções que <strong>não</strong> aparecem no texto, na ordem de <code>SECOES</code>, com o <code>in</code> de texto. Escreva os testes. <em>Confira:</em> um texto com as cinco dá <code>[]</code>; um texto só com <code># Triagem de chamados 1.0</code> devolve as cinco; um sem a última devolve só <code>["## Limitações conhecidas"]</code>; e um com <code>## Testes</code> no lugar de <code>## Como testar</code> devolve <code>["## Como testar"]</code>. Depois escreva o <code>main()</code>: ele abre o <code>../README.md</code> (o da <code>triagem</code>, uma pasta acima) com <code>encoding="utf-8"</code> e mostra <code>README completo.</code> ou <code>Faltam estas seções:</code> seguido de uma seção por linha. Rode <code>python ex07.py</code> dentro da <code>lista_lp14</code>. <em>Confira:</em> com o README do Passo 5, aparece <code>README completo.</code>. Se aparecer outra coisa, conserte o README, não o programa.</p>
+</li>
+<li>
+<p><strong>A volta do JSON.</strong> O <code>exportar_json</code> grava a fila; falta ler de volta. No <code>ex08.py</code>, copie o <code>exportar_json</code> do Passo 4 e escreva <code>importar_json(caminho="chamados.json")</code>, que lê o arquivo com <code>json.load()</code> e devolve a fila como <code>deque</code>, ou um <code>deque()</code> vazio se o arquivo não existe (com o <code>Path(…).exists()</code> do <code>arquivo.py</code>). Escreva os testes com <code>tmp_path</code> e uma fila de dois chamados completos. <em>Confira:</em> exportar e importar devolve uma fila igual à original; o primeiro <code>popleft()</code> da fila importada é o chamado 1; o <code>prazo</code> do segundo continua o <strong>número</strong> <code>24</code>; e um arquivo que não existe devolve <code>deque()</code>. Escreva no caderno: no CSV, o <code>arquivo.py</code> precisa do <code>int()</code> para o prazo voltar número; no JSON, não. Por quê?</p>
+</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li>
+<p><strong>Qual versão é mais nova?</strong> No modo interativo, rode <code>"1.10.0" &gt; "1.9.0"</code> e <code>"1.0.12" &gt; "1.0.3"</code>. <em>Confira:</em> <code>False</code> nos dois. Como texto, a comparação é caractere por caractere, como no exercício 1 da Lista do <a href="lp12.html">LP12</a>, e o <code>"1"</code> de <code>"10"</code> perde para o <code>"9"</code>. No <code>ex09.py</code>, escreva <code>mais_nova(a, b)</code>, que recebe duas versões como lista, <code>[1, 9, 0]</code>, e devolve a mais nova, comparando parte por parte com um <code>for i in range(3)</code>: na primeira parte diferente, ganha a maior; se as três forem iguais, devolve <code>a</code>. Escreva os testes. <em>Confira:</em> entre <code>[1, 9, 0]</code> e <code>[1, 10, 0]</code>, ganha <code>[1, 10, 0]</code>; entre <code>[2, 0, 0]</code> e <code>[1, 99, 99]</code>, ganha <code>[2, 0, 0]</code>; entre <code>[1, 0, 3]</code> e <code>[1, 0, 12]</code>, ganha <code>[1, 0, 12]</code>; e duas versões iguais devolvem a mesma.</p>
+</li>
+<li>
+<p><strong>O relatório em texto.</strong> O coordenador quer o relatório num arquivo, para mandar no canal da turma. No <code>ex10.py</code>, copie o <code>PRAZOS</code> e escreva <code>texto_relatorio(fila, versao)</code>, que monta o texto linha por linha, cada uma terminando em <code>\n</code>: o título com a versão, o total da fila, uma linha por prioridade e o chamado mais antigo (o primeiro da fila), ou <code>Fila vazia.</code>. Escreva também <code>gravar_relatorio(fila, versao, caminho="relatorio.txt")</code>, que grava esse texto com <code>encoding="utf-8"</code>. Copie este teste pronto para o <code>test_ex10.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">ex10</span><span class="w"> </span><span class="kn">import</span> <span class="n">gravar_relatorio</span><span class="p">,</span> <span class="n">texto_relatorio</span>
+
+<span class="n">FILA</span> <span class="o">=</span> <span class="n">deque</span><span class="p">([</span>
+    <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Rede caiu"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"alta"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Senha do portal"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"média"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Projetor sem cor"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"alta"</span><span class="p">},</span>
+<span class="p">])</span>
+
+<span class="n">ESPERADO</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"Triagem de chamados 1.0.0</span><span class="se">\n</span><span class="s2">"</span>
+    <span class="s2">"Chamados na fila: 3</span><span class="se">\n</span><span class="s2">"</span>
+    <span class="s2">"alta: 2</span><span class="se">\n</span><span class="s2">"</span>
+    <span class="s2">"média: 1</span><span class="se">\n</span><span class="s2">"</span>
+    <span class="s2">"baixa: 0</span><span class="se">\n</span><span class="s2">"</span>
+    <span class="s2">"Mais antigo: nº 1 (Rede caiu)</span><span class="se">\n</span><span class="s2">"</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_relatorio_da_fila</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">texto_relatorio</span><span class="p">(</span><span class="n">FILA</span><span class="p">,</span> <span class="s2">"1.0.0"</span><span class="p">)</span> <span class="o">==</span> <span class="n">ESPERADO</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_relatorio_da_fila_vazia</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">texto_relatorio</span><span class="p">(</span><span class="n">deque</span><span class="p">(),</span> <span class="s2">"1.0.0"</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span>
+        <span class="s2">"Triagem de chamados 1.0.0</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"Chamados na fila: 0</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"alta: 0</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"média: 0</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"baixa: 0</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"Fila vazia.</span><span class="se">\n</span><span class="s2">"</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_gravar_relatorio</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">):</span>
+    <span class="n">caminho</span> <span class="o">=</span> <span class="n">tmp_path</span> <span class="o">/</span> <span class="s2">"relatorio.txt"</span>
+    <span class="n">gravar_relatorio</span><span class="p">(</span><span class="n">FILA</span><span class="p">,</span> <span class="s2">"1.0.0"</span><span class="p">,</span> <span class="n">caminho</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">caminho</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="o">==</span> <span class="n">ESPERADO</span>
+</pre></div>
+<p><em>Confira:</em> <code>3 passed</code>. Quando um teste de texto falha, o pytest mostra a diferença; leia com calma, porque um espaço a mais ou um <code>\n</code> a menos já reprova. Escreva no caderno: o <code>relatorio.txt</code> gerado com os chamados do laboratório deve ir para o <code>.gitignore</code>? Use a Boa prática do Passo 2 na resposta.</p>
+</li>
+<li>
+<p><strong>Quantas linhas tem a Triagem?</strong> Na apresentação, um número diz muito: quantas linhas de código você escreveu. No <code>ex11.py</code>, escreva <code>contar_linhas(caminho)</code>, que abre o arquivo com <code>encoding="utf-8"</code>, percorre as linhas com <code>for</code> e conta as que <strong>não</strong> estão em branco (depois do <code>.strip()</code>, não ficam vazias), e <code>linhas_do_projeto(arquivos)</code>, que soma as linhas de todos os arquivos de uma lista. Escreva os testes com <code>tmp_path</code>. <em>Confira:</em> um arquivo com <code>"x = 1\n\ny = 2\n    \nprint(x + y)\n"</code> dá 3; um arquivo vazio dá 0; dois arquivos com 2 e 1 linhas dão 3; a lista vazia dá 0. Depois, com uma lista dos seis módulos do projeto (<code>"../chamados.py"</code>, <code>"../regras.py"</code>, <code>"../arquivo.py"</code>, <code>"../busca.py"</code>, <code>"../atendimento.py"</code> e <code>"../relatorio.py"</code>), mostre as linhas de cada um e o total, e anote o total para a apresentação.</p>
+</li>
+<li>
+<p><strong>Troca de cadeiras: validar o chamado antes de exportar.</strong> Em dupla, com esta especificação: <code>validar_chamado(chamado)</code> recebe um dicionário e devolve a lista dos problemas, na ordem: primeiro um <code>"falta X"</code> para cada campo de <code>CAMPOS = ["numero", "descricao", "sala", "prioridade", "prazo"]</code> que não está no chamado, na ordem de <code>CAMPOS</code>; depois, se a prioridade existe e não está em <code>PRAZOS</code>, <code>"prioridade desconhecida"</code>; se a prioridade é conhecida e o prazo existe mas é diferente de <code>PRAZOS[prioridade]</code>, <code>"prazo não bate com a prioridade"</code>; por fim, se a descrição existe e fica vazia depois do <code>.strip()</code>, <code>"descrição vazia"</code>. Um chamado sem problema devolve <code>[]</code>. Um escreve o <code>ex12.py</code>; o outro, <strong>sem ver o código</strong>, escreve o <code>test_ex12.py</code> com pelo menos 5 testes, só a partir da especificação. Troquem de cadeira e rodem o <code>pytest</code> no código do colega. <em>Confira:</em> <code>{"numero": 7, "descricao": "Mouse sem fio", "sala": "204", "prioridade": "baixa", "prazo": 120}</code> dá <code>[]</code>; sem <code>sala</code>, dá <code>["falta sala"]</code>; só com <code>descricao</code> e <code>sala</code>, dá <code>["falta numero", "falta prioridade", "falta prazo"]</code>; com prioridade <code>"urgente"</code>, dá <code>["prioridade desconhecida"]</code>; com prazo 24 numa baixa, dá <code>["prazo não bate com a prioridade"]</code>; com descrição <code>"   "</code>, dá <code>["descrição vazia"]</code>; e uma alta com prazo 24 e descrição <code>""</code> dá <code>["prazo não bate com a prioridade", "descrição vazia"]</code>. Se um teste falhar, quem achou diz qual caso falhou, e quem escreveu o código conserta. Depois, juntos: em que lugar do menu o <code>validar_chamado</code> evitaria o <code>KeyError: 'urgente'</code> do Erro comum?</p>
+</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>A configuração do Ruff no projeto.</strong> O Ruff lê as regras de um arquivo <code>pyproject.toml</code> na pasta do projeto. Crie um com a seção <code>[tool.ruff.lint]</code> e a linha <code>extend-select = ["E712"]</code> e rode o <code>ruff check</code> no <code>ex02.py</code> original do exercício 2: aparece um aviso novo para o <code>== False</code>. O que ele sugere no lugar? Assim todo mundo do time roda as mesmas regras, em qualquer máquina. Leitura: documentação do Ruff, <em>Configuring Ruff</em> (docs.astral.sh/ruff/configuration, em inglês), e a página da regra E712 na lista <em>Rules</em>.</li>
+<li><strong>Uma licença para o seu código.</strong> Um repositório público sem licença não deixa ninguém reaproveitar o código, mesmo podendo ler. No GitHub, acrescente uma licença ao repositório da Triagem pelo botão <em>Add file</em>, escolha uma no seletor e escreva no README, numa linha, o que ela permite. Leitura: documentação do GitHub em português, <em>Adicionar uma licença a um repositório</em> e <em>Licenciar um repositório</em> (<a href="https://docs.github.com/pt" rel="noopener">docs.github.com/pt</a>), e o site <em>Choose a License</em> (<a href="https://choosealicense.com" rel="noopener">choosealicense.com</a>, em inglês), feito pelo GitHub para ajudar a escolher.</li>
+<li><strong>Quanto do código os testes rodam?</strong> O plugin <code>pytest-cov</code> mede a <strong>cobertura</strong>: a porcentagem das linhas de cada módulo que os testes executam. Instale com <code>pip install pytest-cov</code>, rode <code>pytest --cov=. --cov-report=term-missing</code> na <code>triagem</code> e veja quais linhas nenhum teste roda. Qual módulo tem a menor cobertura? Por que o <code>chamados.py</code> fica baixo? Leitura: documentação do pytest-cov, <em>Overview</em> e <em>Reporting</em> (<a href="https://pytest-cov.readthedocs.io" rel="noopener">pytest-cov.readthedocs.io</a>, em inglês).</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O programa abre mostrando “Triagem de chamados 1.0.0” e todas as opções do menu funcionam</li>
+<li>O <code>ruff check .</code> não mostra avisos</li>
+<li>O <code>pytest</code> roda 25 testes ou mais, e todos passam</li>
+<li>O <code>.gitignore</code> está no repositório, e o <code>chamados.csv</code> não está</li>
+<li>O README tem as seções o que faz, como instalar, como usar, como testar e limitações</li>
+<li>A tag <code>v1.0.0</code> e a release aparecem no GitHub</li>
+<li>A apresentação foi ensaiada com cronômetro e cabe em 5 minutos</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que é escopo? Por que anotar o que ficou fora dele?</li>
+<li>Para que serve o <code>.gitignore</code>? Por que o <code>chamados.csv</code> está nele?</li>
+<li>Uma correção de erro na versão 1.0.0 gera qual versão? E uma função nova?</li>
+<li>Por que rodar o <code>pytest</code> depois do <code>ruff check --fix</code>?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva <code>chamados_da_sala(fila, sala)</code> no <code>relatorio.py</code>, que devolve quantos chamados uma sala tem, e teste com pytest.</li>
+<li>Peça a um colega para seguir o seu README, do <code>git clone</code> ao <code>pytest</code>, sem a sua ajuda. Anote onde ele travou e corrija o README.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Pesquise o que é integração contínua e o GitHub Actions. Crie um arquivo <code>.github/workflows/testes.yml</code> que roda o <code>pytest</code> a cada push e veja o resultado na aba <strong>Actions</strong> do repositório.</li>
+<li>Pesquise o que é um arquivo <code>CHANGELOG.md</code> e escreva o do seu projeto, do primeiro commit até a versão 1.0.0, usando o histórico do <code>git log</code>.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Revisão de código no papel.</strong> Um colega mandou esta função para você revisar:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">l</span><span class="p">):</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">l</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">x</span><span class="p">[</span><span class="s2">"prioridade"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"alta"</span><span class="p">:</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">t</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+</pre></div>
+<p>(a) Aponte três problemas que dificultam usar, entender ou testar essa função. (b) Reescreva a função com um nome que diz o que ela faz, nomes claros, docstring e <code>return</code>. (c) Escreva dois <code>assert</code> que testam a sua versão, um deles com a fila vazia.</p>
+<p><strong>Tarefa 2 — README e release da fila de impressão (no celular ou no computador).</strong> Pelo navegador, no GitHub, crie um repositório para a fila de impressão do capítulo <a href="lp13.html">LP13</a> e envie o <code>impressao.py</code> e o <code>test_impressao.py</code> com <strong>Add file</strong>. Crie o <code>README.md</code> com as quatro perguntas (o que é, como instalar, como usar, como testar) e uma limitação conhecida. Depois crie a release <code>v1.0.0</code>. Envie o link do repositório.</p>
+<p><strong>Na correção, esteja pronto para:</strong> ler em voz alta a seção “Como testar” do seu README e rodar o que ela diz, sem consultar mais nada.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revisão</td>
+<td>Os três problemas são reais e estão explicados</td>
+</tr>
+<tr>
+<td>Reescrita</td>
+<td>Nome claro, docstring e <code>return</code>, e os dois <code>assert</code> passam</td>
+</tr>
+<tr>
+<td>README</td>
+<td>Responde às quatro perguntas e cita uma limitação</td>
+</tr>
+<tr>
+<td>Release</td>
+<td>A tag <code>v1.0.0</code> aparece no repositório</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-lp14-1"><strong>Questão SAEP LP14.1 — Muito fácil.</strong> Uma equipe vai publicar no GitHub, num repositório público, o programa de chamados do laboratório. A pasta do projeto tem os arquivos abaixo. Qual deles <strong>não</strong> deve ser enviado ao repositório?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> <code>README.md</code>, que explica como instalar e usar o programa.</li>
+<li><strong>B)</strong> <code>requirements.txt</code>, com a lista de bibliotecas do projeto.</li>
+<li><strong>C)</strong> <code>test_regras.py</code>, com os testes automatizados das regras.</li>
+<li><strong>D)</strong> <code>chamados.csv</code>, com os chamados reais abertos pelos professores e funcionários.</li>
+</ul>
+<p class="questao" id="questao-saep-lp14-2"><strong>Questão SAEP LP14.2 — Média.</strong> Um técnico baixou do GitHub o projeto de um colega, abriu o terminal e rodou <code>pytest</code>. Apareceu a mensagem <code>pytest: command not found</code>. O README do projeto só tem o título e uma frase dizendo o que o programa faz. O que deveria estar no README para evitar esse problema?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> A lista de todas as funções do programa, com as docstrings de cada uma.</li>
+<li><strong>B)</strong> Uma seção de instalação, com os comandos para criar e ativar o ambiente virtual e instalar as bibliotecas com <code>pip install -r requirements.txt</code>.</li>
+<li><strong>C)</strong> O histórico de commits, para o técnico saber quando o pytest foi usado pela última vez.</li>
+<li><strong>D)</strong> O nome do autor, para o técnico pedir a ele o computador onde os testes funcionam.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Documentação do Ruff</strong>, docs.astral.sh/ruff, <em>Tutorial</em> e a lista de regras (<em>Rules</em>), onde cada código, como I001, tem explicação e exemplo.</li>
+<li><strong>Versionamento Semântico</strong>, <a href="https://semver.org" rel="noopener">semver.org</a> (há versão em português).</li>
+<li><strong>Documentação do GitHub</strong>, <a href="https://docs.github.com" rel="noopener">docs.github.com</a>, <em>About READMEs</em> e <em>About releases</em>.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> a Triagem de chamados 1.0 roda no terminal e guarda tudo num arquivo. Na Parte II, o help desk ganha um corpo físico: você vai entender a eletricidade dos equipamentos que o técnico atende, montar circuitos com LEDs, botões e sensores e programar o ESP32 no simulador. O Python que você aprendeu aqui continua sendo a sua ferramenta.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Entrega profissional</span></div>
+<p>Na entrega, a prova cobra o que vai e o que não vai para um repositório público, e o que o README precisa ter para outra pessoa rodar o projeto. Uma questão típica mostra a pasta do projeto com um arquivo que não pode subir, ou o colega que recebe <code>pytest: command not found</code>. Treine na Preparação para o SAEP, no fim do livro, onde há questões que cruzam este capítulo com a documentação da Estação 1.0 e o projeto final de banco.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="lp13.html"><span>Anterior</span><b>LP13</b> Pilha, fila e recursividade</a><a class="prox" href="parte2.html"><span>Próximo</span><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Definir o que é a versão 1.0</a></li><li class="n3"><a href="#passo-2">2. Organizar o repositório</a></li><li class="n3"><a href="#passo-3">3. Revisão automática com o Ruff</a></li><li class="n3"><a href="#passo-4">4. O relatório e os testes que faltavam</a></li><li class="n3"><a href="#passo-5">5. O README</a></li><li class="n3"><a href="#passo-6">6. Marcar a versão 1.0.0</a></li><li class="n3"><a href="#passo-7">7. Apresentar a entrega</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html" aria-current="page"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

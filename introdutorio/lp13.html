@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP13 Pilha, fila e recursividade | Introdutório</title>
+<meta name="description" content="LP13, Pilha, fila e recursividade. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">LP13</p>
+<h1>Pilha, fila e recursividade</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Semanas</dt><dd>21 a 23</dd></div><div><dt>Habilidades</dt><dd>H61</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Pilha no papel</a></li><li class="n3"><a href="#passo-2">2. Fila de verdade com deque</a></li><li class="n3"><a href="#passo-3">3. O módulo de atendimento</a></li><li class="n3"><a href="#passo-4">4. Desfazer no menu</a></li><li class="n3"><a href="#passo-5">5. Recursão: a função que chama a si mesma</a></li><li class="n3"><a href="#passo-6">6. Medir o tamanho de uma pasta</a></li><li class="n3"><a href="#passo-7">7. Testar com pytest</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capLP13">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O help desk com <strong>desfazer</strong>: se o técnico atender o chamado errado, a opção 6 devolve o chamado para o começo da fila. A fila agora é uma <strong>fila de verdade</strong>, que só deixa atender por ordem de chegada. E uma ferramenta nova para o help desk: um programa que calcula quanto espaço uma pasta ocupa no disco, contando todas as subpastas.</p></div><div class="arquivos"><p><a class="botao" href="codigo/lp13.zip" download>Baixar os arquivos do LP13</a></p><details><summary>Ver a lista (10 arquivos)</summary><ul><li><a href="codigo/lp13/arquivo.py">arquivo.py</a></li><li><a href="codigo/lp13/atendimento.py">atendimento.py</a></li><li><a href="codigo/lp13/busca.py">busca.py</a></li><li><a href="codigo/lp13/chamados.py">chamados.py</a></li><li><a href="codigo/lp13/pastas.py">pastas.py</a></li><li><a href="codigo/lp13/regras.py">regras.py</a></li><li><a href="codigo/lp13/test_atendimento.py">test_atendimento.py</a></li><li><a href="codigo/lp13/test_busca.py">test_busca.py</a></li><li><a href="codigo/lp13/test_pastas.py">test_pastas.py</a></li><li><a href="codigo/lp13/test_regras.py">test_regras.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Você usa pilhas e filas o tempo todo sem perceber. O Ctrl+Z do editor desfaz a última coisa que você fez, depois a penúltima: é uma <strong>pilha</strong>. A impressora do laboratório imprime na ordem em que os arquivos chegaram: é uma <strong>fila</strong>. Até agora a sua fila de chamados era uma lista comum, e qualquer linha de código podia tirar um chamado do meio. Neste capítulo você organiza os dados do jeito que o problema pede, e conhece a recursão, que é o jeito natural de percorrer pastas dentro de pastas.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Pilha no papel</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">pilha</span></div>
+<p>Pilha é uma estrutura em que o último item que entra é o primeiro que sai. Em inglês, <em>LIFO</em>: <em>last in, first out</em>. Pense numa pilha de pratos: você coloca em cima e tira de cima. As duas operações têm nome: <strong>empilhar</strong> (<em>push</em>) e <strong>desempilhar</strong> (<em>pop</em>). No Python, uma lista já funciona como pilha: <code>append</code> empilha no fim, e <code>pop()</code> sem número desempilha do fim.</p>
+</div>
+<p>No terminal interativo do Python, faça e anote o que aparece a cada <code>pop()</code>:</p>
+<div class="code repl"><div class="cbar"><span>Python interativo</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="pp">&gt;&gt;&gt;</span><span class="pin"> historico = []</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> historico.append("nº 1")</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> historico.append("nº 2")</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> historico.append("nº 3")</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> historico.pop()</span>
+'nº 3'
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> historico</span>
+['nº 1', 'nº 2']
+</pre></div>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Fila de verdade com deque</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">fila</span></div>
+<p>Fila é uma estrutura em que o primeiro item que entra é o primeiro que sai. Em inglês, <em>FIFO</em>: <em>first in, first out</em>. Entra pelo fim e sai pelo começo, como a fila do refeitório. No capítulo <a href="lp9.html">LP9</a> você fez isso com <code>fila.pop(0)</code>. Funciona, mas a lista não foi feita para isso: a cada <code>pop(0)</code>, o Python empurra todos os outros itens uma casa para a frente.</p>
+</div>
+<p>O Python tem uma estrutura feita para filas, o <code>deque</code> (lê-se “deck”), do módulo <code>collections</code>, que já vem com o Python:</p>
+<div class="code repl"><div class="cbar"><span>Python interativo</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="pp">&gt;&gt;&gt;</span><span class="pin"> from collections import deque</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> fila = deque()</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> fila.append("nº 4")</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> fila.append("nº 5")</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> fila.popleft()</span>
+'nº 4'
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> fila.appendleft("nº 4")</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> fila</span>
+deque(['nº 4', 'nº 5'])
+</pre></div>
+<p><code>popleft()</code> tira do começo, e <code>appendleft()</code> coloca no começo. O resto funciona como numa lista: <code>len(fila)</code>, <code>for chamado in fila:</code> e <code>fila[0]</code>.</p>
+<figure id="figura-lp13-1"><a aria-label="Ampliar a figura LP13.1" class="ampliar" href="figuras/fig131.webp"><img alt="À esquerda, a pilha: três chamados empilhados, nº 3 Mouse quebrado no topo, depois nº 2 Sem internet e nº 1 Impressora; historico.append(c) entra e historico.pop() sai pelo topo. LIFO: o último que entra é o primeiro que sai. No help desk, é o histórico de atendimentos. À direita, a fila: chamados nº 4 Projetor, nº 5 Senha e nº 6 Teclado em linha; sai pelo começo com fila.popleft() e entra pelo fim com fila.append(c). FIFO: o primeiro que entra é o primeiro que sai. Embaixo, uma comparação: tirar 100.000 itens do começo leva 0,74 segundo com lista.pop(0) e 0,002 segundo com deque.popleft().. Na pilha, entra e sai pelo mesmo lado. Na fila, entra por um lado e sai pelo outro. Com muitos itens, o deque tira do começo centenas de vezes mais rápido que a lista." height="675" loading="lazy" src="figuras/fig131.webp" width="1800"/></a><figcaption><b>Figura LP13.1</b> Na pilha, entra e sai pelo mesmo lado. Na fila, entra por um lado e sai pelo outro. Com muitos itens, o deque tira do começo centenas de vezes mais rápido que a lista.</figcaption></figure>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O módulo de atendimento</h3><p> Crie <code>atendimento.py</code>. Ele usa as duas estruturas juntas: a fila de chamados (<code>deque</code>) e o histórico de atendidos (lista usada como pilha).</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="sd">"""Atendimento dos chamados: fila (ordem de chegada) e pilha (desfazer)."""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">atender</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">historico</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Tira o primeiro chamado da fila e guarda no histórico.</span>
+
+<span class="sd">    fila: deque com os chamados, na ordem de chegada (FIFO).</span>
+<span class="sd">    historico: lista usada como pilha (LIFO) dos chamados atendidos.</span>
+<span class="sd">    Devolve o chamado atendido, ou None se a fila estiver vazia.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">chamado</span> <span class="o">=</span> <span class="n">fila</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+    <span class="n">historico</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">chamado</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">chamado</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">desfazer</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">historico</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve o último chamado atendido para o começo da fila.</span>
+
+<span class="sd">    Devolve o chamado que voltou, ou None se não há nada para desfazer.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">historico</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">chamado</span> <span class="o">=</span> <span class="n">historico</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+    <span class="n">fila</span><span class="o">.</span><span class="n">appendleft</span><span class="p">(</span><span class="n">chamado</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">chamado</span>
+</pre></div>
+<p>Para desfazer, o chamado sai do <strong>topo</strong> da pilha, que é o último atendido, e volta para o <strong>começo</strong> da fila, porque ele já era o próximo. Se o técnico desfizer duas vezes, os dois chamados voltam na ordem certa. Faça o teste de mesa com três chamados antes de seguir.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Desfazer no menu</h3><p> No <code>chamados.py</code>, importe o <code>deque</code> e as funções novas, transforme a lista carregada em fila e crie o histórico:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">atendimento</span><span class="w"> </span><span class="kn">import</span> <span class="n">atender</span><span class="p">,</span> <span class="n">desfazer</span>
+
+<span class="c1"># no começo do main:</span>
+    <span class="n">fila</span> <span class="o">=</span> <span class="n">deque</span><span class="p">(</span><span class="n">carregar_fila</span><span class="p">())</span>
+    <span class="n">historico</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="c1"># a opção 3 passa a ser:</span>
+        <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s2">"3"</span><span class="p">:</span>
+            <span class="n">chamado</span> <span class="o">=</span> <span class="n">atender</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">historico</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">chamado</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"Não há chamados para atender."</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">salvar_fila</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Atendendo: </span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="s1">'descricao'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># e a opção nova, antes do "0":</span>
+        <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s2">"6"</span><span class="p">:</span>
+            <span class="n">chamado</span> <span class="o">=</span> <span class="n">desfazer</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">historico</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">chamado</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"Nada para desfazer."</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">salvar_fila</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Voltou para o começo da fila: </span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="s1">'descricao'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p>Acrescente “6 - Desfazer o último atendimento” ao menu. As funções de busca, de ordenação e o <code>salvar_fila</code> continuam funcionando sem mudança, porque o <code>deque</code> também pode ser percorrido com <code>for</code>. Rode, abra dois chamados, atenda os dois e desfaça duas vezes: a fila deve voltar como estava.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o histórico mora na memória</span></div>
+<p>O histórico é uma lista comum: quando o programa fecha, ele some, e o desfazer só vale para os atendimentos daquela sessão. Para guardar tudo o que foi feito, quem atendeu e quando, o caminho certo é um banco de dados, que você começa a usar na Parte III.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Recursão: a função que chama a si mesma</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">recursão</span></div>
+<p>Uma função recursiva resolve um problema chamando a si mesma para uma parte menor do mesmo problema. Ela precisa de duas partes: o <strong>caso base</strong>, em que a resposta é direta e a função para de se chamar, e o <strong>caso recursivo</strong>, em que ela se chama com um problema menor. Sem caso base, ela nunca para.</p>
+</div>
+<p>Crie <code>contar.py</code> e rode:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">contar</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">contar</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+
+
+<span class="n">contar</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+<p>Os números passam de 3 para 0, para -1, e seguem até o Python desistir:</p>
+<div class="code plain"><pre tabindex="0">  File "contar.py", line 3, in contar
+    contar(n - 1)
+  [Previous line repeated 996 more times]
+RecursionError: maximum recursion depth exceeded
+</pre></div>
+<p>Cada chamada fica esperando a próxima terminar, e o Python guarda essas chamadas numa <strong>pilha de chamadas</strong> (<em>call stack</em>). É a mesma pilha do Passo 1: a última chamada que entrou é a primeira que termina. Por segurança, o Python limita essa pilha a cerca de mil chamadas. Agora acrescente o caso base e rode de novo:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">contar</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Fim!"</span><span class="p">)</span>
+        <span class="k">return</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">contar</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Medir o tamanho de uma pasta</h3><p> Um usuário reclama que o disco está cheio, e o técnico quer saber qual pasta está ocupando espaço. Uma pasta pode ter arquivos e outras pastas, que têm outras pastas, sem saber quantos níveis. É o problema perfeito para a recursão. Crie <code>pastas.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="sd">"""Ferramentas de disco para o help desk."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">tamanho_pasta</span><span class="p">(</span><span class="n">caminho</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve o tamanho total, em bytes, de uma pasta e das subpastas.</span>
+
+<span class="sd">    Recursiva: para cada subpasta, chama a si mesma.</span>
+<span class="sd">    Caso base: um arquivo, que devolve o próprio tamanho.</span>
+<span class="sd">    """</span>
+    <span class="n">caminho</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">caminho</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">caminho</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="k">return</span> <span class="n">caminho</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">caminho</span><span class="o">.</span><span class="n">iterdir</span><span class="p">():</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">tamanho_pasta</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">total</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">formatar_bytes</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve um texto como "1.5 MB" a partir de um número de bytes."""</span>
+    <span class="k">for</span> <span class="n">unidade</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"KB"</span><span class="p">,</span> <span class="s2">"MB"</span><span class="p">,</span> <span class="s2">"GB"</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">1024</span><span class="p">:</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">unidade</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">n</span> <span class="o">/</span> <span class="mi">1024</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> TB"</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">pasta</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Pasta: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">formatar_bytes</span><span class="p">(</span><span class="n">tamanho_pasta</span><span class="p">(</span><span class="n">pasta</span><span class="p">)))</span>
+</pre></div>
+<p>O <code>Path</code> você conheceu no capítulo <a href="lp10.html">LP10</a>. Aqui ele ganha três métodos novos: <code>is_file()</code> diz se o caminho é um arquivo, <code>stat().st_size</code> devolve o tamanho do arquivo em bytes, e <code>iterdir()</code> percorre o que tem dentro da pasta. Rode <code>python pastas.py</code> e meça a pasta do seu projeto.</p>
+<figure id="figura-lp13-2"><a aria-label="Ampliar a figura LP13.2" class="ampliar" href="figuras/fig132.webp"><img alt='À esquerda, a pasta Documentos, com o arquivo a.txt de 5 bytes e a subpasta fotos, que tem b.txt de 3 bytes e c.txt de 2 bytes. Caso base: é um arquivo? Devolve o tamanho e não chama mais ninguém. Caso recursivo: é uma pasta? Soma o tamanho_pasta de cada item dentro dela. À direita, as chamadas encaixadas: tamanho_pasta("Documentos") chama tamanho_pasta("a.txt"), que devolve 5 bytes, e tamanho_pasta("fotos"), que chama b.txt e c.txt, devolvidos 3 e 2 bytes, e devolve 3 + 2 = 5. Documentos devolve 5 + 5 = 10.. Cada pasta pergunta o tamanho de cada item dentro dela. Os arquivos respondem direto (caso base), e as respostas sobem somando até a primeira chamada.' height="630" loading="lazy" src="figuras/fig132.webp" width="1800"/></a><figcaption><b>Figura LP13.2</b> Cada pasta pergunta o tamanho de cada item dentro dela. Os arquivos respondem direto (caso base), e as respostas sobem somando até a primeira chamada.</figcaption></figure>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Testar com pytest</h3><p> Crie <code>test_atendimento.py</code>:</p>
+<div class="code py long"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">atendimento</span><span class="w"> </span><span class="kn">import</span> <span class="n">atender</span><span class="p">,</span> <span class="n">desfazer</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">nova_fila</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">deque</span><span class="p">([{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span> <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span> <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_atende_por_ordem_de_chegada</span><span class="p">():</span>
+    <span class="n">fila</span> <span class="o">=</span> <span class="n">nova_fila</span><span class="p">()</span>
+    <span class="n">historico</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">assert</span> <span class="n">atender</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">historico</span><span class="p">)[</span><span class="s2">"numero"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span>
+    <span class="k">assert</span> <span class="n">atender</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">historico</span><span class="p">)[</span><span class="s2">"numero"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_atender_fila_vazia</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">atender</span><span class="p">(</span><span class="n">deque</span><span class="p">(),</span> <span class="p">[])</span> <span class="ow">is</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_desfazer_volta_para_o_comeco</span><span class="p">():</span>
+    <span class="n">fila</span> <span class="o">=</span> <span class="n">nova_fila</span><span class="p">()</span>
+    <span class="n">historico</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">atender</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">historico</span><span class="p">)</span>
+    <span class="n">atender</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">historico</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">desfazer</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">historico</span><span class="p">)[</span><span class="s2">"numero"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span>
+    <span class="k">assert</span> <span class="p">[</span><span class="n">c</span><span class="p">[</span><span class="s2">"numero"</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">fila</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_desfazer_duas_vezes_volta_na_ordem_certa</span><span class="p">():</span>
+    <span class="n">fila</span> <span class="o">=</span> <span class="n">nova_fila</span><span class="p">()</span>
+    <span class="n">historico</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">atender</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">historico</span><span class="p">)</span>
+    <span class="n">atender</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">historico</span><span class="p">)</span>
+    <span class="n">desfazer</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">historico</span><span class="p">)</span>
+    <span class="n">desfazer</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">historico</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="p">[</span><span class="n">c</span><span class="p">[</span><span class="s2">"numero"</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">fila</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_desfazer_sem_historico</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">desfazer</span><span class="p">(</span><span class="n">nova_fila</span><span class="p">(),</span> <span class="p">[])</span> <span class="ow">is</span> <span class="kc">None</span>
+</pre></div>
+<p>Para testar o <code>tamanho_pasta</code>, você precisa de uma pasta com arquivos de tamanho conhecido. O pytest cria uma pasta temporária para cada teste se a função de teste tiver um parâmetro chamado <code>tmp_path</code>. Depois do teste, ela é apagada. Crie <code>test_pastas.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">pastas</span><span class="w"> </span><span class="kn">import</span> <span class="n">formatar_bytes</span><span class="p">,</span> <span class="n">tamanho_pasta</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_tamanho_com_subpastas</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">):</span>
+    <span class="p">(</span><span class="n">tmp_path</span> <span class="o">/</span> <span class="s2">"a.txt"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"12345"</span><span class="p">)</span>
+    <span class="n">sub</span> <span class="o">=</span> <span class="n">tmp_path</span> <span class="o">/</span> <span class="s2">"fotos"</span>
+    <span class="n">sub</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+    <span class="p">(</span><span class="n">sub</span> <span class="o">/</span> <span class="s2">"b.txt"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"123"</span><span class="p">)</span>
+    <span class="p">(</span><span class="n">sub</span> <span class="o">/</span> <span class="s2">"c.txt"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"12"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">tamanho_pasta</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">)</span> <span class="o">==</span> <span class="mi">10</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_pasta_vazia</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">tamanho_pasta</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_formatar_bytes</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">formatar_bytes</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"500.0 B"</span>
+    <span class="k">assert</span> <span class="n">formatar_bytes</span><span class="p">(</span><span class="mi">2048</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"2.0 KB"</span>
+</pre></div>
+<p>Rode <code>pytest</code>:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">collected 20 items
+
+test_atendimento.py .....                                                [ 25%]
+test_busca.py ......                                                     [ 55%]
+test_pastas.py ...                                                       [ 70%]
+test_regras.py ......                                                    [100%]
+
+20 passed in 0.04s
+</pre></div>
+<p>Agora quebre de propósito: no <code>desfazer</code>, troque <code>fila.appendleft(chamado)</code> por <code>fila.append(chamado)</code>. Dois testes falham:</p>
+<div class="code plain"><pre tabindex="0">E       assert [3, 2] == [2, 3]
+E         At index 0 diff: 3 != 2
+
+FAILED test_atendimento.py::test_desfazer_volta_para_o_comeco - assert [3, 2]...
+FAILED test_atendimento.py::test_desfazer_duas_vezes_volta_na_ordem_certa - a...
+</pre></div>
+<p>O chamado desfeito foi para o fim da fila, atrás de quem chegou depois dele. Desfaça a mudança, rode <code>pytest</code> até tudo passar e faça commit com a mensagem “Adiciona desfazer, fila com deque e tamanho de pasta” e push.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">explique a estrutura escolhida</span></div>
+<p>Numa revisão de código, “usei <code>deque</code>” não convence ninguém. Diga o porquê com o problema: “a fila de chamados precisa tirar do começo; com lista, cada atendimento move todos os outros itens; com <code>deque</code>, não”. Quem lê entende a decisão e não troca de volta por engano.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RecursionError: maximum recursion depth exceeded</code></td>
+<td>A função recursiva não tem caso base, ou o caso base nunca é alcançado</td>
+<td>Confira se cada chamada chega mais perto do caso base, como <code>n - 1</code> até <code>0</code></td>
+</tr>
+<tr>
+<td><code>AttributeError: 'list' object has no attribute 'popleft'</code></td>
+<td>A fila ainda é uma lista</td>
+<td>Use <code>fila = deque(carregar_fila())</code></td>
+</tr>
+<tr>
+<td><code>NameError: name 'deque' is not defined</code></td>
+<td>Faltou importar</td>
+<td><code>from collections import deque</code> no topo</td>
+</tr>
+<tr>
+<td>O desfazer devolve o chamado errado</td>
+<td>Usou <code>historico.pop(0)</code>, que tira o mais antigo</td>
+<td>Use <code>historico.pop()</code>, sem número: tira o do topo</td>
+</tr>
+<tr>
+<td>O desfazer funcionou, mas o chamado foi para o fim da fila</td>
+<td>Usou <code>append</code> em vez de <code>appendleft</code></td>
+<td><code>fila.appendleft(chamado)</code></td>
+</tr>
+<tr>
+<td><code>PermissionError</code> ao medir uma pasta do sistema</td>
+<td>O usuário não tem permissão para ler uma subpasta</td>
+<td>Meça pastas suas; no Desafio você trata o erro</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “escreva uma função recursiva em Python que calcula o tamanho de uma pasta”. Compare com o seu <code>tamanho_pasta</code>. Muitas vezes ela responde com <code>os.walk</code>, que não é recursão escrita por você, ou mistura <code>os.path</code> com <code>pathlib</code>. Pergunte a ela qual é o caso base da função que ela escreveu. Se a resposta não apontar uma linha do código, desconfie. Depois peça um teste com <code>tmp_path</code> e confira se o teste cria arquivos de tamanho conhecido, como o seu.</p>
+<h2 id="no-celular">No celular</h2>
+<p>No Pydroid 3, repita o Passo 1 e o Passo 2 no terminal interativo. Depois rode o <code>contar</code> sem caso base e veja o <code>RecursionError</code> no celular também. No Flux Code, desenhe o fluxograma do <code>desfazer</code>: uma decisão (“o histórico está vazio?”), e nos dois caminhos o que acontece com a pilha e com a fila.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pilha</td>
+<td>Stack</td>
+</tr>
+<tr>
+<td>Fila</td>
+<td>Queue</td>
+</tr>
+<tr>
+<td>Empilhar / desempilhar</td>
+<td>Push / pop</td>
+</tr>
+<tr>
+<td>Último a entrar, primeiro a sair</td>
+<td>Last in, first out (LIFO)</td>
+</tr>
+<tr>
+<td>Primeiro a entrar, primeiro a sair</td>
+<td>First in, first out (FIFO)</td>
+</tr>
+<tr>
+<td>Recursão</td>
+<td>Recursion</td>
+</tr>
+<tr>
+<td>Caso base</td>
+<td>Base case</td>
+</tr>
+<tr>
+<td>Pilha de chamadas</td>
+<td>Call stack</td>
+</tr>
+<tr>
+<td>Desfazer</td>
+<td>Undo</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) Faça o desfazer guardar também <strong>o que</strong> foi feito: o histórico passa a ter dicionários como <code>{"acao": "atender", "chamado": chamado}</code>, e o desfazer só aceita desfazer um atendimento. (b) Proteja o <code>tamanho_pasta</code> contra pastas sem permissão: com <code>try</code>/<code>except PermissionError</code>, a pasta proibida conta como 0 bytes e o programa mostra um aviso, em vez de parar. Escreva um teste para (a).</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem, com o venv da <code>triagem</code> ativo e o pytest instalado (capítulo <a href="lp12.html">LP12</a>). Dentro de <code>triagem</code>, crie a pasta <code>lista_lp13</code> e trabalhe nela (<code>cd lista_lp13</code>): as funções de cada exercício ficam no <code>exNN.py</code>, com docstring, e os testes no <code>test_exNN.py</code>, na mesma pasta. Para conferir, rode <code>pytest</code> dentro da <code>lista_lp13</code>. Antes do primeiro exercício, um cuidado: a <code>lista_lp12</code> e a <code>lista_lp13</code> têm arquivos com o mesmo nome, como <code>test_ex02.py</code>, e o <code>pytest</code> rodado na pasta <code>triagem</code> tentaria juntar os dois e pararia com <code>import file mismatch</code>. Para ele procurar só os testes do projeto quando você roda na <code>triagem</code>, crie nela o arquivo <code>pytest.ini</code> com duas linhas, <code>[pytest]</code> e <code>norecursedirs = lista_* .venv</code>, e faça commit. <em>Confira:</em> na <code>triagem</code>, o <code>pytest</code> roda só os testes do projeto (os 20 do Passo 7, depois que você chegar lá); dentro de cada lista, só os daquela lista. Quando o exercício traz um teste pronto, copie sem mudar nada; quando traz só os casos, escreva você os testes, com nomes que dizem o que deveria acontecer. Quando o exercício pede previsão ou teste de mesa, faça no caderno <strong>antes</strong> de rodar. No fim da aula, rode o <code>pytest</code> do projeto e o da lista, faça commit e push e a rotina de saída do capítulo <a href="lp3.html">LP3</a>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li>
+<p><strong>O <code>deque</code> nas duas pontas.</strong> No modo interativo, faça <code>from collections import deque</code> e crie <code>d = deque(["nº 1", "nº 2", "nº 3"])</code>. Escreva no caderno o resultado de cada linha e só depois digite: <code>d.popleft()</code>, <code>d[0]</code>, <code>d[-1]</code>, <code>len(d)</code>, <code>"nº 2" in d</code>, <code>d.appendleft("nº 9")</code>, <code>list(d)</code>, <code>d.append("nº 4")</code> e <code>d</code>. <em>Confira:</em> <code>'nº 1'</code>, <code>'nº 2'</code>, <code>'nº 3'</code>, <code>2</code>, <code>True</code>, nada, <code>['nº 9', 'nº 2', 'nº 3']</code>, nada e <code>deque(['nº 9', 'nº 2', 'nº 3', 'nº 4'])</code>. Agora tire de uma fila vazia e de uma pilha vazia: <code>deque().popleft()</code> e <code>[].pop()</code>. <em>Confira:</em> <code>IndexError: pop from an empty deque</code> e <code>IndexError: pop from empty list</code>. Escreva no caderno qual linha do <code>atender</code> e qual linha do <code>desfazer</code> do Passo 3 evitam esses dois erros.</p>
+</li>
+<li>
+<p><strong>Espiar sem tirar.</strong> Às vezes o técnico só quer ver quem é o próximo, sem atender ainda. No <code>ex02.py</code>, escreva <code>topo(pilha)</code>, que devolve o último item da pilha sem tirar, e <code>proximo(fila)</code>, que devolve o primeiro item da fila sem tirar; as duas devolvem <code>None</code> se a estrutura estiver vazia. Use o índice, como no Passo 2. Copie este teste pronto para o <code>test_ex02.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">ex02</span><span class="w"> </span><span class="kn">import</span> <span class="n">proximo</span><span class="p">,</span> <span class="n">topo</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_topo_e_o_ultimo_que_entrou</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">topo</span><span class="p">([</span><span class="s2">"nº 1"</span><span class="p">,</span> <span class="s2">"nº 2"</span><span class="p">,</span> <span class="s2">"nº 3"</span><span class="p">])</span> <span class="o">==</span> <span class="s2">"nº 3"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_topo_nao_tira_da_pilha</span><span class="p">():</span>
+    <span class="n">historico</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"nº 1"</span><span class="p">,</span> <span class="s2">"nº 2"</span><span class="p">]</span>
+    <span class="n">topo</span><span class="p">(</span><span class="n">historico</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">historico</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"nº 1"</span><span class="p">,</span> <span class="s2">"nº 2"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_proximo_e_o_primeiro_da_fila</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">proximo</span><span class="p">(</span><span class="n">deque</span><span class="p">([</span><span class="s2">"nº 4"</span><span class="p">,</span> <span class="s2">"nº 5"</span><span class="p">]))</span> <span class="o">==</span> <span class="s2">"nº 4"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_vazias_devolvem_none</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">topo</span><span class="p">([])</span> <span class="ow">is</span> <span class="kc">None</span>
+    <span class="k">assert</span> <span class="n">proximo</span><span class="p">(</span><span class="n">deque</span><span class="p">())</span> <span class="ow">is</span> <span class="kc">None</span>
+</pre></div>
+<p><em>Confira:</em> <code>4 passed</code>. Agora troque o <code>pilha[-1]</code> do <code>topo</code> por <code>pilha.pop()</code> e rode de novo. <em>Confira:</em> <code>1 failed, 3 passed</code>, e quem falha é o <code>test_topo_nao_tira_da_pilha</code>. Os outros três passam mesmo com a função errada: escreva no caderno por que esse teste é o que pega o defeito. Desfaça a mudança.</p>
+</li>
+<li>
+<p><strong>Entrando e saindo.</strong> Crie o <code>ex03.py</code> com o código abaixo. Antes de rodar, escreva no caderno, linha por linha, o que vai aparecer na tela:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">descer</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"entrando no </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"chegou ao fundo"</span><span class="p">)</span>
+        <span class="k">return</span>
+    <span class="n">descer</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"saindo do </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="n">descer</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+<p><em>Confira:</em> <code>entrando no 3</code>, <code>entrando no 2</code>, <code>entrando no 1</code>, <code>entrando no 0</code>, <code>chegou ao fundo</code>, <code>saindo do 1</code>, <code>saindo do 2</code> e <code>saindo do 3</code>, nessa ordem. O <code>saindo</code> aparece de trás para a frente porque cada chamada espera a de baixo terminar, como na pilha de chamadas do Passo 5: quem entrou por último sai primeiro. Responda no caderno: por que não aparece <code>saindo do 0</code>?</p>
+</li>
+<li>
+<p><strong>Medir uma pasta de tamanho conhecido.</strong> No modo interativo, <strong>dentro da <code>lista_lp13</code></strong>, crie uma pasta com arquivos de tamanho que você sabe de antemão: <code>from pathlib import Path</code>, depois <code>Path("medir").mkdir()</code>, <code>Path("medir/logs").mkdir()</code>, <code>Path("medir/a.txt").write_text("x" * 1000)</code> e <code>Path("medir/logs/b.txt").write_text("y" * 2000)</code>. Saia do modo interativo, volte para a pasta <code>triagem</code> (<code>cd ..</code>) e rode <code>python pastas.py</code> quatro vezes, respondendo <code>lista_lp13/medir</code>, <code>lista_lp13/medir/logs</code>, <code>lista_lp13/medir/a.txt</code> e <code>nao_existe</code>. <em>Confira:</em> <code>2.9 KB</code>, <code>2.0 KB</code>, <code>1000.0 B</code> e, no último, um erro cuja última linha começa com <code>FileNotFoundError</code>. Faça a conta no caderno: 3.000 bytes divididos por 1.024 dá quanto? Depois, no modo interativo, com <code>from pastas import formatar_bytes</code>, teste <code>0</code>, <code>1023</code>, <code>1024</code>, <code>1536</code>, <code>1048576</code> e <code>5 * 1024 ** 4</code>. <em>Confira:</em> <code>'0.0 B'</code>, <code>'1023.0 B'</code>, <code>'1.0 KB'</code>, <code>'1.5 KB'</code>, <code>'1.0 MB'</code> e <code>'5.0 TB'</code>.</p>
+</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li>
+<p><strong>Os últimos atendidos.</strong> O coordenador quer ver os últimos atendimentos, do mais recente para o mais antigo. No <code>ex05.py</code>, escreva <code>ultimos(historico, n)</code>, que devolve uma lista com os <code>n</code> últimos chamados do histórico, o mais recente primeiro. Faça desempilhando com <code>pop()</code> de uma <strong>cópia</strong> (<code>historico.copy()</code>, do capítulo <a href="lp12.html">LP12</a>), num <code>while</code> que para quando já pegou <code>n</code> ou quando a cópia acabou. Escreva os testes com <code>HISTORICO = [{"numero": 4}, {"numero": 7}, {"numero": 2}, {"numero": 9}]</code>. <em>Confira:</em> com <code>n</code> igual a 2, saem os chamados 9 e 2; com 10, saem 9, 2, 7 e 4; com 0, sai <code>[]</code>; com o histórico vazio, sai <code>[]</code>; e o <code>HISTORICO</code> continua <code>4, 7, 2, 9</code> depois da chamada. Se você escrever só <code>len(resultado) &lt; n</code> na condição do <code>while</code>, quais testes dão erro, e qual erro?</p>
+</li>
+<li>
+<p><strong>Duas filas: a alta passa na frente.</strong> No <code>ex06.py</code>, escreva <code>entrar(fila_alta, fila_normal, chamado)</code>, que põe o chamado no fim da <code>fila_alta</code> se a prioridade dele for <code>"alta"</code>, ou no fim da <code>fila_normal</code> se não for, e <code>proximo_a_atender(fila_alta, fila_normal)</code>, que tira e devolve o primeiro da fila alta e, só se ela estiver vazia, o primeiro da normal; com as duas vazias, devolve <code>None</code>. As duas filas são <code>deque</code>. Copie este teste pronto para o <code>test_ex06.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">ex06</span><span class="w"> </span><span class="kn">import</span> <span class="n">entrar</span><span class="p">,</span> <span class="n">proximo_a_atender</span>
+
+<span class="n">CHEGADA</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"baixa"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"alta"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"média"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"alta"</span><span class="p">},</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">atender_todos</span><span class="p">():</span>
+    <span class="n">alta</span> <span class="o">=</span> <span class="n">deque</span><span class="p">()</span>
+    <span class="n">normal</span> <span class="o">=</span> <span class="n">deque</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="n">CHEGADA</span><span class="p">:</span>
+        <span class="n">entrar</span><span class="p">(</span><span class="n">alta</span><span class="p">,</span> <span class="n">normal</span><span class="p">,</span> <span class="n">chamado</span><span class="p">)</span>
+    <span class="n">ordem</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">chamado</span> <span class="o">=</span> <span class="n">proximo_a_atender</span><span class="p">(</span><span class="n">alta</span><span class="p">,</span> <span class="n">normal</span><span class="p">)</span>
+    <span class="k">while</span> <span class="n">chamado</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">ordem</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">chamado</span><span class="p">[</span><span class="s2">"numero"</span><span class="p">])</span>
+        <span class="n">chamado</span> <span class="o">=</span> <span class="n">proximo_a_atender</span><span class="p">(</span><span class="n">alta</span><span class="p">,</span> <span class="n">normal</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ordem</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_alta_primeiro_e_cada_fila_por_chegada</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">atender_todos</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_separa_nas_duas_filas</span><span class="p">():</span>
+    <span class="n">alta</span> <span class="o">=</span> <span class="n">deque</span><span class="p">()</span>
+    <span class="n">normal</span> <span class="o">=</span> <span class="n">deque</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="n">CHEGADA</span><span class="p">:</span>
+        <span class="n">entrar</span><span class="p">(</span><span class="n">alta</span><span class="p">,</span> <span class="n">normal</span><span class="p">,</span> <span class="n">chamado</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">alta</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">normal</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_duas_filas_vazias</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">proximo_a_atender</span><span class="p">(</span><span class="n">deque</span><span class="p">(),</span> <span class="n">deque</span><span class="p">())</span> <span class="ow">is</span> <span class="kc">None</span>
+</pre></div>
+<p><em>Confira:</em> <code>3 passed</code>. Agora, no <code>proximo_a_atender</code>, inverta a ordem dos dois <code>if</code>, olhando a fila normal primeiro. <em>Confira:</em> <code>1 failed, 2 passed</code>, com a linha <code>assert [1, 3, 2, 4] == [2, 4, 1, 3]</code>. Desfaça. Escreva no caderno: dentro da fila alta, quem chegou primeiro, o 2 ou o 4? E isso foi respeitado?</p>
+</li>
+<li>
+<p><strong>Quantos dígitos?</strong> No <code>ex07.py</code>, escreva a função recursiva <code>digitos(n)</code>, que devolve quantos dígitos tem um número inteiro de 0 para cima, <strong>sem</strong> transformar em texto. Caso base: um número menor que 10 tem 1 dígito. Caso recursivo: o número tem 1 dígito a mais que ele mesmo sem o último dígito, que é <code>n // 10</code> (capítulo <a href="lp5.html">LP5</a>). Escreva a docstring apontando o caso base e os testes. <em>Confira:</em> <code>7</code> dá 1; <code>0</code> dá 1; <code>10</code> dá 2; <code>204</code> dá 3; <code>2026</code> dá 4. Faça no caderno o teste de mesa de <code>digitos(2026)</code>, desenhando cada chamada como na <a href="lp13.html#figura-lp13-2">Figura LP13.2</a>. <em>Confira:</em> são 4 chamadas (2026, 202, 20 e 2), e as respostas sobem 1, 2, 3 e 4.</p>
+</li>
+<li>
+<p><strong>Rodízio do backup.</strong> O técnico faz o backup de um computador por dia, em rodízio: quem fez hoje volta para o fim da fila. No <code>ex08.py</code>, escreva <code>proximos_backups(fila, dias)</code>, que devolve a lista dos computadores dos próximos dias: a cada dia, tira o primeiro com <code>popleft()</code>, anota e põe de volta no fim com <code>append()</code>. A fila muda de propósito: no fim, ela fica pronta para o dia seguinte. Escreva os testes. <em>Confira:</em> com <code>deque(["PC 1", "PC 2", "PC 3"])</code> e 5 dias, sai <code>["PC 1", "PC 2", "PC 3", "PC 1", "PC 2"]</code>, e a fila termina <code>["PC 3", "PC 1", "PC 2"]</code> (compare com <code>list(fila)</code>); com 0 dias, sai <code>[]</code> e a fila não muda; com a fila vazia e 3 dias, sai <code>[]</code>. Se a sua função não trata a fila vazia, o pytest mostra qual erro? É o mesmo do exercício 1.</p>
+</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li>
+<p><strong>Refazer (o Ctrl+Y).</strong> Depois do desfazer, o editor de texto deixa <strong>refazer</strong>. No <code>ex09.py</code>, escreva as versões de <code>atender(fila, historico, desfeitos)</code>, <code>desfazer(fila, historico, desfeitos)</code> e <code>refazer(fila, historico, desfeitos)</code>, com uma segunda pilha, <code>desfeitos</code>: o <code>desfazer</code> faz o mesmo do Passo 3 e ainda empilha o chamado em <code>desfeitos</code>; o <code>refazer</code> desempilha de <code>desfeitos</code>, tira o chamado do começo da fila e empilha de volta no histórico (devolve <code>None</code> se não há o que refazer); e todo atendimento <strong>novo</strong> esvazia <code>desfeitos</code>, com um <code>while</code> que desempilha até acabar, como fazem os editores. Escreva os testes com a fila dos chamados 1, 2 e 3, já com dois atendidos. <em>Confira:</em> desfazendo um e refazendo, a fila fica <code>[3]</code> e o histórico <code>[1, 2]</code>; desfazendo dois, a fila volta a <code>[1, 2, 3]</code> e, refazendo dois, volta a <code>[3]</code> com o histórico <code>[1, 2]</code>; sem desfazer antes, o <code>refazer</code> devolve <code>None</code>; e depois de desfazer e atender de novo, o <code>refazer</code> devolve <code>None</code>. Tire o <code>while</code> que esvazia os desfeitos e rode: qual teste falha?</p>
+</li>
+<li>
+<p><strong>Quantos níveis de pasta?</strong> Para achar a pasta que esconde arquivos lá no fundo, o técnico quer saber quantos níveis de pasta há. No <code>ex10.py</code>, escreva a função recursiva <code>profundidade(caminho)</code>: um arquivo vale 0 (caso base); uma pasta vale 1 mais a <strong>maior</strong> profundidade entre os itens de dentro dela, achada com um <code>if</code> dentro do <code>for</code>, sem <code>max()</code>; uma pasta vazia vale 1. Escreva os testes com <code>tmp_path</code>, como no Passo 7. <em>Confira:</em> a pasta vazia dá 1; uma pasta só com um arquivo dá 1; uma pasta com as subpastas <code>docs</code> e <code>fotos</code>, e <code>fotos</code> com a subpasta <code>2026</code>, que tem o arquivo <code>lab.png</code>, dá 3; e um arquivo dá 0. Rode depois com a pasta <code>medir</code> do exercício 4: quanto dá?</p>
+</li>
+<li>
+<p><strong>Quem está enchendo o disco?</strong> No <code>ex11.py</code>, escreva a função recursiva <code>arquivos_grandes(caminho, limite)</code>, que devolve a lista dos arquivos <strong>maiores</strong> que o limite, em bytes, em todas as subpastas. Caso base: um arquivo devolve uma lista só com ele, se passar do limite, ou uma lista vazia. Numa pasta, junte as listas dos itens com <code>+</code>. Copie este teste pronto para o <code>test_ex11.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">ex11</span><span class="w"> </span><span class="kn">import</span> <span class="n">arquivos_grandes</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">montar</span><span class="p">(</span><span class="n">pasta</span><span class="p">):</span>
+    <span class="p">(</span><span class="n">pasta</span> <span class="o">/</span> <span class="s2">"notas.txt"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"x"</span> <span class="o">*</span> <span class="mi">10</span><span class="p">)</span>
+    <span class="p">(</span><span class="n">pasta</span> <span class="o">/</span> <span class="s2">"video.mp4"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"x"</span> <span class="o">*</span> <span class="mi">5000</span><span class="p">)</span>
+    <span class="p">(</span><span class="n">pasta</span> <span class="o">/</span> <span class="s2">"fotos"</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+    <span class="p">(</span><span class="n">pasta</span> <span class="o">/</span> <span class="s2">"fotos"</span> <span class="o">/</span> <span class="s2">"lab.png"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"x"</span> <span class="o">*</span> <span class="mi">3000</span><span class="p">)</span>
+    <span class="p">(</span><span class="n">pasta</span> <span class="o">/</span> <span class="s2">"fotos"</span> <span class="o">/</span> <span class="s2">"icone.png"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"x"</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_acha_os_grandes_em_todas_as_pastas</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">):</span>
+    <span class="n">montar</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">)</span>
+    <span class="n">esperado</span> <span class="o">=</span> <span class="p">[</span><span class="n">tmp_path</span> <span class="o">/</span> <span class="s2">"fotos"</span> <span class="o">/</span> <span class="s2">"lab.png"</span><span class="p">,</span> <span class="n">tmp_path</span> <span class="o">/</span> <span class="s2">"video.mp4"</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">arquivos_grandes</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">,</span> <span class="mi">1000</span><span class="p">))</span> <span class="o">==</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">esperado</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_limite_alto_nao_acha_nada</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">):</span>
+    <span class="n">montar</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">arquivos_grandes</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">,</span> <span class="mi">10000</span><span class="p">)</span> <span class="o">==</span> <span class="p">[]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_exatamente_no_limite_nao_entra</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">):</span>
+    <span class="n">montar</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">arquivos_grandes</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">,</span> <span class="mi">5000</span><span class="p">)</span> <span class="o">==</span> <span class="p">[]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_pasta_vazia</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">arquivos_grandes</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="p">[]</span>
+</pre></div>
+<p><em>Confira:</em> <code>4 passed</code>. O <code>sorted</code> do primeiro teste existe porque o <code>iterdir()</code> não promete a ordem dos itens. Troque o seu <code>&gt;</code> por <code>&gt;=</code> e rode: qual teste falha? Desfaça.</p>
+</li>
+<li>
+<p><strong>Troca de cadeiras: intercalar as filas de dois laboratórios.</strong> Em dupla, com esta especificação: <code>intercalar(fila_a, fila_b)</code> recebe as filas de chamados de dois laboratórios (dois <code>deque</code>) e devolve uma lista com um chamado de cada fila, alternando, começando pela <code>fila_a</code>; quando uma fila acaba, o resto da outra vem em ordem; as duas filas originais <strong>não mudam</strong> (trabalhe em cópias, com <code>deque(fila_a)</code>). Um escreve o <code>ex12.py</code>; o outro, <strong>sem ver o código</strong>, escreve o <code>test_ex12.py</code> com pelo menos 5 testes, só a partir da especificação. Troquem de cadeira e rodem o <code>pytest</code> no código do colega. <em>Confira:</em> <code>A1, A2</code> com <code>B1, B2</code> dá <code>["A1", "B1", "A2", "B2"]</code>; <code>A1, A2, A3</code> com <code>B1</code> dá <code>["A1", "B1", "A2", "A3"]</code>; <code>A1</code> com <code>B1, B2, B3</code> dá <code>["A1", "B1", "B2", "B3"]</code>; uma fila vazia devolve a outra; as duas vazias dão <code>[]</code>; e as originais continuam iguais depois da chamada. Defeito que mais aparece: um <code>and</code> no lugar do <code>or</code> na condição do <code>while</code>, que para quando a <strong>primeira</strong> fila acaba. Se um teste falhar, quem achou diz qual caso falhou, e quem escreveu o código conserta.</p>
+</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>O limite da pilha de chamadas.</strong> O Passo 5 disse que o Python limita a pilha de chamadas a cerca de mil. No modo interativo, rode <code>import sys</code> e <code>sys.getrecursionlimit()</code>. Depois teste o <code>digitos</code> do exercício 7 com um número de 1.200 algarismos (<code>int("9" * 1200)</code>) e veja o que acontece; depois, com 900 algarismos. Por que não se deve resolver um <code>RecursionError</code> só aumentando o limite? Leitura: documentação oficial do Python em português, <em>sys — Parâmetros e funções específicas do sistema</em>, verbetes <code>getrecursionlimit()</code> e <code>setrecursionlimit()</code> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/library/sys.html).</li>
+<li><strong>Um histórico que não cresce para sempre.</strong> O <code>deque</code> aceita um tamanho máximo: com <code>historico = deque(maxlen=3)</code>, quando entra o quarto, o mais antigo sai sozinho do outro lado. Faça o desfazer do capítulo lembrar só dos 3 últimos atendimentos e teste com 5 atendimentos seguidos. Experimente também o <code>rotate()</code> no rodízio do exercício 8. Leitura: documentação oficial do Python em português, <em>collections — Tipos de dados de contêineres</em>, seção <em>Objetos deque</em>, os verbetes <code>maxlen</code> e <code>rotate</code>, e a seção <em>Receitas de deque</em> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/library/collections.html).</li>
+<li><strong>Percorrer a árvore sem escrever a recursão.</strong> O <code>pathlib</code> tem o <code>rglob("*")</code>, que entrega todos os itens de uma pasta e das subpastas. Some <code>p.stat().st_size</code> de todos os <code>p</code> em <code>Path("lista_lp13/medir").rglob("*")</code> que forem arquivos e compare com o <code>tamanho_pasta</code> do Passo 6: os dois dão 3000? Leitura: documentação oficial do Python em português, <em>pathlib — Caminhos do sistema de arquivos orientados a objetos</em>, seção <em>Lendo diretórios</em>, verbetes <code>Path.iterdir()</code> e <code>Path.rglob()</code> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/library/pathlib.html).</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>A fila de chamados é um <code>deque</code>, e o atendimento usa <code>popleft</code></li>
+<li>A opção 6 desfaz o último atendimento e avisa quando não há nada para desfazer</li>
+<li>Desfazer duas vezes devolve os chamados na ordem certa</li>
+<li>O <code>pastas.py</code> mede uma pasta com subpastas, e a função tem docstring que aponta o caso base</li>
+<li>O <code>pytest</code> roda todos os testes, inclusive os com <code>tmp_path</code>, e todos passam</li>
+<li>O commit está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre pilha e fila? Dê um exemplo de cada no dia a dia de um técnico.</li>
+<li>Por que o <code>deque</code> é melhor que a lista para a fila de chamados?</li>
+<li>O que é o caso base de uma função recursiva? O que acontece sem ele?</li>
+<li>Por que o desfazer usa <code>appendleft</code>, e não <code>append</code>?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva <code>inverter(texto)</code>, que devolve o texto de trás para a frente usando uma pilha: empilhe cada letra e desempilhe todas. Escreva testes pytest, incluindo o texto vazio.</li>
+<li>Escreva a função recursiva <code>soma_lista(numeros)</code>: a soma de uma lista vazia é 0 (caso base); a soma de uma lista é o primeiro número mais a soma do resto (<code>numeros[1:]</code>). Teste com pytest.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Escreva <code>parenteses_ok(texto)</code>, que diz se os parênteses de uma expressão estão balanceados, como em <code>(2 + (3 * 4))</code>. Dica: empilhe cada <code>(</code> e desempilhe a cada <code>)</code>. É assim que o editor de código sabe que faltou fechar um parêntese.</li>
+<li>Escreva <code>contar_arquivos(caminho)</code>, recursiva, que conta quantos arquivos existem numa pasta e em todas as subpastas. Depois escreva <code>maior_arquivo(caminho)</code>, que devolve o caminho do maior arquivo.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Pilha, fila e recursão no papel.</strong> (a) Com <code>p = []</code>, faça: <code>p.append("A")</code>, <code>p.append("B")</code>, <code>p.pop()</code>, <code>p.append("C")</code>, <code>p.append("D")</code>, <code>p.pop()</code>. Escreva o que cada <code>pop()</code> devolve e como <code>p</code> fica no fim. (b) Com <code>f = deque()</code>, faça: <code>f.append(1)</code>, <code>f.append(2)</code>, <code>f.append(3)</code>, <code>f.popleft()</code>, <code>f.append(4)</code>, <code>f.popleft()</code>. Escreva o que cada <code>popleft()</code> devolve e como <code>f</code> fica no fim. (c) Faça o teste de mesa de <code>misterio(4)</code>, desenhando cada chamada como na <a href="lp13.html#figura-lp13-2">Figura LP13.2</a>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">misterio</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">+</span> <span class="n">misterio</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+<p>O que <code>misterio(4)</code> devolve? E o que acontece com <code>misterio(-1)</code>? Por quê?</p>
+<p><strong>Tarefa 2 — Fila de impressão (no celular ou no computador).</strong> Crie <code>impressao.py</code> para a impressora do laboratório, com quatro funções, cada uma com docstring: <code>nova_fila()</code> devolve uma fila vazia; <code>enviar(fila, documento)</code> coloca o documento no fim; <code>furar_fila(fila, documento)</code> coloca um documento urgente no começo; <code>imprimir_proximo(fila)</code> tira e devolve o primeiro documento, ou <code>None</code> se a fila estiver vazia. Crie <code>test_impressao.py</code> com pelo menos quatro testes, incluindo a fila vazia e um documento urgente. Envie os dois arquivos e um print do <code>pytest</code> passando.</p>
+<p><strong>Na correção, esteja pronto para:</strong> dizer qual estrutura você usou, pilha ou fila, e por quê, e mostrar no seu código a linha que faz o urgente passar na frente.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pilha e fila</td>
+<td>Os quatro valores devolvidos e os dois estados finais estão certos</td>
+</tr>
+<tr>
+<td>Recursão</td>
+<td>O teste de mesa mostra as chamadas, o resultado 10 e explica o <code>misterio(-1)</code></td>
+</tr>
+<tr>
+<td>Funções</td>
+<td>Usa <code>deque</code>, com <code>popleft</code> e <code>appendleft</code>, e trata a fila vazia</td>
+</tr>
+<tr>
+<td>Testes</td>
+<td>Quatro ou mais testes com nomes claros, todos passando</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-lp13-1"><strong>Questão SAEP LP13.1 — Fácil.</strong> Num editor de texto, uma técnica digitou três palavras, uma de cada vez: primeiro “Relatório”, depois “de”, depois “chamados”. Em seguida, apertou Ctrl+Z duas vezes. O editor guarda as ações numa estrutura de dados para poder desfazê-las. Qual é essa estrutura, e o que acontece?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Uma fila: o primeiro Ctrl+Z desfaz “Relatório”, e o segundo desfaz “de”.</li>
+<li><strong>B)</strong> Uma fila: o primeiro Ctrl+Z desfaz “chamados”, e o segundo desfaz “de”.</li>
+<li><strong>C)</strong> Uma pilha: o primeiro Ctrl+Z desfaz “chamados”, o segundo desfaz “de”, e sobra “Relatório”.</li>
+<li><strong>D)</strong> Uma pilha: o primeiro Ctrl+Z desfaz “Relatório”, o segundo desfaz “de”, e sobra “chamados”.</li>
+</ul>
+<p class="questao" id="questao-saep-lp13-2"><strong>Questão SAEP LP13.2 — Média.</strong> Um estudante escreveu a função abaixo para mostrar uma contagem regressiva antes de reiniciar os computadores do laboratório:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">contar</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">contar</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+
+
+<span class="n">contar</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+<p>O que acontece quando o programa roda?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Mostra 3, 2, 1, 0, -1, -2 e continua, até o Python parar com um erro, porque a função não tem um caso em que para de chamar a si mesma.</li>
+<li><strong>B)</strong> Mostra 3, 2 e 1 e para, porque o Python percebe que a contagem chegou ao fim.</li>
+<li><strong>C)</strong> Mostra só o 3, porque uma função não pode chamar a si mesma no Python.</li>
+<li><strong>D)</strong> Não mostra nada, porque o Python acusa erro de sintaxe na linha <code>contar(n - 1)</code>.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Bhargava, <em>Entendendo Algoritmos</em> (Novatec).</strong> Capítulo 3: recursão, caso base e a pilha de chamadas, com desenhos.</li>
+<li><strong>Documentação do Python</strong>, <a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>, <em>Tutorial</em>, seção 5.1: usando listas como pilhas e como filas. E a página do módulo <code>collections</code>, sobre o <code>deque</code>.</li>
+<li><strong>Documentação do pytest</strong>, <a href="https://docs.pytest.org" rel="noopener">docs.pytest.org</a>, <em>How to use temporary directories and files in tests</em> (<code>tmp_path</code>).</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> o help desk tem fila, histórico, busca, ordenação e testes. Está na hora de juntar tudo e entregar. No capítulo <a href="lp14.html">LP14</a>, o projeto final: a <strong>Triagem de chamados 1.0</strong>, com tudo o que você construiu na Parte I, revisado, testado, documentado num README e apresentado para a turma como um técnico apresenta uma entrega.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Pilha, fila e recursão</span></div>
+<p>O SAEP cobra quando usar pilha e quando usar fila, e se uma função recursiva sabe a hora de parar. A questão pode vir do Ctrl+Z de um editor de texto ou de uma contagem regressiva que passa do zero e não para mais. No fim do livro, a Preparação para o SAEP traz questões que misturam este assunto com a fila de atendimento guardada no banco, que também precisa respeitar a ordem de chegada.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="lp12.html"><span>Anterior</span><b>LP12</b> Busca, ordenação e testes com pytest</a><a class="prox" href="lp14.html"><span>Próximo</span><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Pilha no papel</a></li><li class="n3"><a href="#passo-2">2. Fila de verdade com deque</a></li><li class="n3"><a href="#passo-3">3. O módulo de atendimento</a></li><li class="n3"><a href="#passo-4">4. Desfazer no menu</a></li><li class="n3"><a href="#passo-5">5. Recursão: a função que chama a si mesma</a></li><li class="n3"><a href="#passo-6">6. Medir o tamanho de uma pasta</a></li><li class="n3"><a href="#passo-7">7. Testar com pytest</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html" aria-current="page"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

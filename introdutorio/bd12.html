@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD12 Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final | Introdutório</title>
+<meta name="description" content="BD12, Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">BD12</p>
+<h1>Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</h1>
+<dl><div><dt>Tempo</dt><dd>12 aulas</dd></div><div><dt>Semanas</dt><dd>39 a 40</dd></div><div><dt>Habilidades</dt><dd>H90, H94, H96</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Do igual ao parecido: o texto vira uma lista de números</a></li><li class="n3"><a href="#passo-2">2. Os vetores dos chamados: de onde vêm, e o vetor de um texto novo</a></li><li class="n3"><a href="#passo-3">3. O pgvector no Neon: a extensão, a tabela e a carga</a></li><li class="n3"><a href="#passo-4">4. Chamados parecidos: &lt;=&gt;, ORDER BY e LIMIT</a></li><li class="n3"><a href="#passo-5">5. SQL gerado por IA, com revisão: prove contra o banco</a></li><li class="n3"><a href="#passo-6">6. O projeto final: o help desk inteiro, num repositório que sobe do zero</a></li><li class="n3"><a href="#passo-7">7. Apresentar o projeto: 5 minutos, um roteiro, uma demonstração</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capBD12">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>Duas coisas novas e uma que junta tudo. A primeira é a <strong>busca por semelhança</strong> no help desk: chega o chamado “Projetor da 105 desligando sozinho”, e o banco responde, em milissegundos, quais chamados antigos são <strong>parecidos</strong> com ele, mesmo sem a frase igual. Para isso, cada descrição de chamado vira um <strong>vetor</strong> (uma lista de números que representa o texto), os 80 vetores do livro entram numa tabela nova, a <code>chamado_vetor</code>, e o PostgreSQL ganha a extensão <strong>pgvector</strong>, que sabe medir a distância entre dois vetores (<code>&lt;=&gt;</code>) e devolver os mais perto (<code>ORDER BY … LIMIT 5</code>). Você não treina nenhuma inteligência artificial: os vetores vêm prontos num CSV, e um programa em Python puro, o <code>vetor_texto.py</code>, faz o vetor de um texto novo. A segunda é o <strong>SQL gerado por IA, com revisão</strong>: você pede a uma IA uma consulta de relatório (“tempo médio de atendimento por categoria no mês passado”) e <strong>prova</strong>, contra o banco, se ela está certa, com o conferidor do <a href="bd6.html">BD6</a> e uma checklist de revisão. Três respostas de IA estão prontas, cada uma com um erro típico, para você caçar. A terceira é o <strong>projeto final</strong>: o help desk do laboratório inteiro, do modelo do <a href="bd2.html">BD2</a> aos vetores deste capítulo, num repositório com README, scripts <code>sql/</code> numerados que sobem o banco do zero, diagrama e uma apresentação curta, conferido pelo <code>conferir_projeto.py</code>.</p></div><div class="arquivos"><p><a class="botao" href="codigo/bd12.zip" download>Baixar os arquivos do BD12</a></p><details><summary>Ver a lista (42 arquivos)</summary><ul><li><a href="codigo/bd12/.env.exemplo">.env.exemplo</a></li><li><a href="codigo/bd12/casa/busca_casa.py">casa/busca_casa.py</a></li><li><a href="codigo/bd12/casa/test_casa.py">casa/test_casa.py</a></li><li><a href="codigo/bd12/conectar.py">conectar.py</a></li><li><a href="codigo/bd12/conferir_consultas.py">conferir_consultas.py</a></li><li><a href="codigo/bd12/dados/modelo_vetores.json">dados/modelo_vetores.json</a></li><li><a href="codigo/bd12/dados/vetores_chamados.csv">dados/vetores_chamados.csv</a></li><li><a href="codigo/bd12/distancia.py">distancia.py</a></li><li><a href="codigo/bd12/esperado.json">esperado.json</a></li><li><a href="codigo/bd12/esperado_ia.json">esperado_ia.json</a></li><li><a href="codigo/bd12/ia/esquema_para_ia.sql">ia/esquema_para_ia.sql</a></li><li><a href="codigo/bd12/ia/pedido.txt">ia/pedido.txt</a></li><li><a href="codigo/bd12/ia/respostas_ia.sql">ia/respostas_ia.sql</a></li><li><a href="codigo/bd12/lista/test_vetores.py">lista/test_vetores.py</a></li><li><a href="codigo/bd12/lista/vetores.py">lista/vetores.py</a></li><li><a href="codigo/bd12/parecidos.py">parecidos.py</a></li><li><a href="codigo/bd12/projeto/README_modelo.md">projeto/README_modelo.md</a></li><li><a href="codigo/bd12/projeto/conferir_projeto.py">projeto/conferir_projeto.py</a></li><li><a href="codigo/bd12/requirements.txt">requirements.txt</a></li><li><a href="codigo/bd12/respostas.sql">respostas.sql</a></li><li><a href="codigo/bd12/ruff.toml">ruff.toml</a></li><li><a href="codigo/bd12/sql/00_apagar_tudo.sql">sql/00_apagar_tudo.sql</a></li><li><a href="codigo/bd12/sql/04_apagar_tabelas.sql">sql/04_apagar_tabelas.sql</a></li><li><a href="codigo/bd12/sql/04_criar_tabelas.sql">sql/04_criar_tabelas.sql</a></li><li><a href="codigo/bd12/sql/05_restricoes.sql">sql/05_restricoes.sql</a></li><li><a href="codigo/bd12/sql/06_popular.sql">sql/06_popular.sql</a></li><li><a href="codigo/bd12/sql/08_apagar_perfis.sql">sql/08_apagar_perfis.sql</a></li><li><a href="codigo/bd12/sql/08_apagar_views.sql">sql/08_apagar_views.sql</a></li><li><a href="codigo/bd12/sql/08_permissoes.sql">sql/08_permissoes.sql</a></li><li><a href="codigo/bd12/sql/08_views.sql">sql/08_views.sql</a></li><li><a href="codigo/bd12/sql/09_apagar.sql">sql/09_apagar.sql</a></li><li><a href="codigo/bd12/sql/09_auditoria.sql">sql/09_auditoria.sql</a></li><li><a href="codigo/bd12/sql/09_funcoes.sql">sql/09_funcoes.sql</a></li><li><a href="codigo/bd12/sql/09_procedures.sql">sql/09_procedures.sql</a></li><li><a href="codigo/bd12/sql/09_triggers.sql">sql/09_triggers.sql</a></li><li><a href="codigo/bd12/sql/11_criar_estacao.sql">sql/11_criar_estacao.sql</a></li><li><a href="codigo/bd12/sql/11_popular_estacao.sql">sql/11_popular_estacao.sql</a></li><li><a href="codigo/bd12/sql/12_caminho_conferidor.sql">sql/12_caminho_conferidor.sql</a></li><li><a href="codigo/bd12/sql/12_consultas.sql">sql/12_consultas.sql</a></li><li><a href="codigo/bd12/sql/12_popular_vetores.sql">sql/12_popular_vetores.sql</a></li><li><a href="codigo/bd12/sql/12_vetores.sql">sql/12_vetores.sql</a></li><li><a href="codigo/bd12/vetor_texto.py">vetor_texto.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No gancho do <a href="bd11.html">BD11</a>, ficou uma pergunta. Até aqui, toda busca do livro foi <strong>exata</strong>: o <code>WHERE status = 'aberto'</code> do <a href="bd6.html">BD6</a>, a chave <code>sessao:8f3a</code> do Redis, a temperatura maior que 28 do <a href="bd11.html">BD11</a>. Até o <code>LIKE '%projetor%'</code> do <a href="bd6.html">BD6</a>, que parece esperto, só acha a <strong>palavra igual</strong>. Agora, olhe dois chamados do banco do livro:</p>
+<div class="code plain"><pre tabindex="0">44 | Projetor do Lab 3 desligando
+69 | Projetor desligando sozinho
+</pre></div>
+<p>Qualquer técnico diz que são o mesmo problema (a ventoinha do 44 e o filtro do 69: superaquecimento). E se chegasse um “Datashow reiniciando no meio da aula”? Nenhuma palavra em comum com os dois, e é o mesmo problema de novo. Um help desk de verdade quer responder “já vimos isso antes? Como foi resolvido? Quanto tempo levou?”, e para isso precisa achar o <strong>parecido</strong>, e não o igual.</p>
+<p>Três ferramentas que você já tem vão ajudar. As <strong>listas</strong> do <a href="lp9.html">LP9</a>: um vetor é só uma lista de números, <code>[0.26, -0.13, 0.40, …]</code>. As <strong>funções</strong> do <a href="lp11.html">LP11</a>: medir a distância entre duas listas é uma função de quatro linhas. E o <strong>conferidor</strong> do <a href="bd6.html">BD6</a>, que compara o resultado de uma consulta com uma assinatura do resultado certo: no Passo 5, ele vira o juiz do SQL que a IA escreveu. Na segunda metade do capítulo, você junta o que fez em onze capítulos num repositório só, como o técnico entrega no trabalho.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copie para a pasta <code>helpdesk-bd</code> os arquivos do capítulo, que estão na pasta do capítulo no repositório do livro: a pasta <code>dados/</code> (o <code>vetores_chamados.csv</code> e o <code>modelo_vetores.json</code>), a pasta <code>sql/</code> (os scripts <code>12_vetores.sql</code>, <code>12_popular_vetores.sql</code>, <code>12_consultas.sql</code>, <code>12_caminho_conferidor.sql</code> e <code>00_apagar_tudo.sql</code>, além de cópias dos scripts 04 a 11, que o conferidor usa), a pasta <code>ia/</code> (o <code>esquema_para_ia.sql</code>, o <code>pedido.txt</code> e o <code>respostas_ia.sql</code>), as pastas <code>lista/</code>, <code>casa/</code> e <code>projeto/</code>, o <code>distancia.py</code>, o <code>vetor_texto.py</code>, o <code>parecidos.py</code>, o <code>conferir_consultas.py</code> (o do <a href="bd6.html">BD6</a>, na versão do <a href="bd9.html">BD9</a>, sem nenhuma mudança), o <code>respostas.sql</code>, o <code>esperado.json</code> e o <code>esperado_ia.json</code>. O <code>conectar.py</code> e o <code>.env</code> continuam os do <a href="bd7.html">BD7</a>: o mesmo Neon. Nada de pacote novo: o <code>vetor_texto.py</code> é Python puro, e o <code>parecidos.py</code> usa o <code>psycopg</code> do <a href="bd7.html">BD7</a>.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Do igual ao parecido: o texto vira uma lista de números</h3><p> Imagine que alguém pediu para você dar uma “nota” de 0 a 1 para cada chamado, em três assuntos: quanto ele <strong>fala de projetor</strong>, quanto ele <strong>fala de desligar ou reiniciar</strong> e quanto ele <strong>fala de internet</strong>. “Projetor do Lab 3 desligando” leva 1 em projetor, 1 em desligar e 0 em internet: vira a lista <code>[1.0, 1.0, 0.0]</code>. “Datashow reiniciando no meio da aula”: você sabe que datashow é projetor e que reiniciar é quase desligar, então dá <code>[0.9, 0.8, 0.0]</code>. “Sem internet na sala 105” vira <code>[0.0, 0.0, 1.0]</code>. Pronto: cada texto virou um <strong>vetor</strong>, uma lista de números em que cada posição quer dizer uma coisa. O <code>distancia.py</code> faz exatamente isso, com quatro textos e as notas dadas à mão:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">TEXTOS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"A"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Projetor do Lab 3 desligando"</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]),</span>
+    <span class="s2">"B"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Datashow reiniciando no meio da aula"</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]),</span>
+    <span class="s2">"C"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Sem internet na sala 105"</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]),</span>
+    <span class="s2">"D"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Projetor sem imagem"</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]),</span>
+<span class="p">}</span>
+</pre></div>
+<p>Com dois números, um vetor é uma <strong>seta</strong> no plano, como as do plano cartesiano da Matemática: <code>[1.0, 1.0]</code> sai da origem e vai até o ponto (1, 1). Com três, é uma seta no espaço; com 32, ninguém desenha, mas a conta é a mesma. A ideia que sustenta este capítulo cabe numa frase: <strong>textos parecidos viram setas que apontam para a mesma direção</strong>. Para medir “a mesma direção”, a conta mais usada é o <strong>cosseno</strong> do ângulo entre as duas setas, e ele sai de funções pequenas, como as do <a href="lp11.html">LP11</a>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">produto_escalar</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Multiplica posição por posição e soma: [1, 2] · [3, 4] = 1*3 + 2*4 = 11."""</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">y</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">norma</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""O tamanho da seta (Pitágoras): a raiz da soma dos quadrados. |[3, 4]| = 5."""</span>
+    <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">produto_escalar</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">v</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cosseno</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A semelhança: 1 = mesma direção, 0 = nada a ver (90 graus), -1 = opostos."""</span>
+    <span class="k">return</span> <span class="n">produto_escalar</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">norma</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">norma</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">distancia_cosseno</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""O que o pgvector calcula com &lt;=&gt;: 1 - cosseno. 0 = iguais; quanto maior, mais longe."""</span>
+    <span class="k">return</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">cosseno</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+</pre></div>
+<p>O <code>zip</code> do <a href="lp9.html">LP9</a> anda nas duas listas ao mesmo tempo, e a <code>norma</code> é o teorema de Pitágoras: a seta <code>[3, 4]</code> tem tamanho 5. Rode:</p>
+<div class="code plain"><pre tabindex="0">$ python distancia.py
+Comparando com A: 'Projetor do Lab 3 desligando' [1.0, 1.0, 0.0]
+texto                                    vetor             cosseno distância ângulo
+A Projetor do Lab 3 desligando           [1.0, 1.0, 0.0]     1.000     0.000     0°
+B Datashow reiniciando no meio da aula   [0.9, 0.8, 0.0]     0.998     0.002     3°
+C Sem internet na sala 105               [0.0, 0.0, 1.0]     0.000     1.000    90°
+D Projetor sem imagem                    [1.0, 0.0, 0.0]     0.707     0.293    45°
+</pre></div>
+<p>Leia a tabela como um técnico. O A comparado com ele mesmo dá cosseno 1 e distância 0. O B, o datashow, está a <strong>3 graus</strong> do A: é praticamente a mesma direção, embora as duas frases não tenham <strong>nenhuma palavra em comum</strong>. O C, sem internet, está a 90 graus: nada a ver. O D fica no meio: fala de projetor, mas não de desligar. Faça uma conta à mão, para ver que não tem mágica: entre A e D, o produto escalar é 1×1 + 1×0 + 0×0 = 1; a norma do A é √2 ≈ 1,414 e a do D é 1; o cosseno é 1 ÷ 1,414 ≈ 0,707, e o ângulo é 45°. A <a href="bd12.html#figura-bd12-1">Figura BD12.1</a> mostra as setas no plano (só os dois primeiros números, projetor e desligar, e um texto E, “Computador 5 reiniciando sozinho”, <code>[0.0, 1.0]</code>), e o que o banco faz com elas no Passo 4.</p>
+<figure id="figura-bd12-1"><a aria-label="Ampliar a figura BD12.1" class="ampliar" href="figuras/figBD121.webp"><img alt='À esquerda, quatro textos de chamado (A, B, D e E), cada um com um vetor de dois números feito à mão, o cosseno e a distância em relação ao texto A. No meio, um plano com os eixos "fala de projetor" e "fala de desligar" e quatro setas: A em (1; 1), B em (0,9; 0,8), a 3 graus de A, D em (1; 0) e E em (0; 1), as duas a 45 graus de A. À direita, a consulta do pgvector que pede os 5 chamados mais perto do 44, com o resultado: 69, 55, 17, 62 e 2 e as distâncias.. Textos parecidos viram setas na mesma direção. O cosseno mede o ângulo entre elas, e o pgvector devolve as setas mais perto (operador &lt;=&gt;, ORDER BY … LIMIT 5).' height="610" loading="lazy" src="figuras/figBD121.webp" width="1600"/></a><figcaption><b>Figura BD12.1</b> Textos parecidos viram setas na mesma direção. O cosseno mede o ângulo entre elas, e o pgvector devolve as setas mais perto (operador &lt;=&gt;, ORDER BY … LIMIT 5).</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">vetor, embedding e distância</span></div>
+<p>Um <strong>vetor</strong> é uma lista ordenada de números; o tamanho da lista é a <strong>dimensão</strong> (o <code>[1.0, 1.0, 0.0]</code> tem dimensão 3). Um <strong>embedding</strong> (do inglês <em>embed</em>, “encaixar”; em português, “representação vetorial”) é o vetor que representa um texto, uma imagem ou um som, feito de um jeito que <strong>coisas parecidas ficam perto</strong>. “Perto” tem duas medidas comuns. A <strong>distância do cosseno</strong> (1 − cosseno) olha só o <strong>ângulo</strong>: <code>[1, 1]</code> e <code>[2, 2]</code> têm distância 0, porque apontam para o mesmo lado, embora uma seta seja o dobro da outra. Ela vai de 0 (mesma direção) a 2 (direções opostas). A <strong>distância euclidiana</strong> é a de régua, entre as pontas das setas (Pitágoras de novo), e liga para o tamanho. Para texto, o cosseno é o mais usado: um texto longo e um curto sobre o mesmo assunto apontam para o mesmo lado, com setas de tamanhos diferentes. No pgvector, <code>&lt;=&gt;</code> é a distância do cosseno e <code>&lt;-&gt;</code> é a euclidiana.</p>
+</div>
+<p>As notas de 0 a 1 deste passo foram dadas <strong>por você</strong>, que sabe que datashow é projetor. O problema real é fazer isso para milhares de chamados, sem ninguém dar nota, com centenas de “assuntos” que ninguém escolheu. É o próximo passo.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Os vetores dos chamados: de onde vêm, e o vetor de um texto novo</h3><p> No trabalho, quem dá as “notas” é um <strong>modelo de embeddings</strong>: uma rede neural treinada com bilhões de frases, que aprendeu sozinha que “datashow” e “projetor” aparecem nos mesmos contextos. Você manda um texto e recebe uma lista de centenas de números (384, 768, 1.536, conforme o modelo). Exemplos que você vai encontrar: os modelos de embeddings da OpenAI (<em>text-embedding-3-small</em>, 1.536 números), da Google (<em>Gemini Embedding</em>) e da Voyage AI, todos por API paga, e os modelos abertos da biblioteca <em>sentence-transformers</em>, que rodam no seu computador (o <em>all-MiniLM-L6-v2</em> dá 384 números; há versões que entendem português). Este livro <strong>não depende</strong> de nenhum deles: o laboratório não precisa de conta, de internet aberta para esses serviços nem de placa de vídeo, e os vetores ficam iguais para a turma inteira.</p>
+<p>Os vetores do livro vieram de um método mais simples, que roda em qualquer computador e dá para conferir número por número. Ele tem dois tempos. O primeiro é o <strong>TF-IDF</strong> (<em>term frequency, inverse document frequency</em>, “frequência do termo, inverso da frequência nos documentos”): cada uma das 80 descrições vira uma lista com um peso para cada palavra do vocabulário (as <strong>133 palavras</strong> que aparecem nos chamados, sem acento e minúsculas, tirando as muito comuns, como “de”, “do” e “com”). A palavra pesa mais quando aparece no chamado e é <strong>rara</strong> nos outros: “toner” (que aparece em 2 chamados) pesa 4,3; “sem” (que aparece em 28) pesa 2,0. O segundo tempo é a <strong>redução de dimensão</strong> (<em>TruncatedSVD</em>, também chamada de <strong>análise semântica latente</strong>, LSA): as 133 colunas são espremidas em <strong>32</strong>, juntando as palavras que costumam aparecer juntas nos mesmos chamados (“impressora” com “toner”, “senha” com “bloqueada”). O resultado é o arquivo <code>dados/vetores_chamados.csv</code>, com duas colunas:</p>
+<div class="code plain"><pre tabindex="0">numero_chamado,embedding
+1,"[0.2643,0.7165,0.0514,0.1412,0.1165,0.2942,0.0171,-0.1907,-0.3897,…]"
+2,"[0.5906,-0.3022,-0.3992,0.4628,0.0907,0.1143,0.1485,0.1101,0.0959,…]"
+</pre></div>
+<p>São 80 linhas, cada uma com 32 números de 4 casas, entre colchetes, separados por vírgula: o formato que o pgvector entende, por isso o vetor vem entre aspas no CSV. O programa que gerou o arquivo usa a biblioteca <strong>scikit-learn</strong> e está com a professora (ele roda em segundos, e a mesma entrada dá sempre o mesmo resultado). Você <strong>não treina nada</strong>: usa os vetores prontos, como usaria os de um modelo de verdade.</p>
+<p>E o chamado <strong>novo</strong>, que acabou de chegar? Ele não está no CSV. Para ele, o método guardou num arquivo o que aprendeu com os 80 (o vocabulário, o peso de cada palavra e as 32 direções), o <code>dados/modelo_vetores.json</code>, e o <code>vetor_texto.py</code> repete as contas em <strong>Python puro</strong>: limpa o texto, conta as palavras, aplica os pesos e projeta nas 32 direções. São funções do <a href="lp11.html">LP11</a> com listas e dicionários do <a href="lp9.html">LP9</a> e do <a href="lp10.html">LP10</a>; a mais importante:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">vetor_do_texto</span><span class="p">(</span><span class="n">texto</span><span class="p">,</span> <span class="n">modelo</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""O vetor de 32 números do texto, com 4 casas. Devolve (vetor, palavras desconhecidas)."""</span>
+    <span class="n">vocabulario</span><span class="p">,</span> <span class="n">idf</span> <span class="o">=</span> <span class="n">modelo</span><span class="p">[</span><span class="s2">"vocabulario"</span><span class="p">],</span> <span class="n">modelo</span><span class="p">[</span><span class="s2">"idf"</span><span class="p">]</span>
+    <span class="n">contagem</span><span class="p">,</span> <span class="n">desconhecidas</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">palavra</span> <span class="ow">in</span> <span class="n">palavras</span><span class="p">(</span><span class="n">texto</span><span class="p">,</span> <span class="n">modelo</span><span class="p">[</span><span class="s2">"palavras_vazias"</span><span class="p">]):</span>
+        <span class="k">if</span> <span class="n">palavra</span> <span class="ow">in</span> <span class="n">vocabulario</span><span class="p">:</span>
+            <span class="n">contagem</span><span class="p">[</span><span class="n">palavra</span><span class="p">]</span> <span class="o">=</span> <span class="n">contagem</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">palavra</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="k">elif</span> <span class="n">palavra</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">desconhecidas</span><span class="p">:</span>
+            <span class="n">desconhecidas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">palavra</span><span class="p">)</span>
+    <span class="n">pesos</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">idf</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">palavra</span><span class="p">,</span> <span class="n">vezes</span> <span class="ow">in</span> <span class="n">contagem</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">indice</span> <span class="o">=</span> <span class="n">vocabulario</span><span class="p">[</span><span class="n">palavra</span><span class="p">]</span>
+        <span class="n">pesos</span><span class="p">[</span><span class="n">indice</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">vezes</span><span class="p">))</span> <span class="o">*</span> <span class="n">idf</span><span class="p">[</span><span class="n">indice</span><span class="p">]</span>
+    <span class="n">pesos</span> <span class="o">=</span> <span class="n">normalizar</span><span class="p">(</span><span class="n">pesos</span><span class="p">)</span>
+    <span class="n">vetor</span> <span class="o">=</span> <span class="p">[</span><span class="nb">sum</span><span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="n">c</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">pesos</span><span class="p">,</span> <span class="n">direcao</span><span class="p">))</span> <span class="k">for</span> <span class="n">direcao</span> <span class="ow">in</span> <span class="n">modelo</span><span class="p">[</span><span class="s2">"componentes"</span><span class="p">]]</span>
+    <span class="n">vetor</span> <span class="o">=</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.0</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">normalizar</span><span class="p">(</span><span class="n">vetor</span><span class="p">)]</span>   <span class="c1"># + 0.0 troca -0.0 por 0.0</span>
+    <span class="k">return</span> <span class="n">vetor</span><span class="p">,</span> <span class="n">desconhecidas</span>
+</pre></div>
+<p>O <code>contagem.get(palavra, 0) + 1</code> é o contador de palavras do <a href="lp10.html">LP10</a>. A linha do <code>vetor</code> é o produto escalar do Passo 1, feito 32 vezes: uma vez para cada direção. O <code>normalizar</code> deixa a seta com tamanho 1 (para o cosseno, o tamanho não importa, e assim todos ficam iguais). Rode com dois chamados novos:</p>
+<div class="code plain"><pre tabindex="0">$ python vetor_texto.py "Projetor da 105 desligando sozinho"
+[0.2657,-0.1339,-0.1754,0.4025,0.0484,0.0751,0.1617,0.1349,0.0797,-0.0219,0.1069,…]
+
+$ python vetor_texto.py "Datashow reiniciando no meio da aula"
+Palavras que o modelo não conhece (não contam): datashow, meio, aula
+[0.0511,0.1275,-0.0082,0.0641,-0.0204,0.0035,0.0222,0.0197,0.0864,0.0576,0.0312,…]
+</pre></div>
+<p>(A saída inteira tem os 32 números; aqui ela foi cortada.) A segunda saída é a <strong>limitação honesta</strong> do método do livro, e vale a pena parar nela. Ele só conhece as 133 palavras dos 80 chamados. “Datashow” nunca apareceu, então <strong>não conta</strong>: para o método, a frase virou só “reiniciando”. Um modelo de embeddings de verdade sabe que datashow é projetor; o nosso, não. Isso não é defeito do pgvector nem do banco: é do <strong>jeito como o vetor foi feito</strong>. Trocar o método (Vá além 2) não muda uma linha do SQL dos próximos passos, só a coluna de números. E o teste de que o <code>vetor_texto.py</code> faz as mesmas contas do programa da professora: para as 80 descrições do banco, ele dá <strong>exatamente</strong> os 80 vetores do CSV (o Guia tem o teste).</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o vetor depende do método: guarde junto o “como”</span></div>
+<p>Vetores feitos por métodos diferentes <strong>não se comparam</strong>: o número da posição 5 de um quer dizer outra coisa no outro, e a distância entre eles não significa nada. Por isso o vetor do chamado novo <strong>precisa</strong> sair do mesmo método (o mesmo <code>modelo_vetores.json</code>) que fez os 80 do banco, e por isso a coluna tem o tamanho fixo (<code>vector(32)</code>). No trabalho, a regra é a mesma: anote, junto com os vetores, qual modelo e qual versão os gerou. Trocou o modelo, gera <strong>todos</strong> de novo.</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O pgvector no Neon: a extensão, a tabela e a carga</h3><p> Uma <strong>extensão</strong> é um pacote que ensina coisas novas ao PostgreSQL, sem trocar o banco: tipos, funções, operadores e índices. O <a href="bd11.html">BD11</a> falou de uma (o TimescaleDB); agora você usa outra. O <strong>pgvector</strong> traz o tipo <code>vector</code>, os operadores de distância e dois tipos de índice. Segundo a documentação do Neon (página <em>The pgvector extension</em>, atualizada em 09/12/2026 e lida em 22/12/2026), ele está disponível em todos os planos, inclusive o gratuito, e basta <strong>ligar</strong> a extensão, uma vez em cada banco onde ela vai ser usada, com <code>CREATE EXTENSION IF NOT EXISTS vector;</code>, no SQL Editor do Neon ou no DBeaver conectado como <code>neondb_owner</code>. A mesma página mostra como conferir a versão instalada:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">extname</span><span class="p">,</span><span class="w"> </span><span class="n">extversion</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_extension</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">extname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'vector'</span><span class="p">;</span>
+</pre></div>
+<p>No Neon, a página cita a versão 0.8.7 como exemplo; o teste do livro usou a imagem Docker oficial <code>pgvector/pgvector:pg16</code>, que veio com a 1.0.0. Tudo o que o capítulo usa (o tipo <code>vector</code>, o <code>&lt;=&gt;</code>, o <code>avg</code> de vetores e o índice HNSW) existe nas duas. Abra o <code>sql/12_vetores.sql</code> e rode inteiro (<code>Alt+X</code>):</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">CREATE</span><span class="w"> </span><span class="k">EXTENSION</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">vector</span><span class="p">;</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">chamado_vetor</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">numero_chamado</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w">     </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span>
+<span class="w">                   </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="p">(</span><span class="n">numero</span><span class="p">)</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">CASCADE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">embedding</span><span class="w">      </span><span class="n">vector</span><span class="p">(</span><span class="mf">32</span><span class="p">)</span><span class="w">  </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w">      </span><span class="c1">-- 32 números: o tamanho do vetor do livro</span>
+<span class="p">);</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">ix_chamado_vetor_embedding</span>
+<span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">chamado_vetor</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">hnsw</span><span class="w"> </span><span class="p">(</span><span class="n">embedding</span><span class="w"> </span><span class="n">vector_cosine_ops</span><span class="p">);</span>
+</pre></div>
+<p>Três decisões de modelagem estão aí, e elas usam o <a href="bd3.html">BD3</a> e o <a href="bd5.html">BD5</a>. <strong>Por que uma tabela à parte</strong>, e não uma coluna <code>embedding</code> na própria <code>chamado</code>? Porque o vetor não é um fato do chamado, como a sala ou a data: ele depende do <strong>método</strong> que o gerou. Trocou o método (um modelo de verdade, com 384 números), você apaga e carrega a <code>chamado_vetor</code> de novo, sem mexer na tabela principal, que tem trigger, auditoria e perfis em cima. A relação é <strong>1:1</strong> (um vetor por chamado), e a PK da tabela nova é a própria FK, com o sufixo que diz de onde ela vem: <code>numero_chamado</code>. <strong>Por que <code>ON DELETE CASCADE</code></strong>: o vetor é parte do chamado, como o andamento do <a href="bd5.html">BD5</a>; apagou o chamado, o vetor vai junto. <strong>Por que <code>vector(32)</code></strong>: o número entre parênteses é a dimensão, e o banco recusa um vetor de outro tamanho, o que protege contra misturar métodos (a Boa prática do Passo 2). O índice da última linha fica para o Passo 4.</p>
+<p>Agora, os 80 vetores. Há três caminhos, e todos dão no mesmo:</p>
+<ul>
+<li><strong>No DBeaver:</strong> clique com o botão direito na tabela <code>chamado_vetor</code> → <em>Importar dados</em> → <em>CSV</em>, escolha o <code>dados/vetores_chamados.csv</code> e confira que as colunas do arquivo caíram nas colunas certas (o mesmo assistente do <a href="bd11.html">BD11</a>).</li>
+<li><strong>No terminal, com o <code>psql</code>:</strong> <code>\copy chamado_vetor FROM 'dados/vetores_chamados.csv' WITH (FORMAT csv, HEADER true)</code>, que responde <code>COPY 80</code>.</li>
+<li><strong>Pelo Python:</strong> <code>python parecidos.py --carregar</code>, que lê o CSV com o <code>csv.DictReader</code> do <a href="lp10.html">LP10</a> e grava com <code>executemany</code>, como o ETL do <a href="bd11.html">BD11</a>. Ele usa <code>ON CONFLICT (numero_chamado) DO UPDATE</code>: rodar de novo troca o vetor em vez de duplicar.</li>
+</ul>
+<div class="code plain"><pre tabindex="0">$ python parecidos.py --carregar
+Gravei 80 vetores de vetores_chamados.csv
+</pre></div>
+<p>(Se nenhum funcionar no laboratório, o <code>sql/12_popular_vetores.sql</code> tem os mesmos 80 vetores em <code>INSERT</code>.) Confira com a primeira consulta do <code>sql/12_consultas.sql</code>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">vetores</span><span class="p">,</span><span class="w"> </span><span class="n">min</span><span class="p">(</span><span class="n">vector_dims</span><span class="p">(</span><span class="n">embedding</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">dimensoes</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado_vetor</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> vetores | dimensoes
+---------+-----------
+      80 |        32
+</pre></div>
+<p>A <code>vector_dims</code> é uma função do pgvector que diz o tamanho do vetor. E os erros que aparecem no caminho, todos reais, para você reconhecer:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">ERROR:  type "vector" does not exist                       -- criou a tabela antes da extensão
+ERROR:  expected 32 dimensions, not 3                      -- vetor de outro tamanho
+ERROR:  invalid input syntax for type vector: "1,2,3"      -- faltaram os colchetes
+DETAIL:  Vector contents must start with "[".
+ERROR:  insert or update on table "chamado_vetor" violates foreign key constraint
+        "chamado_vetor_numero_chamado_fkey"                -- vetor de um chamado que não existe
+ERROR:  duplicate key value violates unique constraint "chamado_vetor_pkey"
+                                                           -- o \copy rodou duas vezes
+</pre></div>
+<p>O último é o “importou duas vezes” do <a href="bd11.html">BD11</a>, e a PK salvou a tabela de ficar com 160 linhas.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">extensão não é instalação</span></div>
+<p>No Neon, o pgvector já está <strong>instalado</strong> no servidor (quem instala é a empresa que cuida dele); o <code>CREATE EXTENSION</code> só <strong>liga</strong> a extensão no seu banco. Num PostgreSQL seu, num computador ou num servidor da empresa, alguém precisa instalar o pacote antes (no teste do livro: uma imagem Docker que já vem com ele, como no <a href="bd4.html">BD4</a>), e o <code>CREATE EXTENSION vector</code> pede um usuário com poder de administrador: o banco do teste respondeu <code>permission denied to create extension "vector"</code> para o dono comum, com a dica <code>Must be superuser to create this extension</code>. Num chamado para a TI, escreva as duas coisas separadas: “instalar o pacote do pgvector no servidor” e “habilitar a extensão no banco helpdesk”.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Chamados parecidos: &lt;=&gt;, ORDER BY e LIMIT</h3><p> Com os vetores no banco, a pergunta “quais chamados são parecidos com o 44?” vira uma consulta que você já sabe ler: compare o vetor de cada chamado com o vetor do 44, <strong>ordene pela distância</strong> e pegue os 5 primeiros. É a consulta 4.2 do <code>sql/12_consultas.sql</code>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">descricao</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">status</span><span class="p">,</span>
+<span class="w">       </span><span class="n">round</span><span class="p">((</span><span class="n">v</span><span class="mf">.</span><span class="n">embedding</span><span class="w"> </span><span class="o">&lt;=&gt;</span><span class="w"> </span><span class="n">alvo</span><span class="mf">.</span><span class="n">embedding</span><span class="p">)</span><span class="o">::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mf">3</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">distancia</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado_vetor</span><span class="w"> </span><span class="n">v</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="mf">.</span><span class="n">numero_chamado</span>
+<span class="k">CROSS</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">embedding</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado_vetor</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero_chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">44</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">alvo</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">v</span><span class="mf">.</span><span class="n">numero_chamado</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="mf">44</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">v</span><span class="mf">.</span><span class="n">embedding</span><span class="w"> </span><span class="o">&lt;=&gt;</span><span class="w"> </span><span class="n">alvo</span><span class="mf">.</span><span class="n">embedding</span>
+<span class="k">LIMIT</span><span class="w"> </span><span class="mf">5</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> numero |            descricao            |     status     | distancia
+--------+---------------------------------+----------------+-----------
+     69 | Projetor desligando sozinho     | em atendimento |     0.106
+     55 | Projetor do 204 sem foco        | em atendimento |     0.344
+     17 | Projetor sem som                | fechado        |     0.545
+     62 | Projetor da biblioteca sem HDMI | fechado        |     0.558
+      2 | Projetor sem imagem             | fechado        |     0.641
+</pre></div>
+<p>Peça por peça. O <code>CROSS JOIN</code> com a subconsulta traz o vetor do 44 (uma linha só) para o lado de <strong>cada</strong> linha da <code>chamado_vetor</code>, e assim dá para comparar todos com ele; é o produto cartesiano que o <a href="bd7.html">BD7</a> ensinou a evitar, usado aqui de propósito, com uma tabela de uma linha. O <code>WHERE … &lt;&gt; 44</code> tira o próprio 44, que teria distância 0 e seria sempre o primeiro. O <code>ORDER BY v.embedding &lt;=&gt; alvo.embedding</code> ordena da menor distância para a maior (sem <code>DESC</code>: o <strong>menor</strong> é o mais parecido), e o <code>LIMIT 5</code> corta. O <code>round(…::numeric, 3)</code> é só para ler: o <code>&lt;=&gt;</code> devolve um <code>double precision</code> com muitas casas, e o <code>round</code> de 2 argumentos do PostgreSQL pede <code>numeric</code>, como no <a href="bd7.html">BD7</a>. O <code>JOIN</code> com a <code>chamado</code> traz a descrição e o status, e o técnico vê na hora que o 69 está <strong>em atendimento</strong>: alguém já está mexendo num problema igual.</p>
+<p>O mesmo, pelo Python, e agora com o chamado <strong>novo</strong>, que não está no banco:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">$ python parecidos.py 44
+Parecidos com o chamado 44: Projetor do Lab 3 desligando
+   69  0.106  Projetor desligando sozinho              em atendimento
+   55  0.344  Projetor do 204 sem foco                 em atendimento
+   17  0.545  Projetor sem som                         fechado
+   62  0.558  Projetor da biblioteca sem HDMI          fechado
+    2  0.641  Projetor sem imagem                      fechado
+
+$ python parecidos.py --texto "Projetor da 105 desligando sozinho"
+Parecidos com o texto: 'Projetor da 105 desligando sozinho'
+   69  0.033  Projetor desligando sozinho              em atendimento
+   44  0.133  Projetor do Lab 3 desligando             fechado
+   25  0.447  Computador 5 reiniciando sozinho         fechado
+   55  0.622  Projetor do 204 sem foco                 em atendimento
+   17  0.643  Projetor sem som                         fechado
+
+$ python parecidos.py --texto "Datashow reiniciando no meio da aula"
+Parecidos com o texto: 'Datashow reiniciando no meio da aula'
+  (palavras que o método não conhece: datashow, meio, aula)
+   25  0.060  Computador 5 reiniciando sozinho         fechado
+   69  0.504  Projetor desligando sozinho              em atendimento
+   74  0.804  Computador 7 com tela preta              aberto
+   33  0.818  Teclado do computador 2 sem acento       fechado
+   57  0.845  Computador 1 sem teclado                 fechado
+</pre></div>
+<p>Para o texto novo, o <code>parecidos.py</code> chama o <code>vetor_do_texto</code> do Passo 2 e manda o vetor para o banco como <strong>parâmetro</strong> (<code>%(vetor)s::vector</code>), nunca colado na string do SQL: a regra contra a injeção do <a href="bd7.html">BD7</a> vale para vetor também. A consulta é a 4.2 com o vetor no lugar do <code>alvo</code>. O primeiro resultado é ótimo: o 69 e o 44, os dois problemas de superaquecimento. O segundo mostra a limitação do Passo 2 ao vivo: sem saber o que é “datashow”, o método achou o chamado que tem “reiniciando” (um computador), e o 69 veio em segundo, por causa de “sozinho”… que nem estava no texto! Ele veio porque o 25 e o 69 têm “sozinho” em comum, e a redução para 32 números aproximou os dois. Busca por semelhança acha <strong>candidatos</strong>: quem decide se é o mesmo problema é o técnico, lendo.</p>
+<p>Três usos que um help desk de verdade faz com isso, todos no <code>sql/12_consultas.sql</code>. <strong>Semelhança em vez de distância</strong> (consulta 4.3): muita gente prefere ler “0,985 parecido” a “0,015 longe”; é só fazer <code>1 - (a &lt;=&gt; b)</code>. O chamado 1 com o 80 (“Computador 12 não liga” e “…de novo”) dá semelhança <strong>0,985</strong>; com o 9 (“Wi-Fi caindo a cada 5 minutos”), <strong>−0,001</strong>: nada a ver. <strong>Chamados repetidos</strong> (consulta 4.4): o mesmo problema aberto duas vezes é o pesadelo da fila. A consulta junta a <code>chamado_vetor</code> com ela mesma (o <em>self join</em> do <a href="bd7.html">BD7</a>), com <code>a.numero_chamado &lt; b.numero_chamado</code> para cada par aparecer uma vez só, e filtra os pares com distância abaixo de 0,02:</p>
+<div class="code plain"><pre tabindex="0"> chamado_a | chamado_b | distancia
+-----------+-----------+-----------
+        30 |        77 |     0.000
+        59 |        76 |     0.000
+        33 |        57 |     0.004
+         1 |        80 |     0.015
+        20 |        68 |     0.017
+</pre></div>
+<p>Dos cinco pares, só o 1 e o 80 são de fato o mesmo problema (o computador 12, de novo). O 33 e o 57 são “Teclado do computador 2 sem acento” e “Computador 1 sem teclado”: <strong>quase as mesmas palavras, em outra ordem</strong>; o método do livro conta palavras, não vê a ordem e ignora os números soltos (o 1 e o 2). O 20 e o 68 (“Derramaram água no teclado” e “Teclado com teclas presas”) só têm “teclado” em comum, e o 59 e o 76 (“Senha do Wi-Fi dos professores” e “…dos visitantes”) são do mesmo assunto, mas não são o mesmo pedido. O 30 e o 77 (“Projetor com imagem tremida” e “Imagem amarelada no projetor”) deram 0,000 porque “tremida” e “amarelada” aparecem uma vez só nos 80 chamados, e a redução para 32 números deixou as duas quase sem peso. É por isso que essa consulta <strong>sugere</strong> e não apaga nada. <strong>Triagem automática</strong> (consulta 4.5): três chamados ainda estão sem categoria (77, 79 e 80). Qual sugerir? A do chamado <strong>já classificado</strong> mais parecido:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">descricao</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="mf">.</span><span class="n">numero</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">mais_parecido</span><span class="p">,</span><span class="w"> </span><span class="n">ca</span><span class="mf">.</span><span class="n">nome</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">categoria_sugerida</span><span class="p">,</span>
+<span class="w">       </span><span class="n">round</span><span class="p">(</span><span class="n">s</span><span class="mf">.</span><span class="n">distancia</span><span class="o">::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mf">3</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">distancia</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="n">c</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">chamado_vetor</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">v</span><span class="mf">.</span><span class="n">numero_chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span>
+<span class="k">CROSS</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="k">LATERAL</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">c2</span><span class="mf">.</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span><span class="mf">.</span><span class="n">id_categoria</span><span class="p">,</span><span class="w"> </span><span class="n">v2</span><span class="mf">.</span><span class="n">embedding</span><span class="w"> </span><span class="o">&lt;=&gt;</span><span class="w"> </span><span class="n">v</span><span class="mf">.</span><span class="n">embedding</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">distancia</span>
+<span class="w">    </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado_vetor</span><span class="w"> </span><span class="n">v2</span>
+<span class="w">    </span><span class="k">JOIN</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">c2</span><span class="mf">.</span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v2</span><span class="mf">.</span><span class="n">numero_chamado</span>
+<span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">c2</span><span class="mf">.</span><span class="n">id_categoria</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+<span class="w">    </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">v2</span><span class="mf">.</span><span class="n">embedding</span><span class="w"> </span><span class="o">&lt;=&gt;</span><span class="w"> </span><span class="n">v</span><span class="mf">.</span><span class="n">embedding</span>
+<span class="w">    </span><span class="k">LIMIT</span><span class="w"> </span><span class="mf">1</span>
+<span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">s</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">categoria</span><span class="w"> </span><span class="n">ca</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ca</span><span class="mf">.</span><span class="n">id_categoria</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="mf">.</span><span class="n">id_categoria</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">id_categoria</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> numero |            descricao             | mais_parecido | categoria_sugerida | distancia
+--------+----------------------------------+---------------+--------------------+-----------
+     77 | Imagem amarelada no projetor     |            30 | projetor e som     |     0.000
+     79 | Instalar Python nos computadores |            35 | software           |     0.340
+     80 | Computador 12 não liga de novo   |             1 | computador         |     0.015
+</pre></div>
+<p>A palavra nova é o <strong><code>LATERAL</code></strong>: uma subconsulta no <code>FROM</code> que pode usar as colunas da tabela que vem <strong>antes</strong> dela (aqui, o <code>v.embedding</code> de cada chamado sem categoria). É como um laço <code>for</code> do <a href="lp8.html">LP8</a> dentro do SQL: para cada chamado sem categoria, roda a subconsulta, que acha o mais parecido <strong>com categoria</strong> (<code>ORDER BY … LIMIT 1</code>). As três sugestões estão certas, e o 79 (“Instalar Python”) ficou perto do 35 (“Instalar o Scratch no laboratório”), que é <strong>software</strong>. Numa versão de verdade, o sistema mostraria a sugestão para o técnico confirmar, e não gravaria sozinho.</p>
+<p>Por último, a velocidade. Com 80 linhas, o banco compara o vetor com <strong>todos</strong>, um por um, e ordena: é a varredura sequencial do <a href="bd11.html">BD11</a> (<code>Seq Scan</code>), e ela leva menos de um milissegundo. Rode o <code>EXPLAIN</code> da consulta 4.6:</p>
+<div class="code plain"><pre tabindex="0"> Limit  (cost=7.33..7.34 rows=5 width=12)
+   InitPlan 1 (returns $0)
+     -&gt;  Seq Scan on chamado_vetor chamado_vetor_1  (cost=0.00..3.00 rows=1 width=136)
+           Filter: (numero_chamado = 44)
+   -&gt;  Sort  (cost=4.33..4.53 rows=80 width=12)
+         Sort Key: ((chamado_vetor.embedding &lt;=&gt; $0))
+         -&gt;  Seq Scan on chamado_vetor  (cost=0.00..3.00 rows=80 width=12)
+</pre></div>
+<p>O índice <code>ix_chamado_vetor_embedding</code> existe, e o banco <strong>não usou</strong>: com 80 linhas, ler tudo é mais barato. Com um milhão de chamados, comparar com todos fica lento, e aí entra o índice <strong>HNSW</strong> (<em>Hierarchical Navigable Small World</em>, “mundo pequeno navegável em camadas”): um mapa de atalhos entre vetores vizinhos, como uma rede de amigos de amigos, que chega perto do resultado sem visitar todos. Desligando a varredura de propósito (<code>SET enable_seqscan = off;</code>, só para ver), o plano passa a ser este (o <code>$0</code> é o vetor do 44, que a subconsulta busca antes):</p>
+<div class="code plain"><pre tabindex="0">   -&gt;  Index Scan using ix_chamado_vetor_embedding on chamado_vetor  (cost=24.60..33.60 rows=80 width=12)
+         Order By: (embedding &lt;=&gt; $0)
+</pre></div>
+<p>Volte com <code>RESET enable_seqscan;</code>. O preço é que o HNSW é um índice <strong>aproximado</strong>: segundo a documentação do pgvector, sem índice a busca é exata, e com o índice ela troca um pouco de precisão (pode perder um vizinho de verdade) por velocidade. O <code>vector_cosine_ops</code> do <code>CREATE INDEX</code> diz que o índice serve ao <code>&lt;=&gt;</code>; para o <code>&lt;-&gt;</code>, seria o <code>vector_l2_ops</code>.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">busca exata × busca aproximada</span></div>
+<p>Todo índice que você viu até aqui (a PK, o <code>ix_leitura_data_hora</code> do <a href="bd11.html">BD11</a>) é <strong>exato</strong>: com ou sem ele, a resposta é a mesma, só muda o tempo. O índice de vetores é diferente. Achar os vizinhos mais perto, de verdade, num espaço de centenas de dimensões, obriga a olhar quase tudo; por isso os índices de vetor (HNSW e IVFFlat, os dois que o pgvector tem) são <strong>aproximados</strong>: devolvem quase sempre os mesmos vizinhos, bem mais rápido. Para um help desk, perder às vezes o 5º parecido não é grave. Para outras coisas, pode ser: por isso o pgvector deixa ajustar a troca (o <code>hnsw.ef_search</code>, Vá além 1).</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> SQL gerado por IA, com revisão: prove contra o banco</h3><p> A IA escreve SQL rápido, e escreve SQL errado com a mesma confiança. No trabalho, a regra é uma só: <strong>consulta de IA só entra no relatório depois de provada contra o banco</strong>, com um resultado que você já sabe conferir. E antes de pedir, uma regra da LGPD (o <a href="bd8.html">BD8</a>): <strong>dado real de chamado nunca vai para uma IA</strong>. A descrição de um chamado pode ter nome, e-mail, telefone, a sala de alguém, um problema de saúde contado no texto (“a professora passou mal e o computador…”). Para escrever SQL, a IA precisa da <strong>estrutura</strong>, e não dos dados: o <code>ia/esquema_para_ia.sql</code> tem só os <code>CREATE TABLE</code> do help desk, do jeito que o banco está depois do <a href="bd5.html">BD5</a> e do BD12, com comentários que explicam os nomes (o teste do livro confere que ele cria exatamente as mesmas colunas do banco de verdade). Nada de <code>INSERT</code>, nada de exportação, nada de string de conexão. Se a IA precisar de exemplo, você <strong>inventa</strong> três linhas.</p>
+<p>O pedido está no <code>ia/pedido.txt</code>, e ele já mostra a primeira lição: <strong>pedido vago, resposta errada</strong>. “Tempo médio de atendimento por categoria no último mês” tem três ambiguidades: o que é “tempo de atendimento” (até fechar? até o primeiro técnico chegar?), o que é “último mês” (os últimos 30 dias? o mês passado inteiro? abertos ou fechados nele?) e em que unidade. O pedido do livro fecha as três:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">Você é um especialista em PostgreSQL 16. Abaixo está o esquema (só a estrutura, sem dados)
+do banco de um help desk escolar. Escreva UMA consulta SQL, para PostgreSQL, que mostre o
+tempo médio de atendimento por categoria no mês passado.
+
+Detalhes:
+- "Tempo de atendimento" = data_fechamento - data_abertura, só dos chamados fechados.
+- "Mês passado" = os chamados ABERTOS em novembro de 2026 (hoje é 21/12/2026).
+- Colunas do resultado: categoria (o nome), chamados (quantos), horas_media (em horas, 1 casa).
+- Do mais lento para o mais rápido.
+- Use exatamente os nomes de tabela e coluna do esquema.
+
+[aqui vai o conteúdo do esquema_para_ia.sql, e mais nada]
+</pre></div>
+<p>O <code>ia/respostas_ia.sql</code> tem <strong>três respostas de IA</strong> para esse pedido, cada uma embaixo de um marcador <code>-- exercício ia1</code>, <code>ia2</code> e <code>ia3</code>, como no <code>respostas.sql</code> do <a href="bd6.html">BD6</a>. Elas foram escritas para o livro, no estilo das que uma IA costuma devolver, cada uma com os erros que mais aparecem; com a IA que você usar (o ChatGPT ou outra IA que a escola permitir), os erros vão ser outros, e a revisão é a mesma. Antes de ler o SQL, rode o juiz. O <code>esperado_ia.json</code> guarda a assinatura da resposta certa (calculada com o banco do livro, com a data de 21/12/2026), e o conferidor monta o banco num rascunho, roda cada resposta e desfaz tudo:</p>
+<div class="code plain"><pre tabindex="0">$ python conferir_consultas.py ia/respostas_ia.sql --esperado esperado_ia.json
+Conferindo ia/respostas_ia.sql (relógio congelado em 2026-12-21 12:00)
+   ia1: ERRO do banco: relation "tickets" does not exist
+   ia2: ERRO do banco: column ca.id does not exist
+   ia3: a quantidade de linhas bate, mas o conteúdo não: confira o filtro, as colunas e a ordem das colunas
+   ia4: falta fazer
+Resumo: 0 de 4 certo(s)
+</pre></div>
+<p>Nenhuma das três passou. Duas nem rodam; a terceira <strong>roda, dá 7 linhas com cara de certas e está errada</strong>: é a mais perigosa, porque é a que alguém copia para o relatório da coordenação. A revisão segue a <strong>checklist de revisão de SQL de IA</strong>, que vale para todo SQL que você não escreveu:</p>
+<ol>
+<li><strong>Nomes do nosso modelo.</strong> Toda tabela e coluna existe no esquema? Inglês (<code>tickets</code>, <code>created_at</code>), nomes “genéricos” (<code>id</code>, <code>name</code>) e plural (<code>categorias</code>) são o vício número um.</li>
+<li><strong>JOIN certo.</strong> Cada <code>JOIN</code> liga FK com PK (<code>ca.id_categoria = c.id_categoria</code>)? Algum <code>JOIN</code> <strong>multiplica linhas</strong> (uma tabela do lado N, como a <code>chamado_tecnico</code>, que tem dois técnicos para alguns chamados)? Conte as linhas antes e depois de cada <code>JOIN</code>.</li>
+<li><strong>Filtros de data.</strong> O período é o pedido? <code>BETWEEN</code> com <code>TIMESTAMP</code> perde o último dia (<code>'2026-11-30'</code> é 30/11 à meia-noite); use <code>&gt;=</code> no começo e <code>&lt;</code> no dia seguinte ao fim, como no <a href="bd11.html">BD11</a>. <code>now()</code> e <code>CURRENT_DATE</code> mudam a resposta de um dia para o outro.</li>
+<li><strong>NULL.</strong> O filtro joga fora quem tem <code>NULL</code> (<code>= NULL</code> não acha nada, <a href="bd6.html">BD6</a>)? O <code>count(coluna)</code> não conta os <code>NULL</code>; o <code>avg</code> ignora os <code>NULL</code> (e às vezes era para ignorar, às vezes não)?</li>
+<li><strong>Sufixo de FK.</strong> A FK tem o sufixo da tabela de origem (<code>numero_chamado</code>, <code>matricula_tecnico</code>, <code>id_categoria</code>)? <code>ct.numero</code> ou <code>ct.chamado_id</code> não existem.</li>
+<li><strong>MySQL × PostgreSQL.</strong> <code>TIMESTAMPDIFF</code>, <code>MONTH()</code>, <code>DATE_FORMAT</code>, <code>IFNULL</code>, <code>LIMIT 0, 5</code> e <code>AUTO_INCREMENT</code> são do MySQL. No PostgreSQL: <code>extract(epoch FROM …)</code>, <code>date_trunc</code>, <code>to_char</code>, <code>coalesce</code>, <code>LIMIT 5 OFFSET 0</code> e <code>GENERATED ALWAYS AS IDENTITY</code>.</li>
+<li><strong>O resultado bate com um número que você já sabe?</strong> Por exemplo: quantos chamados fechados foram abertos em novembro? Conte à mão (<code>SELECT count(*) …</code>) e compare com a soma da coluna <code>chamados</code>.</li>
+</ol>
+<p>Veja a <strong>resposta 1</strong>, a primeira a cair:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="k">name</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">categoria</span><span class="p">,</span>
+<span class="w">       </span><span class="n">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">chamados</span><span class="p">,</span>
+<span class="w">       </span><span class="n">ROUND</span><span class="p">(</span><span class="n">AVG</span><span class="p">(</span><span class="n">TIMESTAMPDIFF</span><span class="p">(</span><span class="k">HOUR</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">created_at</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">closed_at</span><span class="p">)),</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">horas_media</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">tickets</span><span class="w"> </span><span class="n">t</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">categories</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">category_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">id</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'closed'</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="k">MONTH</span><span class="p">(</span><span class="n">t</span><span class="mf">.</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">11</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="k">name</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">horas_media</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</pre></div>
+<p>Itens 1 e 6 da checklist, juntos. A IA ignorou o esquema e escreveu o “SQL de manual”: <code>tickets</code>, <code>categories</code>, <code>created_at</code> e <code>closed_at</code> não existem, o status é <code>'fechado'</code>, e <code>TIMESTAMPDIFF</code> e <code>MONTH</code> são funções do MySQL (o PostgreSQL não tem nenhuma das duas). E tem um erro escondido que sobreviveria à tradução dos nomes: <code>MONTH(…) = 11</code> pega novembro <strong>de qualquer ano</strong>. Corrigida, com os nomes do esquema e as funções do PostgreSQL:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">ca</span><span class="mf">.</span><span class="n">nome</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">categoria</span><span class="p">,</span>
+<span class="w">       </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">chamados</span><span class="p">,</span>
+<span class="w">       </span><span class="n">round</span><span class="p">(</span><span class="n">avg</span><span class="p">(</span><span class="k">extract</span><span class="p">(</span><span class="n">epoch</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">data_fechamento</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">data_abertura</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3600</span><span class="p">),</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">horas_media</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="n">c</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">categoria</span><span class="w"> </span><span class="n">ca</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ca</span><span class="mf">.</span><span class="n">id_categoria</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">id_categoria</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">data_abertura</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="s1">'2026-11-01'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">data_abertura</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="s1">'2026-12-01'</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">ca</span><span class="mf">.</span><span class="n">nome</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">horas_media</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</pre></div>
+<p>A subtração de dois <code>TIMESTAMP</code> dá um <code>interval</code> (o <a href="bd7.html">BD7</a>); o <code>extract(epoch FROM …)</code> transforma o intervalo em segundos, e o <code>/ 3600</code>, em horas. Com a correção no lugar da resposta 1, o conferidor diz <code>ia1: certo</code>, e o resultado é este:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">   categoria    | chamados | horas_media
+----------------+----------+-------------
+ computador     |        2 |        63.4
+ periférico     |        2 |        46.8
+ impressora     |        3 |        32.2
+ rede           |        3 |        25.4
+ software       |        2 |        12.4
+ projetor e som |        2 |         3.7
+ acesso e senha |        2 |         0.6
+</pre></div>
+<p>Dezesseis chamados. Confira com o item 7 da checklist: <code>SELECT count(*) FROM chamado WHERE status = 'fechado' AND data_abertura &gt;= '2026-11-01' AND data_abertura &lt; '2026-12-01';</code> dá <strong>16</strong>. As respostas 2 e 3 ficam para você (Lista, exercícios 9 e 10). Duas pistas: depois de corrigir o nome que a resposta 2 inventou, ela <strong>roda e continua errada</strong> (olhe a linha de “projetor e som” e o item 3 da checklist); e a resposta 3 tem o filtro de data certo para hoje (com o <code>CURRENT_DATE</code>, ele muda de mês sozinho em janeiro: bom para um relatório mensal, ruim para conferir), e mesmo assim dá <strong>18</strong> chamados em vez de 16.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o conferidor é o teste da consulta</span></div>
+<p>No <a href="lp12.html">LP12</a>, você escreveu testes para funções em Python: um caso com a resposta conhecida, e o <code>pytest</code> diz se a função passou. A consulta da IA é a mesma coisa: um <strong>caso de teste</strong> (o banco do livro, com o relógio congelado em 21/12/2026) e a <strong>resposta conhecida</strong> (a assinatura no <code>esperado_ia.json</code>). No trabalho, quando não há um conferidor pronto, você monta o seu: um banco de teste com poucas linhas que você <strong>escolheu</strong>, em que dá para fazer a conta à mão, e um resultado esperado escrito <strong>antes</strong> de rodar a consulta. Se o esperado foi escrito depois, ele não testa nada.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O projeto final: o help desk inteiro, num repositório que sobe do zero</h3><p> Em onze capítulos, o help desk ganhou um modelo (<a href="bd2.html">BD2</a> e <a href="bd3.html">BD3</a>), tabelas e restrições (<a href="bd4.html">BD4</a> e <a href="bd5.html">BD5</a>), 80 chamados (<a href="bd6.html">BD6</a>), relatórios e um programa em Python (<a href="bd7.html">BD7</a>), views e perfis (<a href="bd8.html">BD8</a>), funções, triggers e auditoria (<a href="bd9.html">BD9</a>), uma cópia em documentos no MongoDB (<a href="bd10.html">BD10</a>), as leituras da estação (<a href="bd11.html">BD11</a>) e, hoje, os vetores. Está tudo no seu Neon, e está tudo <strong>espalhado</strong>: um script em cada pasta de capítulo, um teste rodado à mão, uma consulta salva no DBeaver. O projeto final é juntar isso no repositório <code>helpdesk-bd</code> do jeito que um técnico entrega no trabalho: <strong>alguém que nunca viu o projeto clona, lê o README, roda os scripts na ordem e tem o mesmo banco que você</strong>. A <a href="bd12.html#figura-bd12-2">Figura BD12.2</a> mostra o caminho e o que fica no fim.</p>
+<figure id="figura-bd12-2"><a aria-label="Ampliar a figura BD12.2" class="ampliar" href="figuras/figBD122.webp"><img alt="Quatro colunas, da esquerda para a direita: Modelar (BD1 a BD3: da planilha ao SGBD, o modelo conceitual no docs/diagrama_er.png e o logico.json na 3FN), Construir (BD4 a BD7: os scripts 04_criar_tabelas, 05_restricoes, 06_popular com 80 chamados, 07_relatorios e o chamados_bd.py), Proteger (BD8 e BD9: as views, os perfis, a LGPD, os triggers e o backup) e Ir além do relacional (BD10 a BD12: o etl_chamados.py com 80 documentos, a estação com 4641 leituras e os vetores com o parecidos.py). À direita, a árvore da pasta helpdesk-bd, com README.md, .gitignore, .env.exemplo, docs, logico.json, sql do 00 ao 12, dados, os programas Python, os testes e o conferir_projeto.py. Embaixo, uma faixa com o comando python conferir_projeto.py --do-zero, que apaga, roda os 14 scripts na ordem e confere tudo numa transação desfeita, e o resultado 86 de 86 ok.. O projeto final junta o que cada capítulo entregou num repositório só, que sobe o banco do zero e se confere sozinho." height="600" loading="lazy" src="figuras/figBD122.webp" width="1600"/></a><figcaption><b>Figura BD12.2</b> O projeto final junta o que cada capítulo entregou num repositório só, que sobe o banco do zero e se confere sozinho.</figcaption></figure>
+<p>A estrutura é a da figura. Quatro regras fazem a diferença entre “uma pasta com arquivos” e “um projeto”:</p>
+<ol>
+<li><strong>Os scripts são numerados e têm uma ordem escrita.</strong> O número do capítulo vem na frente (<code>04_</code>, <code>05_</code>, … <code>12_</code>), e o README tem a <strong>tabela da ordem</strong>, porque o nome sozinho não basta: o <code>08_views.sql</code> vem antes do <code>08_permissoes.sql</code> (as permissões são dadas nas views), e o <code>12_vetores.sql</code> antes do <code>12_popular_vetores.sql</code>. O modelo do README está no <code>projeto/README_modelo.md</code>, com a tabela pronta; copie para a raiz do repositório como <code>README.md</code> e troque o que for seu.</li>
+<li><strong>O README responde a seis perguntas</strong>, como o do <a href="lp14.html">LP14</a>: <strong>o que ele faz</strong>, <strong>como subir o banco</strong>, <strong>como usar</strong>, <strong>como testar</strong>, <strong>limitações conhecidas</strong> e <strong>autoria</strong>. A seção de limitações não é confissão de fracasso: é o que um técnico precisa saber antes de usar (“os vetores vêm de um método simples, treinado só com 80 frases”; “os dados são inventados”).</li>
+<li><strong>Nada de segredo no Git.</strong> O <code>.gitignore</code> tem a linha <code>.env</code> desde o <a href="bd4.html">BD4</a> (a regra é a do <a href="lp3.html">LP3</a>), e o <code>.env.exemplo</code> mostra <strong>o formato</strong>, com placeholders: <code>DATABASE_URL=postgresql://USUARIO:SENHA@HOST/neondb?sslmode=require</code>. Se o exemplo precisar de uma senha de mentira para mostrar o formato, use <code>Senha@Exemplo</code> (na URL, <code>Senha%40Exemplo</code>, porque o <code>@</code> separa a senha do servidor); <strong>ela não funciona em lugar nenhum</strong> e está ali só para mostrar onde a senha vai, e que uma senha de verdade precisa ter letra maiúscula, minúscula, número e símbolo. Os perfis do <a href="bd8.html">BD8</a> também não levam senha no script: a senha é criada à mão, fora do Git.</li>
+<li><strong>O banco sobe do zero, e isso é testado.</strong> O <code>sql/00_apagar_tudo.sql</code> desfaz tudo o que os scripts 04 a 12 criam, na ordem contrária à da criação (quem aponta sai antes de quem é apontado: a <code>chamado_vetor</code> antes da <code>chamado</code>, o trigger antes da função dele), e tira os perfis do <a href="bd8.html">BD8</a> do jeito do <code>08_apagar_perfis.sql</code>. A extensão <code>vector</code> fica: ela é do banco, e não do projeto. <strong>Não rode o 00 à toa:</strong> ele apaga de verdade. Antes, um <code>pg_dump</code> (o backup do <a href="bd9.html">BD9</a>) ou um <strong>branch</strong> no Neon (uma cópia do banco, que você apaga depois).</li>
+</ol>
+<p>Para conferir as quatro regras, e mais um pouco, há o <code>projeto/conferir_projeto.py</code>. Copie para a raiz do <code>helpdesk-bd</code> e rode lá dentro, com o seu <code>.env</code>. Ele confere os arquivos (as seis seções do README, sem acento ou com acento; o <code>.env</code> no <code>.gitignore</code> e <strong>fora</strong> do Git, pelo <code>git ls-files</code>; os scripts; o diagrama; o modelo lógico; a apresentação; os programas; pelo menos um <code>test_*.py</code>) e, depois, o banco: as 14 tabelas, as 5 views, as 6 funções, a procedure, os 2 triggers, os 3 perfis, a extensão <code>vector</code>, as contagens do livro e três testes de <strong>comportamento</strong>: o trigger de fechamento grava a data do servidor (mesmo que alguém mande outra), a busca por semelhança acha o 69 para o 44 e o <code>tecnico_role</code> <strong>não</strong> lê o e-mail dos usuários. Tudo dentro de uma transação que ele <strong>desfaz</strong> no fim: o seu banco não muda. Primeiro, só os arquivos, num repositório de teste montado com os arquivos do livro e sem o diagrama:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">$ python conferir_projeto.py --so-arquivos
+Arquivos de repo_teste/
+  ok    README.md com as 6 seções
+  ok    .gitignore com a linha .env
+  ok    .env fora do Git
+  ok    sql/00_apagar_tudo.sql
+  (… mais 28 linhas ok …)
+  FALTA falta o diagrama em docs/ (diagrama_er.png, do BD2)
+Resumo: 32 de 33 ok — corrija o que está como FALTA e rode de novo
+</pre></div>
+<p>Com o diagrama do <a href="bd2.html">BD2</a> no lugar (<code>docs/diagrama_er.png</code>) e o banco no estado do fim do BD12, sem <code>--so-arquivos</code> (o fim da saída):</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">Banco
+  ok    tabela usuario
+  (… as 14 tabelas, as views, as funções, a procedure, os triggers e os perfis …)
+  ok    extensão vector
+  ok    chamado: 80 linha(s)
+  ok    chamado_vetor: 80 linha(s)
+  ok    estacao.leitura: 4641 linha(s)
+  ok    o trigger de fechamento grava a data do servidor
+  ok    a busca por semelhança acha o 69 para o chamado 44
+  ok    o tecnico_role não lê o e-mail dos usuários (LGPD)
+Resumo: 71 de 71 ok
+</pre></div>
+<p>E a prova de que ele sobe do zero, com o <code>--do-zero</code>: antes de conferir o banco, ele roda o <code>00_apagar_tudo.sql</code> e os 14 scripts, na ordem do README, na mesma transação (o começo e o fim da saída):</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">$ python conferir_projeto.py --do-zero
+(… os arquivos, 33 ok …)
+Do zero (tudo será desfeito no fim)
+  ok    rodou o sql/00_apagar_tudo.sql
+  ok    rodou o sql/04_criar_tabelas.sql
+  ok    rodou o sql/05_restricoes.sql
+  ok    rodou o sql/06_popular.sql
+  ok    rodou o sql/07_relatorios.sql
+  (… os outros 10 scripts …)
+Banco
+  (… as 38 conferências do banco …)
+Resumo: 86 de 86 ok
+</pre></div>
+<p>No teste do livro, ele rodou também num servidor PostgreSQL 16 novo, vazio, só com o pgvector, com um usuário que não é superusuário (como o <code>neondb_owner</code> do Neon): os 14 scripts subiram o banco inteiro, e os dois resumos deram 71 de 71 e 86 de 86. Se um script falhar no <code>--do-zero</code>, o conferidor diz <strong>qual</strong> e mostra a mensagem do banco; os culpados mais comuns estão no Erro comum. Os documentos do MongoDB (<a href="bd10.html">BD10</a> e <a href="bd11.html">BD11</a>) não são conferidos por padrão, porque precisam do Atlas; com <code>--mongo</code>, ele conta também os chamados no MongoDB. O seu <code>07_relatorios.sql</code> é seu: ele só precisa rodar sem erro (são consultas, não mudam nada).</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">“funciona na minha máquina” não é entrega</span></div>
+<p>O banco no seu Neon foi construído em 40 semanas, com scripts rodados, corrigidos e rodados de novo, um <code>ALTER TABLE</code> esquecido no DBeaver, uma linha apagada à mão. Ninguém mais consegue refazer esse caminho. Os scripts numerados são a <strong>receita</strong>, e o <code>--do-zero</code> prova que a receita, sozinha, dá o mesmo bolo. É o que as equipes chamam de <strong>reprodutibilidade</strong>, e é a base das <em>migrations</em> (os scripts numerados que os frameworks web rodam em ordem, um de cada vez, para levar o banco de uma versão para a outra), que você vai ver no 3º ano.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Apresentar o projeto: 5 minutos, um roteiro, uma demonstração</h3><p> O último pedaço da entrega é contar o que você fez, para a turma e para a professora, em <strong>5 minutos</strong>, com um <strong>roteiro curto</strong> em <code>docs/apresentacao.md</code> (ou <code>.pdf</code>, ou slides). Cinco minutos é pouco, e isso é de propósito: no trabalho, a reunião com o cliente ou com a coordenação também é curta, e quem fala de tudo não diz nada. Um roteiro que funciona:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tempo</th>
+<th scope="col">O que mostrar</th>
+<th scope="col">Dica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00 a 0:45</td>
+<td><strong>O problema</strong>: o help desk da escola, quem usa, que pergunta ele responde</td>
+<td>Uma frase sem palavra técnica: “a coordenação quer saber quanto tempo cada chamado leva”</td>
+</tr>
+<tr>
+<td>0:45 a 1:45</td>
+<td><strong>O modelo</strong>: o diagrama do <a href="bd2.html">BD2</a>, com as 3 ou 4 tabelas principais</td>
+<td>Aponte o N:N entre técnico e chamado e diga por que ele existe</td>
+</tr>
+<tr>
+<td>1:45 a 3:15</td>
+<td><strong>A demonstração</strong>, ao vivo: um relatório do <a href="bd7.html">BD7</a>, o trigger do <a href="bd9.html">BD9</a> fechando um chamado (a data do servidor aparece) e o <code>parecidos.py</code> com um texto <strong>que a turma sugerir</strong></td>
+<td>Ensaie antes; tenha um print de reserva, caso a internet caia</td>
+</tr>
+<tr>
+<td>3:15 a 4:15</td>
+<td><strong>A segurança</strong>: um perfil do <a href="bd8.html">BD8</a> que não lê o e-mail (o erro <code>permission denied</code> na tela é uma vitória) e a regra da LGPD para a IA</td>
+<td>Mostre o erro, não esconda</td>
+</tr>
+<tr>
+<td>4:15 a 5:00</td>
+<td><strong>As limitações</strong> do README e <strong>o que você faria a seguir</strong></td>
+<td>“Com mais tempo, eu…”: é a parte que mais mostra que você entendeu</td>
+</tr>
+</tbody>
+</table></div>
+<p>Na demonstração do <code>parecidos.py</code>, a turma vai tentar quebrar a busca (“beamer travado”, “o datashow pifou”). Ótimo: é a hora de explicar a limitação do Passo 2, com a mensagem do programa na tela (<code>Não deu: nenhuma palavra do texto existe no vocabulário dos 80 chamados</code>). Saber dizer <strong>onde o seu sistema para de funcionar</strong> vale mais do que um sistema que parece perfeito.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">quem ouve não leu o seu código</span></div>
+<p>Para a turma, o <code>CROSS JOIN LATERAL</code> não diz nada; “para cada chamado sem categoria, o banco procura o mais parecido que já tem categoria” diz tudo. Fale do <strong>problema</strong> e do <strong>resultado</strong>, mostre o código só quando a pergunta for “como”, e sempre com uma tela que dê para ler do fundo da sala (fonte grande no DBeaver: <code>Ctrl</code> + <code>+</code>). Termine com uma frase que resume, e não com “é isso”. E combine com a dupla quem fala o quê <strong>antes</strong>: duas pessoas dizendo a mesma coisa gastam metade do tempo.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type "vector" does not exist</code> no <code>CREATE TABLE</code></td>
+<td>A extensão não foi ligada neste banco</td>
+<td><code>CREATE EXTENSION IF NOT EXISTS vector;</code> (uma vez por banco; o <code>12_vetores.sql</code> já faz)</td>
+</tr>
+<tr>
+<td><code>permission denied to create extension "vector"</code> (com <code>HINT: Must be superuser to create this extension.</code>)</td>
+<td>Num PostgreSQL comum, só o superusuário liga o pgvector</td>
+<td>No Neon, rode como o dono do banco (<code>neondb_owner</code>). Num servidor próprio, peça ao administrador</td>
+</tr>
+<tr>
+<td><code>type "vector" does not exist</code> no conferidor, com a extensão ligada</td>
+<td>O conferidor monta um esquema de rascunho, e o tipo <code>vector</code> mora no <code>public</code></td>
+<td>O <code>12_caminho_conferidor.sql</code> põe o <code>public</code> no caminho; ele já está na montagem do <code>esperado.json</code></td>
+</tr>
+<tr>
+<td><code>expected 32 dimensions, not 3</code></td>
+<td>O vetor tem um tamanho diferente do <code>vector(32)</code> da coluna</td>
+<td>Todo vetor da tabela sai do <strong>mesmo</strong> modelo, com o mesmo tamanho; um vetor feito à mão não entra</td>
+</tr>
+<tr>
+<td><code>different vector dimensions 3 and 2</code></td>
+<td>Comparou vetores de tamanhos diferentes</td>
+<td>Os dois lados do <code>&lt;=&gt;</code> precisam ter o mesmo tamanho</td>
+</tr>
+<tr>
+<td><code>invalid input syntax for type vector: "1,2,3"</code> (com <code>DETAIL: Vector contents must start with "[".</code>)</td>
+<td>O vetor como texto precisa de colchetes</td>
+<td><code>'[1,2,3]'::vector</code>; no CSV, a coluna entre aspas: <code>"[0.26,…]"</code></td>
+</tr>
+<tr>
+<td><code>[0,0,0] &lt;=&gt; [1,2,3]</code> deu <code>NaN</code></td>
+<td>O vetor de zeros não tem direção, e o cosseno divide pela norma</td>
+<td>Não grave vetor de zeros; o <code>vetor_texto.py</code> recusa texto sem palavra conhecida</td>
+</tr>
+<tr>
+<td>O próprio chamado veio em 1º lugar, com distância 0</td>
+<td>Faltou tirar ele da busca</td>
+<td><code>WHERE v.numero_chamado &lt;&gt; 44</code></td>
+</tr>
+<tr>
+<td>A busca trouxe os <strong>menos</strong> parecidos</td>
+<td><code>ORDER BY … DESC</code></td>
+<td>Distância: do menor para o maior (sem <code>DESC</code>). Semelhança (<code>1 - distância</code>): com <code>DESC</code></td>
+</tr>
+<tr>
+<td>A busca trouxe tudo, numa ordem qualquer</td>
+<td>Filtrou pela distância (<code>&lt; 0.5</code>) sem <code>ORDER BY</code>, ou o <code>LIMIT</code> sem <code>ORDER BY</code></td>
+<td><code>ORDER BY embedding &lt;=&gt; alvo LIMIT 5</code>: o <code>LIMIT</code> só faz sentido depois da ordem</td>
+</tr>
+<tr>
+<td><code>insert or update on table "chamado_vetor" violates foreign key constraint "chamado_vetor_numero_chamado_fkey"</code></td>
+<td>Vetor de um chamado que não existe</td>
+<td>Carregue os chamados (o <code>06_popular.sql</code>) antes dos vetores</td>
+</tr>
+<tr>
+<td><code>duplicate key value violates unique constraint "chamado_vetor_pkey"</code></td>
+<td>Importou o CSV duas vezes</td>
+<td>O <code>parecidos.py --carregar</code> usa <code>ON CONFLICT DO UPDATE</code>; o <code>\copy</code> e o DBeaver, não</td>
+</tr>
+<tr>
+<td><code>cannot use subquery in CALL argument</code></td>
+<td>O <code>CALL</code> do PostgreSQL não aceita <code>(SELECT …)</code> como argumento</td>
+<td>Guarde o valor numa variável (bloco <code>DO</code>, <a href="bd9.html">BD9</a>) ou passe o valor direto</td>
+</tr>
+<tr>
+<td>O <code>EXPLAIN</code> não mostra o índice HNSW</td>
+<td>Com 80 linhas, ler tudo é mais barato</td>
+<td>Normal. Só para ver: <code>SET enable_seqscan = off;</code> (e depois <code>RESET enable_seqscan;</code>)</td>
+</tr>
+<tr>
+<td>A IA escreveu <code>tickets</code>, <code>created_at</code>, <code>TIMESTAMPDIFF</code></td>
+<td>Ela não usou o esquema, ou o esquema não foi junto</td>
+<td>Cole o <code>esquema_para_ia.sql</code> e peça “use exatamente os nomes do esquema”; revise com a checklist</td>
+</tr>
+<tr>
+<td>O SQL da IA rodou e o total de chamados ficou maior</td>
+<td>Um <code>JOIN</code> com tabela do lado N multiplicou as linhas</td>
+<td>Conte antes e depois do <code>JOIN</code>; tire o <code>JOIN</code> que a pergunta não pede</td>
+</tr>
+<tr>
+<td>O SQL da IA perdeu o último dia do mês</td>
+<td><code>BETWEEN '2026-11-01' AND '2026-11-30'</code> com <code>TIMESTAMP</code> para às 0h do dia 30</td>
+<td><code>&gt;= '2026-11-01' AND &lt; '2026-12-01'</code></td>
+</tr>
+<tr>
+<td>O conferidor diz “certo” hoje e “errado” amanhã</td>
+<td>A consulta usa <code>now()</code> ou <code>CURRENT_DATE</code>, e o esperado foi feito com o relógio do livro</td>
+<td>O conferidor congela o relógio em 21/12/2026 12h; para o enunciado, use a data escrita</td>
+</tr>
+<tr>
+<td>O <code>--do-zero</code> parou no <code>08_permissoes.sql</code> com <code>role "…" already exists</code></td>
+<td>Os perfis são do servidor inteiro, não do banco: ficaram de outro banco ou de outra tentativa</td>
+<td>Rode o <code>00_apagar_tudo.sql</code> antes (o <code>--do-zero</code> faz). Se o perfil é usado em <strong>outro</strong> banco do mesmo servidor, ele não pode ser apagado: use um projeto Neon só para o help desk</td>
+</tr>
+<tr>
+<td>O <code>conferir_projeto.py</code> diz <code>.env</code> <strong>dentro</strong> do Git</td>
+<td>Ele foi commitado antes de entrar no <code>.gitignore</code></td>
+<td><code>git rm --cached .env</code>, commit, e <strong>troque a senha no Neon</strong> (o histórico guarda a velha)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>O Passo 5 foi a IA <strong>escrevendo</strong> SQL. Ela também é uma <strong>usuária</strong> do que você fez hoje: os sistemas de “pergunte aos seus documentos” das empresas guardam o texto em vetores, buscam os trechos mais parecidos com a pergunta (exatamente a consulta do Passo 4) e mandam esses trechos para um modelo de linguagem escrever a resposta. O nome disso é <strong>RAG</strong> (<em>Retrieval-Augmented Generation</em>, “geração aumentada por recuperação”), e o Vá além 3 monta um. Para pedir ajuda a uma IA no projeto final, três regras, que juntam as de todos os capítulos: (1) <strong>o que vai</strong>: o <code>esquema_para_ia.sql</code>, o enunciado, três linhas <strong>inventadas</strong>, a mensagem de erro (sem a string de conexão); <strong>o que não vai, nunca</strong>: o <code>.env</code>, a exportação de uma tabela, a descrição de um chamado real, nome, e-mail ou telefone de alguém. (2) <strong>Peça pequeno e específico</strong>: “a consulta do tempo médio por categoria, com estas colunas, deste período” dá certo mais vezes que “faça os relatórios do meu help desk”. (3) <strong>Prove contra o banco</strong>: conferidor, checklist, uma conta à mão. Peça também para a IA <strong>revisar</strong> o seu README (“o que um técnico que nunca viu o projeto não entenderia?”) e para <strong>fazer perguntas</strong> sobre a sua apresentação, como se fosse a coordenação; não peça que ela escreva por você: na apresentação, quem responde é você. Vícios para procurar quando a IA escreve sobre vetores: <code>CREATE EXTENSION pgvector</code> (o nome da extensão é <code>vector</code>), <code>vector</code> sem o tamanho, <code>ORDER BY similarity DESC</code> com a <strong>distância</strong> (inverte tudo), um índice <code>ivfflat</code> criado <strong>antes</strong> de carregar os dados (ele aprende com os dados que já estão lá), e a sugestão de “treinar um modelo” para 80 frases.</p>
+<h2 id="no-celular">No celular</h2>
+<p>O pgvector e o projeto final precisam do Neon e do computador do laboratório. No celular, três coisas funcionam. A <strong>Tarefa 2 do Para casa</strong> roda inteira no <strong>Pydroid 3</strong>: é uma busca por semelhança em Python puro, com vetores de 3 números feitos à mão, sem banco e sem internet, com os testes prontos (instale o <code>pytest</code> pelo menu <em>Pip</em>; não foi testado num celular). O <strong>SQL Editor do Neon</strong> abre no navegador do celular e roda as consultas do Passo 4 no seu banco (com o pgvector ligado, ele aceita <code>SELECT '[1,1,0]'::vector &lt;=&gt; '[0.9,0.8,0]'::vector;</code>, que dá 0,0017, a distância entre A e B do Passo 1, que o <code>distancia.py</code> arredondou para 0,002). E o roteiro da apresentação se escreve e se ensaia no celular, com o cronômetro: 5 minutos, em voz alta, duas vezes.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vetor; dimensão</td>
+<td>Vector; dimension</td>
+</tr>
+<tr>
+<td>Representação vetorial (de um texto)</td>
+<td>Embedding</td>
+</tr>
+<tr>
+<td>Modelo de representação</td>
+<td>Embedding model</td>
+</tr>
+<tr>
+<td>Busca por semelhança; busca semântica</td>
+<td>Similarity search; semantic search</td>
+</tr>
+<tr>
+<td>Vizinhos mais próximos</td>
+<td>Nearest neighbors (k-NN)</td>
+</tr>
+<tr>
+<td>Distância do cosseno; semelhança do cosseno</td>
+<td>Cosine distance; cosine similarity</td>
+</tr>
+<tr>
+<td>Distância euclidiana</td>
+<td>Euclidean (L2) distance</td>
+</tr>
+<tr>
+<td>Produto escalar; norma</td>
+<td>Dot product (inner product); norm</td>
+</tr>
+<tr>
+<td>Normalizar (o vetor)</td>
+<td>Normalize</td>
+</tr>
+<tr>
+<td>Frequência do termo × inverso da frequência nos documentos</td>
+<td>TF-IDF (term frequency–inverse document frequency)</td>
+</tr>
+<tr>
+<td>Redução de dimensão</td>
+<td>Dimensionality reduction (SVD)</td>
+</tr>
+<tr>
+<td>Vocabulário; palavra desconhecida</td>
+<td>Vocabulary; out-of-vocabulary word</td>
+</tr>
+<tr>
+<td>Extensão (do PostgreSQL)</td>
+<td>Extension</td>
+</tr>
+<tr>
+<td>Índice aproximado</td>
+<td>Approximate nearest neighbor (ANN) index</td>
+</tr>
+<tr>
+<td>Mundo pequeno navegável em camadas</td>
+<td>Hierarchical Navigable Small World (HNSW)</td>
+</tr>
+<tr>
+<td>Subconsulta lateral</td>
+<td>Lateral subquery (<code>LATERAL</code>)</td>
+</tr>
+<tr>
+<td>Geração aumentada por recuperação</td>
+<td>Retrieval-Augmented Generation (RAG)</td>
+</tr>
+<tr>
+<td>Pedido (para a IA)</td>
+<td>Prompt</td>
+</tr>
+<tr>
+<td>Alucinação</td>
+<td>Hallucination</td>
+</tr>
+<tr>
+<td>Revisão de código</td>
+<td>Code review</td>
+</tr>
+<tr>
+<td>Reprodutibilidade</td>
+<td>Reproducibility</td>
+</tr>
+<tr>
+<td>Migração (de banco)</td>
+<td>Migration</td>
+</tr>
+<tr>
+<td>Repositório; clonar</td>
+<td>Repository; clone</td>
+</tr>
+<tr>
+<td>Arquivo leia-me</td>
+<td>README</td>
+</tr>
+<tr>
+<td>Demonstração</td>
+<td>Demo</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) <strong>O chamado novo já avisa: “parecido com o 69”.</strong> No <code>chamados_bd.py</code> do <a href="bd7.html">BD7</a>, a função <code>novo_chamado</code> pergunta a descrição, a sala e a prioridade, e chama a <code>abrir_chamado</code>. Acrescente, <strong>antes</strong> de gravar, a busca do Passo 4: importe o <code>parecidos_com_texto</code> do <code>parecidos.py</code> e mostre os 3 chamados mais parecidos com a descrição digitada, com o status de cada um. Se o mais parecido estiver <strong>aberto</strong> ou <strong>em atendimento</strong> e com distância abaixo de 0,2, pergunte (com o <code>perguntar_sim_ou_nao</code>, que já existe) se a pessoa quer abrir mesmo assim. Se a busca não der (palavra nenhuma no vocabulário, o <code>ValueError</code> do <code>parecidos.py</code>), o programa <strong>não pode parar</strong>: avisa e abre o chamado normalmente. E o chamado novo precisa ganhar o seu vetor, gravado na <code>chamado_vetor</code> depois do <code>INSERT</code>, na mesma transação. <em>Confira:</em> abra “Projetor da 105 desligando sozinho” e veja o aviso do 69 (em atendimento, 0,033); abra “beamer travado” e veja o chamado ser aberto, com o aviso; depois, <code>SELECT count(*) FROM chamado_vetor;</code> dá 81, e não 82: qual dos dois ficou sem vetor, e por quê? Desfaça no fim (apague os dois chamados: o <code>ON DELETE CASCADE</code> leva os vetores).</p>
+<p>(b) <strong>A busca é boa? Quem decide é gente.</strong> O <code>parecidos.py</code> sempre devolve 5 chamados, mesmo quando nenhum é parecido. Escolha 10 chamados do banco, de categorias diferentes, e, para cada um, rode a busca e marque, <strong>lendo</strong> as descrições, quantos dos 5 são de fato o mesmo tipo de problema. A conta “acertos ÷ 5” de cada um, na média dos 10, é a <strong>precisão em 5</strong> (<em>precision at 5</em>), a medida mais usada para avaliar uma busca. Faça a mesma conta com o <code>LIKE</code> do <a href="bd6.html">BD6</a> (a primeira palavra importante da descrição: <code>WHERE descricao ILIKE '%projetor%'</code>, os 5 primeiros pelo número). Qual ganhou? Em que tipo de chamado cada um erra? Escreva o resultado numa tabela no README, na seção de limitações. <em>Confira:</em> com um colega, troquem 3 dos 10 chamados e marquem sem olhar a marcação do outro. Se vocês discordaram, o que isso diz sobre “avaliar busca”?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem. São três tipos de exercício, cada um com o seu conferidor, todos sobre os <strong>80 chamados e os 80 vetores do livro</strong>:</p>
+<ul>
+<li><strong>SQL</strong> (1, 3 a 8, 13 e 14): teste no DBeaver e escreva a resposta embaixo do marcador <code>-- exercício N</code> do <code>respostas.sql</code>. Confira com <code>python conferir_consultas.py respostas.sql</code> (ou <code>--so 5</code>). É o conferidor do <a href="bd6.html">BD6</a>, sem mudança nenhuma: ele monta as tabelas, os chamados e os vetores num esquema de rascunho, com o relógio congelado em 21/12/2026 12h, compara com uma assinatura e desfaz tudo no fim.</li>
+<li><strong>SQL de IA</strong> (9 a 11): corrija no lugar, no <code>ia/respostas_ia.sql</code>, e confira com <code>python conferir_consultas.py ia/respostas_ia.sql --esperado esperado_ia.json</code> (ou <code>--so ia2</code>).</li>
+<li><strong>Python</strong> (2 e 12): complete o <code>lista/vetores.py</code> e rode <code>pytest lista</code>.</li>
+</ul>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>(SQL)</strong> Os vetores chegaram inteiros? Uma linha com <code>vetores</code> (quantos há) e <code>dimensoes</code> (o menor <code>vector_dims</code> entre eles). <em>Confira:</em> você já viu os dois números. Se der <code>function min(vector) does not exist</code>, o <code>min</code> precisa de um número, e não de um vetor.</li>
+<li><strong>(Python)</strong> No <code>lista/vetores.py</code>, complete a <code>distancia_euclidiana(a, b)</code> (a distância “de régua” entre as pontas das setas, o <code>&lt;-&gt;</code> do pgvector: a raiz da soma dos quadrados das diferenças) e a <code>distancia_cosseno(a, b)</code> (1 menos o cosseno, o <code>&lt;=&gt;</code>), as duas com <code>ValueError</code> para tamanhos diferentes, e a segunda também para o vetor só de zeros. Use o <code>distancia.py</code> do Passo 1. <em>Confira:</em> <code>pytest lista</code> passa os 5 primeiros testes (os outros 5 são do exercício 12). A distância euclidiana de <code>[0, 0]</code> a <code>[3, 4]</code> é um número que você conhece do triângulo 3-4-5.</li>
+<li><strong>(SQL)</strong> A distância do cosseno entre o chamado 1 e o 80, com 4 casas (<code>distancia</code>). Os dois vetores estão na mesma tabela: junte a <code>chamado_vetor</code> com ela mesma. <em>Confira:</em> um número só, perto do que a consulta 4.3 mostrou com 3 casas.</li>
+<li><strong>(SQL)</strong> Número e descrição dos 3 chamados mais parecidos com o 21 (“Impressora sem toner”), sem o próprio 21. <em>Confira:</em> 3 linhas, todas de impressora. Um deles <strong>não</strong> fala de toner e veio antes de um que fala: por quê? (Pense no que a redução para 32 números faz com uma palavra que aparece pouco.)</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>(SQL)</strong> Os 5 mais parecidos com o chamado 2 (“Projetor sem imagem”) que <strong>não</strong> estão fechados: <code>numero</code>, <code>descricao</code>, <code>status</code> e <code>distancia</code> (3 casas), pela distância; no empate, pelo número. <em>Confira:</em> 5 linhas; o primeiro é um projetor <strong>aberto</strong>, e dois dos cinco nem são projetor. Se o 2 aparecer, ele não deveria: está fechado.</li>
+<li><strong>(Python e SQL)</strong> Chegou o chamado “Impressora da secretaria sem toner de novo”. Gere o vetor com <code>python vetor_texto.py "Impressora da secretaria sem toner de novo"</code>, cole na consulta (<code>'[…]'::vector</code>) e mostre número e descrição dos 3 mais parecidos. <em>Confira:</em> 3 linhas, e uma delas é o 21. Alguma palavra ficou de fora do vocabulário?</li>
+<li><strong>(SQL)</strong> Quantos chamados (sem contar o próprio) têm <strong>semelhança</strong> de pelo menos 0,8 com o chamado 1 (<code>parecidos</code>)? Semelhança é <code>1 - distância</code>. <em>Confira:</em> um número pequeno. Releia a consulta 4.3: dois dos chamados dela entram na conta.</li>
+<li><strong>(SQL)</strong> O chamado mais “típico” da categoria <code>'projetor e som'</code>: número e descrição do chamado <strong>dessa categoria</strong> que fica mais perto do <strong>vetor médio</strong> da categoria. O pgvector tem o <code>avg</code> de vetores: <code>avg(embedding)</code> devolve um vetor, a média número a número. <em>Confira:</em> 1 linha, um projetor. Faça o mesmo para <code>'impressora'</code> (no DBeaver, sem conferidor): qual saiu?</li>
+<li><strong>(SQL de IA)</strong> Corrija a <strong>resposta 2</strong> do <code>ia/respostas_ia.sql</code>. Primeiro, o erro que o banco mostra; depois, rode de novo: ela passa a rodar e continua errada. Ache o segundo erro com a checklist do Passo 5 e escreva os dois num comentário <code>-- erro:</code> (qual item da checklist pegou cada um). <em>Confira:</em> <code>--so ia2</code> diz <code>certo</code>. Antes de corrigir o segundo erro, compare a linha de <code>'projetor e som'</code> com o resultado do Passo 5: qual chamado sumiu? Ache ele com um <code>SELECT</code>.</li>
+<li><strong>(SQL de IA)</strong> Corrija a <strong>resposta 3</strong>. Ela roda, tem o filtro de data certo para hoje e dá 18 chamados em vez de 16. Ache quais chamados foram contados duas vezes (dica: <code>SELECT numero_chamado, count(*) FROM chamado_tecnico GROUP BY numero_chamado HAVING count(*) &gt; 1;</code>) e explique o porquê no comentário. Depois, troque o filtro do <code>CURRENT_DATE</code> por datas escritas: por que, para um relatório de <strong>novembro</strong>, é mais seguro? <em>Confira:</em> <code>--so ia3</code> diz <code>certo</code>.</li>
+<li><strong>(SQL de IA, a sua vez)</strong> No marcador <code>ia4</code>: quantos chamados cada técnico atendeu em <strong>dezembro de 2026</strong> (pela <code>data_atendimento</code> da <code>chamado_tecnico</code>), com as colunas <code>tecnico</code> (o nome) e <code>chamados</code>, do maior para o menor; no empate, pelo nome. Peça ao ChatGPT ou a outra IA que a escola permitir, <strong>só com o <code>esquema_para_ia.sql</code></strong> e o enunciado (escreva o seu pedido, no estilo do <code>pedido.txt</code>, num comentário acima da consulta), ou escreva à mão, se preferir. Revise com a checklist <strong>antes</strong> de rodar. <em>Confira:</em> <code>--so ia4</code> diz <code>certo</code>; o primeiro da lista atendeu 3. Se a IA errou, anote qual item da checklist pegou.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="12">
+<li><strong>(Python)</strong> No <code>lista/vetores.py</code>, complete a <code>ler_vetores(caminho)</code> (lê o <code>dados/vetores_chamados.csv</code> com o <code>csv.DictReader</code> do <a href="lp10.html">LP10</a> e devolve um dicionário <code>{numero: [32 números]}</code>, com o número como <code>int</code>; o vetor vem como texto <code>"[0.2643,…]"</code>: tire os colchetes e separe pelas vírgulas) e a <code>mais_parecidos(alvo, vetores, k=5, ignorar=None)</code>, que faz em Python o que a consulta 4.2 faz no banco: a lista dos <code>k</code> pares <code>(numero, distancia)</code> mais perto, da menor distância para a maior, no empate pelo número, sem o número <code>ignorar</code>. Use o <code>sorted</code> com <code>key</code> do <a href="lp12.html">LP12</a> (a chave pode ser uma tupla: <code>(distancia, numero)</code>). <em>Confira:</em> <code>pytest lista</code> passa os 10 testes; o último confere que o seu Python dá <strong>o mesmo</strong> top 5 do pgvector para o 44.</li>
+<li><strong>(SQL)</strong> Para cada chamado <strong>aberto</strong>: <code>numero</code>, <code>descricao</code>, o chamado <strong>fechado</strong> mais parecido com ele (<code>fechado_parecido</code>) e quantas horas esse fechado levou para fechar (<code>horas</code>, 1 casa), pelo número. É a pergunta do técnico: “já resolvemos isso? Quanto tempo levou?”. Use o <code>CROSS JOIN LATERAL</code> da consulta 4.5. <em>Confira:</em> 8 linhas, uma por chamado aberto (<code>SELECT count(*) FROM chamado WHERE status = 'aberto';</code>). O 80 deve achar o 1, e o 77, o 30.</li>
+<li><strong>(SQL)</strong> Possíveis repetidos <strong>da mesma sala</strong>: os pares de chamados da mesma <code>sala</code> com distância abaixo de 0,1, com <code>chamado_a</code>, <code>chamado_b</code> (o menor número primeiro), <code>sala</code> e <code>distancia</code> (3 casas), pela distância; no empate, pelo <code>chamado_a</code>. Você vai precisar de quatro tabelas no <code>FROM</code>: a <code>chamado</code> duas vezes e a <code>chamado_vetor</code> duas vezes. <em>Confira:</em> 5 linhas, e a primeira é o par 1 e 80. Dos cinco pares, quais você mandaria o técnico olhar, e quais são falso alarme? (Leia as descrições.)</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes. Teste num esquema de rascunho (<code>CREATE SCHEMA rascunho_seunome;</code>, e <code>DROP SCHEMA rascunho_seunome CASCADE;</code> no fim) ou num branch do Neon.</p>
+<ol>
+<li><strong>O HNSW de verdade: muitos vetores, <code>EXPLAIN ANALYZE</code> e o <code>ef_search</code>.</strong> Com 80 linhas, o índice nem é usado. Crie uma tabela <code>teste_vetor (id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY, embedding vector(32))</code> e encha com 20 mil vetores aleatórios: <code>INSERT INTO teste_vetor (embedding) SELECT array(SELECT random() - 0.5 FROM generate_series(1, 32) WHERE g &gt; 0)::vector FROM generate_series(1, 20000) AS g;</code> (o <code>WHERE g &gt; 0</code> obriga o banco a sortear um vetor novo para cada linha: sem ele, a subconsulta roda uma vez só e as 20 mil linhas ficam iguais). Meça a busca dos 5 mais perto do vetor do <code>id</code> 1 com <code>EXPLAIN ANALYZE</code> (ele roda de verdade e mostra o tempo), sem índice e depois com <code>CREATE INDEX ON teste_vetor USING hnsw (embedding vector_cosine_ops);</code>. No teste do livro, num computador comum: sem índice, <code>Seq Scan</code> + <code>Sort</code> e cerca de 6 ms; criar o índice levou 4,5 s; com ele, <code>Index Scan</code> e menos de 1 ms, com os <strong>mesmos</strong> 5 resultados. Mude o <code>SET hnsw.ef_search = 10;</code> (o padrão é 40) e depois <code>= 200</code>, e compare os resultados e o tempo: é a troca entre precisão e velocidade do Fundamento do Passo 4. Com 100 mil vetores, a criação do índice levou 2 minutos e o banco avisou <code>hnsw graph no longer fits into maintenance_work_mem</code>: no Neon gratuito, fique nos 20 mil, e apague a tabela no fim. Documentação: o README do pgvector, seções <em>HNSW</em> e <em>Query Options</em> (<a href="https://github.com/pgvector/pgvector" rel="noopener">github.com/pgvector/pgvector</a>).</li>
+<li><strong>Vetores de verdade: um modelo de embeddings.</strong> Num computador com internet liberada para o site da Hugging Face (o do laboratório pode não ter), instale <code>pip install sentence-transformers</code> e gere os vetores das 80 descrições com um modelo pequeno e multilíngue, como o <code>paraphrase-multilingual-MiniLM-L12-v2</code> (384 números por texto: <code>SentenceTransformer(nome).encode(textos, normalize_embeddings=True)</code>). Grave numa tabela nova, <code>chamado_vetor_modelo (numero_chamado INTEGER PRIMARY KEY REFERENCES chamado (numero), embedding vector(384))</code>, e repita a consulta 4.2 e a busca por “Datashow reiniciando no meio da aula”. O 44 e o 69 aparecem agora? E “beamer travado”? A primeira vez baixa o modelo (centenas de MB): os 80 textos são do livro, inventados, e o modelo roda <strong>no seu computador</strong>, então nada sai para a internet além do download. Documentação: <a href="https://sbert.net" rel="noopener">sbert.net</a> (<em>Quickstart</em>).</li>
+<li><strong>Um RAG de bolso: a busca monta o pedido.</strong> O RAG da seção A IA no trabalho tem duas metades, e a primeira você já tem. Escreva um <code>montar_pedido.py</code> que recebe uma pergunta (“o projetor do Lab 3 está desligando sozinho, o que fazer?”), usa o <code>parecidos_com_texto</code> para achar os 3 chamados <strong>fechados</strong> mais parecidos, busca o último <code>andamento</code> de cada um (o que o técnico escreveu ao fechar) e <strong>imprime</strong> um pedido pronto para uma IA: as instruções (“responda só com base nos chamados abaixo; se eles não ajudam, diga que não sabe”), os 3 chamados com o andamento e a pergunta. Não mande para IA nenhuma: leia o pedido e pense se ele tem algum dado que não poderia sair da escola (num banco real, o andamento pode ter nome e telefone). Como você tiraria esses dados antes de montar o pedido?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>Sei explicar o que é um vetor de texto, por que textos parecidos viram setas na mesma direção, e calculo o cosseno de dois vetores pequenos à mão</li>
+<li>O <code>distancia.py</code> rodou, e eu sei por que o A e o B do Passo 1 deram 3 graus</li>
+<li>Sei de onde vieram os vetores do livro (TF-IDF + SVD, treinados só com as 80 descrições), o que um modelo de embeddings de verdade faz diferente e por que “datashow” não conta</li>
+<li>A extensão <code>vector</code> está ligada no meu Neon, a <code>chamado_vetor</code> tem 80 linhas de <code>vector(32)</code> e eu sei carregar o CSV de pelo menos um jeito</li>
+<li>Faço a busca dos parecidos com <code>&lt;=&gt;</code>, <code>ORDER BY</code> e <code>LIMIT</code>, sem o próprio chamado, e sei ler a distância e a semelhança</li>
+<li>Sei usar o <code>LATERAL</code> para “o mais parecido de cada um” e explicar por que o HNSW é um índice aproximado</li>
+<li>Sei o que pode e o que não pode ir para uma IA (LGPD), e reviso SQL de IA com a checklist dos 7 itens e o conferidor</li>
+<li>Os conferidores dão pelo menos 7 de 9 no <code>respostas.sql</code> e 3 de 4 no <code>respostas_ia.sql</code>, e o <code>pytest lista</code> passa</li>
+<li>O <code>helpdesk-bd</code> tem o README com as 6 seções, os scripts numerados de 00 a 12, o diagrama, o <code>logico.json</code>, a apresentação e os programas, sem o <code>.env</code></li>
+<li>O <code>python conferir_projeto.py --do-zero</code> dá tudo ok</li>
+<li>Apresentei o projeto em 5 minutos, com a demonstração e as limitações</li>
+<li>Commit e push do <code>helpdesk-bd</code></li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Explique, sem fórmula, para alguém do 1º ano: o que é o vetor de um texto, e por que “a mesma direção” quer dizer “o mesmo assunto”. Use o exemplo do Passo 1.</li>
+<li>Os vetores do livro não saíram de uma IA. De onde saíram? Diga uma vantagem e duas limitações desse método, comparado a um modelo de embeddings como os citados no Passo 2.</li>
+<li>O que significa, em uma frase cada: <code>vector(32)</code>; <code>embedding &lt;=&gt; alvo</code>; <code>1 - (embedding &lt;=&gt; alvo)</code>; <code>ORDER BY embedding &lt;=&gt; alvo LIMIT 5</code>; <code>USING hnsw (embedding vector_cosine_ops)</code>.</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="4">
+<li>Escreva no papel, em SQL: (a) os 3 chamados mais parecidos com o 60, sem ele, com a semelhança (2 casas); (b) quantos chamados de cada status estão a menos de 0,3 do chamado 2; (c) para cada chamado em atendimento, o chamado <strong>aberto</strong> mais parecido com ele (com <code>LATERAL</code>).</li>
+<li>A consulta abaixo deveria dar os 5 chamados mais parecidos com o 17. Encontre os <strong>três</strong> erros e reescreva: <code>SELECT numero_chamado FROM chamado_vetor ORDER BY embedding &lt;=&gt; (SELECT embedding FROM chamado_vetor WHERE numero = 17) DESC LIMIT 5;</code>.</li>
+<li>Uma colega pediu a uma IA “a quantidade de chamados fechados por técnico em novembro” e recebeu: <code>SELECT t.name, COUNT(*) FROM technicians t JOIN chamado_tecnico ct ON ct.tecnico_id = t.id JOIN chamado c ON c.numero = ct.numero_chamado WHERE c.status = 'fechado' AND c.data_fechamento BETWEEN '2026-11-01' AND '2026-11-30' GROUP BY t.name;</code>. Revise com a checklist do Passo 5: quais itens pegam erros, e quais erros? Reescreva para o nosso esquema.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>A escola quer usar a busca por semelhança para <strong>fechar sozinho</strong> os chamados repetidos (distância abaixo de 0,02 com um chamado aberto). Com o resultado da consulta 4.4, argumente contra (ou a favor, se conseguir). Proponha uma regra que use a busca <strong>sem</strong> tirar a decisão do técnico.</li>
+<li>Um colega diz: “não preciso mais aprender SQL, a IA escreve”. Com o que aconteceu no Passo 5 (três respostas, nenhuma certa, uma que <strong>parecia</strong> certa), responda em um parágrafo. Inclua: quem percebeu cada erro, e com que ferramenta.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Cosseno à mão, uma revisão e a regra da IA (no caderno).</strong> (a) Quatro chamados viraram vetores de 2 números, <code>[projetor, rede]</code>: P = <code>[3, 4]</code>, Q = <code>[4, 3]</code>, R = <code>[0, 5]</code>, S = <code>[6, 8]</code>. Calcule, à mão, o cosseno e a distância do cosseno de P com cada um dos outros três (a raiz de 3² + 4² você sabe de cor). Qual é o mais parecido com P? Por que o S, que tem os números <strong>maiores</strong>, dá distância 0? Desenhe as quatro setas no plano. (b) Uma IA recebeu o pedido “quantos chamados cada técnico <strong>fechou</strong> em dezembro de 2026, mostrando também os técnicos que não fecharam nenhum (com 0), do que mais fechou para o que menos fechou” e respondeu:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="n">COUNT</span><span class="p">(</span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">fechados</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">tecnico</span><span class="w"> </span><span class="n">t</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">chamado_tecnico</span><span class="w"> </span><span class="n">ct</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">matricula</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">matricula</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">numero_chamado</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">data_fechamento</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="s1">'2026-12-01'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="s1">'2026-12-31'</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">nome</span><span class="p">;</span>
+</pre></div>
+<p>Revise com a checklist do Passo 5 (o esquema está no <code>ia/esquema_para_ia.sql</code> e no <a href="bd4.html">BD4</a>). Para cada erro, escreva o item da checklist e a correção. São <strong>quatro</strong> erros, e um deles só aparece depois que o primeiro é corrigido: a consulta roda, mas os técnicos sem chamado fechado <strong>somem</strong> (pense no que o <code>WHERE</code> faz com as linhas que o <code>LEFT JOIN</code> completou com <code>NULL</code>, <a href="bd7.html">BD7</a>). Reescreva a consulta inteira. (c) Para cada item, escreva <strong>pode</strong> ou <strong>não pode</strong> ir para uma IA, com o motivo: o <code>esquema_para_ia.sql</code>; a mensagem de erro <code>column ct.matricula does not exist</code>; uma exportação da tabela <code>chamado</code> com as 80 descrições, “porque são inventadas”; a mesma exportação, no help desk de uma empresa de verdade; o seu <code>.env</code>; três linhas de chamado que você inventou agora.</p>
+<p><strong>Tarefa 2 — Uma busca por semelhança de bolso (no Pydroid 3 ou no computador).</strong> A pasta <code>casa/</code> tem o <code>busca_casa.py</code> e o <code>test_casa.py</code>. No <code>busca_casa.py</code>, o “modelo de embeddings” é um dicionário feito à mão: cada palavra conhecida tem um vetor de 3 números, <code>[vídeo, rede, energia]</code> (“projetor” é <code>[1.0, 0.0, 0.0]</code>; “nobreak”, <code>[0.0, 0.0, 0.9]</code>), e há uma base de 5 chamados (101 a 105). O vetor de um texto é a <strong>soma</strong> dos vetores das palavras conhecidas dele. Complete o <code>vetor_do_texto(texto)</code> (minúsculas; a pontuação <code>. , ! ?</code> do fim da palavra sai; nenhuma conhecida dá <code>[0.0, 0.0, 0.0]</code>) e o <code>mais_parecido(texto)</code>, que devolve o número do chamado da base com o <strong>maior</strong> cosseno (a função <code>cosseno</code> já está pronta; no empate, o menor número; texto sem palavra conhecida, <code>None</code>). Use só a biblioteca padrão. Rode <code>pytest casa</code> (no computador) ou o <code>test_casa.py</code> (no Pydroid 3) até os 5 testes passarem, e depois o próprio <code>busca_casa.py</code>. Mande no canal da turma o <code>busca_casa.py</code> e um print dos testes.</p>
+<p><strong>Na correção, esteja pronto para:</strong> explicar, com as setas, por que “O datashow não liga” acha o 104 (“Datashow desligando sozinho”) e não o 101 (“Projetor sem imagem”); acrescentar ao dicionário, na hora, uma palavra nova (por exemplo, “roteador”) e dizer, <strong>antes</strong> de rodar, que chamado “roteador reiniciando” vai achar; e mostrar, na consulta da Tarefa 1(b), em que linha cada erro estava.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cosseno</td>
+<td>As três contas da Tarefa 1(a) certas, com o desenho, e explicou por que o tamanho da seta não importa</td>
+</tr>
+<tr>
+<td>Revisão</td>
+<td>Os quatro erros da Tarefa 1(b), cada um com o item da checklist, e a consulta reescrita com o filtro no <code>ON</code> (ou outro jeito que mantém os técnicos com 0)</td>
+</tr>
+<tr>
+<td>LGPD</td>
+<td>Os seis itens da Tarefa 1(c) com o motivo certo, e a diferença entre o livro e a empresa</td>
+</tr>
+<tr>
+<td>Teste</td>
+<td>Os 5 testes passando, e acertou na hora o chamado do “roteador”</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-bd12-1"><strong>Questão SAEP BD12.1 — Média.</strong> Um técnico do help desk de uma empresa precisa de uma consulta SQL para um relatório e decide pedir ajuda a uma ferramenta de IA generativa na internet. O banco tem as tabelas <code>chamado</code>, <code>usuario</code> e <code>tecnico</code>, e as descrições dos chamados às vezes trazem nome, telefone e problemas de saúde contados pelos funcionários. A empresa segue a Lei Geral de Proteção de Dados (LGPD). Qual atitude permite usar a IA <strong>e</strong> cumprir a LGPD, <strong>e</strong> ainda garante que a consulta está certa antes de ir para o relatório?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Exportar as tabelas com os chamados reais para a IA, porque ela precisa ver os dados para escrever a consulta certa, e usar a consulta que ela devolver.</li>
+<li><strong>B)</strong> Enviar os chamados reais trocando apenas o nome dos funcionários por letras, e usar a consulta que ela devolver.</li>
+<li><strong>C)</strong> Enviar a string de conexão do banco, para que a IA rode a consulta e devolva o resultado já conferido.</li>
+<li><strong>D)</strong> Enviar só a estrutura das tabelas (os <code>CREATE TABLE</code>) e algumas linhas inventadas, e rodar a consulta recebida num banco de teste, comparando com um resultado que já se sabe qual é.</li>
+</ul>
+<p class="questao" id="questao-saep-bd12-2"><strong>Questão SAEP BD12.2 — Difícil.</strong> No banco do help desk, a tabela <code>chamado_vetor (numero_chamado INTEGER PRIMARY KEY, embedding vector(32))</code> guarda um vetor para a descrição de cada chamado, e a extensão pgvector está instalada. O operador <code>&lt;=&gt;</code> devolve a distância do cosseno entre dois vetores: quanto <strong>menor</strong>, mais parecidos são os textos. Um técnico quer a lista dos <strong>5 chamados mais parecidos com o chamado 44</strong>, do mais parecido para o menos parecido, <strong>sem o próprio 44</strong>. Qual consulta atende ao pedido?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> <code>SELECT numero_chamado FROM chamado_vetor ORDER BY embedding &lt;=&gt; (SELECT embedding FROM chamado_vetor WHERE numero_chamado = 44) LIMIT 5;</code></li>
+<li><strong>B)</strong> <code>SELECT numero_chamado FROM chamado_vetor WHERE numero_chamado &lt;&gt; 44 ORDER BY embedding &lt;=&gt; (SELECT embedding FROM chamado_vetor WHERE numero_chamado = 44) LIMIT 5;</code></li>
+<li><strong>C)</strong> <code>SELECT numero_chamado FROM chamado_vetor WHERE numero_chamado &lt;&gt; 44 ORDER BY embedding &lt;=&gt; (SELECT embedding FROM chamado_vetor WHERE numero_chamado = 44) DESC LIMIT 5;</code></li>
+<li><strong>D)</strong> <code>SELECT numero_chamado FROM chamado_vetor WHERE embedding &lt;=&gt; (SELECT embedding FROM chamado_vetor WHERE numero_chamado = 44) &lt; 0.5 LIMIT 5;</code></li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>pgvector</strong> (<a href="https://github.com/pgvector/pgvector" rel="noopener">github.com/pgvector/pgvector</a>, o README, em inglês; lido em 22/12/2026, versão mais recente 0.8.7): as seções <em>Getting Started</em> (o <code>CREATE EXTENSION vector</code>), <em>Querying</em> (os operadores <code>&lt;-&gt;</code>, <code>&lt;=&gt;</code> e <code>&lt;#&gt;</code> e a semelhança <code>1 - (a &lt;=&gt; b)</code>), <em>Indexing</em> (HNSW e IVFFlat, e o aviso de que a busca com índice é aproximada) e <em>Query Options</em> (o <code>hnsw.ef_search</code>).</li>
+<li><strong>Neon</strong>, <em>The pgvector extension</em> (<a href="https://neon.com/docs/extensions/pgvector" rel="noopener">neon.com/docs/extensions/pgvector</a>, em inglês; página atualizada em 09/12/2026, lida em 22/12/2026): como ligar a extensão no Neon e os limites de dimensão para índice.</li>
+<li><strong>Documentação do PostgreSQL</strong> (<a href="https://postgresql.org/docs/current" rel="noopener">postgresql.org/docs/current</a>, em inglês): <em>Table Expressions</em> (a parte do <code>LATERAL</code>), <em>Using EXPLAIN</em> e <em>CREATE EXTENSION</em>.</li>
+<li><strong>Modelos de embeddings</strong>, para ler sem instalar: a documentação de embeddings da OpenAI, a do Gemini (Google) e a da Voyage AI, e o site do sentence-transformers (<a href="https://sbert.net" rel="noopener">sbert.net</a>), que roda modelos abertos no seu computador.</li>
+<li><strong>SENAI, <em>Tecnólogo: Banco de Dados</em>.</strong> As partes sobre consultas avançadas e sobre a documentação de projetos de banco.</li>
+<li><strong>LGPD</strong> (Lei 13.709/2018, no site do Planalto) e o <strong>Guia de Boas Práticas da LGPD</strong> do governo federal: para saber o que é dado pessoal e dado pessoal sensível, antes de mandar qualquer coisa para uma ferramenta na internet.</li>
+</ul>
+<h3 id="fechamento-da-parte-iii">Fechamento da Parte III</h3>
+<p>Em doze capítulos, o help desk saiu de uma planilha e virou um sistema. No <strong><a href="bd1.html">BD1</a></strong>, você viu por que a planilha do <a href="lp14.html">LP14</a> não dava conta e o que um SGBD resolve; no <strong><a href="bd2.html">BD2</a></strong>, desenhou o modelo conceitual, com o N:N entre técnico e chamado; no <strong><a href="bd3.html">BD3</a></strong>, passou para o lógico e normalizou até a 3FN. No <strong><a href="bd4.html">BD4</a></strong>, criou as tabelas no Neon pelo DBeaver; no <strong><a href="bd5.html">BD5</a></strong>, as restrições que recusam dado errado e o JSONB dos <code>detalhes_tecnicos</code>; no <strong><a href="bd6.html">BD6</a></strong>, os 80 chamados e as primeiras consultas, com o conferidor; no <strong><a href="bd7.html">BD7</a></strong>, os <code>JOIN</code>, as agregações e o programa em Python que conversa com o banco sem injeção. No <strong><a href="bd8.html">BD8</a></strong>, as views, os perfis e a LGPD; no <strong><a href="bd9.html">BD9</a></strong>, as funções, a procedure, os triggers, a auditoria e o backup. No <strong><a href="bd10.html">BD10</a></strong>, os mesmos chamados como documentos no MongoDB; no <strong><a href="bd11.html">BD11</a></strong>, as leituras da estação, com ETL, séries temporais e a escolha do banco certo para cada caso. E hoje, no <strong>BD12</strong>, a busca por semelhança, o SQL de IA provado contra o banco e um repositório que sobe tudo do zero. Cada capítulo deixou um script, um programa ou um arquivo no <code>helpdesk-bd</code>, e o <code>conferir_projeto.py</code> mostra que eles funcionam juntos. Isso é o que um técnico de desenvolvimento de sistemas entrega: não só o código, mas o código que <strong>outra pessoa</strong> consegue subir, usar, testar e entender.</p>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> a prova do SAEP não abre o DBeaver. Ela mostra um enunciado com uma tabela, uma consulta ou um diagrama, e quatro alternativas que <strong>parecem</strong> certas: o <code>LIMIT</code> sem o <code>ORDER BY</code>, o <code>LEFT JOIN</code> com o filtro no <code>WHERE</code>, o <code>BETWEEN</code> que perde um dia, o perfil com permissão demais. Você já viu todos esses erros rodando, com a mensagem do banco na tela. Como transformar o que você sabe <strong>fazer</strong> em acertar a alternativa que tem o erro escondido, em poucos minutos por questão, sem o conferidor para avisar? E como saber, antes da prova, quais capacidades do módulo você domina e quais precisa revisar? No próximo capítulo, o de preparação para o SAEP, você treina com questões no formato da prova, do <a href="bd1.html">BD1</a> ao BD12, e aprende a ler um distrator como quem lê a saída do conferidor.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">IA com revisão</span></div>
+<p>O SAEP cobra o uso responsável da IA: o que você pode ou não mandar para ela, pela LGPD, e como conferir o SQL que ela devolve. Na prova, aparece o técnico tentado a colar chamados reais numa IA da internet, ou a busca dos 5 chamados mais parecidos que não pode trazer o próprio chamado. Como o Gancho anunciou, a Preparação para o SAEP vem logo a seguir, no fim do livro, com questões que juntam o Banco de Dados com a Lógica e a Eletro.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="bd11.html"><span>Anterior</span><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a><a class="prox" href="saep.html"><span>Próximo</span><b>Fim do livro</b> Preparação para o SAEP</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Do igual ao parecido: o texto vira uma lista de números</a></li><li class="n3"><a href="#passo-2">2. Os vetores dos chamados: de onde vêm, e o vetor de um texto novo</a></li><li class="n3"><a href="#passo-3">3. O pgvector no Neon: a extensão, a tabela e a carga</a></li><li class="n3"><a href="#passo-4">4. Chamados parecidos: &lt;=&gt;, ORDER BY e LIMIT</a></li><li class="n3"><a href="#passo-5">5. SQL gerado por IA, com revisão: prove contra o banco</a></li><li class="n3"><a href="#passo-6">6. O projeto final: o help desk inteiro, num repositório que sobe do zero</a></li><li class="n3"><a href="#passo-7">7. Apresentar o projeto: 5 minutos, um roteiro, uma demonstração</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html" aria-current="page"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

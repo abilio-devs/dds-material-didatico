@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EL3 Fontes, diodos e LED | Introdutório</title>
+<meta name="description" content="EL3, Fontes, diodos e LED. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">EL3</p>
+<h1>Fontes, diodos e LED</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Semanas</dt><dd>7 a 10</dd></div><div><dt>Habilidades</dt><dd>H76</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Leia a etiqueta e desenhe o caminho</a></li><li class="n3"><a href="#passo-2">2. Do alternado ao “pulsante”: o diodo</a></li><li class="n3"><a href="#passo-3">3. O capacitor alisa: filtro e ondulação</a></li><li class="n3"><a href="#passo-4">4. O regulador e os 3,3 V do ESP32</a></li><li class="n3"><a href="#passo-5">5. A fonte do computador: ATX, estabilizador e no-break</a></li><li class="n3"><a href="#passo-6">6. O LED de “ligado” com diodo de proteção</a></li><li class="n3"><a href="#passo-7">7. Feche o mapa e registre</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capEL03">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O <strong>mapa do caminho da energia</strong> da estação: da tomada de 127 V (que só o professor mede) ao carregador USB de 5 V e ao regulador de 3,3 V do ESP32, com contas em Python e medidas no Cirkit Designer. E um <strong>LED de “ligado”</strong>, com um diodo que protege o circuito se alguém inverter a alimentação.</p></div><div class="arquivos"><p><a class="botao" href="codigo/el3.zip" download>Baixar os arquivos do EL3</a></p><details><summary>Ver a lista (3 arquivos)</summary><ul><li><a href="codigo/el3/fonte.py">fonte.py</a></li><li><a href="codigo/el3/led.py">led.py</a></li><li><a href="codigo/el3/placa_ligada.ino">placa_ligada.ino</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No capítulo <a href="el2.html">EL2</a> você acendeu um LED no 3,3 V do ESP32 e conferiu a Lei de Ohm. Mas de onde vêm esses 3,3 V? A tomada entrega 127 V alternados (60 Hz), e o ESP32 quer 3,3 V contínuos e estáveis. Entre um e outro existe uma fonte, e o help desk vive com elas: o carregador que esquenta, o PC que não liga porque a fonte ATX morreu. Em Lógica você está vendo variáveis e tipos (capítulo <a href="lp5.html">LP5</a>): é o que vai usar aqui, com <code>float</code> e <code>round</code>.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Leia a etiqueta e desenhe o caminho</h3>
+<p>Leia a etiqueta do seu carregador:</p>
+<div class="code plain"><pre tabindex="0">Entrada: 100-240 V~ 50/60 Hz 0,3 A
+Saída:   5 V ⎓ 2 A
+</pre></div>
+<p><code>~</code> é <strong>corrente alternada</strong> (CA); <code>⎓</code>, <strong>corrente contínua</strong> (CC). No caderno, desenhe cinco caixas em fila: <strong>tomada → transformador → retificador → filtro → regulador</strong>. Preencha cada uma, ao longo do capítulo, com a função e a tensão de saída.</p>
+<blockquote>
+<p><strong>Segurança.</strong> Nada de tomada na sua bancada. Nenhuma montagem aqui usa 127 V ou 220 V. Quando aparecer um número da rede elétrica, ele vem da etiqueta ou de uma medição feita pelo professor, com o equipamento certo. Você trabalha do lado de baixo: 5 V e 3,3 V.</p>
+</blockquote>
+
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">magnetismo, bobina e transformador</span></div>
+<p>Corrente cria campo magnético: fio enrolado num prego e ligado numa pilha vira <strong>eletroímã</strong> (o princípio do relé do <a href="el4.html">EL4</a>). Fio enrolado é <strong>bobina</strong>, ou <strong>indutor</strong>, e tem <strong>indutância</strong>, em henry (H): reage a cada mudança da corrente. E campo magnético que <strong>varia</strong> cria tensão numa bobina. O <strong>transformador</strong> tem duas bobinas no mesmo núcleo de ferro: a CA na primeira cria um campo que vai e volta, que cria tensão na segunda. Se a segunda tem 14 vezes menos voltas (espiras), a tensão sai 14 vezes menor. Com corrente contínua o campo não varia, e nada passa: o transformador <strong>só funciona com CA</strong>.</p>
+</div>
+<p>Os 127 V são o valor <strong>eficaz</strong> (<em>RMS</em>), o que o multímetro mostra; o <strong>pico</strong> é eficaz × 1,41: mais de 179 V.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Do alternado ao “pulsante”: o diodo</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">diodo</span></div>
+<p>O diodo é uma “catraca”: corrente num sentido só. Terminais: <strong>ânodo</strong> (A) e <strong>cátodo</strong> (K, marcado com uma faixa). Ânodo mais positivo: <strong>polarização direta</strong>, conduz e “come” cerca de <strong>0,7 V</strong> (silício, como o 1N4007). Cátodo mais positivo: <strong>polarização reversa</strong>, não conduz (o 1N4007 aguenta 1000 V ao contrário, diz o datasheet). No símbolo, a seta aponta o sentido da corrente; o traço é o cátodo.</p>
+</div>
+<p>Diodos depois do transformador:</p>
+<ul>
+<li><strong>Meia onda:</strong> um diodo só. Metade do ciclo é cortada: pulsa 60 vezes por segundo, com buracos.</li>
+<li><strong>Onda completa em ponte:</strong> quatro diodos em losango (a <strong>ponte retificadora</strong>). A metade negativa é “virada para cima”: pulsa 120 vezes por segundo, sem buracos. A corrente passa sempre por <strong>dois</strong> diodos: perda de 2 × 0,7 = 1,4 V.</li>
+</ul>
+<p>A saída já é contínua, mas sobe e desce.</p>
+<figure id="figura-el3-1"><a aria-label="Ampliar a figura EL3.1" class="ampliar" href="figuras/figEL31.webp"><img alt="Diagrama em cinco blocos, da esquerda para a direita, com o gráfico da tensão embaixo de cada bloco. Tomada: onda senoidal de 127 V eficazes, pico de 179,6 V, com o aviso “só o professor”. Transformador: a mesma senoide, menor, com 9 V eficazes e pico de 12,7 V. Ponte retificadora: a onda com as metades negativas viradas para cima, pico de 11,3 V. Capacitor de filtro: uma linha quase reta, perto de 11 V, com um serrilhado pequeno de 0,95 V, chamado ondulação. Regulador: uma linha reta de 5 V. Embaixo, uma faixa mostra o carregador USB entregando 5 V ao ESP32, cujo regulador interno entrega 3,3 V.. O caminho da energia numa fonte linear, com os números do fonte.py (os gráficos não estão na mesma escala). No carregador moderno (fonte chaveada) os blocos têm a mesma ideia, mas o transformador é pequeno e trabalha em alta frequência." height="720" loading="lazy" src="figuras/figEL31.webp" width="1800"/></a><figcaption><b>Figura EL3.1</b> O caminho da energia numa fonte linear, com os números do fonte.py (os gráficos não estão na mesma escala). No carregador moderno (fonte chaveada) os blocos têm a mesma ideia, mas o transformador é pequeno e trabalha em alta frequência.</figcaption></figure>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O capacitor alisa: filtro e ondulação</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">capacitor e capacitância</span></div>
+<p>O capacitor é um “balde” de carga: duas placas separadas por um isolante. Quando a tensão sobe, ele <strong>carrega</strong>; quando cai, <strong>descarrega</strong> no circuito. A <strong>capacitância</strong> é o tamanho do balde, em farad (F); no dia a dia, em microfarad (µF, um milionésimo). A <strong>constante de tempo</strong> R × C diz quanto ele demora (220 Ω × 1000 µF = 0,22 s). O <strong>eletrolítico</strong> (cilindro com faixa de “−”) tem polaridade: ao contrário, esquenta e pode estufar.</p>
+</div>
+<p>Depois da ponte, um capacitor grande enche nos picos e segura a tensão entre eles. Sobra um serrilhado, a <strong>ondulação</strong> (<em>ripple</em>). Na onda completa:</p>
+<div class="code plain"><pre tabindex="0">ondulação = corrente / (2 × frequência × capacitância)
+</pre></div>
+<p>Capacitor maior ou corrente menor, ondulação menor. O “2 ×” vem da ponte: um pico a cada meio ciclo.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">impedância, só a ideia</span></div>
+<p>Com corrente alternada aparece a <strong>impedância</strong> (também em ohms), que muda com a frequência: o capacitor deixa passar alternada mais fácil quanto mais alta a frequência; a bobina, o contrário. Por isso o filtro “engole” a ondulação e deixa a contínua seguir. Ela volta no <a href="el9.html">EL9</a>.</p>
+</div>
+<p>Agora as contas em Python. Crie <code>fonte.py</code> na pasta da Eletro:</p>
+<div class="code py"><div class="cbar"><span>fonte.py</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1"># fonte.py: o caminho da energia, da tomada ao ESP32 (capítulo EL3)</span>
+<span class="c1"># Valores de exemplo: um carregador antigo, de transformador.</span>
+
+<span class="n">tensao_rede</span> <span class="o">=</span> <span class="mi">127</span>  <span class="c1"># V eficaz da tomada (só o professor mede)</span>
+<span class="n">tensao_trafo</span> <span class="o">=</span> <span class="mi">9</span>  <span class="c1"># V eficaz na saída do transformador</span>
+<span class="n">queda_diodo</span> <span class="o">=</span> <span class="mf">0.7</span>  <span class="c1"># V em cada diodo de silício que conduz</span>
+<span class="n">frequencia</span> <span class="o">=</span> <span class="mi">60</span>  <span class="c1"># Hz da rede no Brasil</span>
+<span class="n">capacitor</span> <span class="o">=</span> <span class="mf">0.0022</span>  <span class="c1"># F (2200 µF)</span>
+<span class="n">corrente</span> <span class="o">=</span> <span class="mf">0.25</span>  <span class="c1"># A que o circuito puxa</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"=== 1. Transformador ==="</span><span class="p">)</span>
+<span class="n">pico_rede</span> <span class="o">=</span> <span class="n">tensao_rede</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">**</span> <span class="mf">0.5</span>
+<span class="n">relacao</span> <span class="o">=</span> <span class="n">tensao_rede</span> <span class="o">/</span> <span class="n">tensao_trafo</span>
+<span class="n">pico_trafo</span> <span class="o">=</span> <span class="n">tensao_trafo</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">**</span> <span class="mf">0.5</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Pico da tomada:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">pico_rede</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"V"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Relação de espiras:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">relacao</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"para 1"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Pico na saída do transformador:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">pico_trafo</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"V"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"=== 2. Ponte retificadora ==="</span><span class="p">)</span>
+<span class="n">pico_retificado</span> <span class="o">=</span> <span class="n">pico_trafo</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">queda_diodo</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Pico depois da ponte:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">pico_retificado</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"V"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"=== 3. Capacitor de filtro ==="</span><span class="p">)</span>
+<span class="n">ondulacao</span> <span class="o">=</span> <span class="n">corrente</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">frequencia</span> <span class="o">*</span> <span class="n">capacitor</span><span class="p">)</span>
+<span class="n">minimo</span> <span class="o">=</span> <span class="n">pico_retificado</span> <span class="o">-</span> <span class="n">ondulacao</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ondulação:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">ondulacao</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"V"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"A tensão fica entre"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">minimo</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"e"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">pico_retificado</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"V"</span><span class="p">)</span>
+</pre></div>
+<p><code>2 ** 0.5</code> é a raiz de 2 (o <code>**</code> vem no <a href="lp6.html">LP6</a>), e 2200 µF virou <code>0.0022</code> F. Rode <code>python fonte.py</code>:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">=== 1. Transformador ===
+Pico da tomada: 179.6 V
+Relação de espiras: 14.1 para 1
+Pico na saída do transformador: 12.73 V
+=== 2. Ponte retificadora ===
+Pico depois da ponte: 11.33 V
+=== 3. Capacitor de filtro ===
+Ondulação: 0.95 V
+A tensão fica entre 10.38 e 11.33 V
+</pre></div>
+<p>Anote no mapa. Mude <code>capacitor</code> para <code>0.0047</code> (4700 µF) e rode: a ondulação cai a menos da metade.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> O regulador e os 3,3 V do ESP32</h3>
+<p>Isso ainda não serve para um chip. O último bloco é o <strong>regulador de tensão</strong>, um circuito integrado que recebe tensão maior e instável e entrega uma fixa. O clássico 7805 entrega 5 V se receber uns 2 V a mais.</p>
+<p>O ESP32 DevKitC tem o próprio regulador, perto do USB, que transforma os 5 V em <strong>3,3 V</strong>. Sendo <strong>linear</strong>, ele joga fora a diferença como calor. Acrescente ao <code>fonte.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">print</span><span class="p">(</span><span class="s2">"=== 4. Regulador de 3,3 V do ESP32 (entrada: 5 V do USB) ==="</span><span class="p">)</span>
+<span class="n">entrada</span> <span class="o">=</span> <span class="mf">5.0</span>
+<span class="n">saida</span> <span class="o">=</span> <span class="mf">3.3</span>
+<span class="n">corrente_placa</span> <span class="o">=</span> <span class="mf">0.25</span>  <span class="c1"># A, com o Wi-Fi ligado (estimativa de pico)</span>
+<span class="n">perdida</span> <span class="o">=</span> <span class="p">(</span><span class="n">entrada</span> <span class="o">-</span> <span class="n">saida</span><span class="p">)</span> <span class="o">*</span> <span class="n">corrente_placa</span>
+<span class="n">eficiencia</span> <span class="o">=</span> <span class="n">saida</span> <span class="o">/</span> <span class="n">entrada</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Potência virando calor no regulador:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">perdida</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"W"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Eficiência:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">eficiencia</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">=== 4. Regulador de 3,3 V do ESP32 (entrada: 5 V do USB) ===
+Potência virando calor no regulador: 0.425 W
+Eficiência: 66 %
+</pre></div>
+<p>É o P = V × I do capítulo <a href="el1.html">EL1</a>, com a tensão que <strong>sobra</strong> (5 − 3,3 = 1,7 V). Um terço vira calor: por isso o regulador fica morno.</p>
+<p>Agora meça no Cirkit: um <strong>ESP32 DevKitC</strong> com o código vazio de <code>codigo/placa_ligada.ino</code> (código de verdade, só no <a href="el4.html">EL4</a>) e um <strong>multímetro</strong>, COM no <strong>GND</strong> e ponta vermelha no <strong>5V</strong>. Rode e anote; repita no <strong>3V3</strong>.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">confira o selo e meça antes de ligar</span></div>
+<p>Nem todo componente do Cirkit simula. Ligue o filtro <strong>Simulation Ready</strong>: o que não simula fica apagado. Se o multímetro não simular, escreva “não simulado” e meça na bancada, com a placa real no USB (5 V, seguro). Na vida real: <strong>meça a saída da fonte antes de ligar a placa nela.</strong> Uma fonte de 12 V no lugar de uma de 5 V queima a placa em um segundo.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> A fonte do computador: ATX, estabilizador e no-break</h3>
+<p>A <strong>fonte ATX</strong> do PC é <strong>chaveada</strong>: retifica a tomada na entrada, liga e desliga essa tensão dezenas de milhares de vezes por segundo e usa um transformador pequeno. É mais leve e perde menos que a linear. As cores dos fios:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Cor do fio</th>
+<th scope="col">O que é</th>
+<th scope="col">Faixa aceita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amarelo</td>
+<td>+12 V (processador, placa de vídeo)</td>
+<td>11,40 a 12,60 V</td>
+</tr>
+<tr>
+<td>Vermelho</td>
+<td>+5 V</td>
+<td>4,75 a 5,25 V</td>
+</tr>
+<tr>
+<td>Laranja</td>
+<td>+3,3 V</td>
+<td>3,14 a 3,47 V</td>
+</tr>
+<tr>
+<td>Preto</td>
+<td>Terra (GND, 0 V)</td>
+<td>referência</td>
+</tr>
+<tr>
+<td>Roxo</td>
+<td>+5 V de espera (<em>standby</em>), ligado mesmo com o PC desligado</td>
+<td>4,75 a 5,25 V</td>
+</tr>
+<tr>
+<td>Verde</td>
+<td>Liga a fonte (PS_ON) quando vai ao terra</td>
+<td>sinal de controle</td>
+</tr>
+<tr>
+<td>Cinza</td>
+<td>“Tudo certo” (<em>Power Good</em>) para a placa-mãe</td>
+<td>sinal de controle</td>
+</tr>
+<tr>
+<td>Azul</td>
+<td>−12 V (pouco usado hoje)</td>
+<td>−10,8 a −13,2 V (±10%)</td>
+</tr>
+</tbody>
+</table></div>
+<p>As positivas podem variar 5%; o −12 V, 10%. Fontes muito antigas têm um fio branco de −5 V, que saiu do padrão.</p>
+<p><strong>Teste da fonte (demonstração do professor).</strong> Com o PC fora da tomada, o professor liga o conector de 24 pinos num <strong>testador de fonte ATX</strong> (o teste do clipe, verde ligado a um preto, você não faz em aula). Confira os números com a tabela: fora da faixa é fonte com defeito.</p>
+<p>Há ainda o <strong>estabilizador</strong>, que corrige variações lentas da tomada (pouco útil com fontes de 100 a 240 V; contra surto, quem protege é o DPS do <a href="el1.html">EL1</a>), e o <strong>no-break</strong> (<em>UPS</em>): bateria e <strong>inversor</strong> (contínua → alternada) que seguram o PC alguns minutos sem luz. Compare no-breaks pela potência em W, não em VA.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O LED de “ligado” com diodo de proteção</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">LED</span></div>
+<p>O LED é um diodo que acende quando conduz, em polarização direta. Ânodo: perna <strong>longa</strong>; cátodo: perna <strong>curta</strong> (lado <strong>chato</strong>). A queda depende da cor (confirme no datasheet): infravermelho 1,2 a 1,5 V; vermelho 1,8 a 2,2 V; amarelo 2,0 a 2,2 V; verde 2,0 a 3,2 V; azul e branco 2,8 a 3,4 V. O LED comum aguenta uns 20 mA e só uns 5 V ao contrário. Sem resistor, ele queima.</p>
+</div>
+<p>Com os fios trocados, o 1N4007 em série bloqueia e protege o LED. Ligado direito, come 0,7 V, que entra na conta do resistor. Crie <code>led.py</code>:</p>
+<div class="code py"><div class="cbar"><span>led.py</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1"># led.py: resistor do LED de "ligado" com diodo de proteção (capítulo EL3)</span>
+
+<span class="n">tensao_fonte</span> <span class="o">=</span> <span class="mf">5.0</span>  <span class="c1"># V do pino 5V do ESP32 (vem do USB)</span>
+<span class="n">queda_diodo</span> <span class="o">=</span> <span class="mf">0.7</span>  <span class="c1"># V no diodo 1N4007, polarizado direto</span>
+<span class="n">queda_led</span> <span class="o">=</span> <span class="mf">2.0</span>  <span class="c1"># V no LED vermelho (confira no datasheet)</span>
+<span class="n">corrente_led</span> <span class="o">=</span> <span class="mf">0.010</span>  <span class="c1"># A (10 mA)</span>
+
+<span class="n">tensao_resistor</span> <span class="o">=</span> <span class="n">tensao_fonte</span> <span class="o">-</span> <span class="n">queda_diodo</span> <span class="o">-</span> <span class="n">queda_led</span>
+<span class="n">resistor</span> <span class="o">=</span> <span class="n">tensao_resistor</span> <span class="o">/</span> <span class="n">corrente_led</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sobra para o resistor:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">tensao_resistor</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"V"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Resistor calculado:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">resistor</span><span class="p">),</span> <span class="s2">"ohms"</span><span class="p">)</span>
+
+<span class="n">resistor_comercial</span> <span class="o">=</span> <span class="mi">220</span>  <span class="c1"># ohms, o valor comercial mais perto</span>
+<span class="n">corrente_real</span> <span class="o">=</span> <span class="n">tensao_resistor</span> <span class="o">/</span> <span class="n">resistor_comercial</span>
+<span class="n">potencia</span> <span class="o">=</span> <span class="n">tensao_resistor</span> <span class="o">*</span> <span class="n">corrente_real</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Com"</span><span class="p">,</span> <span class="n">resistor_comercial</span><span class="p">,</span> <span class="s2">"ohms a corrente fica em"</span><span class="p">,</span>
+      <span class="nb">round</span><span class="p">(</span><span class="n">corrente_real</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"mA"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Potência no resistor:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">potencia</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">),</span> <span class="s2">"mW"</span><span class="p">)</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">Sobra para o resistor: 2.3 V
+Resistor calculado: 230 ohms
+Com 220 ohms a corrente fica em 10.5 mA
+Potência no resistor: 24 mW
+</pre></div>
+<p>230 Ω não existe à venda; o comercial mais perto é 220 Ω: 10,5 mA, longe dos 20 mA, e 24 mW, folgado para um resistor de 1/4 W (250 mW).</p>
+<p>Monte no Cirkit, com esta lista de ligações:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Componente</th>
+<th scope="col">Pino</th>
+<th scope="col">Liga em</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32 DevKitC</td>
+<td>5V</td>
+<td>Ânodo do diodo D1 (1N4007)</td>
+</tr>
+<tr>
+<td>Diodo D1</td>
+<td>Cátodo (lado da faixa)</td>
+<td>Terminal 1 do resistor R1 (220 Ω)</td>
+</tr>
+<tr>
+<td>Resistor R1</td>
+<td>Terminal 2</td>
+<td>Ânodo do LED1 vermelho (perna longa)</td>
+</tr>
+<tr>
+<td>LED1</td>
+<td>Cátodo (perna curta)</td>
+<td>GND do ESP32</td>
+</tr>
+<tr>
+<td>Multímetro</td>
+<td>COM</td>
+<td>GND do ESP32</td>
+</tr>
+<tr>
+<td>Multímetro</td>
+<td>V (ponta vermelha)</td>
+<td>Pontos A, B e C da <a href="el3.html#figura-el3-2">Figura EL3.2</a>, um de cada vez</td>
+</tr>
+</tbody>
+</table></div>
+<figure id="figura-el3-2"><a aria-label="Ampliar a figura EL3.2" class="ampliar" href="figuras/figEL32.webp"><img alt="À esquerda, o esquema do LED de “ligado”: o pino 5V do ESP32 vai ao diodo 1N4007, depois ao resistor de 220 ohms, ao LED vermelho e ao GND. Três pontos de medida: A no pino 5V (5 V), B depois do diodo (4,3 V), C no ânodo do LED (2,0 V). Setas mostram as quedas: 0,7 V no diodo, 2,3 V no resistor, 2,0 V no LED, somando 5 V. À direita, dois quadros: polarização direta, com o diodo virado para a frente, corrente de 10,5 mA e LED aceso; e polarização reversa, com o diodo virado ao contrário, corrente zero e LED apagado, com a observação de que o diodo segura a tensão toda.. O LED de “ligado” com diodo de proteção. As quedas de tensão somam os 5 V da fonte. Com o diodo invertido, nada passa e o LED fica protegido." height="810" loading="lazy" src="figuras/figEL32.webp" width="1800"/></a><figcaption><b>Figura EL3.2</b> O LED de “ligado” com diodo de proteção. As quedas de tensão somam os 5 V da fonte. Com o diodo invertido, nada passa e o LED fica protegido.</figcaption></figure>
+<p>Rode a simulação e preencha a tabela de medido × calculado:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Ponto</th>
+<th scope="col">Calculado</th>
+<th scope="col">Medido no Cirkit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A (pino 5V)</td>
+<td>5,0 V</td>
+<td></td>
+</tr>
+<tr>
+<td>B (depois do diodo)</td>
+<td>4,3 V</td>
+<td></td>
+</tr>
+<tr>
+<td>C (ânodo do LED)</td>
+<td>2,0 V</td>
+<td></td>
+</tr>
+<tr>
+<td>3V3</td>
+<td>3,3 V</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Quedas: diodo A − B, resistor B − C, LED C − 0. Somadas, dão a tensão da fonte. Agora <strong>vire o diodo</strong> e rode de novo: o LED apaga, B e C vão a zero e o diodo segura os 5 V.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Feche o mapa e registre</h3>
+<p>Complete o mapa do Passo 1 e desenhe embaixo: carregador USB (5 V) → regulador (3,3 V) → ESP32, com o LED no 5V. Guarde a foto do mapa e das tabelas, o <code>fonte.py</code>, o <code>led.py</code> e o link do Cirkit na pasta da estação. Commit “Adiciona mapa da fonte e LED de ligado” e push, como no capítulo <a href="lp3.html">LP3</a>.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o laudo da fonte</span></div>
+<p>“A fonte tá boa” não diz nada a quem lê o chamado. Escreva o que mediu, com instrumento e referência: “Fonte ATX testada com testador: amarelo 12,1 V, vermelho 5,02 V, laranja 3,34 V, roxo 5,05 V, Power Good ok. Todas dentro da faixa de ±5%. Defeito não está na fonte.”</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LED apagado, com quase 5 V em cima dele</td>
+<td>LED invertido (polarização reversa)</td>
+<td>Perna longa para o resistor, curta para o GND</td>
+</tr>
+<tr>
+<td>Nada acende, e o ponto B marca 0 V</td>
+<td>Diodo 1N4007 invertido (faixa para o 5V)</td>
+<td>Faixa do diodo para o lado do LED</td>
+</tr>
+<tr>
+<td>Corrente menor que a da conta, LED fraco</td>
+<td>A conta esqueceu os 0,7 V do diodo</td>
+<td>5 − 0,7 − 2,0 = 2,3 V no resistor</td>
+</tr>
+<tr>
+<td>O LED acendeu forte e apagou para sempre</td>
+<td>Sem resistor, nada limitou a corrente</td>
+<td>Resistor sempre em série; troque o LED</td>
+</tr>
+<tr>
+<td><code>TypeError: unsupported operand type(s) for -: 'float' and 'tuple'</code></td>
+<td><code>queda_diodo = 0,7</code>: com vírgula, o Python cria um par</td>
+<td>Decimal no código é com ponto: <code>0.7</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA o resistor de um LED vermelho de 2 V e 10 mA em 5 V com um 1N4007 em série. Ela descontou o diodo (cerca de 230 Ω) ou respondeu 300 Ω? Pergunte também as cores dos fios da ATX: muitas respostas ainda trazem o branco de −5 V. Confira no <code>led.py</code> e no testador.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Na <strong>calculadora</strong>, confira 127 × 1,414. No <strong>Pydroid 3</strong>, rode o <code>fonte.py</code>. E aponte o controle remoto para a <strong>câmera</strong> e aperte um botão: o LED infravermelho, invisível ao olho, pisca na tela.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fonte de alimentação / fonte chaveada</td>
+<td>Power supply / switching power supply (SMPS)</td>
+</tr>
+<tr>
+<td>Transformador / bobina, indutor</td>
+<td>Transformer / coil, inductor</td>
+</tr>
+<tr>
+<td>Indutância / capacitância / impedância</td>
+<td>Inductance / capacitance / impedance</td>
+</tr>
+<tr>
+<td>Polarização direta / reversa</td>
+<td>Forward / reverse bias</td>
+</tr>
+<tr>
+<td>Ponte retificadora / ondulação</td>
+<td>Bridge rectifier / ripple</td>
+</tr>
+<tr>
+<td>Regulador de tensão</td>
+<td>Voltage regulator</td>
+</tr>
+<tr>
+<td>Valor eficaz / de pico</td>
+<td>RMS value / peak value</td>
+</tr>
+<tr>
+<td>No-break</td>
+<td>Uninterruptible power supply (UPS)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) Num <code>fonte_meia_onda.py</code>, refaça o <code>fonte.py</code> com <strong>meia onda</strong>: um diodo (0,7 V) e sem o “2 ×” na ondulação. Compare as ondulações. (b) Para ondulação de até 0,5 V com 0,25 A, calcule o capacitor (corrente / (2 × frequência × ondulação)) para ponte e meia onda, escolha o comercial (1000, 2200, 4700 ou 10000 µF) e explique, num comentário, por que quase toda fonte usa ponte.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem, com o computador, o Cirkit Designer e o kit da bancada. Cada exercício diz como conferir sozinho: o valor que a conta ou a medida deve dar, o que o circuito deve fazer ou a saída que o programa deve mostrar. Anote em <code>estacao/eletro/lista-el3.md</code>, uma seção por exercício; os programas novos e as cópias modificadas do <code>fonte.py</code> e do <code>led.py</code> (com outro nome, como <code>fonte_220.py</code>) ficam na mesma pasta. No fim da aula: commit, push e a rotina de saída do capítulo <a href="lp3.html">LP3</a>. A regra do Passo 1 vale para a Lista inteira: <strong>nada de tomada na bancada</strong>. Transformador, rede de 127 ou 220 V, fonte ATX e no-break aparecem só em conta e em dados de etiqueta ou de testador; as montagens usam pilhas, o 5V e o 3V3 do ESP32.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>O diodo no multímetro.</strong> Gire o seletor para o teste de diodo (o símbolo do diodo, às vezes junto da continuidade). Ponta vermelha no ânodo e preta no cátodo (o lado da faixa) de um 1N4007; depois inverta. Faça o mesmo com um LED vermelho. <em>Confira:</em> o 1N4007 direto marca entre 0,5 e 0,7 (o visor mostra a queda em V ou em mV); invertido, mostra <strong>OL</strong> ou <strong>1</strong>, como um circuito aberto. O LED direto marca mais, perto de 1,6 a 1,9, e em muitos multímetros acende fraquinho; invertido, OL. Escreva no caderno qual perna é o ânodo, com a regra que você usou para descobrir sem olhar o símbolo.</li>
+<li><strong>O tempo do capacitor.</strong> No <code>&gt;&gt;&gt;</code>, calcule a constante de tempo R × C (em segundos, com a capacitância em farads: 100 µF = <code>100 / 1000000</code>) para 1 kΩ e 100 µF; 1 kΩ e 1000 µF; 4,7 kΩ e 470 µF; 10 kΩ e 1000 µF. Se o kit tiver um eletrolítico de 1000 µF (de 6,3 V ou mais), monte na bancada: duas pilhas AA → resistor de 1 kΩ → capacitor, com a faixa de “−” no negativo das pilhas. Espere 10 segundos, tire as pilhas e ligue o capacitor carregado a um LED vermelho com resistor de 220 Ω. <em>Confira:</em> 0,1 s, 1,0 s, 2,209 s e 10,0 s. Na bancada, o LED acende e vai apagando aos poucos, em poucos segundos: é o “balde” do Fundamento esvaziando. Capacitor ao contrário esquenta e estufa: confira a faixa antes de ligar.</li>
+<li><strong>Outra rede, outro transformador.</strong> Faça uma cópia do <code>fonte.py</code> chamada <code>fonte_220.py</code>, com <code>tensao_rede = 220</code> e <code>tensao_trafo = 15</code>, e rode. <em>Confira:</em> <code>Pico da tomada: 311.1 V</code>, <code>Relação de espiras: 14.7 para 1</code>, <code>Pico na saída do transformador: 21.21 V</code>, <code>Pico depois da ponte: 19.81 V</code> e <code>A tensão fica entre 18.87 e 19.81 V</code>. A ondulação continua <code>0.95 V</code>: ela não depende do transformador, só da corrente, da frequência e do capacitor. Confira essa frase na fórmula do Passo 3.</li>
+<li><strong><code>faixa.py</code> para a fonte ATX.</strong> Crie um programa que pergunta a tensão nominal e a variação permitida (%) e mostra o mínimo e o máximo aceitáveis, com <code>round(..., 3)</code>. Rode para os fios da tabela do Passo 5: 12 V e 5 V, com 5%; 3,3 V com 5%; e o azul, digitando 12 com 10% (o sinal de menos você põe na resposta). <em>Confira:</em> 12 V dá de 11.4 a 12.6; 5 V, de 4.75 a 5.25; 3,3 V, de 3.135 a 3.465 (a tabela arredonda para 3,14 e 3,47); e o azul, de 10.8 a 13.2, ou seja, de −10,8 a −13,2 V.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Ondulação e corrente.</strong> No <code>fonte.py</code>, deixe o capacitor em 2200 µF e mude a <code>corrente</code> para 0.1, 0.5 e 1.0 A, rodando uma vez para cada. <em>Confira:</em> ondulação <code>0.38 V</code>, <code>1.89 V</code> e <code>3.79 V</code>, com a tensão mínima em <code>10.95</code>, <code>9.43</code> e <code>7.54 V</code>. Quanto mais o circuito puxa, mais o capacitor esvazia entre um pico e outro. O 7805 do Passo 4 precisa de uns 2 V acima da saída (7 V): com 1 A, o mínimo ainda passa de 7 V, mas com pouca folga.</li>
+<li><strong>O regulador com 9 V na entrada.</strong> Na parte 4 do <code>fonte.py</code> (cópia <code>fonte_9v.py</code>), troque <code>entrada = 5.0</code> por <code>entrada = 9.0</code>, como se um regulador linear de 3,3 V recebesse uma bateria de 9 V, com os mesmos 0,25 A. Troque também o texto do título, que ainda diz “5 V do USB”. <em>Confira:</em> <code>Potência virando calor no regulador: 1.425 W</code> e <code>Eficiência: 37 %</code>, contra 0,425 W e 66% com 5 V. Mais que o triplo de calor para entregar a mesma coisa. É um dos motivos de não se ligar 9 V no pino 5V do ESP32: o pino espera 5 V.</li>
+<li><strong>O resistor muda, o LED quase não.</strong> No circuito do Passo 6 (5V → 1N4007 → resistor → LED → GND), troque o R1 de 220 Ω por 330 Ω e depois por 1 kΩ. Antes, calcule a corrente com a sobra de 2,3 V (5 − 0,7 − 2,0). Para cada resistor, meça os pontos A, B e C da <a href="el3.html#figura-el3-2">Figura EL3.2</a>. <em>Confira:</em> 10,5 mA com 220 Ω, 7,0 mA com 330 Ω e 2,3 mA com 1 kΩ, e o brilho cai nessa ordem. B fica perto de 4,3 V e C perto de 2,0 V nos três casos, mudando só alguns décimos: a queda no diodo e no LED quase não depende da corrente, e o resistor fica com o resto. É por isso que a conta do resistor funciona com valores fixos de queda.</li>
+<li><strong>O laudo de quatro fontes.</strong> O professor testou quatro fontes ATX com o testador (demonstração) e anotou: fonte 1, amarelo 12,3 V, vermelho 5,04 V, laranja 3,31 V, roxo 5,02 V, Power Good ok; fonte 2, amarelo 12,1 V, vermelho 4,68 V, laranja 3,30 V, roxo 5,00 V, Power Good ok; fonte 3, amarelo 12,7 V, vermelho 5,10 V, laranja 3,36 V, roxo 5,05 V, Power Good ok; fonte 4, amarelo 12,0 V, vermelho 5,01 V, laranja 3,32 V, roxo 0,0 V, e o PC não liga pelo botão. Use o <code>faixa.py</code> e escreva um laudo de uma ou duas linhas para cada fonte, no modelo da Comunicação técnica. <em>Confira:</em> só a fonte 1 está boa. Na 2, o vermelho está abaixo de 4,75 V; na 3, o amarelo está acima de 12,60 V; na 4, o roxo (+5 V de espera) está morto, e sem ele a placa-mãe não “ouve” o botão de ligar.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li><strong>Qual transformador?</strong> Uma fonte linear com ponte e 2200 µF vai alimentar um 7805 que entrega 0,5 A, e o mínimo da ondulação precisa ficar em pelo menos 7 V. Teste no <code>fonte.py</code> (com <code>corrente = 0.5</code>) os transformadores de 6 V, 9 V e 12 V. Para os que passarem, estime o calor no 7805 com a tensão média, (pico + mínimo) ÷ 2, menos os 5 V da saída, vezes 0,5 A. <em>Confira:</em> com 6 V, o mínimo é cerca de 5,19 V e reprova; com 9 V, 9,43 V, e o 7805 esquenta cerca de 2,69 W; com 12 V, 13,68 V, e esquenta cerca de 4,81 W. Escolha e justifique em um comentário no código: o de 9 V passa com folga e esquenta menos.</li>
+<li><strong>Quanto dura o no-break?</strong> A etiqueta do no-break do laboratório diz “600 VA / 300 W”, e a bateria dele é de 12 V e 7 Ah. Crie <code>nobreak.py</code>: pergunta a potência do no-break (W), a potência de um computador (W), a tensão da bateria (V) e a carga (Ah), e mostra quantos computadores cabem (<code>int(...)</code>, do capítulo <a href="lp5.html">LP5</a>), a energia da bateria em Wh (V × Ah) e a autonomia em minutos com os computadores que cabem, sabendo que o inversor aproveita só 80% da energia. Rode com 300, 105 (gabinete e monitor), 12 e 7. <em>Confira:</em> 2 computadores, 84 Wh e cerca de 19,2 minutos (84 × 0,8 ÷ 210 × 60). Com um computador só e o roteador (105 + 12 = 117 W), cerca de 34,5 minutos. Conta só: quem liga o no-break na tomada é o professor.</li>
+<li><strong>O LED de “ligado” numa fonte de 12 V e numa de 24 V.</strong> Só no papel e numa cópia do <code>led.py</code>, <strong>sem montar</strong> (o kit não tem essas fontes): LED vermelho de 2,0 V, 1N4007 em série e 10 mA. Calcule o resistor, escolha o comercial da E12 logo acima e calcule a corrente real e a potência no resistor, para 12 V e para 24 V. <em>Confira:</em> em 12 V, 930 Ω → 1 kΩ, 9,3 mA e cerca de 86 mW, folgado para 1/4 W; em 24 V, 2.130 Ω → 2,2 kΩ, 9,7 mA e cerca de 206 mW, mais de 80% dos 250 mW de um resistor de 1/4 W. Num painel de 24 V, esse resistor vai esquentar: diga o que você trocaria.</li>
+<li><strong>Troca de cadeiras: o laudo pelos pontos A, B e C.</strong> Em dupla, cada um faz uma cópia do projeto do Passo 6 no Cirkit e esconde <strong>um</strong> defeito: o diodo invertido, o LED invertido, o resistor trocado por 22 kΩ ou o fio do GND solto. Troquem os links. Quem recebe não pode abrir as propriedades das peças: só mede A, B e C (e o GND) e escreve um laudo de uma linha. <em>Confira:</em> o colega confirma o defeito. Os padrões esperados são: diodo invertido, B e C perto de 0 V (o diodo segura os 5 V); LED invertido, B e C quase iguais, sem queda no resistor (o LED segura a sobra); resistor grande, quase toda a sobra no resistor e o LED quase apagado; GND solto, nenhuma corrente e nenhuma queda no resistor, com C lá em cima. O defeito está onde a tensão “some”.</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>O datasheet do 1N4007.</strong> Abra o datasheet da série 1N4001 a 1N4007 da Vishay (<a href="https://vishay.com" rel="noopener">vishay.com</a>, procure “1N4007”; o PDF é aberto). Ache a tensão reversa máxima, a corrente média máxima, a corrente de surto e a queda direta máxima a 1 A. O livro usa 0,7 V, e o datasheet diz até 1,1 V: refaça o <code>led.py</code> com 1,1 V. A corrente com 220 Ω muda muito? Por que o 0,7 V continua servindo para o LED de 10 mA?</li>
+<li><strong>Os três jeitos de alimentar o DevKitC.</strong> O guia oficial da placa ESP32-DevKitC V4 (<a href="https://docs.espressif.com" rel="noopener">docs.espressif.com</a>, <em>ESP32-DevKitC V4 Getting Started Guide</em>, seção <em>Power Supply Options</em>) lista três entradas de energia e avisa que só se usa <strong>uma</strong> de cada vez. Desenhe no seu mapa do Passo 7 onde cada entrada entra: antes ou depois do regulador de 3,3 V? Explique, com o que você viu sobre fontes, por que ligar duas ao mesmo tempo é perigoso para a placa e para o computador.</li>
+<li><strong>Quanto a fonte da estação precisa entregar.</strong> No datasheet do módulo ESP32-WROOM-32, da Espressif (<a href="https://documentation.espressif.com" rel="noopener">documentation.espressif.com</a>, seção 5.2, <em>Recommended Operating Conditions</em>), ache a corrente mínima que a fonte externa deve conseguir entregar. Com esse valor na parte 4 do <code>fonte.py</code>, quanto calor o regulador da placa teria de jogar fora, entrando com 5 V? Compare com os 0,425 W do Passo 4 e diga por que o regulador da placa fica morno, mas não queima, no uso normal.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O mapa tem as cinco caixas, o que cada uma faz e a tensão que sai dela</li>
+<li>O <code>fonte.py</code> roda (pico, ponte, ondulação, calor no regulador)</li>
+<li>O <code>led.py</code> roda, com resistor comercial e corrente abaixo de 20 mA</li>
+<li>O LED acende no Cirkit e a tabela medido × calculado tem A, B, C e 3V3 (ou “não simulado” e a medida na bancada)</li>
+<li>Com o diodo invertido, o LED apaga, e você sabe explicar por quê</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que dizem os símbolos <code>~</code> e <code>⎓</code> na etiqueta de um carregador?</li>
+<li>Por que o transformador não funciona com corrente contínua?</li>
+<li>Qual é a diferença entre polarização direta e reversa? Qual delas acende o LED?</li>
+<li>Para que serve o capacitor depois da ponte retificadora?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Faça <code>pico.py</code>: pede a tensão eficaz com <code>input</code> e <code>float</code> (como no <a href="el1.html">EL1</a>) e mostra o pico, antes e depois de uma ponte. Teste com 127, 12 e 9.</li>
+<li>Um LED verde de 2,2 V vai no 5V com o 1N4007, a 10 mA. Calcule o resistor, escolha o comercial e diga a corrente. Confira mudando o <code>led.py</code>.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>A ondulação de uma fonte com ponte está em 2 V. Diga duas mudanças que a diminuem, com a conta de cada uma.</li>
+<li>Um aluno quer o LED de “ligado” no 3V3, com o 1N4007 e um LED azul de 3,1 V. Faça a conta e explique por que não funciona. O que você mudaria?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Fontes e LEDs no papel.</strong> (a) Um LED azul de 3,0 V vai no 5V com o 1N4007, a 10 mA. Calcule o resistor e a corrente com o comercial de 150 Ω. (b) Um transformador entrega 12 V eficazes. Qual é o pico? E depois de uma ponte? E depois de um diodo só? (c) Numa fonte ATX, um técnico mediu: amarelo 11,2 V, vermelho 5,1 V, laranja 3,3 V. A fonte está boa? Justifique com a tabela do Passo 5. (d) O regulador do ESP32 recebe 5 V e entrega 3,3 V com 0,15 A. Quanto vira calor?</p>
+<p><strong>Tarefa 2 — Três LEDs no 3,3 V (no celular ou no computador).</strong> Crie <code>leds_cores.py</code>, no estilo do <code>led.py</code>, com o resistor de três LEDs direto no 3V3 (sem diodo), a 5 mA: vermelho de 2,0 V, verde de 2,2 V e azul de 3,1 V. Use <code>round</code>. Envie o arquivo e um print da saída, e diga numa linha o que o resultado do azul diz sobre LED azul no 3,3 V.</p>
+<p><strong>Na correção, esteja pronto para:</strong> mostrar a linha do código que desconta a queda do LED e explicar o que aconteceria com o LED azul se a placa caísse para 3,1 V.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resistor do LED</td>
+<td>Desconta o diodo e o LED, chega a 130 Ω e a cerca de 8,7 mA com 150 Ω</td>
+</tr>
+<tr>
+<td>Pico e retificação</td>
+<td>Pico de 17 V, 15,6 V depois da ponte e 16,3 V com um diodo, com a conta mostrada</td>
+</tr>
+<tr>
+<td>Fonte ATX</td>
+<td>Aponta que o amarelo está abaixo de 11,40 V e conclui que a fonte tem defeito</td>
+</tr>
+<tr>
+<td>Código</td>
+<td>Os três resistores certos (260, 220 e 40 Ω), com nomes claros e a frase sobre o azul</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-el3-1"><strong>Questão SAEP EL3.1 — Fácil.</strong> Na bancada do laboratório, um técnico montou o LED de “ligado” da estação: pino 5V do ESP32, diodo 1N4007, resistor de 220 Ω, LED vermelho e GND. O LED não acendeu. Com o multímetro, ele mediu quase 5 V entre os terminais do LED e corrente zero. Ele tirou o LED, virou e encaixou de novo, sem trocar mais nada, e o LED acendeu normalmente. O que explicava o LED apagado?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> O LED estava em polarização reversa: o cátodo (perna curta) estava do lado positivo, e o LED não deixava a corrente passar.</li>
+<li><strong>B)</strong> O resistor de 220 Ω limitava demais a corrente; ao virar o LED, a resistência total do circuito diminuiu.</li>
+<li><strong>C)</strong> O LED estava queimado e voltou a funcionar quando foi encaixado de novo.</li>
+<li><strong>D)</strong> O LED e o diodo 1N4007 precisam ficar em sentidos opostos, e no começo estavam no mesmo sentido.</li>
+</ul>
+<p class="questao" id="questao-saep-el3-2"><strong>Questão SAEP EL3.2 — Média.</strong> A estação de monitoramento é alimentada pelo USB, com 5 V. O regulador linear da placa ESP32 entrega 3,3 V para o chip, que puxa 0,2 A com o Wi-Fi ligado. Num regulador linear, a corrente que sai é a mesma que entra, e a diferença de tensão entre a entrada e a saída vira calor. Quanta potência o regulador transforma em calor?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> 0,66 W</li>
+<li><strong>B)</strong> 1,0 W</li>
+<li><strong>C)</strong> 0,34 W</li>
+<li><strong>D)</strong> 8,5 W</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>SENAI, <em>Eletroeletrônica Aplicada</em> (2012).</strong> Cap. 4: transformadores (p. 71), fontes e no-breaks (p. 75), teste de fonte ATX (p. 82–83), diodos (p. 83).</li>
+<li><strong>Malvino, <em>Eletrônica</em>, vol. 1, 8ª ed.</strong> Cap. 4: retificadores e filtro (p. 88 a 105). Seção 5-8: LEDs (p. 162 a 164).</li>
+<li><strong>Platt, <em>Eletrônica para Makers</em>.</strong> Experimentos 9, 25 e 28.</li>
+<li><strong>Datasheet do 1N4007</strong> e <strong>docs do Cirkit Designer</strong> (<a href="https://cirkitdesigner.com/docs/platforms/esp32" rel="noopener">cirkitdesigner.com/docs/platforms/esp32</a>).</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> o LED de “ligado” acende sozinho. Mas a estação precisa decidir quando ligar o alerta ou o ventilador, e o pino do ESP32 é fraco demais para um ventilador. No <a href="el4.html">EL4</a>: o primeiro código na placa, com <code>if</code>, e o <strong>transistor</strong>, que deixa um pino de 3,3 V comandar uma carga de verdade.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Diodo e fonte</span></div>
+<p>O SAEP pergunta pela polaridade do diodo e do LED e pelo caminho da energia, da tomada até os 3,3 V da placa. Uma questão típica traz o LED que só acende depois de virado, ou a potência que o regulador da placa transforma em calor. Para treinar, vá à Preparação para o SAEP, no fim do livro: lá há questões que juntam isso com a potência e a Lei de Ohm dos capítulos <a href="el1.html">EL1</a> e <a href="el2.html">EL2</a>.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="el2.html"><span>Anterior</span><b>EL2</b> Multímetro e Lei de Ohm</a><a class="prox" href="el4.html"><span>Próximo</span><b>EL4</b> Transistor e acionamento de cargas</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Leia a etiqueta e desenhe o caminho</a></li><li class="n3"><a href="#passo-2">2. Do alternado ao “pulsante”: o diodo</a></li><li class="n3"><a href="#passo-3">3. O capacitor alisa: filtro e ondulação</a></li><li class="n3"><a href="#passo-4">4. O regulador e os 3,3 V do ESP32</a></li><li class="n3"><a href="#passo-5">5. A fonte do computador: ATX, estabilizador e no-break</a></li><li class="n3"><a href="#passo-6">6. O LED de “ligado” com diodo de proteção</a></li><li class="n3"><a href="#passo-7">7. Feche o mapa e registre</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html" aria-current="page"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

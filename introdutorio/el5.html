@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EL5 Eletrônica digital e portas lógicas | Introdutório</title>
+<meta name="description" content="EL5, Eletrônica digital e portas lógicas. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">EL5</p>
+<h1>Eletrônica digital e portas lógicas</h1>
+<dl><div><dt>Tempo</dt><dd>9 aulas</dd></div><div><dt>Semanas</dt><dd>14 a 16</dd></div><div><dt>Habilidades</dt><dd>H77</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Analógico ou digital?</a></li><li class="n3"><a href="#passo-2">2. Binário e hexadecimal, de novo</a></li><li class="n3"><a href="#passo-3">3. As portas lógicas</a></li><li class="n3"><a href="#passo-4">4. Portas lógicas de verdade: a família 74HC</a></li><li class="n3"><a href="#passo-5">5. O ESP32 lê as entradas</a></li><li class="n3"><a href="#passo-6">6. O alarme no ESP32</a></li><li class="n3"><a href="#passo-7">7. A tabela-verdade gerada em Python</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capEL05">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O <strong>alarme do laboratório</strong>. O buzzer toca quando o alarme está <strong>armado</strong> e (a <strong>porta</strong> está aberta <strong>ou</strong> o sensor de <strong>presença</strong> detecta alguém). Você monta o alarme duas vezes no Cirkit Designer: primeiro só com portas lógicas, sem programa, e depois com o ESP32 lendo as entradas com <code>digitalRead</code>. E prova que os dois estão certos com uma tabela-verdade gerada em Python.</p></div><div class="arquivos"><p><a class="botao" href="codigo/el5.zip" download>Baixar os arquivos do EL5</a></p><details><summary>Ver a lista (4 arquivos)</summary><ul><li><a href="codigo/el5/alarme.ino">alarme.ino</a></li><li><a href="codigo/el5/entradas.ino">entradas.ino</a></li><li><a href="codigo/el5/numeracao.py">numeracao.py</a></li><li><a href="codigo/el5/tabela_alarme.py">tabela_alarme.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No capítulo <a href="el4.html">EL4</a>, o ESP32 <strong>mandou</strong>: o pino de saída ligou o transistor, o relé e o ventilador. Agora ele <strong>escuta</strong>. Um botão só tem dois estados, apertado ou solto: isso é eletrônica digital, e você já sabe a matemática dela: o binário do capítulo <a href="lp5.html">LP5</a> e o <code>and</code>, <code>or</code> e <code>not</code> do capítulo <a href="lp6.html">LP6</a>. Aqui essas expressões viram fio, chip e pino.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Analógico ou digital?</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">sinal analógico e sinal digital</span></div>
+<p>Um sinal <strong>analógico</strong> pode ter qualquer valor dentro de uma faixa: a temperatura da sala, a tensão de um sensor de luz (1,2 V, 1,21 V, 1,215 V). Um sinal <strong>digital</strong> só tem dois valores que importam: <strong>0</strong> e <strong>1</strong>, também chamados de <strong>LOW</strong> e <strong>HIGH</strong>. Cada 0 ou 1 é um <strong>bit</strong>.</p>
+</div>
+<p>Na prática, “1” e “0” são faixas de tensão. No ESP32 (<strong>3,3 V</strong>), a Espressif garante:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tensão no pino de entrada</th>
+<th scope="col">O ESP32 lê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>de 0 V até cerca de 0,8 V (25% de 3,3 V)</td>
+<td><strong>LOW (0)</strong></td>
+</tr>
+<tr>
+<td>entre 0,8 V e 2,5 V</td>
+<td>zona proibida: pode ler qualquer coisa</td>
+</tr>
+<tr>
+<td>de cerca de 2,5 V (75% de 3,3 V) até 3,3 V</td>
+<td><strong>HIGH (1)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>No Arduino Uno, o HIGH chega a 5 V. <strong>Nunca</strong> ligue 5 V num pino do ESP32: o datasheet só garante até 3,6 V na entrada.</p>
+<p>Faça no caderno: classifique como analógico ou digital, e diga por quê. (a) A tecla Caps Lock. (b) O volume da caixa de som. (c) O sensor magnético da porta, que só sabe “encostado” ou “afastado”. (d) A temperatura da sala do servidor.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Binário e hexadecimal, de novo</h3><p> No capítulo <a href="lp5.html">LP5</a>, você viu que o computador conta em <strong>binário</strong> (base 2) e que o <strong>hexadecimal</strong> (base 16) é um jeito curto de escrever binário: cada dígito hexa vale 4 bits, de <code>0</code> a <code>F</code>. Crie <code>numeracao.py</code>, que conta de 0 a 15 nas três bases, com o <code>for</code> do capítulo <a href="lp8.html">LP8</a>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="sd">"""Contar de 0 a 15 em decimal, binário e hexadecimal (capítulo EL5)."""</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"dec  bin   hex"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">16</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">04b</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">X</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p>O <code>:04b</code> escreve o número em binário com 4 dígitos, completando com zeros; o <code>:X</code>, em hexa maiúsculo. A saída começa assim:</p>
+<div class="code plain"><pre tabindex="0">dec  bin   hex
+  0  0000  0
+  1  0001  1
+  2  0010  2
+...
+ 15  1111  F
+</pre></div>
+<p>Com 4 bits há <strong>16</strong> combinações (2 × 2 × 2 × 2); com 3 bits, <strong>8</strong>: por isso a tabela-verdade do alarme, de 3 entradas, tem 8 linhas.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> As portas lógicas</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">porta lógica</span></div>
+<p>Uma <strong>porta lógica</strong> é um circuito que recebe um ou mais bits e entrega um bit na saída, sempre pela mesma regra. A regra completa cabe numa <strong>tabela-verdade</strong>: uma linha para cada combinação de entradas. As portas básicas são três: <strong>NOT</strong> (NÃO) inverte o bit; <strong>AND</strong> (E) só dá 1 quando todas as entradas são 1; <strong>OR</strong> (OU) dá 1 quando pelo menos uma entrada é 1. <strong>NAND</strong> e <strong>NOR</strong> são AND e OR seguidos de NOT; <strong>XOR</strong> (OU exclusivo) dá 1 quando as entradas são <strong>diferentes</strong>.</p>
+</div>
+<p>Essa matemática é a <strong>álgebra de Boole</strong>. O <code>and</code>, <code>or</code> e <code>not</code> do Python (capítulo <a href="lp6.html">LP6</a>) são as portas AND, OR e NOT; no C++ do Arduino, elas se escrevem <code>&amp;&amp;</code>, <code>||</code> e <code>!</code>. Nos livros de eletrônica, o AND aparece como multiplicação (<code>A · B</code>), o OR como soma (<code>A + B</code>) e o NOT como uma barra em cima da letra.</p>
+<figure id="figura-el5-1"><a aria-label="Ampliar a figura EL5.1" class="ampliar" href="figuras/figEL51.webp"><img alt="Seis cartões, um para cada porta lógica: NOT, AND, OR, NAND, NOR e XOR. Cada cartão traz o nome em inglês e em português, o número do chip da família 74HC (74HC04, 74HC08, 74HC32, 74HC00, 74HC02 e 74HC86), o símbolo da porta com entradas A e B e saída Y, a expressão booleana, a tabela-verdade com as linhas de saída 1 destacadas em verde, e como escrever a mesma porta em Python e em C++. NOT: not a e !a. AND: a and b e a &amp;&amp; b. OR: a or b e a || b. NAND: not (a and b) e !(a &amp;&amp; b). NOR: not (a or b) e !(a || b). XOR: a != b nos dois.. As seis portas lógicas: símbolo, tabela-verdade, chip da família 74HC e a mesma regra em Python e em C++." height="1013" loading="lazy" src="figuras/figEL51.webp" width="1800"/></a><figcaption><b>Figura EL5.1</b> As seis portas lógicas: símbolo, tabela-verdade, chip da família 74HC e a mesma regra em Python e em C++.</figcaption></figure>
+<p>Faça no caderno, <strong>sem olhar a figura</strong>, as tabelas-verdade de AND, OR e XOR com duas entradas, e confira com a <a href="el5.html#figura-el5-1">Figura EL5.1</a>. Depois escreva a regra do alarme, com A = armado, P = porta aberta e S = sensor de presença:</p>
+<div class="code plain"><pre tabindex="0">Y = A · (P + S)          em Python:  armado and (porta or presenca)
+                         em C++:     armado &amp;&amp; (portaAberta || presenca)
+</pre></div>
+<p>Sem os parênteses, o AND é feito antes do OR (como a multiplicação antes da soma) e o alarme toca desarmado.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Portas lógicas de verdade: a família 74HC</h3><p> As portas são vendidas dentro de um <strong>circuito integrado</strong> (CI, o “chip”). A família mais usada para estudar é a <strong>74HC</strong>: chips de 14 pinos com 4 portas iguais dentro (o 74HC04, de NOT, tem 6), que funcionam de 2 V a 6 V e aceitam os 3,3 V do ESP32. O pino <strong>14 é o VCC</strong> (+3,3 V) e o pino <strong>7 é o GND</strong>; a meia-lua ou a bolinha no corpo marca o lado do pino 1. No 74HC08 (AND) e no 74HC32 (OR), a primeira porta tem entradas nos pinos 1 e 2 e saída no pino 3. Confira sempre no datasheet: o 74HC02 (NOR), por exemplo, tem a saída no pino 1.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">entrada nunca fica no ar</span></div>
+<p>Entrada sem nada ligado (botão solto) fica <strong>flutuando</strong>: capta ruído, e a leitura troca entre 0 e 1 sozinha. A solução é um resistor que segura a entrada num valor conhecido. <strong>Pull-down</strong>: o resistor liga a entrada ao GND, ela fica em 0, e o botão, ligado ao 3,3 V, leva para 1. <strong>Pull-up</strong>: o resistor liga a entrada ao 3,3 V, ela fica em 1, e o botão, ligado ao GND, leva para 0. Use <strong>10 kΩ</strong>: gasta pouca corrente e vence o ruído.</p>
+</div>
+<p>No Cirkit Designer, abra um projeto novo, clique no filtro <strong>Simulation Ready</strong> e procure “74HC08” e “74HC32”. Monte o alarme da Figura EL5.2a com a lista abaixo. O “alarme tocando” é um LED: a saída de uma porta não tem força para um buzzer.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Componente</th>
+<th scope="col">Pino</th>
+<th scope="col">Liga em</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fonte de 3,3 V (ou o pino 3V3 do ESP32)</td>
+<td>+ / −</td>
+<td>trilho + / trilho − (GND) da protoboard</td>
+</tr>
+<tr>
+<td>74HC32 (OU)</td>
+<td>14 e 7</td>
+<td>trilho + e trilho −</td>
+</tr>
+<tr>
+<td>74HC08 (E)</td>
+<td>14 e 7</td>
+<td>trilho + e trilho −</td>
+</tr>
+<tr>
+<td>Botão “Porta”</td>
+<td>um lado / outro lado</td>
+<td>trilho + / pino 1 do 74HC32</td>
+</tr>
+<tr>
+<td>Resistor 10 kΩ (pull-down da porta)</td>
+<td>um lado / outro lado</td>
+<td>pino 1 do 74HC32 / trilho −</td>
+</tr>
+<tr>
+<td>Botão “Presença”</td>
+<td>um lado / outro lado</td>
+<td>trilho + / pino 2 do 74HC32</td>
+</tr>
+<tr>
+<td>Resistor 10 kΩ (pull-down da presença)</td>
+<td>um lado / outro lado</td>
+<td>pino 2 do 74HC32 / trilho −</td>
+</tr>
+<tr>
+<td>Fio</td>
+<td>pino 3 do 74HC32</td>
+<td>pino 1 do 74HC08</td>
+</tr>
+<tr>
+<td>Chave deslizante “Armado”</td>
+<td>comum / extremos</td>
+<td>pino 2 do 74HC08 / trilho + e trilho −</td>
+</tr>
+<tr>
+<td>Resistor 1 kΩ</td>
+<td>um lado / outro lado</td>
+<td>pino 3 do 74HC08 / anodo (perna longa) do LED</td>
+</tr>
+<tr>
+<td>LED vermelho</td>
+<td>catodo (perna curta)</td>
+<td>trilho −</td>
+</tr>
+</tbody>
+</table></div>
+<p>Teste as 8 combinações e anote numa tabela: Armado, Porta, Presença e LED.</p>
+<p>Se os chips 74HC não aparecerem como prontos para simular, faça a versão com <strong>chaves</strong>: dois botões <strong>em série</strong> fazem um E, e dois <strong>em paralelo</strong> fazem um OU. Ligue Porta e Presença em paralelo, ponha o conjunto em série com a chave Armado e alimente o LED pelo resistor de 1 kΩ.</p>
+<figure id="figura-el5-2"><a aria-label="Ampliar a figura EL5.2" class="ampliar" href="figuras/figEL52.webp"><img alt="Dois esquemas lado a lado. À esquerda, o alarme feito com portas lógicas: os botões Porta e Presença ligam o 3,3 V às duas entradas de uma porta OU (chip 74HC32), cada entrada com um resistor de pull-down de 10 kΩ para o GND. A saída da porta OU vai a uma entrada de uma porta E (chip 74HC08); a outra entrada vem de uma chave Armado, que escolhe entre 3,3 V e GND. A saída da porta E acende um LED de alarme por um resistor de 1 kΩ. À direita, a mesma entrada feita no ESP32: dentro do chip há um resistor de pull-up de cerca de 45 kΩ ligado ao 3,3 V; o pino GPIO 25 vai a um botão que liga ao GND. Uma tabela mostra: botão solto, pino HIGH (1), porta fechada; botão apertado, pino LOW (0), porta aberta.. O alarme com portas lógicas e pull-down (a) e a entrada do ESP32 com o pull-up interno (b). Com pull-up, apertar o botão dá 0." height="821" loading="lazy" src="figuras/figEL52.webp" width="1800"/></a><figcaption><b>Figura EL5.2</b> O alarme com portas lógicas e pull-down (a) e a entrada do ESP32 com o pull-up interno (b). Com pull-up, apertar o botão dá 0.</figcaption></figure>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O ESP32 lê as entradas</h3><p> O ESP32 faz o papel dos chips. Ele tem resistores de pull-up dentro: basta pedir <code>INPUT_PULLUP</code> no <code>pinMode</code>, e o botão vai direto do pino ao GND (Figura EL5.2b). Monte no Cirkit:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Componente</th>
+<th scope="col">Pino</th>
+<th scope="col">Liga em (ESP32 DevKitC)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Botão “Porta”</td>
+<td>um lado / outro lado</td>
+<td>GPIO 25 / GND</td>
+</tr>
+<tr>
+<td>Botão “Presença”</td>
+<td>um lado / outro lado</td>
+<td>GPIO 26 / GND</td>
+</tr>
+<tr>
+<td>Chave deslizante “Armado”</td>
+<td>comum / um extremo</td>
+<td>GPIO 27 / GND (o outro extremo fica livre)</td>
+</tr>
+<tr>
+<td>Buzzer</td>
+<td>+ / −</td>
+<td>GPIO 18 / GND</td>
+</tr>
+<tr>
+<td>Resistor 220 Ω e LED vermelho</td>
+<td>resistor / anodo; catodo</td>
+<td>GPIO 19 / resistor; GND</td>
+</tr>
+</tbody>
+</table></div>
+<p>Antes do alarme, escreva <code>entradas.ino</code>, que só lê e mostra: <code>INPUT_PULLUP</code> nos pinos 25, 26 e 27 e, no <code>loop</code>, as três leituras de <code>digitalRead</code> no Monitor Serial a cada 500 ms (o <code>Serial</code> é o do capítulo <a href="el4.html">EL4</a>). O código está em <code>codigo/</code>.</p>
+<p><code>digitalRead</code> devolve <code>HIGH</code> (1) ou <code>LOW</code> (0). Com os botões soltos, aparece <code>porta: 1  presenca: 1</code>; apertou, vira 0. Com pull-up, o botão apertado liga o pino ao GND. Isso se chama <strong>ativo em nível baixo</strong> (<em>active low</em>).</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">escolha os pinos com o mapa na mão</span></div>
+<p>Os GPIO 34, 35, 36 e 39 são só de entrada e <strong>não têm</strong> pull-up interno: com <code>INPUT_PULLUP</code> neles, a entrada continua flutuando. Os GPIO 6 a 11 são da memória da placa: não use. Os 25, 26 e 27 são seguros. Escreva os números em constantes no topo do código, como <code>PINO_PORTA</code>: se o pino mudar, você troca num lugar só.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O alarme no ESP32</h3><p> Agora a regra. Crie <code>alarme.ino</code>:</p>
+<div class="code cpp long"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// Capítulo EL5 - Passo 6: o alarme do laboratório</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PINO_PORTA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">25</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PINO_PRESENCA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">26</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PINO_ARMADO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">27</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PINO_BUZZER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">18</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PINO_LED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">19</span><span class="p">;</span><span class="w">  </span><span class="c1">// LED vermelho: mostra o alarme tocando</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">PINO_PORTA</span><span class="p">,</span><span class="w"> </span><span class="n">INPUT_PULLUP</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">PINO_PRESENCA</span><span class="p">,</span><span class="w"> </span><span class="n">INPUT_PULLUP</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">PINO_ARMADO</span><span class="p">,</span><span class="w"> </span><span class="n">INPUT_PULLUP</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">PINO_BUZZER</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">PINO_LED</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// Com pull-up, apertado = LOW. O "== LOW" faz o papel da porta NOT.</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">portaAberta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">digitalRead</span><span class="p">(</span><span class="n">PINO_PORTA</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">LOW</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">presenca</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">digitalRead</span><span class="p">(</span><span class="n">PINO_PRESENCA</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">LOW</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">armado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">digitalRead</span><span class="p">(</span><span class="n">PINO_ARMADO</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">LOW</span><span class="p">;</span>
+
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">tocar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">armado</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">portaAberta</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">presenca</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tocar</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">tone</span><span class="p">(</span><span class="n">PINO_BUZZER</span><span class="p">,</span><span class="w"> </span><span class="mi">2000</span><span class="p">);</span><span class="w">  </span><span class="c1">// 2000 Hz</span>
+<span class="w">    </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">PINO_LED</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">noTone</span><span class="p">(</span><span class="n">PINO_BUZZER</span><span class="p">);</span>
+<span class="w">    </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">PINO_LED</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">armado</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">" "</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">portaAberta</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">" "</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">presenca</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">" -&gt; "</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">tocar</span><span class="p">);</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">200</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<p>Três coisas novas. O tipo <code>bool</code> guarda <code>true</code> ou <code>false</code>, como o <code>bool</code> do Python (capítulo <a href="lp5.html">LP5</a>), e aparece como 1 ou 0 no Monitor Serial. A linha <code>bool tocar = …</code> é a Figura EL5.2a inteira: o <code>||</code> é o 74HC32 e o <code>&amp;&amp;</code> é o 74HC08. E <code>tone(pino, frequência)</code> faz o buzzer apitar; <code>noTone</code> faz parar. Se o buzzer for <strong>ativo</strong> (com oscilador dentro), <code>digitalWrite(PINO_BUZZER, HIGH)</code> também funciona.</p>
+<p>A mesma regra nas duas linguagens:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col"></th>
+<th scope="col">Python (capítulo <a href="lp6.html">LP6</a>)</th>
+<th scope="col">C++ (Arduino)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E / OU / NÃO</td>
+<td><code>and</code> / <code>or</code> / <code>not</code></td>
+<td><code>&amp;&amp;</code> / <code>||</code> / <code>!</code></td>
+</tr>
+<tr>
+<td>A regra do alarme</td>
+<td><code>armado and (porta or presenca)</code></td>
+<td><code>armado &amp;&amp; (portaAberta || presenca)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Teste as 8 combinações: o ESP32 tem de fazer o mesmo que o alarme de chips.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">a tabela-verdade é a especificação</span></div>
+<p>“Um alarme que toque se a porta abrir” deixa dúvida: e desarmado? E a presença? A tabela-verdade com as 8 linhas não deixa, e qualquer técnico a testa linha por linha. Ponha a tabela no README, antes do código: ela é o contrato entre quem pediu e quem montou.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> A tabela-verdade gerada em Python</h3><p> À mão dá erro. O Python faz com três <code>for</code> um dentro do outro (capítulo <a href="lp8.html">LP8</a>). Crie <code>tabela_alarme.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="sd">"""Tabela-verdade do alarme do laboratório (capítulo EL5).</span>
+
+<span class="sd">Regra: o buzzer toca quando o alarme está armado E</span>
+<span class="sd">(a porta está aberta OU o sensor de presença detecta alguém).</span>
+<span class="sd">"""</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"armado porta presenca | buzzer"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">armado</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">porta</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">presenca</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="n">buzzer</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">armado</span> <span class="ow">and</span> <span class="p">(</span><span class="n">porta</span> <span class="ow">or</span> <span class="n">presenca</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">armado</span><span class="si">}</span><span class="s2">      </span><span class="si">{</span><span class="n">porta</span><span class="si">}</span><span class="s2">      </span><span class="si">{</span><span class="n">presenca</span><span class="si">}</span><span class="s2">     |   </span><span class="si">{</span><span class="n">buzzer</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p>Rode <code>python tabela_alarme.py</code>:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">armado porta presenca | buzzer
+------------------------------
+  0      0      0     |   0
+  0      0      1     |   0
+  0      1      0     |   0
+  0      1      1     |   0
+  1      0      0     |   0
+  1      0      1     |   1
+  1      1      0     |   1
+  1      1      1     |   1
+</pre></div>
+<p>As três primeiras colunas, de cima para baixo, são a contagem binária de 0 a 7 do Passo 2. Compare as três tabelas: chips (Passo 4), ESP32 (Passo 6) e esta. Se alguma linha diferir, um dos três está errado: descubra qual. Quando baterem, faça commit dos três arquivos com a mensagem “Alarme do laboratório: chips, ESP32 e tabela-verdade” e push.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A leitura troca entre 0 e 1 sozinha, sem ninguém tocar no botão</td>
+<td>A entrada está flutuando: falta o resistor de pull-up ou de pull-down</td>
+<td>Use <code>INPUT_PULLUP</code> no ESP32, ou ponha o resistor de 10 kΩ no circuito de chips</td>
+</tr>
+<tr>
+<td>O alarme funciona “ao contrário”: toca com a porta fechada</td>
+<td>Com pull-up, botão apertado é <code>LOW</code>, e o código tratou <code>HIGH</code> como apertado</td>
+<td>Compare com <code>LOW</code>: <code>digitalRead(PINO_PORTA) == LOW</code></td>
+</tr>
+<tr>
+<td>O alarme toca mesmo desarmado quando alguém passa</td>
+<td>Faltaram os parênteses: <code>armado &amp;&amp; portaAberta || presenca</code> faz o <code>&amp;&amp;</code> primeiro</td>
+<td><code>armado &amp;&amp; (portaAberta || presenca)</code></td>
+</tr>
+<tr>
+<td><code>INPUT_PULLUP</code> não funciona: a leitura continua instável</td>
+<td>O botão está no GPIO 34, 35, 36 ou 39, que não têm pull-up interno</td>
+<td>Use outro pino (25, 26, 27) ou um resistor de 10 kΩ externo ao 3,3 V</td>
+</tr>
+<tr>
+<td>O chip 74HC não faz nada, nenhuma saída muda</td>
+<td>Faltou alimentar: pino 14 no 3,3 V e pino 7 no GND</td>
+<td>Ligue VCC e GND de <strong>todos</strong> os chips antes de qualquer outra coisa</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA o código Arduino do alarme para o ESP32. Confira: (1) usou <code>INPUT_PULLUP</code> ou <code>INPUT</code>? Com <code>INPUT</code>, pergunte onde estão os resistores. (2) Comparou com <code>HIGH</code> ou <code>LOW</code>? Tem de combinar com a ligação dos botões. (3) A regra tem os parênteses? Depois peça a tabela-verdade da regra e compare com o seu <code>tabela_alarme.py</code>. A IA costuma escrever as linhas de memória; o seu programa calcula.</p>
+<h2 id="no-celular">No celular</h2>
+<p>No Pydroid 3, rode o <code>numeracao.py</code> e o <code>tabela_alarme.py</code>. Na calculadora, no modo programador, converta 13, 100 e 255 para binário e hexa. No navegador, teste o alarme no Cirkit. No Flux Code, desenhe o fluxograma do <code>loop()</code> do alarme: ler as entradas, decidir pela regra, tocar ou parar.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Porta lógica</td>
+<td>Logic gate</td>
+</tr>
+<tr>
+<td>Tabela-verdade</td>
+<td>Truth table</td>
+</tr>
+<tr>
+<td>OU exclusivo</td>
+<td>Exclusive OR (XOR)</td>
+</tr>
+<tr>
+<td>Circuito integrado</td>
+<td>Integrated circuit (IC)</td>
+</tr>
+<tr>
+<td>Resistor de pull-up / pull-down</td>
+<td>Pull-up / pull-down resistor</td>
+</tr>
+<tr>
+<td>Entrada flutuando</td>
+<td>Floating input</td>
+</tr>
+<tr>
+<td>Ativo em nível baixo</td>
+<td>Active low</td>
+</tr>
+<tr>
+<td>Pinagem</td>
+<td>Pinout</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) Acrescente um <strong>botão de silêncio</strong> no GPIO 32: enquanto apertado, o buzzer não toca, mas o LED continua aceso. Escreva a regra, depois a tabela-verdade em Python (4 entradas: quantas linhas?), e só então o código. (b) Monte uma porta OU usando <strong>só</strong> chips 74HC00 (NAND). Dica: <code>A + B</code> é igual a <code>NÃO(NÃO A · NÃO B)</code>, e um NAND com as duas entradas juntas vira um NOT. Por isso o NAND é chamado de porta <strong>universal</strong>.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem, com o computador, o Cirkit Designer e o kit da bancada. Cada exercício diz como conferir sozinho: o que o programa deve mostrar, o que o LED deve fazer ou uma tabela-verdade que precisa bater com outra. Anote em <code>estacao/eletro/lista-el5.md</code>, uma seção por exercício. Os programas Python e os sketches novos (cada um na subpasta com o nome dele, como <code>maioria/maioria.ino</code>) ficam na mesma pasta. No fim da aula: commit, push e a rotina de saída do capítulo <a href="lp3.html">LP3</a>. Todas as montagens são de 3,3 V: chips 74HC, botões, chaves, LEDs e o ESP32. <strong>Nunca</strong> ligue 5 V num pino do ESP32.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Quanto é 1?</strong> Crie <code>nivel.py</code>: ele pergunta a tensão num pino de entrada do ESP32 e responde, com <code>if</code>/<code>elif</code>/<code>else</code> (capítulo <a href="lp7.html">LP7</a>), “LOW (0)”, “Zona proibida: pode ler 0 ou 1”, “HIGH (1)” ou “PERIGO: acima de 3,6 V, o pino pode queimar”. Use os limites do Passo 1 calculados no programa: <code>0.25 * 3.3</code> e <code>0.75 * 3.3</code>, e 3,3 + 0,3 para o perigo. Teste com 0,3; 0,8; 1,2; 2,0; 2,5; 3,3 e 5,0 V. <em>Confira:</em> LOW, LOW, proibida, proibida, HIGH, HIGH e PERIGO. Os limites calculados são 0,825 V e 2,475 V: por isso 0,8 V ainda é LOW e 2,5 V já é HIGH. A ordem dos testes importa: se o seu 5,0 V deu “HIGH”, o teste do perigo está depois do teste do HIGH.</li>
+<li><strong>Cinco bits.</strong> Copie o <code>numeracao.py</code> para <code>numeracao32.py</code> e faça a contagem de 0 a 31, com o binário em 5 dígitos (<code>:05b</code>) e o hexa sempre com 2 (<code>:02X</code>). <em>Confira:</em> são 32 linhas depois do cabeçalho, porque 2 × 2 × 2 × 2 × 2 = 32; a última é <code>31  11111  1F</code>. Ache a linha em que o hexa “vira” de 0F para 10: é o 16, que em binário é <code>10000</code>. Escreva no caderno por que o hexa vira no 16 e o binário vira no 2, no 4, no 8 e no 16.</li>
+<li><strong>Seis portas, uma tabela.</strong> Crie <code>portas.py</code>, que gera numa tabela só, com dois <code>for</code>, as colunas AND, OR, NAND, NOR e XOR para as entradas <code>a</code> e <code>b</code>. Calcule o NAND como <code>not</code> do AND e o NOR como <code>not</code> do OR. <em>Confira:</em> conte os 1 de cada coluna: 1, 3, 3, 1 e 2. A coluna NAND é a AND de cabeça para baixo, linha por linha, e a NOR é a OR de cabeça para baixo. Compare cada coluna com a <a href="el5.html#figura-el5-1">Figura EL5.1</a>.</li>
+<li><strong>Quanto gasta um pull-down?</strong> No <code>&gt;&gt;&gt;</code>, calcule a corrente que passa no resistor de pull-down de 10 kΩ quando o botão, ligado ao 3,3 V, está apertado. Repita com 1 kΩ, com 100 Ω e com o pull-up interno do ESP32 (cerca de 45 kΩ). Calcule também a potência no de 10 kΩ, com V × V ÷ R. <em>Confira:</em> 0,33 mA; 3,3 mA; 33 mA; cerca de 0,073 mA; e cerca de 1,09 mW. Com 100 Ω, o botão apertado gasta mais que um LED inteiro só para dizer “1”. Escreva por que o resistor também não pode ser enorme, como 10 MΩ (releia o Fundamento do Passo 4).</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>A linha da tabela no Monitor.</strong> Copie o <code>entradas.ino</code> para <code>codigo.ino</code> e, no <code>loop</code>, transforme as três leituras em verdadeiro ou falso, como no <code>alarme.ino</code> (<code>== LOW</code>). Depois calcule <code>int codigo = armado * 4 + portaAberta * 2 + presenca;</code> e mostre “linha da tabela: ” e o código, a cada 500 ms. No C++, <code>true</code> vale 1 e <code>false</code> vale 0 numa conta. <em>Confira:</em> com tudo solto, <code>0</code>; só a presença, <code>1</code>; armado e presença, <code>5</code>; os três, <code>7</code>. O número é a linha da saída do <code>tabela_alarme.py</code> contando de 0, e é o binário do Passo 2 com os bits armado, porta e presença. Olhe a coluna do buzzer: ele toca exatamente nas linhas 5, 6 e 7. Escreva a regra do alarme de um jeito novo, com o código.</li>
+<li><strong>A luz de emergência no 74HC02.</strong> A luz de emergência do laboratório acende quando <strong>nem</strong> a rede <strong>nem</strong> o gerador estão funcionando: é uma porta NOR. No Cirkit, monte com o 74HC02: botões “Rede ok” e “Gerador ok” do trilho + às entradas, cada entrada com pull-down de 10 kΩ, e a saída num LED com 1 kΩ. Abra o datasheet do 74HC02 (Texas Instruments ou Nexperia) antes de ligar: a primeira porta tem a <strong>saída no pino 1</strong> e as entradas nos pinos 2 e 3, com VCC no 14 e GND no 7. <em>Confira:</em> o LED só acende com os <strong>dois</strong> botões soltos. Se o LED nunca muda, procure o fio da saída: no 74HC02, o pino 3 é entrada. Se o 74HC02 não simular, faça no ESP32: botões nos GPIO 25 e 26 com <code>INPUT_PULLUP</code>, LED no 19 e <code>bool emergencia = !(redeOk || geradorOk);</code>.</li>
+<li><strong>Quatro jeitos de escrever a mesma regra?</strong> Um técnico escreveu a regra do alarme de outros três jeitos: B = <code>(armado and porta) or (armado and presenca)</code>; C = <code>armado and porta or armado and presenca</code>; D = <code>armado or porta and presenca</code>. Crie <code>compara.py</code>, com três <code>for</code>, que mostra a regra certa e as três ao lado, nas 8 linhas, e marca as linhas em que alguma difere da certa. <em>Confira:</em> B e C batem com a regra certa nas 8 linhas: o E “distribui” sobre o OU, como a multiplicação sobre a soma (<code>A · (P + S) = A · P + A · S</code>), e em C a precedência faz o mesmo papel dos parênteses. D erra em 2 linhas. Escreva, para cada uma delas, o que acontece no laboratório.</li>
+<li><strong>O voto da maioria.</strong> Três técnicos votam se o servidor reinicia: cada um tem um botão, e o servidor só reinicia com <strong>pelo menos dois</strong> votos. Escreva a regra em E e OU, gere a tabela-verdade em <code>maioria.py</code> e só depois monte no ESP32, com os botões nos GPIO 25, 26 e 27 (<code>INPUT_PULLUP</code>) e o LED “reiniciar” no 19, em <code>maioria.ino</code>. <em>Confira:</em> a tabela tem 1 em exatamente 4 linhas, <code>011</code>, <code>101</code>, <code>110</code> e <code>111</code>, e o LED acende nessas 4 combinações e só nelas. Se acendeu com um botão só, falta um par na regra; se precisou dos três, você escreveu só um E.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li><strong>Um byte, oito lâmpadas.</strong> Crie <code>hexa.py</code>: ele pergunta um número em hexa, de <code>00</code> a <code>FF</code>, converte com <code>int(texto, 16)</code> e mostra o decimal, o binário com 8 bits e uma fileira de 8 “lâmpadas”, <code>●</code> para 1 e <code>○</code> para 0, feita com um <code>for</code> que passa por cada caractere do binário. Mostre também quantas estão acesas. <em>Confira:</em> <code>3C</code> dá <code>60</code>, <code>00111100</code>, <code>○○●●●●○○</code> e 4 acesas; <code>A5</code> dá <code>165</code>, <code>10100101</code> e 4 acesas; <code>FF</code> dá 8 acesas. Teste <code>100</code>: o binário sai com 9 dígitos. Explique por que um byte vai só até <code>FF</code>.</li>
+<li><strong>De Morgan no fio.</strong> Com <code>INPUT_PULLUP</code>, a leitura crua do pino é 1 com o botão <strong>solto</strong>. Reescreva a regra do alarme em <code>alarme_cru.ino</code> <strong>sem</strong> <code>== LOW</code>, usando as leituras cruas (<code>bool portaCru = digitalRead(PINO_PORTA);</code>, e assim por diante) e só <code>!</code>, <code>&amp;&amp;</code> e <code>||</code>. Dica: “a porta está aberta <strong>ou</strong> há presença” é o mesmo que “<strong>não</strong> é verdade que a porta está solta <strong>e</strong> a presença está solta”. Antes de montar, prove em <code>demorgan_fio.py</code> que a sua regra e a do texto dão o mesmo resultado nas 8 combinações de leituras cruas. <em>Confira:</em> o Python mostra <code>True</code> nas 8 linhas, e o ESP32 toca exatamente nas mesmas combinações do <code>alarme.ino</code>. A sua regra tem um <code>!</code> a menos do que você esperava? É a Lei de De Morgan trabalhando a seu favor.</li>
+<li><strong>O somador de 1 bit.</strong> Para somar <code>a + b + vem</code> (o “vai um” da coluna anterior, como na conta de armar), o computador usa duas saídas: a <strong>soma</strong> e o <strong>vai</strong>. Crie <code>somador.py</code>, com três <code>for</code>, que calcula a soma com XOR (<code>(a != b) != vem</code>) e o vai com a regra do exercício 8, e mostra numa última coluna se <code>soma + 2 * vai == a + b + vem</code>. <em>Confira:</em> <code>True</code> nas 8 linhas. Com <code>1 + 1 + 1</code>, a soma é 1 e o vai é 1: em binário, <code>11</code>, que é 3. O vai é o voto da maioria: compare com a tabela do exercício 8.</li>
+<li><strong>Três estações com defeito.</strong> Três estações do laboratório mostraram estas colunas de buzzer nas 8 linhas da tabela (na ordem do <code>tabela_alarme.py</code>, de <code>000</code> a <code>111</code>): estação 1, <code>0 1 0 1 0 1 1 1</code>; estação 2, <code>0 1 1 1 0 0 0 0</code>; estação 3, <code>0 0 0 0 0 0 1 1</code>. Compare cada uma com a certa, <code>0 0 0 0 0 1 1 1</code>, e escreva, para cada estação, em quais linhas ela erra e qual <strong>uma</strong> linha do <code>alarme.ino</code> você suspeita que está errada. <em>Confira:</em> faça uma cópia do projeto do Passo 6 para cada estação, ponha o defeito que você suspeita e teste as 8 combinações: a coluna do buzzer tem de sair <strong>igual</strong> à observada. Se não sair, a suspeita está errada: tente outra. Pista: cada defeito mexe em uma coisa só, ou nos parênteses, ou na comparação com <code>LOW</code> de uma entrada, ou no pino que uma entrada lê.</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Quanta força tem uma porta?</strong> Abra a página do SN74HC08 da Texas Instruments (<a href="https://ti.com" rel="noopener">ti.com</a>, procure “SN74HC08”; o datasheet é aberto). Ache a faixa de alimentação, a corrente máxima de saída (IOL e IOH) e o atraso de propagação (<em>tpd</em>). Com esses números, confira a frase do Passo 4, “a saída de uma porta não tem força para um buzzer”, usando a corrente de buzzer da tabela do capítulo <a href="el4.html">EL4</a>, e calcule se o LED com 1 kΩ do alarme de chips cabe. Quantas vezes a porta é mais rápida que o <code>delay(200)</code> do <code>alarme.ino</code>?</li>
+<li><strong>A sirene.</strong> A referência do <code>tone()</code> no site oficial do Arduino (docs.arduino.cc, <em>Language Reference</em>, <code>tone</code>) mostra a forma com três parâmetros, <code>tone(pino, frequência, duração)</code>, e diz que a função não espera o som acabar. Faça o alarme tocar uma sirene, alternando 800 Hz e 1600 Hz a cada 300 ms enquanto a regra mandar tocar. A página lista a frequência mínima e o que acontece com dois pinos tocando ao mesmo tempo: anote os dois.</li>
+<li><strong>Interrupção no ESP32.</strong> A documentação do Arduino-ESP32 da Espressif (<a href="https://docs.espressif.com" rel="noopener">docs.espressif.com</a>, <em>Arduino-ESP32</em>, API, <em>GPIO</em>) mostra dois modos de entrada que o capítulo não usou (um deles, <code>INPUT_PULLDOWN</code>, troca o resistor externo do Passo 4) e a função <code>attachInterrupt</code>, com um exemplo de dois botões. Leia o exemplo e conte, com uma interrupção em <code>FALLING</code>, quantas vezes a porta abriu. Em que o <code>loop()</code> fica mais livre do que no <code>alarme.ino</code>?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O alarme com portas lógicas (ou com chaves) acende o LED nas 3 combinações certas, e só nelas</li>
+<li>Nenhuma entrada fica flutuando</li>
+<li>O <code>alarme.ino</code> usa <code>INPUT_PULLUP</code>, compara com <code>LOW</code> e tem os parênteses na regra</li>
+<li>O ESP32 responde igual ao circuito de chips, e o <code>tabela_alarme.py</code> bate com os dois nas 8 linhas</li>
+<li>A tabela-verdade está no README, e o commit está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre um sinal analógico e um digital? Dê um exemplo de cada no laboratório.</li>
+<li>No ESP32, uma entrada com 3,1 V é lida como 0 ou como 1? E com 1,6 V? Explique.</li>
+<li>Escreva as tabelas-verdade de NAND e de XOR com duas entradas.</li>
+<li>O que é uma entrada flutuando, e quais são as duas formas de resolver?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Converta para binário e para hexadecimal: 9, 12, 200 e 255. Confira no Python com <code>bin</code> e <code>hex</code>.</li>
+<li>Gere em Python a tabela-verdade de <code>not (a and b)</code> e de <code>(not a) or (not b)</code> lado a lado. O que você descobre? (Esse resultado tem nome: <strong>Lei de De Morgan</strong>.)</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Gere em Python as tabelas-verdade de <code>armado and porta or presenca</code> e de <code>armado and (porta or presenca)</code> e marque as linhas em que diferem. Explique por que uma delas deixa o alarme tocar desarmado.</li>
+<li>Um laboratório tem dois interruptores para a mesma lâmpada, um em cada ponta do corredor (o “interruptor paralelo” do eletricista). Qualquer um deles troca o estado da lâmpada. Qual porta lógica descreve essa lâmpada? Mostre com a tabela-verdade.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Bits e portas no papel.</strong> (a) Converta para decimal: <code>1010</code>, <code>1111</code> e <code>0x1F</code>. Converta 6 para binário com 3 bits. (b) Complete a tabela-verdade de <code>Y = NÃO A · B</code> (A invertido, depois E com B), com as 4 linhas. (c) Desenhe, com os símbolos da <a href="el5.html#figura-el5-1">Figura EL5.1</a>, o circuito de portas da regra “o projetor desliga quando a aula acabou <strong>ou</strong> (a sala está vazia <strong>e</strong> ninguém mexeu no controle)”. Use A = aula acabou, V = sala vazia, C = mexeram no controle. Dica: “ninguém mexeu” é NÃO C.</p>
+<p><strong>Tarefa 2 — A lâmpada do corredor (no celular ou no computador).</strong> Crie <code>corredor.py</code>, que gera a tabela-verdade da lâmpada com dois interruptores (Fixação 8), com dois <code>for</code>. Numa terceira coluna, confira que o resultado com <code>a != b</code> é igual ao de <code>(a and not b) or (not a and b)</code>, mostrando <code>True</code> em todas as linhas. Envie o arquivo e um print da saída.</p>
+<p><strong>Na correção, esteja pronto para:</strong> dizer qual porta lógica é a lâmpada do corredor e por quê, explicar a linha do seu código que calcula a lâmpada e mostrar, apontando para a tabela, o que acontece quando alguém aperta o segundo interruptor.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Numeração</td>
+<td>As quatro conversões da Tarefa 1(a) estão certas</td>
+</tr>
+<tr>
+<td>Tabela-verdade</td>
+<td>A tabela de 1(b) tem as 4 linhas certas, e o desenho de 1(c) usa NOT, AND e OR no lugar certo</td>
+</tr>
+<tr>
+<td>Programa</td>
+<td>O <code>corredor.py</code> gera as 4 linhas com dois <code>for</code> e a terceira coluna dá <code>True</code> em todas</td>
+</tr>
+<tr>
+<td>Explicação</td>
+<td>Identifica a porta XOR e explica com a tabela, sem ler o código</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-el5-1"><strong>Questão SAEP EL5.1 — Média.</strong> Uma técnica do laboratório montou o sensor da porta no ESP32: um botão liga o GPIO 25 ao GND, e o código usa <code>pinMode(25, INPUT_PULLUP)</code>. Quando a porta abre, o botão é apertado. Ela abre o Monitor Serial e lê <code>porta: 0</code>. O que essa leitura significa?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> A porta está aberta: com o pull-up, o pino fica em 1 com o botão solto e vai a 0 quando o botão é apertado e liga o pino ao GND.</li>
+<li><strong>B)</strong> A porta está fechada: 0 quer dizer que não há sinal nenhum chegando ao pino, porque o botão está solto.</li>
+<li><strong>C)</strong> O pino está flutuando, porque não há resistor de pull-up na protoboard, e o valor 0 é ruído.</li>
+<li><strong>D)</strong> O botão está ligado errado: com <code>INPUT_PULLUP</code>, a leitura só pode ser 1, e 0 indica que o pino queimou.</li>
+</ul>
+<p class="questao" id="questao-saep-el5-2"><strong>Questão SAEP EL5.2 — Difícil.</strong> O alarme do laboratório deve tocar quando estiver armado e (a porta estiver aberta ou o sensor de presença detectar alguém). Um colega escreveu, no ESP32:</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kt">bool</span><span class="w"> </span><span class="n">tocar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">armado</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">portaAberta</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">presenca</span><span class="p">;</span>
+</pre></div>
+<p>No teste, o alarme pareceu funcionar. Analise o código. Qual afirmação está correta?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> O código está certo, porque o C++ lê a linha da esquerda para a direita e aplica o <code>&amp;&amp;</code> a tudo o que vem depois dele.</li>
+<li><strong>B)</strong> O código só erra quando o alarme está desarmado e a porta está aberta: nesse caso, o buzzer toca sem dever.</li>
+<li><strong>C)</strong> O buzzer toca com o alarme desarmado sempre que o sensor de presença detecta alguém, porque o <code>&amp;&amp;</code> é feito antes do <code>||</code>; a forma certa é <code>armado &amp;&amp; (portaAberta || presenca)</code>.</li>
+<li><strong>D)</strong> O buzzer nunca toca quando só o sensor de presença detecta alguém, porque o <code>||</code> só dá verdadeiro quando os dois lados são verdadeiros.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>SENAI, <em>Eletroeletrônica Aplicada</em> (2012).</strong> Capítulo 4: numeração (p. 58), portas lógicas (p. 62) e álgebra de Boole (p. 68).</li>
+<li><strong>Platt, <em>Eletrônica para Makers</em>.</strong> Experimento 20, “Aprendendo lógica”: 74HC00 e 74HC08 na protoboard, com pull-down.</li>
+<li><strong>Documentação do Cirkit Designer</strong>, <a href="https://cirkitdesigner.com/docs/platforms/esp32" rel="noopener">cirkitdesigner.com/docs/platforms/esp32</a>: os pinos do ESP32 simulado.</li>
+<li><strong>Documentação do Arduino</strong>, docs.arduino.cc: <code>digitalRead</code>, <code>pinMode</code> e <code>tone</code>.</li>
+<li><strong>Datasheet do 74HC08</strong> (Texas Instruments ou Nexperia): pinagem e níveis de entrada.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> o seu alarme usa botões no lugar dos sensores de verdade. No capítulo <a href="el6.html">EL6</a>, você conhece os sensores PIR, de luz e de temperatura, lê o datasheet de cada um e liga o primeiro sensor de verdade à estação de monitoramento.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Lógica no fio</span></div>
+<p>O SAEP cobra os níveis lógicos, o pull-up e as expressões booleanas aplicadas a um circuito. Na prova, aparece o <code>porta: 0</code> no Monitor Serial com <code>INPUT_PULLUP</code>, ou a linha do alarme em que a falta de um parêntese muda a regra. Treine na Preparação para o SAEP, no fim do livro, onde há questões que cruzam este capítulo com a ordem do <code>and</code> e do <code>or</code> no Python, do capítulo <a href="lp6.html">LP6</a>.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="el4.html"><span>Anterior</span><b>EL4</b> Transistor e acionamento de cargas</a><a class="prox" href="el6.html"><span>Próximo</span><b>EL6</b> Sensores e datasheet</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Analógico ou digital?</a></li><li class="n3"><a href="#passo-2">2. Binário e hexadecimal, de novo</a></li><li class="n3"><a href="#passo-3">3. As portas lógicas</a></li><li class="n3"><a href="#passo-4">4. Portas lógicas de verdade: a família 74HC</a></li><li class="n3"><a href="#passo-5">5. O ESP32 lê as entradas</a></li><li class="n3"><a href="#passo-6">6. O alarme no ESP32</a></li><li class="n3"><a href="#passo-7">7. A tabela-verdade gerada em Python</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html" aria-current="page"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

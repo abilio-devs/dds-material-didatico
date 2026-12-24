@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banco de Dados | Introdutório</title>
+<meta name="description" content="Parte III, Banco de Dados. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">Parte III</p>
+<h1>Banco de Dados</h1>
+
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#situacao-problema">Situação-problema</a></li></ol></nav>
+<article data-pagina="parte3">
+<section class="entrega"><div class="pc"><h3>Para começar</h3><p>O help desk da Parte I guarda os chamados num CSV. A estação da Parte II grava uma leitura a cada 5 segundos em outro CSV. Os dois funcionam, mas nenhum dos dois responde rápido a perguntas como “quantos chamados cada técnico fechou em outubro?” ou “qual foi a hora mais quente da semana?”. E se dois técnicos salvarem o arquivo ao mesmo tempo, um chamado some.</p><p>Nesta parte você leva tudo isso para um <strong>banco de dados</strong> de verdade, como as empresas fazem. Você desenha o modelo, cria as tabelas num PostgreSQL na nuvem, consulta com SQL, controla quem pode ver o quê, automatiza com triggers, guarda documentos num MongoDB e, no fim, usa vetores para achar chamados parecidos, um primeiro contato com a forma como sistemas de IA buscam informação.</p></div></section>
+
+<section class="sitprob"><h2 id="situacao-problema">Situação-problema</h2><p class="sptit"><b>o banco do help desk do laboratório</b></p><p>A coordenação quer um único lugar para os chamados do laboratório, os técnicos, os equipamentos e as leituras da estação. Esse lugar precisa aceitar vários usuários ao mesmo tempo, recusar dado errado, proteger dado pessoal e não perder nada se alguém apagar uma tabela por engano. Você vai construir esse banco capítulo a capítulo.</p><div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="des-t">
+<thead>
+<tr>
+<th scope="col">Capítulos</th>
+<th scope="col">O que você constrói</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="bd1.html">BD1</a> a <a href="bd3.html">BD3</a></td>
+<td>Do CSV ao modelo: por que usar um SGBD, o diagrama ER e o modelo lógico normalizado</td>
+</tr>
+<tr>
+<td><a href="bd4.html">BD4</a> a <a href="bd7.html">BD7</a></td>
+<td>O banco no ar: Neon e DBeaver, tabelas e restrições, JSONB, consultas, relatórios e o Python gravando no banco</td>
+</tr>
+<tr>
+<td><a href="bd8.html">BD8</a> e <a href="bd9.html">BD9</a></td>
+<td>Banco seguro: views, permissões, LGPD, triggers, PL/pgSQL e backup</td>
+</tr>
+<tr>
+<td><a href="bd10.html">BD10</a> a <a href="bd12.html">BD12</a></td>
+<td>Além das tabelas: MongoDB, os dados da estação, o banco certo para cada caso, busca por semelhança e o projeto final</td>
+</tr>
+</tbody>
+</table></div><div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">senha fora do código</span></div>
+<p>Em toda a Parte III a senha do banco mora no arquivo <code>.env</code>, que nunca vai para o GitHub (capítulo <a href="lp3.html">LP3</a>). Nos exemplos do livro, quando aparecer <code>Senha@Exemplo</code> no lugar da senha, é só um marcador: ele não passaria nas regras de senha do Neon.</p>
+</div><div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">dado real não sai do laboratório</span></div>
+<p>Os chamados do livro são inventados. Chamados de verdade têm nome, e-mail e problema de pessoas reais: eles não vão para o GitHub nem para uma IA (LGPD, capítulo <a href="bd8.html">BD8</a>).</p>
+</div></section>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="el10.html"><span>Anterior</span><b>EL10</b> Projeto final: Estação 1.0</a><a class="prox" href="bd1.html"><span>Próximo</span><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#situacao-problema">Situação-problema</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html" aria-current="page"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

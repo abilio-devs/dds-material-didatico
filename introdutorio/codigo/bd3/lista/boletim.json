@@ -1,0 +1,13 @@
+{
+  "tabelas": {
+    "boletim": {
+      "pk": ["cod_aluno", "cod_curso"],
+      "colunas": ["cod_aluno", "cod_curso", "nome_aluno", "nome_curso", "cod_prof", "nome_prof", "nota"]
+    }
+  },
+  "dependencias": [
+    {"de": ["cod_aluno"], "para": ["nome_aluno"]},
+    {"de": ["cod_curso"], "para": ["nome_curso", "cod_prof"]},
+    {"de": ["cod_prof"], "para": ["nome_prof"]}
+  ]
+}

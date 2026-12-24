@@ -1,0 +1,237 @@
+{
+  "montagem": [
+    "sql/04_criar_tabelas.sql",
+    "sql/05_restricoes.sql",
+    "sql/06_popular.sql",
+    "sql/08_views.sql",
+    "sql/09_funcoes.sql",
+    "sql/09_procedures.sql",
+    "sql/09_triggers.sql",
+    "sql/09_auditoria.sql"
+  ],
+  "hoje": "2026-12-21 12:00",
+  "exercicios": {
+    "1": {
+      "linhas": 17,
+      "colunas": 3,
+      "assinatura": "1494041a2b73b3d0",
+      "sem_ordem": "1494041a2b73b3d0",
+      "ordem": true
+    },
+    "2": {
+      "casos": [
+        {
+          "sql": "SELECT fn_prazo_horas('alta')",
+          "espera": "2"
+        },
+        {
+          "sql": "SELECT fn_prazo_horas('média')",
+          "espera": "24"
+        },
+        {
+          "sql": "SELECT fn_prazo_horas('baixa')",
+          "espera": "120"
+        },
+        {
+          "sql": "SELECT fn_prazo_horas('urgente')",
+          "espera": "NULL"
+        }
+      ]
+    },
+    "3": {
+      "casos": [
+        {
+          "sql": "SELECT fn_carga(0)",
+          "espera": "livre"
+        },
+        {
+          "sql": "SELECT fn_carga(1)",
+          "espera": "ocupado"
+        },
+        {
+          "sql": "SELECT fn_carga(2)",
+          "espera": "ocupado"
+        },
+        {
+          "sql": "SELECT fn_carga(3)",
+          "espera": "sobrecarregado"
+        },
+        {
+          "sql": "SELECT fn_carga(7)",
+          "espera": "sobrecarregado"
+        }
+      ]
+    },
+    "4": {
+      "casos": [
+        {
+          "sql": "SELECT fn_carga_tecnico('T-014')",
+          "espera": "ocupado"
+        },
+        {
+          "sql": "SELECT fn_carga_tecnico('T-035')",
+          "espera": "livre"
+        },
+        {
+          "sql": "SELECT fn_carga_tecnico('T-031')",
+          "espera": "livre"
+        },
+        {
+          "sql": "INSERT INTO chamado_tecnico (numero_chamado, matricula_tecnico) VALUES (73, 'T-014'); SELECT fn_carga_tecnico('T-014')",
+          "espera": "sobrecarregado"
+        }
+      ]
+    },
+    "5": {
+      "linhas": 4,
+      "colunas": 2,
+      "assinatura": "7fd1153f3727d939",
+      "sem_ordem": "4518760e5495fa08",
+      "ordem": true
+    },
+    "6": {
+      "casos": [
+        {
+          "sql": "SELECT fn_horas_aberto(80, '2026-12-18 09:10')",
+          "espera": "1.6"
+        },
+        {
+          "sql": "SELECT fn_horas_aberto(60)",
+          "espera": "1.2"
+        },
+        {
+          "sql": "SELECT fn_horas_aberto(80, '2026-12-18 07:00')",
+          "erro": "antes da abertura"
+        },
+        {
+          "sql": "SELECT fn_horas_aberto(999)",
+          "erro": "não existe"
+        }
+      ]
+    },
+    "7": {
+      "casos": [
+        {
+          "sql": "SELECT fn_texto_andamentos(4)",
+          "espera": "1) Switch da sala 105 sem energia | 2) Fonte do switch trocada; internet voltou"
+        },
+        {
+          "sql": "SELECT fn_texto_andamentos(63)",
+          "espera": "1) Conta bloqueada por tentativas erradas; aguardando a secretaria"
+        },
+        {
+          "sql": "SELECT fn_texto_andamentos(80)",
+          "espera": "sem andamentos"
+        }
+      ]
+    },
+    "8": {
+      "casos": [
+        {
+          "sql": "CALL abrir_chamado('Mouse do computador 3 falhando', 'Lab 3', 'baixa', 1); SELECT numero, status, nivel_prioridade FROM chamado ORDER BY numero DESC LIMIT 1",
+          "espera": "81|aberto|baixa"
+        },
+        {
+          "sql": "CALL abrir_chamado('   ', 'Lab 3', 'baixa', 1)",
+          "erro": "Descreva o problema"
+        },
+        {
+          "sql": "CALL abrir_chamado('Tela piscando', '204', 'urgente', 1)",
+          "erro": "urgente"
+        },
+        {
+          "sql": "CALL abrir_chamado('Tela piscando', '204', 'alta', 99)",
+          "erro": "foreign key"
+        }
+      ]
+    },
+    "9": {
+      "casos": [
+        {
+          "sql": "CALL reabrir_chamado(60, 'Impressora voltou a falhar'); SELECT status, data_fechamento IS NULL FROM chamado WHERE numero = 60",
+          "espera": "em atendimento|true"
+        },
+        {
+          "sql": "CALL reabrir_chamado(60, 'Impressora voltou a falhar'); SELECT sequencia, texto FROM andamento WHERE numero_chamado = 60 ORDER BY sequencia DESC LIMIT 1",
+          "espera": "1|Reaberto: Impressora voltou a falhar"
+        },
+        {
+          "sql": "CALL reabrir_chamado(80, 'teste')",
+          "erro": "não está fechado"
+        },
+        {
+          "sql": "CALL reabrir_chamado(999, 'teste')",
+          "erro": "não existe"
+        }
+      ]
+    },
+    "10": {
+      "casos": [
+        {
+          "sql": "INSERT INTO chamado (descricao, sala, nivel_prioridade, id_usuario) VALUES ('  Mouse falhando  ', '  lab 3 ', 'baixa', 1) RETURNING sala, descricao",
+          "espera": "Lab 3|Mouse falhando"
+        },
+        {
+          "sql": "INSERT INTO chamado (descricao, sala, nivel_prioridade, id_usuario) VALUES ('Sem som', 'SECRETARIA', 'média', 4) RETURNING sala",
+          "espera": "Secretaria"
+        },
+        {
+          "sql": "INSERT INTO chamado (descricao, sala, nivel_prioridade, id_usuario) VALUES ('Sem som', '204', 'média', 4) RETURNING sala",
+          "espera": "204"
+        }
+      ]
+    },
+    "11": {
+      "casos": [
+        {
+          "sql": "DELETE FROM chamado WHERE numero = 80",
+          "erro": "não se apaga"
+        },
+        {
+          "sql": "DELETE FROM chamado WHERE numero = 2",
+          "erro": "não se apaga"
+        },
+        {
+          "sql": "UPDATE chamado SET sala = sala WHERE numero = 80",
+          "espera": "UPDATE 1"
+        }
+      ]
+    },
+    "12": {
+      "casos": [
+        {
+          "sql": "INSERT INTO andamento (numero_chamado, sequencia, texto) VALUES (80, 1, 'Fonte testada'); SELECT status FROM chamado WHERE numero = 80",
+          "espera": "em atendimento"
+        },
+        {
+          "sql": "INSERT INTO andamento (numero_chamado, sequencia, texto) VALUES (60, 5, 'Toner reposto de novo'); SELECT status FROM chamado WHERE numero = 60",
+          "espera": "fechado"
+        },
+        {
+          "sql": "INSERT INTO andamento (numero_chamado, sequencia, texto) VALUES (63, 2, 'Aguardando'); SELECT status FROM chamado WHERE numero = 63",
+          "espera": "em atendimento"
+        }
+      ]
+    },
+    "13": {
+      "casos": [
+        {
+          "sql": "UPDATE usuario SET email = 'caio.n@example.com' WHERE id_usuario = 1; SELECT id_usuario, colunas_alteradas FROM auditoria_usuario",
+          "espera": "1|email"
+        },
+        {
+          "sql": "UPDATE usuario SET setor = 'Coordenação', nome = 'Caio N. Nunes' WHERE id_usuario = 1; SELECT colunas_alteradas FROM auditoria_usuario",
+          "espera": "nome, setor"
+        },
+        {
+          "sql": "UPDATE usuario SET setor = setor; SELECT count(*) FROM auditoria_usuario",
+          "espera": "0"
+        },
+        {
+          "sql": "UPDATE usuario SET email = 'x@example.com' WHERE id_usuario = 2; SELECT count(*) FROM auditoria_usuario a WHERE to_jsonb(a)::text LIKE '%@%'",
+          "espera": "0"
+        }
+      ]
+    }
+  }
+}

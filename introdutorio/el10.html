@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EL10 Projeto final: Estação 1.0 | Introdutório</title>
+<meta name="description" content="EL10, Projeto final: Estação 1.0. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">EL10</p>
+<h1>Projeto final: Estação 1.0</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Semanas</dt><dd>29 a 32</dd></div><div><dt>Habilidades</dt><dd>H79, H80, H81</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Equipe, requisitos e escopo</a></li><li class="n3"><a href="#passo-2">2. O diagrama de ligações completo</a></li><li class="n3"><a href="#passo-3">3. Lista de materiais e orçamento de corrente</a></li><li class="n3"><a href="#passo-4">4. O firmware integrado</a></li><li class="n3"><a href="#passo-5">5. Integrar e testar por partes</a></li><li class="n3"><a href="#passo-6">6. Do JSON ao leituras.csv</a></li><li class="n3"><a href="#passo-7">7. README, tag e apresentação</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capEL10">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>A <strong>Estação 1.0</strong> do laboratório, feita em equipe. O ESP32 lê temperatura, umidade e luz. Quando o laboratório esquenta, ele liga o ventilador e acende o LED de alerta. A cada leitura, manda uma linha JSON, e um programa Python confere essa linha e grava em <code>leituras.csv</code>. Junto vão o diagrama de ligações, a lista de materiais com custo, o orçamento de corrente, os testes e um README. Tudo no GitHub com a tag <strong>v1.0.0</strong> e apresentado para a turma.</p></div><div class="arquivos"><p><a class="botao" href="codigo/el10.zip" download>Baixar os arquivos do EL10</a></p><details><summary>Ver a lista (6 arquivos)</summary><ul><li><a href="codigo/el10/controle.py">controle.py</a></li><li><a href="codigo/el10/estacao/estacao.ino">estacao/estacao.ino</a></li><li><a href="codigo/el10/gravar_leituras.py">gravar_leituras.py</a></li><li><a href="codigo/el10/monitor.txt">monitor.txt</a></li><li><a href="codigo/el10/orcamento.py">orcamento.py</a></li><li><a href="codigo/el10/test_estacao.py">test_estacao.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Você já tem todas as peças, espalhadas em nove capítulos: o LED com resistor calculado (<a href="el2.html">EL2</a> e <a href="el3.html">EL3</a>), o ventilador com transistor e relé (<a href="el4.html">EL4</a>), o LDR e o <code>analogRead</code> (<a href="el6.html">EL6</a> e <a href="el7.html">EL7</a>), o sensor de temperatura e umidade (<a href="el8.html">EL8</a>) e o JSON pela serial (<a href="el9.html">EL9</a>). Falta o mais difícil: tudo funcionando <strong>junto</strong>, na mesma placa, com uma equipe dividindo o trabalho.</p>
+<p>O ritual de entrega você conhece da Triagem de chamados 1.0 (capítulo <a href="lp14.html">LP14</a>): README, testes, tag e apresentação. A novidade é o que só projeto com placa tem: esquema, materiais e corrente. E o <code>leituras.csv</code> segue viagem: você vai importá-lo no banco de dados, na Parte III.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Equipe, requisitos e escopo</h3><p> Formem equipes de 4. Cada pessoa tem um papel e é <strong>dona</strong> de uma parte, mas todo mundo revisa a parte de alguém (a troca de cadeiras do capítulo <a href="lp14.html">LP14</a>):</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Papel</th>
+<th scope="col">Cuida de</th>
+<th scope="col">Revisa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Integração</td>
+<td>Kanban, Issues, tag e roteiro da apresentação</td>
+<td>o README</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>Montagem no Cirkit, diagrama, tabela de ligações</td>
+<td>o firmware</td>
+</tr>
+<tr>
+<td>Firmware</td>
+<td>O <code>estacao.ino</code> e o teste de cada sensor</td>
+<td>o Python</td>
+</tr>
+<tr>
+<td>Dados</td>
+<td><code>gravar_leituras.py</code>, testes e o <code>leituras.csv</code></td>
+<td>o diagrama</td>
+</tr>
+</tbody>
+</table></div>
+<p>Antes de ligar um fio, escrevam os <strong>requisitos</strong>, cada um com um jeito de conferir. Requisito que não dá para testar é desejo.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Nº</th>
+<th scope="col">Requisito</th>
+<th scope="col">Como conferir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Uma leitura de temperatura, umidade e luz a cada 5 s</td>
+<td>Contar as linhas no Monitor Serial em 1 minuto: 12</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>O ventilador liga a partir de 28 °C e desliga a partir de 26 °C</td>
+<td>Forçar as temperaturas e olhar o motor e o JSON</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>O LED de alerta acende a partir de 28 °C ou acima de 70% de umidade</td>
+<td>Forçar cada caso separado</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Cada leitura sai numa linha JSON</td>
+<td>O <code>gravar_leituras.py</code> aceita a linha</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Leitura com defeito não entra no CSV</td>
+<td>O teste com a linha cortada e a umidade de 250%</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Sensor desligado não trava a placa</td>
+<td>Tirar o fio de dados do DHT22: aparece <code>{"erro":"dht"}</code> e o loop segue</td>
+</tr>
+</tbody>
+</table></div>
+<p>E escrevam o que <strong>fica de fora</strong> da 1.0: tela, aplicativo, aviso por e-mail, relógio com data e hora. Vai para as “Limitações conhecidas” do README.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o escopo é um acordo</span></div>
+<p>Se alguém pedir “dá para mandar no WhatsApp?” na semana 31, a resposta de técnico é “está fora da 1.0; anotei numa Issue para a 2.0”. Escopo escrito protege o prazo.</p>
+</div>
+<h3 class="passo" id="passo-2"><span class="num">2</span> O diagrama de ligações completo</h3><p> Juntem num projeto novo do Cirkit as montagens dos capítulos anteriores. Se a turma usou outro pino ou sensor nos capítulos <a href="el6.html">EL6</a> a <a href="el8.html">EL8</a>, mantenha o seu e corrija a tabela: ela precisa bater com o circuito.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Componente</th>
+<th scope="col">Pino</th>
+<th scope="col">Liga em</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DHT22</td>
+<td>VCC / GND</td>
+<td>3V3 / GND do ESP32</td>
+</tr>
+<tr>
+<td>DHT22</td>
+<td>DATA</td>
+<td>GPIO 4, com resistor de 10 kΩ ao 3V3 (o módulo já tem)</td>
+</tr>
+<tr>
+<td>LDR</td>
+<td>uma perna / outra perna</td>
+<td>3V3 / GPIO 34</td>
+</tr>
+<tr>
+<td>Resistor 10 kΩ</td>
+<td>uma ponta / outra ponta</td>
+<td>GPIO 34 / GND</td>
+</tr>
+<tr>
+<td>Resistor 220 Ω e LED vermelho</td>
+<td>resistor / anodo; catodo</td>
+<td>GPIO 19 / resistor; GND</td>
+</tr>
+<tr>
+<td>Bloco do ventilador</td>
+<td>resistor de base de 1 kΩ</td>
+<td>GPIO 23 (o resto igual ao capítulo <a href="el4.html">EL4</a>, Passo 6)</td>
+</tr>
+<tr>
+<td>Fonte de 5 V</td>
+<td>+ / −</td>
+<td>bobina do relé e COM / GND do motor e do transistor</td>
+</tr>
+<tr>
+<td>ESP32</td>
+<td>GND</td>
+<td>GND da fonte de 5 V (o <strong>GND comum</strong>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>O LDR está no <strong>GPIO 34</strong> de propósito: é do ADC1, que continua funcionando com o Wi-Fi ligado (os pinos do ADC2 não). O GPIO 34 só serve de entrada, o que é perfeito para um sensor.</p>
+<figure id="figura-el10-1"><a aria-label="Ampliar a figura EL10.1" class="ampliar" href="figuras/figEL101.webp"><img alt="Diagrama de blocos. No centro, o ESP32 alimentado pelo USB do computador. À esquerda, as entradas: DHT22 no GPIO 4 e o divisor do LDR com 10 kΩ no GPIO 34. À direita, as saídas: LED de alerta com 220 Ω no GPIO 19 e, pelo GPIO 23, resistor de 1 kΩ, transistor NPN, relé com diodo e ventilador, alimentados por uma fonte separada de 5 V e 1 A. Uma faixa marca o GND comum entre a placa e a fonte. Embaixo, o caminho do dado: JSON pela serial, gravar_leituras.py, leituras.csv e o banco de dados.. A Estação 1.0 inteira: duas entradas, duas saídas, duas fontes e um GND comum. Embaixo, o caminho de cada leitura até o banco de dados." height="923" loading="lazy" src="figuras/figEL101.webp" width="1800"/></a><figcaption><b>Figura EL10.1</b> A Estação 1.0 inteira: duas entradas, duas saídas, duas fontes e um GND comum. Embaixo, o caminho de cada leitura até o banco de dados.</figcaption></figure>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Lista de materiais e orçamento de corrente</h3><p> Um técnico que propõe um projeto precisa responder duas perguntas antes de comprar: <strong>quanto custa</strong> e <strong>que fonte aguenta</strong>. A resposta fica numa lista de materiais (BOM, do inglês <em>bill of materials</em>). Crie <code>orcamento.py</code> (completo em <code>codigo/</code>):</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">BOM</span> <span class="o">=</span> <span class="p">[</span>  <span class="c1"># preços de exemplo; corrente no pior caso, em mA</span>
+    <span class="p">{</span><span class="s2">"item"</span><span class="p">:</span> <span class="s2">"ESP32 DevKitC"</span><span class="p">,</span> <span class="s2">"qtd"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"preco"</span><span class="p">:</span> <span class="mf">55.00</span><span class="p">,</span> <span class="s2">"trilho"</span><span class="p">:</span> <span class="s2">"USB"</span><span class="p">,</span> <span class="s2">"ma"</span><span class="p">:</span> <span class="mi">240</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"item"</span><span class="p">:</span> <span class="s2">"Sensor DHT22"</span><span class="p">,</span> <span class="s2">"qtd"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"preco"</span><span class="p">:</span> <span class="mf">25.00</span><span class="p">,</span> <span class="s2">"trilho"</span><span class="p">:</span> <span class="s2">"USB"</span><span class="p">,</span> <span class="s2">"ma"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">},</span>
+    <span class="c1"># ... LDR (0,33 mA), LED (6 mA), transistor com 1 kΩ (2,6 mA) ...</span>
+    <span class="p">{</span><span class="s2">"item"</span><span class="p">:</span> <span class="s2">"Relé 5 V + diodo 1N4007"</span><span class="p">,</span> <span class="s2">"qtd"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"preco"</span><span class="p">:</span> <span class="mf">8.00</span><span class="p">,</span> <span class="s2">"trilho"</span><span class="p">:</span> <span class="s2">"5V"</span><span class="p">,</span> <span class="s2">"ma"</span><span class="p">:</span> <span class="mi">71</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"item"</span><span class="p">:</span> <span class="s2">"Ventilador 5 V (partida)"</span><span class="p">,</span> <span class="s2">"qtd"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"preco"</span><span class="p">:</span> <span class="mf">20.00</span><span class="p">,</span> <span class="s2">"trilho"</span><span class="p">:</span> <span class="s2">"5V"</span><span class="p">,</span> <span class="s2">"ma"</span><span class="p">:</span> <span class="mi">450</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"item"</span><span class="p">:</span> <span class="s2">"Fonte 5 V 1 A"</span><span class="p">,</span> <span class="s2">"qtd"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"preco"</span><span class="p">:</span> <span class="mf">25.00</span><span class="p">,</span> <span class="s2">"trilho"</span><span class="p">:</span> <span class="s2">"-"</span><span class="p">,</span> <span class="s2">"ma"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
+<span class="p">]</span>
+<span class="n">LIMITES_MA</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"USB"</span><span class="p">:</span> <span class="mi">500</span><span class="p">,</span> <span class="s2">"5V"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">}</span>
+<span class="n">USO_MAXIMO</span> <span class="o">=</span> <span class="mf">0.8</span>  <span class="c1"># regra da bancada: no máximo 80% da fonte</span>
+</pre></div>
+<p>As funções <code>custo_total</code> e <code>corrente_por_trilho</code> percorrem a lista com <code>for</code> e somam com um dicionário, como no capítulo <a href="lp10.html">LP10</a>. Rode:</p>
+<div class="code plain"><pre tabindex="0">$ python orcamento.py
+Custo estimado: R$ 157.00
+USB: 250.4 mA de 500 mA (50%) -&gt; OK
+5V: 521.0 mA de 1000 mA (52%) -&gt; OK
+</pre></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">orçamento de corrente</span></div>
+<p>A soma das correntes de tudo o que uma fonte alimenta precisa caber no limite dela, <strong>com folga</strong>. A conta é pelo <strong>pior caso</strong>: o ESP32 pede até cerca de 240 mA nos picos do Wi-Fi (datasheet da Espressif), e o ventilador, na partida, bem mais que girando (capítulo <a href="el4.html">EL4</a>). Por isso a estação tem <strong>dois trilhos</strong>: placa e sensores no USB do computador (500 mA numa porta USB 2.0); relé e motor na fonte de 5 V e 1 A, um carregador fechado que a professora liga na tomada. A regra da bancada é usar no máximo 80% de cada fonte. Fonte no limite esquenta, a tensão cai e a placa reinicia (<em>brownout</em>).</p>
+</div>
+<figure id="figura-el10-2"><a aria-label="Ampliar a figura EL10.2" class="ampliar" href="figuras/figEL102.webp"><img alt="Duas barras horizontais. USB do computador, 500 mA: ESP32 240 mA mais 10 mA dos outros, total 250 mA, com a linha de 80% em 400 mA. Fonte de 5 V e 1 A: relé 71 mA mais ventilador na partida 450 mA, total 521 mA, com a linha de 80% em 800 mA. Uma nota: numa fonte de 500 mA, os 521 mA passariam do limite.. O orçamento de corrente da Estação 1.0, pelo pior caso. As duas fontes trabalham perto da metade, abaixo da linha de 80%." height="833" loading="lazy" src="figuras/figEL102.webp" width="1800"/></a><figcaption><b>Figura EL10.2</b> O orçamento de corrente da Estação 1.0, pelo pior caso. As duas fontes trabalham perto da metade, abaixo da linha de 80%.</figcaption></figure>
+<p>Os preços são de exemplo. Na sua BOM, pesquise cada item em duas lojas e anote de onde veio o preço: sem isso, ninguém aprova a compra.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> O firmware integrado</h3><p> Cada sensor já funcionou sozinho. Agora o <code>estacao.ino</code> junta tudo num <code>loop()</code> só (completo em <code>codigo/estacao/</code>). O coração dele é a decisão do ventilador:</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">LIGA_EM</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">28.0</span><span class="p">;</span><span class="w">     </span><span class="c1">// °C: acima disso, liga o ventilador</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">DESLIGA_EM</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">26.0</span><span class="p">;</span><span class="w">  </span><span class="c1">// °C: abaixo disso, desliga (histerese)</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">UMID_MAX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">70.0</span><span class="p">;</span><span class="w">    </span><span class="c1">// %: acima disso, acende o alerta</span>
+<span class="c1">// ... dentro do loop(), depois de ler os sensores:</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">temp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">LIGA_EM</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ventiladorLigado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">temp</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">DESLIGA_EM</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ventiladorLigado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span><span class="w">  </span><span class="c1">// entre 26 e 28 °C, fica como estava</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">PINO_RELE</span><span class="p">,</span><span class="w"> </span><span class="n">ventiladorLigado</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">HIGH</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span>
+
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">alerta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">temp</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">LIGA_EM</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">umid</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">UMID_MAX</span><span class="p">;</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">PINO_ALERTA</span><span class="p">,</span><span class="w"> </span><span class="n">alerta</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">HIGH</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span>
+</pre></div>
+<p>O <code>cond ? A : B</code> é um <code>if</code> de uma linha, como o <code>A if cond else B</code> do Python. Depois de decidir, o <code>loop()</code> monta a linha JSON com vários <code>Serial.print</code> e espera 5 segundos:</p>
+<div class="code plain"><pre tabindex="0">{"estacao":"1.0.0","status":"pronta"}
+{"t_s":0,"temp_c":25.4,"umid_pct":58.0,"luz_pct":71,"ventilador":0,"alerta":0}
+{"t_s":10,"temp_c":28.3,"umid_pct":59.0,"luz_pct":70,"ventilador":1,"alerta":1}
+</pre></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">histerese</span></div>
+<p>Com um limite só (liga acima de 28 °C, desliga abaixo), a temperatura oscilando entre 27,9 e 28,1 °C faz o relé bater a cada leitura: liga, desliga, liga. O contato gasta, o motor sofre na partida e o barulho incomoda a sala. A <strong>histerese</strong> usa <strong>dois limites</strong>: liga em 28 °C e só desliga quando cair a 26 °C. No meio, a placa <strong>lembra</strong> o estado anterior, guardado na variável <code>ventiladorLigado</code>. O ar-condicionado e a geladeira fazem igual.</p>
+</div>
+<p>A mesma decisão, em Python, para testar no computador (<code>controle.py</code>):</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">decidir_ventilador</span><span class="p">(</span><span class="n">temp</span><span class="p">,</span> <span class="n">ligado</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve True se o ventilador deve ficar ligado (histerese)."""</span>
+    <span class="k">if</span> <span class="n">temp</span> <span class="o">&gt;=</span> <span class="n">LIGA_EM</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">if</span> <span class="n">temp</span> <span class="o">&lt;=</span> <span class="n">DESLIGA_EM</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="n">ligado</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">$ python controle.py
+25.0 °C -&gt; ventilador desligado
+27.0 °C -&gt; ventilador desligado
+28.2 °C -&gt; ventilador LIGADO
+27.0 °C -&gt; ventilador LIGADO
+26.5 °C -&gt; ventilador LIGADO
+26.0 °C -&gt; ventilador desligado
+27.0 °C -&gt; ventilador desligado
+</pre></div>
+<p>Repare nos dois 27,0 °C: na subida, desligado; na descida, ligado. É a histerese funcionando.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Integrar e testar por partes</h3><p> Não monte tudo e aperte Play torcendo. Integre <strong>uma parte por vez</strong> e só avance quando a anterior passar:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que entra</th>
+<th scope="col">Passou quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Só o ESP32 e a serial</td>
+<td>Aparece a linha de status</td>
+</tr>
+<tr>
+<td>2</td>
+<td>+ DHT22</td>
+<td><code>temp_c</code> e <code>umid_pct</code> com valores plausíveis</td>
+</tr>
+<tr>
+<td>3</td>
+<td>+ LDR</td>
+<td><code>luz_pct</code> sobe com luz e desce no escuro</td>
+</tr>
+<tr>
+<td>4</td>
+<td>+ LED de alerta</td>
+<td>Acende com umidade acima de 70%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>+ bloco do ventilador</td>
+<td>Liga em 28 °C, desliga em 26 °C, e a placa <strong>não</strong> reinicia</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Tirar o fio DATA do DHT22</td>
+<td>Aparece <code>{"erro":"dht"}</code> e o loop continua</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para forçar as temperaturas, mude o valor do sensor na simulação, se o Cirkit deixar; se não, aproxime <code>LIGA_EM</code> e <code>DESLIGA_EM</code> da temperatura simulada, teste e <strong>volte</strong> os valores.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">uma mudança por vez</span></div>
+<p>Se três coisas novas entram juntas e nada funciona, você não sabe qual é a culpada. Se entra uma só, a culpada é ela. Anote cada etapa num comentário da Issue da integração: o que entrou, o que o Monitor mostrou, se passou. Esse registro salva a equipe quando algo quebra na véspera.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Do JSON ao leituras.csv</h3><p> As linhas chegam pelo caminho que a turma usou no capítulo <a href="el9.html">EL9</a>. O mais simples, que funciona sempre: copie o Monitor Serial para <code>monitor.txt</code> e rode o <code>gravar_leituras.py</code> (em <code>codigo/</code>). São três funções no estilo dos capítulos <a href="lp10.html">LP10</a> e <a href="lp11.html">LP11</a>: <code>ler_linha</code> faz <code>json.loads</code> e devolve <code>None</code> se não for leitura; <code>problemas</code> confere as faixas (−40 a 80 °C, a faixa do DHT22; umidade e luz de 0 a 100%); <code>gravar</code> acrescenta as boas ao CSV com <code>csv.DictWriter</code> e o nome da sessão:</p>
+<div class="code plain"><pre tabindex="0">$ python gravar_leituras.py
+Arquivo copiado do Monitor Serial: monitor.txt
+Nome da sessão (ex.: 2027-10-05-lab2): 2027-10-05-lab2
+Rejeitada: umid_pct fora da faixa: 250.0
+Gravadas: 5 | ignoradas: 3 | rejeitadas: 1
+</pre></div>
+<div class="code plain"><pre tabindex="0">sessao,t_s,temp_c,umid_pct,luz_pct,ventilador,alerta
+2027-10-05-lab2,0,25.4,58.0,71,0,0
+2027-10-05-lab2,5,27.1,58.5,70,0,0
+2027-10-05-lab2,10,28.3,59.0,70,1,1
+</pre></div>
+<p>As 3 ignoradas são a linha de status, um <code>{"erro":"dht"}</code> e uma linha cortada, de quem copiou o Monitor no meio. Banco que recebe lixo devolve lixo: o filtro vem <strong>antes</strong> de gravar. O <code>test_estacao.py</code> tem 11 testes, com o <code>tmp_path</code> do capítulo <a href="lp13.html">LP13</a> para não sujar o seu CSV de verdade. Rode <code>pytest</code> e <code>ruff check</code> até os dois passarem.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> README, tag e apresentação</h3><p> O README segue o da Triagem (capítulo <a href="lp14.html">LP14</a>) e ganha seções de hardware: <strong>Esquema</strong> (o print do Cirkit), <strong>Ligações</strong> (Passo 2), <strong>Materiais</strong> (a BOM), <strong>Orçamento de corrente</strong> e <strong>Como testar</strong> (as 6 etapas do Passo 5 e o <code>pytest</code>). Em <strong>Autoria</strong>, o papel de cada um. Com tudo no <code>main</code>, a versão sai assim:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>v1.0.0<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Estação 1.0: leitura, ventilador, alerta e CSV"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>v1.0.0
+</pre></div>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">demonstração de 8 minutos</span></div>
+<p>1 minuto para o problema (“o laboratório esquenta e ninguém percebe”), 2 para o esquema e o orçamento, 3 para a demonstração ao vivo (a placa lendo, o ventilador ligando, o CSV crescendo), 1 para uma limitação e a 2.0, e 1 para perguntas. <strong>Cada pessoa fala da parte de que é dona.</strong> Tenha um plano B gravado, um vídeo curto da simulação: a rede da escola cai justo no dia.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A placa reinicia quando o ventilador liga</td>
+<td>O motor está no 5 V da placa, ou a fonte de 5 V é fraca para a partida</td>
+<td>Fonte separada de 1 A e GND comum; refaça o orçamento pelo pior caso</td>
+</tr>
+<tr>
+<td>O relé liga e desliga a cada leitura perto de 28 °C</td>
+<td>Um limite só, sem histerese</td>
+<td>Dois limites, <code>LIGA_EM</code> e <code>DESLIGA_EM</code>, e a variável que lembra o estado</td>
+</tr>
+<tr>
+<td><code>luz_pct</code> sempre 0 ou sempre 100</td>
+<td>O LDR está num pino do ADC2 com Wi-Fi ligado, ou falta o resistor de 10 kΩ</td>
+<td>Use o GPIO 34 (ADC1) e confira o divisor</td>
+</tr>
+<tr>
+<td><code>temp_c</code> aparece como <code>nan</code> e o Python recusa a linha</td>
+<td>O DHT22 não respondeu (fio DATA solto, pino errado no código)</td>
+<td>Confira o pino em <code>PINO_DHT</code>; o código já troca por <code>{"erro":"dht"}</code></td>
+</tr>
+<tr>
+<td><code>json.decoder.JSONDecodeError</code> derruba o programa</td>
+<td>Uma linha cortada ou com aspas erradas chegou ao <code>json.loads</code> sem <code>try</code></td>
+<td>Use o <code>ler_linha</code>, que trata o erro e devolve <code>None</code></td>
+</tr>
+<tr>
+<td><code>git push origin v1.0.0</code> diz que a tag não existe</td>
+<td>A tag foi criada noutra máquina, ou com outro nome</td>
+<td><code>git tag</code> lista as tags; crie de novo depois do <code>git pull</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “escreva o código de uma estação com ESP32, DHT22, LDR e relé que manda JSON pela serial”. Confira com a sua tabela de ligações: os pinos batem? O LDR está no ADC1? Ela usa histerese ou um limite só? Trata o <code>nan</code> do DHT22? Depois peça “faça o orçamento de corrente deste circuito” e compare com o seu <code>orcamento.py</code>. Se ela esquecer a partida do motor ou o pico do Wi-Fi, você achou o erro que derruba a placa na apresentação.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Abra o projeto no Cirkit pelo navegador do celular e mostre a simulação a alguém de fora da equipe: se a pessoa entende em 1 minuto, a demonstração está boa. No Pydroid 3, rode o <code>orcamento.py</code> e troque a fonte de 1 A por uma de 500 mA para ver o veredito mudar. Grave o vídeo do plano B com o celular e confira no GitHub Mobile se a tag v1.0.0 aparece.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requisito</td>
+<td>Requirement</td>
+</tr>
+<tr>
+<td>Escopo</td>
+<td>Scope</td>
+</tr>
+<tr>
+<td>Lista de materiais</td>
+<td>Bill of materials (BOM)</td>
+</tr>
+<tr>
+<td>Orçamento de corrente</td>
+<td>Power budget / current budget</td>
+</tr>
+<tr>
+<td>Histerese</td>
+<td>Hysteresis</td>
+</tr>
+<tr>
+<td>Integração</td>
+<td>Integration</td>
+</tr>
+<tr>
+<td>Diagrama de ligações</td>
+<td>Wiring diagram</td>
+</tr>
+<tr>
+<td>Programa da placa</td>
+<td>Firmware</td>
+</tr>
+<tr>
+<td>Versão publicada</td>
+<td>Release</td>
+</tr>
+<tr>
+<td>Demonstração</td>
+<td>Demo</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) Acrescente um <strong>buzzer</strong> de 25 mA, acionado por transistor no GPIO 18, que toca 3 bipes quando o ventilador liga. Atualize a BOM, o orçamento e a tabela de ligações antes de mexer no código. (b) Faça o <code>gravar_leituras.py</code> avisar quando <strong>duas leituras seguidas</strong> têm o mesmo <code>t_s</code>: é sinal de linha copiada duas vezes.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem, com o computador, o Cirkit Designer e o kit da bancada. Os exercícios treinam, um por um, o que a Estação 1.0 pede: são individuais, mas podem ser divididos na equipe, cada um com o exercício mais perto do seu papel (o 7 e o 8 são da equipe toda). Cada exercício diz como conferir sozinho: a saída que o programa deve mostrar, o teste que o <code>pytest</code> deve passar ou o que o Monitor Serial deve dar. Anote em <code>estacao/eletro/lista-el10.md</code>, uma seção por exercício. Os programas Python e os sketches novos ficam na mesma pasta, ao lado do <code>controle.py</code>, do <code>orcamento.py</code> e do <code>monitor.txt</code>, que vários exercícios importam. No fim da aula: commit, push e a rotina de saída do capítulo <a href="lp3.html">LP3</a>. A fonte de 5 V continua sendo o carregador fechado que a professora liga na tomada: nenhum exercício abre fonte nem mexe em 127/220 V.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>O buraco no Monitor.</strong> Crie <code>intervalos.py</code>: leia o <code>monitor.txt</code> linha por linha, guarde numa lista o <code>t_s</code> das linhas que são leitura (use <code>json.loads</code> com <code>try</code>/<code>except</code> e confira se a chave <code>t_s</code> existe) e mostre a lista dos intervalos entre uma leitura e a seguinte. <em>Confira:</em> <code>t_s: [0, 5, 10, 20, 25, 30]</code> e <code>intervalos: [5, 5, 10, 5, 5]</code>. O intervalo de 10 s está onde o Monitor mostrou <code>{"erro":"dht"}</code>. Quantas leituras o R1 do Passo 1 espera em 1 minuto, e quantas a estação teria entregado nesse ritmo, com um erro a cada 30 s?</li>
+<li><strong>De onde vêm os miliampères pequenos.</strong> A BOM do Passo 3 diz 6 mA no LED, 2,6 mA no transistor e 0,33 mA no LDR. Confira os três com a Lei de Ohm (capítulo <a href="el2.html">EL2</a>) num <code>ohm_bom.py</code>: o LED vermelho deixa cerca de 2,0 V sobre ele e o resto cai no resistor de 220 Ω; na base do transistor, 0,7 V ficam entre base e emissor, e o resto cai no 1 kΩ; no LDR, o pior caso é a luz forte, com o LDR quase em 0 Ω e os 3,3 V inteiros sobre o resistor de 10 kΩ. <em>Confira:</em> <code>LED: 5.9 mA  base: 2.6 mA  LDR: 0.33 mA</code>. Por que a BOM arredonda o LED para cima, e não para baixo?</li>
+<li><strong>Quanto a estação gasta.</strong> Potência é tensão vezes corrente: P = V × I. Crie <code>energia.py</code>: calcule a potência dos dois trilhos no pior caso (os 250,4 mA do USB e os 521 mA da fonte, os dois em 5 V) e a energia, em kWh, da placa ligada 24 horas por dia durante 30 dias, pelo trilho USB. Com uma tarifa de exemplo de R$ 0,80 por kWh, quanto custa o mês? <em>Confira:</em> <code>USB: 1.25 W  fonte 5 V: 2.60 W</code> e <code>0.90 kWh, R$ 0.72</code>. A conta usa o pior caso o tempo todo: a conta de luz de verdade fica maior ou menor que isso?</li>
+<li><strong>Tag leve, tag anotada.</strong> Numa pasta de teste (não no repositório da equipe), crie um repositório com <code>git init</code>, faça um commit e crie duas tags: <code>git tag v0.9</code> e <code>git tag -a v1.0.0 -m "Estação 1.0"</code>. Rode <code>git cat-file -t v0.9</code>, <code>git cat-file -t v1.0.0</code> e <code>git tag -n</code>. <em>Confira:</em> a <code>v0.9</code> é só um apelido do commit (<code>commit</code>), e a <code>v1.0.0</code> é um objeto próprio (<code>tag</code>), com a mensagem que aparece no <code>git tag -n</code>. Escreva por que a entrega do Passo 7 usa a anotada: o que ela guarda que a leve não guarda?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li>
+<p><strong>A BOM num CSV.</strong> Quem compra não abre código Python. Passe a BOM do <code>orcamento.py</code> para um <code>bom.csv</code>, com as colunas <code>item,qtd,preco,trilho,ma</code>, uma linha por item. Crie <code>bom_csv.py</code> com a função <code>carregar_bom(caminho)</code>, que lê o arquivo com o <code>csv.DictReader</code> e converte <code>qtd</code> para <code>int</code> e <code>preco</code> e <code>ma</code> para <code>float</code>, e use as funções do <code>orcamento.py</code> para mostrar o custo e os dois trilhos. <em>Confira:</em> a saída é igual à do Passo 3: <code>Custo estimado: R$ 157.00</code>, <code>USB: 250.4 mA de 500 mA (50%) -&gt; OK</code> e <code>5V: 521.0 mA de 1000 mA (52%) -&gt; OK</code>. O que acontece com o custo se você esquecer o <code>float()</code> do preço? Teste e escreva a mensagem de erro.</p>
+</li>
+<li>
+<p><strong>O firmware obedeceu?</strong> Uma equipe entregou este <code>leituras_auditar.csv</code> e jura que o ventilador segue o R2 (liga em 28 °C, desliga em 26 °C):</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">sessao,t_s,temp_c,umid_pct,luz_pct,ventilador,alerta
+lab2,0,25.4,58.0,71,0,0
+lab2,5,27.1,58.5,70,0,0
+lab2,10,28.3,59.0,70,1,1
+lab2,20,27.2,59.4,12,1,0
+lab2,25,25.8,59.1,12,0,0
+lab2,30,27.5,59.0,13,1,0
+lab2,35,28.0,59.2,13,1,1
+lab2,40,26.0,59.0,14,1,0
+</pre></div>
+<p>Crie <code>auditar.py</code> com a função <code>auditar(caminho)</code>, que percorre o CSV, recalcula o ventilador de cada linha com o <code>decidir_ventilador</code> do <code>controle.py</code> (usando como estado anterior o que a linha anterior <strong>registrou</strong>) e o alerta com o <code>decidir_alerta</code>, e devolve as divergências. <em>Confira:</em> <code>t_s 30: ventilador 1, esperado 0</code>, <code>t_s 40: ventilador 1, esperado 0</code> e <code>divergências: 2</code>; o alerta está certo em todas. Escreva qual parte do R2 cada divergência quebra, e proponha uma mudança no firmware que explique as duas.</p>
+</li>
+<li>
+<p><strong>Três estações com defeito.</strong> Em equipe, façam três cópias do projeto do Cirkit, cada uma com <strong>um</strong> defeito: (a) no código, o LED de alerta no GPIO 34 em vez do 19; (b) o resistor de 10 kΩ do LDR retirado; (c) o DHT22 ligado no GPIO 4, mas <code>PINO_DHT = 5</code> no código. Antes de simular, escrevam no caderno o sintoma que cada defeito deve dar no Monitor e na placa. <em>Confira:</em> (a) o JSON diz <code>"alerta":1</code>, mas o LED nunca acende (o GPIO 34 só serve de entrada, Passo 2); (b) o <code>luz_pct</code> fica parado perto de 100 e não desce no escuro (é uma linha do Erro comum); (c) só aparece <code>{"erro":"dht"}</code>, e o loop continua (o R6 funcionando). Se o sintoma for outro, descubram por quê: ou a previsão estava errada, ou o simulador não imita aquela limitação da placa (anotem qual). Em qual etapa da tabela do Passo 5 cada defeito apareceria?</p>
+</li>
+<li>
+<p><strong>O que ficou para a 2.0.</strong> O Passo 1 manda anotar numa Issue o que fica fora da 1.0. No repositório da equipe, crie o rótulo (<em>label</em>) <code>2.0</code> e três Issues com ele, uma para cada pedido que ficou de fora (por exemplo, a tela, o aviso por mensagem e o relógio com data e hora). Cada Issue tem o pedido escrito como <strong>requisito</strong>, com um número para conferir, e uma linha “Como conferir”, no modelo da tabela do Passo 1. <em>Confira:</em> na aba Issues, o filtro pelo rótulo <code>2.0</code> mostra 3 Issues, e uma pessoa de outra equipe, lendo só a linha “Como conferir”, consegue dizer o que faria para testar. Nenhuma Issue pode pedir dado pessoal de quem usa o laboratório: se um pedido precisar, escreva na Issue por que ele fica de fora.</p>
+</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li>
+<p><strong>Dois ventiladores, uma fonte.</strong> A equipe quer dois ventiladores iguais ao da estação (450 mA no primeiro segundo depois de ligar, 150 mA girando) e o relé de 71 mA na fonte de 5 V e 1 A, que pelo orçamento não aguenta os dois partindo juntos. A saída é ligar o segundo um pouco depois. Crie <code>partida.py</code> com a função <code>corrente_em(t, inicios)</code>, que soma o relé e, para cada ventilador, 450 mA se <code>t</code> está no primeiro segundo depois do início dele e 150 mA se já passou, e a função <code>pico(inicios)</code>, que procura a maior corrente de 0 a 5 s, de meio em meio segundo. Teste o segundo ventilador com atraso de 0; 0,5; 1 e 2 s. <em>Confira:</em> <code>971</code> mA (97 %) com atraso de 0 e de 0,5 s; <code>671</code> mA (67 %) com 1 e com 2 s. Qual é o menor atraso que respeita a regra dos 80 %, e por que meio segundo não basta?</p>
+</li>
+<li>
+<p><strong>Metade das leituras, três quartos do tempo.</strong> Crie <code>tempo_ligado.py</code> com a função <code>analisar(caminho)</code>, que lê o CSV e devolve a porcentagem das leituras com o ventilador ligado, a porcentagem do <strong>tempo</strong> ligado (cada leitura vale do <code>t_s</code> dela até o da seguinte) e o número de <strong>partidas</strong> (as vezes em que o ventilador passa de 0 para 1). Use este <code>leituras_tempo.csv</code>, em que a cópia do Monitor perdeu as leituras entre 15 e 45 s:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">sessao,t_s,temp_c,umid_pct,luz_pct,ventilador,alerta
+lab2,0,27.0,58.0,70,0,0
+lab2,5,28.2,58.1,70,1,1
+lab2,10,28.4,58.3,69,1,1
+lab2,15,28.1,58.2,69,1,1
+lab2,45,27.4,58.0,68,1,0
+lab2,50,25.9,57.9,68,0,0
+lab2,55,25.8,57.8,67,0,0
+lab2,60,25.8,57.8,67,0,0
+</pre></div>
+<p><em>Confira:</em> <code>ventilador ligado em 50% das leituras e 75% do tempo</code> e <code>partidas: 1</code>. Qual dos dois números vai no relatório de consumo do ventilador, e por quê? A suposição de que o estado não mudou no buraco de 30 s é segura?</p>
+</li>
+<li>
+<p><strong>O modo manutenção.</strong> Para testar o R2 sem esperar a sala esquentar, faça uma cópia do <code>estacao.ino</code> (<code>estacao_comandos.ino</code>) que lê letras do campo de envio do Monitor Serial no começo do <code>loop()</code>, com <code>Serial.available()</code> e <code>Serial.read()</code>: <code>m</code> liga o modo manual, que força o ventilador ligado; <code>a</code> volta ao automático. O JSON ganha o campo <code>"modo"</code>, com <code>"manual"</code> ou <code>"auto"</code>. <em>Confira:</em> com o DHT22 em 25 °C, mande <code>m</code>: na leitura seguinte, <code>"ventilador":1,...,"modo":"manual"</code>; mande <code>a</code> com o sensor em 27 °C: o ventilador <strong>continua</strong> ligado, com <code>"modo":"auto"</code>, e só desliga quando a temperatura chegar a 26 °C. Explique esse último caso com a variável que lembra o estado. O <code>gravar_leituras.py</code> aceita as linhas com o campo novo? Por quê? (Se o Monitor do Cirkit não tiver campo de envio, anote isso e teste a lógica só em Python.)</p>
+</li>
+<li>
+<p><strong>Pronto para a tag?</strong> Crie <code>confere_entrega.py</code> com duas funções: <code>secoes_faltando(texto_readme)</code>, que devolve as seções obrigatórias do Passo 7 (Esquema, Ligações, Materiais, Orçamento de corrente, Como testar, Autoria e Limitações conhecidas) que não aparecem no README como título <code>## </code>; e <code>versao_bate(linha_status, tag)</code>, que lê com <code>json.loads</code> a primeira linha do Monitor (<code>{"estacao":"1.0.0",...}</code>) e diz se a tag é <code>"v"</code> mais essa versão. Escreva <code>test_confere_entrega.py</code> com três testes, um deles com <code>tmp_path</code>. <em>Confira:</em> um README com as sete seções menos “Autoria” dá <code>['Autoria']</code>; a versão <code>1.0.0</code> bate com <code>v1.0.0</code> e não bate com <code>v1.0</code>; <code>3 passed</code>. Rode no README de verdade da equipe antes do <code>git tag</code>.</p>
+</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>A Release da v1.0.0.</strong> A página <em>Gerenciar versões em um repositório</em> da documentação do GitHub (<a href="https://docs.github.com" rel="noopener">docs.github.com</a>, em português) mostra como transformar uma tag numa <strong>versão</strong> (<em>release</em>): escolher a tag existente, escrever a descrição ou usar “Gerar notas de lançamento” e anexar arquivos. Crie a versão da v1.0.0 com o vídeo do plano B e o <code>leituras.csv</code> anexados. O que a página diz sobre marcar como “pré-lançamento”? Serve para uma v0.9?</li>
+<li><strong>O número da próxima versão.</strong> O <em>Versionamento Semântico</em> (<a href="https://semver.org" rel="noopener">semver.org</a>, em português) explica o que muda em cada parte de MAIOR.MENOR.CORREÇÃO. Diga qual seria o número da próxima versão em cada caso, e por quê: o limite do ventilador passa de 28 °C para 27 °C, por pedido da professora; a estação ganha o buzzer do Desafio; a chave <code>temp_c</code> do JSON passa a se chamar <code>temperatura</code>, e o <code>gravar_leituras.py</code> antigo para de aceitar as linhas.</li>
+<li><strong>O diário das versões.</strong> O site <em>Mantenha um Changelog</em> (<a href="https://keepachangelog.com" rel="noopener">keepachangelog.com</a>, em português) propõe um arquivo <code>CHANGELOG.md</code> com seis tipos de mudança e uma seção “Não publicado” no topo. Escreva o <code>CHANGELOG.md</code> da Estação, com a 1.0.0 e as três mudanças do item 2 na seção “Não publicado”, cada uma no tipo certo.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>Equipe com os 4 papéis, e cada parte revisada por outra pessoa</li>
+<li>Requisitos R1 a R6 escritos, com “como conferir”, e a lista do que fica de fora</li>
+<li>O circuito do Cirkit bate com a tabela de ligações, com GND comum</li>
+<li>BOM com custo e orçamento de corrente “OK” nos dois trilhos</li>
+<li>As 6 etapas de integração passaram e estão registradas na Issue</li>
+<li><code>leituras.csv</code> com pelo menos 20 leituras, <code>pytest</code> e <code>ruff check</code> passando</li>
+<li>README completo, tag v1.0.0 no GitHub e apresentação feita</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que é um requisito testável? Dê um exemplo e um contraexemplo.</li>
+<li>Por que a estação tem duas fontes, e qual é o único fio que liga as duas?</li>
+<li>O que é histerese? Por que ela protege o relé?</li>
+<li>Por que o LDR está no GPIO 34, e não num pino do ADC2?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Troque, no <code>orcamento.py</code>, o ventilador por um de 5 V que pede 300 mA girando e 900 mA na partida. A fonte de 1 A ainda aguenta? Qual fonte você escolheria?</li>
+<li>Escreva um teste pytest para <code>decidir_alerta</code> com os três casos: só a temperatura alta, só a umidade alta e nenhuma das duas.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Com uma leitura a cada 5 s, quantas linhas o <code>leituras.csv</code> terá em 30 dias? Com cerca de 40 bytes por linha, qual o tamanho? Uma leitura por minuto não bastaria?</li>
+<li>No datasheet do DHT22 (AM2302), ache a exatidão e o intervalo mínimo entre leituras. Os 5 s da estação servem? E 1 s?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Orçamento, histerese e filtro (no papel).</strong> (a) A equipe quer pôr <strong>dois</strong> ventiladores iguais ao da estação (450 mA na partida cada) e o mesmo relé de 71 mA na fonte de 5 V e 1 A. Faça o orçamento pelo pior caso, diga se a regra dos 80% é respeitada e, se não for, qual fonte resolve. (b) Com o ventilador começando desligado, faça o teste de mesa da histerese (liga em 28 °C, desliga em 26 °C) para as temperaturas 25,0; 28,1; 27,9; 26,4; 25,9; 27,0; 28,0. Escreva o estado depois de cada uma. (c) Diga se cada linha é gravada, ignorada ou rejeitada pelo <code>gravar_leituras.py</code>, e por quê: <code>Placa ligada!</code>; <code>{"erro":"dht"}</code>; <code>{"t_s":40,"temp_c":26.1,"umid_pct":101.5,"luz_pct":40,"ventilador":0,"alerta":1}</code>; <code>{"t_s":45,"temp_c":26.0,"umid_pct":61.2,"luz_pct":38,"ventilador":0,"alerta":0}</code>.</p>
+<p><strong>Tarefa 2 — Resumo das leituras (no celular ou no computador).</strong> No Pydroid 3 ou no VS Code, crie <code>resumo_leituras.py</code> com a função <code>resumir(caminho)</code>, com docstring, que lê o <code>leituras.csv</code> com <code>csv.DictReader</code> e devolve um dicionário com o número de leituras, a temperatura mínima, a máxima, a média (uma casa decimal) e a porcentagem de leituras com o ventilador ligado. Se o arquivo só tem o cabeçalho, devolve <code>None</code>. Crie <code>test_resumo.py</code> com pelo menos três testes, usando <code>tmp_path</code>. Envie os dois arquivos e um print do <code>pytest</code> passando.</p>
+<p><strong>Na correção, esteja pronto para:</strong> explicar por que o orçamento usa a corrente de partida, e não a do motor girando, e mostrar no seu <code>resumir</code> a linha que evita a divisão por zero.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orçamento</td>
+<td>Soma pelo pior caso certa, com unidade, a regra dos 80% aplicada e a fonte escolhida justificada</td>
+</tr>
+<tr>
+<td>Histerese</td>
+<td>Os sete estados certos, com o motivo nos dois 27-e-pouco</td>
+</tr>
+<tr>
+<td>Filtro</td>
+<td>As quatro linhas classificadas, cada uma com o motivo</td>
+</tr>
+<tr>
+<td>Programa</td>
+<td><code>resumir</code> com docstring, trata o arquivo vazio, três testes com <code>tmp_path</code> passando</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-el10-1"><strong>Questão SAEP EL10.1 — Média.</strong> A equipe da estação vai alimentar o relé (71 mA) e o ventilador de 5 V por uma fonte separada. O ventilador pede 150 mA girando e 450 mA na partida. A regra da bancada é: a corrente no pior caso não pode passar de 80% da capacidade da fonte. Qual escolha atende à regra?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Uma fonte de 5 V e 1 A: o pior caso, 521 mA, usa cerca de 52% dela.</li>
+<li><strong>B)</strong> Uma fonte de 5 V e 300 mA: o relé e o ventilador girando somam 221 mA, cerca de 74% dela.</li>
+<li><strong>C)</strong> A porta USB do computador, pelo pino 5V do ESP32, porque ela entrega 500 mA e a diferença para 521 mA é pequena.</li>
+<li><strong>D)</strong> Uma fonte de 3,3 V e 1 A, para usar a mesma tensão do ESP32 e não precisar de GND comum.</li>
+</ul>
+<p class="questao" id="questao-saep-el10-2"><strong>Questão SAEP EL10.2 — Difícil.</strong> Uma técnica abriu o <code>leituras.csv</code> da estação para descobrir quais limites de histerese estão no firmware. O ventilador começou desligado, e o código segue a regra: liga se a temperatura for maior ou igual ao limite de ligar, desliga se for menor ou igual ao limite de desligar e, no meio, mantém o estado. As leituras foram:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">temp_c</th>
+<th scope="col">27,0</th>
+<th scope="col">28,3</th>
+<th scope="col">27,4</th>
+<th scope="col">26,8</th>
+<th scope="col">25,9</th>
+<th scope="col">27,5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ventilador</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Qual par de limites (ligar, desligar) explica todas as leituras?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Liga em 28 °C e desliga em 28 °C.</li>
+<li><strong>B)</strong> Liga em 28 °C e desliga em 26 °C.</li>
+<li><strong>C)</strong> Liga em 27 °C e desliga em 26 °C.</li>
+<li><strong>D)</strong> Liga em 28 °C e desliga em 27 °C.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Platt, <em>Eletrônica para Makers</em>.</strong> Capítulo 5, Experimento 33, “Verificando o mundo real”: um termostato com termistor no Arduino e o quadro “Histerese”, com o mesmo problema do relé que bate.</li>
+<li><strong>SENAI, <em>Eletroeletrônica Aplicada</em>.</strong> Capítulo 4, seção 4.5, “Fontes de energia elétrica” (p. 75): de onde vem a energia que a sua fonte de 5 V entrega.</li>
+<li><strong>Espressif, <em>ESP32 Series Datasheet</em>.</strong> Seção 5, consumo de corrente com o rádio transmitindo e recebendo: o pico de Wi-Fi do seu orçamento.</li>
+<li><strong>Aosong, datasheet do AM2302 (DHT22).</strong> Faixa de medição, exatidão, corrente e intervalo mínimo entre leituras.</li>
+<li><strong>Pro Git</strong>, <a href="https://git-scm.com/book" rel="noopener">git-scm.com/book</a>, seção 2.6, “Criando tags”: a tag anotada da v1.0.0.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> a Estação 1.0 funciona, e o <code>leituras.csv</code> cresce a cada 5 segundos. Mas um CSV não responde perguntas como “qual foi o dia mais quente da semana?” ou “quantas horas o ventilador ficou ligado em outubro?”. Na Parte III, o <code>leituras.csv</code> vira uma <strong>tabela num banco de dados</strong>, ao lado dos chamados do help desk, e você aprende a perguntar com SQL.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Projeto que aguenta</span></div>
+<p>Na entrega do projeto, a prova cobra o dimensionamento e a leitura do comportamento do sistema. A questão pode pedir a fonte que atende ao pior caso com folga, ou os limites de histerese que explicam as linhas de um <code>leituras.csv</code>. Treine na Preparação para o SAEP, no fim do livro, onde há questões que cruzam este capítulo com o <code>if</code> do firmware e as consultas sobre as leituras na Parte III.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="el9.html"><span>Anterior</span><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a><a class="prox" href="parte3.html"><span>Próximo</span><b>Parte III</b> Banco de Dados</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Equipe, requisitos e escopo</a></li><li class="n3"><a href="#passo-2">2. O diagrama de ligações completo</a></li><li class="n3"><a href="#passo-3">3. Lista de materiais e orçamento de corrente</a></li><li class="n3"><a href="#passo-4">4. O firmware integrado</a></li><li class="n3"><a href="#passo-5">5. Integrar e testar por partes</a></li><li class="n3"><a href="#passo-6">6. Do JSON ao leituras.csv</a></li><li class="n3"><a href="#passo-7">7. README, tag e apresentação</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html" aria-current="page"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

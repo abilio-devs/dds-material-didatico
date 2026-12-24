@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD7 JOIN, agregação e o Python falando com o banco (psycopg) | Introdutório</title>
+<meta name="description" content="BD7, JOIN, agregação e o Python falando com o banco (psycopg). Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">BD7</p>
+<h1>JOIN, agregação e o Python falando com o banco (psycopg)</h1>
+<dl><div><dt>Tempo</dt><dd>12 aulas</dd></div><div><dt>Semanas</dt><dd>33 a 35</dd></div><div><dt>Habilidades</dt><dd>H92, H93</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. INNER JOIN: o nome no lugar do número</a></li><li class="n3"><a href="#passo-2">2. Três tabelas e a associativa</a></li><li class="n3"><a href="#passo-3">3. LEFT JOIN: quem ficou sem par</a></li><li class="n3"><a href="#passo-4">4. Contar, somar, tirar média: agregação e GROUP BY</a></li><li class="n3"><a href="#passo-5">5. Relatórios por mês, tempo de atendimento e subconsultas</a></li><li class="n3"><a href="#passo-6">6. O Python falando com o banco: psycopg e consultas parametrizadas</a></li><li class="n3"><a href="#passo-7">7. O programa de chamados 2.0, com pytest</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capBD07">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>Dois produtos que um help desk de verdade usa toda semana. O primeiro é o <strong>relatório de chamados</strong>: quantos chamados cada técnico atendeu, quantos estão em cada status, quantos chegaram por mês e quanto tempo, em média, a equipe leva para fechar um chamado. Para isso, você vai aprender a <strong>juntar tabelas</strong> numa consulta (<code>JOIN</code>), para o nome do usuário e do técnico aparecerem ao lado do chamado, e a <strong>contar, somar e tirar média por grupo</strong> (<code>COUNT</code>, <code>AVG</code>, <code>GROUP BY</code>, <code>HAVING</code>). O relatório fica guardado no <code>sql/07_relatorios.sql</code>, que qualquer colega roda e recebe as mesmas respostas. O segundo produto é a <strong>versão 2.0 do programa de chamados</strong> do <a href="lp14.html">LP14</a>: o mesmo programa de terminal, só que agora ele grava e lê no PostgreSQL, e não mais no <code>chamados.csv</code>. Ele abre chamado, lista os abertos e mostra o relatório por técnico, com a senha guardada no <code>.env</code>, consultas <strong>parametrizadas</strong> (que fecham a porta para o ataque mais famoso contra bancos de dados, a <em>SQL injection</em>) e testes com <code>pytest</code>.</p></div><div class="arquivos"><p><a class="botao" href="codigo/bd7.zip" download>Baixar os arquivos do BD7</a></p><details><summary>Ver a lista (25 arquivos)</summary><ul><li><a href="codigo/bd7/.env.exemplo">.env.exemplo</a></li><li><a href="codigo/bd7/casa.sql">casa.sql</a></li><li><a href="codigo/bd7/chamados_bd.py">chamados_bd.py</a></li><li><a href="codigo/bd7/conectar.py">conectar.py</a></li><li><a href="codigo/bd7/conferir_consultas.py">conferir_consultas.py</a></li><li><a href="codigo/bd7/conftest.py">conftest.py</a></li><li><a href="codigo/bd7/esperado.json">esperado.json</a></li><li><a href="codigo/bd7/esperado_casa.json">esperado_casa.json</a></li><li><a href="codigo/bd7/injecao.py">injecao.py</a></li><li><a href="codigo/bd7/lista/exercicios_bd.py">lista/exercicios_bd.py</a></li><li><a href="codigo/bd7/lista/test_exercicios_bd.py">lista/test_exercicios_bd.py</a></li><li><a href="codigo/bd7/pytest.ini">pytest.ini</a></li><li><a href="codigo/bd7/regras.py">regras.py</a></li><li><a href="codigo/bd7/requirements.txt">requirements.txt</a></li><li><a href="codigo/bd7/respostas.sql">respostas.sql</a></li><li><a href="codigo/bd7/ruff.toml">ruff.toml</a></li><li><a href="codigo/bd7/sql/04_apagar_tabelas.sql">sql/04_apagar_tabelas.sql</a></li><li><a href="codigo/bd7/sql/04_criar_tabelas.sql">sql/04_criar_tabelas.sql</a></li><li><a href="codigo/bd7/sql/05_restricoes.sql">sql/05_restricoes.sql</a></li><li><a href="codigo/bd7/sql/06_popular.sql">sql/06_popular.sql</a></li><li><a href="codigo/bd7/sql/07_agregar.sql">sql/07_agregar.sql</a></li><li><a href="codigo/bd7/sql/07_juntar.sql">sql/07_juntar.sql</a></li><li><a href="codigo/bd7/sql/07_relatorios.sql">sql/07_relatorios.sql</a></li><li><a href="codigo/bd7/test_chamados_bd.py">test_chamados_bd.py</a></li><li><a href="codigo/bd7/test_injecao.py">test_injecao.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>O gancho do <a href="bd6.html">BD6</a> terminou com três perguntas: como mostrar o nome do usuário ao lado do chamado, se a tabela <code>chamado</code> só guarda o <code>id_usuario</code>; como contar quantos chamados cada técnico atendeu; e como o programa do <a href="lp14.html">LP14</a> passa a gravar no banco. As duas primeiras você já resolveu em Python, sem saber. Lembre do <a href="lp10.html">LP10</a> e do <a href="lp14.html">LP14</a>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">usuarios</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="s2">"Caio Nunes"</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">"Denise Lopes"</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s2">"Jonas Pires"</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="n">chamados</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">chamado</span><span class="p">[</span><span class="s2">"numero"</span><span class="p">],</span> <span class="n">usuarios</span><span class="p">[</span><span class="n">chamado</span><span class="p">[</span><span class="s2">"id_usuario"</span><span class="p">]])</span>   <span class="c1"># o número vira nome</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">resumo_por_prioridade</span><span class="p">(</span><span class="n">fila</span><span class="p">):</span>                                 <span class="c1"># relatorio.py do LP14</span>
+    <span class="n">resumo</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">prioridade</span> <span class="ow">in</span> <span class="n">PRAZOS</span><span class="p">:</span>
+        <span class="n">resumo</span><span class="p">[</span><span class="n">prioridade</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="n">fila</span><span class="p">:</span>
+        <span class="n">resumo</span><span class="p">[</span><span class="n">chamado</span><span class="p">[</span><span class="s2">"prioridade"</span><span class="p">]]</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">resumo</span>
+</pre></div>
+<p>O primeiro trecho <strong>troca o número pelo nome</strong>, procurando o <code>id_usuario</code> do chamado no dicionário de usuários: é o que o SQL chama de <strong><code>JOIN</code></strong>. O segundo <strong>conta por grupo</strong>: separa os chamados pela prioridade e soma um em cada grupo. É exatamente o que o SQL chama de <strong><code>GROUP BY</code></strong> com <strong><code>COUNT</code></strong>. No banco, as duas ideias viram uma linha cada:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="mf">.</span><span class="n">nome</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">id_usuario</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="mf">.</span><span class="n">id_usuario</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">nivel_prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">nivel_prioridade</span><span class="p">;</span>
+</pre></div>
+<p>E a terceira pergunta, o programa gravando no banco, junta tudo: o Python do <a href="lp14.html">LP14</a> continua cuidando da conversa com quem usa o programa (o <code>input</code>, o menu, a classificação da prioridade), e o banco passa a cuidar dos dados. As três limitações que o README do <a href="lp14.html">LP14</a> deixou “para a versão 2.0, com banco de dados” (o histórico que some, os dois técnicos que não podem usar a mesma fila, o número que pode ser reaproveitado) se resolvem sozinhas quando os dados moram no PostgreSQL. O número do chamado, por exemplo, passa a ser do IDENTITY, e o IDENTITY nunca repete.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copie para a pasta <code>helpdesk-bd</code> os arquivos do capítulo, que estão na pasta do capítulo no repositório do livro: os scripts novos da pasta <code>sql/</code> (todos começam com <code>07_</code>), o <code>conferir_consultas.py</code> e o <code>esperado.json</code> novos (substituem os do <a href="bd6.html">BD6</a>), o <code>respostas.sql</code> do BD7, o <code>chamados_bd.py</code>, o <code>regras.py</code>, o <code>test_chamados_bd.py</code>, o <code>conftest.py</code> e a pasta <code>lista/</code>. O <code>conectar.py</code> e o <code>.env</code> continuam os mesmos do <a href="bd4.html">BD4</a>.</p>
+<p>Antes de tudo, <strong>todo mundo com o mesmo banco</strong>: rode o <code>sql/06_popular.sql</code> (<code>Alt+X</code>). Ele é o botão de recomeçar do <a href="bd6.html">BD6</a> e devolve o banco do livro: 80 chamados, 15 usuários, 8 técnicos, 82 atendimentos. Todas as saídas deste capítulo são desse banco. Neste capítulo, quase tudo é <code>SELECT</code>: você pode errar à vontade, porque consulta não muda nada.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> INNER JOIN: o nome no lugar do número</h3><p> A fila dos chamados abertos, do jeito que o <a href="bd6.html">BD6</a> deixou (a consulta 1.1 do <code>sql/07_juntar.sql</code>), mostra quem abriu cada chamado só pelo número:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">descricao</span><span class="p">,</span><span class="w"> </span><span class="n">id_usuario</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'aberto'</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">numero</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> numero |               descricao               | id_usuario
+--------+---------------------------------------+------------
+     52 | Webcam da coordenação sem imagem      |         15
+     68 | Teclado com teclas presas             |          1
+     70 | Impressora não imprime frente e verso |          5
+     74 | Computador 7 com tela preta           |          1
+     75 | Leitor de código de barras falhando   |          5
+     77 | Imagem amarelada no projetor          |          3
+     79 | Instalar Python nos computadores      |          7
+     80 | Computador 12 não liga de novo        |          1
+(8 rows)
+</pre></div>
+<p>Quem é o usuário 15? O nome está na tabela <code>usuario</code>, e foi a normalização do <a href="bd3.html">BD3</a> que o mandou para lá: cada fato num lugar só, o chamado guardando só a <strong>chave estrangeira</strong> que aponta para o usuário. Guardar separado foi a decisão certa (o nome do Caio está escrito uma vez, e não em dez chamados). Agora é hora de <strong>juntar de volta</strong> na hora de mostrar. É o que faz o <strong><code>JOIN</code></strong> (junção): ele cola as linhas de duas tabelas sempre que a regra do <strong><code>ON</code></strong> dá verdadeiro. E a regra é quase sempre a mesma que você desenhou no modelo: <strong>a FK de cá igual à PK de lá</strong>.</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">descricao</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="mf">.</span><span class="n">nome</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="n">c</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">id_usuario</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="mf">.</span><span class="n">id_usuario</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'aberto'</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> numero |               descricao               |      nome
+--------+---------------------------------------+-----------------
+     52 | Webcam da coordenação sem imagem      | Carolina Duarte
+     68 | Teclado com teclas presas             | Caio Nunes
+     70 | Impressora não imprime frente e verso | Marta Reis
+     74 | Computador 7 com tela preta           | Caio Nunes
+     75 | Leitor de código de barras falhando   | Marta Reis
+     77 | Imagem amarelada no projetor          | Jonas Pires
+     79 | Instalar Python nos computadores      | Paulo Teixeira
+     80 | Computador 12 não liga de novo        | Caio Nunes
+(8 rows)
+</pre></div>
+<p>Leia em voz alta: “de <code>chamado</code>, que vou chamar de <code>c</code>, junto com <code>usuario</code>, que vou chamar de <code>u</code>, quando o <code>id_usuario</code> do chamado for igual ao <code>id_usuario</code> do usuário”. Três peças novas:</p>
+<ul>
+<li><strong>O apelido da tabela</strong> (<em>alias</em>): <code>chamado c</code> dá à tabela um nome curto, só durante a consulta. É o mesmo <code>AS</code> do <a href="bd6.html">BD6</a>, agora numa tabela (pode escrever <code>chamado AS c</code>; quase todo mundo omite o <code>AS</code>). Escolha a inicial: <code>c</code> para chamado, <code>u</code> para usuário, <code>t</code> para técnico.</li>
+<li><strong>O ponto</strong>: <code>u.nome</code> quer dizer “a coluna <code>nome</code> da tabela <code>u</code>”. Com duas tabelas na consulta, o ponto diz de qual delas vem cada coluna.</li>
+<li><strong>O <code>ON</code></strong>: a regra que casa as linhas. Para cada chamado, o banco procura o usuário de mesmo <code>id_usuario</code> e cola os dois numa linha só do resultado.</li>
+</ul>
+<p>O Caio aparece três vezes porque abriu três dos chamados abertos: o <code>JOIN</code> repete o usuário em cada chamado dele, como o seu <code>for</code> do Python repetia <code>usuarios[1]</code>. O resto da consulta você já conhece do <a href="bd6.html">BD6</a>, e repare que o <code>WHERE</code> e o <code>ORDER BY</code> também usam o apelido (<code>c.status</code>, <code>c.numero</code>). O <code>JOIN</code> sozinho tem nome completo: <strong><code>INNER JOIN</code></strong> (junção interna). Escrever <code>JOIN</code> ou <code>INNER JOIN</code> dá o mesmo resultado.</p>
+<p>Agora o erro de propósito, que todo mundo comete uma vez. Esqueça o <code>ON</code> e liste as duas tabelas com vírgula, como fazem alguns materiais antigos:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">linhas</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="p">,</span><span class="w"> </span><span class="n">usuario</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> linhas
+--------
+   1200
+(1 row)
+</pre></div>
+<p><strong>Mil e duzentas linhas</strong>, e nenhum erro. Sem a regra, o banco junta <strong>todo chamado com todo usuário</strong>: 80 × 15 = 1200. É o <strong>produto cartesiano</strong> (o nome vem da matemática: todas as combinações). Cada chamado aparece 15 vezes, uma com cada usuário, e 14 delas são mentira. Por isso a regra de ouro do <code>JOIN</code>: <strong>toda tabela nova na consulta traz um <code>ON</code> junto</strong>. E, como no <a href="bd6.html">BD6</a>, desconfie de resultado sem erro: se a quantidade de linhas explodiu, quase sempre falta um <code>ON</code>.</p>
+<p>O <code>INNER JOIN</code> tem uma característica que vai importar muito no Passo 3: ele só mostra a linha que <strong>achou par</strong> dos dois lados. Junte os chamados com as categorias e conte:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">com_categoria</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="n">c</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">categoria</span><span class="w"> </span><span class="n">cat</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">id_categoria</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cat</span><span class="mf">.</span><span class="n">id_categoria</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> com_categoria
+---------------
+            77
+(1 row)
+</pre></div>
+<p>Setenta e sete, e não 80. Os três chamados que ainda não passaram pela triagem (77, 79 e 80, do <a href="bd6.html">BD6</a>) têm <code>id_categoria</code> vazio, e vazio não é igual a nenhuma categoria (é o “não sei” do <code>NULL</code>, de novo). Sem par, o <code>INNER JOIN</code> os deixa de fora, sem aviso. Às vezes é isso mesmo que você quer (“só os chamados já classificados”); às vezes é um relatório errado. Guarde: o apelido aqui é <code>cat</code>, e não <code>c</code>, porque o <code>c</code> já é do chamado. Dois apelidos iguais na mesma consulta dão erro.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o JOIN desfaz a separação da normalização</span></div>
+<p>No <a href="bd3.html">BD3</a>, você separou os dados em tabelas para cada fato ficar num lugar só (3FN): o nome do usuário na tabela <code>usuario</code>, o prazo na tabela <code>prioridade</code>. O preço da separação é que a resposta para uma pergunta de gente (“quem abriu o chamado 74?”) fica espalhada. O <code>JOIN</code> junta de volta <strong>só na hora de mostrar</strong>, sem copiar nada: se o Caio mudar de e-mail, o <code>UPDATE</code> é numa linha, e todas as consultas com <code>JOIN</code> já mostram o novo. Normalizar para guardar, juntar para consultar.</p>
+</div>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Três tabelas e a associativa</h3><p> Quem está atendendo cada chamado? O técnico não está na tabela <code>chamado</code>. A relação entre chamado e técnico é <strong>N:N</strong> (um chamado pode ter dois técnicos; um técnico atende muitos chamados), e o <a href="bd3.html">BD3</a> a resolveu com a tabela associativa <code>chamado_tecnico</code>, que guarda os pares <code>numero_chamado</code> e <code>matricula_tecnico</code>. Para ir do chamado ao nome do técnico, a consulta passa <strong>pela associativa</strong>: duas junções, dois <code>ON</code>.</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">descricao</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">nome</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">tecnico</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="n">c</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">chamado_tecnico</span><span class="w"> </span><span class="n">ct</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">numero_chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">tecnico</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">matricula</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">matricula_tecnico</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'em atendimento'</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> numero |              descricao              |    tecnico
+--------+-------------------------------------+----------------
+     15 | Webcam não reconhecida              | Carla Mota
+     47 | Nobreak da secretaria apitando      | Henrique Alves
+     55 | Projetor do 204 sem foco            | Bruno Dias
+     63 | Diário de classe recusa o login     | Elaine Freitas
+     65 | Fone do laboratório sem microfone   | Ana Souza
+     66 | Atualizar o navegador da secretaria | Henrique Alves
+     69 | Projetor desligando sozinho         | Bruno Dias
+     73 | Rede lenta no laboratório           | Diego Ramos
+     78 | Impressora da secretaria offline    | Carla Mota
+(9 rows)
+</pre></div>
+<p>Leia a consulta como um caminho no diagrama do <a href="bd3.html">BD3</a>: do <code>chamado</code> para a <code>chamado_tecnico</code> (pelo número do chamado), e da <code>chamado_tecnico</code> para o <code>tecnico</code> (pela matrícula). Repare nos nomes das FKs da associativa, com o <strong>sufixo</strong> que diz de onde cada uma vem: <code>numero_chamado</code> aponta para o <code>numero</code> do chamado, <code>matricula_tecnico</code> aponta para a <code>matricula</code> do técnico. É por isso que o projeto insiste no sufixo desde o <a href="bd3.html">BD3</a>: escrevendo o <code>ON</code>, você lê na própria coluna para onde ela aponta. A regra é a mesma do Passo 1, aplicada duas vezes: <strong>uma tabela a mais, um <code>JOIN</code> e um <code>ON</code> a mais</strong>.</p>
+<p>Junte agora o usuário também, para ver quem abriu e quem atendeu, e esqueça o apelido na frente do <code>nome</code>:</p>
+<div class="code plain"><pre tabindex="0">ERROR:  column reference "nome" is ambiguous
+LINE 1: SELECT c.numero, nome
+                         ^
+</pre></div>
+<p>“A referência à coluna <code>nome</code> é ambígua”: <code>usuario</code> tem <code>nome</code>, <code>tecnico</code> também, e o banco não adivinha. Com apelido na frente de <strong>toda</strong> coluna, e um <code>AS</code> para o resultado ficar legível:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="mf">.</span><span class="n">nome</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">usuario</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">nome</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">tecnico</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">data_atendimento</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="n">c</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">id_usuario</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="mf">.</span><span class="n">id_usuario</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">chamado_tecnico</span><span class="w"> </span><span class="n">ct</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">numero_chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">tecnico</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">matricula</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">matricula_tecnico</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="mf">4</span><span class="p">,</span><span class="w"> </span><span class="mf">12</span><span class="p">,</span><span class="w"> </span><span class="mf">19</span><span class="p">)</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">nome</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> numero |   usuario    |    tecnico     | data_atendimento
+--------+--------------+----------------+------------------
+      4 | Jonas Pires  | Bruno Dias     | 2026-09-03
+      4 | Jonas Pires  | Diego Ramos    | 2026-09-03
+     12 | Denise Lopes | Ana Souza      | 2026-09-15
+     12 | Denise Lopes | Fábio Lima     | 2026-09-15
+     19 | Rui Gomes    | Diego Ramos    | 2026-09-24
+     19 | Rui Gomes    | Elaine Freitas | 2026-09-24
+(6 rows)
+</pre></div>
+<p>Quatro tabelas, três <code>ON</code>. E um fato que vai pesar no Passo 4: os chamados 4, 12 e 19 tiveram <strong>dois técnicos</strong> cada, e por isso aparecem <strong>duas vezes</strong>. A junção devolve uma linha por <strong>par</strong> que casou, e não uma por chamado. Conte as linhas da junção inteira:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">linhas</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">chamado_tecnico</span><span class="w"> </span><span class="n">ct</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">numero_chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> linhas
+--------
+     82
+(1 row)
+</pre></div>
+<p>São 80 chamados, mas a junção tem <strong>82</strong> linhas: os 10 chamados com dois técnicos aparecem duas vezes (+10), e os 8 abertos, que ainda não têm técnico nenhum, somem (−8). 80 + 10 − 8 = 82. Quem contar “quantos chamados foram atendidos” contando as linhas dessa junção vai errar, e o Passo 4 mostra como contar certo.</p>
+<p>Por fim, a pergunta que ficou pendurada no <a href="bd6.html">BD6</a>: o <code>ORDER BY nivel_prioridade</code> dava “alta, baixa, média”, em ordem alfabética, porque a urgência de verdade (o prazo) mora na tabela <code>prioridade</code>. Com o <code>JOIN</code>, a fila ordena pelo prazo:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">descricao</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">nivel_prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="mf">.</span><span class="n">prazo</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="n">c</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">prioridade</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">p</span><span class="mf">.</span><span class="n">nivel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">nivel_prioridade</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'aberto'</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">p</span><span class="mf">.</span><span class="n">prazo</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">data_abertura</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> numero |               descricao               | nivel_prioridade | prazo
+--------+---------------------------------------+------------------+-------
+     74 | Computador 7 com tela preta           | alta             |     2
+     80 | Computador 12 não liga de novo        | alta             |     2
+     68 | Teclado com teclas presas             | média            |    24
+     77 | Imagem amarelada no projetor          | média            |    24
+     79 | Instalar Python nos computadores      | média            |    24
+     52 | Webcam da coordenação sem imagem      | baixa            |   120
+     70 | Impressora não imprime frente e verso | baixa            |   120
+     75 | Leitor de código de barras falhando   | baixa            |   120
+(8 rows)
+</pre></div>
+<p>Alta, média, baixa, e, dentro de cada uma, do mais antigo para o mais novo. A FK aqui é <code>nivel_prioridade</code>, que aponta para o <code>nivel</code> da prioridade (o sufixo, de novo, diz para onde ir). O <code>ORDER BY</code> pode usar uma coluna que vem da outra tabela, mesmo que ela nem apareça no <code>SELECT</code>.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">escrevendo um JOIN sem se perder</span></div>
+<p>(1) Leia a pergunta e sublinhe as informações pedidas: “número, descrição e <strong>nome do técnico</strong>”. (2) Ache no diagrama do <a href="bd3.html">BD3</a> as tabelas onde elas moram e o caminho entre elas (quase sempre passando por uma associativa). (3) Escreva o <code>FROM</code> com a primeira tabela e um <code>JOIN … ON</code> para cada passo do caminho, com a FK de um lado e a PK do outro. (4) Só depois escreva o <code>SELECT</code>, com apelido em toda coluna. (5) Rode e <strong>confira a quantidade de linhas</strong>: explodiu, falta <code>ON</code>; sumiu gente, talvez fosse <code>LEFT JOIN</code> (o próximo passo).</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> LEFT JOIN: quem ficou sem par</h3><p> O coordenador pergunta: “tem técnico que ainda não atendeu ninguém?” e “quais chamados ninguém pegou?”. Com <code>INNER JOIN</code>, essas perguntas não têm resposta, porque o <code>INNER</code> <strong>esconde</strong> justamente quem não tem par. O <strong><code>LEFT JOIN</code></strong> (junção à esquerda) mostra <strong>todas</strong> as linhas da tabela da esquerda (a do <code>FROM</code>), com ou sem par; quando não acha par, completa as colunas da direita com <code>NULL</code>. Veja dois técnicos, a Gisele, que chegou agora, e o Henrique, que entrou em novembro:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">numero_chamado</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">tecnico</span><span class="w"> </span><span class="n">t</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">chamado_tecnico</span><span class="w"> </span><span class="n">ct</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">matricula_tecnico</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">matricula</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">matricula</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'T-035'</span><span class="p">,</span><span class="w"> </span><span class="s1">'T-039'</span><span class="p">)</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">numero_chamado</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">      nome      | numero_chamado
+----------------+----------------
+ Gisele Matos   |
+ Henrique Alves |             44
+ Henrique Alves |             47
+ Henrique Alves |             56
+ Henrique Alves |             59
+ Henrique Alves |             64
+ Henrique Alves |             66
+(7 rows)
+</pre></div>
+<p>O Henrique aparece seis vezes, uma por atendimento, como no <code>INNER</code>. A Gisele aparece <strong>uma vez, com o número do chamado vazio</strong>: ela está na tabela da esquerda, não achou par, e o <code>LEFT JOIN</code> a manteve, com <code>NULL</code> na coluna da direita. (No <code>INNER JOIN</code>, ela simplesmente não estaria aí.) A pergunta “quem nunca atendeu?” vira “quem ficou com o vazio?”, e o vazio se pergunta com o <code>IS NULL</code> do <a href="bd6.html">BD6</a>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">matricula</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">nome</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">tecnico</span><span class="w"> </span><span class="n">t</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">chamado_tecnico</span><span class="w"> </span><span class="n">ct</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">matricula_tecnico</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">matricula</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">numero_chamado</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> matricula |     nome
+-----------+--------------
+ T-035     | Gisele Matos
+(1 row)
+</pre></div>
+<p>A mesma receita, virada para o outro lado, acha os chamados que ninguém pegou. Agora a tabela de quem queremos <strong>todos</strong> é o <code>chamado</code>, e por isso é ela que vai no <code>FROM</code>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">descricao</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">status</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="n">c</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">chamado_tecnico</span><span class="w"> </span><span class="n">ct</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">numero_chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">matricula_tecnico</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> numero |               descricao               | status
+--------+---------------------------------------+--------
+     52 | Webcam da coordenação sem imagem      | aberto
+     68 | Teclado com teclas presas             | aberto
+     70 | Impressora não imprime frente e verso | aberto
+     74 | Computador 7 com tela preta           | aberto
+     75 | Leitor de código de barras falhando   | aberto
+     77 | Imagem amarelada no projetor          | aberto
+     79 | Instalar Python nos computadores      | aberto
+     80 | Computador 12 não liga de novo        | aberto
+(8 rows)
+</pre></div>
+<p>Os oito abertos, exatamente os que sumiam da conta 80 + 10 − 8 do Passo 2. Faz sentido: no banco do livro, chamado aberto é o que ainda não tem técnico; quando alguém pega, ele passa para “em atendimento”. A consulta confere essa regra nos dados (e, se um dia aparecer um chamado “em atendimento” nessa lista, alguém esqueceu de registrar o técnico).</p>
+<p>Dois tropeços clássicos. O primeiro: escrever <code>JOIN</code> no lugar de <code>LEFT JOIN</code> com o mesmo <code>WHERE … IS NULL</code>. O resultado é <code>(0 rows)</code>, sem erro: o <code>INNER</code> já tirou a Gisele antes de o <code>WHERE</code> procurar o vazio. Regra prática da professora: <strong>pergunta com “nunca”, “sem” ou “nenhum” é <code>LEFT JOIN</code></strong>. O segundo: o <code>LEFT JOIN</code> também serve só para <strong>não perder ninguém</strong> na listagem, sem procurar vazio. Os chamados abertos com o nome da categoria, inclusive os três sem triagem:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">descricao</span><span class="p">,</span><span class="w"> </span><span class="n">cat</span><span class="mf">.</span><span class="n">nome</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">categoria</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="n">c</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">categoria</span><span class="w"> </span><span class="n">cat</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">cat</span><span class="mf">.</span><span class="n">id_categoria</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">id_categoria</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'aberto'</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"> numero |               descricao               | categoria
+--------+---------------------------------------+------------
+     52 | Webcam da coordenação sem imagem      | periférico
+     68 | Teclado com teclas presas             | periférico
+     70 | Impressora não imprime frente e verso | impressora
+     74 | Computador 7 com tela preta           | computador
+     75 | Leitor de código de barras falhando   | periférico
+     77 | Imagem amarelada no projetor          |
+     79 | Instalar Python nos computadores      |
+     80 | Computador 12 não liga de novo        |
+(8 rows)
+</pre></div>
+<p>Com <code>INNER JOIN</code>, seriam cinco linhas, e o técnico que olha a lista nem saberia que há três chamados esperando triagem.</p>
+<figure id="figura-bd7-1"><a aria-label="Ampliar a figura BD7.1" class="ampliar" href="figuras/figBD71.webp"><img alt="O título é “INNER JOIN × LEFT JOIN: quem aparece no resultado”. No alto, um quadro com a tabela tecnico, oito linhas com matrícula e nome (Ana Souza, Bruno Dias, Carla Mota, Diego Ramos, Elaine Freitas, Fábio Lima, Gisele Matos, Henrique Alves). Uma linha liga cada técnico, pela regra ON ct.matricula_tecnico = t.matricula, a uma fileira de quadradinhos azuis, um por linha na chamado_tecnico, com o total no fim: 12, 11, 11, 15, 16, 11, e 6 para o Henrique. A linha da Gisele (T-035) está destacada em laranja, com a ligação tracejada e o aviso “nenhuma linha na associativa: sem par”. Embaixo, dois quadros lado a lado. No quadro azul, FROM tecnico t JOIN chamado_tecnico ct: “INNER JOIN: só quem achou par”, 82 linhas, uma por atendimento, e a Gisele não aparece; um trecho do resultado em ordem de nome mostra Ana Souza com os chamados 1 e 6 e, depois, Henrique Alves com o 44. No quadro verde, FROM tecnico t LEFT JOIN chamado_tecnico ct: “LEFT JOIN: todos da esquerda”, 83 linhas; no trecho do resultado, entre a Ana e o Henrique aparece a linha Gisele Matos com NULL em laranja; abaixo, WHERE ct.numero_chamado IS NULL leva a uma etiqueta verde “1 linha: T-035 Gisele Matos”. No rodapé, a regra prática: pergunta com nunca, sem, nenhum ou inclusive quem não tem é LEFT JOIN, com a tabela de quem você quer todos no FROM; e filtro da tabela da direita vai no ON, não no WHERE.. O INNER JOIN só mostra as linhas que acharam par dos dois lados; o LEFT JOIN mantém todas as linhas da tabela da esquerda e completa com NULL o que não achou par." height="900" loading="lazy" src="figuras/figBD71.webp" width="1600"/></a><figcaption><b>Figura BD7.1</b> O INNER JOIN só mostra as linhas que acharam par dos dois lados; o LEFT JOIN mantém todas as linhas da tabela da esquerda e completa com NULL o que não achou par.</figcaption></figure>
+<p>Falta uma armadilha, a mais escondida do capítulo. A coordenação quer “os atendimentos de <strong>dezembro</strong> de cada técnico, <strong>inclusive</strong> quem não teve nenhum”. A primeira tentativa costuma pôr a data no <code>WHERE</code>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">numero_chamado</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">tecnico</span><span class="w"> </span><span class="n">t</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">chamado_tecnico</span><span class="w"> </span><span class="n">ct</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">matricula_tecnico</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">matricula</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">data_atendimento</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="s1">'2026-12-01'</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">numero_chamado</span><span class="p">;</span>
+</pre></div>
+<p>O resultado tem 13 linhas, e <strong>a Gisele sumiu</strong>, apesar do <code>LEFT JOIN</code>. Siga a ordem em que o banco executa, da <a href="bd6.html#figura-bd6-2">Figura BD6.2</a>: primeiro o <code>FROM</code> com o <code>JOIN</code> (a Gisele está lá, com <code>data_atendimento</code> vazia), <strong>depois</strong> o <code>WHERE</code>. E “vazio <code>&gt;=</code> 1º de dezembro” dá “não sei”, que o <code>WHERE</code> não deixa passar. O <code>WHERE</code> desfez o <code>LEFT JOIN</code>. O certo é pôr o filtro da tabela da direita <strong>dentro do <code>ON</code></strong>, para ele valer na hora de casar os pares:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">numero_chamado</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">tecnico</span><span class="w"> </span><span class="n">t</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">chamado_tecnico</span><span class="w"> </span><span class="n">ct</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">matricula_tecnico</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">matricula</span>
+<span class="w">                            </span><span class="k">AND</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">data_atendimento</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="s1">'2026-12-01'</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">numero_chamado</span><span class="p">;</span>
+</pre></div>
+<p>Agora são 14 linhas: os 13 atendimentos de dezembro e a Gisele, com o vazio. O <code>ON</code> diz <strong>o que conta como par</strong> (“atendimento deste técnico, em dezembro”); quem não acha par continua na lista. Regra: num <code>LEFT JOIN</code>, <strong>filtro da tabela da esquerda vai no <code>WHERE</code>; filtro da tabela da direita vai no <code>ON</code></strong>. Você vai precisar disso no relatório do Passo 4.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">consulta que se lê</span></div>
+<p>Uma consulta com quatro tabelas numa linha só é ilegível. O jeito que as equipes combinam: cada cláusula começa numa linha (<code>SELECT</code>, <code>FROM</code>, cada <code>JOIN</code>, <code>WHERE</code>, <code>ORDER BY</code>), as palavras do SQL em maiúscula, os nomes em minúscula, apelidos curtos e sempre os mesmos (<code>c</code>, <code>u</code>, <code>t</code>, <code>ct</code>, <code>p</code>, <code>cat</code>), e um comentário em cima dizendo <strong>a pergunta</strong> que a consulta responde. Todo script <code>07_</code> do capítulo está escrito assim; copie o estilo.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Contar, somar, tirar média: agregação e GROUP BY</h3><p> Até aqui, cada linha do resultado era um chamado (ou um par chamado-técnico). Agora a pergunta muda de “quais?” para “<strong>quantos?</strong>”, “<strong>qual a média?</strong>”, “<strong>qual o maior?</strong>”. As <strong>funções de agregação</strong> recebem muitas linhas e devolvem <strong>um valor só</strong>. São cinco, e você já usou a primeira no <a href="bd6.html">BD6</a>:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Função</th>
+<th scope="col">Devolve</th>
+<th scope="col">No help desk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count(*)</code></td>
+<td>quantas <strong>linhas</strong></td>
+<td>quantos chamados</td>
+</tr>
+<tr>
+<td><code>count(coluna)</code></td>
+<td>quantas linhas com a coluna <strong>preenchida</strong> (pula o <code>NULL</code>)</td>
+<td>quantos têm categoria</td>
+</tr>
+<tr>
+<td><code>count(DISTINCT coluna)</code></td>
+<td>quantos valores <strong>diferentes</strong></td>
+<td>em quantas salas houve chamado</td>
+</tr>
+<tr>
+<td><code>sum(coluna)</code></td>
+<td>a soma</td>
+<td>soma dos prazos</td>
+</tr>
+<tr>
+<td><code>avg(coluna)</code></td>
+<td>a média (<em>average</em>)</td>
+<td>tempo médio de atendimento</td>
+</tr>
+<tr>
+<td><code>min(coluna)</code>, <code>max(coluna)</code></td>
+<td>o menor e o maior</td>
+<td>o chamado mais antigo e o mais novo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quatro contagens numa consulta só (a 4.1 do <code>sql/07_agregar.sql</code>):</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">chamados</span><span class="p">,</span>
+<span class="w">       </span><span class="n">count</span><span class="p">(</span><span class="n">id_categoria</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">com_categoria</span><span class="p">,</span>
+<span class="w">       </span><span class="n">count</span><span class="p">(</span><span class="n">data_fechamento</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">fechados</span><span class="p">,</span>
+<span class="w">       </span><span class="n">count</span><span class="p">(</span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">sala</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">salas</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> chamados | com_categoria | fechados | salas
+----------+---------------+----------+-------
+       80 |            77 |       63 |     6
+(1 row)
+</pre></div>
+<p>As quatro contam a mesma tabela e dão números diferentes, e é aí que mora o erro mais comum da agregação: <strong><code>count(*)</code> conta linhas; <code>count(coluna)</code> conta valores preenchidos</strong>. Os três chamados sem categoria contam no <code>count(*)</code> e não contam no <code>count(id_categoria)</code>; os 17 sem data de fechamento somem do <code>count(data_fechamento)</code>. Quando o relatório disser “quantos chamados”, use <code>count(*)</code>; quando disser “quantos têm tal coisa”, <code>count</code> da coluna. E o <code>count(DISTINCT sala)</code> dá as mesmas 6 salas do <code>DISTINCT</code> do <a href="bd6.html">BD6</a>, agora contadas.</p>
+<p>O <code>min</code> e o <code>max</code> funcionam com data (a mais antiga e a mais nova: <code>2026-09-01 08:10:00</code> e <code>2026-12-18 07:35:00</code>) e com texto (a primeira e a última em ordem alfabética). O <code>sum</code> e o <code>avg</code> só fazem sentido com número: <code>sum(prazo)</code> na tabela <code>prioridade</code> dá <code>146</code> (2 + 24 + 120), e <code>avg(prazo)</code> dá <code>48.6666666666666667</code>. Média quase nunca é um número redondo, e o <code>round(avg(prazo), 1)</code> arredonda para uma casa: <code>48.7</code>. Use o <code>round</code> em todo relatório que alguém vai ler.</p>
+<p>Uma contagem só, para a tabela inteira, já é útil. Mas o relatório quer <strong>um número por grupo</strong>: quantos chamados <strong>em cada</strong> status, quantos <strong>para cada</strong> técnico. É o <strong><code>GROUP BY</code></strong> (agrupar por): ele separa as linhas em grupos pelo valor de uma coluna, e a função de agregação roda <strong>uma vez por grupo</strong>.</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">status</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">     status     | total
+----------------+-------
+ fechado        |    63
+ em atendimento |     9
+ aberto         |     8
+(3 rows)
+</pre></div>
+<p>O banco fez o que o <code>resumo_por_prioridade</code> do <a href="lp14.html">LP14</a> fazia com o dicionário: separou os 80 chamados em três pilhas (uma por status) e contou cada pilha. O resultado tem <strong>uma linha por grupo</strong>, e não uma por chamado. E o <code>ORDER BY</code> pode usar o apelido <code>total</code>, como no <a href="bd6.html">BD6</a>.</p>
+<p>Daí sai a regra que mais derruba consulta de agregação. Tente pôr também a prioridade no <code>SELECT</code>, sem mudar o <code>GROUP BY</code>:</p>
+<div class="code plain"><pre tabindex="0">ERROR:  column "chamado.nivel_prioridade" must appear in the GROUP BY clause or be used in an aggregate function
+</pre></div>
+<p>“A coluna precisa aparecer no <code>GROUP BY</code> ou estar dentro de uma função de agregação.” Pense nas pilhas: a pilha dos 63 fechados tem chamados de prioridade alta, média e baixa. Qual prioridade o banco escreveria na única linha dessa pilha? Ele não escolhe por você. A regra é: <strong>no <code>SELECT</code> de uma consulta com <code>GROUP BY</code>, só entra o que está no <code>GROUP BY</code> ou dentro de uma função</strong>. Se você quer as duas informações, agrupe pelas duas:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">nivel_prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">nivel_prioridade</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">nivel_prioridade</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">     status     | nivel_prioridade | total
+----------------+------------------+-------
+ aberto         | alta             |     2
+ aberto         | baixa            |     3
+ aberto         | média            |     3
+ em atendimento | alta             |     2
+ em atendimento | baixa            |     4
+ em atendimento | média            |     3
+ fechado        | alta             |    17
+ fechado        | baixa            |    19
+ fechado        | média            |    27
+(9 rows)
+</pre></div>
+<p>Agora cada pilha é uma combinação de status e prioridade: nove grupos, e os nove totais somam 80.</p>
+<p>Com o <code>JOIN</code> dos passos anteriores, sai o primeiro relatório de verdade, <strong>atendimentos por técnico</strong>, com o nome no lugar da matrícula e, graças ao <code>LEFT JOIN</code>, com a Gisele no zero:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="n">ct</span><span class="mf">.</span><span class="n">numero_chamado</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">atendimentos</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">tecnico</span><span class="w"> </span><span class="n">t</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">chamado_tecnico</span><span class="w"> </span><span class="n">ct</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">ct</span><span class="mf">.</span><span class="n">matricula_tecnico</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">matricula</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">matricula</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">nome</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">atendimentos</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="mf">.</span><span class="n">nome</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">      nome      | atendimentos
+----------------+--------------
+ Elaine Freitas |           16
+ Diego Ramos    |           15
+ Ana Souza      |           12
+ Bruno Dias     |           11
+ Carla Mota     |           11
+ Fábio Lima     |           11
+ Henrique Alves |            6
+ Gisele Matos   |            0
+(8 rows)
+</pre></div>
+<p>Dois detalhes que fazem a diferença. Primeiro, o agrupamento é por <code>t.matricula, t.nome</code>, e não só pelo nome: se a escola contratar outra Ana Souza, as duas continuam em grupos separados, porque a matrícula (a PK) é única. Agrupe pela chave e mostre o nome. Segundo, a contagem é <code>count(ct.numero_chamado)</code>, e não <code>count(*)</code>. Veja a diferença na Gisele:</p>
+<div class="code plain"><pre tabindex="0">      nome      | errado | certo
+----------------+--------+-------
+ Gisele Matos   |      1 |     0
+ Henrique Alves |      6 |     6
+(2 rows)
+</pre></div>
+<p>O <code>count(*)</code> conta <strong>linhas</strong>, e o <code>LEFT JOIN</code> criou uma linha para a Gisele (aquela com o vazio do Passo 3): ela aparece com 1 atendimento que nunca existiu. O <code>count(ct.numero_chamado)</code> conta só os valores preenchidos e dá o zero certo. <strong>Com <code>LEFT JOIN</code>, conte uma coluna da tabela da direita.</strong></p>
+<p>A outra armadilha da contagem veio do Passo 2: a junção com a associativa tem uma linha por <strong>par</strong>. “Quantos chamados já tiveram técnico?” A tabela <code>chamado_tecnico</code> tem 82 linhas, mas <code>count(DISTINCT ct.numero_chamado)</code> responde <strong>72</strong>: os 10 chamados com dois técnicos contavam duas vezes. Conte linhas quando a pergunta é sobre os pares (“quantos atendimentos”); conte <code>DISTINCT</code> quando a pergunta é sobre os chamados.</p>
+<p>Agora filtrar <strong>grupos</strong>. “Quais usuários abriram 8 chamados ou mais?” O filtro não é de uma linha (nenhum chamado sozinho tem “8 ou mais”); é de um grupo, <strong>depois</strong> de contar. A primeira tentativa costuma ser o <code>WHERE</code>:</p>
+<div class="code plain"><pre tabindex="0">ERROR:  aggregate functions are not allowed in WHERE
+</pre></div>
+<p>Volte à ordem em que o banco executa: o <code>WHERE</code> roda <strong>antes</strong> de os grupos existirem, quando ainda não há contagem nenhuma para comparar. O filtro dos grupos tem cláusula própria, o <strong><code>HAVING</code></strong> (tendo), que roda <strong>depois</strong> do <code>GROUP BY</code>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">u</span><span class="mf">.</span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">chamados</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="n">c</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">id_usuario</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="mf">.</span><span class="n">id_usuario</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">u</span><span class="mf">.</span><span class="n">id_usuario</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="mf">.</span><span class="n">nome</span>
+<span class="k">HAVING</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">8</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">chamados</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="mf">.</span><span class="n">nome</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">      nome      | chamados
+----------------+----------
+ Caio Nunes     |       10
+ Marta Reis     |       10
+ Paulo Teixeira |       10
+ Denise Lopes   |        8
+(4 rows)
+</pre></div>
+<p>O <code>HAVING</code> derruba o <strong>grupo inteiro</strong>: os outros 11 usuários continuam na tabela, só não passaram no filtro. E os dois filtros convivem na mesma consulta, cada um no seu momento. “Técnicos com 3 ou mais atendimentos em chamados de prioridade <strong>alta</strong>” tem um filtro de linha (só chamados de prioridade alta: <code>WHERE</code>) e um de grupo (3 ou mais: <code>HAVING</code>). A consulta 4.11 devolve seis técnicos, com o Diego na frente, com 7. Regra: <strong>filtro sobre uma coluna, <code>WHERE</code>; filtro sobre uma função (<code>count</code>, <code>avg</code>…), <code>HAVING</code></strong>.</p>
+<figure id="figura-bd7-2"><a aria-label="Ampliar a figura BD7.2" class="ampliar" href="figuras/figBD72.webp"><img alt="O título é “Do chamado ao relatório: WHERE, GROUP BY, HAVING”. No alto, a consulta escrita em duas linhas: SELECT t.nome, count(*) AS altas, com os JOIN de tecnico, chamado_tecnico e chamado, WHERE c.nivel_prioridade = 'alta', GROUP BY t.matricula, t.nome, HAVING count(*) &gt;= 3, ORDER BY altas DESC. Abaixo, cinco estágios ligados por setas. 1, FROM + JOIN: 82 tiras pequenas, uma por atendimento, coloridas por técnico. 2, WHERE: só as tiras dos chamados de prioridade alta passam, 29 tiras. 3, GROUP BY: as tiras se juntam em sete pilhas, uma por técnico, com o nome ao lado (Ana, Bruno, Carla, Diego, Elaine, Fábio, Henrique). 4, count(*): cada pilha vira um número grande, na cor do técnico (Ana 2, Bruno 3, Carla 4, Diego 7, Elaine 6, Fábio 4, Henrique 3). 5, HAVING count(*) &gt;= 3: seis linhas verdes ficam, em ordem decrescente (Diego Ramos 7, Elaine Freitas 6, Carla Mota 4, Fábio Lima 4, Bruno Dias 3, Henrique Alves 3), e a linha Ana Souza 2 aparece cinza e riscada. Embaixo, uma faixa com a ordem em que o banco executa, em oito caixas numeradas: FROM / JOIN (monta a tabela), WHERE (filtra linhas), GROUP BY (forma grupos), count, avg (um valor por grupo), HAVING (filtra grupos), SELECT (colunas e apelidos), ORDER BY (ordena), LIMIT (corta); e a nota “por isso o count não entra no WHERE: quando o WHERE roda, ainda não existe grupo”.. O WHERE filtra linhas antes de agrupar; o GROUP BY forma os grupos; as funções de agregação dão um número por grupo; e o HAVING filtra os grupos já contados." height="900" loading="lazy" src="figuras/figBD72.webp" width="1600"/></a><figcaption><b>Figura BD7.2</b> O WHERE filtra linhas antes de agrupar; o GROUP BY forma os grupos; as funções de agregação dão um número por grupo; e o HAVING filtra os grupos já contados.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">a ordem completa de uma consulta</span></div>
+<p>A ordem de escrever cresceu: <code>SELECT</code> → <code>FROM</code> → <code>JOIN … ON</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <code>ORDER BY</code> → <code>LIMIT</code>. A ordem em que o banco executa é outra: <code>FROM</code> e os <code>JOIN</code> (monta a tabela grande), <code>WHERE</code> (peneira as linhas), <code>GROUP BY</code> (forma as pilhas), as funções de agregação (um número por pilha), <code>HAVING</code> (peneira as pilhas), <code>SELECT</code> (escolhe as colunas e os apelidos), <code>ORDER BY</code>, <code>LIMIT</code>. Quase todo erro deste capítulo se explica por ela: o <code>count</code> não entra no <code>WHERE</code> (os grupos ainda não existem), o filtro da direita no <code>WHERE</code> desfaz o <code>LEFT JOIN</code> (ele roda depois da junção), e o <code>ORDER BY</code> enxerga o apelido <code>total</code> (ele roda depois do <code>SELECT</code>).</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Relatórios por mês, tempo de atendimento e subconsultas</h3><p> Três perguntas que toda coordenação faz: o movimento está crescendo ou caindo? Quanto tempo a equipe leva para fechar um chamado? Quais chamados estão acima da média? Para a primeira, é preciso agrupar <strong>por mês</strong>, e a coluna <code>data_abertura</code> tem data e hora: agrupar direto por ela daria um grupo por minuto. A função <strong><code>date_trunc</code></strong> (truncar a data) corta a data no começo do período que você pedir:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">date_trunc</span><span class="p">(</span><span class="s1">'month'</span><span class="p">,</span><span class="w"> </span><span class="n">data_abertura</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">mes</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">chamados</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">mes</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">mes</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">         mes         | chamados
+---------------------+----------
+ 2026-09-01 00:00:00 |       23
+ 2026-10-01 00:00:00 |       20
+ 2026-11-01 00:00:00 |       19
+ 2026-12-01 00:00:00 |       18
+(4 rows)
+</pre></div>
+<p>Todo chamado de setembro, de qualquer dia e hora, vira <code>2026-09-01 00:00:00</code>, e os 23 caem na mesma pilha. O <code>date_trunc</code> aceita <code>'day'</code>, <code>'week'</code>, <code>'month'</code> e <code>'year'</code>. Para um relatório que gente vai ler, a meia-noite sobrando atrapalha. A função <strong><code>to_char</code></strong> (para texto) escreve a data no formato que você desenhar com um molde: <code>to_char(data_abertura, 'YYYY-MM')</code> dá <code>2026-09</code>, com as mesmas contagens. O molde usa letras em inglês: <code>YYYY</code> é o ano (<em>year</em>) com 4 dígitos, <code>MM</code> o mês, <code>DD</code> o dia, <code>HH24:MI</code> a hora e o minuto (<code>'DD/MM/YYYY'</code> dá a data no jeito brasileiro). Use <code>YYYY-MM</code>, e não <code>MM/YYYY</code>, quando for ordenar: o <code>ORDER BY</code> de um texto compara letra por letra, da esquerda para a direita. Com o ano na frente, a ordem do texto é a ordem do tempo; com o mês na frente, em janeiro <code>'01/2027'</code> passaria na frente de <code>'09/2026'</code>, porque <code>0</code> vem antes de <code>9</code>. Note também que o <code>GROUP BY mes</code> usa o apelido: o PostgreSQL deixa, e é mais legível do que repetir a função.</p>
+<p>Para o <strong>tempo de atendimento</strong>, você já tem a conta desde o <a href="bd6.html">BD6</a>: <code>data_fechamento - data_abertura</code> dá um intervalo, como <code>5 days 18:20:00</code>. E o <code>avg</code>, o <code>min</code> e o <code>max</code> funcionam com intervalos:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">fechados</span><span class="p">,</span>
+<span class="w">       </span><span class="n">avg</span><span class="p">(</span><span class="n">data_fechamento</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">data_abertura</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">tempo_medio</span><span class="p">,</span>
+<span class="w">       </span><span class="n">min</span><span class="p">(</span><span class="n">data_fechamento</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">data_abertura</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">mais_rapido</span><span class="p">,</span>
+<span class="w">       </span><span class="n">max</span><span class="p">(</span><span class="n">data_fechamento</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">data_abertura</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">mais_lento</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> fechados |      tempo_medio      | mais_rapido |   mais_lento
+----------+-----------------------+-------------+-----------------
+       63 | 1 day 08:16:01.904762 | 00:25:00    | 5 days 18:20:00
+(1 row)
+</pre></div>
+<p>Em média, <strong>um dia e oito horas</strong> para fechar um chamado; o mais rápido levou 25 minutos, o mais lento (o 8, a caixa de som do <a href="bd6.html">BD6</a>) quase seis dias. O <code>WHERE status = 'fechado'</code> nem seria necessário (nos outros, a data de fechamento é vazia, a conta dá vazio, e o <code>avg</code>, como o <code>count(coluna)</code>, <strong>pula o vazio</strong>), mas escrever deixa claro para quem lê que a média é só dos fechados. A média com microssegundos é feia: <code>date_trunc('minute', avg(…))</code> corta em <code>1 day 08:16:00</code>.</p>
+<p>Para comparar categorias, é melhor um número só, em horas. A função <code>extract(epoch FROM intervalo)</code> transforma o intervalo em <strong>segundos</strong> (<em>epoch</em> é o nome que a computação dá à contagem de segundos); dividido por 3600, vira horas:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">cat</span><span class="mf">.</span><span class="n">nome</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">categoria</span><span class="p">,</span>
+<span class="w">       </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">fechados</span><span class="p">,</span>
+<span class="w">       </span><span class="n">round</span><span class="p">(</span><span class="n">avg</span><span class="p">(</span><span class="k">extract</span><span class="p">(</span><span class="n">epoch</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">data_fechamento</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">data_abertura</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3600</span><span class="p">),</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">horas</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="n">c</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">categoria</span><span class="w"> </span><span class="n">cat</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">cat</span><span class="mf">.</span><span class="n">id_categoria</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">id_categoria</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">cat</span><span class="mf">.</span><span class="n">nome</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">horas</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">   categoria    | fechados | horas
+----------------+----------+-------
+ periférico     |        9 |  66.7
+ projetor e som |        7 |  39.9
+ computador     |       12 |  36.7
+ impressora     |        7 |  34.2
+ software       |        9 |  28.1
+ acesso e senha |        7 |  12.0
+ rede           |       12 |  11.4
+(7 rows)
+</pre></div>
+<p>Rede cai, todo mundo reclama, e ela é resolvida em 11 horas, em média; periférico (mouse, teclado, webcam) espera quase três dias, porque é prioridade baixa e muitas vezes depende de peça. É uma informação que a coordenação usa para decidir onde pôr mais gente.</p>
+<p>E o prazo? A tabela <code>prioridade</code> diz quantas horas cada nível pode esperar. Com um <code>JOIN</code>, dá para contar os <strong>atrasados</strong>: os chamados em que o tempo passou do prazo. A conta <code>p.prazo * INTERVAL '1 hour'</code> transforma as horas do prazo num intervalo, que se compara com o tempo de atendimento. A consulta 5.5 usa um recurso do PostgreSQL que conta só uma parte do grupo, o <code>count(*) FILTER (WHERE …)</code>:</p>
+<div class="code plain"><pre tabindex="0"> nivel_prioridade | prazo | fechados | atrasados
+------------------+-------+----------+-----------
+ alta             |     2 |       17 |         2
+ média            |    24 |       27 |        14
+ baixa            |   120 |       19 |         1
+(3 rows)
+</pre></div>
+<p>Dos 27 chamados de prioridade média, <strong>14 estouraram</strong> o prazo de 24 horas. A alta e a baixa estão em dia. É esse tipo de número que transforma um banco de dados em decisão: talvez o prazo da média esteja curto demais, ou falte gente nessa fila.</p>
+<p>Por fim, as <strong>subconsultas</strong>. “Quais chamados levaram <strong>mais que a média</strong>?” São duas perguntas, uma dentro da outra: primeiro, qual é a média; depois, quais passam dela. Você podia rodar a primeira, copiar o resultado e colar na segunda, mas o número mudaria a cada chamado novo. A <strong>subconsulta</strong> é um <code>SELECT</code> entre parênteses dentro de outro; a de dentro roda primeiro e entrega o resultado para a de fora:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">acima_da_media</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">data_fechamento</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">data_abertura</span><span class="w"> </span><span class="o">&gt;</span>
+<span class="w">      </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">avg</span><span class="p">(</span><span class="n">data_fechamento</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">data_abertura</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'fechado'</span><span class="p">);</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0"> acima_da_media
+----------------
+             22
+(1 row)
+</pre></div>
+<p>A de dentro devolve <strong>um valor só</strong> (a média, <code>1 day 08:16:01…</code>), e por isso pode ficar do lado de um <code>&gt;</code>: é a <strong>subconsulta escalar</strong> (escalar = um valor, não uma lista). Dos 63 fechados, 22 levaram mais que a média; os outros 41, menos. (Quando a média fica acima da maioria, como aqui, é porque uns poucos chamados muito demorados puxam a média para cima.) Outro uso clássico: “o chamado mais antigo ainda não fechado” é <code>WHERE data_abertura = (SELECT min(data_abertura) FROM chamado WHERE status &lt;&gt; 'fechado')</code>, e a resposta é a webcam do chamado 15, de 18 de setembro.</p>
+<p>Quando a de dentro devolve <strong>uma lista</strong>, o operador é o <strong><code>IN</code></strong> do <a href="bd6.html">BD6</a>. “Quais usuários têm chamado aberto?”:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">nome</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">usuario</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">id_usuario</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">id_usuario</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'aberto'</span><span class="p">)</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">nome</span><span class="p">;</span>
+</pre></div>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">      nome
+-----------------
+ Caio Nunes
+ Carolina Duarte
+ Jonas Pires
+ Marta Reis
+ Paulo Teixeira
+(5 rows)
+</pre></div>
+<p>A de dentro devolve oito números (um por chamado aberto, com o Caio três vezes); o <code>IN</code> só pergunta “está na lista?”, e cada usuário aparece uma vez. Com <code>=</code> no lugar do <code>IN</code>, o banco recusa: <code>more than one row returned by a subquery used as an expression</code> (“a subconsulta usada como valor devolveu mais de uma linha”). <strong>Igual, só com um valor (<code>avg</code>, <code>min</code>, <code>max</code>, <code>count</code>); lista, <code>IN</code>.</strong> Quando a subconsulta der erro ou resultado estranho, faça o que a professora ensina: selecione <strong>só o que está entre parênteses</strong> e rode sozinho, para ver o que ele entrega.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">JOIN ou subconsulta?</span></div>
+<p>Muitas perguntas têm as duas respostas. “Usuários com chamado aberto” também sai com <code>JOIN</code> (<code>SELECT DISTINCT u.nome FROM usuario u JOIN chamado c ON … WHERE c.status = 'aberto'</code>), e “técnicos sem atendimento” também sai com <code>NOT IN (SELECT matricula_tecnico FROM chamado_tecnico)</code>. Use a que você consegue <strong>ler</strong> melhor: quando você quer mostrar colunas das duas tabelas, <code>JOIN</code>; quando a outra tabela só serve de filtro (“está na lista?”, “passa da média?”), subconsulta. Um cuidado com o <code>NOT IN</code>: se a lista de dentro tiver um <code>NULL</code>, ele devolve zero linhas (o “não sei” de novo). Para “quem não tem”, o <code>LEFT JOIN … IS NULL</code> do Passo 3 é o mais seguro.</p>
+</div>
+<p>Agora junte tudo no <strong>relatório do help desk</strong>, a primeira entrega do capítulo. O <code>sql/07_relatorios.sql</code> tem quatro consultas, cada uma com a pergunta no comentário. Leia o arquivo antes de rodar, e reconheça cada peça: <code>LEFT JOIN</code> para não perder ninguém, <code>count</code> de coluna, <code>GROUP BY</code> pela chave, <code>round(avg(…))</code> em horas, <code>to_char</code> para o mês, uma subconsulta escalar para a porcentagem e o <code>coalesce(cat.nome, '(sem triagem)')</code>, uma função que troca o vazio por um texto (devolve o primeiro valor que não for <code>NULL</code>). Rode o arquivo inteiro (<code>Alt+X</code>):</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">    tecnico     | atendimentos | em_andamento | horas_media
+----------------+--------------+--------------+-------------
+ Elaine Freitas |           16 |            1 |        22.4
+ Diego Ramos    |           15 |            1 |        10.0
+ Ana Souza      |           12 |            1 |        47.5
+ Bruno Dias     |           11 |            2 |        42.3
+ Carla Mota     |           11 |            2 |        34.6
+ Fábio Lima     |           11 |            0 |        31.9
+ Henrique Alves |            6 |            2 |         1.4
+ Gisele Matos   |            0 |            0 |
+(8 rows)
+
+     status     | chamados | porcentagem
+----------------+----------+-------------
+ fechado        |       63 |        78.8
+ em atendimento |        9 |        11.3
+ aberto         |        8 |        10.0
+(3 rows)
+
+   mes   | chegaram | fechados | horas_media
+---------+----------+----------+-------------
+ 2026-09 |       23 |       22 |        36.7
+ 2026-10 |       20 |       20 |        39.3
+ 2026-11 |       19 |       16 |        26.7
+ 2026-12 |       18 |        5 |         2.4
+(4 rows)
+
+   categoria    | chamados | fechados | horas_media
+----------------+----------+----------+-------------
+ periférico     |       14 |        9 |        66.7
+ projetor e som |        9 |        7 |        39.9
+ computador     |       14 |       12 |        36.7
+ impressora     |        9 |        7 |        34.2
+ software       |       10 |        9 |        28.1
+ acesso e senha |        8 |        7 |        12.0
+ rede           |       13 |       12 |        11.4
+ (sem triagem)  |        3 |        0 |
+(8 rows)
+</pre></div>
+<p>Antes de levar esse relatório para a reunião, <strong>leia os números como um técnico</strong>, desconfiando. Dezembro tem média de <strong>2,4 horas</strong>: a equipe ficou dez vezes mais rápida? Não. Só 5 dos 18 chamados de dezembro fecharam, e os que fecharam primeiro são justamente os rápidos; os demorados ainda estão abertos e não entram na média. O mesmo vale para o Henrique, com 1,4 hora: ele entrou em novembro, fechou poucos chamados e tem dois em andamento. A média só fala dos que <strong>já terminaram</strong>. Um número certo, lido sem contexto, vira uma conclusão errada. E a porcentagem de “em atendimento”, 11,3, é <code>100.0 * 9 / 80</code> arredondado: o <code>100.0</code>, com o ponto, faz a conta ser com casas decimais (com <code>100 * 9 / 80</code>, conta de inteiros, daria <code>11</code>).</p>
+<p>Feche a parte SQL no Git: commit com a mensagem “Acrescenta o relatório de chamados (07_relatorios)” e push. No README, a seção do banco ganha uma linha: “<code>sql/07_relatorios.sql</code>: relatório por técnico, por status, por mês e por categoria”.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O Python falando com o banco: psycopg e consultas parametrizadas</h3><p> Você já conectou o Python no banco no <a href="bd4.html">BD4</a>: o <code>conectar.py</code> lê a string de conexão do <code>.env</code> e abre a conexão com o <strong><code>psycopg</code></strong> (a biblioteca que o Python usa para conversar com o PostgreSQL, na versão 3, que você instalou no venv do <a href="bd4.html">BD4</a> com <code>pip install "psycopg[binary]"</code>; o capítulo traz um <code>requirements.txt</code> com ele e o <code>pytest</code>, para quem montar o venv de novo: <code>pip install -r requirements.txt</code>). Confira que ela continua funcionando:</p>
+<div class="code plain"><pre tabindex="0">$ python conectar.py
+Conectando em postgresql://aluno:****@localhost/helpdesk7
+Banco: helpdesk7 | usuário: aluno | SSL: sim
+PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu
+</pre></div>
+<p>(O livro rodou num PostgreSQL da própria máquina; no seu, aparece o servidor do Neon e <code>neondb</code>. A senha nunca aparece: o <code>esconder_senha</code> do <a href="bd4.html">BD4</a> troca por <code>****</code>.) Agora, uma consulta de verdade, no terminal do Python (<code>python</code>, na pasta do projeto):</p>
+<div class="code repl"><div class="cbar"><span>Python interativo</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="pp">&gt;&gt;&gt;</span><span class="pin"> from conectar import conectar</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> conexao = conectar()</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> cursor = conexao.execute("SELECT numero, descricao FROM chamado WHERE status = 'aberto' ORDER BY numero")</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> cursor.fetchone()</span>
+(52, 'Webcam da coordenação sem imagem')
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> len(cursor.fetchall())</span>
+7
+</pre></div>
+<p>O <strong><code>execute</code></strong> manda o comando para o banco e devolve um <strong>cursor</strong>, que é como um marcador de página no resultado. O <code>fetchone()</code> (<em>fetch</em> = buscar) traz a próxima linha, como <strong>tupla</strong>; o <code>fetchall()</code> traz todas as que faltam, como <strong>lista de tuplas</strong> (por isso deu 7, e não 8: a primeira já tinha sido lida). Tupla e lista você já conhece da Lógica de Programação: <code>numero, descricao = linha</code> desempacota, <code>for numero, descricao in cursor.fetchall():</code> percorre. Os números do banco chegam como <code>int</code>, as datas como <code>datetime</code> e o JSONB como dicionário: o <code>psycopg</code> converte sozinho.</p>
+<p>Até aqui, a consulta era fixa. Num programa, ela muda com o que a pessoa digita: “mostre os chamados da sala que eu escolher”. E aqui mora o erro mais perigoso deste livro. O jeito que parece natural, para quem sabe Python, é montar o comando com <strong>f-string</strong>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">sala</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Sala: "</span><span class="p">)</span>
+<span class="n">comando</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"SELECT numero, descricao FROM chamado WHERE sala = '</span><span class="si">{</span><span class="n">sala</span><span class="si">}</span><span class="s2">'"</span>   <span class="c1"># NUNCA</span>
+<span class="n">conexao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">comando</span><span class="p">)</span>
+</pre></div>
+<p>Funciona com <code>Biblioteca</code>. Agora imagine que alguém digita, no lugar da sala, <code>x' OR '1'='1</code>. O programa <code>injecao.py</code> faz exatamente isso, dentro de uma transação desfeita no fim (o banco não muda), e mostra o comando que foi para o servidor:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">$ python injecao.py
+Digitado: 'Biblioteca'
+  comando enviado: SELECT numero, descricao FROM chamado WHERE sala = 'Biblioteca'
+  errado: 15 linha(s)
+  certo:  15 linha(s)
+Digitado: "x' OR '1'='1"
+  comando enviado: SELECT numero, descricao FROM chamado WHERE sala = 'x' OR '1'='1'
+  errado: 80 linha(s)
+  certo:  0 linha(s)
+Digitado: "x'; DELETE FROM andamento; --"
+  certo:  0 linha(s)
+  comando enviado: SELECT numero, descricao FROM chamado WHERE sala = 'x'; DELETE FROM andamento; --'
+  andamentos antes: 28 | depois do errado: 0
+Tudo desfeito (ROLLBACK): o seu banco não mudou.
+</pre></div>
+<p>Leia o segundo comando enviado. A aspa que a pessoa digitou <strong>fechou</strong> o texto da sala antes da hora, e o resto (<code>OR '1'='1'</code>) virou <strong>SQL</strong>: “sala igual a x, <strong>ou</strong> um igual a um”. Um é sempre igual a um, e o <code>WHERE</code> deixou passar os 80 chamados. Num sistema com login, o mesmo truque entra sem senha. O terceiro é pior: o <code>;</code> termina o <code>SELECT</code>, o <code>DELETE FROM andamento</code> roda de verdade (os 28 andamentos viraram 0), e o <code>--</code> transforma em comentário a aspa que sobrou, para não dar erro de sintaxe. Isso tem nome: <strong>SQL injection</strong> (injeção de SQL), um dos ataques mais antigos e mais comuns contra sistemas na internet. Ele acontece sempre que um texto vindo de fora (um <code>input</code>, um formulário, um CSV) <strong>vira parte do comando</strong>.</p>
+<p>A defesa é simples e tem nome: <strong>consulta parametrizada</strong>. O comando vai com um marcador <strong><code>%s</code></strong> no lugar de cada valor, e os valores vão <strong>separados</strong>, numa tupla, como segundo argumento do <code>execute</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">buscar_certo</span><span class="p">(</span><span class="n">conexao</span><span class="p">,</span> <span class="n">sala</span><span class="p">):</span>
+    <span class="n">comando</span> <span class="o">=</span> <span class="s2">"SELECT numero, descricao FROM chamado WHERE sala = </span><span class="si">%s</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="n">conexao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">comando</span><span class="p">,</span> <span class="p">(</span><span class="n">sala</span><span class="p">,))</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+</pre></div>
+<p>O <code>psycopg</code> manda para o servidor o comando de um lado e o valor do outro. O servidor nunca lê o valor como SQL: para ele, <code>x' OR '1'='1</code> é só o nome de uma sala esquisita, que não existe (0 linhas), e o <code>DELETE</code> escondido é só texto. Bônus: a aspa do “prof. D'Ávila”, que no <a href="bd5.html">BD5</a> e no <a href="bd6.html">BD6</a> você dobrava à mão, deixa de ser problema, porque ninguém mais monta texto de SQL. Três detalhes que derrubam todo iniciante:</p>
+<ul>
+<li>O <code>%s</code> vai <strong>sem aspas</strong>, mesmo para texto e data. Com aspas (<code>sala = '%s'</code>), o banco recebe um texto literal <code>%s</code> e reclama: <code>could not determine data type of parameter $1</code>.</li>
+<li>O segundo argumento é <strong>sempre uma tupla (ou lista)</strong>, mesmo com um valor só, e a tupla de um valor só leva <strong>vírgula</strong>: <code>(sala,)</code>. Sem a vírgula, <code>(sala)</code> é só um texto entre parênteses, e o <code>psycopg</code> recusa: <code>TypeError: query parameters should be a sequence or a mapping, got str</code>.</li>
+<li>O <code>%s</code> é <strong>do psycopg</strong>, não do Python: não tem nada a ver com a formatação antiga <code>"%s" % valor</code>, que monta texto e tem o mesmo perigo da f-string. E serve só para <strong>valores</strong>: nome de tabela e de coluna não vão em <code>%s</code>.</li>
+</ul>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">dado é dado, comando é comando</span></div>
+<p>A SQL injection existe porque o comando e o dado viajaram <strong>misturados no mesmo texto</strong>, e o banco não tinha como saber onde um terminava e o outro começava. A consulta parametrizada manda os dois separados, e a fronteira fica garantida. A regra vale para todo banco e toda linguagem (no Java, <code>?</code> com <code>PreparedStatement</code>; no MongoDB do <a href="bd10.html">BD10</a>, filtros como dicionário): <strong>nunca</strong> monte um comando juntando texto que veio de fora. Nem para “só um teste”: o código de teste vira o código de produção mais vezes do que deveria.</p>
+</div>
+<p>Para <strong>gravar</strong>, o mesmo <code>execute</code> com <code>INSERT</code>, e o <code>RETURNING</code> do <a href="bd6.html">BD6</a> devolve o número gerado. Mas tem um detalhe novo: o <code>psycopg</code> abre uma <strong>transação</strong> sozinho no primeiro comando, como se tivesse escrito <code>BEGIN</code> para você, e nada fica gravado de vez até o <strong><code>commit()</code></strong>. O livro testou: um <code>INSERT</code> com <code>RETURNING</code> devolveu o número 82, a conexão foi fechada sem <code>commit()</code>, e uma conexão nova contou <strong>zero</strong> chamados com aquela descrição. O chamado nunca existiu (e o número 82 se perdeu, como os números do <a href="bd6.html">BD6</a>). O <code>with conectar() as conexao:</code> faz o <code>commit()</code> sozinho quando o bloco termina sem erro, e o <code>rollback()</code> quando termina com erro (inclusive quando você fecha o programa com <code>Ctrl+C</code>). Num programa com menu, que fica aberto a manhã inteira, <strong>faça o <code>commit()</code> logo depois de cada gravação</strong>: é o “só então <code>COMMIT</code>” do roteiro seguro do <a href="bd6.html">BD6</a>.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O programa de chamados 2.0, com pytest</h3><p> Hora de a terceira pergunta da Ponte virar código. O <code>chamados_bd.py</code> é a versão 2.0 do programa do <a href="lp14.html">LP14</a>, enxuta: três opções no menu (novo chamado, ver os abertos, relatório por técnico). Ele reaproveita o <code>regras.py</code> do <a href="lp14.html">LP14</a> <strong>sem mudar uma linha</strong> (o <code>classificar</code> continua decidindo a prioridade pelas duas perguntas de sim ou não) e troca o <code>arquivo.py</code>, que lia e gravava o CSV, por quatro funções que falam com o banco. Abra o arquivo e leia. A primeira:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">buscar_usuario</span><span class="p">(</span><span class="n">conexao</span><span class="p">,</span> <span class="n">email</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve o id_usuario dono do e-mail, ou None se ninguém tem esse e-mail."""</span>
+    <span class="n">linha</span> <span class="o">=</span> <span class="n">conexao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+        <span class="s2">"SELECT id_usuario FROM usuario WHERE email = </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="p">(</span><span class="n">email</span><span class="p">,))</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">linha</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">linha</span> <span class="k">else</span> <span class="kc">None</span>
+</pre></div>
+<p>Quem abre chamado agora se identifica pelo e-mail (o <code>UNIQUE</code> do <a href="bd5.html">BD5</a> garante que só um usuário tem cada e-mail). O <code>fetchone()</code> devolve a linha ou <code>None</code>, quando não acha. A segunda grava, com o <code>RETURNING</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">abrir_chamado</span><span class="p">(</span><span class="n">conexao</span><span class="p">,</span> <span class="n">descricao</span><span class="p">,</span> <span class="n">sala</span><span class="p">,</span> <span class="n">nivel_prioridade</span><span class="p">,</span> <span class="n">id_usuario</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Grava um chamado novo e devolve o número que o banco deu a ele (RETURNING)."""</span>
+    <span class="n">linha</span> <span class="o">=</span> <span class="n">conexao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+<span class="w">        </span><span class="sd">"""INSERT INTO chamado (descricao, sala, nivel_prioridade, id_usuario)</span>
+<span class="sd">           VALUES (%s, %s, %s, %s)</span>
+<span class="sd">           RETURNING numero"""</span><span class="p">,</span>
+        <span class="p">(</span><span class="n">descricao</span><span class="p">,</span> <span class="n">sala</span><span class="p">,</span> <span class="n">nivel_prioridade</span><span class="p">,</span> <span class="n">id_usuario</span><span class="p">))</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">linha</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</pre></div>
+<p>Quatro <code>%s</code>, quatro valores na tupla, na mesma ordem, e nenhuma aspa. O <code>status</code> e a <code>data_abertura</code> ficam com o <code>DEFAULT</code> do <a href="bd4.html">BD4</a>, e o número vem do IDENTITY: acabou o <code>proximo_numero</code> do <a href="lp14.html">LP14</a>, que podia repetir número (uma das três limitações do README). As outras duas funções, <code>listar_abertos</code> e <code>relatorio_por_tecnico</code>, são consultas dos passos 2 e 4 coladas dentro de um <code>execute</code>: a fila pela urgência, com <code>JOIN</code> na <code>prioridade</code> e no <code>usuario</code>, e os atendimentos por técnico, com <code>LEFT JOIN</code> e <code>count</code>. O SQL que você escreveu no DBeaver vai <strong>igualzinho</strong> para o Python, entre aspas triplas (o texto de várias linhas do Python).</p>
+<p>Repare em duas decisões de projeto. Primeiro, <strong>as funções recebem a conexão</strong> como parâmetro, em vez de abrir uma conexão cada uma: quem abre é o <code>main</code>, uma vez só. Segundo, <strong>as funções não fazem <code>commit()</code></strong>. Quem decide quando gravar de vez é o <code>main</code>, logo depois de abrir o chamado. Isso parece detalhe, e é o que deixa o programa testável: o teste chama as funções dentro de uma transação e desfaz tudo no fim. Rode o programa e abra um chamado:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">$ python chamados_bd.py
+Triagem de chamados 2.0.0 (banco de dados)
+
+1 - Novo chamado | 2 - Ver os abertos | 3 - Relatório por técnico | 0 - Sair
+Opção: 1
+Seu e-mail: caio.nunes@example.com
+Descreva o problema: Tomada da bancada 2 sem energia
+Sala: Lab 3
+Afeta a sala inteira? (s/n) s
+Impede alguém de trabalhar? (s/n) n
+Chamado 81 aberto. Anote o número.
+
+1 - Novo chamado | 2 - Ver os abertos | 3 - Relatório por técnico | 0 - Sair
+Opção: 2
+nº 74 [alta, 2 h] Computador 7 com tela preta - sala 204 (Caio Nunes)
+nº 80 [alta, 2 h] Computador 12 não liga de novo - sala 204 (Caio Nunes)
+nº 81 [alta, 2 h] Tomada da bancada 2 sem energia - sala Lab 3 (Caio Nunes)
+nº 68 [média, 24 h] Teclado com teclas presas - sala 204 (Caio Nunes)
+nº 77 [média, 24 h] Imagem amarelada no projetor - sala 105 (Jonas Pires)
+nº 79 [média, 24 h] Instalar Python nos computadores - sala Lab 3 (Paulo Teixeira)
+nº 52 [baixa, 120 h] Webcam da coordenação sem imagem - sala Coordenação (Carolina Duarte)
+nº 70 [baixa, 120 h] Impressora não imprime frente e verso - sala Biblioteca (Marta Reis)
+nº 75 [baixa, 120 h] Leitor de código de barras falhando - sala Biblioteca (Marta Reis)
+
+1 - Novo chamado | 2 - Ver os abertos | 3 - Relatório por técnico | 0 - Sair
+Opção: 3
+Elaine Freitas    16
+Diego Ramos       15
+Ana Souza         12
+Bruno Dias        11
+Carla Mota        11
+Fábio Lima        11
+Henrique Alves     6
+Gisele Matos       0
+</pre></div>
+<p>O chamado 81 entrou na fila no lugar certo, depois dos dois de prioridade alta que já esperavam. Abra o DBeaver e rode <code>SELECT * FROM chamado WHERE numero = 81;</code>: ele está lá, gravado pelo Python, com <code>status = 'aberto'</code> e a data e hora do momento. Peça para o colega do lado rodar o programa <strong>no seu banco</strong> (com o seu <code>.env</code>, no computador dele, só para o teste) e escolher a opção 2: ele vê o seu chamado. É a segunda limitação do <a href="lp14.html">LP14</a> resolvida: dois técnicos, a mesma fila. Teste também um e-mail que não existe: o programa responde “E-mail não cadastrado” e não grava nada.</p>
+<p>Agora os testes. No <a href="lp14.html">LP14</a>, cada teste criava uma fila de dicionários na mão. Com banco, cada teste precisa de um banco <strong>conhecido</strong>, e não pode estragar o seu. O <code>conftest.py</code> (um arquivo que o <code>pytest</code> lê sozinho antes dos testes) resolve isso com uma <strong>fixture</strong>, uma preparação que o <code>pytest</code> faz para cada teste que pedir: abre uma transação, cria um esquema de rascunho, monta nele o banco do livro (<code>04_criar</code>, <code>05_restricoes</code>, <code>06_popular</code>, como o conferidor do <a href="bd6.html">BD6</a>) e, no fim do teste, <strong>desfaz tudo</strong>. O teste só pede <code>conexao</code> como parâmetro:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">test_abrir_chamado_devolve_o_numero_novo</span><span class="p">(</span><span class="n">conexao</span><span class="p">):</span>
+    <span class="n">numero</span> <span class="o">=</span> <span class="n">abrir_chamado</span><span class="p">(</span><span class="n">conexao</span><span class="p">,</span> <span class="s2">"Tomada da bancada 2 sem energia"</span><span class="p">,</span> <span class="s2">"Lab 3"</span><span class="p">,</span> <span class="s2">"alta"</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">numero</span> <span class="o">==</span> <span class="mi">81</span>
+    <span class="n">status</span><span class="p">,</span> <span class="n">usuario</span> <span class="o">=</span> <span class="n">conexao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+        <span class="s2">"SELECT status, id_usuario FROM chamado WHERE numero = </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="p">(</span><span class="n">numero</span><span class="p">,))</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="p">(</span><span class="n">status</span><span class="p">,</span> <span class="n">usuario</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"aberto"</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_buscar_usuario_nao_cai_na_injecao</span><span class="p">(</span><span class="n">conexao</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">buscar_usuario</span><span class="p">(</span><span class="n">conexao</span><span class="p">,</span> <span class="s2">"x' OR '1'='1"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+</pre></div>
+<p>O número esperado é sempre 81, em todo teste, porque cada teste começa do banco do livro, com o IDENTITY zerado. O segundo teste prova que a injeção não passa: com f-string, o <code>x' OR '1'='1</code> acharia o primeiro usuário da tabela. Rode:</p>
+<div class="code plain"><pre tabindex="0">$ ruff check .
+All checks passed!
+$ pytest
+...........                                                              [100%]
+11 passed in 1.16s
+</pre></div>
+<p>Onze testes: sete do <code>test_chamados_bd.py</code> (buscar usuário, a injeção, abrir chamado, aspa na descrição, a fila pela urgência, o chamado novo no lugar certo da fila, o relatório) e quatro do <code>test_injecao.py</code>, que provam o que o <code>injecao.py</code> mostrou. Sem <code>.env</code>, os testes de banco aparecem como <code>skipped</code> (pulados), e não como erro. E o seu banco, depois de tudo, continua com os mesmos 80 chamados (mais os que você abriu à mão): confira no DBeaver.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o programa que fala com o banco</span></div>
+<p>Senha no <code>.env</code>, nunca no código, e o <code>.env</code> no <code>.gitignore</code> (<a href="bd4.html">BD4</a>). Uma conexão só, aberta no <code>main</code> com <code>with</code>. Todo valor que vem de fora vai por <code>%s</code>, sem aspas, numa tupla. As funções recebem a conexão e não fazem <code>commit()</code>; o <code>main</code> faz, logo depois de cada gravação. O SQL vai entre aspas triplas, formatado como no DBeaver, com apelido em toda coluna. E todo teste roda num banco de rascunho que se desfaz sozinho.</p>
+</div>
+<p>Feche o capítulo no Git. O programa 2.0 mora no repositório do banco (<code>helpdesk-bd</code>), junto do <code>conectar.py</code> e do <code>.env</code>. O README desse repositório ganha uma seção “Programa de chamados 2.0” com: o que mudou em relação ao <a href="lp14.html">LP14</a> (os dados moram no PostgreSQL), como configurar (copiar o <code>.env.exemplo</code> para <code>.env</code> e colar a string do Neon), como rodar (<code>python chamados_bd.py</code>) e como testar (<code>pytest</code>, com o banco configurado). No README do projeto de Lógica, na seção “Limitações conhecidas”, risque as três da versão 1.0, explique em uma linha como o banco resolveu cada uma e ponha o link do <code>helpdesk-bd</code>. Commit com a mensagem “Programa de chamados 2.0: grava no PostgreSQL com psycopg” e push. Confira no GitHub se o <code>.env</code> <strong>não</strong> subiu.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1200 linhas (ou um número enorme), sem erro</td>
+<td>Duas tabelas no <code>FROM</code> sem <code>ON</code> (ou um <code>JOIN</code> sem a regra): produto cartesiano</td>
+<td>Toda tabela nova traz um <code>JOIN … ON</code> com a FK de um lado e a PK do outro</td>
+</tr>
+<tr>
+<td><code>column reference "nome" is ambiguous</code></td>
+<td>A coluna existe em duas tabelas da consulta</td>
+<td>Apelido na frente de <strong>toda</strong> coluna: <code>u.nome</code>, <code>t.nome</code>, com <code>AS</code> para diferenciar</td>
+</tr>
+<tr>
+<td><code>table name "c" specified more than once</code></td>
+<td>Dois apelidos iguais (<code>chamado c</code> e <code>categoria c</code>)</td>
+<td>Um apelido por tabela: <code>c</code> e <code>cat</code></td>
+</tr>
+<tr>
+<td>Sumiram linhas depois do <code>JOIN</code> (77 em vez de 80)</td>
+<td><code>INNER JOIN</code> só mostra quem achou par: a FK vazia não casa com nada</td>
+<td>Se ninguém pode sumir, <code>LEFT JOIN</code>, com a tabela de quem você quer todos no <code>FROM</code></td>
+</tr>
+<tr>
+<td>“Quem nunca atendeu?” volta zero linhas</td>
+<td><code>INNER JOIN</code> com <code>WHERE … IS NULL</code>: o vazio já tinha sido tirado</td>
+<td><code>LEFT JOIN</code> + <code>IS NULL</code> numa coluna da tabela da direita</td>
+</tr>
+<tr>
+<td>O <code>LEFT JOIN</code> perdeu a Gisele quando eu filtrei por data</td>
+<td>Filtro da tabela da direita no <code>WHERE</code>: “vazio &gt;= data” dá “não sei”</td>
+<td>Filtro da direita vai no <code>ON</code> (<code>… AND ct.data_atendimento &gt;= '2026-12-01'</code>)</td>
+</tr>
+<tr>
+<td>A Gisele aparece com 1 atendimento</td>
+<td><code>count(*)</code> conta a linha do vazio criada pelo <code>LEFT JOIN</code></td>
+<td><code>count(ct.numero_chamado)</code>: conte uma coluna da tabela da direita</td>
+</tr>
+<tr>
+<td>Contei 82 chamados atendidos, mas são 72</td>
+<td>A junção com a associativa tem uma linha por par (chamado com dois técnicos conta duas vezes)</td>
+<td><code>count(DISTINCT ct.numero_chamado)</code></td>
+</tr>
+<tr>
+<td><code>must appear in the GROUP BY clause or be used in an aggregate function</code></td>
+<td>Coluna no <code>SELECT</code> que não está no <code>GROUP BY</code> nem dentro de uma função</td>
+<td>Ponha a coluna no <code>GROUP BY</code> (ou dentro de uma função), ou tire-a do <code>SELECT</code></td>
+</tr>
+<tr>
+<td><code>aggregate functions are not allowed in WHERE</code></td>
+<td><code>count(*)</code> no <code>WHERE</code>: os grupos ainda não existem quando ele roda</td>
+<td>Filtro de grupo vai no <code>HAVING</code>, depois do <code>GROUP BY</code></td>
+</tr>
+<tr>
+<td>Um grupo por minuto no relatório “por mês”</td>
+<td><code>GROUP BY data_abertura</code> agrupa pela data <strong>e hora</strong></td>
+<td><code>date_trunc('month', data_abertura)</code> ou <code>to_char(data_abertura, 'YYYY-MM')</code></td>
+</tr>
+<tr>
+<td>Média <code>48.6666666666666667</code> ou <code>1 day 08:16:01.904762</code></td>
+<td>Média quase nunca é redonda</td>
+<td><code>round(avg(…), 1)</code>; para intervalo, horas com <code>extract(epoch FROM …) / 3600</code> ou <code>date_trunc('minute', avg(…))</code></td>
+</tr>
+<tr>
+<td><code>11</code> em vez de <code>11.3</code> na porcentagem</td>
+<td>Conta só com inteiros: a divisão joga as casas fora</td>
+<td>Escreva <code>100.0 * …</code> (com o ponto)</td>
+</tr>
+<tr>
+<td><code>more than one row returned by a subquery used as an expression</code></td>
+<td><code>=</code> com uma subconsulta que devolve uma lista</td>
+<td><code>IN (SELECT …)</code>; <code>=</code> só com um valor (<code>avg</code>, <code>min</code>, <code>max</code>, <code>count</code>)</td>
+</tr>
+<tr>
+<td><code>NOT IN (SELECT …)</code> volta zero linhas</td>
+<td>A lista de dentro tem um <code>NULL</code>, e tudo vira “não sei”</td>
+<td><code>LEFT JOIN … IS NULL</code>, ou <code>WHERE … IS NOT NULL</code> dentro da subconsulta</td>
+</tr>
+<tr>
+<td>A busca do programa devolveu os 80 chamados com um texto esquisito</td>
+<td>SQL injection: o comando foi montado com f-string</td>
+<td><code>execute("… WHERE sala = %s", (sala,))</code>: nunca f-string, nunca <code>+</code>, nunca <code>%</code> do Python</td>
+</tr>
+<tr>
+<td><code>could not determine data type of parameter $1</code></td>
+<td><code>%s</code> entre aspas: <code>'%s'</code></td>
+<td>O <code>%s</code> vai <strong>sem aspas</strong>, mesmo para texto e data</td>
+</tr>
+<tr>
+<td><code>TypeError: query parameters should be a sequence or a mapping, got str</code></td>
+<td>Tupla de um valor sem a vírgula: <code>(sala)</code></td>
+<td><code>(sala,)</code>, com a vírgula</td>
+</tr>
+<tr>
+<td>O chamado que o programa abriu sumiu</td>
+<td>Faltou o <code>commit()</code>: a conexão fechou com erro (ou <code>Ctrl+C</code>) e o <code>psycopg</code> desfez</td>
+<td><code>conexao.commit()</code> logo depois de cada gravação</td>
+</tr>
+<tr>
+<td><code>Não achei o .env</code> / <code>password authentication failed</code></td>
+<td>O <code>.env</code> não está na pasta, ou a senha mudou no Neon</td>
+<td>Copie o <code>.env.exemplo</code> para <code>.env</code> e cole a string nova do Neon (<a href="bd4.html">BD4</a>)</td>
+</tr>
+<tr>
+<td>Os testes aparecem como <code>skipped</code></td>
+<td>Sem <code>.env</code>, a fixture <code>conexao</code> pula os testes de banco</td>
+<td>Configure o <code>.env</code> (ou a variável <code>BD7_TESTE_URL</code>) e rode de novo</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “escreva em PostgreSQL o relatório de quantos chamados cada técnico atendeu, <strong>incluindo os técnicos sem atendimento</strong>”, e cole só os <code>CREATE TABLE</code> do <code>tecnico</code> e da <code>chamado_tecnico</code> (nunca o <code>.env</code>, nunca dados de pessoas). Antes de rodar, procure os vícios: <code>INNER JOIN</code> onde a pergunta diz “incluindo” (a Gisele some); <code>count(*)</code> no <code>LEFT JOIN</code> (a Gisele aparece com 1); <code>GROUP BY</code> só pelo nome, e não pela matrícula; colunas inventadas em inglês (<code>technician_id</code>, <code>ticket_id</code>) ou sem o sufixo do projeto (<code>id_tecnico</code> no lugar de <code>matricula_tecnico</code>); <code>HAVING</code> onde era <code>WHERE</code> e vice-versa; e o filtro de data no <code>WHERE</code> de um <code>LEFT JOIN</code>. Depois peça “uma função Python com psycopg que busca os chamados de uma sala” e procure o pior de todos: <strong>f-string ou <code>+</code> montando o comando</strong>. IAs ainda geram isso com frequência, principalmente quando o pedido é curto; quando geram certo, às vezes põem aspas em volta do <code>%s</code>. A IA não conhece os seus dados: rode a consulta, compare a quantidade de linhas com o que você sabe do banco (8 técnicos, 82 atendimentos) e passe a resposta pelo <code>conferir_consultas.py</code> ou pelo <code>pytest</code>. Cada “confira o filtro” do conferidor é um erro que você pegou antes de ir para a reunião.</p>
+<h2 id="no-celular">No celular</h2>
+<p>O <strong>SQL Editor</strong> do Neon roda no navegador do celular: cole o <code>06_popular.sql</code> (recria o banco do livro) e rode o <code>07_relatorios.sql</code> inteiro. As consultas com <code>JOIN</code> e <code>GROUP BY</code> funcionam igual; vale treinar a Lista lá, conferindo a quantidade de linhas que cada <em>Confira</em> diz. Para a parte Python, o <strong>Pydroid 3</strong> instala o <code>psycopg</code> pelo menu <em>Pip</em> (procure <code>psycopg</code> com a opção <em>binary</em>; em alguns aparelhos a instalação falha, e aí o celular fica só com o SQL Editor). Se instalar, crie o <code>.env</code> no celular com a sua string do Neon e rode o <code>conectar.py</code>: é o mesmo código do computador. Nunca mande o <code>.env</code> por mensagem ou e-mail para passar do computador para o celular: digite de novo, ou gere uma senha nova no Neon depois.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Junção (interna, à esquerda)</td>
+<td>Join (inner join, left join)</td>
+</tr>
+<tr>
+<td>Apelido de tabela</td>
+<td>Table alias</td>
+</tr>
+<tr>
+<td>Produto cartesiano</td>
+<td>Cartesian product, cross join</td>
+</tr>
+<tr>
+<td>Função de agregação</td>
+<td>Aggregate function</td>
+</tr>
+<tr>
+<td>Contar, somar, média, mínimo, máximo</td>
+<td>Count, sum, average (<code>avg</code>), min, max</td>
+</tr>
+<tr>
+<td>Agrupar por, tendo</td>
+<td>Group by, having</td>
+</tr>
+<tr>
+<td>Subconsulta (escalar)</td>
+<td>Subquery (scalar subquery)</td>
+</tr>
+<tr>
+<td>Truncar a data</td>
+<td>Date truncation (<code>date_trunc</code>)</td>
+</tr>
+<tr>
+<td>Segundos desde a origem</td>
+<td>Epoch</td>
+</tr>
+<tr>
+<td>Primeiro valor não vazio</td>
+<td>Coalesce</td>
+</tr>
+<tr>
+<td>Cursor, buscar uma linha, buscar todas</td>
+<td>Cursor, fetch one, fetch all</td>
+</tr>
+<tr>
+<td>Consulta parametrizada</td>
+<td>Parameterized query</td>
+</tr>
+<tr>
+<td>Injeção de SQL</td>
+<td>SQL injection</td>
+</tr>
+<tr>
+<td>Confirmar, desfazer (transação)</td>
+<td>Commit, rollback</td>
+</tr>
+<tr>
+<td>Preparação de teste</td>
+<td>Test fixture</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) <strong>Quem atende o quê.</strong> A coordenação quer saber a “especialidade” de fato de cada técnico: para cada técnico, as categorias em que ele fez <strong>3 atendimentos ou mais</strong>, com o total, do técnico em ordem alfabética e, dentro de cada um, da categoria com mais atendimentos para a com menos. Antes de rodar, escreva no caderno: quais tabelas entram, quantos <code>JOIN</code>, o que vai no <code>GROUP BY</code> e se o filtro é <code>WHERE</code> ou <code>HAVING</code>. Depois responda: por que a Gisele e o Henrique não aparecem? Isso é um problema para <strong>esse</strong> relatório? E o que mudaria se o filtro fosse “3 ou mais atendimentos <strong>em dezembro</strong>”: onde entraria a data?</p>
+<p>(b) <strong>O programa avisa do atraso.</strong> Acrescente ao <code>chamados_bd.py</code> a função <code>listar_atrasados(conexao, agora)</code>, que devolve número, descrição, prioridade e a data limite (<code>data_abertura</code> mais o prazo da prioridade em horas) dos chamados <strong>não fechados</strong> cujo limite já passou de <code>agora</code>, do mais atrasado para o menos. O <code>agora</code> é parâmetro (e vai por <code>%s</code>), e não o <code>CURRENT_TIMESTAMP</code>, por um motivo que você já viu no conferidor do <a href="bd6.html">BD6</a>: com o relógio como parâmetro, o teste tem resposta fixa. Escreva um teste com <code>agora = datetime(2026, 12, 17, 12, 0)</code> e descubra quantos são, e uma opção “4 - Atrasados” no menu, que passa <code>datetime.now()</code>. Por que o resultado do menu, hoje, é diferente do resultado do teste?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem. Antes de começar, rode o <code>06_popular.sql</code> (o banco do livro). Os exercícios 1 a 14 são consultas: cada uma vai para o <code>respostas.sql</code>, embaixo do marcador do exercício, <strong>um comando por marcador</strong>; teste no DBeaver e confira com <code>python conferir_consultas.py respostas.sql</code> (ou só um: <code>--so 4</code>, que confere o 4a e o 4b). É o mesmo conferidor do <a href="bd6.html">BD6</a>, com o <code>esperado.json</code> novo: ele monta o banco do livro num rascunho, compara a quantidade de linhas e a assinatura do resultado e desfaz tudo. Os exercícios 15 e 16 são em Python e se conferem com <code>pytest lista</code>. Quando o enunciado não pede ordem, qualquer ordem vale; os nomes das colunas não contam, só o conteúdo.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li>(a) Número, descrição e <strong>nome de quem abriu</strong> dos chamados não fechados de prioridade alta, por número. (b) Número, descrição e <strong>nome da categoria</strong> dos chamados da sala <code>105</code>, por número. <em>Confira:</em> (a) 4 linhas; (b) 7 linhas. No (b), um dos 8 chamados da sala 105 ficou de fora: qual, e por quê?</li>
+<li>Número do chamado, <strong>nome do técnico</strong> e data de atendimento dos atendimentos de <strong>dezembro</strong>, pela data e, no empate, pelo nome do técnico. <em>Confira:</em> 13 linhas, e o chamado 64 aparece duas vezes. Por quê?</li>
+<li>Quantos chamados há em cada prioridade (nível e total), do maior total para o menor. <em>Confira:</em> 3 linhas, e os totais somam 80.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="4">
+<li>(a) Matrícula e nome dos técnicos que <strong>nunca</strong> atenderam um chamado. (b) Patrimônio e tipo dos equipamentos que <strong>nunca</strong> estiveram em um chamado (a associativa é a <code>chamado_equipamento</code>). <em>Confira:</em> (a) 1 linha; (b) 2 linhas. Escreva primeiro o (a) com <code>JOIN</code> e leia a dica do conferidor.</li>
+<li>Nome de cada usuário e quantos chamados ele abriu (<strong>todos</strong> os usuários), do que mais abriu para o que menos; no empate, pelo nome. <em>Confira:</em> 15 linhas, e o primeiro tem 10. No banco do livro, todo usuário já abriu pelo menos um chamado, e por isso <code>JOIN</code> e <code>LEFT JOIN</code> dão o mesmo resultado aqui. Qual dos dois você deixaria no relatório, pensando no usuário que vai ser cadastrado amanhã? E, com ele cadastrado, o que o <code>count(*)</code> mostraria para ele?</li>
+<li>Sala e total de chamados, <strong>só das salas com mais de 10 chamados</strong>, do maior para o menor. <em>Confira:</em> 4 linhas. <code>WHERE</code> ou <code>HAVING</code>? Por quê?</li>
+<li>Mês de abertura (texto <code>'YYYY-MM'</code>) e quantos chamados <strong>de rede</strong> chegaram em cada mês, por mês. <em>Confira:</em> 4 linhas, e o total dá 13. Aqui há um filtro de linha <strong>e</strong> um agrupamento: em que ordem o banco faz os dois?</li>
+<li>Tempo médio de atendimento, em <strong>horas com uma casa</strong>, dos chamados fechados, por prioridade, <strong>na ordem da urgência</strong> (pelo prazo, e não em ordem alfabética). <em>Confira:</em> 3 linhas, e a primeira tem 1.6. Compare cada média com o prazo da prioridade: qual fila está mais longe do combinado?</li>
+<li>Número, descrição e tempo (fechamento menos abertura, com o nome <code>tempo</code>) dos chamados que levaram <strong>mais que o dobro da média</strong>, do mais demorado para o mais rápido. Use uma subconsulta escalar. <em>Confira:</em> 14 linhas, e o primeiro é o 8.</li>
+<li>Nome e e-mail dos técnicos que já atenderam algum chamado <strong>de rede</strong>, em ordem alfabética, cada um uma vez só. Use <code>IN</code> com subconsulta. <em>Confira:</em> 4 linhas. Depois, escreva com <code>=</code> no lugar do <code>IN</code> e leia o erro.</li>
+<li>Nome da categoria e tempo médio em horas (uma casa) das categorias cujo tempo médio de atendimento <strong>passa de 24 horas</strong> (só fechados). <em>Confira:</em> 5 linhas. O <code>HAVING</code> pode comparar o intervalo direto (<code>avg(…) &gt; INTERVAL '24 hours'</code>) ou as horas (<code>avg(extract(…) / 3600) &gt; 24</code>): as duas dão <code>certo</code>?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="12">
+<li><strong>A fila pela urgência.</strong> Número, descrição, prioridade e nome de quem abriu, dos chamados <strong>não fechados</strong>, pelo prazo e, no empate, pela data de abertura. <em>Confira:</em> 17 linhas, começando pelo 63. Ordene por <code>nivel_prioridade</code> e leia a dica do conferidor.</li>
+<li>Nome do técnico, status do chamado e <strong>quantos atendimentos</strong>, para cada combinação de técnico e status (só técnicos com atendimento), pelo nome e pelo status. <em>Confira:</em> 13 linhas. Por que são 13, e não 7 × 3 = 21?</li>
+<li>Nome de <strong>cada</strong> técnico e quantos atendimentos teve <strong>em dezembro de 2026</strong>, <strong>inclusive quem não teve nenhum</strong>, do maior para o menor; no empate, pelo nome. <em>Confira:</em> 8 linhas, e o último tem 0. Se voltarem 7, o filtro está no lugar errado; se o último tiver 1, a contagem está errada.</li>
+<li><strong>Python: buscar e resumir.</strong> No <code>lista/exercicios_bd.py</code>, complete (a) <code>buscar_por_sala(conexao, sala)</code>, que devolve número, descrição e status dos chamados da sala, por número, com <code>%s</code>; e (b) <code>resumo_por_status(conexao)</code>, que devolve um dicionário com os <strong>três</strong> status, mesmo os que tiverem zero, como o <code>resumo_por_prioridade</code> do <a href="lp14.html">LP14</a> (comece com os três em zero e preencha com o resultado de um <code>GROUP BY</code>). <em>Confira:</em> <code>pytest lista</code> passa os 4 testes do 15 (um deles tenta a injeção do Passo 6; outro muda todos os abertos para “em atendimento” antes de chamar a sua função, para ver se o zero aparece).</li>
+<li><strong>Python: fechar chamado.</strong> Complete <code>fechar_chamado(conexao, numero, quando)</code>: muda o status para <code>'fechado'</code> e a <code>data_fechamento</code> para <code>quando</code>, <strong>só se</strong> o chamado existir e ainda não estiver fechado, e devolve <code>True</code> se fechou e <code>False</code> se não mudou nada. O cursor que o <code>execute</code> devolve tem o atributo <code>rowcount</code>, o “<code>UPDATE 1</code>” do <a href="bd6.html">BD6</a>. Depois, acrescente ao menu do <code>chamados_bd.py</code> a opção “4 - Fechar chamado”, com o <code>commit()</code>. <em>Confira:</em> <code>pytest lista</code> passa os 7 testes. Que regra do <a href="bd5.html">BD5</a> recusaria um <code>quando</code> anterior à abertura, e o que o seu programa mostra nesse caso?</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Ranking e total acumulado (funções de janela).</strong> O <code>GROUP BY</code> junta as linhas e perde o detalhe. As <strong>funções de janela</strong> calculam sobre um grupo sem juntar as linhas: <code>rank() OVER (ORDER BY count(ct.numero_chamado) DESC)</code> numera os técnicos do relatório por técnico (quem empata recebe o mesmo número), e <code>sum(count(*)) OVER (ORDER BY mes)</code> no relatório por mês dá o total acumulado (23, 43, 62, 80). Escreva as duas. Documentação: <a href="https://postgresql.org/docs/current/tutorial-window.html" rel="noopener">postgresql.org/docs/current/tutorial-window.html</a>.</li>
+<li><strong>Relatório em partes (WITH).</strong> Uma consulta grande fica mais legível em pedaços com nome. Reescreva o relatório por técnico usando <code>WITH atendimentos AS (SELECT …)</code> para calcular as contagens e, depois, um <code>SELECT</code> simples que junta com o <code>tecnico</code>. O resultado tem de ser igual ao do <code>07_relatorios.sql</code>. Documentação: <a href="https://postgresql.org/docs/current/queries-with.html" rel="noopener">postgresql.org/docs/current/queries-with.html</a>.</li>
+<li><strong>Do banco para a planilha.</strong> A coordenação usa planilha. Escreva <code>exportar_relatorio.py</code>, que roda o relatório por técnico com o <code>row_factory=dict_row</code> do psycopg (cada linha vira um dicionário, como no <a href="lp10.html">LP10</a>: <code>conexao.cursor(row_factory=dict_row)</code>) e grava <code>relatorio_tecnicos.csv</code> com o <code>csv.DictWriter</code> do <a href="lp10.html">LP10</a>. Abra o CSV no LibreOffice Calc ou no Excel. É o caminho inverso do <a href="bd1.html">BD1</a>: lá, o CSV virou banco; aqui, o banco vira CSV. Documentação: <a href="https://psycopg.org/psycopg3/docs/advanced/rows.html" rel="noopener">psycopg.org/psycopg3/docs/advanced/rows.html</a>.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>Escrevo <code>JOIN … ON</code> com a FK de um lado e a PK do outro, com apelido em toda coluna, inclusive passando por uma associativa</li>
+<li>Sei quando usar <code>LEFT JOIN</code> (“nunca”, “sem”, “inclusive quem não tem”) e onde vai o filtro da tabela da direita</li>
+<li>Uso <code>count(*)</code>, <code>count(coluna)</code>, <code>count(DISTINCT …)</code>, <code>sum</code>, <code>avg</code>, <code>min</code>, <code>max</code> e sei a diferença entre as contagens</li>
+<li>Escrevo <code>GROUP BY</code> e <code>HAVING</code> sem os erros “must appear in the GROUP BY” e “aggregate functions are not allowed in WHERE”</li>
+<li>Agrupo por mês e calculo tempo médio de atendimento em horas</li>
+<li>Uso subconsulta escalar (com <code>=</code>, <code>&gt;</code>) e com <code>IN</code></li>
+<li><code>sql/07_relatorios.sql</code> roda inteiro e está no Git, com a linha no README</li>
+<li>O <code>chamados_bd.py</code> abre chamado, lista os abertos e mostra o relatório no meu banco; o <code>pytest</code> passa</li>
+<li>Nunca monto comando com f-string: todo valor vai por <code>%s</code>, sem aspas, numa tupla</li>
+<li>O <code>conferir_consultas.py respostas.sql</code> dá pelo menos 13 de 16 certos e o <code>pytest lista</code> passa</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual a diferença entre <code>INNER JOIN</code> e <code>LEFT JOIN</code>? Dê uma pergunta do help desk que só o <code>LEFT JOIN</code> responde.</li>
+<li>No banco do livro, <code>count(*)</code> dá 80 e <code>count(id_categoria)</code> dá 77 na tabela <code>chamado</code>. Explique a diferença.</li>
+<li>Por que o programa não pode montar a consulta com f-string, mesmo que só a professora vá usar?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="4">
+<li>Escreva a consulta: nome de <strong>cada</strong> categoria e quantos chamados <strong>não fechados</strong> ela tem, inclusive as categorias com zero, do maior para o menor. (Dica: onde vai o filtro do status?)</li>
+<li>Um colega escreveu, para o relatório por técnico: <code>SELECT t.nome, count(*) FROM tecnico t LEFT JOIN chamado_tecnico ct ON ct.matricula_tecnico = t.matricula GROUP BY t.nome;</code>. Que número aparece para a Gisele, e por quê? Aponte mais um problema do <code>GROUP BY</code> dele e corrija a consulta.</li>
+<li>Escreva a função Python <code>contar_por_sala(conexao, sala)</code>, que devolve quantos chamados a sala tem (um número inteiro), com consulta parametrizada. O que ela devolve para <code>'Lab 3'</code> no banco do livro?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Normalizar só complica: agora toda consulta precisa de três <code>JOIN</code>. Era melhor guardar o nome do usuário e o do técnico direto na tabela <code>chamado</code>.” Concorde ou discorde, pensando no que acontece quando o Caio muda de nome ou quando um chamado tem dois técnicos.</li>
+<li>Usando a ordem em que o banco executa uma consulta, explique por que <code>HAVING count(*) &gt;= 8</code> funciona e <code>WHERE count(*) &gt;= 8</code> não, e por que o filtro de data no <code>WHERE</code> desfaz um <code>LEFT JOIN</code>.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Juntar e contar (no papel).</strong> Outra escola usa um modelo mais simples, em que cada chamado tem no máximo um técnico (a FK <code>matricula_tecnico</code> fica no próprio chamado):</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">tecnico: matricula</th>
+<th scope="col">nome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-1</td>
+<td>Rita</td>
+</tr>
+<tr>
+<td>T-2</td>
+<td>Sílvio</td>
+</tr>
+<tr>
+<td>T-3</td>
+<td>Tânia</td>
+</tr>
+</tbody>
+</table></div>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">chamado: numero</th>
+<th scope="col">sala</th>
+<th scope="col">status</th>
+<th scope="col">matricula_tecnico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>41</td>
+<td>204</td>
+<td>fechado</td>
+<td>T-1</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Lab 3</td>
+<td>aberto</td>
+<td>T-2</td>
+</tr>
+<tr>
+<td>43</td>
+<td>204</td>
+<td>em atendimento</td>
+<td>T-1</td>
+</tr>
+<tr>
+<td>44</td>
+<td>105</td>
+<td>aberto</td>
+<td>(vazio)</td>
+</tr>
+<tr>
+<td>45</td>
+<td>Lab 3</td>
+<td>fechado</td>
+<td>T-1</td>
+</tr>
+<tr>
+<td>46</td>
+<td>204</td>
+<td>fechado</td>
+<td>T-2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para cada pedido, escreva a consulta e, <strong>sem computador</strong>, o resultado: (a) número do chamado e nome do técnico, com <code>INNER JOIN</code> (quais chamados aparecem?); (b) nome de <strong>cada</strong> técnico e quantos chamados tem, com <code>LEFT JOIN</code> e <code>count(c.numero)</code>, e o que mudaria com <code>count(*)</code>; (c) sala e total de chamados, só das salas com 2 ou mais; (d) a linha de Python que busca os chamados de uma sala digitada pelo usuário, do jeito certo, e o comando que seria enviado ao banco, do jeito <strong>errado</strong> (f-string), se a pessoa digitasse <code>x' OR '1'='1</code>.</p>
+<p><strong>Tarefa 2 — Relatórios do help desk (no SQL Editor do Neon, pelo celular, ou no computador).</strong> Escreva no arquivo <code>casa.sql</code> (está na pasta do capítulo no repositório do livro, com os marcadores) as consultas: (1) número, descrição e nome do técnico dos chamados da Secretaria (os que têm técnico); (2) setor do usuário e quantos chamados o setor abriu, do maior para o menor, no empate pelo setor; (3) mês de <strong>fechamento</strong> (<code>'YYYY-MM'</code>) e quantos chamados fecharam em cada mês, por mês; (4) nome dos usuários que abriram chamados de <strong>4 categorias diferentes ou mais</strong>, com quantas. Rode cada uma no banco do livro (no celular: cole o <code>06_popular.sql</code> no SQL Editor antes) e mande um print de cada resultado. Quem fizer no computador roda também <code>python conferir_consultas.py casa.sql --esperado esperado_casa.json</code> e manda o resumo.</p>
+<p><strong>Na correção, esteja pronto para:</strong> explicar a diferença entre o <code>count(c.numero)</code> e o <code>count(*)</code> da Tarefa 1, dizer por que o setor vazio aparece na consulta (2) da Tarefa 2, e explicar o que o banco faria com o comando montado com f-string.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Junção</td>
+<td><code>JOIN … ON</code> com FK = PK, apelidos certos, e escolheu <code>INNER</code> ou <code>LEFT</code> de acordo com a pergunta</td>
+</tr>
+<tr>
+<td>Agregação</td>
+<td><code>count</code> certo para cada caso (<code>*</code>, coluna, <code>DISTINCT</code>), <code>GROUP BY</code> sem coluna sobrando, <code>HAVING</code> para filtro de grupo</td>
+</tr>
+<tr>
+<td>Datas e relatório</td>
+<td>Agrupou por mês com <code>to_char</code> (ou <code>date_trunc</code>) e ordenou na ordem do tempo</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td>Escreveu a consulta com <code>%s</code> e a tupla com vírgula, e mostrou o comando que a f-string enviaria</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-bd7-1"><strong>Questão SAEP BD7.1 — Média.</strong> No help desk, a tabela <code>tecnico</code> tem a PK <code>matricula</code>, e a tabela associativa <code>chamado_tecnico</code> guarda os pares <code>numero_chamado</code> e <code>matricula_tecnico</code>. A coordenação quer a lista dos técnicos que <strong>ainda não atenderam nenhum chamado</strong>, para distribuir a fila da semana. Qual consulta devolve essa lista?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> <code>SELECT t.nome FROM tecnico t LEFT JOIN chamado_tecnico ct ON ct.matricula_tecnico = t.matricula WHERE ct.numero_chamado IS NULL;</code></li>
+<li><strong>B)</strong> <code>SELECT t.nome FROM tecnico t JOIN chamado_tecnico ct ON ct.matricula_tecnico = t.matricula WHERE ct.numero_chamado IS NULL;</code></li>
+<li><strong>C)</strong> <code>SELECT t.nome FROM tecnico t LEFT JOIN chamado_tecnico ct ON ct.matricula_tecnico = t.matricula WHERE ct.numero_chamado = NULL;</code></li>
+<li><strong>D)</strong> <code>SELECT t.nome FROM chamado_tecnico ct LEFT JOIN tecnico t ON ct.matricula_tecnico = t.matricula WHERE t.matricula IS NULL;</code></li>
+</ul>
+<p class="questao" id="questao-saep-bd7-2"><strong>Questão SAEP BD7.2 — Muito difícil.</strong> Para a reunião de fim de ano, a coordenação pediu um relatório com <strong>todos</strong> os técnicos e o número de atendimentos que cada um fez <strong>em dezembro de 2026</strong>, mostrando <strong>zero</strong> para quem não atendeu nenhum chamado no mês. A coluna <code>chamado_tecnico.data_atendimento</code> é do tipo <code>DATE</code>. Qual consulta atende exatamente ao pedido?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> <code>SELECT t.nome, count(*) FROM tecnico t LEFT JOIN chamado_tecnico ct ON ct.matricula_tecnico = t.matricula AND ct.data_atendimento &gt;= '2026-12-01' AND ct.data_atendimento &lt; '2027-01-01' GROUP BY t.matricula, t.nome;</code></li>
+<li><strong>B)</strong> <code>SELECT t.nome, count(ct.numero_chamado) FROM tecnico t LEFT JOIN chamado_tecnico ct ON ct.matricula_tecnico = t.matricula WHERE ct.data_atendimento &gt;= '2026-12-01' AND ct.data_atendimento &lt; '2027-01-01' GROUP BY t.matricula, t.nome;</code></li>
+<li><strong>C)</strong> <code>SELECT t.nome, count(ct.numero_chamado) FROM tecnico t LEFT JOIN chamado_tecnico ct ON ct.matricula_tecnico = t.matricula AND ct.data_atendimento &gt;= '2026-12-01' AND ct.data_atendimento &lt; '2027-01-01' GROUP BY t.matricula, t.nome;</code></li>
+<li><strong>D)</strong> <code>SELECT t.nome, count(ct.numero_chamado) FROM tecnico t JOIN chamado_tecnico ct ON ct.matricula_tecnico = t.matricula GROUP BY t.matricula, t.nome HAVING min(ct.data_atendimento) &gt;= '2026-12-01';</code></li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Documentação do PostgreSQL</strong> (<a href="https://postgresql.org/docs" rel="noopener">postgresql.org/docs</a>, em inglês): no tutorial (capítulo 2, <em>The SQL Language</em>), as seções <em>Joins Between Tables</em> e <em>Aggregate Functions</em>; no capítulo 7, <em>Queries</em>, a seção <em>Table Expressions</em> (<code>JOIN</code>, <code>GROUP BY</code>, <code>HAVING</code>) e <em>Subquery Expressions</em> no capítulo 9 (<code>IN</code>, subconsulta escalar); e, no capítulo 9, as funções de agregação (<em>Aggregate Functions</em>), <code>date_trunc</code>, <code>extract</code> e <code>to_char</code> (<em>Date/Time Functions</em> e <em>Data Type Formatting Functions</em>).</li>
+<li><strong>Documentação do psycopg 3</strong> (<a href="https://psycopg.org/psycopg3/docs" rel="noopener">psycopg.org/psycopg3/docs</a>): <em>Basic module usage</em> (conexão, <code>execute</code>, <code>fetchone</code>, <code>fetchall</code>), <em>Passing parameters to SQL queries</em> (o <code>%s</code>, a tupla com vírgula e o aviso sobre SQL injection) e <em>Transactions management</em> (o <code>commit</code> e o bloco <code>with</code>).</li>
+<li><strong>OWASP</strong> (<a href="https://owasp.org" rel="noopener">owasp.org</a>), <em>SQL Injection</em> e o <em>SQL Injection Prevention Cheat Sheet</em>: a referência das equipes de segurança, em inglês, com o mesmo conselho do Passo 6 (consulta parametrizada em primeiro lugar).</li>
+<li><strong>SENAI, <em>Tecnólogo: Banco de Dados</em>.</strong> Capítulo de linguagem SQL (junções, agrupamento e subconsultas).</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> o relatório por técnico está pronto e o programa grava no banco. Mas repare no que o programa pode fazer: ele entra no banco com o usuário dono (<code>neondb_owner</code>), o mesmo que cria e apaga tabelas. Se alguém roubar o <code>.env</code> do computador do balcão, leva o banco inteiro, inclusive os e-mails e telefones dos usuários. E a consulta da fila, com três <code>JOIN</code>, está copiada no DBeaver, no <code>chamados_bd.py</code> e no README: se ela mudar, alguém vai esquecer de mudar em um dos três lugares. Como dar a cada pessoa <strong>só</strong> o acesso de que ela precisa? Como guardar uma consulta com nome, dentro do banco, para todo mundo usar a mesma? E o que a LGPD diz sobre o telefone do Caio? Anote um palpite. No capítulo <a href="bd8.html">BD8</a>, views, permissões (<code>GRANT</code>, <code>REVOKE</code>) e LGPD.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Juntar e contar</span></div>
+<p>Aqui a prova cobra <code>JOIN</code> e agregação, e o detalhe que muda a resposta: o <code>LEFT JOIN</code>, o <code>IS NULL</code>, o filtro no <code>ON</code> ou no <code>WHERE</code>. Uma questão típica pede os técnicos sem nenhum atendimento, ou o relatório de dezembro que mostra zero para quem não atendeu. Na Preparação para o SAEP, no fim do livro, há questões que juntam isso com o programa em Python que lê o banco com o <code>psycopg</code>.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="bd6.html"><span>Anterior</span><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a><a class="prox" href="bd8.html"><span>Próximo</span><b>BD8</b> Views, permissões (DCL) e LGPD</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. INNER JOIN: o nome no lugar do número</a></li><li class="n3"><a href="#passo-2">2. Três tabelas e a associativa</a></li><li class="n3"><a href="#passo-3">3. LEFT JOIN: quem ficou sem par</a></li><li class="n3"><a href="#passo-4">4. Contar, somar, tirar média: agregação e GROUP BY</a></li><li class="n3"><a href="#passo-5">5. Relatórios por mês, tempo de atendimento e subconsultas</a></li><li class="n3"><a href="#passo-6">6. O Python falando com o banco: psycopg e consultas parametrizadas</a></li><li class="n3"><a href="#passo-7">7. O programa de chamados 2.0, com pytest</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html" aria-current="page"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

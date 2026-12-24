@@ -1,0 +1,11 @@
+{
+  "tabelas": {
+    "aluno": {"pk": ["matricula"], "colunas": ["matricula", "nome", "turma"]},
+    "notebook": {"pk": ["patrimonio"], "colunas": ["patrimonio", "modelo", "com_carregador"]},
+    "emprestimo": {
+      "pk": ["id_emprestimo"],
+      "colunas": ["id_emprestimo", "retirada", "devolucao", "patrimonio_notebook", "matricula_aluno"],
+      "fk": {"patrimonio_notebook": "notebook", "matricula_aluno": "aluno"}
+    }
+  }
+}

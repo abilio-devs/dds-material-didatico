@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP11 Funções, módulos e boas práticas | Introdutório</title>
+<meta name="description" content="LP11, Funções, módulos e boas práticas. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">LP11</p>
+<h1>Funções, módulos e boas práticas</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Semanas</dt><dd>17 a 19</dd></div><div><dt>Habilidades</dt><dd>H65, H67</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A primeira função</a></li><li class="n3"><a href="#passo-2">2. return não é print</a></li><li class="n3"><a href="#passo-3">3. Vários parâmetros e valor padrão</a></li><li class="n3"><a href="#passo-4">4. Cada função tem as suas variáveis</a></li><li class="n3"><a href="#passo-5">5. Docstrings e a PEP 8</a></li><li class="n3"><a href="#passo-6">6. Módulos: um arquivo para cada assunto</a></li><li class="n3"><a href="#passo-7">7. O programa principal</a></li><li class="n3"><a href="#passo-8">8. Testes automáticos com assert</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capLP11">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O <code>chamados.py</code> reorganizado: cada tarefa vira uma <strong>função</strong> com nome e docstring, e o código se divide em três arquivos, os <strong>módulos</strong> <code>regras.py</code>, <code>arquivo.py</code> e <code>chamados.py</code>, revisados com a PEP 8. Junto, o <code>testar_regras.py</code>, que confere as regras de triagem sozinho, com <code>assert</code>.</p></div><div class="arquivos"><p><a class="botao" href="codigo/lp11.zip" download>Baixar os arquivos do LP11</a></p><details><summary>Ver a lista (4 arquivos)</summary><ul><li><a href="codigo/lp11/arquivo.py">arquivo.py</a></li><li><a href="codigo/lp11/chamados.py">chamados.py</a></li><li><a href="codigo/lp11/regras.py">regras.py</a></li><li><a href="codigo/lp11/testar_regras.py">testar_regras.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No capítulo <a href="lp10.html">LP10</a>, o trecho que grava a fila no CSV apareceu duas vezes, igualzinho. E a regra de prioridade do capítulo <a href="lp7.html">LP7</a> está misturada com as perguntas do menu. Programas de verdade não crescem assim: quando algo muda, ninguém quer procurar o mesmo trecho em cinco lugares. A função resolve isso. Você escreve o trecho uma vez, dá um nome a ele e usa quantas vezes quiser. Você já usa funções desde o capítulo <a href="lp1.html">LP1</a>: <code>print()</code>, <code>input()</code>, <code>len()</code>. Agora vai criar as suas.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> A primeira função</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">função</span></div>
+<p>Uma função é um bloco de código com nome, que recebe dados, faz uma tarefa e devolve um resultado. Ela é criada com <code>def</code> e só roda quando é <strong>chamada</strong>. Os dados que ela espera são os <strong>parâmetros</strong>; os valores que você passa na chamada são os <strong>argumentos</strong>. O <code>return</code> devolve o resultado para quem chamou.</p>
+</div>
+<p>Crie <code>teste_funcoes.py</code> e escreva:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">calcular_prazo</span><span class="p">(</span><span class="n">prioridade</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve o prazo, em horas, para a prioridade."""</span>
+    <span class="n">prazos</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"alta"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"média"</span><span class="p">:</span> <span class="mi">24</span><span class="p">,</span> <span class="s2">"baixa"</span><span class="p">:</span> <span class="mi">120</span><span class="p">}</span>
+    <span class="k">return</span> <span class="n">prazos</span><span class="p">[</span><span class="n">prioridade</span><span class="p">]</span>
+
+
+<span class="n">prazo</span> <span class="o">=</span> <span class="n">calcular_prazo</span><span class="p">(</span><span class="s2">"média"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prazo</span><span class="p">)</span>                       <span class="c1"># 24</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">calcular_prazo</span><span class="p">(</span><span class="s2">"alta"</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># 3</span>
+</pre></div>
+<figure id="figura-lp11-1"><a aria-label="Ampliar a figura LP11.1" class="ampliar" href="figuras/fig111.webp"><img alt='A função calcular_prazo com as partes marcadas: def avisa que vem uma função; o nome, com verbo e em snake_case; o parâmetro prioridade; a docstring, que diz o que ela faz; e o return, que devolve o resultado. Embaixo, a chamada calcular_prazo("média"): o argumento "média" entra no lugar de prioridade, e prazo passa a valer 24.. As partes de uma função e o caminho de uma chamada: o argumento entra no parâmetro, e o return devolve o resultado.' height="675" loading="lazy" src="figuras/fig111.webp" width="1800"/></a><figcaption><b>Figura LP11.1</b> As partes de uma função e o caminho de uma chamada: o argumento entra no parâmetro, e o return devolve o resultado.</figcaption></figure>
+<p>Rode no depurador, com F10 e depois F11 na linha da chamada. O F11 <strong>entra</strong> na função: você vê <code>prioridade</code> valendo <code>"média"</code> no painel Variáveis e, no <code>return</code>, volta para a linha que chamou.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> return não é print</h3><p> Compare as duas funções:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">dobro</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">*</span> <span class="mi">2</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mostrar_dobro</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+
+
+<span class="n">a</span> <span class="o">=</span> <span class="n">dobro</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">mostrar_dobro</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>    <span class="c1"># mostra 8 na tela</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>             <span class="c1"># 6 None</span>
+</pre></div>
+<p>A <code>mostrar_dobro</code> mostra o número na tela, mas não devolve nada. Uma função sem <code>return</code> devolve <code>None</code>, o valor vazio do Python. Por isso <code>b</code> vale <code>None</code>, e uma conta com ele, como <code>b * 2</code>, dá <code>TypeError: unsupported operand type(s) for *: 'NoneType' and 'int'</code>. A regra: a função <strong>calcula e devolve</strong>; quem chamou decide o que fazer com o resultado, seja mostrar, gravar ou usar em outra conta.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Vários parâmetros e valor padrão</h3><p> Uma função pode receber vários dados. Um parâmetro com <code>=</code> tem um <strong>valor padrão</strong>, usado quando a chamada não informa:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">aviso</span><span class="p">(</span><span class="n">nome</span><span class="p">,</span> <span class="n">sala</span><span class="o">=</span><span class="s2">"Lab 1"</span><span class="p">):</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">nome</span><span class="si">}</span><span class="s2">, seu chamado da sala </span><span class="si">{</span><span class="n">sala</span><span class="si">}</span><span class="s2"> foi aberto."</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">aviso</span><span class="p">(</span><span class="s2">"Ana"</span><span class="p">))</span>            <span class="c1"># Ana, seu chamado da sala Lab 1 foi aberto.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">aviso</span><span class="p">(</span><span class="s2">"Bruno"</span><span class="p">,</span> <span class="s2">"204"</span><span class="p">))</span>   <span class="c1"># Bruno, seu chamado da sala 204 foi aberto.</span>
+</pre></div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Cada função tem as suas variáveis</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">escopo</span></div>
+<p>Uma variável criada dentro de uma função é <strong>local</strong>: só existe enquanto a função roda e não é vista de fora. Uma variável de fora com o mesmo nome é outra variável. Isso protege o programa: uma função não estraga, sem querer, o que outra parte está usando.</p>
+</div>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">somar</span><span class="p">(</span><span class="n">valor</span><span class="p">):</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">valor</span> <span class="o">+</span> <span class="mi">10</span>      <span class="c1"># este total é local</span>
+    <span class="k">return</span> <span class="n">total</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">somar</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">total</span><span class="p">)</span>      <span class="c1"># 15 0</span>
+</pre></div>
+<p>O <code>total</code> de fora continua 0. Se precisa de um valor que está fora, receba como parâmetro; se precisa mandar um valor para fora, use o <code>return</code>.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Docstrings e a PEP 8</h3><p> A frase entre três aspas logo abaixo do <code>def</code> é a <strong>docstring</strong>: ela diz o que a função faz, o que recebe e o que devolve. Ela aparece quando alguém digita <code>help(calcular_prazo)</code> no modo interativo e quando passa o mouse sobre o nome da função no VS Code.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">a PEP 8</span></div>
+<p>A PEP 8 é o guia de estilo oficial do Python: as regras que deixam o código de todo mundo com a mesma cara. As principais: nomes de variáveis e funções em minúsculas com <code>_</code> (<code>calcular_prazo</code>, o snake_case); constantes em maiúsculas (<code>PRAZOS</code>); 4 espaços de recuo; duas linhas em branco entre funções; linhas com até 79 caracteres; espaço em volta de <code>=</code> e dos operadores, mas não dentro dos parênteses. Funções têm nome com verbo, porque fazem algo: <code>salvar_fila</code>, e não <code>fila_salva</code>. A extensão <strong>Ruff</strong> do VS Code aponta o que está fora da PEP 8 enquanto você digita.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Módulos: um arquivo para cada assunto</h3><p> Um <strong>módulo</strong> é um arquivo <code>.py</code> cujas funções outros arquivos podem usar com <code>import</code>. Você já usou <code>import csv</code>. Agora vai criar os seus. Na pasta do projeto, crie <code>regras.py</code>, só com as regras de triagem:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="sd">"""Regras de triagem do help desk: prioridade e prazo dos chamados."""</span>
+
+<span class="n">PRAZOS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"alta"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"média"</span><span class="p">:</span> <span class="mi">24</span><span class="p">,</span> <span class="s2">"baixa"</span><span class="p">:</span> <span class="mi">120</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">classificar</span><span class="p">(</span><span class="n">sala_inteira</span><span class="p">,</span> <span class="n">impede_trabalho</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve a prioridade do chamado: "alta", "média" ou "baixa".</span>
+
+<span class="sd">    sala_inteira: True se o problema afeta a sala inteira.</span>
+<span class="sd">    impede_trabalho: True se impede alguém de trabalhar.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">sala_inteira</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"alta"</span>
+    <span class="k">if</span> <span class="n">impede_trabalho</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"média"</span>
+    <span class="k">return</span> <span class="s2">"baixa"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">calcular_prazo</span><span class="p">(</span><span class="n">prioridade</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve o prazo de atendimento, em horas, para a prioridade."""</span>
+    <span class="k">return</span> <span class="n">PRAZOS</span><span class="p">[</span><span class="n">prioridade</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">prioridade_valida</span><span class="p">(</span><span class="n">texto</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve True se o texto é uma prioridade conhecida."""</span>
+    <span class="k">return</span> <span class="n">texto</span> <span class="ow">in</span> <span class="n">PRAZOS</span>
+</pre></div>
+<p>Repare que o <code>return</code> também <strong>encerra</strong> a função: quando a sala inteira é afetada, a função devolve <code>"alta"</code> e nem chega às linhas de baixo. Por isso não foi preciso <code>else</code>.</p>
+<p>Depois crie <code>arquivo.py</code>, só com a leitura e a gravação do CSV. O código é o do capítulo <a href="lp10.html">LP10</a>, agora dentro de duas funções:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="sd">"""Leitura e gravação da fila de chamados em arquivo CSV."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">CAMPOS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"descricao"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">,</span> <span class="s2">"prazo"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">carregar_fila</span><span class="p">(</span><span class="n">caminho</span><span class="o">=</span><span class="s2">"chamados.csv"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Lê o arquivo CSV e devolve a lista de chamados.</span>
+
+<span class="sd">    Se o arquivo ainda não existe, devolve uma lista vazia.</span>
+<span class="sd">    """</span>
+    <span class="n">fila</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">Path</span><span class="p">(</span><span class="n">caminho</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">caminho</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">arquivo</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">linha</span> <span class="ow">in</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">arquivo</span><span class="p">):</span>
+                <span class="n">linha</span><span class="p">[</span><span class="s2">"prazo"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">linha</span><span class="p">[</span><span class="s2">"prazo"</span><span class="p">])</span>
+                <span class="n">fila</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">linha</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">fila</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">salvar_fila</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">caminho</span><span class="o">=</span><span class="s2">"chamados.csv"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Grava a lista de chamados inteira no arquivo CSV."""</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">caminho</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">arquivo</span><span class="p">:</span>
+        <span class="n">escritor</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span><span class="n">arquivo</span><span class="p">,</span> <span class="n">fieldnames</span><span class="o">=</span><span class="n">CAMPOS</span><span class="p">)</span>
+        <span class="n">escritor</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>
+        <span class="n">escritor</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span>
+</pre></div>
+<figure id="figura-lp11-2"><a aria-label="Ampliar a figura LP11.2" class="ampliar" href="figuras/fig112.webp"><img alt="Diagrama dos arquivos do projeto. Em cima, chamados.py, o programa principal, com main, novo_chamado, mostrar_fila e perguntar_sim_ou_nao: só o menu e a conversa com o usuário. Ele importa de regras.py, com classificar, calcular_prazo e prioridade_valida, as regras do negócio, e de arquivo.py, com carregar_fila e salvar_fila, para ler e gravar. Ao lado, testar_regras.py, com os asserts que testam as regras.. O projeto dividido em módulos: cada arquivo cuida de um assunto, e o programa principal só junta as peças." height="788" loading="lazy" src="figuras/fig112.webp" width="1800"/></a><figcaption><b>Figura LP11.2</b> O projeto dividido em módulos: cada arquivo cuida de um assunto, e o programa principal só junta as peças.</figcaption></figure>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O programa principal</h3><p> Agora o <code>chamados.py</code> só cuida do menu e da conversa com o usuário. O resto ele importa:</p>
+<div class="code py long"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="sd">"""Help desk: fila de chamados com menu, guardada em CSV."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regras</span><span class="w"> </span><span class="kn">import</span> <span class="n">calcular_prazo</span><span class="p">,</span> <span class="n">classificar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">arquivo</span><span class="w"> </span><span class="kn">import</span> <span class="n">carregar_fila</span><span class="p">,</span> <span class="n">salvar_fila</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">perguntar_sim_ou_nao</span><span class="p">(</span><span class="n">pergunta</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Repete a pergunta até a resposta ser s ou n. Devolve True para s."""</span>
+    <span class="n">resposta</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="n">pergunta</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">while</span> <span class="n">resposta</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"s"</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">]:</span>
+        <span class="n">resposta</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Responda só s ou n: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">resposta</span> <span class="o">==</span> <span class="s2">"s"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">novo_chamado</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Pergunta os dados e devolve um dicionário com o chamado novo."""</span>
+    <span class="n">descricao</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Descreva o problema: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="n">sala</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Sala: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="n">sala_inteira</span> <span class="o">=</span> <span class="n">perguntar_sim_ou_nao</span><span class="p">(</span><span class="s2">"Afeta a sala inteira? (s/n) "</span><span class="p">)</span>
+    <span class="n">impede</span> <span class="o">=</span> <span class="n">perguntar_sim_ou_nao</span><span class="p">(</span><span class="s2">"Impede alguém de trabalhar? (s/n) "</span><span class="p">)</span>
+    <span class="n">prioridade</span> <span class="o">=</span> <span class="n">classificar</span><span class="p">(</span><span class="n">sala_inteira</span><span class="p">,</span> <span class="n">impede</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"descricao"</span><span class="p">:</span> <span class="n">descricao</span><span class="p">,</span>
+        <span class="s2">"sala"</span><span class="p">:</span> <span class="n">sala</span><span class="p">,</span>
+        <span class="s2">"prioridade"</span><span class="p">:</span> <span class="n">prioridade</span><span class="p">,</span>
+        <span class="s2">"prazo"</span><span class="p">:</span> <span class="n">calcular_prazo</span><span class="p">(</span><span class="n">prioridade</span><span class="p">),</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mostrar_fila</span><span class="p">(</span><span class="n">fila</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Mostra os chamados numerados a partir de 1."""</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"A fila está vazia."</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">posicao</span><span class="p">,</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">posicao</span><span class="si">}</span><span class="s2">. [</span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="s1">'prioridade'</span><span class="p">]</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="s1">'descricao'</span><span class="p">]</span><span class="si">}</span><span class="s2"> "</span>
+              <span class="sa">f</span><span class="s2">"- sala </span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="s1">'sala'</span><span class="p">]</span><span class="si">}</span><span class="s2"> (prazo: </span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="s1">'prazo'</span><span class="p">]</span><span class="si">}</span><span class="s2"> h)"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">fila</span> <span class="o">=</span> <span class="n">carregar_fila</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span><span class="si">}</span><span class="s2"> chamado(s) carregado(s)."</span><span class="p">)</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">1 - Novo chamado | 2 - Ver a fila | 3 - Atender | 0 - Sair"</span><span class="p">)</span>
+        <span class="n">opcao</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Opção: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s2">"1"</span><span class="p">:</span>
+            <span class="n">fila</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">novo_chamado</span><span class="p">())</span>
+            <span class="n">salvar_fila</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Chamado salvo. Posição na fila: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s2">"2"</span><span class="p">:</span>
+            <span class="n">mostrar_fila</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s2">"3"</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">"Não há chamados para atender."</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">chamado</span> <span class="o">=</span> <span class="n">fila</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+                <span class="n">salvar_fila</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Atendendo: </span><span class="si">{</span><span class="n">chamado</span><span class="p">[</span><span class="s1">'descricao'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">opcao</span> <span class="o">==</span> <span class="s2">"0"</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Até logo!"</span><span class="p">)</span>
+            <span class="k">break</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Opção inválida."</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+<p>Compare com o capítulo <a href="lp10.html">LP10</a>: o <code>salvar_fila(fila)</code> agora é uma linha só, nos dois lugares. Se amanhã o arquivo ganhar uma coluna, você muda só o <code>arquivo.py</code>. E a função <code>perguntar_sim_ou_nao</code> acabou com as duas validações repetidas de s ou n.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">if __name__ == "__main__":</span></div>
+<p>Quando você roda <code>python chamados.py</code>, o Python dá a esse arquivo o nome especial <code>"__main__"</code>, e o <code>main()</code> é chamado. Quando outro arquivo faz <code>import chamados</code>, o nome é <code>"chamados"</code>, e o menu não abre sozinho. Essa linha permite que o mesmo arquivo seja programa e módulo ao mesmo tempo.</p>
+</div>
+<p>Rode o <code>chamados.py</code> e faça o mesmo roteiro de testes do capítulo <a href="lp10.html">LP10</a>. O comportamento tem que ser <strong>igual</strong>: você mudou a organização, não o que o programa faz. Mudar a estrutura do código sem mudar o comportamento se chama <strong>refatorar</strong>.</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Testes automáticos com assert</h3><p> Até agora, você testava digitando no menu. Com as regras numa função, dá para testar sem digitar nada. O <code>assert</code> confere uma condição: se ela for verdadeira, nada acontece; se for falsa, o programa para com <code>AssertionError</code>. Crie <code>testar_regras.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="sd">"""Testes das regras de triagem. Rode: python testar_regras.py"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">regras</span><span class="w"> </span><span class="kn">import</span> <span class="n">calcular_prazo</span><span class="p">,</span> <span class="n">classificar</span><span class="p">,</span> <span class="n">prioridade_valida</span>
+
+<span class="k">assert</span> <span class="n">classificar</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"alta"</span>
+<span class="k">assert</span> <span class="n">classificar</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"alta"</span>
+<span class="k">assert</span> <span class="n">classificar</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"média"</span>
+<span class="k">assert</span> <span class="n">classificar</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"baixa"</span>
+
+<span class="k">assert</span> <span class="n">calcular_prazo</span><span class="p">(</span><span class="s2">"alta"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span>
+<span class="k">assert</span> <span class="n">calcular_prazo</span><span class="p">(</span><span class="s2">"média"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">24</span>
+<span class="k">assert</span> <span class="n">calcular_prazo</span><span class="p">(</span><span class="s2">"baixa"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">120</span>
+
+<span class="k">assert</span> <span class="n">prioridade_valida</span><span class="p">(</span><span class="s2">"alta"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="ow">not</span> <span class="n">prioridade_valida</span><span class="p">(</span><span class="s2">"urgente"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Todos os testes passaram."</span><span class="p">)</span>
+</pre></div>
+<p>Rode: deve aparecer <code>Todos os testes passaram.</code> Agora <strong>quebre de propósito</strong>: no <code>regras.py</code>, troque <code>return "média"</code> por <code>return "media"</code>, sem acento, e rode os testes de novo:</p>
+<div class="code plain"><pre tabindex="0">Traceback (most recent call last):
+  File "testar_regras.py", line 6, in &lt;module&gt;
+    assert classificar(False, True) == "média"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+</pre></div>
+<p>O teste achou o erro em menos de um segundo e mostrou a linha exata. Desfaça a mudança e rode de novo. A partir de hoje, antes de todo commit, rode os testes. Faça commit com a mensagem “Divide o programa em funções e módulos” e push.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o teste também é documentação</span></div>
+<p>Quem lê <code>assert classificar(False, True) == "média"</code> entende a regra sem abrir o <code>regras.py</code>: problema que não afeta a sala inteira, mas impede alguém de trabalhar, é de prioridade média. Um bom arquivo de testes conta, com exemplos, o que o sistema deve fazer.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O programa roda e não acontece nada</td>
+<td>A função foi criada, mas nunca chamada, ou foi chamada sem parênteses: <code>main</code> em vez de <code>main()</code></td>
+<td>Chame com parênteses</td>
+</tr>
+<tr>
+<td><code>TypeError: unsupported operand type(s) for *: 'NoneType' and 'int'</code></td>
+<td>A função usou <code>print</code> em vez de <code>return</code> e devolveu <code>None</code></td>
+<td>Troque o <code>print</code> por <code>return</code></td>
+</tr>
+<tr>
+<td><code>NameError: name 'resultado' is not defined</code></td>
+<td>A variável é local e você tentou usar fora da função</td>
+<td>Devolva o valor com <code>return</code> e guarde numa variável</td>
+</tr>
+<tr>
+<td><code>TypeError: calcular_prazo() missing 1 required positional argument: 'prioridade'</code></td>
+<td>A chamada não passou o argumento</td>
+<td>Passe um valor para cada parâmetro</td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError: No module named 'regras'</code></td>
+<td>O terminal está em outra pasta ou o arquivo tem outro nome</td>
+<td>Rode na pasta do projeto e confira o nome do arquivo</td>
+</tr>
+<tr>
+<td><code>AssertionError</code></td>
+<td>Um teste falhou: o resultado não é o esperado</td>
+<td>Leia a linha do <code>assert</code> e rode a função no modo interativo</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Cole o seu <code>regras.py</code> numa IA e peça: “revise este código segundo a PEP 8 e escreva testes com assert para os casos-limite”. Depois <strong>revise o revisor</strong>: as docstrings que ela sugeriu dizem a verdade sobre o que a função faz? Os testes que ela escreveu passam? Algum teste está errado e passa mesmo assim, como <code>assert calcular_prazo("alta") == calcular_prazo("alta")</code>? Um teste que nunca falha não testa nada.</p>
+<h2 id="no-celular">No celular</h2>
+<p>No Flux Code, abra o exemplo <strong>Média com funções</strong>. Repare que o fluxograma principal ficou curto, e cada função tem o seu próprio fluxograma. Rode com <strong>Passo</strong> e veja o momento em que a execução entra na função e volta. Depois, na aba Código, compare o Portugol com o Python: onde fica o <code>def</code> e o <code>return</code>?</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Função</td>
+<td>Function</td>
+</tr>
+<tr>
+<td>Parâmetro e argumento</td>
+<td>Parameter and argument</td>
+</tr>
+<tr>
+<td>Valor de retorno</td>
+<td>Return value</td>
+</tr>
+<tr>
+<td>Escopo, variável local</td>
+<td>Scope, local variable</td>
+</tr>
+<tr>
+<td>Módulo</td>
+<td>Module</td>
+</tr>
+<tr>
+<td>Guia de estilo</td>
+<td>Style guide</td>
+</tr>
+<tr>
+<td>Refatorar</td>
+<td>Refactor</td>
+</tr>
+<tr>
+<td>Afirmação (teste)</td>
+<td>Assertion</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Crie no <code>regras.py</code> a função <code>contar_por_prioridade(fila)</code>, que recebe a lista de chamados e devolve um dicionário como <code>{"alta": 1, "média": 0, "baixa": 2}</code>. Escreva pelo menos três <code>assert</code> para ela, um deles com a fila vazia. Depois use a função numa opção nova do menu.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem, com o venv da <code>triagem</code> ativo. Dentro de <code>triagem</code>, crie a pasta <code>lista_lp11</code> e trabalhe nela (<code>cd lista_lp11</code>): um arquivo para cada exercício, com docstring no topo, e os módulos e arquivos de teste com os nomes que cada exercício pede, todos na mesma pasta, para o <code>import</code> encontrar. Toda função nova tem nome com verbo ou substantivo claro, docstring e <code>return</code> quando calcula algo, como pede o Checklist. Os testes são com <code>assert</code>, como no Passo 8: rode o arquivo de teste e confira se aparece <code>Todos os testes passaram.</code>. Quando o exercício pede previsão, escreva no caderno <strong>antes</strong> de rodar. Dois recursos pequenos para esta lista: o <code>for</code> também percorre um texto, um caractere por volta (<code>for caractere in "Lab 2":</code>), e o <code>in</code> também procura um pedaço de texto (<code>"b" in "Lab 2"</code> dá <code>True</code>). No fim da aula, rode todos os testes, faça commit e push e a rotina de saída do capítulo <a href="lp3.html">LP3</a>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li>
+<p><strong>Previsão com funções.</strong> Copie para o <code>ex01.py</code> e escreva no caderno o que cada <code>print</code> mostra, antes de rodar:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">etiqueta</span><span class="p">(</span><span class="n">patrimonio</span><span class="p">,</span> <span class="n">sala</span><span class="o">=</span><span class="s2">"Lab 1"</span><span class="p">):</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">patrimonio</span><span class="si">}</span><span class="s2"> | sala </span><span class="si">{</span><span class="n">sala</span><span class="si">}</span><span class="s2">"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mostrar</span><span class="p">(</span><span class="n">texto</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"&gt;&gt;"</span><span class="p">,</span> <span class="n">texto</span><span class="p">)</span>
+
+
+<span class="n">contador</span> <span class="o">=</span> <span class="mi">5</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">zerar</span><span class="p">():</span>
+    <span class="n">contador</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">return</span> <span class="n">contador</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">etiqueta</span><span class="p">(</span><span class="s2">"PC-04"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">etiqueta</span><span class="p">(</span><span class="s2">"PC-09"</span><span class="p">,</span> <span class="s2">"204"</span><span class="p">))</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">mostrar</span><span class="p">(</span><span class="s2">"conferido"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">zerar</span><span class="p">(),</span> <span class="n">contador</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">etiqueta</span><span class="p">())</span>
+</pre></div>
+<p><em>Confira:</em> <code>PC-04 | sala Lab 1</code>, <code>PC-09 | sala 204</code>, <code>&gt;&gt; conferido</code>, <code>None</code>, <code>0 5</code> e, por fim, <code>TypeError: etiqueta() missing 1 required positional argument: 'patrimonio'</code>. Para cada linha que você errou, escreva no caderno qual passo do capítulo explica: o valor padrão (Passo 3), o <code>print</code> que não devolve nada (Passo 2) ou a variável local (Passo 4).</p>
+</li>
+<li>
+<p><strong>A ocupação do laboratório.</strong> No <code>ex02.py</code>, escreva a função <code>ocupacao(ocupados, total)</code>, com docstring, que devolve a porcentagem de computadores ocupados com uma casa decimal (<code>round(…, 1)</code>). Logo abaixo, os testes: <code>assert ocupacao(16, 32) == 50.0</code>, <code>assert ocupacao(1, 3) == 33.3</code>, <code>assert ocupacao(0, 32) == 0.0</code> e <code>assert ocupacao(32, 32) == 100.0</code>, seguidos de <code>print("Todos os testes passaram.")</code> e de <code>Lab 2 agora: …%</code> com 27 ocupados de 32. <em>Confira:</em> <code>Todos os testes passaram.</code> e <code>Lab 2 agora: 84.4%</code>. Agora chame <code>ocupacao(5, 0)</code> e leia a última linha: <code>ZeroDivisionError: division by zero</code>. Escreva no caderno um laboratório em que o <code>total</code> seria 0, e o que a função deveria devolver nesse caso.</p>
+</li>
+<li>
+<p><strong>O mesmo trecho três vezes.</strong> Copie este programa para o <code>ex03.py</code> e rode, guardando a saída para comparar:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"RELATÓRIO DO LABORATÓRIO"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Computadores: 32"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"CHAMADOS ABERTOS"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total: 7"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"RESERVAS DA SEMANA"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total: 4"</span><span class="p">)</span>
+</pre></div>
+<p>Refatore: crie <code>titulo(texto, largura=30)</code>, que <strong>devolve</strong> um texto de três linhas (a linha de <code>=</code>, o texto em maiúsculas com <code>.upper()</code> e a linha de <code>=</code> de novo, separados por <code>"\n"</code>), e troque cada bloco por <code>print(titulo("Relatório do laboratório"))</code> e assim por diante. <em>Confira:</em> a saída tem de ser idêntica à de antes, linha por linha, com as mesmas 6 linhas de <code>=</code>. Depois mude a largura para 40 num lugar só e veja os três títulos mudarem juntos. Como no Passo 7: mudou a organização, não o comportamento.</p>
+</li>
+<li>
+<p><strong>A docstring trabalhando.</strong> Na pasta <code>triagem</code> (não na <code>lista_lp11</code>), abra o modo interativo e digite, uma por vez: <code>import regras</code>, <code>help(regras.calcular_prazo)</code> (saia da ajuda com <code>q</code>), <code>regras.PRAZOS</code>, <code>regras.classificar(False, True)</code>, <code>regras.prioridade_valida("Alta")</code> e <code>import chamados</code>. Por último, <code>chamados.mostrar_fila([])</code>. <em>Confira:</em> a ajuda começa com <code>Help on function calcular_prazo in module regras:</code> e mostra a docstring que você escreveu; depois, <code>{'alta': 2, 'média': 24, 'baixa': 120}</code>, <code>'média'</code> e <code>False</code>; o <code>import chamados</code> <strong>não</strong> abre o menu; e o <code>mostrar_fila([])</code> mostra <code>A fila está vazia.</code>. Responda no caderno: por que <code>prioridade_valida("Alta")</code> deu <code>False</code>, e quem deveria limpar o texto, a função ou quem chama? E por que o menu não abriu? Este exercício fica só no caderno, porque os módulos estão na pasta do projeto.</p>
+</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li>
+<p><strong>O relatório de ping em funções.</strong> Refaça o exercício 10 da Lista do <a href="lp8.html">LP8</a> no <code>ex05.py</code>, agora com três funções e um <code>main()</code>: <code>porcentagem_perda(enviados, perdidos)</code> devolve a perda em %, com uma casa decimal, e <code>0.0</code> se nada foi enviado; <code>media_dos_que_voltaram(tempos)</code> recebe a lista dos tempos e devolve a média com uma casa, ou <code>0.0</code> se a lista está vazia; <code>rede_instavel(perda)</code> devolve <code>True</code> se a perda passa de 20. O <code>main()</code> só conversa com o usuário e chama as funções; termine com <code>if __name__ == "__main__":</code>. Crie o <code>testar_ex05.py</code> com pelo menos 7 <code>assert</code>, entre eles <code>porcentagem_perda(5, 2) == 40.0</code>, <code>porcentagem_perda(0, 0) == 0.0</code>, <code>media_dos_que_voltaram([12, 15, 13]) == 13.3</code> e <code>not rede_instavel(20.0)</code>. <em>Confira:</em> os testes passam, e o programa repete as saídas do <a href="lp8.html">LP8</a>: com 12, 15, <code>x</code>, 13, <code>x</code> e <code>fim</code>, <code>Enviados: 5 | Perdidos: 2 | Perda: 40.0%</code>, <code>Média dos que voltaram: 13.3 ms</code> e o aviso; com <code>x</code>, <code>x</code> e <code>fim</code>, <code>Perda: 100.0%</code>, <code>Nenhum ping voltou.</code> e o aviso; <code>fim</code> logo de cara, <code>Nenhum ping registrado.</code>. Repare: o teste importa o <code>ex05</code> sem o menu abrir.</p>
+</li>
+<li>
+<p><strong>Um módulo de consultas.</strong> Crie o módulo <code>computadores.py</code>, com docstring no topo e duas funções: <code>contar_estado(computadores, estado)</code>, que devolve quantos computadores da lista estão naquele estado, e <code>salas_com_problema(computadores)</code>, que devolve a lista das salas com algum computador fora do estado <code>"ok"</code>, sem repetir, na ordem em que aparecem. Cada computador é um dicionário como <code>{"patrimonio": "PC-02", "sala": "Lab 1", "estado": "sem rede"}</code>. No <code>testar_computadores.py</code>, monte uma constante <code>LAB</code> com estes seis computadores: PC-01 (Lab 1, ok), PC-02 (Lab 1, sem rede), PC-03 (Lab 2, ok), PC-04 (Lab 2, defeito), PC-05 (Lab 1, defeito) e PC-06 (204, ok). <em>Confira:</em> <code>contar_estado(LAB, "ok")</code> dá 3, <code>"defeito"</code> dá 2, <code>"lento"</code> dá 0; <code>salas_com_problema(LAB)</code> dá <code>['Lab 1', 'Lab 2']</code>, sem o Lab 1 repetido e sem a 204. Escreva também um teste com a lista vazia para cada função: o que elas devem devolver?</p>
+</li>
+<li>
+<p><strong>As chaves das salas em funções.</strong> Traga para a <code>lista_lp11</code> o seu <code>ex12.py</code> da Lista do <a href="lp10.html">LP10</a> e divida em dois arquivos, como o Passo 6 fez com o <code>chamados.py</code>. O módulo <code>chaves.py</code> tem <code>carregar_chaves(caminho="chaves.json")</code>, <code>salvar_chaves(chaves, caminho="chaves.json")</code>, <code>retirar(chaves, sala, turma)</code> e <code>devolver(chaves, sala)</code>; as duas últimas mudam o dicionário que recebem e <strong>devolvem a mensagem</strong>, sem <code>print</code>. O <code>ex07.py</code> fica só com o menu e o <code>main()</code>. Copie este teste pronto para o <code>testar_chaves.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="sd">"""Testes do módulo chaves. Rode: python testar_chaves.py"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">chaves</span><span class="w"> </span><span class="kn">import</span> <span class="n">carregar_chaves</span><span class="p">,</span> <span class="n">devolver</span><span class="p">,</span> <span class="n">retirar</span><span class="p">,</span> <span class="n">salvar_chaves</span>
+
+<span class="n">chaves</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"204"</span><span class="p">:</span> <span class="s2">"portaria"</span><span class="p">,</span> <span class="s2">"105"</span><span class="p">:</span> <span class="s2">"portaria"</span><span class="p">}</span>
+<span class="k">assert</span> <span class="n">retirar</span><span class="p">(</span><span class="n">chaves</span><span class="p">,</span> <span class="s2">"204"</span><span class="p">,</span> <span class="s2">"2º A"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"Chave da 204 entregue ao 2º A."</span>
+<span class="k">assert</span> <span class="n">chaves</span><span class="p">[</span><span class="s2">"204"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"2º A"</span>
+<span class="k">assert</span> <span class="n">retirar</span><span class="p">(</span><span class="n">chaves</span><span class="p">,</span> <span class="s2">"204"</span><span class="p">,</span> <span class="s2">"1º B"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"A chave da 204 já está com o 2º A."</span>
+<span class="k">assert</span> <span class="n">retirar</span><span class="p">(</span><span class="n">chaves</span><span class="p">,</span> <span class="s2">"301"</span><span class="p">,</span> <span class="s2">"1º B"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"Sala não cadastrada."</span>
+<span class="k">assert</span> <span class="n">devolver</span><span class="p">(</span><span class="n">chaves</span><span class="p">,</span> <span class="s2">"105"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"A chave da 105 já está na portaria."</span>
+<span class="k">assert</span> <span class="n">devolver</span><span class="p">(</span><span class="n">chaves</span><span class="p">,</span> <span class="s2">"204"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"Chave da 204 devolvida."</span>
+<span class="k">assert</span> <span class="n">chaves</span><span class="p">[</span><span class="s2">"204"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"portaria"</span>
+<span class="n">salvar_chaves</span><span class="p">(</span><span class="n">chaves</span><span class="p">,</span> <span class="s2">"teste_chaves.json"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">carregar_chaves</span><span class="p">(</span><span class="s2">"teste_chaves.json"</span><span class="p">)</span> <span class="o">==</span> <span class="n">chaves</span>
+<span class="k">assert</span> <span class="n">carregar_chaves</span><span class="p">(</span><span class="s2">"nao_existe.json"</span><span class="p">)[</span><span class="s2">"Lab 2"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"portaria"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Todos os testes passaram."</span><span class="p">)</span>
+</pre></div>
+<p><em>Confira:</em> <code>Todos os testes passaram.</code>, e o menu do <code>ex07.py</code> faz o mesmo que o do <a href="lp10.html">LP10</a>, com os mesmos casos do exercício 12 de lá. Repare na última linha do teste: o valor padrão do <code>caminho</code> deixa o teste usar outro arquivo, sem estragar o <code>chaves.json</code> de verdade. Agora o trecho que grava o arquivo existe uma vez só.</p>
+</li>
+<li>
+<p><strong>Três defeitos com funções.</strong> Copie para o <code>ex08.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">fila</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Rede caiu"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"alta"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Mouse falhando"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"baixa"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Sem internet no Lab 2"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"alta"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Projetor não liga"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"média"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Switch desligado"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"alta"</span><span class="p">},</span>
+<span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Altas: </span><span class="si">{</span><span class="n">contar_altas</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span><span class="si">}</span><span class="s2"> de </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">fila</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">contar_altas</span><span class="p">(</span><span class="n">fila</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve quantos chamados da fila são de prioridade alta."""</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="n">fila</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">chamado</span><span class="p">[</span><span class="s2">"prioridade"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"alta"</span><span class="p">:</span>
+            <span class="n">total</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="n">total</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">porcentagem</span><span class="p">(</span><span class="n">parte</span><span class="p">,</span> <span class="n">total</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve quanto a parte é do total, em %, com uma casa decimal."""</span>
+    <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">parte</span> <span class="o">/</span> <span class="n">total</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Porcentagem de altas: </span><span class="si">{</span><span class="n">porcentagem</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">fila</span><span class="p">),</span><span class="w"> </span><span class="n">contar_altas</span><span class="p">(</span><span class="n">fila</span><span class="p">))</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>
+</pre></div>
+<p>Rode e conserte um defeito de cada vez, rodando de novo depois de cada conserto. O primeiro dá <code>NameError: name 'contar_altas' is not defined</code>: a função ainda não existia quando a linha rodou. Leve o <code>print</code> das altas para o fim do arquivo. Aparecem <code>Porcentagem de altas: 500.0%</code> e <code>Altas: 1 de 5</code>, sem erro nenhum: são dois defeitos que só o teste de mesa (ou o F11 do Passo 1) mostra. <em>Confira:</em> consertado, <code>Altas: 3 de 5</code> e <code>Porcentagem de altas: 60.0%</code>. Escreva no caderno o que estava errado em cada um dos três e por que dois deles não deram mensagem de erro.</p>
+</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li><strong>A senha forte.</strong> O laboratório pede senhas com pelo menos 12 caracteres, uma letra maiúscula, uma minúscula, um número e um símbolo (qualquer outro caractere). No módulo <code>senha.py</code>, crie as constantes <code>MAIUSCULAS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"</code>, <code>MINUSCULAS</code> e <code>NUMEROS</code>, e a função <code>problemas_da_senha(senha)</code>, que percorre a senha caractere por caractere e devolve a <strong>lista</strong> do que falta, na ordem <code>"menos de 12 caracteres"</code>, <code>"sem letra maiúscula"</code>, <code>"sem letra minúscula"</code>, <code>"sem número"</code> e <code>"sem símbolo"</code>; a lista vazia quer dizer senha forte. No <code>testar_senha.py</code>, teste quatro senhas inventadas. <em>Confira:</em> <code>problemas_da_senha("Senha@Exemplo")</code> dá <code>['sem número']</code>; <code>"laboratorio2"</code> dá <code>['sem letra maiúscula', 'sem símbolo']</code>; a senha vazia dá os cinco problemas; <code>"Lab2-Rede#Ok7"</code> dá <code>[]</code>. Atenção: <code>Senha@Exemplo</code> é só o exemplo do livro e <strong>não serve</strong> como senha de verdade (o teste mostra por quê). Nunca teste com a sua senha real e nunca escreva uma senha de verdade num arquivo do repositório. Por fim, teste <code>"Laboratório2"</code>: a sua função diz que ela tem símbolo. Por quê? Isso é um defeito ou uma regra que precisa ficar escrita na docstring?</li>
+<li><strong>A regra mudou.</strong> O coordenador decidiu: a prioridade média agora tem prazo de 12 horas, e entra uma prioridade nova, <code>"crítica"</code>, com prazo de 1 hora. Crie a pasta <code>lista_lp11/ex10</code>, copie para ela o <code>regras.py</code> e o <code>testar_regras.py</code> do projeto e trabalhe só nas cópias. Primeiro, troque o 24 da média por 12 no <code>PRAZOS</code> e rode os testes. <em>Confira:</em> <code>AssertionError</code>, apontando a linha <code>assert calcular_prazo("média") == 24</code>. Quem está errado agora, o código ou o teste? Atualize o teste. Depois, acrescente <code>"crítica": 1</code> ao <code>PRAZOS</code>, sem mudar nenhuma função, e escreva dois <code>assert</code> novos: <code>prioridade_valida("crítica")</code> e <code>calcular_prazo("crítica") == 1</code>. <em>Confira:</em> <code>Todos os testes passaram.</code>. Escreva no caderno por que as duas funções já aceitaram a prioridade nova, e que função ainda nunca devolve <code>"crítica"</code>.</li>
+<li><strong>Programa e módulo ao mesmo tempo.</strong> O módulo <code>fileiras.py</code> tem a função <code>fileira(numero, por_fileira=10)</code>, que devolve em que fileira está um computador, contando a primeira como 1, com a conta <code>(numero - 1) // por_fileira + 1</code>, e um <code>main()</code> que pergunta <code>Número do computador: </code> e mostra <code>Computador N: fileira F</code>, protegido pelo <code>if __name__ == "__main__":</code>. O <code>mapa.py</code> importa a <code>fileira</code>, testa com <code>assert</code> (<code>fileira(1) == 1</code>, <code>fileira(10) == 1</code>, <code>fileira(11) == 2</code>, <code>fileira(30) == 3</code> e <code>fileira(9, 8) == 2</code>) e mostra os 30 computadores do laboratório numa linha por fileira, com 8 por fileira, usando as constantes <code>POR_FILEIRA</code> e <code>TOTAL</code>. <em>Confira:</em> rodando <code>python fileiras.py</code> com 11, aparece <code>Computador 11: fileira 2</code>; rodando <code>python mapa.py</code>, <strong>nenhuma</strong> pergunta, e quatro linhas, de <code>Fileira 1: 1 2 3 4 5 6 7 8</code> até <code>Fileira 4: 25 26 27 28 29 30</code>. Agora apague o <code>if __name__ == "__main__":</code> (deixe só <code>main()</code>) e rode o <code>mapa.py</code>: o que aparece antes do mapa? Ponha a linha de volta.</li>
+<li><strong>Troca de cadeiras: o teste antes do código.</strong> Em dupla, com esta especificação: o módulo <code>turma.py</code> tem <code>computadores_necessarios(alunos, por_computador=1)</code>, que devolve quantos computadores a turma usa, com até <code>por_computador</code> alunos em cada (sobrou aluno, precisa de mais um computador), e <code>cabe_no_lab(alunos, lugares=32, por_computador=1)</code>, que devolve <code>True</code> se esses computadores cabem nos lugares do laboratório. Um escreve o <code>turma.py</code>; o outro, <strong>sem ver o código</strong>, escreve o <code>testar_turma.py</code> com pelo menos 8 <code>assert</code>, só a partir da especificação. Troquem de cadeira e rodem os testes no código do colega. <em>Confira:</em> 30 alunos precisam de 30 computadores; 31 alunos de 2 em 2, de 16; 32 de 2 em 2, de 16; 0 alunos, de 0; 1 aluno de 3 em 3, de 1; <code>cabe_no_lab(32)</code> é <code>True</code> e <code>cabe_no_lab(33)</code> é <code>False</code>; 40 alunos de 2 em 2 cabem em 32 lugares, mas não em 18. Se um teste falhar, a dupla decide junto quem está errado, o código ou o teste, e quem escreveu conserta.</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Argumentos nomeados.</strong> Na chamada, você pode dizer o nome do parâmetro: <code>cabe_no_lab(40, por_computador=2)</code> usa o valor padrão dos <code>lugares</code> e muda só o terceiro parâmetro, e <code>cabe_no_lab(por_computador=2, alunos=40, lugares=18)</code> funciona em qualquer ordem. Use argumentos nomeados no exercício 12 e no <code>aviso</code> do Passo 3. Quando eles deixam a chamada mais fácil de ler? Leitura: documentação oficial do Python em português, <em>Tutorial</em>, seção 4.9.2, <em>Argumentos nomeados</em> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/tutorial/controlflow.html).</li>
+<li><strong>Anotações de tipo.</strong> Dá para escrever na função o tipo que ela espera e o que devolve: <code>def ocupacao(ocupados: int, total: int) -&gt; float:</code>. O Python não confere nada ao rodar, mas o VS Code passa a avisar quando você chama a função com o tipo errado. Anote as funções do <code>regras.py</code> e mostre <code>ocupacao.__annotations__</code>. Leitura: documentação oficial do Python em português, <em>Tutorial</em>, seção 4.9.8, <em>Anotações de função</em> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/tutorial/controlflow.html).</li>
+<li><strong>O exemplo da docstring vira teste.</strong> O módulo <code>doctest</code> procura, nas docstrings, linhas que começam com <code>&gt;&gt;&gt;</code>, roda cada uma e compara com a linha de baixo. Ponha dois exemplos na docstring da <code>ocupacao</code> do exercício 2, como <code>&gt;&gt;&gt; ocupacao(16, 32)</code> e, embaixo, <code>50.0</code>, e rode <code>python -m doctest -v ex02.py</code>. Erre um dos resultados de propósito e veja o que aparece. Leitura: documentação oficial do Python em português, <em>doctest — Teste exemplos interativos de Python</em>, seções <em>Uso simples: verificando exemplos em Docstrings</em> e <em>Uso na linha de comando</em> (<a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/library/doctest.html).</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O projeto tem <code>regras.py</code>, <code>arquivo.py</code> e <code>chamados.py</code>, cada um com docstring no topo</li>
+<li>Toda função tem nome com verbo, docstring e usa <code>return</code> quando calcula algo</li>
+<li>O <code>chamados.py</code> tem <code>main()</code> e <code>if __name__ == "__main__":</code></li>
+<li>O programa faz o mesmo que no capítulo <a href="lp10.html">LP10</a></li>
+<li>O <code>testar_regras.py</code> passa, e você viu ele falhar quando quebrou uma regra</li>
+<li>O código segue a PEP 8: recuo, linhas em branco, nomes</li>
+<li>O commit está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre parâmetro e argumento? Dê um exemplo com o <code>calcular_prazo</code>.</li>
+<li>O que uma função devolve quando não tem <code>return</code>?</li>
+<li>Por que uma variável criada dentro de uma função não aparece fora dela? Por que isso é bom?</li>
+<li>Para que serve o <code>if __name__ == "__main__":</code>?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva a função <code>media(notas)</code>, que recebe uma lista de números e devolve a média, ou 0 se a lista estiver vazia. Escreva três <code>assert</code> para ela.</li>
+<li>Pegue um programa seu de um capítulo anterior, como o <code>pesquisa.py</code> do capítulo <a href="lp8.html">LP8</a>, e refatore em funções com docstring. Ele precisa continuar fazendo exatamente o mesmo.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Leia a seção <em>Naming Conventions</em> da PEP 8, em <a href="https://peps.python.org/pep-0008" rel="noopener">peps.python.org/pep-0008</a>, e encontre duas regras que não estão neste capítulo. Aplique no seu projeto.</li>
+<li>Instale a extensão Ruff no VS Code e abra o seu projeto. Quantos avisos apareceram? Corrija todos e escreva no README o que você aprendeu com eles.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Funções no papel.</strong> Sem rodar, escreva o que este programa mostra. Depois rode e confira:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">dobro</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">*</span> <span class="mi">2</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mostrar_dobro</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+
+
+<span class="n">a</span> <span class="o">=</span> <span class="n">dobro</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">mostrar_dobro</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dobro</span><span class="p">(</span><span class="n">dobro</span><span class="p">(</span><span class="mi">5</span><span class="p">)))</span>
+</pre></div>
+<p>Em seguida, explique em duas linhas por que <code>b</code> não vale 8.</p>
+<p><strong>Tarefa 2 — Calculadora de download (no celular ou no computador).</strong> Crie o módulo <code>rede.py</code> com duas funções, cada uma com docstring. <code>tempo_download(tamanho_mb, velocidade_mbps)</code> devolve, em segundos, quanto tempo leva para baixar um arquivo; lembre que 1 byte tem 8 bits. <code>formatar_tempo(segundos)</code> devolve um texto como <code>"3 min 20 s"</code>, ou só <code>"8 s"</code> quando não chega a um minuto. Crie também <code>testar_rede.py</code> com pelo menos quatro <code>assert</code>. Quanto tempo leva para baixar uma atualização de 1.500 MB numa internet de 50 Mbps? Envie os dois arquivos e a resposta no canal da turma.</p>
+<p><strong>Na correção, esteja pronto para:</strong> escrever na hora um <code>assert</code> novo que o professor pedir e mostrar o teste falhando quando você muda uma linha do <code>rede.py</code>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Previsão</td>
+<td>As três linhas estão certas, e a explicação fala do <code>return</code></td>
+</tr>
+<tr>
+<td>Funções</td>
+<td>As duas funções usam <code>return</code>, têm docstring e nomes na PEP 8</td>
+</tr>
+<tr>
+<td>Bits e bytes</td>
+<td>O cálculo multiplica por 8 e o resultado de 1.500 MB a 50 Mbps está certo</td>
+</tr>
+<tr>
+<td>Testes</td>
+<td>Pelo menos quatro <code>assert</code>, incluindo o caso de menos de um minuto</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-lp11-1"><strong>Questão SAEP LP11.1 — Média.</strong> Um técnico escreveu uma função para somar as horas de dois atendimentos e usou o resultado para calcular o custo:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">somar_horas</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span>
+
+
+<span class="n">total</span> <span class="o">=</span> <span class="n">somar_horas</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="n">custo</span> <span class="o">=</span> <span class="n">total</span> <span class="o">*</span> <span class="mi">80</span>
+</pre></div>
+<p>Ao rodar, aparece <code>5</code> na tela e, em seguida, um erro. O que aconteceu?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> A função não pode receber dois parâmetros; é preciso juntar as horas numa lista.</li>
+<li><strong>B)</strong> O erro acontece porque <code>total</code> é uma variável local da função <code>somar_horas</code>.</li>
+<li><strong>C)</strong> A função mostra a soma, mas não a devolve; <code>total</code> recebe <code>None</code>, e a conta <code>None * 80</code> dá <code>TypeError</code>.</li>
+<li><strong>D)</strong> O nome <code>somar_horas</code> está fora da PEP 8, e por isso o Python não executa a conta.</li>
+</ul>
+<p class="questao" id="questao-saep-lp11-2"><strong>Questão SAEP LP11.2 — Muito difícil.</strong> A estação de monitoramento usa um ESP32, cujo conversor analógico-digital tem 12 bits: as leituras vão de 0 a 4095, para tensões de 0 a 3,3 V. Um técnico escreveu a função e o teste abaixo, e o teste falhou:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">tensao</span><span class="p">(</span><span class="n">leitura</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">leitura</span> <span class="o">*</span> <span class="mf">3.3</span> <span class="o">/</span> <span class="mi">4095</span>
+
+
+<span class="k">assert</span> <span class="n">tensao</span><span class="p">(</span><span class="mi">2048</span><span class="p">)</span> <span class="o">==</span> <span class="mf">1.65</span>
+</pre></div>
+<p>Qual é a explicação mais adequada para a falha?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> <code>2048 * 3.3 / 4095</code> dá 1,6504..., e não exatamente 1,65; com números reais, o teste deve comparar com tolerância, por exemplo <code>round(tensao(2048), 2) == 1.65</code>.</li>
+<li><strong>B)</strong> O <code>assert</code> só funciona com números inteiros, e por isso não pode testar tensões.</li>
+<li><strong>C)</strong> A função deveria usar <code>print</code> em vez de <code>return</code> para o teste conseguir ler o valor.</li>
+<li><strong>D)</strong> O ESP32 lê de 0 a 1023, e por isso a leitura 2048 é impossível e o teste está errado.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Manzano e Oliveira, <em>Algoritmos</em> (Érica).</strong> Capítulos sobre sub-rotinas, procedimentos e funções, e passagem de parâmetros.</li>
+<li><strong>PEP 8 — Style Guide for Python Code</strong>, em <a href="https://peps.python.org/pep-0008" rel="noopener">peps.python.org/pep-0008</a>. O guia de estilo oficial, com exemplos do que fazer e do que evitar.</li>
+<li><strong>Documentação oficial do Python</strong>, <a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>, <em>Tutorial</em>, seções 4.8 (<em>Defining Functions</em>) e 6 (<em>Modules</em>).</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> a fila já tem dezenas de chamados. O coordenador liga e pergunta: “como está o chamado da sala 204?”. Você vai ler a lista inteira na tela? E se ele quiser ver primeiro os chamados que vencem antes? No capítulo <a href="lp12.html">LP12</a> você aprende a <strong>buscar</strong> e a <strong>ordenar</strong>, e troca os seus <code>assert</code> pelo <strong>pytest</strong>, a ferramenta de testes que os times de verdade usam.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Funções que devolvem</span></div>
+<p>Aqui o SAEP cobra a diferença entre mostrar e devolver um valor, e o uso de testes para achar o erro de uma função. É o caso do <code>print</code> no lugar do <code>return</code>, que deixa o total em <code>None</code> e quebra a conta do custo, ou da função que converte a leitura de 12 bits do ESP32 e falha no teste. Na Preparação para o SAEP, no fim do livro, há questões que juntam isso com a conversão analógico-digital da Parte II.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="lp10.html"><span>Anterior</span><b>LP10</b> Dicionários, arquivos CSV e JSON</a><a class="prox" href="lp12.html"><span>Próximo</span><b>LP12</b> Busca, ordenação e testes com pytest</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A primeira função</a></li><li class="n3"><a href="#passo-2">2. return não é print</a></li><li class="n3"><a href="#passo-3">3. Vários parâmetros e valor padrão</a></li><li class="n3"><a href="#passo-4">4. Cada função tem as suas variáveis</a></li><li class="n3"><a href="#passo-5">5. Docstrings e a PEP 8</a></li><li class="n3"><a href="#passo-6">6. Módulos: um arquivo para cada assunto</a></li><li class="n3"><a href="#passo-7">7. O programa principal</a></li><li class="n3"><a href="#passo-8">8. Testes automáticos com assert</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html" aria-current="page"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

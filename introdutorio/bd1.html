@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD1 Da planilha ao SGBD: relacional e NoSQL | Introdutório</title>
+<meta name="description" content="BD1, Da planilha ao SGBD: relacional e NoSQL. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">BD1</p>
+<h1>Da planilha ao SGBD: relacional e NoSQL</h1>
+<dl><div><dt>Tempo</dt><dd>8 aulas</dd></div><div><dt>Semanas</dt><dd>25 a 26</dd></div><div><dt>Habilidades</dt><dd>H82, H83</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Os cinco problemas da planilha</a></li><li class="n3"><a href="#passo-2">2. Dois técnicos, um arquivo</a></li><li class="n3"><a href="#passo-3">3. O banco pronto</a></li><li class="n3"><a href="#passo-4">4. Perguntar ao banco</a></li><li class="n3"><a href="#passo-5">5. A mesma pergunta, com um laço em Python</a></li><li class="n3"><a href="#passo-6">6. Dois técnicos, um banco</a></li><li class="n3"><a href="#passo-7">7. Linha ou documento? Relacional e NoSQL</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capBD01">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>Os chamados do CSV do seu programa de Lógica dentro de um <strong>banco de dados de verdade</strong>, respondendo a perguntas como “quais chamados são de prioridade alta?”. Você vai fazer a mesma pergunta de dois jeitos, com um laço em Python e com uma consulta ao banco, e comparar as respostas. E uma tabela com dez situações reais classificadas: cada uma vai para um <strong>arquivo</strong>, para um <strong>SGBD relacional</strong> ou para um <strong>SGBD NoSQL</strong>, com uma frase que diz por quê.</p></div><div class="arquivos"><p><a class="botao" href="codigo/bd1.zip" download>Baixar os arquivos do BD1</a></p><details><summary>Ver a lista (14 arquivos)</summary><ul><li><a href="codigo/bd1/.gitignore">.gitignore</a></li><li><a href="codigo/bd1/arquivo.py">arquivo.py</a></li><li><a href="codigo/bd1/chamados.csv">chamados.csv</a></li><li><a href="codigo/bd1/como_documento.py">como_documento.py</a></li><li><a href="codigo/bd1/conferir.py">conferir.py</a></li><li><a href="codigo/bd1/consultas.sql">consultas.sql</a></li><li><a href="codigo/bd1/criar_banco.py">criar_banco.py</a></li><li><a href="codigo/bd1/dois_tecnicos_banco.py">dois_tecnicos_banco.py</a></li><li><a href="codigo/bd1/filtro_python.py">filtro_python.py</a></li><li><a href="codigo/bd1/medir.py">medir.py</a></li><li><a href="codigo/bd1/perda_csv.py">perda_csv.py</a></li><li><a href="codigo/bd1/regras.py">regras.py</a></li><li><a href="codigo/bd1/ruff.toml">ruff.toml</a></li><li><a href="codigo/bd1/sql.py">sql.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Releia o fim do README da Triagem de chamados 1.0, do capítulo <a href="lp14.html">LP14</a>: “Dois técnicos não podem usar a mesma fila ao mesmo tempo” e “um número pode ser reaproveitado”. Essas limitações ficaram “para a versão 2.0, com banco de dados”. A versão 2.0 começa agora.</p>
+<p>Pense numa pergunta: <strong>como uma empresa organiza o histórico de chamados de centenas de pessoas sem perder informação?</strong> O caderno só o dono consulta. O e-mail guarda tudo, mas ninguém acha nada. E a planilha? Neste capítulo você vê, rodando, o que falta nela. Guarde a sua resposta: no fim, você vai respondê-la com nomes técnicos.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Crie a pasta <code>helpdesk-bd</code>, abra no VS Code e coloque nela os arquivos do capítulo, que estão na pasta do capítulo no repositório do livro: o <code>chamados.csv</code> (dados inventados, no mesmo formato do seu programa de Lógica), o <code>arquivo.py</code> e o <code>regras.py</code> (os mesmos do <a href="lp14.html">LP14</a>) e os scripts novos. Tudo funciona com o Python que já está no computador. Não precisa instalar nada.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Os cinco problemas da planilha</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">banco de dados e SGBD</span></div>
+<p><strong>Banco de dados</strong> é um conjunto organizado de dados, guardado para ser consultado, atualizado e protegido. Quem cuida dele é o <strong>SGBD</strong>, sistema gerenciador de banco de dados (em inglês, <em>DBMS</em>). O SGBD é um programa: ele recebe os pedidos, confere as regras, grava, encontra e controla quem mexe ao mesmo tempo. Os dados sozinhos não fazem nada disso. Por isso uma planilha grande ainda não é um banco de dados: o que falta nela é <strong>controle</strong>, não espaço.</p>
+</div>
+<p>Até o <a href="lp14.html">LP14</a>, o help desk tinha um só arquivo, com uma pessoa usando. Agora imagine que cada técnico anota os chamados na própria planilha, com o nome e o e-mail de quem pediu. Este é um pedaço da planilha do Bruno:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">nº</th>
+<th scope="col">Descrição</th>
+<th scope="col">Sala</th>
+<th scope="col">Solicitante</th>
+<th scope="col">E-mail</th>
+<th scope="col">Setor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>Senha do aluno expirou</td>
+<td>Biblioteca</td>
+<td>Marta Reis</td>
+<td>marta.reis@example.com</td>
+<td>Biblioteca</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Atualizar o navegador</td>
+<td>Biblioteca</td>
+<td>Marta Reis</td>
+<td>marta.reis@example.com</td>
+<td>Biblioteca</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Mouse sem fio sem pilha</td>
+<td>Biblioteca</td>
+<td>Marta Reiz</td>
+<td>marta@example.com</td>
+<td>Bibliot.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Procure os defeitos antes de ler a tabela abaixo. São cinco, e todos aparecem no trabalho:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Problema</th>
+<th scope="col">O que é</th>
+<th scope="col">No help desk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Redundância</strong></td>
+<td>O mesmo dado guardado várias vezes</td>
+<td>O nome e o e-mail da Marta foram digitados três vezes, e também estão na planilha de outro técnico</td>
+</tr>
+<tr>
+<td><strong>Inconsistência</strong></td>
+<td>Cópias do mesmo dado que não batem</td>
+<td>Qual é o e-mail da Marta? Se ela trocar de setor, alguém vai esquecer de corrigir uma das linhas</td>
+</tr>
+<tr>
+<td><strong>Acesso simultâneo</strong></td>
+<td>Duas pessoas mexendo no mesmo arquivo ao mesmo tempo</td>
+<td>Dois técnicos salvam a planilha, e o trabalho de um some (Passo 2)</td>
+</tr>
+<tr>
+<td><strong>Integridade</strong></td>
+<td>Dado que quebra uma regra e entra mesmo assim</td>
+<td>Prioridade “urgente”, que não existe, ou dois chamados com o mesmo número (Passo 3)</td>
+</tr>
+<tr>
+<td><strong>Segurança</strong></td>
+<td>Qualquer um que abre o arquivo lê tudo</td>
+<td>Nome e e-mail de pessoas reais numa pasta compartilhada: problema de LGPD</td>
+</tr>
+</tbody>
+</table></div>
+<p>Abra o <code>chamados.csv</code> no VS Code e procure dois desses problemas nele. Dica: olhe a coluna da sala e os números dos chamados.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Dois técnicos, um arquivo</h3><p> A Ana e o Bruno abrem o programa da Triagem, cada um no seu computador, com a mesma fila. Cada um abre um chamado e salva. O <code>perda_csv.py</code> faz exatamente isso, numa cópia do CSV, usando as funções <code>carregar_fila</code> e <code>salvar_fila</code> do seu projeto de Lógica:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">fila_ana</span> <span class="o">=</span> <span class="n">carregar_fila</span><span class="p">(</span><span class="n">copia</span><span class="p">)</span>  <span class="c1"># Ana abre o programa no PC dela</span>
+<span class="n">fila_bruno</span> <span class="o">=</span> <span class="n">carregar_fila</span><span class="p">(</span><span class="n">copia</span><span class="p">)</span>  <span class="c1"># Bruno abre no PC dele, ao mesmo tempo</span>
+
+<span class="n">fila_ana</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"numero"</span><span class="p">:</span> <span class="n">proximo_numero</span><span class="p">(</span><span class="n">fila_ana</span><span class="p">),</span> <span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Mouse da Ana"</span><span class="p">,</span>
+                 <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"204"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"baixa"</span><span class="p">,</span> <span class="s2">"prazo"</span><span class="p">:</span> <span class="mi">120</span><span class="p">})</span>
+<span class="n">salvar_fila</span><span class="p">(</span><span class="n">fila_ana</span><span class="p">,</span> <span class="n">copia</span><span class="p">)</span>
+
+<span class="n">fila_bruno</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"numero"</span><span class="p">:</span> <span class="n">proximo_numero</span><span class="p">(</span><span class="n">fila_bruno</span><span class="p">),</span>
+                   <span class="s2">"descricao"</span><span class="p">:</span> <span class="s2">"Projetor do Bruno"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"105"</span><span class="p">,</span>
+                   <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"alta"</span><span class="p">,</span> <span class="s2">"prazo"</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+<span class="n">salvar_fila</span><span class="p">(</span><span class="n">fila_bruno</span><span class="p">,</span> <span class="n">copia</span><span class="p">)</span>
+</pre></div>
+<p>Rode <code>python perda_csv.py</code>:</p>
+<div class="code plain"><pre tabindex="0">Chamados no arquivo: 25
+23 | Login muito lento
+24 | Projetor do Bruno
+</pre></div>
+<p>Eram 24 linhas, cada um acrescentou uma, e ficaram 25. <strong>O chamado da Ana sumiu</strong>, e nenhuma mensagem de erro apareceu. Cada programa guardou a sua cópia da fila na memória, e o <code>salvar_fila</code> regrava o arquivo inteiro: quem salva por último apaga o que o outro fez. E repare no número: os dois receberam o nº 24, porque o <code>proximo_numero</code> de cada um olhou a sua própria cópia.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">acesso simultâneo</span></div>
+<p>Quando várias pessoas ou programas usam os mesmos dados ao mesmo tempo, alguém precisa organizar a vez de cada um. Isso se chama <strong>controle de concorrência</strong> (<em>concurrency control</em>). Arquivo não tem esse controle. O SGBD tem: ele recebe cada mudança separada e não deixa uma apagar a outra sem ninguém ver.</p>
+</div>
+<figure id="figura-bd1-1"><a aria-label="Ampliar a figura BD1.1" class="ampliar" href="figuras/figBD11.webp"><img alt="Duas metades lado a lado. À esquerda, título “Com arquivo”: três programas, o programa da Triagem, o app do celular e o script do relatório, apontam cada um com uma seta para o mesmo arquivo chamados.csv; cada programa tem a sua própria lista de regras, e no script do relatório a regra “prioridade só alta, média ou baixa” está riscada, com a nota “esqueceu a regra”. Abaixo, uma linha do tempo: Ana carrega a fila, Bruno carrega a fila, Ana salva 25 chamados, Bruno salva 25 chamados, e no fim “Mouse da Ana” aparece riscado em vermelho, com a nota “sumiu, sem nenhum erro”. À direita, título “Com SGBD”: os mesmos três programas, sem regras, com a nota “quem confere é o SGBD”, apontam para uma caixa azul “SGBD”, que contém as regras uma vez só (número não repete, prioridade só alta, média ou baixa, uma mudança de cada vez) e está ligada ao banco helpdesk.db. Abaixo, a linha do tempo: Ana grava só o chamado novo, nº 24; Bruno grava só o chamado novo, nº 25; e no fim, em verde, “os dois ficaram no banco”.. Com arquivo, cada programa precisa lembrar das regras e quem salva por último apaga o trabalho do outro. Com SGBD, a regra mora num lugar só e cada mudança é gravada separada." height="870" loading="lazy" src="figuras/figBD11.webp" width="1600"/></a><figcaption><b>Figura BD1.1</b> Com arquivo, cada programa precisa lembrar das regras e quem salva por último apaga o trabalho do outro. Com SGBD, a regra mora num lugar só e cada mudança é gravada separada.</figcaption></figure>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O banco pronto</h3><p> Agora os mesmos chamados vão para um banco de dados. Você vai usar o <strong>SQLite</strong>, um SGBD pequeno que já vem dentro do Python, no módulo <code>sqlite3</code>. O banco inteiro fica num arquivo só, o <code>helpdesk.db</code>. Abra o <code>criar_banco.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="sd">"""Cria o banco helpdesk.db a partir do chamados.csv do projeto de Lógica."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">arquivo</span><span class="w"> </span><span class="kn">import</span> <span class="n">carregar_fila</span>
+
+<span class="n">CRIAR_TABELA</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">CREATE TABLE chamado (</span>
+<span class="s2">    numero     INTEGER PRIMARY KEY,</span>
+<span class="s2">    descricao  TEXT    NOT NULL,</span>
+<span class="s2">    sala       TEXT    NOT NULL,</span>
+<span class="s2">    prioridade TEXT    NOT NULL CHECK (prioridade IN ('alta', 'média', 'baixa')),</span>
+<span class="s2">    prazo      INTEGER NOT NULL CHECK (prazo &gt; 0)</span>
+<span class="s2">)</span>
+<span class="s2">"""</span>
+
+<span class="n">INSERIR</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">INSERT INTO chamado (numero, descricao, sala, prioridade, prazo)</span>
+<span class="s2">VALUES (:numero, :descricao, :sala, :prioridade, :prazo)</span>
+<span class="s2">"""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">criar_banco</span><span class="p">(</span><span class="n">csv</span><span class="o">=</span><span class="s2">"chamados.csv"</span><span class="p">,</span> <span class="n">banco</span><span class="o">=</span><span class="s2">"helpdesk.db"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Cria o banco do zero, copia os chamados do CSV e devolve</span>
+<span class="sd">    quantos foram gravados e a lista dos recusados, como (numero, motivo)."""</span>
+    <span class="n">Path</span><span class="p">(</span><span class="n">banco</span><span class="p">)</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">missing_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># apaga o banco antigo, se existir</span>
+    <span class="n">conexao</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">banco</span><span class="p">)</span>
+    <span class="n">conexao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">CRIAR_TABELA</span><span class="p">)</span>
+    <span class="n">gravados</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">recusados</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="n">carregar_fila</span><span class="p">(</span><span class="n">csv</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">conexao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">INSERIR</span><span class="p">,</span> <span class="n">chamado</span><span class="p">)</span>
+            <span class="n">gravados</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">except</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">IntegrityError</span> <span class="k">as</span> <span class="n">erro</span><span class="p">:</span>
+            <span class="n">recusados</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">chamado</span><span class="p">[</span><span class="s2">"numero"</span><span class="p">],</span> <span class="nb">str</span><span class="p">(</span><span class="n">erro</span><span class="p">)))</span>
+    <span class="n">conexao</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+    <span class="n">conexao</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">gravados</span><span class="p">,</span> <span class="n">recusados</span>
+</pre></div>
+<p>Você não precisa escrever nada disso agora, mas precisa saber ler. O <code>sqlite3.connect</code> abre o banco (e cria o arquivo, se não existir). O texto em <code>CRIAR_TABELA</code> está em <strong>SQL</strong>, a língua que os bancos relacionais entendem: ele descreve a tabela <code>chamado</code>, com uma coluna para cada campo do seu CSV, o tipo de cada uma e as <strong>regras</strong>. <code>PRIMARY KEY</code> diz que o número identifica o chamado e não pode repetir. <code>NOT NULL</code> diz que o campo não pode ficar vazio. <code>CHECK</code> diz quais valores valem. Você escreve tabelas assim no capítulo <a href="bd4.html">BD4</a>.</p>
+<p>O laço é velho conhecido: o <code>carregar_fila</code> do <a href="lp14.html">LP14</a> devolve uma lista de dicionários, e cada dicionário vai direto para o <code>INSERT</code>. Cada <code>:numero</code>, <code>:descricao</code> etc. é trocado pelo valor da chave com o mesmo nome. O <code>commit()</code> confirma a gravação. Sem ele, nada fica no banco. Rode <code>python criar_banco.py</code>:</p>
+<div class="code plain"><pre tabindex="0">22 chamado(s) gravado(s) em helpdesk.db
+Recusado: nº 21 (CHECK constraint failed: prioridade IN ('alta', 'média', 'baixa'))
+Recusado: nº 11 (UNIQUE constraint failed: chamado.numero)
+</pre></div>
+<p>O CSV tinha 24 chamados, e o banco <strong>recusou dois</strong>. O nº 21 tem prioridade “urgente”, que alguém digitou à mão na planilha. E o nº 11 aparece duas vezes no CSV. O arquivo aceitou tudo calado. O banco conferiu cada linha e disse o motivo.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">integridade</span></div>
+<p>Integridade é a garantia de que o dado não se contradiz nem quebra as regras do negócio: não existe chamado sem descrição, não existem dois chamados nº 11, não existe prioridade “urgente”. Num sistema com arquivos, cada programa precisa lembrar das regras, e basta um esquecer para o dado errado entrar para sempre. No SGBD, a regra fica <strong>no banco</strong>, uma vez só, valendo para todo programa que usar esse banco (<a href="bd1.html#figura-bd1-1">Figura BD1.1</a>).</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Perguntar ao banco</h3><p> Para conversar com o banco você vai usar o <code>sql.py</code>, um cliente SQL pequeno feito para este capítulo: você digita um comando, e ele mostra a resposta como tabela. No capítulo <a href="bd4.html">BD4</a> você troca por um programa profissional, o DBeaver. Rode <code>python sql.py</code> e digite os comandos abaixo, um de cada vez (eles também estão no arquivo <code>consultas.sql</code>, para copiar):</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">Conectado a helpdesk.db. Termine cada comando com ; e digite sair para sair.
+sql&gt; SELECT COUNT(*) FROM chamado;
+COUNT(*)
+22
+(1 linha(s))
+sql&gt; SELECT numero, descricao, sala FROM chamado WHERE prioridade = 'alta';
+numero | descricao | sala
+2 | Projetor sem imagem | Lab 3
+4 | Sem internet na sala inteira | 105
+9 | Wi-Fi caindo a cada 5 minutos | 105
+12 | Nenhum computador liga | Lab 3
+19 | Sistema de notas fora do ar | Secretaria
+(5 linha(s))
+</pre></div>
+<p>Leia em voz alta: “selecione o número, a descrição e a sala, da tabela chamado, onde a prioridade é alta”. SQL foi feito para parecer uma frase em inglês. <strong>Neste capítulo, você só roda as consultas prontas e troca um valor</strong>, como <code>'alta'</code> por <code>'baixa'</code>. Escrever <code>SELECT</code> e <code>WHERE</code> do zero é assunto do capítulo <a href="bd6.html">BD6</a>, depois que o banco do help desk estiver modelado e criado.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">três detalhes do SQL</span></div>
+<p>Texto vai entre <strong>aspas simples</strong>: <code>'alta'</code>. Palavras do SQL em maiúsculas (<code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>) e nomes seus em minúsculas (<code>chamado</code>, <code>prioridade</code>): o banco aceita de qualquer jeito, mas quem lê separa na hora o que é comando e o que é dado. E todo comando termina com <code>;</code>.</p>
+</div>
+<p>Agora troque <code>'alta'</code> por <code>'media'</code>, sem acento:</p>
+<div class="code plain"><pre tabindex="0">sql&gt; SELECT numero, descricao, sala FROM chamado WHERE prioridade = 'media';
+numero | descricao | sala
+(0 linha(s))
+</pre></div>
+<p>Nenhum erro, e nenhuma linha. Para o banco, <code>media</code> e <code>média</code> são textos diferentes, como para o <code>==</code> do Python. Com acento, voltam 9 linhas. Lembre disso quando uma consulta “não achar nada”.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> A mesma pergunta, com um laço em Python</h3><p> Antes de ter banco, você respondia a perguntas assim com um laço, como no capítulo <a href="lp8.html">LP8</a>, e com a lista de dicionários do <a href="lp10.html">LP10</a>. O <code>filtro_python.py</code> faz isso:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="sd">"""O mesmo filtro, feito com um laço em Python (como nos capítulos LP8 e LP10)."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">arquivo</span><span class="w"> </span><span class="kn">import</span> <span class="n">carregar_fila</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">filtrar</span><span class="p">(</span><span class="n">fila</span><span class="p">,</span> <span class="n">campo</span><span class="p">,</span> <span class="n">valor</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve a lista dos chamados em que chamado[campo] == valor."""</span>
+    <span class="n">encontrados</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="n">fila</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">chamado</span><span class="p">[</span><span class="n">campo</span><span class="p">]</span> <span class="o">==</span> <span class="n">valor</span><span class="p">:</span>
+            <span class="n">encontrados</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">chamado</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">encontrados</span>
+</pre></div>
+<p>No fim do arquivo, o <code>if __name__ == "__main__":</code> carrega o CSV, chama <code>filtrar(fila, "prioridade", "alta")</code> e mostra cada chamado encontrado. Rode <code>python filtro_python.py</code>:</p>
+<div class="code plain"><pre tabindex="0">2 | Projetor sem imagem | Lab 3
+4 | Sem internet na sala inteira | 105
+9 | Wi-Fi caindo a cada 5 minutos | 105
+12 | Nenhum computador liga | Lab 3
+19 | Sistema de notas fora do ar | Secretaria
+(5 chamado(s))
+</pre></div>
+<p>A mesma resposta do Passo 4. A diferença está em <strong>quem faz o trabalho</strong>. No Python, você diz <strong>como</strong> procurar: abra o arquivo, leia tudo para a memória, olhe um chamado de cada vez, guarde os que servem. No SQL, você diz <strong>o que</strong> quer, e o SGBD decide como procurar. Com 24 chamados, tanto faz. Com muitos, não. O <code>medir.py</code> gera 200 mil chamados inventados e faz a mesma pergunta dos dois jeitos. Num computador comum, deu isto:</p>
+<div class="code plain"><pre tabindex="0">200000 chamados
+Python (lê o CSV e passa o laço): 66884 altas em 0.295 s
+Banco (uma consulta):             66884 altas em 0.012 s
+</pre></div>
+<p>A mesma resposta, cerca de 25 vezes mais rápido. E o seu programa nem precisou carregar os 200 mil chamados na memória.</p>
+<p>Agora troque <code>"alta"</code> por <code>"baixa"</code> no <code>filtro_python.py</code> e no <code>sql.py</code>. O Python encontra 9, e o banco, 8. Antes de seguir, descubra por quê. (Dica: volte à saída do Passo 3.)</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Dois técnicos, um banco</h3><p> Repita o Passo 2, agora com o banco. No <code>dois_tecnicos_banco.py</code>, a Ana e o Bruno abrem cada um a sua <strong>conexão</strong> com o mesmo <code>helpdesk.db</code> e gravam um chamado:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">INSERIR</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">INSERT INTO chamado (descricao, sala, prioridade, prazo)</span>
+<span class="s2">VALUES (?, ?, ?, ?)</span>
+<span class="s2">"""</span>
+</pre></div>
+<p>Repare que o <code>numero</code> ficou de fora: quem dá o número é o banco, porque a coluna é <code>INTEGER PRIMARY KEY</code>. Cada <code>?</code> é trocado por um valor da tupla, na ordem. Rode <code>python criar_banco.py</code> (para começar do zero) e depois <code>python dois_tecnicos_banco.py</code>:</p>
+<div class="code plain"><pre tabindex="0">Chamados no banco: 24
+Ana recebeu o nº 24 e Bruno, o nº 25
+</pre></div>
+<p>Os dois chamados ficaram, cada um com o seu número. O <code>INSERT</code> não regrava a fila inteira: ele manda <strong>só a linha nova</strong>, e o SGBD encaixa. Duas limitações do README da Triagem 1.0 resolvidas de uma vez. Na Lista de prática, você abre dois terminais e vê o SGBD fazendo um técnico esperar a vez do outro.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o banco não vai para o GitHub</span></div>
+<p>O <code>helpdesk.db</code> é gerado pelo <code>criar_banco.py</code>: quem clona o repositório roda o script e tem o banco igual. Coloque <code>*.db</code> no <code>.gitignore</code>. E segurança: o SQLite não tem login nem senha, e quem abre o arquivo lê tudo. No capítulo <a href="bd4.html">BD4</a> o banco do help desk vai para a <strong>nuvem</strong>, num PostgreSQL no Neon, com senha guardada no <code>.env</code>, nunca no código. No <a href="bd8.html">BD8</a> você decide quem pode ver o quê.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Linha ou documento? Relacional e NoSQL</h3><p> Até aqui, o chamado é uma <strong>linha</strong> numa tabela com colunas fixas. Existe outro jeito de guardar o mesmo chamado: como um <strong>documento</strong> JSON, como você fez no <code>exportar_json</code> do <a href="lp10.html">LP10</a> e do <a href="lp14.html">LP14</a>. Rode <code>python como_documento.py</code>:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">Como linha: (7, 'Senha do aluno expirou', 'Biblioteca', 'média', 24)
+Como documento:
+{
+  "numero": 7,
+  "descricao": "Senha do aluno expirou",
+  "sala": "Biblioteca",
+  "prioridade": "média",
+  "prazo": 24,
+  "solicitante": {
+    "nome": "Marta Reis",
+    "setor": "Biblioteca"
+  },
+  "comentarios": [
+    {
+      "autor": "Bruno",
+      "texto": "Senha redefinida, testada com a Marta."
+    }
+  ]
+}
+</pre></div>
+<p>A linha tem exatamente as cinco colunas da tabela, nem mais, nem menos. O documento começa igual, mas carrega dentro dele quem pediu e a lista de comentários, e outro chamado poderia ter campos diferentes, como o número de série do equipamento. Não há tabela dizendo quais campos existem.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">relacional e NoSQL</span></div>
+<p>Um banco <strong>relacional</strong> guarda tabelas com colunas fixas, ligadas por <strong>chaves</strong>, e é consultado em SQL. A estrutura vem <strong>antes</strong> do dado, e o banco recusa o que não obedece, como no Passo 3. Exemplos: PostgreSQL, MySQL, SQL Server, Oracle e o SQLite. Um banco <strong>NoSQL</strong> (<em>not only SQL</em>, “não só SQL”) guarda os dados de outros jeitos, e a estrutura vem <strong>junto</strong> com o dado. As quatro famílias mais conhecidas são: <strong>documento</strong> (cada registro é um documento como o JSON acima; exemplo: MongoDB), <strong>chave-valor</strong> (guarda um valor e acha pela chave, muito rápido; exemplo: Redis), <strong>grafo</strong> (guarda quem está ligado a quem; exemplo: Neo4j) e <strong>colunar</strong> (feito para quantidades enormes de leituras; exemplo: Cassandra). O NoSQL aceita campo novo sem mudar nada, mas conferir o dado passa a ser trabalho do seu programa.</p>
+</div>
+<figure id="figura-bd1-2"><a aria-label="Ampliar a figura BD1.2" class="ampliar" href="figuras/figBD12.webp"><img alt="À esquerda, uma tabela com o título “chamado” e as colunas numero, descricao, sala, prioridade e prazo; a linha do chamado 7 (Senha do aluno expirou, Biblioteca, média, 24) está destacada em laranja, e as linhas 6 e 8 aparecem esmaecidas. Acima da tabela, a etiqueta “Relacional: colunas fixas, consulta em SQL”. No meio, uma seta com o texto “o mesmo chamado”. À direita, um cartão de documento JSON com os mesmos cinco campos em azul e, em laranja, os campos solicitante (com nome e setor dentro) e comentarios (uma lista com um comentário), com a etiqueta “Documento: o que é do chamado mora dentro dele”. Embaixo, uma faixa com quatro ícones e nomes: documento (MongoDB, capítulo BD10), chave-valor (Redis), grafo (Neo4j) e colunar (Cassandra), sob o título “Famílias NoSQL”.. O chamado nº 7 como linha de uma tabela relacional e como documento JSON. O documento pode levar campos que a tabela não tem. Embaixo, as quatro famílias de bancos NoSQL." height="680" loading="lazy" src="figuras/figBD12.webp" width="1600"/></a><figcaption><b>Figura BD1.2</b> O chamado nº 7 como linha de uma tabela relacional e como documento JSON. O documento pode levar campos que a tabela não tem. Embaixo, as quatro famílias de bancos NoSQL.</figcaption></figure>
+<p>Agora a segunda entrega do capítulo. Crie <code>cenarios.md</code> e classifique as dez situações abaixo como <strong>arquivo</strong>, <strong>SGBD relacional</strong> ou <strong>SGBD NoSQL</strong> (e, se for NoSQL, de qual família). Para cada uma, escreva uma frase com “porque”:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">nº</th>
+<th scope="col">Situação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Chamados do help desk, com quem pediu e qual técnico atendeu</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Contratos de manutenção assinados, em PDF</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Leituras da estação do capítulo <a href="el10.html">EL10</a>: temperatura, umidade e luz a cada poucos segundos, durante meses</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Cadastro de funcionários e folha de pagamento</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Carrinho de compras de um site: some depois de 30 minutos e é sempre buscado pela sessão do cliente</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Boletim escolar: aluno, disciplina, bimestre e nota</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Fotos da vistoria de um computador antes do conserto</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Registro de cada acesso ao servidor da escola: milhões de linhas por mês, quase nunca consultadas</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Estoque de peças do laboratório: item, quantidade e armário</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Quem segue quem numa rede social, para sugerir “pessoas que você pode conhecer”</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para conferir sem ver a resposta: na tabela certa ficam <strong>2 arquivos, 4 relacionais e 4 NoSQL</strong>. Se a sua contagem não bate, releia as frases do “porque”. Alguns casos dividem a turma de propósito, e na correção vale mais a frase do porquê do que o acerto.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">a frase do porquê</span></div>
+<p>“Vai para o NoSQL porque é moderno” não convence ninguém. Uma boa justificativa cita uma característica do dado: a <strong>forma</strong> (fixa ou que muda), o <strong>volume</strong>, a <strong>regra</strong> (o que não pode acontecer) ou o <strong>tipo</strong> (um PDF já é um arquivo pronto; o banco guarda os dados dele, como o número do contrato). Exemplo: “Estoque é relacional porque todo item tem a mesma forma e a quantidade não pode ficar negativa”.</p>
+</div>
+<p>Para fechar, faça commit com a mensagem “Banco do help desk a partir do CSV e cenários classificados” e push. Confira antes que o <code>.gitignore</code> tem a linha <code>*.db</code>.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A consulta volta <code>(0 linha(s))</code>, sem erro</td>
+<td>O valor não é igual ao que está no banco: <code>'media'</code> sem acento, <code>'Alta'</code> com maiúscula</td>
+<td>Confira o valor com <code>SELECT DISTINCT</code> (Lista, exercício 5)</td>
+</tr>
+<tr>
+<td><code>Erro do banco: no such column: alta</code></td>
+<td>Faltaram as aspas: sem aspas, o banco acha que <code>alta</code> é o nome de uma coluna</td>
+<td><code>WHERE prioridade = 'alta'</code>, com aspas simples</td>
+</tr>
+<tr>
+<td><code>You can only execute one statement at a time.</code></td>
+<td>Dois comandos na mesma linha do <code>sql.py</code></td>
+<td>Um comando por vez</td>
+</tr>
+<tr>
+<td><code>database is locked</code></td>
+<td>Outra conexão começou uma mudança (<code>BEGIN</code>) e não terminou</td>
+<td>No outro terminal, termine com <code>COMMIT;</code> e repita</td>
+</tr>
+<tr>
+<td><code>PermissionError</code> ao rodar o <code>criar_banco.py</code> (Windows)</td>
+<td>O <code>sql.py</code> está aberto em outro terminal, usando o <code>helpdesk.db</code></td>
+<td>Digite <code>sair</code> no <code>sql.py</code> e rode de novo</td>
+</tr>
+<tr>
+<td><code>"alta"</code> com aspas duplas funciona aqui e dá erro no capítulo <a href="bd4.html">BD4</a></td>
+<td>O SQLite tolera aspas duplas em texto; o PostgreSQL não</td>
+<td>Use sempre aspas simples para texto</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “crie em SQL a tabela de chamados de um help desk”. Compare com o <code>CRIAR_TABELA</code> do Passo 3 e procure: nomes em inglês (<code>tickets</code>, <code>priority</code>), <code>AUTO_INCREMENT</code>, que é do MySQL e não funciona no SQLite nem no PostgreSQL, <code>VARCHAR(255)</code> em tudo e a falta do <code>CHECK</code> da prioridade. Depois peça para ela classificar os dez cenários do Passo 7. Ela responde com segurança, mas na correção quem explica o porquê é você. E nunca cole chamados reais numa IA: nomes e e-mails são dados pessoais (LGPD).</p>
+<h2 id="no-celular">No celular</h2>
+<p>O Pydroid 3 tem o módulo <code>sqlite3</code>. Copie o <code>chamados.csv</code>, o <code>arquivo.py</code>, o <code>criar_banco.py</code> e o <code>sql.py</code> para uma pasta do celular, rode o <code>criar_banco.py</code> e faça no <code>sql.py</code> as consultas do Passo 4. O banco do celular é um arquivo <code>helpdesk.db</code> igual ao do computador.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Banco de dados</td>
+<td>Database</td>
+</tr>
+<tr>
+<td>Sistema gerenciador de banco de dados (SGBD)</td>
+<td>Database management system (DBMS)</td>
+</tr>
+<tr>
+<td>Tabela, linha, coluna</td>
+<td>Table, row, column</td>
+</tr>
+<tr>
+<td>Consulta</td>
+<td>Query</td>
+</tr>
+<tr>
+<td>Chave primária</td>
+<td>Primary key</td>
+</tr>
+<tr>
+<td>Restrição (regra)</td>
+<td>Constraint</td>
+</tr>
+<tr>
+<td>Integridade</td>
+<td>Integrity</td>
+</tr>
+<tr>
+<td>Controle de concorrência</td>
+<td>Concurrency control</td>
+</tr>
+<tr>
+<td>Confirmar a gravação</td>
+<td>Commit</td>
+</tr>
+<tr>
+<td>Documento, chave-valor, grafo, colunar</td>
+<td>Document, key-value, graph, wide-column</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) Escreva <code>padronizar_sala(texto)</code>, que devolve a sala num formato único: <code>"Sala 204"</code> e <code>"sala 204"</code> viram <code>"204"</code>; <code>"lab 3"</code> e <code>"LAB 3"</code> viram <code>"Lab 3"</code>; o resto fica como está, sem espaços nas pontas. Use a função no <code>criar_banco.py</code>, antes do <code>INSERT</code>, e confira: <code>SELECT DISTINCT sala FROM chamado ORDER BY sala;</code> deve voltar 5 linhas. Escreva um teste pytest com os quatro casos. (b) Faça o <code>criar_banco.py</code> gravar os chamados recusados num arquivo <code>recusados.csv</code>, com as colunas do CSV e mais uma, <code>motivo</code>, para o técnico corrigir depois. Deve sair um arquivo com 2 chamados.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem. Cada exercício diz como conferir sozinho. Comece com <code>python criar_banco.py</code>, para ter o banco limpo.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li>Rode o <code>criar_banco.py</code> duas vezes. <em>Confira:</em> nas duas, 22 gravados e 2 recusados. Por que a segunda não dá erro de número repetido? (Olhe o <code>unlink</code>.)</li>
+<li>No <code>sql.py</code>, rode <code>SELECT * FROM chamado;</code>. <em>Confira:</em> 22 linhas. Que número de 1 a 23 está faltando? Deve ser um só.</li>
+<li>Rode a consulta da prioridade com <code>'alta'</code>, <code>'média'</code> e <code>'baixa'</code>. <em>Confira:</em> 5, 9 e 8 linhas, que somam 22.</li>
+<li>Rode <code>SELECT prioridade, COUNT(*) FROM chamado GROUP BY prioridade;</code>. <em>Confira:</em> 3 linhas, com os mesmos números do exercício 3. (<code>GROUP BY</code> é do capítulo <a href="bd7.html">BD7</a>. Aqui você só lê.)</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li>Rode <code>SELECT DISTINCT sala FROM chamado ORDER BY sala;</code>. <em>Confira:</em> 9 linhas. Quantas salas existem de verdade? Agrupe as grafias da mesma sala. Deve dar 5 salas.</li>
+<li>Mude o <code>filtro_python.py</code> para procurar <code>"sala"</code> igual a <code>"Lab 3"</code>, e rode no <code>sql.py</code> a consulta pronta da sala. <em>Confira:</em> o Python acha 5, e o banco, 4. Escreva no caderno qual chamado faz a diferença e por quê.</li>
+<li>No <code>sql.py</code>, rode os dois <code>INSERT</code> do <code>consultas.sql</code>, um de cada vez, e repita o segundo. Depois tente <code>INSERT INTO chamado VALUES (31, 'Teste', NULL, 'alta', 2);</code> e <code>INSERT INTO chamado VALUES (31, 'Teste', '204', 'alta', 0);</code>. <em>Confira:</em> só um passa (<code>OK, 1 linha(s) alterada(s)</code>); os outros dão <code>CHECK constraint failed</code> (duas vezes), <code>UNIQUE constraint failed</code> e <code>NOT NULL constraint failed: chamado.sala</code>. Para cada erro, aponte a regra do <code>CRIAR_TABELA</code> que barrou.</li>
+<li>No <code>perda_csv.py</code>, troque a ordem: o Bruno salva primeiro, e a Ana depois. <em>Confira:</em> ainda ficam 25 chamados, e a última linha passa a ser <code>24 | Mouse da Ana</code>. Quem perdeu agora?</li>
+<li>No <code>filtro_python.py</code>, escreva <code>contar(fila, campo, valor)</code>, que devolve <strong>quantos</strong> chamados têm aquele valor, com laço e contador (capítulo <a href="lp8.html">LP8</a>), sem usar o <code>filtrar</code>. <em>Confira:</em> rode <code>python conferir.py</code>, que compara as suas funções com o SQL. Todas as linhas devem começar com <code>OK</code>.</li>
+<li>Corrija o <code>chamados.csv</code> como um técnico corrigiria: a prioridade do nº 21 vira <code>alta</code>, e o segundo nº 11 (o fone de ouvido) vira nº 24. <em>Confira:</em> o <code>criar_banco.py</code> grava 24 e não recusa nenhum, e agora o Python e o banco encontram 9 chamados de prioridade baixa.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="11">
+<li>Dois técnicos ao mesmo tempo. Abra <strong>dois terminais</strong>, A e B, e rode o <code>sql.py</code> nos dois. Em A: <code>BEGIN;</code> e <code>UPDATE chamado SET prioridade = 'alta' WHERE numero = 3;</code>. Em B: <code>SELECT prioridade FROM chamado WHERE numero = 3;</code> e depois <code>UPDATE chamado SET sala = '204' WHERE numero = 6;</code>. Em A: <code>COMMIT;</code>. Em B, repita o <code>UPDATE</code> e o <code>SELECT</code>. <em>Confira:</em> o primeiro <code>SELECT</code> de B mostra <code>baixa</code>; o primeiro <code>UPDATE</code> de B espera 3 segundos e dá <code>database is locked</code>; depois do <code>COMMIT</code>, o <code>UPDATE</code> passa e o <code>SELECT</code> mostra <code>alta</code>. Em duas linhas: o que o SGBD fez que o CSV do Passo 2 não fez?</li>
+<li>Rode <code>python medir.py 1000</code> e <code>python medir.py 500000</code>. <em>Confira:</em> nas duas linhas de cada medida, o número de chamados de prioridade alta é o mesmo. Anote os tempos. Com quantos chamados a diferença começa a importar?</li>
+<li>No <code>como_documento.py</code>, acrescente ao documento <code>"equipamento": {"patrimonio": "PC-12", "tipo": "desktop"}</code> e rode. Depois tente pôr esse dado na tabela: <code>INSERT INTO chamado VALUES (32, 'Teste', '204', 'alta', 2, 'PC-12');</code>. <em>Confira:</em> o documento aceita o campo novo; a tabela responde <code>table chamado has 5 columns but 6 values were supplied</code>. O que precisaria mudar na tabela? (No capítulo <a href="bd5.html">BD5</a> você faz isso.)</li>
+<li>Classifique mais quatro situações, com a frase do porquê: (a) catálogo de uma loja em que cada produto tem campos diferentes (camiseta tem tamanho; notebook tem processador); (b) notas fiscais emitidas, com cliente, itens e valores; (c) vídeos das aulas gravadas; (d) placar ao vivo de um jogo online, lido milhões de vezes por segundo pelo código da partida. <em>Confira:</em> ficam 1 arquivo, 1 relacional e 2 NoSQL, de famílias diferentes.</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Índice.</strong> No <code>medir.py</code>, logo depois do <code>criar_banco</code>, crie um índice na coluna da prioridade: abra uma conexão com o <code>helpdesk_grande.db</code>, rode <code>CREATE INDEX idx_prioridade ON chamado (prioridade)</code> e dê <code>commit()</code>. Meça com 1 milhão de chamados, com e sem essa linha. Depois abra <code>python sql.py helpdesk_grande.db</code> e rode <code>EXPLAIN QUERY PLAN</code> seguido da consulta: <code>SCAN</code> quer dizer que o banco olhou tudo; <code>SEARCH ... USING INDEX</code>, que usou o índice. Documentação: <a href="https://sqlite.org/lang_createindex.html" rel="noopener">sqlite.org/lang_createindex.html</a> e <a href="https://sqlite.org/eqp.html" rel="noopener">sqlite.org/eqp.html</a>.</li>
+<li><strong>O cliente que já vem com o Python.</strong> Desde a versão 3.12, <code>python -m sqlite3 helpdesk.db</code> abre um cliente SQL pronto, parecido com o seu <code>sql.py</code>. Compare os dois. Documentação: <a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/3/library/sqlite3.html, seção <em>Command-line interface</em>.</li>
+<li><strong>Tudo ou nada.</strong> Escreva um programa que grava dois chamados numa mesma transação, com <code>with conexao:</code>, em que o segundo é inválido (prioridade <code>urgente</code>). Confira que <strong>nenhum</strong> dos dois ficou no banco. Pesquise o que é <strong>atomicidade</strong>, o “A” de ACID. Documentação: <a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/3/library/sqlite3.html, <em>How to use the connection context manager</em>.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O <code>criar_banco.py</code> grava 22 chamados e recusa 2, e você sabe explicar cada recusa</li>
+<li>Você rodou as consultas prontas no <code>sql.py</code> e trocou os valores</li>
+<li>O Python e o banco dão a mesma resposta para <code>alta</code>, e você explica a diferença em <code>baixa</code></li>
+<li>Você rodou o <code>perda_csv.py</code> e o <code>dois_tecnicos_banco.py</code> e explica por que um perde e o outro não</li>
+<li>O <code>cenarios.md</code> tem as dez situações, cada uma com a frase do porquê</li>
+<li>O <code>conferir.py</code> mostra só linhas com <code>OK</code></li>
+<li>O <code>.gitignore</code> tem <code>*.db</code>, e o commit está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre banco de dados e SGBD? Dê um exemplo de SGBD.</li>
+<li>Por que uma planilha grande ainda não é um banco de dados? Cite dois dos cinco problemas do Passo 1, com um exemplo do help desk.</li>
+<li>No Passo 2, por que o chamado da Ana sumiu sem nenhuma mensagem de erro?</li>
+<li>O que <code>PRIMARY KEY</code>, <code>NOT NULL</code> e <code>CHECK</code> garantem na tabela <code>chamado</code>?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva <code>contar_salas(fila)</code>, que devolve um dicionário com quantos chamados há em cada sala, como o <code>resumo_por_prioridade</code> do <a href="lp14.html">LP14</a>. Compare com a consulta pronta <code>SELECT sala, COUNT(*) FROM chamado GROUP BY sala;</code>. As duas devem ter 9 salas. Por que 9, e não 5?</li>
+<li>Escreva à mão o chamado nº 4 como documento JSON, com um campo novo, <code>equipamentos_afetados</code>, que é uma lista com três computadores. O que teria de mudar na tabela <code>chamado</code> para guardar essa lista?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Pesquise o que significa <strong>ACID</strong> nos bancos de dados. Explique cada letra com um exemplo do help desk.</li>
+<li>Um colega diz: “NoSQL é melhor, porque é mais novo”. Responda em até cinco linhas, com um caso em que o relacional é a melhor escolha e outro em que o NoSQL é.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — A planilha da Carla (no papel).</strong> A técnica Carla mantém esta planilha:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">nº</th>
+<th scope="col">Descrição</th>
+<th scope="col">Sala</th>
+<th scope="col">Solicitante</th>
+<th scope="col">Ramal</th>
+<th scope="col">Prioridade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>40</td>
+<td>Impressora offline</td>
+<td>Secretaria</td>
+<td>Rui Gomes</td>
+<td>2210</td>
+<td>média</td>
+</tr>
+<tr>
+<td>41</td>
+<td>Monitor sem cor</td>
+<td>105</td>
+<td>Rui Gomes</td>
+<td>2201</td>
+<td>Média</td>
+</tr>
+<tr>
+<td>41</td>
+<td>Projetor sem som</td>
+<td>105</td>
+<td>Lia Prado</td>
+<td>2203</td>
+<td>urgentíssima</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Senha bloqueada</td>
+<td>secretaria</td>
+<td>Rui Gomes</td>
+<td>2210</td>
+<td>alta</td>
+</tr>
+</tbody>
+</table></div>
+<p>(a) Encontre um exemplo de redundância, dois de inconsistência e dois de problema de integridade. Para cada problema de integridade, diga que regra do <code>CRIAR_TABELA</code> do Passo 3 o barraria. (b) Sem rodar, preveja quantas linhas cada consulta devolve no banco do capítulo, com os 22 chamados: <code>SELECT * FROM chamado WHERE sala = 'Secretaria';</code> e <code>SELECT * FROM chamado WHERE prioridade = 'Alta';</code>. E quantos chamados da <code>Secretaria</code> o laço em Python acha no CSV? Explique a diferença. (c) Classifique como arquivo, relacional ou NoSQL, com a frase do porquê: as reservas do laboratório feitas por várias turmas ao mesmo tempo; a lista de quem está online agora no chat da escola, que muda a cada segundo; as fotos da formatura.</p>
+<p><strong>Tarefa 2 — Dois caminhos, uma resposta (no Pydroid 3 ou no computador).</strong> Crie <code>comparar.py</code> com duas funções, cada uma com docstring. <code>contar_no_csv(caminho, sala)</code> lê o CSV com <code>csv.DictReader</code> (capítulo <a href="lp10.html">LP10</a>) e conta com um laço os chamados da sala. <code>contar_no_banco(banco, sala)</code> roda a consulta pronta <code>SELECT COUNT(*) FROM chamado WHERE sala = ?</code>, passando <code>(sala,)</code> como no Passo 6, e devolve o número (dica: <code>.fetchone()[0]</code>). O programa pergunta a sala, mostra os dois números e escreve <code>confere</code> ou <code>diferente</code>. Crie <code>test_comparar.py</code> com pelo menos três testes: uma sala em que os números batem, a sala <code>Lab 3</code> e uma sala que não existe. Envie os dois arquivos e um print do <code>pytest</code> passando.</p>
+<p><strong>Na correção, esteja pronto para:</strong> mostrar onde o seu programa lê o arquivo e onde pergunta ao banco, e explicar por que, na sala <code>Lab 3</code>, os números são diferentes.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problemas da planilha</td>
+<td>Os cinco exemplos estão certos, e cada problema de integridade aponta a regra que o barraria</td>
+</tr>
+<tr>
+<td>Previsões</td>
+<td>Acerta as três contagens e explica a diferença pelos chamados recusados</td>
+</tr>
+<tr>
+<td>Cenários</td>
+<td>Os três classificados, cada um com uma frase do porquê que cita forma, volume, regra ou tipo do dado</td>
+</tr>
+<tr>
+<td>Programa</td>
+<td>As duas funções funcionam, com docstring, e os três testes ou mais passam</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-bd1-1"><strong>Questão SAEP BD1.1 — Muito fácil.</strong> Os técnicos Ana e Bruno registram os chamados do laboratório numa mesma planilha, guardada numa pasta compartilhada. De manhã, os dois abriram o arquivo, cada um registrou um chamado novo e salvou. À tarde, o chamado registrado pela Ana não estava mais na planilha. Que característica de um SGBD evita esse problema?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Guardar os dados em linhas e colunas.</li>
+<li><strong>B)</strong> Controlar o acesso simultâneo, gravando a mudança de cada um sem apagar a do outro.</li>
+<li><strong>C)</strong> Ocupar menos espaço em disco do que a planilha.</li>
+<li><strong>D)</strong> Exportar os chamados para um arquivo JSON.</li>
+</ul>
+<p class="questao" id="questao-saep-bd1-2"><strong>Questão SAEP BD1.2 — Fácil.</strong> Uma empresa de manutenção precisa decidir onde guardar três tipos de informação: (1) os contratos assinados pelos clientes, digitalizados em PDF; (2) o cadastro de clientes e as ordens de serviço, em que toda ordem precisa ter um cliente válido; (3) as mensagens do chat de atendimento, em que cada mensagem pode ter campos diferentes, como texto, foto, áudio ou localização. Qual opção indica a escolha mais adequada para (1), (2) e (3), nessa ordem?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> SGBD relacional; SGBD relacional; SGBD relacional.</li>
+<li><strong>B)</strong> Arquivo; SGBD NoSQL de documentos; SGBD relacional.</li>
+<li><strong>C)</strong> Arquivo; planilha compartilhada; SGBD NoSQL de documentos.</li>
+<li><strong>D)</strong> Arquivo; SGBD relacional; SGBD NoSQL de documentos.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>SENAI, <em>Tecnólogo: Banco de Dados</em>.</strong> Capítulo de introdução: conceitos de banco de dados, SGBD e modelos de dados.</li>
+<li><strong>Documentação do Python</strong>, <a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>, página do módulo <code>sqlite3</code>: o tutorial do começo usa um exemplo parecido com o do Passo 3.</li>
+<li><strong>SQLite</strong>, <a href="https://sqlite.org/whentouse.html" rel="noopener">sqlite.org/whentouse.html</a>, <em>Appropriate Uses For SQLite</em>: quando o SQLite basta e quando é melhor um SGBD servidor, como o PostgreSQL.</li>
+<li><strong>PostgreSQL</strong>, <a href="https://postgresql.org/docs/current/intro-whatis.html" rel="noopener">postgresql.org/docs/current/intro-whatis.html</a>, <em>What Is PostgreSQL?</em>: o SGBD que você usa a partir do capítulo <a href="bd4.html">BD4</a>.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> a tabela <code>chamado</code> tem cinco colunas, e nenhuma diz quem pediu nem quem atendeu. Se você só acrescentasse as colunas <code>solicitante</code> e <code>email</code>, a planilha do Bruno voltava inteira, com a Marta Reis digitada três vezes. No capítulo <a href="bd2.html">BD2</a> você desenha o <strong>modelo</strong> do help desk antes de criar qualquer tabela: quais são as coisas que o sistema guarda, como usuário, técnico e chamado, e como elas se ligam. Anote três coisas que precisam aparecer nesse modelo.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Por que um SGBD</span></div>
+<p>O SAEP cobra quando trocar a planilha por um SGBD e qual tipo de banco serve para cada tipo de dado. Na prova, aparece o chamado que sumiu da planilha compartilhada, ou uma empresa que precisa guardar contratos em PDF, ordens de serviço e mensagens de chat. Na Preparação para o SAEP, no fim do livro, este assunto aparece junto com os arquivos CSV e JSON da Parte I.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="parte3.html"><span>Anterior</span><b>Parte III</b> Banco de Dados</a><a class="prox" href="bd2.html"><span>Próximo</span><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Os cinco problemas da planilha</a></li><li class="n3"><a href="#passo-2">2. Dois técnicos, um arquivo</a></li><li class="n3"><a href="#passo-3">3. O banco pronto</a></li><li class="n3"><a href="#passo-4">4. Perguntar ao banco</a></li><li class="n3"><a href="#passo-5">5. A mesma pergunta, com um laço em Python</a></li><li class="n3"><a href="#passo-6">6. Dois técnicos, um banco</a></li><li class="n3"><a href="#passo-7">7. Linha ou documento? Relacional e NoSQL</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html" aria-current="page"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

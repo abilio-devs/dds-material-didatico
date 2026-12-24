@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EL1 Eletricidade com segurança: tensão, corrente, resistência e potência | Introdutório</title>
+<meta name="description" content="EL1, Eletricidade com segurança: tensão, corrente, resistência e potência. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">EL1</p>
+<h1>Eletricidade com segurança: tensão, corrente, resistência e potência</h1>
+<dl><div><dt>Tempo</dt><dd>9 aulas</dd></div><div><dt>Semanas</dt><dd>1 a 3</dd></div><div><dt>Habilidades</dt><dd>H73, H80</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A carga elétrica e o choquinho da maçaneta</a></li><li class="n3"><a href="#passo-2">2. Condutores e isolantes no cabo de força</a></li><li class="n3"><a href="#passo-3">3. Tensão, corrente, CC e CA na etiqueta</a></li><li class="n3"><a href="#passo-4">4. Resistência e o caminho da corrente pelo corpo</a></li><li class="n3"><a href="#passo-5">5. Aterramento, disjuntor, DR, DPS e a tomada de três pinos</a></li><li class="n3"><a href="#passo-6">6. Potência, energia e a tabela do laboratório</a></li><li class="n3"><a href="#passo-7">7. O primeiro circuito no Cirkit Designer</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capEL01">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>A <strong>tabela de consumo</strong> do laboratório, feita pelas etiquetas, com corrente e energia do mês calculadas na planilha ou em Python, e o <strong>checklist de segurança da bancada</strong>, assinado. De bônus, um LED aceso no simulador Cirkit Designer.</p></div><div class="arquivos"><p><a class="botao" href="codigo/el1.zip" download>Baixar os arquivos do EL1</a></p><details><summary>Ver a lista (1 arquivo)</summary><ul><li><a href="codigo/el1/consumo.py">consumo.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Em Lógica você está no terminal e nos primeiros programas (capítulos <a href="lp1.html">LP1</a> e <a href="lp2.html">LP2</a>). Aqui você vê o que faz o computador ligar: muito chamado do help desk começa na energia. Na Parte II você vai construir a <strong>estação de monitoramento do laboratório</strong>, um ESP32 que mede temperatura, umidade e luz. Antes de qualquer placa: <strong>saber o que é perigoso</strong> e ler a etiqueta antes de ligar.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> A carga elétrica e o choquinho da maçaneta</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">carga elétrica e eletrização</span></div>
+<p>Os átomos têm <strong>prótons</strong> (positivos, no núcleo) e <strong>elétrons</strong> (negativos, que passam de um corpo para outro). Com elétrons sobrando, o corpo fica negativo; faltando, positivo. Cargas iguais se repelem e diferentes se atraem. <strong>Eletrizar</strong> é causar essa sobra ou falta: por <strong>atrito</strong>, por <strong>contato</strong> ou por <strong>indução</strong> (só aproximar). A carga é medida em coulombs (C).</p>
+</div>
+<p>Com a dupla: pique um papel. Esfregue uma régua de plástico no cabelo seco por 10 segundos e aproxime dos papéis, sem encostar. Anote. Encoste a régua na mão e tente de novo: a régua foi eletrizada por atrito, e a mão a descarregou.</p>
+<p>O choquinho na maçaneta é uma <strong>descarga eletrostática</strong> (<em>electrostatic discharge</em>, <strong>ESD</strong>). Você só a sente acima de uns 3 mil volts, mas um chip de memória estraga com bem menos: o pente parece bom e trava o computador uma vez por semana.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">pulseira antiestática</span></div>
+<p>Antes de abrir um gabinete ou pegar uma placa, coloque a <strong>pulseira antiestática</strong>, metal na pele, garra num ponto aterrado da bancada. O cabo tem um resistor de cerca de 1 MΩ, que deixa a carga escoar devagar. Placas pelas bordas e em saco antiestático. E computador <strong>fora da tomada</strong> antes de abrir.</p>
+</div>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Condutores e isolantes no cabo de força</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">condutores e isolantes</span></div>
+<p>Num <strong>condutor</strong>, os elétrons se movem com facilidade: cobre, alumínio, a água com sais e o corpo humano. Num <strong>isolante</strong>, quase não se movem: plástico, borracha, vidro, madeira seca. No fio, o cobre leva a corrente e o plástico a impede de chegar à sua mão.</p>
+</div>
+<p>O professor entrega um pedaço de cabo de força cortado, <strong>desligado de tudo</strong>. Anote quantos fios tem, as cores e os materiais. Faça duas colunas, “condutor” e “isolante”, com cinco coisas da bancada. Discuta: por que cabo com a capa rasgada vai para o lixo, e não para a fita isolante?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Tensão, corrente, CC e CA na etiqueta</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">tensão e corrente</span></div>
+<p>Da caixa d’água à torneira, a água desce por causa da diferença de altura. Na eletricidade, essa “altura” é o <strong>potencial elétrico</strong>, e a diferença entre dois pontos é a <strong>diferença de potencial</strong> (ddp), ou <strong>tensão</strong>, em <strong>volts (V)</strong>. A tensão empurra. O que anda é a <strong>corrente</strong>, em <strong>ampères (A)</strong>: um coulomb de carga por segundo. Sem caminho fechado (um <strong>circuito</strong>), não há corrente: a tomada tem tensão o dia todo, mas só passa corrente quando você liga algo nela.</p>
+</div>
+<p>Na <strong>corrente contínua (CC)</strong> a corrente anda sempre no mesmo sentido: pilha, bateria do celular, porta USB (5 V), ESP32 (3,3 V). Na <strong>corrente alternada (CA)</strong> o sentido vai e volta: é a da tomada. No Brasil, a <strong>frequência</strong> é de <strong>60 hertz (Hz)</strong>, 60 ciclos por segundo, e a tensão é de 127 V ou 220 V. Fontes e carregadores transformam CA em CC baixinha.</p>
+<p>Copie da etiqueta do carregador do celular a <strong>entrada</strong> (<em>input</em>) e a <strong>saída</strong> (<em>output</em>). Procure os símbolos: <strong>~</strong> é CA, e <strong>⎓</strong> (linha cheia sobre tracejada) é CC.</p>
+<figure id="figura-el1-1"><a aria-label="Ampliar a figura EL1.1" class="ampliar" href="figuras/figEL11.webp"><img alt="À esquerda, uma etiqueta cinza de adaptador AC/DC, modelo XB-45, com duas linhas. Entrada: 100–240 V~, 50/60 Hz, 1,2 A. Saída: 19 V em corrente contínua, 2,37 A, 45 W. Cada valor tem uma bolinha numerada de 1 a 5. À direita, a explicação de cada número: 1, V~ é tensão alternada e o adaptador aceita 127 V ou 220 V; 2, Hz é a frequência, 60 Hz no Brasil; 3, corrente máxima que puxa da tomada; 4, o símbolo de linha cheia sobre tracejada é corrente contínua, 19 V para o monitor; 5, potência máxima, 19 V vezes 2,37 A, cerca de 45 W. Embaixo da etiqueta, o quadro “Da etiqueta para a tabela” com três fórmulas: P = V × I; I = P ÷ V, com o exemplo 45 W ÷ 127 V ≈ 0,35 A; e kWh = W × h ÷ 1000, com o exemplo 45 × 8 h × 22 dias ÷ 1000 ≈ 7,9 kWh.. A etiqueta conta quase tudo o que o técnico precisa saber: se o aparelho usa CA ou CC, a tensão, a frequência, a corrente e a potência. A etiqueta é inventada, mas os símbolos são os de verdade." height="653" loading="lazy" src="figuras/figEL11.webp" width="1800"/></a><figcaption><b>Figura EL1.1</b> A etiqueta conta quase tudo o que o técnico precisa saber: se o aparelho usa CA ou CC, a tensão, a frequência, a corrente e a potência. A etiqueta é inventada, mas os símbolos são os de verdade.</figcaption></figure>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">número sem unidade não é medida</span></div>
+<p>“O monitor é 25”: 25 watts, 25 volts ou 25 polegadas? Escreva número <strong>e</strong> unidade, com espaço e o símbolo certo (<strong>V</strong>, <strong>A</strong>, <strong>W</strong>, <strong>Hz</strong>, <strong>kWh</strong>, k minúsculo) e vírgula decimal: 0,35 A. Num chamado, isso evita que alguém ligue um aparelho de 127 V em 220 V.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Resistência e o caminho da corrente pelo corpo</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">resistência</span></div>
+<p><strong>Resistência</strong> é a dificuldade que o material oferece à corrente, em <strong>ohms (Ω)</strong>. Com a mesma tensão, mais resistência dá menos corrente: corrente = tensão ÷ resistência, a <strong>Lei de Ohm</strong> (capítulo <a href="el2.html">EL2</a>).</p>
+</div>
+<p>O corpo também tem resistência: seco, pode passar de 100 mil ohms (100 kΩ); molhado, cai para perto de mil ohms (1 kΩ). Na tomada de 127 V com a pele molhada: 127 V ÷ 1.000 Ω = 0,127 A, ou <strong>127 miliampères</strong> (mA). Pela <a href="el1.html#figura-el1-2">Figura EL1.2</a>, a partir de uns 50 mA pelo peito o coração pode perder o ritmo. <strong>O que machuca é a corrente</strong>; a tensão a empurra. De uma mão para a outra, ou da mão para os pés, ela atravessa o peito. Por isso eletricistas trabalham <strong>com o circuito desligado</strong>.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Aterramento, disjuntor, DR, DPS e a tomada de três pinos</h3>
+<p>O professor abre a porta do quadro de distribuição, <strong>sem tirar a tampa</strong> dos fios, e mostra cada dispositivo. Você observa e anota.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">quem protege o quê</span></div>
+<p>O <strong>fusível</strong> é um fio fininho que derrete quando a corrente passa do limite; queimou, troca. O <strong>disjuntor</strong> faz o mesmo e pode ser religado. Ele protege a <strong>fiação</strong> contra sobrecarga e curto-circuito. Ele <strong>não</strong> protege você de choque: os 100 mA que matam nem chegam perto dos 20 A de um disjuntor. Quem protege a pessoa é o <strong>DR</strong> (dispositivo diferencial residual): compara a corrente que vai pela fase com a que volta pelo neutro e, se faltar 30 mA ou mais (escapou, talvez pelo seu corpo), desarma em menos de um décimo de segundo. O <strong>DPS</strong> (dispositivo de proteção contra surtos) desvia para a terra os picos de tensão, como os de um raio, e protege os equipamentos. O <strong>aterramento</strong> liga a carcaça de metal ao chão: se um fio solto encostar nela, a corrente escoa pelo terra, e não por quem tocar no gabinete.</p>
+</div>
+<figure id="figura-el1-2"><a aria-label="Ampliar a figura EL1.2" class="ampliar" href="figuras/figEL12.webp"><img alt="No alto, um caminho da esquerda para a direita, com setas: Rede, 127 ou 220 V~, 60 Hz; Quadro, com disjuntor, DR e DPS; a tomada de três pinos da NBR 14136, desenhada de frente, com dois furos em linha (fase e neutro) e o furo do terra, em verde, fora da linha; e o Equipamento, com a carcaça ligada ao terra. No meio, quatro cartões. Disjuntor, no quadro: protege contra sobrecarga e curto-circuito; protege a fiação, que não esquenta. DR, no quadro: protege contra fuga de corrente, alguém tomando choque; protege pessoas, desarma com 30 mA. DPS, no quadro: protege contra surto de tensão, raio ou manobra da rede; protege os equipamentos. Terra, na tomada, pino do meio: protege contra carcaça de metal energizada por defeito; protege pessoas, leva a fuga para o chão e faz o DR agir. Embaixo, uma faixa com quatro cores, do amarelo-claro ao vermelho, com a corrente passando pelo corpo, valores aproximados: 1 mA, formigamento; 10 mA, a mão não solta; 30 mA, falta de ar, o DR desarma; 50 mA ou mais, risco para o coração.. Cada proteção tem um trabalho. O disjuntor cuida do fio, o DR cuida das pessoas, o DPS cuida dos equipamentos, e o terra dá um caminho seguro para a corrente que escapou. Os valores da faixa são aproximados e variam de pessoa para pessoa." height="799" loading="lazy" src="figuras/figEL12.webp" width="1800"/></a><figcaption><b>Figura EL1.2</b> Cada proteção tem um trabalho. O disjuntor cuida do fio, o DR cuida das pessoas, o DPS cuida dos equipamentos, e o terra dá um caminho seguro para a corrente que escapou. Os valores da faixa são aproximados e variam de pessoa para pessoa.</figcaption></figure>
+<p>Agora olhe as tomadas da bancada. O padrão brasileiro é o da norma <strong>NBR 14136</strong>: dois furos em linha (fase e neutro) e um fora da linha, o <strong>terra</strong>. A de 10 A tem furos mais finos que a de 20 A, para um aparelho “guloso” não entrar numa tomada fraca. Anote: 10 A ou 20 A? 127 V ou 220 V? Quebrar o pino terra do plugue para caber num adaptador é <strong>tirar a sua proteção</strong>.</p>
+<p>Para fechar, preencha e assine o <strong>checklist de segurança da bancada</strong>. Uma cópia vai para o mural.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Item conferido</th>
+<th scope="col">Sim</th>
+<th scope="col">Não (avisar o professor)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tomadas da bancada inteiras, sem marca de queimado, com o furo do terra</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Tensão da tomada identificada (127 V ou 220 V) e anotada</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Cabos e réguas sem capa rasgada, sem emenda, sem pino terra quebrado, sem régua ligada em outra</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Bancada seca, sem copo ou garrafa perto dos equipamentos</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Pulseira antiestática com cabo inteiro e ponto de terra identificado</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Sei onde fica o quadro do laboratório e qual disjuntor desliga a minha bancada</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Sei que só o professor mexe no quadro e mede a tomada</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Nome: ______________________ Bancada: ____ Data: ___/___/____ Assinatura: ______________________</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">tomada é com o professor</span></div>
+<p><strong>Nenhuma montagem sua usa a tomada de 127 V ou 220 V</strong>: só simulador, pilha, bateria e USB. Medir a tomada é demonstração do professor; você tira os valores <strong>da etiqueta</strong>.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Potência, energia e a tabela do laboratório</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">potência e energia</span></div>
+<p><strong>Potência</strong> é quanta energia o aparelho usa por segundo, em <strong>watts (W)</strong>: <strong>P = V × I</strong>. Se a etiqueta só dá a potência, <strong>I = P ÷ V</strong>. <strong>Energia</strong> é potência durante um tempo. A conta de luz cobra em <strong>quilowatt-hora (kWh)</strong>: 1 kWh é 1.000 W por 1 hora, ou 100 W por 10 horas. Os kWh do mês: W × horas por dia × dias ÷ 1.000.</p>
+</div>
+<p>Com a dupla, leia a etiqueta de cada equipamento (atrás, embaixo ou na fonte externa); se só houver tensão e corrente, calcule P = V × I. Monte a tabela numa planilha:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Equipamento</th>
+<th scope="col">Tensão (V)</th>
+<th scope="col">Potência na etiqueta (W)</th>
+<th scope="col">Corrente (A)</th>
+<th scope="col">Horas por dia</th>
+<th scope="col">Dias no mês</th>
+<th scope="col">Quantidade</th>
+<th scope="col">Energia no mês (kWh)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monitor</td>
+<td>127</td>
+<td>25</td>
+<td></td>
+<td>8</td>
+<td>22</td>
+<td>21</td>
+<td></td>
+</tr>
+<tr>
+<td>Gabinete (fonte)</td>
+<td>127</td>
+<td>500</td>
+<td></td>
+<td>8</td>
+<td>22</td>
+<td>21</td>
+<td></td>
+</tr>
+<tr>
+<td>Projetor</td>
+<td>127</td>
+<td>280</td>
+<td></td>
+<td>4</td>
+<td>22</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Roteador (fonte)</td>
+<td>127</td>
+<td>12</td>
+<td></td>
+<td>24</td>
+<td>30</td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Os números são <strong>de exemplo</strong>: use os do <strong>seu</strong> laboratório. Na planilha, a corrente é <code>=C2/B2</code> e a energia é <code>=C2*E2*F2/1000*G2</code> (confira as letras das colunas).</p>
+<p>Ou faça a conta em Python, como no capítulo <a href="lp2.html">LP2</a>. Crie <code>consumo.py</code>:</p>
+<div class="code py"><div class="cbar"><span>consumo.py</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1"># consumo.py: corrente e energia de um equipamento, a partir da etiqueta</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"=== Consumo pela etiqueta ==="</span><span class="p">)</span>
+<span class="n">nome</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Equipamento: "</span><span class="p">)</span>
+<span class="n">potencia</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Potência na etiqueta (W): "</span><span class="p">))</span>
+<span class="n">tensao</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Tensão da tomada (V): "</span><span class="p">))</span>
+<span class="n">horas</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Horas ligado por dia: "</span><span class="p">))</span>
+<span class="n">dias</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Dias de uso no mês: "</span><span class="p">))</span>
+<span class="n">quantidade</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Quantos iguais no laboratório: "</span><span class="p">))</span>
+<span class="n">tarifa</span> <span class="o">=</span> <span class="mf">0.80</span>  <span class="c1"># reais por kWh: valor de exemplo, confira na conta de luz</span>
+
+<span class="n">corrente</span> <span class="o">=</span> <span class="n">potencia</span> <span class="o">/</span> <span class="n">tensao</span>
+<span class="n">energia</span> <span class="o">=</span> <span class="n">potencia</span> <span class="o">*</span> <span class="n">horas</span> <span class="o">*</span> <span class="n">dias</span> <span class="o">/</span> <span class="mi">1000</span> <span class="o">*</span> <span class="n">quantidade</span>
+<span class="n">custo</span> <span class="o">=</span> <span class="n">energia</span> <span class="o">*</span> <span class="n">tarifa</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Equipamento:"</span><span class="p">,</span> <span class="n">nome</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Corrente de cada um:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">corrente</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"A"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Energia no mês, todos juntos:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">energia</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"kWh"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Custo estimado no mês: R$"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">custo</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+</pre></div>
+<p>O <code>input</code> devolve texto, e o <code>float(...)</code> o transforma em número com casas decimais (os tipos vêm no capítulo <a href="lp5.html">LP5</a>). No Python, o decimal é com <strong>ponto</strong>: <code>0.8</code>. Rode uma vez por equipamento:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">$ python consumo.py
+=== Consumo pela etiqueta ===
+Equipamento: Monitor
+Potência na etiqueta (W): 25
+Tensão da tomada (V): 127
+Horas ligado por dia: 8
+Dias de uso no mês: 22
+Quantos iguais no laboratório: 21
+Equipamento: Monitor
+Corrente de cada um: 0.2 A
+Energia no mês, todos juntos: 92.4 kWh
+Custo estimado no mês: R$ 73.92
+</pre></div>
+<p>Agora rode para o gabinete, com 500 W. Dá <strong>1.848 kWh</strong> por mês, mais de R$ 1.400. É demais: a etiqueta da fonte mostra a potência <strong>máxima</strong>; um computador abrindo o VS Code usa uns 60 a 100 W. Com 80 W, dá 295,7 kWh. Por isso a tabela tem uma coluna de <strong>observação</strong>: “valor máximo da etiqueta”.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O primeiro circuito no Cirkit Designer</h3>
+<p>Abra o <strong>Cirkit Designer</strong> (<a href="https://cirkitdesigner.com" rel="noopener">cirkitdesigner.com</a>), entre com a conta indicada e crie um projeto em branco (<em>Blank project</em>) chamado <code>EL1-primeiro-circuito</code>. À esquerda, o <strong>painel de componentes</strong> (busque as peças pelo nome em inglês); no meio, a <strong>área de trabalho</strong> (<em>canvas</em>), onde você arrasta as peças e liga os fios de terminal a terminal; no alto, o <strong>Simulator</strong>, com o botão <strong>Play</strong>. Nem toda peça simula: o <strong>Simulation Filter</strong> mostra só as que funcionam.</p>
+<p>Coloque uma bateria de 9 V (<em>9V battery</em>), um resistor (<em>resistor</em>) de <strong>1 kΩ</strong> (clique nele para mudar o valor) e um LED vermelho (<em>LED</em>), e ligue:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Componente</th>
+<th scope="col">Pino</th>
+<th scope="col">Liga em</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bateria 9 V</td>
+<td>+ (positivo)</td>
+<td>Resistor 1 kΩ, terminal 1</td>
+</tr>
+<tr>
+<td>Resistor 1 kΩ</td>
+<td>terminal 2</td>
+<td>LED, ânodo (a perna mais comprida, +)</td>
+</tr>
+<tr>
+<td>LED vermelho</td>
+<td>cátodo (a perna mais curta, −)</td>
+<td>Bateria 9 V, − (negativo)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Se a bateria não aparecer no filtro, use o ESP32 DevKitC só como fonte, <strong>sem código</strong>: o pino <strong>3V3</strong> no lugar do + e um <strong>GND</strong> no lugar do −. O LED acende mais fraco (3,3 V, e não 9 V).</p>
+<p>Clique em <strong>Play</strong>: o LED acende. Faça três testes e anote: (1) apague o fio entre o LED e a bateria; (2) religue e inverta o LED; (3) volte o LED ao normal e troque o resistor por um de 470 Ω, depois por um de 2,2 kΩ. No teste 1, o circuito está aberto. No 2, o LED só deixa a corrente passar num sentido (o porquê vem no capítulo <a href="el3.html">EL3</a>). No 3, menos resistência dá mais corrente e mais brilho.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A corrente do monitor deu 3.175 A</td>
+<td>Multiplicou em vez de dividir (25 × 127)</td>
+<td>I = P ÷ V</td>
+</tr>
+<tr>
+<td>A energia do mês deu 4.400 kWh para um monitor</td>
+<td>Esqueceu de dividir por 1.000</td>
+<td>kWh = W × h ÷ 1.000</td>
+</tr>
+<tr>
+<td><code>ValueError: could not convert string to float: '0,8'</code></td>
+<td>Decimal com vírgula no Python</td>
+<td>Use ponto: <code>0.8</code></td>
+</tr>
+<tr>
+<td>Anotou “Entrada 19 V” para o adaptador do monitor</td>
+<td>Leu a saída (<em>output</em>) no lugar da entrada (<em>input</em>)</td>
+<td>Entrada vem da tomada (CA, ~); saída vai para o aparelho (CC, ⎓)</td>
+</tr>
+<tr>
+<td>O LED não acende no Cirkit</td>
+<td>Circuito aberto ou LED invertido</td>
+<td>Siga a lista de ligações: +, resistor, ânodo, cátodo, −</td>
+</tr>
+<tr>
+<td>Abriu o gabinete sem a pulseira e o pente de memória “funciona às vezes”</td>
+<td>ESD danificou o chip sem você sentir</td>
+<td>Pulseira aterrada, placa pelas bordas, saco antiestático</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Pergunte a uma IA: “quanto consome um computador de mesa por mês?”. Ela costuma dar um número sem dizer de onde veio (horas, dias, máximo da fonte ou uso real). Pergunte: “qual potência você usou, e por quê?”. Mande os dados da <strong>sua</strong> etiqueta e confira com a planilha. Se vier “kW” no lugar de “kWh”, corrija: potência não é energia. E quem decide se um cabo é seguro é o professor, olhando o cabo, não a IA.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Confira as contas da tabela na <strong>calculadora</strong>. No <strong>Pydroid 3</strong>, rode o <code>consumo.py</code> com os dados do seu carregador. Com a <strong>lanterna</strong>, leia e fotografe as etiquetas sem puxar nada da tomada. No <strong>navegador</strong>, refaça o Passo 7 no Cirkit.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Descarga eletrostática</td>
+<td>Electrostatic discharge (ESD)</td>
+</tr>
+<tr>
+<td>Condutor / isolante</td>
+<td>Conductor / insulator</td>
+</tr>
+<tr>
+<td>Tensão / corrente</td>
+<td>Voltage / current</td>
+</tr>
+<tr>
+<td>Corrente contínua / alternada</td>
+<td>Direct current (DC) / alternating current (AC)</td>
+</tr>
+<tr>
+<td>Potência / energia</td>
+<td>Power / energy</td>
+</tr>
+<tr>
+<td>Disjuntor</td>
+<td>Circuit breaker</td>
+</tr>
+<tr>
+<td>DR / DPS</td>
+<td>Residual current device (RCD) / Surge protective device (SPD)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) Some a energia da tabela: quanto o laboratório gasta por mês, em kWh e em reais? Refaça com 80 W no gabinete: quanto vinha só do “máximo da etiqueta”? (b) A régua da bancada diz “10 A, 127 V”. Quantos computadores (monitor de 25 W e gabinete de 80 W) cabem nela sem passar de 10 A? Mostre a conta e diga por que, mesmo assim, não se liga régua em régua.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem, com o computador e o kit da bancada. Cada exercício diz como conferir sozinho: um valor que a conta ou a medida deve dar, o que o circuito deve fazer ou a saída que o programa deve mostrar. As respostas vão para o caderno; os programas novos ficam na sua pasta de trabalho e vão para o canal da turma no fim da aula (o computador é de outra turma amanhã, e pendrive não pode). Regra de sempre: <strong>nada na tomada</strong>. As montagens usam pilhas, a bateria de 9 V do simulador ou o USB, e as etiquetas são lidas com o aparelho no lugar, sem puxar nenhum plugue.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Três etiquetas da sala.</strong> Com a lanterna do celular, leia a etiqueta de três aparelhos que tenham fonte externa (carregador de celular, fonte do roteador, fonte do monitor ou do notebook), sem tirar nada da tomada. Para cada um, copie a entrada e a saída, diga o que é CA e o que é CC e calcule a potência de saída (V × I). <em>Confira:</em> toda entrada de fonte externa tem <strong>~</strong> e uma faixa como 100–240 V; toda saída tem <strong>⎓</strong> e uma tensão bem menor, quase sempre abaixo de 25 V. Teste a sua conta com duas saídas de exemplo: “12 V ⎓ 1,5 A” dá 18 W, e “5 V ⎓ 3 A” dá 15 W.</li>
+<li><strong>Prefixos sem susto.</strong> Abra o <code>&gt;&gt;&gt;</code> do Python (capítulo <a href="lp1.html">LP1</a>) e faça cada conversão com uma conta: 350 mA em A (<code>350 / 1000</code>); 0,127 A em mA; 2,2 kΩ em Ω; 1 MΩ em Ω; 1.800 W em kW; um aparelho de 45 W ligado 8 horas, em Wh e em kWh. <em>Confira:</em> o <code>&gt;&gt;&gt;</code> mostra <code>0.35</code>, <code>127.0</code>, <code>2200.0</code>, <code>1000000</code>, <code>1.8</code>, <code>360</code> e <code>0.36</code>. Escreva no caderno a regra que você usou: de mili para a unidade, divide por 1.000; de quilo para a unidade, multiplica por 1.000.</li>
+<li><strong>Condutor ou isolante, com um LED.</strong> Monte na bancada: suporte com duas pilhas AA, resistor de 220 Ω, LED vermelho (perna longa para o lado do resistor) e duas pontas de fio soltas, uma vinda do LED e outra do negativo das pilhas. Encoste uma ponta na outra: o LED acende (se não acender, vire o LED). Agora encoste as duas pontas, separadas, em cada material: moeda, clipe, papel-alumínio, régua de plástico, borracha, folha de papel e um traço grosso de lápis no papel. <em>Confira:</em> os metais acendem o LED; plástico, borracha e papel não acendem; o traço de lápis acende fraquinho ou nem acende. O grafite conduz, mas com bem mais resistência que o metal. Junte o resultado às duas colunas do Passo 2.</li>
+<li><strong>O resistor da pulseira.</strong> O cabo da pulseira antiestática tem um resistor de cerca de 1 MΩ. Imagine um acidente: a garra encosta num ponto com 127 V. Calcule a corrente pelo braço com o resistor (127 ÷ 1.000.000) e sem ele, só com a pele molhada (127 ÷ 1.000), e repita com 220 V. Isto é só conta: ninguém testa. <em>Confira:</em> com o resistor, 0,127 mA em 127 V e 0,22 mA em 220 V, abaixo do 1 mA de formigamento da <a href="el1.html#figura-el1-2">Figura EL1.2</a>; sem o resistor, 127 mA, mil vezes mais. Escreva em uma linha por que o resistor é parte da segurança, e não um defeito do cabo.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Dois aparelhos que a tabela esqueceu.</strong> Rode o <code>consumo.py</code> para o ar-condicionado da sala (1.100 W, 127 V, 8 horas por dia, 22 dias, 1 aparelho) e para as lâmpadas (LED tubular de 18 W, 127 V, 10 horas por dia, 22 dias, 12 lâmpadas). <em>Confira:</em> no ar-condicionado, <code>Corrente de cada um: 8.66 A</code>, <code>Energia no mês, todos juntos: 193.6 kWh</code> e <code>Custo estimado no mês: R$ 154.88</code>; nas lâmpadas, <code>0.14 A</code>, <code>47.5 kWh</code> e <code>R$ 38.02</code>. Doze lâmpadas juntas gastam menos que um quarto do ar-condicionado. Acrescente as duas linhas à sua tabela do Passo 6.</li>
+<li><strong>Ligado sem ninguém usar.</strong> (a) Os 21 monitores ficam em espera, com a luzinha acesa, 16 horas por dia, 30 dias. Na etiqueta do manual, a espera é de 0,5 W. Rode o <code>consumo.py</code>. (b) Agora os 21 computadores (gabinete de 80 W mais monitor de 25 W, 105 W cada) ficam esquecidos ligados nos fins de semana: 24 horas por dia, 8 dias no mês. <em>Confira:</em> em (a), <code>5.0 kWh</code> e <code>R$ 4.03</code>, e a corrente aparece como <code>0.0 A</code>: o <code>round(..., 2)</code> arredondou os 0,004 A para zero, mas a corrente existe. Em (b), <code>0.83 A</code>, <code>423.4 kWh</code> e <code>R$ 338.69</code>. Qual dos dois desperdícios vale um aviso no mural?</li>
+<li><strong>O brilho, antes de clicar em Play.</strong> Abra o seu <code>EL1-primeiro-circuito</code> no Cirkit. O LED vermelho fica com cerca de 2 V (o porquê vem no capítulo <a href="el3.html">EL3</a>); os outros 7 V da bateria ficam no resistor. Calcule a corrente (7 ÷ R) e a potência no resistor (7 × I) para 470 Ω, 1 kΩ, 2,2 kΩ e 10 kΩ. Depois troque o resistor no Cirkit e veja. <em>Confira:</em> 14,9 mA, 7,0 mA, 3,2 mA e 0,7 mA; a potência maior é a do de 470 Ω, cerca de 104 mW, abaixo dos 250 mW de um resistor comum de 1/4 W. O brilho cai na mesma ordem, e com 10 kΩ o LED quase apaga. Se você usou o plano B do Passo 7 (3V3 do ESP32), a sobra é 1,3 V: 2,8 mA, 1,3 mA, 0,6 mA e 0,1 mA, com a mesma ordem de brilho.</li>
+<li><strong>A chave do circuito.</strong> No mesmo projeto, ponha uma chave (procure <em>switch</em> ou <em>pushbutton</em> com o filtro <strong>Simulation Ready</strong>; se não houver, use um fio que você liga e desliga). (a) Chave em série, no fio do +. (b) Chave em série, no fio do −. (c) Chave <strong>em paralelo com o LED</strong>, ligada nos dois terminais dele. <em>Confira:</em> em (a) e (b), o LED só acende com a chave fechada: a posição da chave no caminho não importa, o que importa é o caminho fechado. Em (c), fechar a chave <strong>apaga</strong> o LED: a corrente prefere o caminho da chave. Nada estraga, porque o resistor de 1 kΩ continua no caminho e limita a corrente a 9 ÷ 1.000 = 9 mA.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li><strong>Quem desarma?</strong> Para cada situação, faça a conta e diga qual proteção age (disjuntor, DR, DPS) ou qual falta (terra). (a) A bancada tem disjuntor de 20 A em 127 V. Os 21 computadores (105 W cada) estão ligados, e alguém liga um aquecedor de 1.500 W na mesma bancada. (b) Uma furadeira com defeito deixa a carcaça energizada em 127 V, e uma pessoa de mão molhada (1 kΩ) encosta nela. (c) Cai um raio na rede da rua. (d) O gabinete dá choquinho quando alguém encosta, e a tomada da bancada não tem o furo do terra. <em>Confira:</em> em (a), os computadores puxam 17,4 A e, com o aquecedor, 29,2 A, acima dos 20 A; em (b), 127 mA, bem acima dos 30 mA do DR; cada uma das três proteções aparece uma vez, e a situação (d) é a da tomada sem terra, que você marcou como “Não” no checklist da bancada.</li>
+<li><strong>A conta de luz da escola.</strong> Crie <code>conta.py</code>, no estilo do <code>consumo.py</code>: pergunta a leitura anterior do medidor (kWh), a leitura atual (kWh), quantos dias se passaram e a tarifa (R$ por kWh), e mostra o consumo do período, a média por dia (com <code>round(..., 1)</code>) e o custo (com <code>round(..., 2)</code>). Os números vêm impressos na conta. Use os de exemplo; se usar a conta de casa, copie só os números: nome, endereço e número da instalação são dados pessoais (LGPD) e não vão para o programa nem para o canal da turma. <em>Confira:</em> com 45210, 45986, 30 dias e 0.80, o consumo é 776 kWh, a média 25.9 kWh por dia e o custo R$ 620.8; com 12340, 13003, 31 dias e 0.80, 663 kWh, 21.4 por dia e R$ 530.4.</li>
+<li><strong>O monitor econômico.</strong> A escola vai trocar os 21 monitores de 25 W por modelos de 18 W, com selo Procel. Sem escrever programa novo, descubra a economia rodando o <code>consumo.py</code> <strong>com a diferença de potência</strong> (7 W), 8 horas por dia, 22 dias e 21 monitores. <em>Confira:</em> <code>25.9 kWh</code> e <code>R$ 20.7</code> por mês; em 10 meses de aula, cerca de R$ 207. Explique no caderno por que dá para usar a diferença de potência direto na conta (dica: W × horas × dias ÷ 1.000 é uma multiplicação).</li>
+<li><strong>Troca de cadeiras: o circuito sabotado.</strong> Em dupla, cada um faz uma cópia do <code>EL1-primeiro-circuito</code> e esconde <strong>um</strong> defeito, sem contar qual: um fio faltando, o LED invertido, o resistor trocado por 100 kΩ ou a chave do exercício 8 fechada em paralelo com o LED. Troquem os links. Quem recebe descobre o defeito só olhando e clicando em Play, e explica com uma destas expressões: “circuito aberto”, “LED no sentido errado”, “pouca corrente” ou “a corrente desviou”. <em>Confira:</em> o colega confirma o defeito escondido. Depois desfaçam a sabotagem: o LED volta a acender como no Passo 7.</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>A cartilha da ANEEL.</strong> A Agência Nacional de Energia Elétrica publica a cartilha <em>Dicas de economia e segurança</em> (<a href="https://gov.br/aneel" rel="noopener">gov.br/aneel</a>, seção <em>Conteúdo educativo</em> → <em>Cartilhas educativas</em>). Escolha três dicas de economia que valem para o laboratório e calcule, com o <code>consumo.py</code>, quantos kWh e quantos reais cada uma economiza num mês. Escolha também duas dicas de segurança e diga a que proteção da <a href="el1.html#figura-el1-2">Figura EL1.2</a> cada uma se liga.</li>
+<li><strong>Bandeira tarifária.</strong> A ANEEL divulga todo mês a bandeira da conta de luz (verde, amarela ou vermelha) e publica o calendário de divulgação (<a href="https://gov.br/aneel" rel="noopener">gov.br/aneel</a>, <em>Acionamento das Bandeiras Tarifárias</em>). Descubra a bandeira deste mês e quanto ela acrescenta por kWh. Mude a tarifa do <code>conta.py</code> para incluir a bandeira e rode de novo com os números do exercício 10: quanto a mais a escola paga?</li>
+<li><strong>O que simula no Cirkit.</strong> A documentação do Cirkit Designer explica que só algumas peças simulam e que o filtro <strong>Simulation Ready</strong> mostra quais (<a href="https://cirkitdesigner.com/docs" rel="noopener">cirkitdesigner.com/docs</a>, guia <em>Simulation Support</em>). Procure, com o filtro ligado, a bateria de 9 V, o suporte de pilhas, a chave, o botão e o multímetro, e faça uma lista do que simula e do que não simula. Entregue a lista ao professor: o capítulo <a href="el2.html">EL2</a> usa o multímetro.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>A tabela tem os quatro equipamentos, com todas as colunas preenchidas</li>
+<li>Todo número tem unidade, e a observação diz quando o valor é o máximo da etiqueta</li>
+<li>Fiz a conta na planilha ou no <code>consumo.py</code> e conferi uma linha na calculadora</li>
+<li>O checklist de segurança da bancada está preenchido e assinado</li>
+<li>Sei explicar para que serve o disjuntor, o DR, o DPS e o terra</li>
+<li>O <code>EL1-primeiro-circuito</code> acende o LED no Cirkit, e anotei os três testes</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre tensão e corrente? Use a analogia da caixa d’água.</li>
+<li>Dê três condutores e três isolantes do laboratório.</li>
+<li>O que querem dizer os símbolos <strong>~</strong> e <strong>⎓</strong> numa etiqueta? Dê um exemplo de aparelho de cada tipo.</li>
+<li>Por que o disjuntor não protege uma pessoa de choque? Qual dispositivo protege?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>A etiqueta de uma impressora diz “127 V~ 60 Hz 4 A”. Qual é a potência máxima? Ligada 2 horas por dia, 22 dias por mês, nessa potência, quantos kWh gasta?</li>
+<li>Rode o <code>consumo.py</code> para 2 ventiladores de 130 W, 6 horas por dia, 22 dias, em 127 V. Cole a saída e confira a energia na calculadora.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Um chuveiro de 5.500 W existe em 127 V e em 220 V. Calcule a corrente de cada um. Por que a fiação do de 127 V precisa ser mais grossa?</li>
+<li>Com a pele seca (100 kΩ) e molhada (1 kΩ), calcule a corrente pelo corpo numa tomada de 127 V. Compare com a <a href="el1.html#figura-el1-2">Figura EL1.2</a>: por que não se mexe em equipamento com a mão molhada?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Etiquetas e proteções (no papel).</strong> Etiqueta A, de um notebook: “Entrada: 100–240 V~ 50/60 Hz 1,5 A. Saída: 20 V ⎓ 3,25 A”. Etiqueta B, de um micro-ondas: “127 V~ 60 Hz 1.400 W”. Etiqueta C, de um roteador: “Entrada: 12 V ⎓ 1 A”. (a) Em cada etiqueta, o aparelho recebe CA ou CC? Aponte o símbolo (na A, o que o carregador recebe e o que entrega). (b) Calcule a potência de saída do carregador do notebook. (c) Calcule a corrente do micro-ondas e a energia do mês, com 20 minutos por dia durante 30 dias. (d) Um colega diz: “a tomada do laboratório tem disjuntor, então não tem perigo de choque”. Em duas linhas, o que está errado?</p>
+<p><strong>Tarefa 2 — Quanto custa o banho (no celular ou no computador).</strong> Crie <code>chuveiro.py</code>, no estilo do <code>consumo.py</code>: pergunta a potência do chuveiro (W), a tensão (V), os minutos de banho por pessoa por dia e quantas pessoas, e mostra a corrente, a energia em 30 dias (kWh) e o custo a R$ 0,80 por kWh. Rode com 5.500 W, 220 V, 10 minutos e 4 pessoas, e depois com números seus (pode inventar). Envie o arquivo e um print das duas saídas.</p>
+<p><strong>Na correção, esteja pronto para:</strong> mostrar a linha que transforma minutos em horas, explicar o ÷ 1.000 e dizer o que muda na corrente se o chuveiro for de 127 V.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CA e CC</td>
+<td>Acerta as três etiquetas, apontando o símbolo</td>
+</tr>
+<tr>
+<td>Contas</td>
+<td>Potência, corrente e kWh certos, com unidade</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td>Disjuntor protege a fiação; DR protege pessoas</td>
+</tr>
+<tr>
+<td>Programa</td>
+<td><code>chuveiro.py</code> roda, converte minutos em horas, resultados certos</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-el1-1"><strong>Questão SAEP EL1.1 — Muito fácil.</strong> Um usuário abriu um chamado no help desk: perdeu o carregador do notebook e quer usar um de outra marca que encontrou na gaveta do laboratório. Antes de responder, a técnica leu a etiqueta do carregador da gaveta: “Entrada: 100–240 V~ 50/60 Hz 1,5 A. Saída: 19 V ⎓ 3,42 A”. Que tensão esse carregador entrega ao notebook, e de que tipo é a corrente?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> 19 V, em corrente contínua.</li>
+<li><strong>B)</strong> 19 V, em corrente alternada.</li>
+<li><strong>C)</strong> De 100 a 240 V, em corrente alternada.</li>
+<li><strong>D)</strong> 3,42 V, em corrente contínua.</li>
+</ul>
+<p class="questao" id="questao-saep-el1-2"><strong>Questão SAEP EL1.2 — Fácil.</strong> Para o relatório de consumo do laboratório, um técnico leu a etiqueta do projetor: “127 V~ 60 Hz 250 W”. O projetor fica ligado 4 horas por dia, durante 20 dias de aula no mês. Quanta energia o projetor gasta no mês?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> 1 kWh.</li>
+<li><strong>B)</strong> 5 kWh.</li>
+<li><strong>C)</strong> 20 kWh.</li>
+<li><strong>D)</strong> 20.000 kWh.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>SENAI, <em>Eletroeletrônica Aplicada</em> (2012).</strong> Cap. 2, Eletroestática (p. 15 a 22); cap. 3, seções 3.1 a 3.3 (p. 29 a 37): CA, CC, tensão, corrente, potência e energia; cap. 5, Riscos elétricos (p. 97 a 103).</li>
+<li><strong>Platt, <em>Eletrônica para Makers</em>.</strong> Cap. 1: o Experimento 3, “Seu primeiro circuito”, é o circuito do Passo 7; o quadro “Histórico: o watt”, no Experimento 4, explica watts = volts × ampères.</li>
+<li><strong>Documentação do Cirkit Designer</strong>, <a href="https://cirkitdesigner.com/docs" rel="noopener">cirkitdesigner.com/docs</a>: primeiros passos e simulação.</li>
+<li><strong>Procel</strong>, <a href="https://procelinfo.com.br" rel="noopener">procelinfo.com.br</a>: o <strong>Selo Procel</strong> traz o consumo em kWh por mês.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> até aqui você confiou na etiqueta. No capítulo <a href="el2.html">EL2</a> você pega o <strong>multímetro</strong> e mede tensão, corrente e resistência. E a <strong>Lei de Ohm</strong> do Passo 4 vira a ferramenta para escolher o resistor do LED no ESP32.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Ler a etiqueta</span></div>
+<p>O SAEP cobra as grandezas elétricas e o consumo de energia: tensão, corrente, corrente contínua ou alternada, e quanto um equipamento gasta no mês. Na prova, aparece a etiqueta de um carregador ou de um projetor, e você tira dela a resposta, às vezes com a conta de watts por horas em kWh. Na Preparação para o SAEP, no fim do livro, este assunto aparece junto com um programa em Python que faz a mesma conta.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="parte2.html"><span>Anterior</span><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a><a class="prox" href="el2.html"><span>Próximo</span><b>EL2</b> Multímetro e Lei de Ohm</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A carga elétrica e o choquinho da maçaneta</a></li><li class="n3"><a href="#passo-2">2. Condutores e isolantes no cabo de força</a></li><li class="n3"><a href="#passo-3">3. Tensão, corrente, CC e CA na etiqueta</a></li><li class="n3"><a href="#passo-4">4. Resistência e o caminho da corrente pelo corpo</a></li><li class="n3"><a href="#passo-5">5. Aterramento, disjuntor, DR, DPS e a tomada de três pinos</a></li><li class="n3"><a href="#passo-6">6. Potência, energia e a tabela do laboratório</a></li><li class="n3"><a href="#passo-7">7. O primeiro circuito no Cirkit Designer</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html" aria-current="page"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

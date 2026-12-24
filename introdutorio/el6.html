@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EL6 Sensores e datasheet | Introdutório</title>
+<meta name="description" content="EL6, Sensores e datasheet. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">EL6</p>
+<h1>Sensores e datasheet</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Semanas</dt><dd>17 a 20</dd></div><div><dt>Habilidades</dt><dd>H78</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Sensor, transdutor e atuador</a></li><li class="n3"><a href="#passo-2">2. O datasheet é o contrato</a></li><li class="n3"><a href="#passo-3">3. O divisor de tensão, previsto em Python</a></li><li class="n3"><a href="#passo-4">4. Montar e ler o LDR</a></li><li class="n3"><a href="#passo-5">5. O botão e o repique</a></li><li class="n3"><a href="#passo-6">6. Luz e botão no mesmo loop</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capEL06">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O <strong>primeiro sensor de verdade da estação de monitoramento</strong>: um sensor de luz (<strong>LDR</strong>) e um botão no ESP32, lidos no mesmo <code>loop</code>. A cada segundo, o Monitor Serial mostra a luz do laboratório, e cada toque no botão conta <strong>uma vez só</strong>. Junto, você entrega a <strong>ficha do datasheet</strong> do LDR preenchida: faixa, precisão, alimentação e tempo de resposta.</p></div><div class="arquivos"><p><a class="botao" href="codigo/el6.zip" download>Baixar os arquivos do EL6</a></p><details><summary>Ver a lista (4 arquivos)</summary><ul><li><a href="codigo/el6/botao.ino">botao.ino</a></li><li><a href="codigo/el6/divisor.py">divisor.py</a></li><li><a href="codigo/el6/estacao_luz.ino">estacao_luz.ino</a></li><li><a href="codigo/el6/luz.ino">luz.ino</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No capítulo <a href="el5.html">EL5</a>, o alarme “sentia” a porta e a presença com botões no lugar dos sensores. Botão só tem 0 e 1. O mundo de verdade não: a luz da sala passa por todos os valores entre o escuro e o sol. Alguém precisa traduzir essa grandeza em tensão para o ESP32, e esse é o papel do sensor. Da Lógica, você traz o <code>for</code> (capítulo <a href="lp8.html">LP8</a>), as listas e os dicionários (capítulos <a href="lp9.html">LP9</a> e <a href="lp10.html">LP10</a>): com eles, prevê as leituras antes de montar e as resume depois.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Sensor, transdutor e atuador</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">quem traduz o mundo para o circuito</span></div>
+<p>Um <strong>transdutor</strong> converte uma forma de energia em outra: luz em variação de resistência, som em tensão, tensão em som. O <strong>sensor</strong> é o transdutor que fica na entrada: ele detecta uma grandeza física (luz, temperatura, presença, distância) e entrega um sinal elétrico que <strong>acompanha</strong> essa grandeza de um jeito conhecido. O <strong>atuador</strong> fica na saída: recebe um sinal elétrico e age no mundo, como o LED, o buzzer, o relé e o motor do capítulo <a href="el4.html">EL4</a>. O caminho completo da estação é: grandeza → sensor → sinal elétrico → ESP32 → decisão → atuador.</p>
+</div>
+<p>O sensor <strong>digital</strong> entrega 0 ou 1, como o botão e o sensor de presença PIR: você lê com <code>digitalRead</code>. O <strong>analógico</strong> entrega uma tensão com qualquer valor numa faixa, como o LDR: você lê com <code>analogRead</code>.</p>
+<figure id="figura-el6-1"><a aria-label="Ampliar a figura EL6.1" class="ampliar" href="figuras/figEL61.webp"><img alt="No alto, o caminho do dado: grandeza física (luz), sensor (LDR), sinal elétrico (0 a 3,3 V), ESP32 (analogRead) e atuador (LED, buzzer, relé). Embaixo, sete cartões de tipos de sensor, cada um com princípio, exemplo e tipo de saída: resistivo (LDR, NTC; analógica), capacitivo (tela do celular, umidade; analógica ou digital), indutivo (detecta metal sem encostar; digital), óptico (infravermelho do controle remoto, torneira automática; digital), temperatura (NTC, LM35, DHT22; analógica ou serial), presença PIR (calor do corpo em movimento; digital) e ultrassônico (tempo do eco, sensor de ré; pulso digital).. O caminho do dado, do mundo físico ao atuador, e os tipos de sensor mais comuns, com o tipo de saída de cada um." height="923" loading="lazy" src="figuras/figEL61.webp" width="1800"/></a><figcaption><b>Figura EL6.1</b> O caminho do dado, do mundo físico ao atuador, e os tipos de sensor mais comuns, com o tipo de saída de cada um.</figcaption></figure>
+<p>Faça no caderno: diga o sensor, a grandeza, o tipo de saída e o atuador de (a) a luz do corredor que acende quando alguém passa, (b) o ar-condicionado que desliga quando a sala chega a 22 °C e (c) a torneira automática do banheiro.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> O datasheet é o contrato</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">datasheet</span></div>
+<p>O <strong>datasheet</strong> (folha de dados) é o documento em que o fabricante diz o que o componente aguenta, como ele se comporta e como ligar. Errar a documentação do Python dá erro na tela; errar o datasheet pode queimar a peça. As tabelas que importam são quatro. <strong>Máximos absolutos</strong> (<em>absolute maximum ratings</em>): o limite em que o componente se estraga; nunca é valor de projeto. <strong>Condições recomendadas de operação</strong> (<em>recommended operating conditions</em>): a faixa em que o fabricante garante que tudo funciona como descrito; é por ela que você projeta. <strong>Valores típicos</strong> (<em>typ</em>): a média das peças, não a garantia; projete com o mínimo e o máximo. <strong>Precisão</strong> (<em>accuracy</em>): quanto cada leitura pode errar.</p>
+</div>
+<p>Você já viu isso no capítulo <a href="el4.html">EL4</a>: o pino do ESP32 aguenta cerca de 40 mA, mas a turma projeta com 10 mA. Um é limite; o outro, projeto. Agora a ficha do LDR da estação, o <strong>GL5528</strong> (5 mm). Baixe o datasheet (pesquise “GL5528 datasheet”), confira cada linha e copie a ficha no caderno: ela é parte da entrega.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Pergunta ao datasheet</th>
+<th scope="col">O que diz (GL5528)</th>
+<th scope="col">O que muda no seu projeto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qual a alimentação?</td>
+<td>Tensão máxima: 150 V (máximo absoluto); potência máxima: 100 mW</td>
+<td>Com 3,3 V, sobra muita folga</td>
+</tr>
+<tr>
+<td>Qual a faixa?</td>
+<td>Cerca de 8 a 20 kΩ com 10 lux (sala bem escura); 1 MΩ ou mais no escuro total</td>
+<td>Define o resistor fixo do divisor (Passo 3)</td>
+</tr>
+<tr>
+<td>Qual a precisão?</td>
+<td>De 8 a 20 kΩ entre peças iguais: mais de 100% de diferença</td>
+<td>Serve para “claro ou escuro”, não para medir lux</td>
+</tr>
+<tr>
+<td>Qual o tempo de resposta?</td>
+<td>Cerca de 20 ms para reagir à luz e 30 ms para voltar no escuro</td>
+<td>Ler uma vez por segundo é de sobra</td>
+</tr>
+<tr>
+<td>Tem polaridade?</td>
+<td>Não: os dois terminais são iguais</td>
+<td>Pode ligar de qualquer lado</td>
+</tr>
+</tbody>
+</table></div>
+<p>Repare na terceira linha: dois LDRs do mesmo saco dão leituras bem diferentes na mesma luz, e isso não é defeito. Por isso a estação usa o LDR para decidir “a luz está acesa?”, e não para dizer quantos lux tem a sala.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O divisor de tensão, previsto em Python</h3><p> O ESP32 não mede resistência: ele mede <strong>tensão</strong>. Para transformar a resistência do LDR em tensão, você usa o <strong>divisor de tensão</strong> do capítulo <a href="el2.html">EL2</a>: o LDR fica entre o 3,3 V e o pino, e um resistor fixo fica entre o pino e o GND. A tensão no pino:</p>
+<div class="code plain"><pre tabindex="0">V_pino = 3,3 × R_fixo ÷ (R_LDR + R_fixo)
+</pre></div>
+<p>Com muita luz, o LDR tem resistência baixa e a tensão sobe; no escuro, a resistência dispara e a tensão cai perto de 0 V. E o resistor fixo? Uma regra prática é usar um valor perto da <strong>média geométrica</strong> das resistências do LDR no claro e no escuro: com uns 1 kΩ sob luz forte e uns 100 kΩ tapado, √(1.000 × 100.000) = 10.000. Por isso, <strong>10 kΩ</strong>.</p>
+<p>Antes de montar, preveja as leituras. O <code>analogRead</code> do ESP32 devolve de <strong>0 a 4095</strong> (0 V a cerca de 3,3 V); o do Arduino Uno, de 0 a 1023 (0 a 5 V). O porquê fica para o capítulo <a href="el7.html">EL7</a>. Crie <code>divisor.py</code>, com um dicionário (capítulo <a href="lp10.html">LP10</a>) e um <code>for</code> (capítulo <a href="lp8.html">LP8</a>):</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="sd">"""Divisor de tensão do LDR: tensão e leitura esperadas (capítulo EL6)."""</span>
+<span class="n">VCC</span> <span class="o">=</span> <span class="mf">3.3</span>        <span class="c1"># tensão do ESP32, em volts</span>
+<span class="n">R_FIXO</span> <span class="o">=</span> <span class="mi">10_000</span>  <span class="c1"># resistor fixo do divisor, em ohms</span>
+
+<span class="c1"># resistência do LDR em cada situação, em ohms (valores aproximados)</span>
+<span class="n">situacoes</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"lanterna no LDR"</span><span class="p">:</span> <span class="mi">1_000</span><span class="p">,</span>
+    <span class="s2">"luz do laboratório"</span><span class="p">:</span> <span class="mi">5_000</span><span class="p">,</span>
+    <span class="s2">"fim de tarde"</span><span class="p">:</span> <span class="mi">20_000</span><span class="p">,</span>
+    <span class="s2">"LDR tapado com o dedo"</span><span class="p">:</span> <span class="mi">100_000</span><span class="p">,</span>
+    <span class="s2">"escuro total"</span><span class="p">:</span> <span class="mi">1_000_000</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'situação'</span><span class="si">:</span><span class="s2">22</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'LDR (Ω)'</span><span class="si">:</span><span class="s2">&gt;9</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'tensão'</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'leitura'</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">nome</span><span class="p">,</span> <span class="n">r_ldr</span> <span class="ow">in</span> <span class="n">situacoes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">tensao</span> <span class="o">=</span> <span class="n">VCC</span> <span class="o">*</span> <span class="n">R_FIXO</span> <span class="o">/</span> <span class="p">(</span><span class="n">r_ldr</span> <span class="o">+</span> <span class="n">R_FIXO</span><span class="p">)</span>
+    <span class="n">leitura</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">tensao</span> <span class="o">/</span> <span class="n">VCC</span> <span class="o">*</span> <span class="mi">4095</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">nome</span><span class="si">:</span><span class="s2">22</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">r_ldr</span><span class="si">:</span><span class="s2">&gt;9</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">tensao</span><span class="si">:</span><span class="s2">&gt;6.2f</span><span class="si">}</span><span class="s2"> V </span><span class="si">{</span><span class="n">leitura</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p>Rode <code>python divisor.py</code>:</p>
+<div class="code plain"><pre tabindex="0">situação                 LDR (Ω)   tensão  leitura
+lanterna no LDR             1000   3.00 V     3723
+luz do laboratório          5000   2.20 V     2730
+fim de tarde               20000   1.10 V     1365
+LDR tapado com o dedo     100000   0.30 V      372
+escuro total             1000000   0.03 V       41
+</pre></div>
+<p>O <code>_</code> em <code>10_000</code> só facilita a leitura: o Python ignora. Guarde a tabela para o Passo 4.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Montar e ler o LDR</h3><p> No Cirkit Designer, abra o projeto do ESP32 e monte (Figura EL6.2a):</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Componente</th>
+<th scope="col">Pino</th>
+<th scope="col">Liga em (ESP32 DevKitC)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LDR (fotorresistor)</td>
+<td>um terminal / outro terminal</td>
+<td>3V3 / GPIO 34</td>
+</tr>
+<tr>
+<td>Resistor 10 kΩ</td>
+<td>um lado / outro lado</td>
+<td>GPIO 34 / GND</td>
+</tr>
+<tr>
+<td>Botão “Chamado”</td>
+<td>um lado / outro lado</td>
+<td>GPIO 25 / GND</td>
+</tr>
+</tbody>
+</table></div>
+<p>O GPIO 34 está no <strong>ADC1</strong> (GPIO 32 a 39), que continua lendo com o Wi-Fi ligado; os pinos do ADC2 param, e a estação usa Wi-Fi no capítulo <a href="el9.html">EL9</a>. O botão usa o <code>INPUT_PULLUP</code> do capítulo <a href="el5.html">EL5</a>.</p>
+<figure id="figura-el6-2"><a aria-label="Ampliar a figura EL6.2" class="ampliar" href="figuras/figEL62.webp"><img alt="Dois painéis. À esquerda, o esquema: o 3V3 do ESP32 vai ao LDR; do LDR, um nó vai ao GPIO 34 e ao resistor de 10 kΩ, que termina no GND; notas dizem que muita luz dá leitura perto de 4095 e escuro, perto de 0. Embaixo, o botão Chamado entre o GPIO 25 e o GND, com a indicação do pull-up interno do ESP32. À direita, o gráfico da tensão no GPIO 25 durante um toque: sai de 3,3 V, cai e sobe várias vezes por alguns milissegundos e fica em 0 V. Abaixo, duas faixas: o código ingênuo conta 4 toques; o código com debounce espera 50 ms de sinal parado e conta 1.. O LDR no divisor de tensão e o botão com pull-up interno (a). O repique do contato quando o botão é apertado, e o que o debounce faz com ele (b)." height="900" loading="lazy" src="figuras/figEL62.webp" width="1800"/></a><figcaption><b>Figura EL6.2</b> O LDR no divisor de tensão e o botão com pull-up interno (a). O repique do contato quando o botão é apertado, e o que o debounce faz com ele (b).</figcaption></figure>
+<p>Crie <code>luz.ino</code>. Ainda sem o botão, só o LDR:</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// Capítulo EL6 - Passo 4: ler o LDR no GPIO 34 (ADC1)</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PINO_LDR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">34</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<span class="w">  </span><span class="c1">// GPIO 34 é só de entrada: analogRead não precisa de pinMode</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">luz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">analogRead</span><span class="p">(</span><span class="n">PINO_LDR</span><span class="p">);</span><span class="w">  </span><span class="c1">// de 0 (escuro) a 4095 (muita luz)</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"Luz: "</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">luz</span><span class="p">);</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<p>Rode a simulação e clique no LDR: o Cirkit mostra um controle para mudar a luz. Faça no caderno a <strong>tabela de conferência</strong> (Situação, Esperado do Passo 3, Lido, Bate?) com luz forte, média e escuro. Os números não serão idênticos aos do Python, porque o LDR simulado tem a curva dele, mas o <strong>sentido</strong> tem de bater: mais luz, número maior. Se o seu Cirkit não tiver o controle de luz, troque o LDR por um potenciômetro de 10 kΩ (extremos no 3V3 e no GND, meio no GPIO 34): é o mesmo divisor, girado à mão.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">desconfie do número parado</span></div>
+<p><strong>4095 fixo</strong>, mesmo mudando a luz, é o pino preso no 3,3 V: o resistor de 10 kΩ não chegou ao GND. <strong>0 fixo</strong> é o pino preso no GND: o LDR está solto ou o fio foi para outro pino. Nenhum desses erros aparece na compilação. Antes de culpar o sensor, confira a tabela de ligações linha por linha.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O botão e o repique</h3><p> Agora o botão “Chamado”: cada toque registra que alguém pediu ajuda na bancada. Você quer contar os toques. O jeito óbvio é guardar a leitura anterior e somar 1 a cada <strong>descida</strong> do sinal: <code>if (anterior == HIGH &amp;&amp; atual == LOW) toques++;</code>. Monte isso em <code>botao.ino</code> (completo em <code>codigo/</code>), aperte 10 vezes e compare com o contador. No simulador, deve dar 10; numa bancada de verdade, pode dar 30.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">repique (bounce)</span></div>
+<p>Os contatos de metal do botão batem e quicam por alguns milissegundos antes de assentar, como uma bola no chão. Para você, foi um toque; para o ESP32, que roda o <code>loop</code> milhares de vezes por segundo, foram várias descidas (Figura EL6.2b). Eliminar esse efeito se chama <strong>debounce</strong>: só aceitar a mudança depois que o sinal ficar <strong>parado</strong> por um tempo, como 50 ms. Mais curto que isso, o repique passa; muito mais longo, o botão fica lento.</p>
+</div>
+<p>O botão do simulador não quica, mas o código da estação vai para a placa de verdade, então o debounce entra mesmo assim. Para medir os 50 ms sem travar o programa, use <code>millis()</code>: ele devolve quantos milissegundos se passaram desde que a placa ligou. O <code>delay</code> para tudo; o <code>millis</code> só olha o relógio.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Luz e botão no mesmo loop</h3><p> Com <code>delay(1000)</code> no <code>loop</code>, o ESP32 fica surdo um segundo e perde toques. A saída é guardar <strong>quando</strong> foi a última leitura e só ler de novo quando passar o tempo. Crie <code>estacao_luz.ino</code>:</p>
+<div class="code cpp long"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// Capítulo EL6 - Passo 6: LDR e botão lidos no mesmo loop</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PINO_LDR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">34</span><span class="p">;</span><span class="w">    </span><span class="c1">// ADC1, só entrada</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PINO_BOTAO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">25</span><span class="p">;</span><span class="w">  </span><span class="c1">// botão "Chamado" até o GND</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">INTERVALO_LUZ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span><span class="p">;</span><span class="w">  </span><span class="c1">// ms entre leituras de luz</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">DEBOUNCE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">50</span><span class="p">;</span><span class="w">         </span><span class="c1">// ms para o contato assentar</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">estadoBotao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HIGH</span><span class="p">;</span><span class="w">   </span><span class="c1">// último estado aceito (solto)</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">ultimaLeitura</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HIGH</span><span class="p">;</span><span class="w"> </span><span class="c1">// última leitura crua do pino</span>
+<span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">momentoMudanca</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">ultimaLuz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">toques</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">PINO_BOTAO</span><span class="p">,</span><span class="w"> </span><span class="n">INPUT_PULLUP</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Estacao: luz e botao"</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">agora</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">millis</span><span class="p">();</span>
+
+<span class="w">  </span><span class="c1">// 1) Botão, com debounce</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">leitura</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">digitalRead</span><span class="p">(</span><span class="n">PINO_BOTAO</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">leitura</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">ultimaLeitura</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">momentoMudanca</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">agora</span><span class="p">;</span><span class="w">  </span><span class="c1">// mexeu: recomeça a contar o tempo</span>
+<span class="w">    </span><span class="n">ultimaLeitura</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">leitura</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">agora</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">momentoMudanca</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">DEBOUNCE</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">leitura</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">estadoBotao</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">estadoBotao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">leitura</span><span class="p">;</span><span class="w">   </span><span class="c1">// ficou parado mais de 50 ms: vale</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">estadoBotao</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">LOW</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">toques</span><span class="o">++</span><span class="p">;</span>
+<span class="w">      </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"Chamado na bancada: toque "</span><span class="p">);</span>
+<span class="w">      </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">toques</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c1">// 2) Luz, uma vez por segundo</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">agora</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">ultimaLuz</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">INTERVALO_LUZ</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ultimaLuz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">agora</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">luz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">analogRead</span><span class="p">(</span><span class="n">PINO_LDR</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"Luz: "</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">luz</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>O tipo <code>unsigned long</code> guarda inteiros grandes e sem sinal, que é o que o <code>millis()</code> devolve. E <code>agora - ultimaLuz &gt;= INTERVALO_LUZ</code> pergunta “já passou um segundo desde a última leitura?”. Em Python seria assim:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">O que você quer</th>
+<th scope="col">Python</th>
+<th scope="col">Arduino (C++)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Esperar parado</td>
+<td><code>time.sleep(1)</code></td>
+<td><code>delay(1000)</code></td>
+</tr>
+<tr>
+<td>Olhar o relógio</td>
+<td><code>time.monotonic()</code> (segundos)</td>
+<td><code>millis()</code> (milissegundos)</td>
+</tr>
+<tr>
+<td>Somar 1</td>
+<td><code>toques += 1</code></td>
+<td><code>toques++;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Rode, mude a luz e aperte o botão:</p>
+<div class="code plain"><pre tabindex="0">Luz: 2731
+Chamado na bancada: toque 1
+Luz: 2730
+Luz: 372
+Chamado na bancada: toque 2
+</pre></div>
+<p>A luz chega a cada segundo, e cada toque aparece na hora, uma vez só. Faça commit dos arquivos com a mensagem “Estação: LDR e botão com debounce” e push.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">a ficha vai no README</span></div>
+<p>Cole no README a ficha do Passo 2, com o link do PDF, a tabela de conferência do Passo 4 e uma linha dizendo <strong>por que</strong> o resistor é de 10 kΩ e o pino é o 34. Quando alguém trocar o LDR por outro modelo, a primeira pergunta vai ser “de onde veio esse 10 kΩ?”. A resposta tem de estar escrita, com a fonte.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O Monitor mostra 4095 o tempo todo</td>
+<td>O resistor de 10 kΩ não chega ao GND, ou o GPIO 34 está direto no 3V3</td>
+<td>Confira o resistor entre o GPIO 34 e o GND</td>
+</tr>
+<tr>
+<td>O Monitor mostra 0 o tempo todo</td>
+<td>O LDR está solto ou não chega ao 3V3, ou o fio foi para outro pino</td>
+<td>Confira o LDR entre o 3V3 e o GPIO 34, e o número do pino no código</td>
+</tr>
+<tr>
+<td>A leitura sobe no escuro</td>
+<td>O LDR e o resistor estão trocados no divisor</td>
+<td>Destroque, ou trate no código: número maior é escuro</td>
+</tr>
+<tr>
+<td>Com o Wi-Fi ligado, o <code>analogRead</code> para de mudar</td>
+<td>O sensor está num pino do ADC2 (como o GPIO 25, 26 ou 27)</td>
+<td>Use um pino do ADC1: GPIO 32 a 39</td>
+</tr>
+<tr>
+<td>Um toque no botão conta várias vezes</td>
+<td>Repique: o código não tem debounce</td>
+<td>Use o debounce com <code>millis()</code> do Passo 6</td>
+</tr>
+<tr>
+<td>O botão às vezes não conta nada</td>
+<td>Há um <code>delay</code> longo no <code>loop</code>, e o toque acontece durante a espera</td>
+<td>Troque o <code>delay</code> pelo teste com <code>millis()</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “monte a ficha técnica do LDR GL5528 com faixa, precisão, alimentação e tempo de resposta”. Compare linha por linha com o datasheet. É comum a IA misturar modelos ou chamar de “alimentação” o que é máximo absoluto. Cada linha da ficha precisa da página do PDF. Depois peça um debounce para ESP32 e confira: usa <code>delay</code> ou <code>millis</code>? Compara com <code>LOW</code>?</p>
+<h2 id="no-celular">No celular</h2>
+<p>No Pydroid 3, rode o <code>divisor.py</code> com <code>R_FIXO</code> igual a <code>1_000</code> e a <code>1_000_000</code> e compare as faixas. No navegador, abra o datasheet do GL5528 e ache a tabela de características. Se o celular tem app de luxímetro (ele usa o sensor de luz perto da câmera frontal), meça a bancada, a janela e embaixo da mesa.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sensor / transdutor / atuador</td>
+<td>Sensor / transducer / actuator</td>
+</tr>
+<tr>
+<td>Folha de dados</td>
+<td>Datasheet</td>
+</tr>
+<tr>
+<td>Máximos absolutos</td>
+<td>Absolute maximum ratings</td>
+</tr>
+<tr>
+<td>Condições recomendadas de operação</td>
+<td>Recommended operating conditions</td>
+</tr>
+<tr>
+<td>Valor típico</td>
+<td>Typical value (typ)</td>
+</tr>
+<tr>
+<td>Precisão, exatidão</td>
+<td>Accuracy</td>
+</tr>
+<tr>
+<td>Faixa de medição</td>
+<td>Measuring range</td>
+</tr>
+<tr>
+<td>Tempo de resposta</td>
+<td>Response time</td>
+</tr>
+<tr>
+<td>Fotorresistor</td>
+<td>Photoresistor, light-dependent resistor (LDR)</td>
+</tr>
+<tr>
+<td>Divisor de tensão</td>
+<td>Voltage divider</td>
+</tr>
+<tr>
+<td>Repique / eliminar o repique</td>
+<td>Bounce / debounce</td>
+</tr>
+<tr>
+<td>Sensor de presença</td>
+<td>Passive infrared sensor (PIR)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) Acrescente um LED de aviso no GPIO 19 (com 220 Ω) que acende quando alguém apaga a luz do laboratório. Escolha o limite pela sua tabela de conferência, sem chutar. (b) Troque o botão por um <strong>sensor PIR</strong> (HC-SR501), depois de ler o datasheet: qual alimentação, a saída é segura para 3,3 V, precisa de debounce?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem, com o computador, o Cirkit Designer e o kit da bancada. Cada exercício diz como conferir sozinho: a saída que o programa deve mostrar, o número que o Monitor Serial deve dar ou o que o circuito deve fazer. Anote em <code>estacao/eletro/lista-el6.md</code>, uma seção por exercício. Os programas Python e os sketches novos (cada um na subpasta com o nome dele, como <code>resumo/resumo.ino</code>) ficam na mesma pasta. No fim da aula: commit, push e a rotina de saída do capítulo <a href="lp3.html">LP3</a>. Todas as montagens usam o 3V3 do ESP32: LDR, potenciômetro, resistores e botões. O sensor nunca recebe mais que a placa entrega, e nenhum pino recebe 5 V.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>O divisor de cabeça para baixo.</strong> Copie o <code>divisor.py</code> para <code>divisor_invertido.py</code> e troque as posições: agora o resistor fixo fica entre o 3,3 V e o pino, e o LDR entre o pino e o GND. Mude só a linha da tensão: o resistor que está <strong>embaixo</strong> é o que vai no numerador. <em>Confira:</em> lanterna <code>0.30 V</code> e <code>372</code>; luz do laboratório <code>1.10 V</code> e <code>1365</code>; fim de tarde <code>2.20 V</code> e <code>2730</code>; tapado <code>3.00 V</code> e <code>3723</code>; escuro total <code>3.27 V</code> e <code>4054</code>. As leituras são as do Passo 3 de trás para a frente: agora, número maior é <strong>escuro</strong>. Escreva qual linha do Erro comum esse divisor explica.</li>
+<li><strong>O potenciômetro no ADC.</strong> No Cirkit, troque o LDR por um potenciômetro de 10 kΩ, como no plano B do Passo 4 (extremos no 3V3 e no GND, terminal do meio no GPIO 34), e rode o <code>luz.ino</code>. Gire até um extremo, até o outro e deixe no meio. <em>Confira:</em> um extremo perto de 0, o outro perto de 4095 e o meio perto de 2048. Inverta os fios dos extremos: o sentido de giro se inverte, e o meio continua perto de 2048. Na placa de verdade, os números perto das pontas podem “grudar” antes de chegar a 0 ou a 4095: o capítulo <a href="el7.html">EL7</a> explica por quê.</li>
+<li><strong>Mais rápido, mais devagar.</strong> No <code>estacao_luz.ino</code>, troque o <code>INTERVALO_LUZ</code> para 250 e rode por 10 segundos, contados no relógio. Depois troque para 5000 e repita, apertando o botão várias vezes no meio. <em>Confira:</em> com 250, cerca de 40 linhas “Luz:” em 10 segundos; com 5000, só 2. Nos dois casos, cada toque aparece <strong>na hora</strong>, uma vez só: o intervalo da luz não atrasa o botão. Agora compare com o <code>luz.ino</code> do Passo 4: o que aconteceria com um botão lido no mesmo <code>loop</code> que um <code>delay(5000)</code>? Volte o intervalo para 1000.</li>
+<li><strong>Quando o <code>millis()</code> dá a volta.</strong> O <code>millis()</code> guarda um <code>unsigned long</code> de 32 bits: ele conta até 2³² − 1 e volta a zero. No <code>&gt;&gt;&gt;</code>, calcule em dias quanto tempo leva até a volta (<code>2 ** 32</code> milissegundos). Calcule também quanto duraria se você guardasse o <code>millis()</code> num inteiro <strong>com sinal</strong> de 32 bits (<code>2 ** 31</code>) e num <code>int</code> de 16 bits do Arduino Uno (<code>2 ** 15 - 1</code>, em segundos). <em>Confira:</em> cerca de 49,7 dias; cerca de 24,9 dias; e só cerca de 32,8 segundos no Uno. A estação fica ligada semanas seguidas: por isso o capítulo usa <code>unsigned long</code>, e a conta <code>agora - ultimaLuz</code> continua certa mesmo depois da volta.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>E se o LDR fosse lido com <code>digitalRead</code>?</strong> Crie <code>digital_ou_nao.py</code>: use o dicionário de situações do <code>divisor.py</code> e, num <code>for</code>, calcule a tensão no GPIO 34 e diga, com <code>if</code>/<code>elif</code>/<code>else</code>, como o pino seria lido como entrada <strong>digital</strong>: HIGH, zona proibida ou LOW, com os limites do capítulo <a href="el5.html">EL5</a> (<code>0.25 * 3.3</code> e <code>0.75 * 3.3</code>). <em>Confira:</em> lanterna, <code>3.00 V</code>, HIGH; luz do laboratório, <code>2.20 V</code>, zona proibida; fim de tarde, <code>1.10 V</code>, zona proibida; tapado e escuro total, LOW. A situação mais comum da sala cai justamente na zona proibida. Escreva por que o LDR pede <code>analogRead</code> e um limite escolhido por você no código, e não <code>digitalRead</code>.</li>
+<li><strong>Duas peças, a mesma luz.</strong> O datasheet do GL5528 (Passo 2) admite de 8 kΩ a 20 kΩ com 10 lux. Crie <code>duas_pecas.py</code>, com uma lista das duas resistências e um <code>for</code>, que mostra a leitura esperada de cada peça com o resistor de 10 kΩ, e depois a leitura do escuro total (1 MΩ). <em>Confira:</em> <code>2275</code> com 8 kΩ, <code>1365</code> com 20 kΩ e <code>41</code> no escuro. Duas estações iguais, na mesma sala, podem ler 900 pontos de diferença, e as duas estão certas. Escolha um limite para “luz apagada” que funcione para <strong>as duas</strong> peças e justifique com os três números.</li>
+<li><strong>O mesmo divisor no ESP32 e no Uno.</strong> Crie <code>uno_esp32.py</code>: para cada situação do dicionário, calcule a fração <code>R_FIXO / (R_LDR + R_FIXO)</code>, e com ela a tensão e a leitura no ESP32 (3,3 V, de 0 a 4095) e no Uno (5 V, de 0 a 1023), lado a lado. <em>Confira:</em> lanterna, <code>3723</code> no ESP32 e <code>930</code> no Uno; luz do laboratório, <code>2730</code> e <code>682</code>; fim de tarde, <code>1365</code> e <code>341</code>; tapado, <code>372</code> e <code>93</code>; escuro, <code>41</code> e <code>10</code>. As tensões mudam com a alimentação, mas a <strong>fração</strong> não: a leitura dividida pelo máximo (4095 ou 1023) dá quase o mesmo número nas duas placas. Escreva por que isso é bom para quem troca de placa.</li>
+<li><strong>Três estações, três números parados.</strong> O Monitor de três estações mostrou: estação A, <code>Luz: 4095</code> em todas as leituras; estação B, <code>Luz: 0</code> em todas; estação C, <code>Luz: 372</code> com a lanterna e <code>Luz: 3723</code> com o LDR tapado. Escreva, para cada uma, a causa mais provável e o fio que você conferiria primeiro. Depois faça uma cópia do projeto do Passo 4 para cada estação, ponha o defeito que você suspeita e simule. <em>Confira:</em> o Monitor da sua cópia tem de mostrar o mesmo padrão da estação. Se não mostrar, a suspeita está errada. A Boa prática do Passo 4 e o exercício 1 ajudam a separar os três casos.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li><strong>O debounce à mão.</strong> Copie para <code>debounce.py</code> esta lista de leituras do botão, tiradas a cada 10 ms (1 é solto, 0 é apertado; o <code>[1] * 10</code> é uma lista com dez 1): <code>amostras = [1] * 10 + [0, 0, 1, 1, 0, 1, 0] + [0] * 13 + [1, 0, 1] + [1] * 17 + [0] * 15 + [1] * 15</code>. Com um <code>for</code>, conte os toques de dois jeitos: o ingênuo do <code>botao.ino</code> (cada descida de 1 para 0) e o do <code>estacao_luz.ino</code>, traduzido para Python com as mesmas variáveis (<code>estado_botao</code>, <code>ultima_leitura</code>, <code>momento_mudanca</code>, <code>toques</code>) e uma variável <code>agora</code> que soma 10 a cada leitura. Mostre o momento em que cada toque foi aceito. <em>Confira:</em> são <code>80</code> leituras (800 ms); o ingênuo conta <code>5</code> toques, e o com debounce de 50 ms conta <code>2</code>, o primeiro aceito em <code>220 ms</code>. Teste com <code>DEBOUNCE = 5</code> e com <code>DEBOUNCE = 200</code>: 3 e 0 toques. Explique, com a lista, de onde vem o toque a mais e por que o de 200 ms não conta nem o aperto limpo.</li>
+<li><strong>O aviso que pisca à toa.</strong> No fim da tarde, a luz fica perto do limite, e um aviso com limite único (aceso abaixo de 1000) acende e apaga sem parar. Crie <code>histerese.py</code> com estas leituras: <code>1180, 1060, 1020, 990, 1010, 980, 1005, 700, 650, 995, 1030, 1150, 1080, 1120, 1250</code>. Conte, com um <code>for</code> e uma variável <code>aceso</code> (<code>True</code> ou <code>False</code>), quantas vezes o aviso troca de estado com o limite único. Depois conte com <strong>dois</strong> limites: acende abaixo de 900, e só apaga acima de 1100. <em>Confira:</em> <code>6</code> trocas com o limite único e <code>2</code> com os dois limites. Os dois limites se chamam <strong>histerese</strong>, e são o que o termostato do ar-condicionado faz. Diga em que leitura o aviso acende e em qual apaga.</li>
+<li><strong>O botão de urgência.</strong> Acrescente ao <code>estacao_luz.ino</code> (cópia <code>dois_botoes.ino</code>) um segundo botão, “Urgente”, no GPIO 26, até o GND, com <code>INPUT_PULLUP</code> e o <strong>seu próprio</strong> debounce: variáveis novas para o estado, a última leitura, o momento da mudança e a contagem. A mensagem é “URGENTE na bancada: toque ” e o número. <em>Confira:</em> aperte “Chamado”, “Urgente” e “Chamado” de novo, inclusive com os dois apertados ao mesmo tempo: o Monitor mostra “Chamado na bancada: toque 1”, “URGENTE na bancada: toque 1” e “Chamado na bancada: toque 2”, e a luz continua chegando a cada segundo. O GPIO 26 é do ADC2, que para com o Wi-Fi: vale para o botão? Responda com o Erro comum.</li>
+<li><strong>O resumo de 10 segundos.</strong> Acrescente ao <code>estacao_luz.ino</code> (cópia <code>resumo.ino</code>) um terceiro relógio: a cada 10 segundos, com <code>millis()</code> e uma variável <code>ultimoResumo</code>, mostre “Resumo: N chamados nos ultimos 10 s (total: T)”, em que N conta só os toques da janela, e zera depois do resumo, e T é o total desde que a placa ligou. <em>Confira:</em> aperte 3 vezes nos primeiros 10 segundos e 1 vez nos 10 seguintes: os resumos mostram <code>3</code> (total 3) e depois <code>1</code> (total 4), e uma janela sem toque mostra <code>0</code>. A luz e os toques continuam saindo na hora. Sem <code>delay</code> em lugar nenhum.</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>O debounce do Arduino.</strong> O exemplo <em>Debounce on a Pushbutton</em> da documentação oficial do Arduino (docs.arduino.cc, <em>Built-in Examples</em>, <em>Digital</em>, <em>Debounce</em>) faz o mesmo que o seu <code>estacao_luz.ino</code>, com outros nomes. Monte uma tabela com as variáveis dele e as suas, lado a lado, e diga qual é o tempo de debounce dele. O que o exemplo faz com o LED a cada toque? Faça o seu ESP32 fazer o mesmo com o LED do GPIO 19.</li>
+<li><strong>A conta do resistor e o LDR sem ADC.</strong> O guia <em>Photocells</em> da Adafruit (<a href="https://learn.adafruit.com/photocells" rel="noopener">learn.adafruit.com/photocells</a>) traz, na página <em>Using a Photocell</em>, a fórmula de Axel Benz para escolher o resistor do divisor: compare com a média geométrica do Passo 3. A mesma página tem uma seção bônus que lê o LDR <strong>sem</strong> pino analógico, com um capacitor carregando pelo LDR. Explique, com a constante de tempo R × C do capítulo <a href="el3.html">EL3</a>, por que mais luz dá um tempo menor.</li>
+<li><strong>O ADC do ESP32 em milivolts.</strong> A página <em>ADC</em> da documentação do Arduino-ESP32 (<a href="https://docs.espressif.com" rel="noopener">docs.espressif.com</a>, <em>Arduino-ESP32</em>, API, <em>ADC</em>) mostra a função <code>analogReadMilliVolts()</code> e a tabela das atenuações do ESP32, com a faixa de tensão que cada uma mede. Ache a faixa da atenuação de 11 dB e explique por que, na placa de verdade, o LDR com a lanterna (3,0 V no Passo 3) já fica perto de 4095, e o pino nem chegou a 3,3 V. Troque o <code>analogRead</code> por <code>analogReadMilliVolts</code> no <code>luz.ino</code> e compare com a tensão prevista pelo <code>divisor.py</code>.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>A ficha do datasheet do LDR está no caderno e no README, com o link do PDF</li>
+<li>O <code>divisor.py</code> roda e a tabela de leituras esperadas está guardada</li>
+<li>O LDR está no GPIO 34, com o resistor de 10 kΩ para o GND, e a leitura muda com a luz</li>
+<li>A tabela de conferência (esperado × lido) tem pelo menos três situações</li>
+<li>O <code>estacao_luz.ino</code> mostra a luz a cada segundo e conta cada toque uma vez só, sem <code>delay</code></li>
+<li>O commit está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre sensor, transdutor e atuador? Dê um exemplo de cada no laboratório.</li>
+<li>Diga se a saída é analógica ou digital, e qual função você chamaria no ESP32: LDR, sensor PIR, botão, potenciômetro.</li>
+<li>Num datasheet, qual é a diferença entre “máximo absoluto” e “condição recomendada de operação”? Por qual dos dois você projeta?</li>
+<li>O que é o repique de um botão? Por que o ESP32 percebe, e você não?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Rode o <code>divisor.py</code> com <code>R_FIXO</code> de 1 kΩ, 10 kΩ e 1 MΩ e anote, para cada um, a diferença entre a leitura com lanterna e tapado. Qual separa melhor o claro do escuro?</li>
+<li>Escreva em C++ um trecho que imprime “escuro” quando a leitura do LDR é menor que 1000, “meia-luz” até 2500 e “claro” acima disso. Escreva a mesma decisão em Python, com <code>if</code>/<code>elif</code>/<code>else</code> (capítulo <a href="lp7.html">LP7</a>).</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Preencha a ficha do Passo 2 para o sensor de temperatura LM35 (alimentação, faixa, precisão a 25 °C, mV por °C). A alimentação dele cabe no 3V3 do ESP32? A saída passa de 3,3 V em algum ponto da faixa?</li>
+<li>No <code>estacao_luz.ino</code>, o que acontece com <code>DEBOUNCE</code> de 2 ms? E de 2000 ms? Pense num técnico apertando o botão.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Divisor e datasheet no papel.</strong> (a) No divisor do Passo 3 (3,3 V e resistor fixo de 10 kΩ), o LDR está com 30 kΩ. Calcule a tensão no GPIO 34 e a leitura aproximada (de 0 a 4095). (b) Leia o trecho do datasheet de um sensor de presença:</p>
+<div class="code plain"><pre tabindex="0">HC-SR501 PIR motion sensor
+Operating voltage ........ 4.5 V to 20 V DC
+Output ................... High 3.3 V / Low 0 V
+Detection range .......... up to 7 m, angle &lt; 120°
+Delay time ............... 0.3 s to 5 min (adjustable)
+Block time ............... 2.5 s
+Operating temperature .... -15 °C to +70 °C
+</pre></div>
+<p>Responda: a saída é analógica ou digital? Dá para alimentar pelo pino 3V3 do ESP32? E a saída pode ir direto num GPIO?</p>
+<p><strong>Tarefa 2 — O resumo da luz (no celular ou no computador).</strong> A estação mostrou estas leituras no Monitor Serial, uma por segundo: <code>2710, 2725, 2698, 2731, 380, 365, 2702, 3690, 3712, 2715</code>. Crie <code>leituras.py</code> com essa lista e, usando um <code>for</code> (sem <code>min</code>, <code>max</code> nem <code>sum</code>), mostre a menor leitura, a maior, a média com uma casa decimal e em quantas leituras a sala estava clara (acima de 2000). Envie o arquivo e um print da saída.</p>
+<p><strong>Na correção, esteja pronto para:</strong> dizer o que aconteceu na sala nas leituras 380 e 365 e perto de 3700, mostrar a linha que conta as leituras claras e explicar por que o HC-SR501 não vai no 3V3.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Divisor</td>
+<td>A tensão (cerca de 0,8 V) e a leitura (cerca de 1000) estão certas, com a conta mostrada</td>
+</tr>
+<tr>
+<td>Datasheet</td>
+<td>Classifica a saída como digital e justifica a alimentação e a saída com os números do trecho</td>
+</tr>
+<tr>
+<td>Programa</td>
+<td>O <code>leituras.py</code> usa <code>for</code>, sem <code>min</code>, <code>max</code> e <code>sum</code>, e a saída está certa</td>
+</tr>
+<tr>
+<td>Explicação</td>
+<td>Interpreta as leituras como situações da sala, sem ler o código</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-el6-1"><strong>Questão SAEP EL6.1 — Fácil.</strong> Uma técnica vai ligar um sensor novo à estação do laboratório, que só tem 3,3 V disponível. No datasheet do sensor, ela encontra: “Absolute maximum supply voltage: 6 V”; “Recommended operating supply voltage: 3.3 V to 5.5 V”; “Typical supply voltage: 5 V”. Ela pode alimentar o sensor com 3,3 V?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Não, porque o sensor só funciona no valor típico, que é 5 V.</li>
+<li><strong>B)</strong> Sim, porque 3,3 V está dentro das condições recomendadas de operação, a faixa em que o fabricante garante o funcionamento.</li>
+<li><strong>C)</strong> Sim, e também poderia usar 6 V, porque qualquer tensão até o máximo absoluto é segura para o projeto.</li>
+<li><strong>D)</strong> Não, porque o sensor precisa da tensão máxima, 6 V, para que as leituras saiam com precisão.</li>
+</ul>
+<p class="questao" id="questao-saep-el6-2"><strong>Questão SAEP EL6.2 — Média.</strong> Um técnico montou o sensor de luz da estação: o LDR entre o pino 3V3 e o GPIO 34 do ESP32, e um resistor de 10 kΩ que deveria ir do GPIO 34 ao GND. O código lê <code>analogRead(34)</code> a cada segundo. O Monitor Serial mostra <code>Luz: 4095</code> em todas as leituras, com a lanterna ligada ou com o LDR tapado. Qual é a causa mais provável?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> O LDR foi ligado invertido; como ele tem polaridade, precisa ser virado.</li>
+<li><strong>B)</strong> Faltou <code>pinMode(34, INPUT_PULLUP)</code> no <code>setup()</code> para ligar o resistor interno do pino.</li>
+<li><strong>C)</strong> A sala está clara demais; basta escurecer o laboratório para a leitura cair.</li>
+<li><strong>D)</strong> O resistor de 10 kΩ não está chegando ao GND; sem ele não existe divisor de tensão, e o pino fica no 3,3 V através do LDR.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Platt, <em>Eletrônica para Makers</em>.</strong> Experimento 23, “Sacudir e repicar” (o repique do botão) e Experimento 33, “Verificando o mundo real” (sensor resistivo num divisor, lido pela entrada analógica do Arduino).</li>
+<li><strong>Datasheet do GL5528</strong> (fotorresistor de 5 mm): a tabela de características, com a resistência com 10 lux, no escuro, e os tempos de resposta.</li>
+<li><strong>Cirkit Designer</strong>, <a href="https://cirkitdesigner.com/docs/platforms/esp32" rel="noopener">cirkitdesigner.com/docs/platforms/esp32</a>: ADC1, ADC2 e os pinos só de entrada.</li>
+<li><strong>Documentação do Arduino</strong>, docs.arduino.cc: <code>analogRead</code>, <code>millis</code> e o exemplo <em>Debounce</em>. <strong>Arduino-ESP32</strong> (Espressif), página <em>ADC</em>: os 12 bits do ESP32.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> a estação lê a luz, mas fala “2730”, e ninguém sabe o que é isso. No capítulo <a href="el7.html">EL7</a>, você descobre como o ESP32 transforma tensão em número e converte a leitura em volts, em porcentagem de luz e, com um sensor de temperatura, em graus Celsius.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Datasheet na mão</span></div>
+<p>A capacidade é ler um datasheet e ligar o sensor dentro do que o fabricante garante. Uma questão mostra os valores máximo, recomendado e típico de alimentação, ou o LDR que sempre lê 4095, com luz ou no escuro, por causa de uma ligação errada. Na Preparação para o SAEP, no fim do livro, este assunto aparece junto com a escolha do tipo de dado para guardar cada leitura no banco.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="el5.html"><span>Anterior</span><b>EL5</b> Eletrônica digital e portas lógicas</a><a class="prox" href="el7.html"><span>Próximo</span><b>EL7</b> Conversão analógico-digital</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Sensor, transdutor e atuador</a></li><li class="n3"><a href="#passo-2">2. O datasheet é o contrato</a></li><li class="n3"><a href="#passo-3">3. O divisor de tensão, previsto em Python</a></li><li class="n3"><a href="#passo-4">4. Montar e ler o LDR</a></li><li class="n3"><a href="#passo-5">5. O botão e o repique</a></li><li class="n3"><a href="#passo-6">6. Luz e botão no mesmo loop</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html" aria-current="page"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

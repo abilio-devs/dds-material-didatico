@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP3 Git e GitHub desde o primeiro dia | Introdutório</title>
+<meta name="description" content="LP3, Git e GitHub desde o primeiro dia. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">LP3</p>
+<h1>Git e GitHub desde o primeiro dia</h1>
+<dl><div><dt>Tempo</dt><dd>11 aulas</dd></div><div><dt>Semanas</dt><dd>3 a 5</dd></div><div><dt>Habilidades</dt><dd>H67, H69</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Entenda as duas ferramentas</a></li><li class="n3"><a href="#passo-2">2. Crie a sua conta no GitHub</a></li><li class="n3"><a href="#passo-3">3. Transforme a pasta em repositório</a></li><li class="n3"><a href="#passo-4">4. Diga ao Git o que ignorar</a></li><li class="n3"><a href="#passo-5">5. Escreva o README</a></li><li class="n3"><a href="#passo-6">6. O primeiro commit</a></li><li class="n3"><a href="#passo-7">7. Envie para o GitHub</a></li><li class="n3"><a href="#passo-8">8. Organize o trabalho com Issues e quadro</a></li><li class="n3"><a href="#passo-9">9. A rotina de todo dia</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capLP03">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O repositório <code>triagem</code> no seu GitHub, com um <code>README.md</code> que explica o projeto, um <code>.gitignore</code> que deixa de fora o que não deve subir, pelo menos três commits com mensagens claras e um quadro de tarefas com o primeiro Issue do projeto.</p></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No capítulo <a href="lp2.html">LP2</a> você mandou o projeto num .zip pelo canal da turma. Funciona, mas o .zip não conta a história: o que mudou, quando, quem mudou e por quê. Se amanhã o programa parar de funcionar, você não tem como voltar para a versão de ontem. Equipes de desenvolvimento resolvem isso com <strong>controle de versão</strong>, e a ferramenta que o mercado usa é o Git. A partir de hoje, todo dia de aula termina com o seu código no GitHub.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Entenda as duas ferramentas</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">Git e GitHub</span></div>
+<p>O <strong>Git</strong> é um programa que roda no seu computador e guarda “fotos” do projeto, chamadas <strong>commits</strong>. Cada commit registra o que mudou, quem mudou, quando e uma mensagem explicando por quê. O <strong>GitHub</strong> é um site que guarda uma cópia do seu repositório na nuvem, para você trabalhar em qualquer computador, mostrar o projeto e trabalhar em equipe. Git é a ferramenta; GitHub é um dos lugares onde ela guarda o trabalho.</p>
+</div>
+
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">as áreas do Git</span></div>
+<p>O arquivo passa por quatro lugares. Você edita na <strong>pasta de trabalho</strong>, escolhe o que vai entrar na próxima foto com <code>git add</code> (área de <strong>preparação</strong>), tira a foto com <code>git commit</code> (fica no <strong>repositório local</strong>) e envia para o GitHub com <code>git push</code>. O caminho de volta é <code>git clone</code> ou <code>git pull</code>.</p>
+</div>
+<figure id="figura-lp3-1"><a aria-label="Ampliar a figura LP3.1" class="ampliar" href="figuras/fig31.webp"><img alt="Pasta de trabalho, preparação, repositório local e GitHub, ligados por git add, git commit e git push, com git clone e git pull no caminho de volta. As áreas do Git e os comandos que levam o código de uma para outra." height="613" loading="lazy" src="figuras/fig31.webp" width="1800"/></a><figcaption><b>Figura LP3.1</b> As áreas do Git e os comandos que levam o código de uma para outra.</figcaption></figure>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Crie a sua conta no GitHub</h3><p> Entre em <a href="https://github.com" rel="noopener">github.com</a> e crie uma conta. Escolha um nome de usuário profissional, porque ele vai aparecer no seu portfólio e no seu currículo: <code>ana-ribeiro-dev</code> funciona, <code>xX_anaGamer_Xx</code> não. Ative a verificação em duas etapas assim que o site oferecer.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Transforme a pasta em repositório</h3><p> Abra o Git Bash no VS Code, entre na pasta <code>triagem</code> e rode:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>init
+git<span class="w"> </span>config<span class="w"> </span>user.name<span class="w"> </span><span class="s2">"Ana Ribeiro"</span>
+git<span class="w"> </span>config<span class="w"> </span>user.email<span class="w"> </span><span class="s2">"o-email-da-sua-conta@exemplo.com"</span>
+git<span class="w"> </span>status
+</pre></div>
+<p>O que deve aparecer: o <code>git status</code> lista os seus arquivos em vermelho, como <em>untracked</em> (ainda não acompanhados pelo Git).</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">configuração só no projeto</span></div>
+<p>Repare que não usamos <code>--global</code> no <code>git config</code>. O computador do laboratório é compartilhado: com <code>--global</code>, o próximo aluno faria commits com o seu nome. Sem ele, o nome vale só dentro da pasta <code>triagem</code>.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Diga ao Git o que ignorar</h3><p> Crie o arquivo <code>.gitignore</code> na pasta <code>triagem</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1"># .gitignore - o que NÃO vai para o repositório</span>
+.venv/
+__pycache__/
+.env
+</pre></div>
+<p>Rode <code>git status</code> de novo: a pasta <code>.venv</code> sumiu da lista. Ela é grande, muda de computador para computador e pode ser recriada a qualquer momento com o <code>requirements.txt</code>.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">segredos fora do código</span></div>
+<p>Senhas, chaves de acesso e endereços de banco de dados <strong>nunca</strong> vão para o repositório, nem em repositório privado. Eles ficam num arquivo <code>.env</code>, que está no <code>.gitignore</code>, e o programa lê esse arquivo quando roda. Você vai usar isso de verdade em Banco de Dados. Robôs varrem o GitHub o tempo todo atrás de senhas esquecidas no código.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Escreva o README</h3><p> O <code>README.md</code> é a primeira coisa que alguém vê no seu repositório. Ele é escrito em <strong>Markdown</strong>, um jeito simples de formatar texto:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"># Triagem de chamados
+
+Programa que recebe e organiza os chamados do laboratório.
+Projeto da disciplina de Lógica de Programação.
+
+## Como rodar
+
+1. Crie o ambiente: `python -m venv .venv`
+2. Ative: `source .venv/Scripts/activate`
+3. Instale: `python -m pip install -r requirements.txt`
+4. Rode: `python ficha_bonita.py`
+
+## Autora
+
+Ana Ribeiro, 2º ano de Desenvolvimento de Sistemas
+</pre></div>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Você escreve</th>
+<th scope="col">Vira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code># Título</code></td>
+<td>Título grande</td>
+</tr>
+<tr>
+<td><code>## Seção</code></td>
+<td>Subtítulo</td>
+</tr>
+<tr>
+<td><code>**negrito**</code></td>
+<td><strong>negrito</strong></td>
+</tr>
+<tr>
+<td><code>1. item</code></td>
+<td>Lista numerada</td>
+</tr>
+<tr>
+<td><code>`codigo`</code></td>
+<td>Código no meio do texto</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O primeiro commit</h3>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>status
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Cria projeto de triagem com ficha e ambiente"</span>
+git<span class="w"> </span>log<span class="w"> </span>--oneline
+</pre></div>
+<p>Depois do <code>git add .</code>, o <code>git status</code> mostra os arquivos em verde: estão na preparação. O <code>git log --oneline</code> mostra o commit com um código curto, como <code>a3f9c21</code>.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">mensagens de commit</span></div>
+<p>Escreva o que o commit <strong>faz</strong>, com verbo no presente e em uma linha: “Adiciona prioridade na ficha”, “Corrige acento no nome da sala”. “Atualizações”, “aaa” e “agora vai” não dizem nada a quem vier depois, e quem vem depois quase sempre é você mesmo. Faça commits pequenos: um assunto por commit.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Envie para o GitHub</h3><p> No GitHub, clique em <strong>New repository</strong>, dê o nome <code>triagem</code>, deixe <strong>sem</strong> README e <strong>sem</strong> .gitignore (você já tem os seus) e clique em <strong>Create repository</strong>. O site mostra o endereço do repositório. Copie e rode:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>origin<span class="w"> </span>https://github.com/seu-usuario/triagem.git
+git<span class="w"> </span>branch<span class="w"> </span>-M<span class="w"> </span>main
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>main
+</pre></div>
+<p>Na primeira vez, abre uma janela para você entrar na sua conta do GitHub pelo navegador. Depois do push, atualize a página do repositório: o seu código e o README estão lá.</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Organize o trabalho com Issues e quadro</h3><p> No repositório, abra a aba <strong>Issues</strong> e crie o Issue “Mostrar a prioridade com cor na ficha”. Depois, na aba <strong>Projects</strong>, crie um projeto no modelo <strong>Board</strong> (quadro), com as colunas <em>A fazer</em>, <em>Fazendo</em> e <em>Feito</em>, e adicione o Issue em <em>A fazer</em>.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">Issue e Kanban</span></div>
+<p>Um <strong>Issue</strong> é um registro de tarefa, problema ou ideia, com número, descrição e responsável. Parece um chamado de help desk, e não é coincidência: é a mesma ideia aplicada ao próprio desenvolvimento. O <strong>Kanban</strong> é o quadro em que cada cartão anda da esquerda para a direita conforme o trabalho avança. Equipes de verdade começam o dia olhando esse quadro.</p>
+</div>
+<p>Quando terminar a tarefa, escreva no commit <code>Closes #1</code>, por exemplo <code>git commit -m "Mostra prioridade com cor. Closes #1"</code>. Depois do push, o GitHub fecha o Issue sozinho. A palavra precisa ser em inglês: <em>closes</em>, <em>fixes</em> ou <em>resolves</em>.</p>
+<h3 class="passo" id="passo-9"><span class="num">9</span> A rotina de todo dia</h3><p> A partir de hoje, toda aula começa e termina assim:</p>
+<figure id="figura-lp3-2"><a aria-label="Ampliar a figura LP3.2" class="ampliar" href="figuras/fig32.webp"><img alt="Começo da aula: git clone ou git pull e pip install; fim da aula: git status, add e commit, push, conferir no GitHub, sair da conta e remover a credencial. A rotina de começo e fim de aula no computador compartilhado." height="855" loading="lazy" src="figuras/fig32.webp" width="1800"/></a><figcaption><b>Figura LP3.2</b> A rotina de começo e fim de aula no computador compartilhado.</figcaption></figure>
+<p>Para remover a credencial (passo 6), abra o PowerShell e rode o bloco inteiro, até a linha do <code>git credential-manager erase</code>:</p>
+<div class="code sh"><div class="cbar"><span>PowerShell</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="sh">@"</span>
+<span class="sh">protocol=https</span>
+<span class="sh">host=github.com</span>
+<span class="sh">"@</span> <span class="p">|</span> <span class="n">git</span> <span class="n">credential-manager</span> <span class="nb">erase</span>
+</pre></div>
+<p>O comando entrega ao gerenciador de credenciais do Git duas informações: qual protocolo e qual site. Ele apaga a senha guardada para esse endereço. Para conferir, rode <code>git push</code> de novo: se abrir a janela pedindo login, a credencial foi removida (feche a janela sem entrar). Sem isso, o próximo aluno que usar a máquina consegue enviar código para a sua conta.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span></div>
+<p>No começo da aula, o seu colega de dupla precisa saber em que pé está o projeto sem perguntar. Um quadro atualizado e mensagens de commit claras respondem por você.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fatal: not a git repository</code></td>
+<td>Você não está dentro da pasta do repositório</td>
+<td><code>pwd</code> para conferir e <code>cd triagem</code></td>
+</tr>
+<tr>
+<td><code>Author identity unknown</code></td>
+<td>Faltou o <code>git config</code> de nome e e-mail nesta pasta</td>
+<td>Rode os dois <code>git config</code> do Passo 3</td>
+</tr>
+<tr>
+<td><code>error: src refspec main does not match any</code></td>
+<td>Você tentou dar push antes do primeiro commit</td>
+<td>Faça <code>git add</code> e <code>git commit</code> antes</td>
+</tr>
+<tr>
+<td><code>! [rejected] ... (fetch first)</code></td>
+<td>O GitHub tem commits que a sua pasta não tem (você trabalhou em outra máquina)</td>
+<td><code>git pull</code> e depois <code>git push</code></td>
+</tr>
+<tr>
+<td>A pasta <code>.venv</code> subiu para o GitHub</td>
+<td>O <code>.gitignore</code> foi criado depois do commit</td>
+<td><code>git rm -r --cached .venv</code>, depois commit e push</td>
+</tr>
+<tr>
+<td>O terminal pede usuário e senha e a senha não funciona</td>
+<td>O GitHub não aceita mais senha pelo terminal</td>
+<td>Feche e rode o push de novo; entre pela janela do navegador</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Rode <code>git diff</code> antes de um commit, copie a saída e peça a uma IA: “sugira uma mensagem de commit curta, em português, com verbo no presente, para estas mudanças”. Compare com a mensagem que você teria escrito. A da IA descreve o <strong>porquê</strong> ou só lista arquivos? Regra: <strong>nunca cole numa IA um arquivo <code>.env</code>, uma senha ou um token</strong>. O que você cola numa IA pode ficar guardado fora do seu controle.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Instale o app <strong>GitHub Mobile</strong>. Dá para ver o seu repositório, ler o README, comentar e fechar Issues e mover cartões no quadro. Experimente: crie um Issue pelo celular com uma ideia para o programa de triagem e veja-o aparecer no quadro do computador.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repositório</td>
+<td>Repository (repo)</td>
+</tr>
+<tr>
+<td>Foto do projeto</td>
+<td>Commit</td>
+</tr>
+<tr>
+<td>Área de preparação</td>
+<td>Staging area</td>
+</tr>
+<tr>
+<td>Enviar, trazer</td>
+<td>Push, pull</td>
+</tr>
+<tr>
+<td>Clonar</td>
+<td>Clone</td>
+</tr>
+<tr>
+<td>Ramo</td>
+<td>Branch</td>
+</tr>
+<tr>
+<td>Tarefa registrada</td>
+<td>Issue</td>
+</tr>
+<tr>
+<td>Quadro de tarefas</td>
+<td>Kanban board</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Troque de lugar com um colega. Ele clona o seu repositório numa máquina limpa e tenta rodar o projeto seguindo <strong>só</strong> o seu README, sem perguntar nada a você. Cada vez que travar, ele abre um Issue no seu repositório explicando onde travou. Você corrige o README e fecha cada Issue com <code>Closes #n</code> no commit. Depois invertam.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, no computador, na ordem, no Git Bash. Os exercícios 1 a 9 usam um repositório de treino, <code>~/treino/git-almoxarifado</code>, separado da <code>triagem</code>: aqui você pode errar, apagar e refazer à vontade. Como no Passo 3, configure nome e e-mail só nesta pasta, sem <code>--global</code>. E a rotina do Passo 9 continua valendo: no fim de toda aula, push, sair do GitHub e remover a credencial. Cada exercício diz como conferir sozinho. Um recurso novo, que vai acompanhar você: <code>git status --short</code> mostra o mesmo que o <code>git status</code>, uma linha por arquivo, com duas letras na frente: <code>??</code> para arquivo que o Git não acompanha, <code>A</code> para arquivo novo na preparação e <code>M</code> para arquivo modificado.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Repositório de treino.</strong> Crie a pasta, entre nela, rode <code>git init</code> e os dois <code>git config</code> do Passo 3. Grave a primeira linha do inventário com <code>echo "cabo HDMI 2 m; 6 unidades" &gt; inventario.txt</code>. Rode <code>git status --short</code> três vezes: logo depois de criar o arquivo, depois do <code>git add inventario.txt</code> e depois do commit. <em>Confira:</em> aparecem <code>?? inventario.txt</code>, depois <code>A  inventario.txt</code> e, no fim, nada. O <code>git log --oneline</code> tem uma linha.</li>
+<li><strong>Três commits pequenos.</strong> Acrescente ao inventário, uma por vez, as linhas <code>cabo de rede 3 m; 15 unidades</code>, <code>mouse USB; 25 unidades</code> e <code>teclado ABNT2; 10 unidades</code> (com <code>&gt;&gt;</code>, como no <a href="lp2.html">LP2</a>) e faça <strong>um commit para cada uma</strong>, com verbo no presente. <em>Confira:</em> o <code>git log --oneline</code> tem 4 linhas, a mais nova em cima, e cada mensagem diz qual item entrou.</li>
+<li><strong>O que mudou?</strong> Corrija no VS Code a quantidade de mouses de 25 para 23 e salve. Rode <code>git status --short</code> e <code>git diff</code>. <em>Confira:</em> o status mostra <code> M inventario.txt</code>; no <code>diff</code>, a linha antiga aparece com <code>-</code> na frente e a nova com <code>+</code>. Só então faça o commit, com uma mensagem que diga o que foi corrigido.</li>
+<li><strong>O <code>.gitignore</code> com padrões.</strong> Crie, na pasta de treino, os arquivos <code>backup.log</code>, <code>erro.log</code> e <code>relatorio.txt</code>, a pasta <code>__pycache__</code> com um arquivo dentro e um <code>.env</code> com a linha <code>SENHA_BANCO=Senha@Exemplo</code>. Essa senha é só um exemplo e não funcionaria em lugar nenhum: banco na nuvem usa senha longa, gerada pelo próprio serviço, e senha que aparece num livro deixou de ser segredo. Rode <code>git status --short</code>. Agora crie o <code>.gitignore</code> com três linhas: <code>*.log</code>, <code>.env</code> e <code>__pycache__/</code>. O <code>*</code> é o mesmo curinga do <a href="lp2.html">LP2</a>. <em>Confira:</em> antes do <code>.gitignore</code>, o status lista 5 itens; depois, só <code>?? .gitignore</code> e <code>?? relatorio.txt</code>. O <code>git check-ignore -v erro.log</code> responde com a linha do <code>.gitignore</code> que esconde o arquivo (<code>.gitignore:1:*.log</code>). Faça o commit.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Subiu o que não devia.</strong> Crie a pasta <code>fotos_grandes</code> com dois arquivos e faça <code>git add .</code> e commit, como se fosse sem querer. Agora conserte do jeito do Erro comum: acrescente <code>fotos_grandes/</code> ao <code>.gitignore</code>, rode <code>git rm -r --cached fotos_grandes</code> e faça um commit. <em>Confira:</em> o <code>git ls-files</code>, que lista o que o Git acompanha, mostra só <code>.gitignore</code>, <code>inventario.txt</code> e <code>relatorio.txt</code>; o <code>ls</code> mostra que a pasta <code>fotos_grandes</code> <strong>continua no seu disco</strong>; o <code>git status --short</code> não mostra nada. O <code>--cached</code> quer dizer “tire do Git, deixe no disco”.</li>
+<li><strong>Olhar o passado.</strong> Rode <code>git log --oneline</code>, copie o código curto do commit em que o mouse entrou e rode <code>git show</code> seguido do código. <em>Confira:</em> o <code>git show</code> mostra a mensagem daquele commit e a linha <code>+mouse USB; 25 unidades</code>, com o 25 de antes da correção. O log tem 8 commits. Explique no caderno: se o <code>.env</code> tivesse entrado num commit, o <code>git show</code> mostraria a senha?</li>
+<li><strong>O treino no GitHub, com um README de verdade.</strong> Crie no GitHub o repositório <code>treino-git</code>, sem README, e envie a pasta de treino com os comandos do Passo 7. Escreva um <code>README.md</code> com: um título, uma frase dizendo o que é o repositório, uma tabela em Markdown com as colunas Item e Quantidade (os quatro itens do inventário), uma lista numerada com os três comandos que você mais usou hoje e um bloco de código com o <code>.gitignore</code>. Faça commit e push. <em>Confira:</em> na página do repositório, a tabela aparece com linhas e colunas, a lista sai numerada e o bloco de código aparece com fundo diferente. Se a tabela saiu como texto corrido, falta a linha de traços (<code>|---|---|</code>) logo abaixo do cabeçalho.</li>
+<li><strong>Duas máquinas, um repositório.</strong> Simule outro computador: clone o <code>treino-git</code> em <code>~/maquina2</code> (<code>git clone</code> com o endereço do repositório), configure nome e e-mail lá dentro, acrescente <code>webcam USB; 4 unidades</code> ao inventário, faça commit e push. Volte para <code>~/treino/git-almoxarifado</code>, sem puxar nada, acrescente uma linha ao <code>relatorio.txt</code>, faça commit e tente o push. <em>Confira:</em> o push é recusado com <code>! [rejected]</code> e <code>(fetch first)</code>, a quarta linha do Erro comum. Rode <code>git pull</code>. Se aparecer <code>fatal: Need to specify how to reconcile divergent branches</code>, o Git está perguntando como juntar os dois históricos: rode uma vez <code>git config pull.rebase false</code> (sem <code>--global</code>) e depois <code>git pull --no-edit</code>. Agora o push passa, o <code>inventario.txt</code> tem a webcam e, depois de um <code>git pull</code> em <code>~/maquina2</code>, o <code>git log --oneline</code> das duas pastas começa pelo mesmo commit.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li><strong>Conflito.</strong> Agora as duas “máquinas” mudam a <strong>mesma linha</strong>. Em <code>~/maquina2</code>, troque a quantidade de cabos HDMI para 5 (um foi emprestado), faça commit e push. Em <code>~/treino/git-almoxarifado</code>, sem puxar, troque a mesma quantidade para 8 (chegaram dois da doação), faça commit e rode <code>git pull --no-edit</code>. <em>Confira:</em> aparece <code>CONFLICT (content): Merge conflict in inventario.txt</code>, e o arquivo ganha três linhas de marcação: <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> e <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. Converse com a “outra máquina” (você mesmo) e decida o número certo: um saiu e dois chegaram, então ficam 7. Apague as marcações, deixe uma linha só com o número certo, salve e faça <code>git add</code> e <code>git commit --no-edit</code>. No fim, o arquivo não tem nenhuma marcação, o <code>git status --short</code> não mostra nada e o push passa. O VS Code mostra botões em cima do conflito (<em>Accept Current</em>, <em>Accept Incoming</em>, <em>Accept Both</em>): use, mas confira o resultado, porque aqui nenhum dos dois lados estava certo.</li>
+<li><strong>Mencionar ou fechar.</strong> No <code>treino-git</code>, abra dois Issues: “Conferir as webcams” e “Contar os projetores”. Faça um commit que só <strong>menciona</strong> o primeiro (mensagem terminada em <code>Ref #1</code>) e outro que <strong>fecha</strong> o segundo (<code>Closes #2</code>), e dê push. <em>Confira:</em> os dois Issues mostram o commit na própria página, mas só o 2 aparece como fechado. Use o número que o GitHub deu a cada Issue, que pode não ser 1 e 2.</li>
+<li><strong>Fim de aula cronometrado.</strong> Faça a rotina inteira do Passo 9 (<a href="lp3.html#figura-lp3-2">Figura LP3.2</a>) no <code>treino-git</code>, com o colega cronometrando: <code>git status</code>, commit, push, sair do GitHub no navegador, remover a credencial pelo PowerShell. <em>Confira:</em> depois da remoção, um <code>git push</code> abre a janela pedindo login (feche sem entrar). Meta: menos de 3 minutos. Na aula seguinte, refaça e compare o tempo.</li>
+<li><strong>Troca de cadeiras: revisão de commits.</strong> Em dupla. Faça um commit com a mensagem <code>update</code>, <strong>sem push</strong>. Troquem de computador: o colega lê o seu <code>git log --oneline</code> e dá nota 0, 1 ou 2 para cada mensagem, pelo critério do Para casa. Para a mensagem <code>update</code>, ele propõe outra e você troca com <code>git commit --amend -m "a nova mensagem"</code>. <em>Confira:</em> o <code>git log --oneline</code> tem o mesmo número de commits, e o último tem a mensagem nova. O <code>--amend</code> reescreve o último commit, por isso só se usa <strong>antes</strong> do push: commit que já está no GitHub não se reescreve.</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Ramos (branches).</strong> Crie no <code>treino-git</code> um ramo <code>contagem-maio</code> com <code>git switch -c contagem-maio</code>, faça dois commits nele, volte para o <code>main</code> e junte com <code>git merge contagem-maio</code>. Desenhe no caderno o que aconteceu. Leitura: <em>Pro Git</em>, em português, capítulo 3, <em>Ramificação (Branching) no Git</em>, seção 3.1, <em>Branches em Poucas Palavras</em>, em <a href="https://git-scm.com/book/pt-br/v2" rel="noopener">git-scm.com/book/pt-br/v2</a>.</li>
+<li><strong>README caprichado.</strong> Acrescente ao README do <code>treino-git</code> uma lista de tarefas (<code>- [ ]</code>) e um alerta do GitHub (<code>&gt; [!WARNING]</code>) avisando que o <code>.env</code> nunca sobe. Leitura: <em>Sintaxe básica de escrita e formatação</em>, na documentação do GitHub em português (<a href="https://docs.github.com/pt" rel="noopener">docs.github.com/pt</a>, seção <em>Escrever no GitHub</em>).</li>
+<li><strong>Mensagens com padrão.</strong> Muitas equipes usam a convenção <em>Conventional Commits</em>: <code>feat: acrescenta webcams</code>, <code>fix: corrige quantidade de mouses</code>, <code>docs: explica o .gitignore</code>. Leia a especificação em português (<a href="https://conventionalcommits.org/pt-br/v1.0.0" rel="noopener">conventionalcommits.org/pt-br/v1.0.0</a>), reescreva no caderno as mensagens do seu <code>git log</code> nesse padrão e diga para que serve o tipo no começo da mensagem.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O repositório <code>triagem</code> está no GitHub com o código dos capítulos <a href="lp1.html">LP1</a> e <a href="lp2.html">LP2</a></li>
+<li>O <code>.gitignore</code> deixa de fora <code>.venv/</code>, <code>__pycache__/</code> e <code>.env</code></li>
+<li>O <code>README.md</code> explica o que é o projeto e como rodar</li>
+<li>Há pelo menos três commits com mensagens claras (<code>git log --oneline</code>)</li>
+<li>O quadro tem as colunas A fazer, Fazendo e Feito, com pelo menos um Issue</li>
+<li>Ao sair, você fez push, saiu do GitHub no navegador e removeu a credencial do Windows</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual a diferença entre Git e GitHub?</li>
+<li>O que faz cada comando: <code>git add</code>, <code>git commit</code> e <code>git push</code>?</li>
+<li>Por que a pasta <code>.venv</code> e o arquivo <code>.env</code> ficam no <code>.gitignore</code>? O motivo é o mesmo para os dois?</li>
+<li>Por que, no laboratório, não usamos <code>git config --global</code>?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Reescreva estas mensagens de commit para que digam o que foi feito: “update”, “mudanças”, “arrumei”, “final agora vai”.</li>
+<li>Você trabalhou em casa, fez push, e na escola o <code>git push</code> foi rejeitado. Explique por que e escreva os comandos para resolver.</li>
+<li>Escreva no README do seu projeto uma seção “O que já funciona”, com uma lista de tudo que os seus programas fazem até agora. Faça commit e push.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="8">
+<li>Descubra o que faz o comando <code>git log --oneline --graph</code> e o que significa cada linha da saída.</li>
+<li>Leia sobre o comando <code>git checkout</code> (ou <code>git restore</code>) e use-o para desfazer uma mudança num arquivo <strong>antes</strong> do commit. Explique, com as suas palavras, quando isso salva o seu dia.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — O ciclo do Git (no papel).</strong> (a) Coloque em ordem os comandos de um ciclo de trabalho: <code>git push</code>, <code>git status</code>, <code>git commit -m "..."</code>, <code>git add .</code>. (b) Escreva uma boa mensagem de commit para cada mudança: você corrigiu um erro de digitação no README; você criou o arquivo <code>fila.py</code>; você trocou a cor da prioridade alta para vermelho. (c) Desta lista, diga o que vai no <code>.gitignore</code> e por quê: <code>.venv/</code>, <code>ficha.py</code>, <code>.env</code>, <code>README.md</code>, <code>__pycache__/</code>, <code>requirements.txt</code>.</p>
+<p><strong>Tarefa 2 — Um Issue bem escrito (no celular).</strong> Pelo app GitHub Mobile, abra no seu repositório um Issue com uma ideia de melhoria para o programa de triagem. Escreva como um bom chamado: um título curto, o que deve mudar e por que isso ajuda quem usa. Coloque o Issue na coluna <em>A fazer</em> do quadro e envie o link no canal da turma.</p>
+<p><strong>Na correção, esteja pronto para:</strong> mostrar o <code>git log --oneline</code> do seu repositório e explicar um dos commits. E responder: o que acontece se o <code>.env</code> subir para o GitHub?</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ciclo do Git</td>
+<td>A ordem está certa e você explica o que cada comando faz</td>
+</tr>
+<tr>
+<td>Commits</td>
+<td>As três mensagens são curtas, claras e com verbo no presente</td>
+</tr>
+<tr>
+<td><code>.gitignore</code></td>
+<td>Separou certo o que sobe e o que não sobe, com o motivo</td>
+</tr>
+<tr>
+<td>Issue</td>
+<td>Tem título claro, descrição do que e do porquê, e está no quadro</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-lp3-1"><strong>Questão SAEP LP3.1 — Fácil.</strong> Um técnico alterou o arquivo <code>fila.py</code> e rodou, em ordem, <code>git add .</code> e <code>git commit -m "Corrige prazo da prioridade baixa"</code>. A colega abre o repositório no GitHub e não vê a mudança. Qual é a causa mais provável?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Faltou rodar <code>git push</code> para enviar o commit ao GitHub.</li>
+<li><strong>B)</strong> Faltou rodar <code>git status</code> antes do commit.</li>
+<li><strong>C)</strong> A mensagem do commit precisa ser escrita em inglês para o GitHub aceitar.</li>
+<li><strong>D)</strong> Commits feitos no terminal só aparecem no GitHub no dia seguinte.</li>
+</ul>
+<p class="questao" id="questao-saep-lp3-2"><strong>Questão SAEP LP3.2 — Difícil.</strong> Um aluno enviou por engano, para um repositório público, o arquivo <code>.env</code> com a senha do banco de dados de teste. Ao perceber, ele apagou o arquivo, fez um novo commit e enviou. Sobre essa situação, é correto afirmar que:</p>
+<ul class="alternativas">
+<li><strong>A)</strong> o problema está resolvido, porque o arquivo não existe mais na versão atual do repositório.</li>
+<li><strong>B)</strong> basta tornar o repositório privado a partir de agora para que ninguém tenha visto a senha.</li>
+<li><strong>C)</strong> a senha continua no histórico de commits; é preciso trocar a senha e colocar o <code>.env</code> no <code>.gitignore</code>.</li>
+<li><strong>D)</strong> basta renomear o arquivo para <code>.env.antigo</code>, pois o Git só publica arquivos com nomes conhecidos.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Pro Git</strong>, de Scott Chacon e Ben Straub, gratuito e em português em <a href="https://git-scm.com" rel="noopener">git-scm.com</a>, na seção <em>Book</em>. Capítulos 1 e 2.</li>
+<li><strong>GitHub Skills</strong>, curso prático <em>Introduction to GitHub</em>, em <a href="https://skills.github.com" rel="noopener">skills.github.com</a> (em inglês, feito dentro do próprio GitHub).</li>
+<li><strong>Documentação do GitHub</strong>, em <a href="https://docs.github.com" rel="noopener">docs.github.com</a>, com versão em português: <em>Sobre os Issues</em> e <em>Sobre o Projects</em>.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> até aqui você montou a oficina: linguagem, ambiente e controle de versão. Agora começa o trabalho de técnico de verdade: antes de escrever qualquer linha, entender o problema e desenhar a solução. No capítulo <a href="lp4.html">LP4</a>, você transforma a triagem de um chamado num algoritmo.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Commit não é push</span></div>
+<p>O SAEP pergunta pelo caminho do código no Git: o que fica só na sua máquina e o que chega ao GitHub. Num chamado real, a colega não vê a sua mudança porque faltou o <code>git push</code>, ou uma senha apagada num commit novo continua no histórico. No fim do livro, a Preparação para o SAEP traz questões que misturam este assunto com o <code>.env</code> do banco e as permissões de quem acessa os dados.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="lp2.html"><span>Anterior</span><b>LP2</b> O ambiente do técnico</a><a class="prox" href="lp4.html"><span>Próximo</span><b>LP4</b> Do problema ao algoritmo</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Entenda as duas ferramentas</a></li><li class="n3"><a href="#passo-2">2. Crie a sua conta no GitHub</a></li><li class="n3"><a href="#passo-3">3. Transforme a pasta em repositório</a></li><li class="n3"><a href="#passo-4">4. Diga ao Git o que ignorar</a></li><li class="n3"><a href="#passo-5">5. Escreva o README</a></li><li class="n3"><a href="#passo-6">6. O primeiro commit</a></li><li class="n3"><a href="#passo-7">7. Envie para o GitHub</a></li><li class="n3"><a href="#passo-8">8. Organize o trabalho com Issues e quadro</a></li><li class="n3"><a href="#passo-9">9. A rotina de todo dia</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html" aria-current="page"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

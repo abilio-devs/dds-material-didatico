@@ -1,0 +1,30 @@
+{
+  "tabelas": {
+    "ordem_servico": {
+      "pk": ["num_os"],
+      "colunas": ["num_os", "placa", "modelo", "cpf", "nome_cliente", "servicos"],
+      "exemplo": [
+        {
+          "num_os": 71,
+          "placa": "ABC1D23",
+          "modelo": "Gol",
+          "cpf": "111",
+          "nome_cliente": "Hugo",
+          "servicos": ["óleo", "freio"]
+        },
+        {
+          "num_os": 72,
+          "placa": "XYZ9K87",
+          "modelo": "Uno",
+          "cpf": "222",
+          "nome_cliente": "Íris",
+          "servicos": ["alinhamento"]
+        }
+      ]
+    }
+  },
+  "dependencias": [
+    {"de": ["placa"], "para": ["modelo", "cpf"]},
+    {"de": ["cpf"], "para": ["nome_cliente"]}
+  ]
+}

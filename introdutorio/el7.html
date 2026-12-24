@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EL7 Conversão analógico-digital | Introdutório</title>
+<meta name="description" content="EL7, Conversão analógico-digital. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">EL7</p>
+<h1>Conversão analógico-digital</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Semanas</dt><dd>20 a 23</dd></div><div><dt>Habilidades</dt><dd>H77, H78</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Contínuo × discreto: as gavetas</a></li><li class="n3"><a href="#passo-2">2. Achar o degrau com a mão</a></li><li class="n3"><a href="#passo-3">3. A tensão de referência e as pontas cegas</a></li><li class="n3"><a href="#passo-4">4. Do bruto à grandeza, em Python</a></li><li class="n3"><a href="#passo-5">5. A estação converte no ESP32</a></li><li class="n3"><a href="#passo-6">6. O caminho de volta: PWM</a></li><li class="n3"><a href="#passo-7">7. Conferir as contas da placa em Python</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capEL07">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>Em vez de “2089” e “2480”, o Monitor Serial da estação mostra <strong>24,1 °C</strong> e <strong>62,1 % de luz</strong>. O ESP32 lê um LDR e um sensor de temperatura NTC, converte cada número bruto em unidade física e acende um LED que fica mais forte quando a sala escurece. Depois, um programa Python lê as linhas copiadas do Monitor e <strong>confere as contas da placa</strong>, uma por uma.</p></div><div class="arquivos"><p><a class="botao" href="codigo/el7.zip" download>Baixar os arquivos do EL7</a></p><details><summary>Ver a lista (7 arquivos)</summary><ul><li><a href="codigo/el7/conferir.py">conferir.py</a></li><li><a href="codigo/el7/conversao.py">conversao.py</a></li><li><a href="codigo/el7/degrau_pot/degrau_pot.ino">degrau_pot/degrau_pot.ino</a></li><li><a href="codigo/el7/estacao_ad/estacao_ad.ino">estacao_ad/estacao_ad.ino</a></li><li><a href="codigo/el7/leituras.csv">leituras.csv</a></li><li><a href="codigo/el7/leituras_com_erro.csv">leituras_com_erro.csv</a></li><li><a href="codigo/el7/tabela_bits.py">tabela_bits.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No capítulo <a href="el6.html">EL6</a> você leu o LDR com <code>analogRead</code> e viu um número entre 0 e 4095 subir e descer com a lanterna. Mas quanto vale um “1”? Por que 4095? Agora você abre a caixa-preta do <strong>conversor analógico-digital</strong>, o ADC, e transforma o número em volts, graus e porcentagem.</p>
+<p>Em Lógica, você já escreve funções (capítulo <a href="lp11.html">LP11</a>) e está testando com pytest (capítulo <a href="lp12.html">LP12</a>). Vai usar os dois: a mesma <code>bruto_para_volts()</code> em Python e em C++, e testes que provam que as contas batem.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Contínuo × discreto: as gavetas</h3><p> A tensão do LDR muda aos pouquinhos: entre 1,6500 V e 1,6501 V existem infinitos valores. A memória do ESP32 não guarda infinitos valores; ela guarda números inteiros, com um número fixo de bits.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">quantização</span></div>
+<p>Converter de analógico para digital é <strong>escolher uma gaveta</strong>. O ADC do ESP32 tem <strong>12 bits</strong>: 2¹² = <strong>4096 gavetas</strong>, numeradas de 0 a 4095. A gaveta 0 é 0 V; a 4095 é 3,3 V. Cada um dos 4095 degraus vale 3,3 V ÷ 4095 ≈ <strong>0,806 mV</strong>. Esse é o tamanho do <strong>passo</strong>, ou <strong>resolução</strong>. Qualquer tensão dentro do mesmo degrau vira o mesmo número: a diferença se perde. No Arduino Uno o ADC tem 10 bits (0 a 1023) em 5 V, e o passo é de 4,89 mV, seis vezes maior.</p>
+</div>
+<p>Compare resoluções com um <code>for</code> (capítulo <a href="lp8.html">LP8</a>), em <code>tabela_bits.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">V_REF</span> <span class="o">=</span> <span class="mf">3.3</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Bits  Valores   Passo (mV)"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">bits</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">]:</span>
+    <span class="n">valores</span> <span class="o">=</span> <span class="mi">2</span><span class="o">**</span><span class="n">bits</span>
+    <span class="n">passo_mv</span> <span class="o">=</span> <span class="n">V_REF</span> <span class="o">/</span> <span class="p">(</span><span class="n">valores</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mi">1000</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">bits</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">valores</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="n">passo_mv</span><span class="si">:</span><span class="s2">9.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">Bits  Valores   Passo (mV)
+   8      256      12.941
+  10     1024       3.226
+  12     4096       0.806
+  16    65536       0.050
+</pre></div>
+<p>Mais bits dão degraus menores, mas custam mais: resolução é escolha de projeto.</p>
+<figure id="figura-el7-1"><a aria-label="Ampliar a figura EL7.1" class="ampliar" href="figuras/figEL71.webp"><img alt="Dois gráficos lado a lado. À esquerda, “A escada”: no eixo horizontal, a tensão de entrada de 0 a 3,3 V; no vertical, a leitura de 0 a 4095. Uma reta azul fina mostra a tensão contínua e uma escada laranja mostra a leitura, que sobe em degraus. Um detalhe ampliado mostra que 1,6500 V e 1,6502 V caem no mesmo degrau, a leitura 2047, e que cada degrau tem 0,806 mV. À direita, “O ESP32 real”: a reta ideal tracejada vai de 0 a 4095, e a curva real, em laranja, fica colada no 0 até cerca de 0,15 V e colada no 4095 a partir de cerca de 3,1 V. As duas pontas estão marcadas como “zona cega”, e o meio, como “faixa confiável: 0,15 V a 3,1 V”.. À esquerda, a quantização: a tensão contínua vira degraus de 0,806 mV. À direita, o ADC do ESP32 de verdade, que não enxerga as pontas da faixa." height="900" loading="lazy" src="figuras/figEL71.webp" width="1800"/></a><figcaption><b>Figura EL7.1</b> À esquerda, a quantização: a tensão contínua vira degraus de 0,806 mV. À direita, o ADC do ESP32 de verdade, que não enxerga as pontas da faixa.</figcaption></figure>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Achar o degrau com a mão</h3><p> No Cirkit, monte um ESP32 DevKitC e um potenciômetro de 10 kΩ:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Componente</th>
+<th scope="col">Pino</th>
+<th scope="col">Liga em</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Potenciômetro</td>
+<td>uma ponta</td>
+<td>3V3 do ESP32</td>
+</tr>
+<tr>
+<td>Potenciômetro</td>
+<td>outra ponta</td>
+<td>GND do ESP32</td>
+</tr>
+<tr>
+<td>Potenciômetro</td>
+<td>pino do meio</td>
+<td>GPIO 32</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rode o <code>codigo/degrau_pot/degrau_pot.ino</code>. Ele lê o pino a cada meio segundo e imprime o bruto e a tensão calculada de dois jeitos:</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kt">int</span><span class="w"> </span><span class="n">bruto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">analogRead</span><span class="p">(</span><span class="n">PINO_POT</span><span class="p">);</span><span class="w">       </span><span class="c1">// 0 a 4095</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">errado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bruto</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4095</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">3.3</span><span class="p">;</span><span class="w">      </span><span class="c1">// int / int</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">certo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bruto</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">3.3</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4095</span><span class="p">;</span><span class="w">       </span><span class="c1">// 3.3 é float</span>
+</pre></div>
+<p>Gire até o fim para os dois lados: deve dar 0 e 4095. Gire devagar: cada pulo de 1 é um passo de 0,8 mV. Agora olhe a coluna “errado”:</p>
+<div class="code plain"><pre tabindex="0">2480  errado: 0.000 V  certo: 1.999 V
+</pre></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">a divisão inteira</span></div>
+<p>Em C++, inteiro dividido por inteiro dá <strong>inteiro</strong>: 2480 / 4095 é 0,6, que vira <strong>0</strong>, e 0 × 3,3 = 0. Em Python o <code>/</code> sempre dá <code>float</code> (capítulo <a href="lp5.html">LP5</a>); o que imita o C++ é o <code>//</code>: <code>2480 // 4095 * 3.3</code> também dá <code>0.0</code>. A correção é fazer a conta com um <code>float</code> logo no começo: <code>bruto * 3.3 / 4095</code>. O compilador não avisa nada. Quem precisa saber é você.</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> A tensão de referência e as pontas cegas</h3><p> A conta <code>bruto × 3,3 ÷ 4095</code> é o <strong>modelo simples</strong>: ela supõe que o 4095 corresponde exatamente a 3,3 V, a <strong>tensão de referência</strong>. O ESP32 real é mais complicado, e vale saber em que ele difere do Uno:</p>
+<ul>
+<li>Por dentro, o ADC mede só até cerca de 1 V. Para chegar perto de 3,3 V, o ESP32 usa uma <strong>atenuação</strong>, que reduz a tensão antes de converter. A padrão é a de <strong>11 dB</strong>, com faixa útil de <strong>150 mV a 3100 mV</strong>, segundo a Espressif.</li>
+<li>Fora dessa faixa o ADC <strong>não é linear</strong>: abaixo de uns 0,15 V lê 0, e acima de uns 3,1 V já lê 4095. São as zonas cegas da <a href="el7.html#figura-el7-1">Figura EL7.1</a>.</li>
+<li><code>analogReadMilliVolts(pino)</code> lê direto em milivolts, com a calibração de fábrica.</li>
+<li>Os pinos de <strong>ADC2</strong> (como 4, 25, 26 e 27) param com o Wi-Fi ligado, e a estação usa Wi-Fi no capítulo <a href="el9.html">EL9</a>. Por isso os sensores ficam no <strong>ADC1: GPIO 32 a 39</strong>.</li>
+</ul>
+<p>Monte o divisor para o sensor trabalhar no meio da faixa: o projeto tem que funcionar também na placa real.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Do bruto à grandeza, em Python</h3><p> Antes de mexer na placa, escreva as conversões como funções (capítulo <a href="lp11.html">LP11</a>). Crie <code>conversao.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="sd">"""Capítulo EL7: do número bruto do ADC à grandeza física."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="n">MAXIMO</span> <span class="o">=</span> <span class="mi">4095</span>  <span class="c1"># 12 bits: leituras de 0 a 4095</span>
+<span class="n">V_REF</span> <span class="o">=</span> <span class="mf">3.3</span>  <span class="c1"># tensão que corresponde ao 4095 (V)</span>
+<span class="n">BETA</span> <span class="o">=</span> <span class="mi">3950</span>  <span class="c1"># constante B do NTC, do datasheet (K)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">bruto_para_volts</span><span class="p">(</span><span class="n">bruto</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Converte a leitura bruta (0 a 4095) em volts (0 a 3,3 V)."""</span>
+    <span class="k">return</span> <span class="n">bruto</span> <span class="o">*</span> <span class="n">V_REF</span> <span class="o">/</span> <span class="n">MAXIMO</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">luz_pct</span><span class="p">(</span><span class="n">bruto</span><span class="p">,</span> <span class="n">escuro</span><span class="p">,</span> <span class="n">claro</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Converte a leitura do LDR em % de luz, pela calibração de dois pontos."""</span>
+    <span class="n">pct</span> <span class="o">=</span> <span class="p">(</span><span class="n">bruto</span> <span class="o">-</span> <span class="n">escuro</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span> <span class="o">/</span> <span class="p">(</span><span class="n">claro</span> <span class="o">-</span> <span class="n">escuro</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">pct</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="k">if</span> <span class="n">pct</span> <span class="o">&gt;</span> <span class="mi">100</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">100.0</span>
+    <span class="k">return</span> <span class="n">pct</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ntc_celsius</span><span class="p">(</span><span class="n">bruto</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Converte a leitura do módulo NTC (10 kΩ a 25 °C) em °C.</span>
+
+<span class="sd">    Devolve None se a leitura for 0 ou 4095 (fio solto ou curto).</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">bruto</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">bruto</span> <span class="o">&gt;=</span> <span class="n">MAXIMO</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">razao</span> <span class="o">=</span> <span class="n">bruto</span> <span class="o">/</span> <span class="p">(</span><span class="n">MAXIMO</span> <span class="o">-</span> <span class="n">bruto</span><span class="p">)</span>  <span class="c1"># resistência do NTC ÷ 10 kΩ</span>
+    <span class="n">kelvin</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">razao</span><span class="p">)</span> <span class="o">/</span> <span class="n">BETA</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">/</span> <span class="mf">298.15</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">kelvin</span> <span class="o">-</span> <span class="mf">273.15</span>
+</pre></div>
+<p><strong>Volts</strong> é a regra de três do Passo 1. <strong>Luz</strong> usa uma <strong>calibração de dois pontos</strong>: a leitura com o LDR tapado (<code>escuro</code>) vira 0 %, a com luz máxima (<code>claro</code>) vira 100 %. Funciona até com o divisor montado ao contrário. <strong>Temperatura</strong> usa a fórmula do NTC com a constante B do datasheet: você não precisa deduzi-la, só saber de onde veio. O <code>math.log</code> é o “ln” da calculadora científica. No NTC, a resistência cai quando esquenta: <strong>mais quente, menor a leitura</strong>.</p>
+<p>Teste no terminal interativo:</p>
+<div class="code repl"><div class="cbar"><span>Python interativo</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="pp">&gt;&gt;&gt;</span><span class="pin"> from conversao import ntc_celsius</span>
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> ntc_celsius(2048)</span>
+24.989009116108264
+<span class="pp">&gt;&gt;&gt;</span><span class="pin"> ntc_celsius(1825)</span>
+29.992744394509828
+</pre></div>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">mostre só as casas que a medida sustenta</span></div>
+<p>O <code>float</code> mostra 16 casas; a medida, não. Um passo do NTC perto de 25 °C vale uns 0,02 °C, e o sensor erra bem mais que isso (veja no datasheet). Mostre <strong>uma</strong> casa: <code>24,0 °C</code>. Precisão de tipo não é precisão de medida.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> A estação converte no ESP32</h3><p> Monte no Cirkit os dois módulos e um LED:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Componente</th>
+<th scope="col">Pino</th>
+<th scope="col">Liga em</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Módulo LDR (fotorresistor)</td>
+<td>VCC / GND</td>
+<td>3V3 / GND do ESP32</td>
+</tr>
+<tr>
+<td>Módulo LDR</td>
+<td>AO (saída analógica)</td>
+<td>GPIO 34</td>
+</tr>
+<tr>
+<td>Módulo NTC (sensor de temperatura analógico)</td>
+<td>VCC / GND</td>
+<td>3V3 / GND do ESP32</td>
+</tr>
+<tr>
+<td>Módulo NTC</td>
+<td>OUT</td>
+<td>GPIO 35</td>
+</tr>
+<tr>
+<td>LED + resistor 220 Ω</td>
+<td>anodo / catodo pelo resistor</td>
+<td>GPIO 25 / GND</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rode o <code>codigo/estacao_ad/estacao_ad.ino</code>. Primeiro <strong>calibre a luz</strong>: ponha o controle de luz do Cirkit no mínimo e no máximo, anote os dois valores de <code>bruto_luz</code>, troque <code>ESCURO</code> e <code>CLARO</code> pelos seus números e rode de novo. As funções são as mesmas do Python, agora em C++:</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kt">float</span><span class="w"> </span><span class="nf">ntc_celsius</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">bruto</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">bruto</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">bruto</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">MAXIMO</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">NAN</span><span class="p">;</span><span class="w">  </span><span class="c1">// fio solto ou em curto: sem resposta</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">razao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="p">)</span><span class="w"> </span><span class="n">bruto</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">MAXIMO</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">bruto</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">kelvin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">log</span><span class="p">(</span><span class="n">razao</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">BETA</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">298.15</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">kelvin</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">273.15</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">bruto_luz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">analogRead</span><span class="p">(</span><span class="n">PINO_LUZ</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">bruto_temp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">analogRead</span><span class="p">(</span><span class="n">PINO_TEMP</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">luz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">luz_pct</span><span class="p">(</span><span class="n">bruto_luz</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">temp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ntc_celsius</span><span class="p">(</span><span class="n">bruto_temp</span><span class="p">);</span>
+
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">brilho</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="p">((</span><span class="mf">100.0</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">luz</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">255</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span><span class="w">  </span><span class="c1">// escuro: LED forte</span>
+<span class="w">  </span><span class="n">analogWrite</span><span class="p">(</span><span class="n">PINO_LED</span><span class="p">,</span><span class="w"> </span><span class="n">brilho</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">bruto_luz</span><span class="p">);</span>
+<span class="w">  </span><span class="c1">// ... bruto_temp, volts e luz, separados por vírgula</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">temp</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">2000</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<p>O <code>None</code> virou <code>NAN</code> (<em>not a number</em>), <code>math.log</code> virou <code>log</code>, e o <code>(float)</code> evita a divisão inteira. Mexa nos controles de luz e de temperatura do Cirkit. O Monitor mostra:</p>
+<div class="code plain"><pre tabindex="0">bruto_luz,bruto_temp,volts_luz,luz_pct,temp_c
+3712,2093,2.991,95.0,24.0
+2480,2089,1.999,62.1,24.1
+640,1825,0.516,13.1,30.0
+</pre></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">amostragem</span></div>
+<p>O <code>delay(2000)</code> faz a estação tirar uma <strong>amostra</strong> a cada 2 segundos. A regra de <strong>Nyquist</strong>: amostre pelo menos <strong>duas vezes mais rápido</strong> que a variação mais rápida que interessa. A temperatura da sala muda em minutos: 2 s sobra. A vibração de um ventilador, que oscila 50 vezes por segundo, pede mais de 100 amostras por segundo. Amostrar devagar demais não só perde detalhe: <strong>inventa</strong> um sinal lento que não existe. É a roda do carro que parece girar ao contrário no vídeo. Em inglês, <em>aliasing</em>.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O caminho de volta: PWM</h3><p> O <code>analogWrite(PINO_LED, brilho)</code> faz o contrário do ADC: leva um número de 0 a 255 para o mundo. Só que o pino não sabe dar 1,65 V: só 0 V ou 3,3 V.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">PWM não é tensão</span></div>
+<p>No <strong>PWM</strong> (modulação por largura de pulso), o pino liga e desliga muito rápido, cerca de mil vezes por segundo, e o que muda é a fração do tempo em que fica ligado: o <strong>ciclo de trabalho</strong> (<em>duty cycle</em>). Com <code>analogWrite(25, 128)</code>, o pino fica ligado metade do tempo, e a <strong>média</strong> é 1,65 V. O LED, o motor, o olho e o multímetro respondem à média. Um circuito que precisa de tensão fixa, porém, recebe pulsos. Para esse caso o ESP32 tem dois <strong>conversores D/A</strong> de 8 bits de verdade, nos GPIO 25 e 26 (<code>dacWrite</code>); o Uno não tem nenhum.</p>
+</div>
+<p>No <code>loop()</code>, a luz entra com 12 bits (4096 valores) e o brilho sai com 8 bits (256 valores). Perde-se detalhe, e tudo bem: o olho não distingue 4096 brilhos.</p>
+<figure id="figura-el7-2"><a aria-label="Ampliar a figura EL7.2" class="ampliar" href="figuras/figEL72.webp"><img alt="Três gráficos de onda quadrada, um embaixo do outro, cada um com o eixo do tempo e a tensão de 0 a 3,3 V. No primeiro, analogWrite(25, 64): o pino fica ligado 25 % do tempo e uma linha tracejada laranja marca a média de 0,83 V. No segundo, analogWrite(25, 128): ligado 50 %, média 1,65 V. No terceiro, analogWrite(25, 191): ligado 75 %, média 2,47 V. À direita de cada gráfico, um LED desenhado com brilho fraco, médio e forte. Uma nota embaixo diz: o pino só dá 0 V ou 3,3 V; o multímetro e o olho veem a média.. PWM: o número do analogWrite muda o tempo ligado, não a tensão. A média é o que o LED e o multímetro “enxergam”." height="765" loading="lazy" src="figuras/figEL72.webp" width="1800"/></a><figcaption><b>Figura EL7.2</b> PWM: o número do analogWrite muda o tempo ligado, não a tensão. A média é o que o LED e o multímetro “enxergam”.</figcaption></figure>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Conferir as contas da placa em Python</h3><p> Copie as linhas do Monitor, com o cabeçalho, para <code>leituras.csv</code>. Crie <code>conferir.py</code>, que usa o módulo <code>csv</code> (capítulo <a href="lp10.html">LP10</a>) e as <strong>mesmas</strong> funções do Passo 4 (completo em <code>codigo/</code>):</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">conferir_linha</span><span class="p">(</span><span class="n">linha</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Recalcula uma linha do CSV e devolve a lista das colunas erradas."""</span>
+    <span class="n">bruto_luz</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">linha</span><span class="p">[</span><span class="s2">"bruto_luz"</span><span class="p">])</span>
+    <span class="n">bruto_temp</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">linha</span><span class="p">[</span><span class="s2">"bruto_temp"</span><span class="p">])</span>
+    <span class="n">esperado</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"volts_luz"</span><span class="p">:</span> <span class="n">bruto_para_volts</span><span class="p">(</span><span class="n">bruto_luz</span><span class="p">),</span>
+        <span class="s2">"luz_pct"</span><span class="p">:</span> <span class="n">luz_pct</span><span class="p">(</span><span class="n">bruto_luz</span><span class="p">,</span> <span class="n">ESCURO</span><span class="p">,</span> <span class="n">CLARO</span><span class="p">),</span>
+        <span class="s2">"temp_c"</span><span class="p">:</span> <span class="n">ntc_celsius</span><span class="p">(</span><span class="n">bruto_temp</span><span class="p">),</span>
+    <span class="p">}</span>
+    <span class="n">erradas</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">coluna</span><span class="p">,</span> <span class="n">valor</span> <span class="ow">in</span> <span class="n">esperado</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">valor</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">valor</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="n">linha</span><span class="p">[</span><span class="n">coluna</span><span class="p">]))</span> <span class="o">&gt;</span> <span class="n">TOLERANCIA</span><span class="p">[</span><span class="n">coluna</span><span class="p">]:</span>
+            <span class="n">erradas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">coluna</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">erradas</span>
+</pre></div>
+<p>A <code>TOLERANCIA</code> (0,1 para luz e temperatura, 0,001 para volts) existe porque a placa imprime com 1 ou 3 casas. Rode com as suas leituras:</p>
+<div class="code plain"><pre tabindex="0">Arquivo CSV: leituras.csv
+Erros encontrados: 0
+</pre></div>
+<p>Agora quebre de propósito: no <code>bruto_para_volts</code> do ESP32, escreva <code>bruto / MAXIMO * V_REF</code>. Os volts viram <code>0.000</code>, e o Python acusa:</p>
+<div class="code plain"><pre tabindex="0">Arquivo CSV: leituras_com_erro.csv
+Linha 1: confira volts_luz
+Linha 2: confira volts_luz
+...
+Erros encontrados: 8
+</pre></div>
+<p>O <code>V_REF</code> é <code>float</code>, mas o C++ faz primeiro <code>bruto / MAXIMO</code>, inteiro com inteiro. Desfaça, confira de novo e rode o <code>pytest</code> (capítulo <a href="lp12.html">LP12</a>): o <code>codigo/test_conversao.py</code> tem 12 testes, inclusive o da divisão inteira.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">medida tem unidade, resolução e origem</span></div>
+<p>No README, não escreva “a temperatura é 24”, e sim: “24,0 °C, sensor NTC 10 kΩ (B = 3950) no GPIO 35, ADC de 12 bits, leitura a cada 2 s, conferida em Python contra a conta da placa”. Quem lê sabe o que foi medido e quanto pode confiar.</p>
+</div>
+
+<blockquote>
+<p><strong>Saiba mais — o amplificador operacional.</strong> O LM35, outro sensor de temperatura, dá 10 mV por °C: de 20 a 40 °C, só 0,2 a 0,4 V. Isso usa 248 das 4096 gavetas (6 %). Um <strong>amplificador operacional</strong> (amp-op) com ganho 7 leva a faixa para 1,4 a 2,8 V: 1737 gavetas (42 %). Amplificar <strong>antes</strong> de converter, o <strong>condicionamento de sinal</strong>, ganha uma resolução que nenhuma conta no código recupera.</p>
+</blockquote>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A tensão ou a temperatura sai sempre 0</td>
+<td>Divisão inteira: <code>bruto / 4095</code> com dois <code>int</code></td>
+<td>Comece a conta com <code>float</code>: <code>bruto * 3.3 / 4095</code></td>
+</tr>
+<tr>
+<td>A leitura pula sem parar</td>
+<td>Pino solto (flutuante) lê ruído, ou o último bit oscila</td>
+<td>Confira a ligação; faça a média de 10 leituras (Desafio)</td>
+</tr>
+<tr>
+<td>A temperatura aparece <code>nan</code></td>
+<td>O NTC leu 0 ou 4095: fio solto ou em curto</td>
+<td>Confira VCC, GND e OUT do módulo</td>
+</tr>
+<tr>
+<td>A temperatura sobe quando o sensor esfria</td>
+<td>Divisor montado ao contrário do que a fórmula supõe</td>
+<td>Inverta a razão: <code>(MAXIMO - bruto) / bruto</code></td>
+</tr>
+<tr>
+<td>Luz sempre em 0 ou 100 %</td>
+<td><code>ESCURO</code> e <code>CLARO</code> não são os da sua montagem</td>
+<td>Refaça a calibração</td>
+</tr>
+<tr>
+<td>Com Wi-Fi, o sensor para de responder</td>
+<td>O pino é do ADC2 (4, 25, 26, 27…)</td>
+<td>Use o ADC1: GPIO 32 a 39</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “código Arduino para ESP32 que lê um sensor analógico e mostra a tensão”. Confira três coisas: a conta usa 4095 e 3,3, ou o 1023 e o 5,0 do Uno? Tem divisão inteira escondida? O pino é do ADC1? Depois pergunte qual a faixa confiável do ADC do ESP32 com atenuação de 11 dB e compare com a documentação da Espressif (150 mV a 3100 mV). Se a resposta for “0 a 3,3 V, linear”, a IA está repetindo o modelo simples.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Na calculadora, faça 3,3 ÷ 4095 e 5 ÷ 1023: são os passos do ESP32 e do Uno. No Pydroid 3, rode o <code>tabela_bits.py</code> e o <code>conversao.py</code>. No navegador, abra o seu projeto do Cirkit e mexa no controle de luz: o LED muda de brilho. Filme em câmera lenta uma lâmpada de LED: as faixas são PWM.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conversor analógico-digital (A/D)</td>
+<td>Analog-to-digital converter (ADC)</td>
+</tr>
+<tr>
+<td>Conversor digital-analógico (D/A)</td>
+<td>Digital-to-analog converter (DAC)</td>
+</tr>
+<tr>
+<td>Resolução</td>
+<td>Resolution</td>
+</tr>
+<tr>
+<td>Quantização</td>
+<td>Quantization</td>
+</tr>
+<tr>
+<td>Tensão de referência</td>
+<td>Reference voltage</td>
+</tr>
+<tr>
+<td>Atenuação</td>
+<td>Attenuation</td>
+</tr>
+<tr>
+<td>Amostragem / taxa de amostragem</td>
+<td>Sampling / sample rate</td>
+</tr>
+<tr>
+<td>Falseamento</td>
+<td>Aliasing</td>
+</tr>
+<tr>
+<td>Modulação por largura de pulso</td>
+<td>Pulse width modulation (PWM)</td>
+</tr>
+<tr>
+<td>Ciclo de trabalho</td>
+<td>Duty cycle</td>
+</tr>
+<tr>
+<td>Amplificador operacional</td>
+<td>Operational amplifier (op-amp)</td>
+</tr>
+<tr>
+<td>Condicionamento de sinal</td>
+<td>Signal conditioning</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) Uma leitura só oscila. Escreva em C++ a função <code>int ler_media(int pino)</code>, que lê o pino 10 vezes com um <code>for</code>, soma num <code>long</code> e devolve a média. Use nos dois sensores e compare o Monitor antes e depois. (b) Imprima, ao lado do <code>bruto_para_volts</code>, a leitura de <code>analogReadMilliVolts</code> do mesmo pino. No Cirkit elas batem?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem, com o computador, o Cirkit Designer e o kit da bancada. Cada exercício diz como conferir sozinho: a saída que o programa deve mostrar, o teste que o <code>pytest</code> deve passar ou o que o Monitor Serial deve dar. Anote em <code>estacao/eletro/lista-el7.md</code>, uma seção por exercício. Os programas Python e os sketches novos (cada um na subpasta com o nome dele, como <code>pwm_degraus/pwm_degraus.ino</code>) ficam na mesma pasta, ao lado do seu <code>conversao.py</code> e do <code>conferir.py</code>, que vários exercícios importam. No fim da aula: commit, push e a rotina de saída do capítulo <a href="lp3.html">LP3</a>. Todas as montagens usam o 3V3 do ESP32, e nenhum pino recebe mais que isso.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>A coluna “errado” na ponta.</strong> Com o <code>degrau_pot.ino</code> rodando, gire o potenciômetro até o fim, do lado do 3V3. <em>Confira:</em> só ali a coluna “errado” sai do zero e mostra <code>3.300 V</code>, igual à “certo”. No <code>&gt;&gt;&gt;</code>, explique com o <code>//</code> do Python, que imita o <code>int / int</code> do C++: <code>[b // 4095 * 3.3 for b in (0, 1, 2048, 4094, 4095)]</code> deve dar <code>[0.0, 0.0, 0.0, 0.0, 3.3]</code>. Depois escreva a mesma conta com <code>4095.0</code> no lugar de <code>4095</code> e calcule o bruto 2480: deve dar cerca de <code>1.999</code>. Escreva por que um ponto e um zero bastam para consertar.</li>
+<li><strong>Quantos bits para 1 mV?</strong> Crie <code>bits.py</code>: para cada tensão de referência da lista <code>[3.3, 5.0]</code>, um <code>while</code> aumenta o número de bits, começando em 1, até o passo <code>v_ref / (2**bits - 1)</code> ficar <strong>menor</strong> que 1 mV. Mostre os bits e o passo com 3 casas. <em>Confira:</em> <code>3.3 V: 12 bits, passo de 0.806 mV</code> e <code>5.0 V: 13 bits, passo de 0.610 mV</code>. Escreva por que o mesmo ADC de 12 bits, ligado em 5 V, já não chegaria a 1 mV.</li>
+<li><strong>A luz vira brilho.</strong> O <code>estacao_ad.ino</code> calcula <code>brilho = (int) ((100.0 - luz) * 255 / 100)</code>. Crie <code>brilho.py</code>, com um <code>for</code> na lista de luz <code>[0, 13.1, 62.1, 95.0, 100]</code>, que mostra o brilho (com <code>int()</code>) e a tensão média do PWM (<code>brilho * 3.3 / 255</code>, 2 casas). <em>Confira:</em> brilho <code>255</code>, <code>221</code>, <code>96</code>, <code>12</code> e <code>0</code>, com médias <code>3.30</code>, <code>2.86</code>, <code>1.24</code>, <code>0.16</code> e <code>0.00</code> V. Os números 13,1, 62,1 e 95,0 são a luz de três linhas do <code>codigo/leituras.csv</code>: diga em qual delas o LED fica mais forte e por quê.</li>
+<li><strong>Mais quente, menor a leitura.</strong> Crie <code>ntc_tabela.py</code>, que importa <code>ntc_celsius</code> do seu <code>conversao.py</code> e mostra, num <code>for</code>, a temperatura dos brutos <code>[1000, 1500, 2048, 2500, 3000]</code> com uma casa. Depois calcule <code>ntc_celsius(2048) - ntc_celsius(2049)</code> com 3 casas. <em>Confira:</em> <code>52.8</code>, <code>37.9</code>, <code>25.0</code>, <code>15.2</code> e <code>3.9</code> °C, e um passo de <code>0.022</code> °C. Compare o passo com a Boa prática do Passo 4: por que a estação mostra só uma casa decimal?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li>
+<p><strong>A calibração com o divisor ao contrário.</strong> Na bancada vizinha, o LDR foi montado ao contrário: tapado dá <strong>3900</strong>, com a lanterna dá <strong>150</strong>. Crie <code>test_luz_invertida.py</code>, que importa <code>luz_pct</code> do seu <code>conversao.py</code>, com <code>ESCURO = 3900</code> e <code>CLARO = 150</code>, e pelo menos quatro testes: os dois pontos da calibração (0 e 100 %), o meio (bruto 2025, 50 %), duas leituras fora da calibração (4000 e 100, que devem parar em 0 e 100 %) e a leitura 2480 arredondada a uma casa. <em>Confira:</em> o <code>pytest</code> passa todos, e a leitura 2480 dá <code>37.9</code>, e não os 62,1 % da montagem do capítulo. Você não mudou nenhuma linha da função: escreva por que a calibração de dois pontos funciona “até com o divisor montado ao contrário”.</p>
+</li>
+<li>
+<p><strong>A placa e o Python discordam.</strong> Uma estação gravou o CSV abaixo com <code>ESCURO = 200</code> e <code>CLARO = 3800</code> no sketch, mas o <code>conferir.py</code> continua com 150 e 3900. Copie para <code>leituras_calib.csv</code>:</p>
+<div class="code plain"><pre tabindex="0">bruto_luz,bruto_temp,volts_luz,luz_pct,temp_c
+3712,2093,2.991,97.6,24.0
+2480,2089,1.999,63.3,24.1
+1400,2093,1.128,33.3,24.0
+640,1825,0.516,12.2,30.0
+3890,1829,3.135,100.0,29.9
+</pre></div>
+<p>Antes de rodar, escreva quantos erros você espera. <em>Confira:</em> o <code>conferir.py</code> acusa <code>luz_pct</code> nas linhas 1, 2, 4 e 5 (<code>Erros encontrados: 4</code>), e a linha 3 passa. Calcule a luz do bruto 1400 com as duas calibrações e explique por que essa linha escapou. Depois troque a calibração do <code>conferir.py</code> para 200 e 3800: <code>Erros encontrados: 0</code>. Escreva qual dos dois programas estava “errado”.</p>
+</li>
+<li>
+<p><strong>O ventilador que parece parado.</strong> Crie <code>falseamento.py</code> com a função <code>contar_subidas(intervalo_ms)</code>: ela guarda numa lista 2 segundos de amostras do sinal de um ventilador de 50 Hz, <code>math.sin(2 * math.pi * 50 * t + 0.5)</code>, com <code>t = k * intervalo_ms / 1000</code> e <code>k</code> de 0 a <code>2000 // intervalo_ms - 1</code>, e conta as <strong>subidas</strong>: as vezes em que uma amostra é negativa e a seguinte é zero ou positiva. Rode para os intervalos 5, 19, 20 e 25 ms. <em>Confira:</em> <code>99</code>, <code>5</code>, <code>0</code> e <code>19</code> subidas em 2 s. O ventilador dá 100 voltas em 2 s: só o intervalo de 5 ms enxerga isso. Com 20 ms, uma amostra por volta, o sinal parece <strong>parado</strong>; com 25 e 19 ms, parece girar devagar. Ligue cada resultado à regra de Nyquist do Passo 5.</p>
+</li>
+<li>
+<p><strong>O PWM em degraus.</strong> Crie <code>pwm_degraus.ino</code>: com o LED do Passo 5 no GPIO 25, um <code>for</code> percorre a lista <code>{0, 64, 128, 191, 255}</code>, faz <code>analogWrite</code> com cada valor, espera 1 segundo e mostra no Monitor o brilho, a fração do tempo ligado com <code>int ciclo = brilho * 100 / 255;</code> e a tensão média com <code>brilho * 3.3 / 255</code> (2 casas). <em>Confira:</em> o LED sobe em cinco degraus, e o Monitor mostra ligado <code>0</code>, <code>25</code>, <code>50</code>, <code>74</code> e <code>100</code> %, com médias <code>0.00</code>, <code>0.83</code>, <code>1.66</code>, <code>2.47</code> e <code>3.30</code> V. Calcule 191 × 100 ÷ 255 na calculadora: por que o Monitor mostra 74 e não 75? E por que 128 dá <code>1.66</code>, e não os 1,65 V da <a href="el7.html#figura-el7-2">Figura EL7.2</a>?</p>
+</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li>
+<p><strong>O NTC por tabela.</strong> Placas pequenas às vezes trocam a fórmula com logaritmo por uma <strong>tabela</strong> e uma reta entre dois pontos (interpolação linear). Crie <code>interpola.py</code> com <code>TABELA = [(500, 77.2), (1000, 52.8), (1500, 37.9), (2000, 26.0), (2500, 15.2), (3000, 3.9), (3500, -10.2)]</code> (bruto, °C) e a função <code>interpola(bruto, tabela)</code>, que acha os dois pontos em volta do bruto e devolve <code>t0 + (t1 - t0) * (bruto - b0) / (b1 - b0)</code>, ou <code>None</code> fora da tabela. Escreva também <code>maior_erro(tabela)</code>, que compara a tabela com o <code>ntc_celsius</code> em todos os brutos de 500 a 3500 e devolve o maior erro e o bruto onde ele acontece. <em>Confira:</em> 2048 dá <code>25.0</code> °C e 1825 dá <code>30.2</code> °C (a fórmula dá 30,0); o maior erro é de <code>2.1</code> °C, no bruto <code>717</code>. Monte com um <code>for</code> uma tabela a cada 250 (13 pontos, com <code>round(ntc_celsius(b), 1)</code>): o maior erro cai para <code>0.7</code> °C, no bruto <code>613</code>. Onde a curva do NTC entorta mais, perto do quente ou do frio?</p>
+</li>
+<li>
+<p><strong>Fora da faixa confiável.</strong> Crie <code>faixa.py</code> com a função <code>na_faixa(bruto)</code>, que usa o <code>bruto_para_volts</code> e devolve <code>True</code> só entre 0,15 V e 3,1 V, a faixa confiável do Passo 3. Escreva <code>test_faixa.py</code> com os limites exatos. Depois, no mesmo arquivo, percorra o <code>codigo/leituras.csv</code> com o <code>csv.DictReader</code> e mostre as leituras fora da faixa, das duas colunas de bruto. <em>Confira:</em> os testes <code>na_faixa(186)</code> falso, <code>na_faixa(187)</code> verdadeiro, <code>na_faixa(3846)</code> verdadeiro e <code>na_faixa(3847)</code> falso passam, e o CSV tem uma leitura só fora da faixa: <code>Linha 8: bruto_luz = 3890</code>. Depois faça uma cópia do <code>estacao_ad.ino</code> (<code>estacao_faixa.ino</code>) com a mesma função em C++ e um aviso “luz fora da faixa” no fim da linha; no Cirkit, leve a luz ao máximo e confira o aviso.</p>
+</li>
+<li>
+<p><strong>Sensor solto não é conta errada.</strong> Copie para <code>leituras_nan.csv</code>:</p>
+<div class="code plain"><pre tabindex="0">bruto_luz,bruto_temp,volts_luz,luz_pct,temp_c
+2480,2089,1.999,62.1,24.1
+2475,0,1.995,62.0,nan
+2470,4095,1.990,61.9,nan
+2482,2093,2.000,62.2,24.0
+</pre></div>
+<p>O <code>conferir.py</code> do capítulo acusa <code>temp_c</code> nas linhas 2 e 3, mas a placa não errou a conta: o NTC estava solto ou em curto. Faça uma cópia, <code>conferir_nan.py</code>, com a função <code>sensor_solto(linha)</code>, que devolve <code>True</code> quando o bruto da temperatura é 0 ou 4095 <strong>e</strong> a placa escreveu <code>nan</code> (<code>math.isnan(float(...))</code>). Nessas linhas, o programa mostra “Linha N: sensor de temperatura desconectado”, não confere a temperatura e conta um <strong>aviso</strong>. <em>Confira:</em> dois avisos, nas linhas 2 e 3, <code>Erros encontrados: 0</code> e <code>Avisos: 2</code>. Teste também uma linha com bruto 2089 e <code>nan</code>: ela continua sendo erro, porque o sensor leu e a conta falhou.</p>
+</li>
+<li>
+<p><strong>A estação que se calibra sozinha.</strong> Crie <code>autocalibra.ino</code>, a partir do <code>estacao_ad.ino</code>, só com a luz e o LED: no <code>setup()</code>, durante 10 segundos (um <code>while</code> com <code>millis()</code>), a placa lê o LDR a cada 20 ms e guarda a menor leitura em <code>escuro</code> e a maior em <code>claro</code>, que agora são variáveis, não constantes. Se a diferença ficar abaixo de 500, mostre “Calibracao fraca: usando 150 e 3900” e use esses dois números. No fim, mostre “Calibrado: escuro X, claro Y”; o <code>loop()</code> segue igual, com a luz em % e o LED. <em>Confira:</em> nos primeiros 10 segundos, leve o controle de luz do Cirkit ao mínimo e ao máximo: os dois números da mensagem são as leituras que você viu nas pontas, e a luz passa a ir de 0 a 100 %. Rode de novo <strong>sem mexer</strong> no controle: aparece a calibração fraca. Escreva o que acontece com a sua calibração se alguém passar a mão na frente do LDR durante os 10 segundos.</p>
+</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>As contas do tutorial da SparkFun.</strong> O tutorial <em>Analog to Digital Conversion</em> da SparkFun (<a href="https://learn.sparkfun.com/tutorials/analog-to-digital-conversion" rel="noopener">learn.sparkfun.com/tutorials/analog-to-digital-conversion</a>) faz as contas do ADC de 10 bits do Arduino, com três exemplos: a leitura 512 em 3,3 V, a leitura 334 em 5 V e a tensão de 2,12 V. Escreva no seu <code>conversao.py</code> uma versão da função com parâmetros, <code>volts_geral(bruto, v_ref, maximo)</code>, e um teste <code>pytest</code> para cada exemplo do tutorial. Depois responda: que leitura o <strong>ESP32</strong> daria para os mesmos 2,12 V?</li>
+<li><strong>O LED com 12 bits.</strong> A página <em>LED Control (LEDC)</em> da documentação do Arduino-ESP32 (<a href="https://docs.espressif.com" rel="noopener">docs.espressif.com</a>, <em>Arduino-ESP32</em>, API, <em>LEDC</em>) mostra a função <code>ledcAttach(pino, frequencia, resolucao)</code> e o <code>ledcWrite</code>. Troque o <code>analogWrite</code> do <code>estacao_ad.ino</code> por <code>ledcAttach(PINO_LED, 5000, 12)</code> no <code>setup()</code> e <code>ledcWrite(PINO_LED, ...)</code> no <code>loop()</code>, com o brilho de 0 a 4095: a luz entra e sai com 12 bits. Se o Cirkit recusar o <code>ledcAttach</code>, a versão do Arduino-ESP32 dele é antiga: anote isso e procure na mesma documentação qual era o jeito antigo.</li>
+<li><strong>O termistor da Adafruit.</strong> O guia <em>Thermistor</em> da Adafruit (<a href="https://learn.adafruit.com/thermistor" rel="noopener">learn.adafruit.com/thermistor</a>), na página <em>Using a Thermistor</em>, calcula a resistência do NTC com <code>R = 10K / (1023 / ADC - 1)</code> e usa a equação B com 3950 e 25 °C, como o seu <code>ntc_celsius</code>. Mostre, com álgebra ou com um teste em Python para vários brutos, que a conta dele com 4095 dá a mesma <code>razao</code> que a sua. O guia também liga o 3,3 V no pino AREF do Uno para ter menos ruído: o ESP32 tem esse pino? Procure no Passo 3 qual é a referência do ESP32.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O <code>degrau_pot.ino</code> mostra 0 e 4095 nas pontas e a coluna “errado” em 0</li>
+<li>Os brutos de <code>ESCURO</code> e <code>CLARO</code> foram medidos na sua montagem</li>
+<li>O Monitor Serial mostra luz em % e temperatura em °C, com uma casa decimal</li>
+<li>O LED fica mais forte quando a luz diminui</li>
+<li>O <code>conferir.py</code> deu 0 erros com as suas leituras e 8 com a divisão inteira</li>
+<li>O <code>pytest</code> passa, e o README tem a frase de medida do Passo 7, com commit e push</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que é quantização? Por que 1,6500 V e 1,6502 V dão a mesma leitura no ESP32?</li>
+<li>Quantos valores tem um ADC de 12 bits? Quanto vale um passo em 3,3 V?</li>
+<li>Por que os sensores da estação ficam nos GPIO 32 a 39?</li>
+<li>Com <code>analogWrite(25, 128)</code>, o pino dá 1,65 V? Explique.</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva em Python <code>volts_para_bruto(volts)</code>, o caminho inverso do <code>bruto_para_volts</code>, com <code>int()</code>. Teste com pytest: 0 V, 3,3 V e 1,65 V.</li>
+<li>Um LM35 dá 10 mV por °C. Escreva <code>lm35_celsius(bruto)</code> em Python e em C++. Qual a temperatura para o bruto 310? E qual o menor salto de temperatura que a estação enxerga?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Um sensor de umidade do solo entrega de 0,5 V (molhado) a 2,0 V (seco). Quantas gavetas do ADC ele usa? Com um amp-op de ganho 1,5, quanto vira o 2,0 V? Ainda cabe na faixa confiável?</li>
+<li>Um aluno quer registrar a corrente de um motor que muda 200 vezes por segundo, com <code>delay(2000)</code>. Explique com a regra de Nyquist por que não funciona e qual o maior intervalo entre amostras que serve.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Contas de conversor (no papel).</strong> (a) Calcule o passo, em mV, de um ADC de 10 bits em 3,3 V e de um de 12 bits em 5 V. (b) Converta para volts as leituras 0, 1024, 2048 e 4095 do ESP32. (c) Com <code>ESCURO = 150</code> e <code>CLARO = 3900</code>, qual a % de luz do bruto 2025? (d) O código <code>float v = bruto / 4095 * 3.3;</code> roda com <code>bruto = 3000</code>. O que aparece? Reescreva a linha certa. (e) Que número vai no <code>analogWrite</code> para um LED com 25 % do tempo ligado, e qual a tensão média?</p>
+<p><strong>Tarefa 2 — Testador de pilhas do help desk (no celular ou no computador).</strong> O técnico liga as pilhas AA dos mouses sem fio num pino de ADC1 do ESP32, com o negativo no GND, e copia a leitura bruta. Crie <code>pilha.py</code> com duas funções, com docstring: <code>bruto_para_volts(bruto)</code> e <code>estado_pilha(volts)</code>, que devolve <code>"boa"</code> a partir de 1,4 V, <code>"fraca"</code> a partir de 1,2 V e <code>"trocar"</code> abaixo disso. Crie <code>test_pilha.py</code> com pelo menos quatro testes, incluindo os limites exatos 1,4 e 1,2. Use os brutos 1950, 1620 e 1400. Envie os arquivos e um print do <code>pytest</code>.</p>
+<p><strong>Na correção, esteja pronto para:</strong> dizer de onde vem o 4095 e quanto vale um passo, e mostrar onde a divisão inteira poderia aparecer no seu código e por que não aparece em Python.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Passo e conversão</td>
+<td>Os passos de (a) e os quatro volts de (b) estão certos, com unidade</td>
+</tr>
+<tr>
+<td>Calibração e PWM</td>
+<td>A % de (c) e o <code>analogWrite</code> de (e) estão certos, com a tensão média</td>
+</tr>
+<tr>
+<td>Divisão inteira</td>
+<td>Diz o que aparece em (d), explica por quê e corrige a linha</td>
+</tr>
+<tr>
+<td>Programa e testes</td>
+<td>Duas funções com docstring, quatro testes passando, limites certos</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-el7-1"><strong>Questão SAEP EL7.1 — Média.</strong> A estação do laboratório vai ganhar um sensor LM35, que entrega 10 mV para cada 1 °C. Ele será lido pelo ESP32, com o ADC de 12 bits (0 a 4095) e tensão de referência de 3,3 V. Qual é, aproximadamente, a menor variação de temperatura que a estação consegue perceber?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> 0,49 °C</li>
+<li><strong>B)</strong> 0,32 °C</li>
+<li><strong>C)</strong> 0,08 °C</li>
+<li><strong>D)</strong> 0,8 °C</li>
+</ul>
+<p class="questao" id="questao-saep-el7-2"><strong>Questão SAEP EL7.2 — Difícil.</strong> A estação grava a temperatura com <code>delay(2000)</code>, uma leitura a cada 2 segundos, e funciona bem. Um colega quer usar a mesma placa e o mesmo código para registrar a vibração de um ventilador, que oscila 50 vezes por segundo, só trocando o sensor. No primeiro teste, o gráfico mostrou uma oscilação lenta, de poucos ciclos por minuto, que ninguém vê no ventilador. Qual é a análise correta?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> A amostragem está lenta demais e criou um sinal falso; para 50 oscilações por segundo, é preciso amostrar mais de 100 vezes por segundo, com menos de 10 ms entre leituras.</li>
+<li><strong>B)</strong> O ADC de 12 bits não tem resolução para vibração; trocando por um de 16 bits o gráfico mostra a oscilação real, sem mudar o <code>delay</code>.</li>
+<li><strong>C)</strong> Basta uma leitura a cada 20 ms, uma por oscilação, porque assim cada ciclo do ventilador é registrado uma vez.</li>
+<li><strong>D)</strong> O gráfico está certo: o ventilador vibra devagar, e a oscilação de 50 vezes por segundo é ruído que o <code>delay</code> filtrou.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Platt, <em>Eletrônica para Makers</em>.</strong> Capítulo 5, Experimento 33 (“Verificando o mundo real”): um termistor NTC num divisor de tensão, lido pelo ADC de 10 bits do Arduino Uno, com a primeira lição do autor sobre valores extremos.</li>
+<li><strong>Espressif, documentação do Arduino-ESP32</strong>, <a href="https://docs.espressif.com/projects/arduino-esp32" rel="noopener">docs.espressif.com/projects/arduino-esp32</a>, páginas <em>ADC</em> (resolução, <code>analogReadMilliVolts</code> e a tabela de atenuação) e <em>LEDC</em> (<code>analogWrite</code> e PWM).</li>
+<li><strong>Cirkit Designer</strong>, <a href="https://cirkitdesigner.com/docs/platforms/esp32" rel="noopener">cirkitdesigner.com/docs/platforms/esp32</a>: os pinos de ADC1 e ADC2 e o aviso sobre o Wi-Fi.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> a estação agora mede temperatura em °C. Mas ela mede <strong>certo</strong>? No capítulo <a href="el8.html">EL8</a> você coloca a estação lado a lado com um termômetro e um higrômetro de referência, ganha um sensor digital de temperatura e <strong>umidade</strong>, e descobre a diferença entre resolução, precisão e exatidão.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Do volt ao número</span></div>
+<p>O SAEP pergunta pela resolução do conversor A/D e pela taxa de amostragem. Na prova, você calcula a menor variação de temperatura que o LM35 mostra com 12 bits, ou explica por que ler a cada 2 segundos inventa uma oscilação lenta que não existe. Na Preparação para o SAEP, no fim do livro, há questões que juntam isso com a função em Python que converte a leitura e o teste que a confere.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="el6.html"><span>Anterior</span><b>EL6</b> Sensores e datasheet</a><a class="prox" href="el8.html"><span>Próximo</span><b>EL8</b> Temperatura e umidade</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Contínuo × discreto: as gavetas</a></li><li class="n3"><a href="#passo-2">2. Achar o degrau com a mão</a></li><li class="n3"><a href="#passo-3">3. A tensão de referência e as pontas cegas</a></li><li class="n3"><a href="#passo-4">4. Do bruto à grandeza, em Python</a></li><li class="n3"><a href="#passo-5">5. A estação converte no ESP32</a></li><li class="n3"><a href="#passo-6">6. O caminho de volta: PWM</a></li><li class="n3"><a href="#passo-7">7. Conferir as contas da placa em Python</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html" aria-current="page"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

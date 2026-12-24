@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EL4 Transistor e acionamento de cargas | Introdutório</title>
+<meta name="description" content="EL4, Transistor e acionamento de cargas. Livro Introdutório: Lógica de Programação, Eletroeletrônica e Banco de Dados.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="introdutorio">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Introdutório</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">EL4</p>
+<h1>Transistor e acionamento de cargas</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Semanas</dt><dd>10 a 13</dd></div><div><dt>Habilidades</dt><dd>H76</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O primeiro código da placa</a></li><li class="n3"><a href="#passo-2">2. Uma decisão, nas duas línguas</a></li><li class="n3"><a href="#passo-3">3. O pino é sinal, não fonte</a></li><li class="n3"><a href="#passo-4">4. O transistor NPN como chave</a></li><li class="n3"><a href="#passo-5">5. O relé, o diodo de roda livre e o GND comum</a></li><li class="n3"><a href="#passo-6">6. Montar e testar no Cirkit</a></li><li class="n3"><a href="#passo-7">7. E quando a carga é de corrente alternada?</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capEL04">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O <strong>ventilador do laboratório comandado pelo computador</strong>: <code>L</code> no Monitor Serial liga, <code>D</code> desliga. Entre o ESP32 e o motor há um <strong>transistor NPN</strong>, que recebe a ordem do pino, e um <strong>relé</strong>, que liga o motor com a energia de uma fonte separada. Tudo no Cirkit Designer. É também o seu <strong>primeiro código na placa</strong>.</p></div><div class="arquivos"><p><a class="botao" href="codigo/el4.zip" download>Baixar os arquivos do EL4</a></p><details><summary>Ver a lista (4 arquivos)</summary><ul><li><a href="codigo/el4/painel.py">painel.py</a></li><li><a href="codigo/el4/pisca/pisca.ino">pisca/pisca.ino</a></li><li><a href="codigo/el4/resistor_base.py">resistor_base.py</a></li><li><a href="codigo/el4/ventilador/ventilador.ino">ventilador/ventilador.ino</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No capítulo <a href="el3.html">EL3</a> você seguiu a energia da tomada até os 3,3 V do ESP32 e acendeu um LED de “ligado”, que pede poucos miliampères. Um ventilador pede dezenas de vezes mais: ligado direto no pino, ou o pino queima, ou a placa reinicia. A regra de ouro do acionamento: <strong>o pino dá a ordem, outro componente entrega a energia</strong>.</p>
+<p>Em Lógica, você está no capítulo <a href="lp7.html">LP7</a>, decidindo com <code>if</code>, <code>elif</code> e <code>else</code>. O ESP32 vai fazer o mesmo: se chegou <code>L</code>, liga; se chegou <code>D</code>, desliga; senão, avisa. Só muda a língua: a placa fala <strong>C++</strong>, no estilo do Arduino.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> O primeiro código da placa</h3><p> Crie um projeto no Cirkit Designer (<a href="https://cirkitdesigner.com" rel="noopener">cirkitdesigner.com</a>) com um <strong>ESP32 DevKitC</strong>, um LED e um resistor de 220 Ω (o DevKitC não tem LED programável). Ligações:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Componente</th>
+<th scope="col">Pino</th>
+<th scope="col">Liga em</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resistor 220 Ω</td>
+<td>uma ponta</td>
+<td>GPIO 23 do ESP32</td>
+</tr>
+<tr>
+<td>Resistor 220 Ω</td>
+<td>outra ponta</td>
+<td>anodo do LED (perna longa)</td>
+</tr>
+<tr>
+<td>LED</td>
+<td>catodo (perna curta)</td>
+<td>GND do ESP32</td>
+</tr>
+</tbody>
+</table></div>
+<p>No editor de código do ESP32, digite:</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PINO_LED</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">23</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">PINO_LED</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Placa ligada!"</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">PINO_LED</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"LED aceso"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">PINO_LED</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"LED apagado"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<p>Rode a simulação. O LED pisca a cada segundo e o Monitor Serial mostra “Placa ligada!” e depois alterna “LED aceso” e “LED apagado”.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">setup() e loop()</span></div>
+<p>Um programa Python roda uma vez e termina. Um programa de placa <strong>nunca termina</strong>: a placa fica ligada dias seguidos. O <code>setup()</code> roda <strong>uma vez</strong>, quando a placa liga: abre a serial (<code>Serial.begin</code>) e diz se cada pino é entrada ou saída (<code>pinMode</code>). O <code>loop()</code> roda <strong>para sempre</strong>: no fim, volta ao começo. <code>digitalWrite(pino, HIGH)</code> põe 3,3 V no pino; <code>LOW</code> põe 0 V. <code>delay(1000)</code> espera 1000 ms (1 s).</p>
+</div>
+<p>Compare com o Python:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">O que você quer</th>
+<th scope="col">Python (capítulos <a href="lp2.html">LP2</a> a <a href="lp7.html">LP7</a>)</th>
+<th scope="col">Arduino (C++)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mostrar texto</td>
+<td><code>print("Oi")</code></td>
+<td><code>Serial.println("Oi");</code></td>
+</tr>
+<tr>
+<td>Criar variável</td>
+<td><code>x = 5</code></td>
+<td><code>int x = 5;</code> (o tipo vem antes)</td>
+</tr>
+<tr>
+<td>Constante</td>
+<td><code>PINO = 23</code> (convenção)</td>
+<td><code>const int PINO = 23;</code></td>
+</tr>
+<tr>
+<td>Comentário</td>
+<td><code># comentário</code></td>
+<td><code>// comentário</code></td>
+</tr>
+<tr>
+<td>Fim da instrução</td>
+<td>fim da linha</td>
+<td><code>;</code> obrigatório</td>
+</tr>
+<tr>
+<td>Bloco</td>
+<td>dois-pontos e recuo</td>
+<td><code>{</code> e <code>}</code></td>
+</tr>
+<tr>
+<td>Decisão</td>
+<td><code>if x &gt; 3:</code> / <code>elif</code> / <code>else:</code></td>
+<td><code>if (x &gt; 3) {</code> / <code>else if</code> / <code>else</code></td>
+</tr>
+<tr>
+<td>Lógica booleana (<a href="lp6.html">LP6</a>)</td>
+<td><code>and</code>, <code>or</code>, <code>not</code></td>
+<td><code>&amp;&amp;</code>, <code>||</code>, <code>!</code></td>
+</tr>
+<tr>
+<td>Verdadeiro e falso</td>
+<td><code>True</code>, <code>False</code></td>
+<td><code>true</code>, <code>false</code></td>
+</tr>
+<tr>
+<td>Texto e caractere</td>
+<td><code>"L"</code> e <code>'L'</code> são iguais</td>
+<td><code>"L"</code> é texto; <code>'L'</code> é <strong>um caractere</strong> (<code>char</code>)</td>
+</tr>
+<tr>
+<td>Divisão de inteiros</td>
+<td><code>7 // 2</code> dá 3</td>
+<td><code>7 / 2</code> dá 3 (com <code>int</code>)</td>
+</tr>
+<tr>
+<td>Ler do teclado</td>
+<td><code>input()</code> espera</td>
+<td><code>Serial.read()</code> <strong>não espera</strong>: antes, <code>Serial.available()</code></td>
+</tr>
+<tr>
+<td>Programa principal</td>
+<td>roda uma vez</td>
+<td><code>setup()</code> uma vez, <code>loop()</code> para sempre</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Uma decisão, nas duas línguas</h3><p> Primeiro em Python, que você já domina. Crie <code>painel.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="sd">"""Capítulo EL4, Passo 2: a mesma decisão do ventilador, em Python."""</span>
+
+<span class="n">comando</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Comando (L liga, D desliga): "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+
+<span class="k">if</span> <span class="n">comando</span> <span class="o">==</span> <span class="s2">"L"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Ventilador LIGADO"</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">comando</span> <span class="o">==</span> <span class="s2">"D"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Ventilador DESLIGADO"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Comando desconhecido: </span><span class="si">{</span><span class="n">comando</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p>Agora no ESP32, ainda com o LED no lugar do ventilador. Troque o código do Passo 1 por este (está em <code>codigo/ventilador/ventilador.ino</code>):</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PINO_RELE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">23</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">PINO_RELE</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">PINO_RELE</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span><span class="w">  </span><span class="c1">// começa desligado</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Ventilador pronto. Digite L para ligar ou D para desligar."</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Serial</span><span class="p">.</span><span class="n">available</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">comando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Serial</span><span class="p">.</span><span class="n">read</span><span class="p">();</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">comando</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'L'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">comando</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'l'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">PINO_RELE</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span>
+<span class="w">      </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Ventilador LIGADO"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">comando</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'D'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">comando</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'d'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">PINO_RELE</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span>
+<span class="w">      </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">"Ventilador DESLIGADO"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">comando</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="sc">'\n'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">comando</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="sc">'\r'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">"Comando desconhecido: "</span><span class="p">);</span>
+<span class="w">      </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">comando</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>Rode e digite <code>L</code> no campo de envio do Monitor Serial: o LED acende; <code>D</code>, apaga. Três diferenças: o <code>loop()</code> passa milhares de vezes por segundo e só entra no <code>if</code> quando chegou letra (<code>Serial.available() &gt; 0</code>); no lugar do <code>.upper()</code>, o <code>||</code> (o <code>or</code> do C++) aceita maiúscula e minúscula; e o último <code>else if</code> ignora o Enter (<code>'\n'</code> e <code>'\r'</code>), que o Monitor também manda.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o nome diz a função</span></div>
+<p>O pino se chama <code>PINO_RELE</code>, e não <code>23</code> espalhado pelo código: se a ligação mudar, você troca uma linha (como as constantes do capítulo <a href="lp5.html">LP5</a>). E o <code>digitalWrite(PINO_RELE, LOW)</code> no <code>setup()</code> faz o ventilador <strong>começar desligado</strong>: carga não liga sozinha quando a placa reinicia.</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O pino é sinal, não fonte</h3><p> Por que não ligar o ventilador direto no GPIO 23?</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">carga e orçamento de corrente</span></div>
+<p><strong>Carga</strong> é todo componente que consome energia: LED, buzzer, relé, motor. O pino manda <strong>sinal</strong>, não alimenta carga. Pelo datasheet (Espressif, características DC), um pino entrega no máximo cerca de <strong>40 mA</strong> em 3,3 V, e só com a força de saída no máximo; para o GND, cerca de <strong>28 mA</strong>. Na bancada, a turma usa folga: <strong>no máximo 10 mA por pino</strong>. No Arduino Uno: 20 mA recomendados e 40 mA absolutos, em 5 V.</p>
+</div>
+<p>As contas do que a estação vai acionar:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Carga</th>
+<th scope="col">Corrente</th>
+<th scope="col">Cabe no pino (até 10 mA)?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LED com 220 Ω em 3,3 V: (3,3 − 2,0) ÷ 220</td>
+<td>cerca de 6 mA</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Buzzer ativo pequeno</td>
+<td>15 a 30 mA</td>
+<td>Não</td>
+</tr>
+<tr>
+<td>Bobina de relé de 5 V (70 Ω): 5 ÷ 70</td>
+<td>cerca de 71 mA</td>
+<td>Não, 7 vezes mais</td>
+</tr>
+<tr>
+<td>Ventilador de 5 V girando (cooler de PC pequeno)</td>
+<td>100 a 200 mA</td>
+<td>Não, 10 a 20 vezes mais</td>
+</tr>
+</tbody>
+</table></div>
+<p>Na <strong>partida</strong>, o motor puxa bem mais corrente. Se ela vier da placa, a tensão cai e o ESP32 <strong>reinicia</strong>: é o <em>brownout</em>, que parece bug de código, mas não é. Antes de culpar o software, meça a tensão.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> O transistor NPN como chave</h3>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">transistor como chave</span></div>
+<p>O transistor bipolar NPN tem três terminais: <strong>base (B)</strong>, <strong>coletor (C)</strong> e <strong>emissor (E)</strong>. Uma corrente <strong>pequena</strong> na base deixa passar uma corrente <strong>grande</strong> do coletor para o emissor. A relação é o <strong>ganho</strong> (β, ou <em>hFE</em> no datasheet): com β = 100, 1 mA na base libera até 100 mA no coletor. Aqui ele é um <strong>interruptor que o código aciona</strong>. No <strong>corte</strong>, a base está sem corrente e a chave fica aberta (<code>LOW</code>). Na <strong>saturação</strong>, a base tem corrente de sobra e a chave fica fechada (<code>HIGH</code>). No meio-termo, a região ativa, o transistor esquenta à toa: para ligar carga, só corte e saturação.</p>
+</div>
+<figure id="figura-el4-1"><a aria-label="Ampliar a figura EL4.1" class="ampliar" href="figuras/figEL41.webp"><img alt="Dois painéis lado a lado. À esquerda, cinza, o código digitalWrite(23, LOW) e o título Corte: o transistor desenhado como uma chave aberta entre C e E, com a base B tracejada; tabela: pino 0 V, corrente na base 0 mA, corrente no coletor 0 mA, relé solto, ventilador parado. À direita, verde, o código digitalWrite(23, HIGH) e o título Saturação: a chave fechada entre C e E, com a base em laranja; tabela: pino 3,3 V, corrente na base 2,6 mA, corrente no coletor cerca de 71 mA, relé armado, ventilador gira. Embaixo, a conta do resistor de 1 kΩ: 3,3 V menos 0,7 V, dividido por 1000 Ω, dá 2,6 mA na base; o relé pede 71 mA e o ganho mínimo é 100, então a base precisa de 0,71 mA; com 2,6 mA sobra 3,6 vezes.. Corte e saturação: os dois estados que você usa. O LOW do código abre a chave; o HIGH fecha." height="799" loading="lazy" src="figuras/figEL41.webp" width="1800"/></a><figcaption><b>Figura EL4.1</b> Corte e saturação: os dois estados que você usa. O LOW do código abre a chave; o HIGH fecha.</figcaption></figure>
+<p>Sem resistor na base, a corrente não tem limite e o pino morre. O <strong>resistor de base</strong> se calcula em quatro passos. Para o relé de 71 mA, com ganho mínimo 100 (2N2222 ou BC548):</p>
+<ol>
+<li>Corrente da carga: Ic = 71 mA.</li>
+<li>Base mínima: Ib = Ic ÷ β = 0,71 mA.</li>
+<li>Folga para garantir a saturação (3 a 5 vezes): com 5, Ib = 3,6 mA.</li>
+<li>Resistor: R = (3,3 V − 0,7 V) ÷ Ib. O 0,7 V é a queda base-emissor, a mesma do diodo do capítulo <a href="el3.html">EL3</a>.</li>
+</ol>
+<p>A conta dá cerca de 730 Ω; na prática você usa o valor comercial de <strong>1 kΩ</strong> e confere a folga. Para não errar, use o <code>resistor_base.py</code> (completo em <code>codigo/</code>): ele pede a corrente da carga, o β e a folga, faz os quatro passos e, com o resistor comercial escolhido, decide:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">if</span> <span class="n">i_base_real_ma</span> <span class="o">&gt;</span> <span class="n">LIMITE_PINO_MA</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"NÃO: corrente demais para o pino. Use um resistor maior."</span><span class="p">)</span>
+<span class="k">elif</span> <span class="n">folga_real</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"NÃO: pouca folga. O transistor pode não saturar e esquentar."</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"OK: o transistor satura e o pino trabalha folgado."</span><span class="p">)</span>
+</pre></div>
+<p>Com 71,4 mA, β = 100, folga 5 e 1000 Ω, o fim da saída é:</p>
+<div class="code plain"><pre tabindex="0">Resistor de base para essa folga: 728 ohms
+Com 1000 ohms: corrente de base 2.60 mA
+Folga real: 3.6 vezes o mínimo
+OK: o transistor satura e o pino trabalha folgado.
+</pre></div>
+<p>Rode de novo com 220 Ω e 10.000 Ω e anote as respostas: é o <code>if</code>/<code>elif</code>/<code>else</code> do <a href="lp7.html">LP7</a> julgando o circuito.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O relé, o diodo de roda livre e o GND comum</h3><p> Para o ventilador, a estação usa um <strong>relé</strong>: uma <strong>bobina</strong> que, energizada, vira um eletroímã (capítulo <a href="el3.html">EL3</a>) e puxa um <strong>contato</strong>, que liga o motor num circuito <strong>separado</strong>. O contato tem <strong>COM</strong> (comum), <strong>NA</strong> (normalmente aberto: fecha com a bobina energizada) e <strong>NF</strong> (normalmente fechado: o contrário). O ventilador vai no NA, para ficar desligado com a placa desligada.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">diodo de roda livre</span></div>
+<p>A bobina guarda energia no campo magnético. Quando o transistor corta a corrente de repente, ela devolve essa energia num <strong>pico de tensão</strong> muito maior que 5 V, que perfura o transistor. O remédio é um diodo 1N4007 <strong>em paralelo com a bobina, ao contrário</strong>: catodo (a faixa) no +5 V, anodo no coletor. Com a bobina ligada, ele fica bloqueado; no desligamento, dá caminho para a corrente morrer devagar. Sem diodo, funciona algumas vezes e depois mata o transistor.</p>
+</div>
+<p>Na <a href="el4.html#figura-el4-2">Figura EL4.2</a> há <strong>dois circuitos</strong>: o de <strong>sinal</strong> (o ESP32, pelo USB, só manda a ordem) e o de <strong>potência</strong> (a fonte de 5 V da bobina e do motor). Só o <strong>GND comum</strong> une os dois. Sem ele, os 3,3 V do pino não têm referência, a base não recebe corrente e nada liga.</p>
+<figure id="figura-el4-2"><a aria-label="Ampliar a figura EL4.2" class="ampliar" href="figuras/figEL42.webp"><img alt="Esquema elétrico dividido em duas áreas. À esquerda, em azul, o circuito de sinal de 3,3 V: o ESP32 DevKitC, com o GPIO 23 ligado a um resistor de base de 1 kΩ que vai até a base B de um transistor NPN (2N2222 ou BC548). À direita, em laranja, o circuito de potência de 5 V: do trilho +5 V da fonte saem a bobina do relé, que desce até o coletor C do transistor, com um diodo 1N4007 de roda livre em paralelo com a bobina; e o contato do relé, do COM ao NA, que liga o ventilador (motor DC de 5 V, desenhado como um círculo com M). O emissor E do transistor, o motor e o negativo da fonte vão ao terra. Embaixo, um fio liga o GND do ESP32 ao terra da fonte, com a etiqueta GND comum: une os dois circuitos.. O ventilador da estação: o pino comanda o transistor, o transistor arma o relé e o relé liga o motor com a energia da fonte de 5 V. Os dois circuitos só se encontram no GND." height="866" loading="lazy" src="figuras/figEL42.webp" width="1800"/></a><figcaption><b>Figura EL4.2</b> O ventilador da estação: o pino comanda o transistor, o transistor arma o relé e o relé liga o motor com a energia da fonte de 5 V. Os dois circuitos só se encontram no GND.</figcaption></figure>
+<blockquote>
+<p><strong>Segurança — nada de tomada.</strong> Um relé de verdade liga um ventilador de 127 V ou 220 V. <strong>Na escola, não.</strong> Montagem de aluno é só em corrente contínua de baixa tensão (5 V e 3,3 V). Carga na rede elétrica é trabalho de eletricista habilitado; qualquer demonstração com rede é da professora.</p>
+</blockquote>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Montar e testar no Cirkit</h3><p> Troque o LED do Passo 2 pelo circuito completo. O código <strong>não muda</strong>: o GPIO 23 agora arma o relé. Ligações:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Componente</th>
+<th scope="col">Pino</th>
+<th scope="col">Liga em</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resistor 1 kΩ</td>
+<td>uma ponta</td>
+<td>GPIO 23 do ESP32</td>
+</tr>
+<tr>
+<td>Resistor 1 kΩ</td>
+<td>outra ponta</td>
+<td>base (B) do transistor NPN</td>
+</tr>
+<tr>
+<td>Transistor NPN</td>
+<td>emissor (E)</td>
+<td>GND da fonte de 5 V</td>
+</tr>
+<tr>
+<td>Transistor NPN</td>
+<td>coletor (C)</td>
+<td>um terminal da bobina do relé</td>
+</tr>
+<tr>
+<td>Relé</td>
+<td>outro terminal da bobina</td>
+<td>+5 V da fonte</td>
+</tr>
+<tr>
+<td>Diodo 1N4007</td>
+<td>catodo (faixa)</td>
+<td>+5 V da fonte (bobina, lado do +)</td>
+</tr>
+<tr>
+<td>Diodo 1N4007</td>
+<td>anodo</td>
+<td>coletor do transistor (bobina, lado do −)</td>
+</tr>
+<tr>
+<td>Relé</td>
+<td>COM</td>
+<td>+5 V da fonte</td>
+</tr>
+<tr>
+<td>Relé</td>
+<td>NA</td>
+<td>terminal + do motor DC</td>
+</tr>
+<tr>
+<td>Motor DC</td>
+<td>terminal −</td>
+<td>GND da fonte</td>
+</tr>
+<tr>
+<td>ESP32</td>
+<td>GND</td>
+<td>GND da fonte (o <strong>GND comum</strong>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Antes de simular, confira a tabela com a colega do lado, linha por linha: ninguém energiza sem o GND comum conferido. Rode e teste <code>L</code>, <code>D</code>, <code>x</code>, <code>l</code>. O Monitor Serial deve mostrar:</p>
+<div class="code plain"><pre tabindex="0">Ventilador pronto. Digite L para ligar ou D para desligar.
+Ventilador LIGADO
+Ventilador DESLIGADO
+Comando desconhecido: x
+Ventilador LIGADO
+</pre></div>
+<p>E o motor gira e para junto. Agora tire o fio do GND comum e mande <code>L</code>: o Monitor diz “LIGADO”, mas o motor não gira. O código está certo; o circuito, não. Recoloque o fio.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o esquema é o documento</span></div>
+<p>Cole no README o print do esquema do Cirkit, a tabela de ligações e uma linha por componente dizendo por que está ali (“diodo 1N4007: roda livre, protege o transistor do pico da bobina”). Quem consertar a estação daqui a um ano não vai precisar adivinhar.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> E quando a carga é de corrente alternada?</h3><p> O transistor bipolar só chaveia corrente contínua, num sentido. Para a rede, que troca de sentido 60 vezes por segundo, existem os <strong>tiristores</strong>:</p>
+<ul>
+<li>O <strong>SCR</strong>, disparado por um pulso no <em>gate</em>, conduz sozinho até a corrente cair a zero (carregadores de bateria, controles de motor).</li>
+<li>O <strong>TRIAC</strong> é como dois SCRs, um para cada sentido. Está no <strong>dimmer</strong> e no <strong>controle do ventilador de teto</strong>: liga a cada meio ciclo um pouco mais tarde, e a carga recebe só parte da energia.</li>
+</ul>
+<p>Você não monta tiristor neste curso: eles trabalham na rede. Para controlar um aparelho de tomada, a peça certa é um <strong>módulo pronto</strong> de relé ou TRIAC com isolamento (optoacoplador), e o seu trabalho termina no pino de controle dele.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monitor mostra “Ventilador LIGADO”, mas o motor não gira</td>
+<td>Falta o GND comum</td>
+<td>Ligue o GND do ESP32 ao GND da fonte</td>
+</tr>
+<tr>
+<td>O ESP32 reinicia quando o motor liga</td>
+<td>Motor no 3,3 V ou 5 V da placa: a tensão cai na partida (<em>brownout</em>)</td>
+<td>Fonte separada, GND comum</td>
+</tr>
+<tr>
+<td>Relé arma fraco ou nem arma; transistor esquenta</td>
+<td>Resistor de base grande demais (10 kΩ): o transistor não satura</td>
+<td>Refaça a conta: com 1 kΩ, 2,6 mA na base</td>
+</tr>
+<tr>
+<td><code>Comando desconhecido:</code> vazio depois de cada letra</td>
+<td>O código não ignora o Enter (<code>'\n'</code>, <code>'\r'</code>)</td>
+<td>Mantenha o último <code>else if</code>, ou “No line ending” no Monitor</td>
+</tr>
+<tr>
+<td>Erro <code>expected ';' before '}'</code></td>
+<td>Faltou <code>;</code></td>
+<td>Leia a linha apontada e a de cima</td>
+</tr>
+<tr>
+<td><code>if (comando == "L")</code> não compila ou nunca acerta</td>
+<td><code>"L"</code> é texto; <code>Serial.read()</code> devolve um caractere</td>
+<td>Aspas simples: <code>'L'</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “escreva um código Arduino para ESP32 que liga um ventilador com relé pelo Monitor Serial”. Confira três coisas. O pino existe e é saída (não os GPIO 6 a 11, da memória flash, nem os 34 a 39, só entrada)? O <code>setup()</code> deixa o relé <strong>desligado</strong>? Ela fala em diodo de roda livre e GND comum, ou liga o motor direto no pino “para simplificar”? Pergunte também a corrente máxima de um pino do ESP32 e compare com o datasheet. Quem assina o circuito é você.</p>
+<h2 id="no-celular">No celular</h2>
+<p>O Cirkit Designer roda no navegador do celular. No Pydroid 3, rode o <code>resistor_base.py</code> com os valores do seu relé. No Flux Code, desenhe o fluxograma do <code>loop()</code> (chegou letra? é L? é D?), peça o código em C++ e compare com o seu.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carga</td>
+<td>Load</td>
+</tr>
+<tr>
+<td>Transistor bipolar</td>
+<td>Bipolar junction transistor (BJT)</td>
+</tr>
+<tr>
+<td>Ganho</td>
+<td>Gain (hFE, β)</td>
+</tr>
+<tr>
+<td>Corte / saturação</td>
+<td>Cut-off / saturation</td>
+</tr>
+<tr>
+<td>Relé</td>
+<td>Relay</td>
+</tr>
+<tr>
+<td>Normalmente aberto / fechado</td>
+<td>Normally open (NO) / closed (NC)</td>
+</tr>
+<tr>
+<td>Diodo de roda livre</td>
+<td>Flyback diode</td>
+</tr>
+<tr>
+<td>Terra comum</td>
+<td>Common ground</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>(a) Acrescente o comando <code>S</code> (status): o ESP32 responde “Status: ligado” ou “Status: desligado”. Dica: <code>bool ligado = false;</code> antes do <code>setup()</code>. (b) Acrescente um <strong>LED indicador</strong> no GPIO 22, com 220 Ω, que acende junto com o ventilador. Ele cabe direto no pino? Justifique com a conta. (c) Faça o <code>L</code> ser ignorado, com a mensagem “Já está ligado”, se o ventilador já está ligado.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem, com o computador, o Cirkit Designer e o kit da bancada. Cada exercício diz como conferir sozinho: o valor que a conta deve dar, o que o circuito deve fazer ou o que o Monitor Serial deve mostrar. Anote em <code>estacao/eletro/lista-el4.md</code>, uma seção por exercício. Cada sketch novo vai para a mesma pasta, numa subpasta com o nome dele (<code>bancada/bancada.ino</code>), como o <code>ventilador/ventilador.ino</code> do capítulo; os programas Python também ficam ali. No fim da aula: commit, push e a rotina de saída do capítulo <a href="lp3.html">LP3</a>. A regra da caixa de Segurança vale para a Lista inteira: <strong>nada de tomada</strong>. Carga de 127 V ou 220 V aparece só em conta; nas montagens, o relé liga só o motor de 5 V do kit (ou um LED), com a fonte de 5 V separada.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>O pisca de aviso.</strong> Copie o código do Passo 1 para <code>pisca_aviso.ino</code> e faça o LED do GPIO 23 dar <strong>duas piscadas curtas e uma pausa</strong>: aceso 150 ms, apagado 150 ms, aceso 150 ms e apagado 1550 ms. Mostre “LED aceso” a cada piscada e “LED apagado” só antes da pausa. <em>Confira:</em> some os <code>delay</code>: o ciclo tem de dar 2000 ms. Em 10 segundos, contados no relógio, o Monitor mostra 10 vezes “LED aceso” e 5 vezes “LED apagado”, e “Placa ligada!” aparece <strong>uma vez só</strong>, lá em cima: é o <code>setup()</code>, que não volta.</li>
+<li><strong>Divisão no C++.</strong> Crie <code>contas.ino</code> com o <code>loop()</code> vazio e, no <code>setup()</code>, depois do <code>Serial.begin(115200)</code>, crie <code>int computadores = 21;</code> e mostre, uma por linha, <code>7 / 2</code>, <code>7.0 / 2</code>, <code>computadores / 2</code> e <code>computadores / 2.0</code>. Antes de rodar, escreva no caderno o que espera, comparando com o <code>//</code> e o <code>/</code> do Python. Depois apague um <code>;</code> de propósito e rode de novo. <em>Confira:</em> o Monitor mostra <code>3</code>, <code>3.50</code>, <code>10</code> e <code>10.50</code>: inteiro dividido por inteiro dá inteiro, e basta um dos lados ter vírgula (<code>7.0</code>, <code>2.0</code>) para a conta sair com casas decimais; o <code>println</code> mostra duas casas. Sem o <code>;</code>, o erro aponta a linha <strong>de baixo</strong>, como diz o Erro comum. Recoloque o <code>;</code>.</li>
+<li><strong>O orçamento do pino.</strong> No <code>&gt;&gt;&gt;</code>, calcule a corrente de cada carga ligada a um pino de 3,3 V e diga se ela cabe na regra da bancada (até 10 mA): (a) LED vermelho (2,0 V) com 330 Ω; (b) LED vermelho com 100 Ω; (c) LED azul (3,0 V) com 68 Ω; (d) bobina de um relé de 5 V com 125 Ω, ligada a 5 V. <em>Confira:</em> (a) cerca de 3,9 mA, cabe; (b) 13 mA, <strong>não</strong> cabe na regra, mesmo abaixo dos 40 mA do datasheet; (c) cerca de 4,4 mA, cabe, mas sobram só 0,3 V para o resistor, e qualquer variação no LED muda muito a corrente; (d) 40 mA, quatro vezes a regra: precisa de transistor.</li>
+<li><strong>Outro relé, outro resistor.</strong> O relé do exercício 3(d) pede 40 mA, e o transistor da bancada é um BC548B, de ganho mínimo 200. Rode o <code>resistor_base.py</code> com 40, 200 e folga 5, e depois teste os resistores comerciais 2,2 kΩ, 2,7 kΩ, 10 kΩ e 220 Ω. <em>Confira:</em> a conta pede <code>2600 ohms</code>. Com 2,2 kΩ, <code>1.18 mA</code> e folga <code>5.9</code>; com 2,7 kΩ, <code>0.96 mA</code> e folga <code>4.8</code>: os dois dão “OK”. Com 10 kΩ, folga <code>1.3</code> e “pouca folga”; com 220 Ω, <code>11.82 mA</code> e “corrente demais para o pino”. Com ganho maior, o resistor pode ser maior, e o pino trabalha ainda mais folgado.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Duas cargas, um teclado.</strong> Crie <code>bancada.ino</code>: o ventilador continua no GPIO 23 (<code>L</code> liga, <code>D</code> desliga), e a <strong>luz da bancada</strong>, um LED amarelo com 220 Ω, vai no GPIO 21: <code>A</code> acende e <code>F</code> apaga. As duas cargas começam desligadas, e as letras valem em maiúscula e minúscula. <em>Confira:</em> digite <code>LAdf</code> e Enter, depois <code>x</code> e Enter. O Monitor mostra, nesta ordem, “Ventilador LIGADO”, “Luz ACESA”, “Ventilador DESLIGADO”, “Luz APAGADA” e “Comando desconhecido: x”, e nenhuma linha vazia de “Comando desconhecido” por causa do Enter. A luz cabe direto no pino? Use a conta do exercício 3.</li>
+<li><strong>Corte e saturação no multímetro.</strong> No circuito completo do Passo 6, ponha o multímetro do Cirkit (se ele aparecer no filtro <strong>Simulation Ready</strong>) entre a base e o emissor e, depois, entre o coletor e o emissor. Meça com <code>D</code> e com <code>L</code> e anote numa tabela de 2 linhas. <em>Confira:</em> com <code>D</code>, a base fica perto de 0 V e o coletor perto de 5 V (chave aberta: a bobina não tem corrente e não derruba tensão nenhuma). Com <code>L</code>, a base fica perto de 0,7 V, a queda do Passo 4, e o coletor cai para poucos décimos de volt (chave fechada: quase todos os 5 V ficam na bobina). Se o multímetro não simular, escreva a tabela pelo raciocínio e marque “não medido”.</li>
+<li><strong>O pulso de 3 segundos.</strong> Acrescente ao <code>ventilador.ino</code> (cópia <code>pulso.ino</code>) o comando <code>P</code>: liga o ventilador, mostra “Ventilador LIGADO por 3 s”, espera com <code>delay(3000)</code>, desliga e mostra “Ventilador DESLIGADO (fim do pulso)”. Teste <code>P</code> sozinho. Depois mande <code>P</code> e, logo em seguida, <code>D</code>. <em>Confira:</em> sozinho, o motor gira 3 segundos e para, com as duas mensagens. No segundo teste, o “Ventilador DESLIGADO” do <code>D</code> só aparece <strong>depois</strong> do fim do pulso: durante o <code>delay</code>, a placa não lê nada; a letra fica esperando na fila da serial. Anote essa frase: o capítulo <a href="el6.html">EL6</a> resolve esse problema.</li>
+<li><strong>Quatro defeitos, quatro sintomas.</strong> Escreva o sintoma que você espera, em uma linha, para cada montagem com defeito: (a) resistor de base de 100 kΩ no lugar do 1 kΩ; (b) o ventilador ligado no <strong>NF</strong> do relé, e não no NA; (c) o fio que sai do resistor de base foi para o GPIO 22, mas o código continua com o 23; (d) o diodo 1N4007 virado, com a faixa no coletor. Depois faça uma cópia do projeto do Passo 6 para cada defeito, simule e compare. <em>Confira:</em> o seu sintoma tem de bater com a simulação. Pistas para conferir o raciocínio, não a resposta: em (a), calcule a corrente de base e multiplique pelo ganho; em (b), pense no que o NF faz com a bobina solta, inclusive com a placa desligada; em (c), o Monitor mente ou não?; em (d), siga a corrente do +5 V pelo diodo até o coletor com o transistor saturado. Se o Cirkit não mostrar algum desses efeitos, escreva “não reproduzido” e explique o que aconteceria na bancada.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="9">
+<li><strong>A trava de manutenção.</strong> Quem limpa o ventilador não quer que alguém o ligue pelo computador. Crie <code>trava.ino</code>: <code>T</code> alterna uma trava (<code>bool travado = false;</code> antes do <code>setup()</code> e <code>travado = !travado;</code>), mostrando “Trava ATIVADA” ou “Trava DESATIVADA”. Com a trava ativada, <code>L</code> não liga e responde “Travado: destrave com T antes de ligar”. O <code>D</code> funciona <strong>sempre</strong>: desligar nunca pode ser bloqueado. <em>Confira:</em> mande <code>L</code>, <code>T</code>, <code>L</code>, <code>D</code>, <code>T</code>, <code>L</code>, uma letra por vez. O Monitor mostra “Ventilador LIGADO”, “Trava ATIVADA”, “Travado: destrave com T antes de ligar”, “Ventilador DESLIGADO”, “Trava DESATIVADA” e “Ventilador LIGADO”. Teste também <code>L</code>, <code>T</code>, <code>D</code>: o motor tem de parar, mesmo travado.</li>
+<li><strong>A faixa que serve.</strong> Crie <code>faixa_base.py</code>: ele pergunta a corrente da carga (mA), o ganho mínimo e a folga mínima, e calcula o <strong>menor</strong> resistor de base, o que deixa 10 mA no pino, e o <strong>maior</strong>, o que ainda garante a folga. Com <code>if</code>/<code>else</code>, se o menor passar do maior, mostra “Nenhum resistor serve: use um transistor de ganho maior ou um relé.”; senão, mostra a faixa. Rode, <strong>só no papel</strong>, para um ventilador de 150 mA acionado direto por um transistor NPN de ganho 100, com folga 3 e com folga 5; e para um motor de 400 mA com um transistor de ganho 50 e folga 3. <em>Confira:</em> o menor é sempre <code>260 ohms</code>, porque não depende da carga. Para o ventilador, <code>260</code> a <code>578 ohms</code> com folga 3 e <code>260</code> a <code>347 ohms</code> com folga 5; para o motor, a base pediria <code>24.00 mA</code>, o maior resistor dá <code>108 ohms</code> e nenhum resistor serve. Escolha um resistor comercial da E12 para cada faixa que existe.</li>
+<li><strong>O módulo relé invertido.</strong> Muitos módulos de relé prontos são <strong>ativos em nível baixo</strong>: o relé arma com <code>LOW</code> no pino IN. Crie <code>ventilador_modulo.ino</code> com <code>const int LIGA = LOW;</code> e <code>const int DESLIGA = HIGH;</code> e use só essas constantes no <code>digitalWrite</code>, inclusive no <code>setup()</code>. Para testar sem o módulo, ligue um LED com 220 Ω <strong>do 3V3 até o GPIO 23</strong> (anodo no lado do 3V3, catodo no pino): ele acende quando o pino vai a LOW, como o relé do módulo. <em>Confira:</em> ao rodar, o LED fica <strong>apagado</strong>; <code>L</code> acende e <code>D</code> apaga. Se o LED acender sozinho ao ligar, o <code>setup()</code> ainda está com <code>LOW</code>. Em um comentário no código, explique por que trocar as constantes é melhor que trocar cada <code>HIGH</code> e <code>LOW</code> do programa. O módulo de verdade traz escrito no relé algo como “10 A 250 VAC”: é a capacidade do contato, não um convite. Na escola, ele liga só o motor de 5 V.</li>
+<li><strong>Troca de cadeiras: o código sabotado.</strong> Em dupla, cada um faz uma cópia do <code>ventilador.ino</code> e esconde <strong>um</strong> defeito, sem contar qual: as aspas duplas em <code>"L"</code>; o <code>setup()</code> começando com <code>HIGH</code>; o <code>pinMode</code> apagado; o <code>PINO_RELE</code> trocado para 34; ou o último <code>else if</code>, o do Enter, apagado. Troquem os arquivos. Quem recebe compila, roda no Cirkit, testa <code>L</code>, <code>D</code> e <code>x</code> e escreve um laudo de uma linha: a linha com defeito, o sintoma e a correção. <em>Confira:</em> o colega confirma. Os sintomas ajudam a separar: um não compila; um liga o ventilador sozinho ao rodar; dois rodam e mostram as mensagens certas, mas o LED não obedece (o 34 é só entrada, como diz A IA no trabalho); e um mostra “Comando desconhecido:” vazio depois de cada letra.</li>
+</ol>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Comandos por palavra.</strong> A página do <code>Serial.readStringUntil()</code> na referência oficial do Arduino (docs.arduino.cc, <em>Language Reference</em>, <code>readStringUntil</code>) mostra como ler tudo até um caractere, como o Enter (<code>'\n'</code>). Faça o ventilador obedecer a <code>LIGA</code> e <code>DESLIGA</code>, e não só a uma letra. A página diz o que acontece quando o terminador não chega: anote e teste no Monitor com a opção “No line ending”. O tipo <code>String</code> é novo: compare com o texto do Python.</li>
+<li><strong>O datasheet do 2N2222.</strong> No datasheet do P2N2222A da onsemi (<a href="https://onsemi.com" rel="noopener">onsemi.com</a>, PDF aberto), ache a potência máxima a 25 °C e a tensão de saturação coletor-emissor, VCE(sat), com 150 mA no coletor e 15 mA na base. Quanto o transistor esquenta saturado com o relé de 71 mA (use o VCE(sat) de 150 mA, que é o pior caso)? E se ele ficasse na região ativa, com 2,5 V entre coletor e emissor? É a conta por trás da frase do Passo 4, “no meio-termo, o transistor esquenta à toa”.</li>
+<li><strong>O optoacoplador do módulo.</strong> O Passo 7 fala em módulo “com isolamento (optoacoplador)”. Abra o datasheet do 4N35 da Vishay (<a href="https://vishay.com" rel="noopener">vishay.com</a>, procure “4N35”). Ache a tensão de isolação, a queda típica do LED interno e a corrente máxima dele. Calcule o resistor para acender esse LED com 10 mA a partir de um pino de 3,3 V e diga se essa corrente cabe na regra da bancada. Explique, com a tensão de isolação, por que o módulo protege o ESP32 (e quem encosta nele) se algo der errado do lado da carga.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O LED do Passo 1 pisca e o Monitor mostra as mensagens</li>
+<li><code>painel.py</code> e <code>ventilador.ino</code> decidem igual para <code>L</code>, <code>D</code> e outra letra</li>
+<li>Resistor de base calculado no <code>resistor_base.py</code>, com “OK”</li>
+<li>O circuito tem transistor, relé, diodo de roda livre, fonte de 5 V separada e GND comum</li>
+<li><code>L</code> liga e <code>D</code> desliga o motor; outra letra mostra “Comando desconhecido”</li>
+<li>README com print do esquema, tabela de ligações e código, com commit e push</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que fazem o <code>setup()</code> e o <code>loop()</code>? Por que um programa de placa não termina?</li>
+<li>Por que o ventilador não vai direto no pino do ESP32? Use números.</li>
+<li>O que acontece com o transistor no corte e na saturação? Qual linha de código leva a cada um?</li>
+<li>Para que serve o diodo de roda livre? O que acontece sem ele?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Um buzzer pede 25 mA e o transistor tem ganho mínimo 100. Calcule o resistor de base com folga 5, escolha um valor comercial (1 kΩ, 1,8 kΩ, 2,2 kΩ ou 10 kΩ) e confira no <code>resistor_base.py</code>.</li>
+<li>Reescreva o <code>painel.py</code> em C++ sem olhar o Passo 2 e compare. Anote cada diferença (<code>;</code>, chaves, aspas simples, <code>||</code>).</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Com o mesmo relé (71 mA), β = 100 e 1 kΩ, quanta corrente vai na base no Uno (5 V)? Qual folga? Qual placa deixa o transistor mais folgado?</li>
+<li>No datasheet do 2N2222 (ou BC548), anote a corrente máxima de coletor, a tensão máxima entre coletor e emissor e o <em>hFE</em> mínimo. Ele liga o motor de 150 mA direto, sem relé? E um de 1 A?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Contas e leitura de código (no papel).</strong> (a) Um buzzer de 5 V pede 25 mA. Com ganho mínimo 100 e folga 5, calcule a corrente mínima de base, a corrente com folga e o resistor de base (pino em 3,3 V, 0,7 V na base). Escolha o resistor comercial e confira a folga real. (b) Para cada carga, diga a chave certa (direto no pino, transistor, relé com transistor, ou “só a professora”) e por quê: LED de 6 mA; buzzer de 25 mA; ventilador de 5 V e 150 mA; ventilador de mesa de 127 V. (c) Com o código do Passo 2, alguém digita <code>LxD</code> e Enter. Escreva, linha por linha, o que aparece no Monitor Serial e por que o Enter não vira “Comando desconhecido”.</p>
+<p><strong>Tarefa 2 — Qual chave usar (no celular ou no computador).</strong> No Pydroid 3 ou no VS Code, crie <code>qual_chave.py</code>: ele pergunta a corrente da carga em mA e se ela é CC ou CA e, com <code>if</code>/<code>elif</code>/<code>else</code> (capítulo <a href="lp7.html">LP7</a>), responde: carga CA, “relé ou módulo com TRIAC, montado e ligado só pela professora”; até 10 mA, “direto no pino, com resistor em série”; até 100 mA, “transistor NPN com resistor de base”; acima disso, “relé (acionado por transistor) ou módulo de potência”. Teste com as quatro cargas da Tarefa 1 e envie o arquivo e um print das execuções.</p>
+<p><strong>Na correção, esteja pronto para:</strong> explicar por que o resistor de base não pode ser pequeno nem grande demais, e mostrar no <code>qual_chave.py</code> por que o teste de CA vem <strong>antes</strong> do de corrente.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resistor de base</td>
+<td>As três correntes e o resistor estão certos, com unidade, e a folga real foi conferida</td>
+</tr>
+<tr>
+<td>Escolha da chave</td>
+<td>As quatro cargas têm a chave certa e o motivo em uma linha</td>
+</tr>
+<tr>
+<td>Leitura do código</td>
+<td>As três linhas do Monitor estão certas e o Enter foi explicado</td>
+</tr>
+<tr>
+<td>Programa</td>
+<td>Usa <code>if</code>/<code>elif</code>/<code>else</code>, aceita “ca” e “CA”, e as quatro execuções batem com a Tarefa 1</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-el4-1"><strong>Questão SAEP EL4.1 — Média.</strong> Na montagem da estação do laboratório, uma técnica ligou um ventilador de 5 V nos pinos 5V e GND do próprio ESP32, através do contato de um relé. O relé é armado por um transistor, com resistor de base e diodo de roda livre. O código está correto: com <code>L</code>, o Monitor Serial mostra “Ventilador LIGADO”. Mas, toda vez que o ventilador começa a girar, o ESP32 reinicia e o Monitor mostra de novo “Ventilador pronto”. O que ela deve fazer?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Aumentar o <code>delay</code> no <code>loop()</code>, porque o código está rodando rápido demais e travando a placa.</li>
+<li><strong>B)</strong> Retirar o diodo de roda livre, porque ele está desviando a corrente do motor.</li>
+<li><strong>C)</strong> Ligar o motor direto no GPIO 23, sem relé, porque o relé é que está consumindo corrente demais.</li>
+<li><strong>D)</strong> Alimentar o ventilador por uma fonte de 5 V separada, ligando o GND da fonte ao GND do ESP32.</li>
+</ul>
+<p class="questao" id="questao-saep-el4-2"><strong>Questão SAEP EL4.2 — Muito difícil.</strong> O técnico precisa acionar, pelo GPIO 23 do ESP32 (3,3 V), um relé com bobina de 5 V e 70 Ω de resistência. Ele só tem transistores NPN com ganho mínimo 50. A regra da bancada é: no máximo 10 mA por pino, e a corrente de base precisa ser pelo menos 3 vezes a mínima, para garantir a saturação. Considere 0,7 V entre base e emissor. Qual resistor de base atende às duas regras?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> 220 Ω</li>
+<li><strong>B)</strong> 560 Ω</li>
+<li><strong>C)</strong> 1 kΩ</li>
+<li><strong>D)</strong> 10 kΩ</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Platt, <em>Eletrônica para Makers</em>.</strong> Cap. 2, Experimentos 7 (o relé por dentro) e 10 (comutação com transistor). Cap. 3, Experimento 15, quadro “Diodo de proteção”.</li>
+<li><strong>Malvino, <em>Eletrônica</em>, vol. 1, 8ª ed.</strong> Seção 6-14, “Transistor como chave” (p. 225). Cap. 13, “Tiristores” (p. 524).</li>
+<li><strong>SENAI, <em>Eletroeletrônica Aplicada</em>.</strong> Cap. 4, “Transistores” (p. 87): NPN, PNP e as correntes.</li>
+<li><strong>Espressif, <em>ESP32 Series Datasheet</em>.</strong> Seção 5, características DC: corrente de cada pino (IOH e IOL).</li>
+<li><strong>Cirkit Designer</strong>, <a href="https://cirkitdesigner.com/docs/platforms/esp32" rel="noopener">cirkitdesigner.com/docs/platforms/esp32</a>: pinos do ESP32, quais evitar e quais só são entrada.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> o ESP32 já obedece a uma ordem. Mas quem deveria dar a ordem é o próprio laboratório: a porta abriu, o alarme está armado. No capítulo <a href="el5.html">EL5</a> você entra na eletrônica digital: 0 e 1, portas lógicas e o <code>digitalRead</code>, para montar o <strong>alarme do laboratório</strong> com a mesma álgebra booleana do capítulo <a href="lp6.html">LP6</a>.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Pino fraco, carga forte</span></div>
+<p>Aqui a prova cobra o acionamento de cargas: por que o pino do ESP32 não liga o ventilador direto, e como o transistor e o relé resolvem. A situação pode ser a placa que reinicia toda vez que o ventilador parte, ou o cálculo do resistor de base com o ganho e o limite de corrente do pino. No fim do livro, a Preparação para o SAEP traz questões que misturam este assunto com o <code>if</code> que decide quando ligar o ventilador.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="el3.html"><span>Anterior</span><b>EL3</b> Fontes, diodos e LED</a><a class="prox" href="el5.html"><span>Próximo</span><b>EL5</b> Eletrônica digital e portas lógicas</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O primeiro código da placa</a></li><li class="n3"><a href="#passo-2">2. Uma decisão, nas duas línguas</a></li><li class="n3"><a href="#passo-3">3. O pino é sinal, não fonte</a></li><li class="n3"><a href="#passo-4">4. O transistor NPN como chave</a></li><li class="n3"><a href="#passo-5">5. O relé, o diodo de roda livre e o GND comum</a></li><li class="n3"><a href="#passo-6">6. Montar e testar no Cirkit</a></li><li class="n3"><a href="#passo-7">7. E quando a carga é de corrente alternada?</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Mapa do ano</a></h3><ol class="capitulos"><li class="extra"><a href="abertura.html"><b>Abertura</b> O sistema que você vai construir</a></li><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Lógica de Programação</a></li><li class="t-lp capitulo"><a href="lp1.html"><b>LP1</b> Conhecendo o Python</a></li><li class="t-lp capitulo"><a href="lp2.html"><b>LP2</b> O ambiente do técnico</a></li><li class="t-lp capitulo"><a href="lp3.html"><b>LP3</b> Git e GitHub desde o primeiro dia</a></li><li class="t-lp capitulo"><a href="lp4.html"><b>LP4</b> Do problema ao algoritmo</a></li><li class="t-lp capitulo"><a href="lp5.html"><b>LP5</b> Sintaxe do Python: variáveis, tipos, entrada e saída</a></li><li class="t-lp capitulo"><a href="lp6.html"><b>LP6</b> Expressões, lógica booleana e sistemas de numeração</a></li><li class="t-lp capitulo"><a href="lp7.html"><b>LP7</b> Decisão: if, elif e else</a></li><li class="t-lp capitulo"><a href="lp8.html"><b>LP8</b> Repetição, teste de mesa e o depurador do VS Code</a></li><li class="t-lp capitulo"><a href="lp9.html"><b>LP9</b> Listas e matrizes</a></li><li class="t-lp capitulo"><a href="lp10.html"><b>LP10</b> Dicionários, arquivos CSV e JSON</a></li><li class="t-lp capitulo"><a href="lp11.html"><b>LP11</b> Funções, módulos e boas práticas</a></li><li class="t-lp capitulo"><a href="lp12.html"><b>LP12</b> Busca, ordenação e testes com pytest</a></li><li class="t-lp capitulo"><a href="lp13.html"><b>LP13</b> Pilha, fila e recursividade</a></li><li class="t-lp capitulo"><a href="lp14.html"><b>LP14</b> Projeto final: Triagem de chamados 1.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Fundamentos de Eletroeletrônica Aplicada</a></li><li class="t-el capitulo"><a href="el1.html"><b>EL1</b> Eletricidade com segurança: tensão, corrente, resistência e potência</a></li><li class="t-el capitulo"><a href="el2.html"><b>EL2</b> Multímetro e Lei de Ohm</a></li><li class="t-el capitulo"><a href="el3.html"><b>EL3</b> Fontes, diodos e LED</a></li><li class="t-el capitulo"><a href="el4.html" aria-current="page"><b>EL4</b> Transistor e acionamento de cargas</a></li><li class="t-el capitulo"><a href="el5.html"><b>EL5</b> Eletrônica digital e portas lógicas</a></li><li class="t-el capitulo"><a href="el6.html"><b>EL6</b> Sensores e datasheet</a></li><li class="t-el capitulo"><a href="el7.html"><b>EL7</b> Conversão analógico-digital</a></li><li class="t-el capitulo"><a href="el8.html"><b>EL8</b> Temperatura e umidade</a></li><li class="t-el capitulo"><a href="el9.html"><b>EL9</b> Meios de transmissão: serial, Wi-Fi, rede, HTTP e JSON</a></li><li class="t-el capitulo"><a href="el10.html"><b>EL10</b> Projeto final: Estação 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Banco de Dados</a></li><li class="t-bd capitulo"><a href="bd1.html"><b>BD1</b> Da planilha ao SGBD: relacional e NoSQL</a></li><li class="t-bd capitulo"><a href="bd2.html"><b>BD2</b> Modelo conceitual: entidades, atributos e relacionamentos</a></li><li class="t-bd capitulo"><a href="bd3.html"><b>BD3</b> Modelo lógico e normalização</a></li><li class="t-bd capitulo"><a href="bd4.html"><b>BD4</b> Ambiente na nuvem e DDL: Neon, DBeaver, .env e CREATE TABLE</a></li><li class="t-bd capitulo"><a href="bd5.html"><b>BD5</b> Restrições, ALTER e JSONB: o primeiro documento dentro da tabela</a></li><li class="t-bd capitulo"><a href="bd6.html"><b>BD6</b> Inserir e consultar: INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY</a></li><li class="t-bd capitulo"><a href="bd7.html"><b>BD7</b> JOIN, agregação e o Python falando com o banco (psycopg)</a></li><li class="t-bd capitulo"><a href="bd8.html"><b>BD8</b> Views, permissões (DCL) e LGPD</a></li><li class="t-bd capitulo"><a href="bd9.html"><b>BD9</b> Triggers, PL/pgSQL e backup</a></li><li class="t-bd capitulo"><a href="bd10.html"><b>BD10</b> NoSQL de documentos: MongoDB (Atlas + Compass)</a></li><li class="t-bd capitulo"><a href="bd11.html"><b>BD11</b> Dados da estação: ETL, séries temporais e o banco certo para cada caso</a></li><li class="t-bd capitulo"><a href="bd12.html"><b>BD12</b> Dados e IA: busca por semelhança (pgvector) e SQL gerado por IA com revisão · projeto final</a></li><li class="extra"><a href="saep.html"><b>Fim do livro</b> Preparação para o SAEP</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: KeyError, chave estrangeira, resistor"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Todos os direitos reservados.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

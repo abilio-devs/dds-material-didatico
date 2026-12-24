@@ -4,6 +4,9 @@
 
 Cada livro tem uma pasta, com uma página por capítulo, os arquivos de apoio em `codigo/` e o PDF em `pdf/`.
 
-© 2026 Leandro Abilio Silva. Todos os direitos reservados.
+## Licença
+
+© 2026 Leandro Abilio Silva. Texto, figuras e PDFs: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br).
+Código: [MIT](LICENSE-codigo.txt). Veja [LICENSE](LICENSE).
 
 abilio_devs

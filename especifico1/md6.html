@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MD6 UX: pesquisa, protótipo, acessibilidade e teste com usuário | Específico I</title>
+<meta name="description" content="MD6, UX: pesquisa, protótipo, acessibilidade e teste com usuário. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">MD6</p>
+<h1>UX: pesquisa, protótipo, acessibilidade e teste com usuário</h1>
+<dl><div><dt>Tempo</dt><dd>12 aulas</dd></div><div><dt>Habilidades</dt><dd>H133, H136</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Quem, onde e com que pressa</a></li><li class="n3"><a href="#passo-2">2. O caminho antes da tela</a></li><li class="n3"><a href="#passo-3">3. Rascunhe rápido, no papel</a></li><li class="n3"><a href="#passo-4">4. O protótipo que clica</a></li><li class="n3"><a href="#passo-5">5. Funciona para todo mundo?</a></li><li class="n3"><a href="#passo-6">6. As palavras também são tela</a></li><li class="n3"><a href="#passo-7">7. Cinco pessoas que nunca viram</a></li><li class="n3"><a href="#passo-8">8. Conserte e teste de novo</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capMD06">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O <strong>protótipo do help desk</strong>, que abre no navegador e responde ao toque, feito a partir de um arquivo <code>telas.json</code>. Ele passa num conferidor de contraste, tamanho e textos, funciona só com o teclado e foi <strong>testado com cinco pessoas</strong> que nunca o tinham visto. Junto vai a lista do que elas não entenderam e o que você mudou por causa disso.</p></div><div class="arquivos"><p><a class="botao" href="codigo/md6.zip" download>Baixar os arquivos do MD6</a></p><details><summary>Ver a lista (8 arquivos)</summary><ul><li><a href="codigo/md6/conferir_telas.py">conferir_telas.py</a></li><li><a href="codigo/md6/gerar_prototipo.py">gerar_prototipo.py</a></li><li><a href="codigo/md6/oficina/telas.json">oficina/telas.json</a></li><li><a href="codigo/md6/resumo_teste.py">resumo_teste.py</a></li><li><a href="codigo/md6/telas.json">telas.json</a></li><li><a href="codigo/md6/test_lista.py">test_lista.py</a></li><li><a href="codigo/md6/test_treino.py">test_treino.py</a></li><li><a href="codigo/md6/teste_exemplo.csv">teste_exemplo.csv</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>O <a href="md5.html">MD5</a> terminou com uma pergunta: que botões aparecem para um chamado “resolvido”, e para quem? A sua tabela de estados já responde quase tudo. De “resolvido” saem três eventos. Confirmar e recusar são de quem abriu. O terceiro é do relógio, e ninguém aperta nada. Para a técnica, não aparece botão nenhum.</p>
+<p>Até aqui você sabe o que o sistema <strong>pode</strong> fazer. Falta saber se uma pessoa com pressa, em pé, com a turma esperando, <strong>consegue</strong>. O RNF02 do <a href="md2.html">MD2</a> prometeu: quem nunca usou o sistema abre um chamado pelo celular em até 60 segundos, em pelo menos 4 de cada 5 tentativas. Hoje você descobre se é verdade, antes de escrever a primeira linha em Java.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Crie a pasta <code>md6</code> no <code>helpdesk-modelagem</code> e copie os arquivos do capítulo.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Quem, onde e com que pressa</h3><p> Duas pessoas olham a mesma tela e veem coisas diferentes. Uma está sentada, com mouse. A outra está de pé, com o celular numa mão e um cabo na outra.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">UX e interface</span></div>
+<p><strong>Interface</strong> (em inglês, <em>UI</em>) é o que a pessoa vê e toca: botões, textos, cores. <strong>Experiência do usuário</strong> (<em>UX</em>) é o caminho inteiro: se ela entendeu, conseguiu, errou e se recuperou, e como saiu dali. Uma tela bonita pode dar uma experiência ruim. <strong>Usabilidade</strong> é a parte que se mede: quantas pessoas conseguem, em quanto tempo e com quantos erros.</p>
+</div>
+<p>Pesquisar é juntar <strong>fatos</strong> sobre quem vai usar. Você já tem vários: volte às entrevistas do <a href="md1.html">MD1</a> e às falas novas do <a href="md2.html">MD2</a>. Escreva o <code>perfis.md</code> com dois perfis, <strong>quem abre</strong> e <strong>quem atende</strong>, em cinco linhas cada: onde está quando usa, com que aparelho, com que pressa, o que já sabe e o que atrapalha. Ao lado de cada linha, ponha o código da fala. Linha sem fonte é palpite: marque com “?” e pergunte a alguém.</p>
+<p>Cada fato precisa mudar alguma coisa na tela:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">O fato</th>
+<th scope="col">O que ele muda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abre no meio da aula, em pé</td>
+<td>Poucos campos, uma coluna, botão grande</td>
+</tr>
+<tr>
+<td>Usa a letra do celular aumentada</td>
+<td>Nada pode ficar cortado quando a letra cresce</td>
+</tr>
+<tr>
+<td>Abre dois ou três chamados por mês</td>
+<td>Não decora o caminho: a tela precisa explicar</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Treino rápido (4 minutos).</strong> O que cada fato muda numa tela? (a) O garçom anota o pedido andando, com uma mão só. (b) A entregadora lê o endereço no sol do meio-dia. (c) O avô abre o aplicativo do banco uma vez por mês. <em>Confira:</em> cada resposta fala de algo que se vê ou se toca, e nenhuma usa a palavra “bonito”.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> O caminho antes da tela</h3><p> Desenhar uma tela por vez leva a becos sem saída. Primeiro, o mapa. Cada retângulo é uma tela, e cada seta é um toque.</p>
+<p>Faça no papel o mapa de duas tarefas: <strong>abrir um chamado</strong> e <strong>recusar a solução</strong>. Use a descrição de Abrir chamado, do <code>md3/casos.json</code>, e a sua tabela de estados. Depois complete no <code>perfis.md</code> esta tabela, que decide os botões:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Situação</th>
+<th scope="col">Quem abriu vê</th>
+<th scope="col">O técnico vê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>aberto</td>
+<td>só acompanha</td>
+<td>Assumir</td>
+</tr>
+<tr>
+<td>em atendimento</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>resolvido</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>fechado</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Se um evento da tabela do <a href="md5.html">MD5</a> não aparece em nenhuma coluna, alguém precisa explicar: é do relógio, ou foi esquecido?</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">cada tela responde a três perguntas</span></div>
+<p>Onde estou? O que posso fazer aqui? Como volto? O título responde à primeira. A segunda pede <strong>uma</strong> ação principal, com mais destaque do que as outras. A terceira pede uma saída que não estraga nada, como “Voltar sem abrir”.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Faça o mapa para pôr crédito num celular pré-pago. Quantos toques são, do começo ao fim? <em>Confira:</em> cabe em quatro telas, dá para voltar de todas menos da última, e a última diz <strong>quanto</strong> entrou e em qual número.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Rascunhe rápido, no papel</h3><p> Dobre uma folha em quatro. Em oito minutos, desenhe <strong>quatro versões</strong> diferentes da tela Novo chamado. A primeira é a que todo mundo faria. As boas costumam aparecer na terceira.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">rascunho e protótipo</span></div>
+<p>O <strong>rascunho de tela</strong> (<em>wireframe</em>) mostra o que existe e onde fica, sem cor nem enfeite. O <strong>protótipo</strong> responde ao toque, e dá para testar com pessoas. Comece pelo mais barato. Mudar um traço no papel leva dez segundos, e ninguém tem pena de jogar fora. Com tudo colorido, quem vê comenta a cor e esquece o caminho.</p>
+</div>
+<p>Em dupla, escolham o melhor pedaço de cada folha e comparem com a <a href="md6.html#figura-md6-1">Figura MD6.1</a>.</p>
+<figure id="figura-md6-1"><a aria-label="Ampliar a figura MD6.1" class="ampliar" href="figuras/figMD61.webp"><img alt="Rascunho de uma tela de celular com o título Novo chamado. De cima para baixo: o campo Sala, com o texto Exemplo: Lab 2; o campo O que aconteceu?; as perguntas Afeta a sala inteira? e Impede alguém de trabalhar?, cada uma com Sim e Não; o botão Abrir chamado e, embaixo, Voltar sem abrir. Seis notas numeradas explicam: 1, o título diz onde a pessoa está; 2, o nome do campo fica sempre visível; 3, uma coluna só, o olho desce sem procurar; 4, as perguntas são as da RN01, e o prazo quem calcula é o sistema; 5, o botão diz o que vai acontecer; 6, sempre há um jeito de desistir.. O rascunho da tela Novo chamado, com o motivo de cada escolha." height="840" loading="lazy" src="figuras/figMD61.webp" width="1600"/></a><figcaption><b>Figura MD6.1</b> O rascunho da tela Novo chamado, com o motivo de cada escolha.</figcaption></figure>
+<p>Repare na nota 4. A coordenação pediu um botão vermelho de urgente, lá no <a href="md1.html">MD1</a>. Ele não está aqui, e a <strong>necessidade</strong> está: as duas perguntas da triagem separam o que é grave, sem ninguém declarar urgência por conta própria.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> O protótipo que clica</h3><p> Abra o <code>telas.json</code>. Uma pessoa apressada começou o protótipo e deixou três telas. Cada tela tem <code>id</code>, <code>titulo</code> e uma lista de <code>itens</code>:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tipo</th>
+<th scope="col">O que vira</th>
+<th scope="col">Campos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>texto</code></td>
+<td>Um parágrafo</td>
+<td><code>texto</code></td>
+</tr>
+<tr>
+<td><code>campo</code></td>
+<td>Caixa para escrever</td>
+<td><code>rotulo</code>, <code>ajuda</code>, <code>erro</code></td>
+</tr>
+<tr>
+<td><code>escolha</code></td>
+<td>Pergunta com opções</td>
+<td><code>rotulo</code>, <code>opcoes</code>, <code>erro</code></td>
+</tr>
+<tr>
+<td><code>botao</code></td>
+<td>Botão</td>
+<td><code>texto</code>, <code>vai</code> (a tela de destino) e <code>confere</code>, para não passar com campo vazio</td>
+</tr>
+<tr>
+<td><code>chamado</code></td>
+<td>Uma linha da lista</td>
+<td><code>texto</code>, <code>situacao</code>, <code>cor</code>, <code>vai</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Gere e abra o <code>prototipo.html</code> com dois cliques:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>gerar_prototipo.py
+</pre></div>
+<p>Use como se fosse de verdade. Toque em <strong>Novo chamado</strong> e depois em <strong>OK</strong>, sem preencher nada. Um campo responde “Erro 412”. O que você faria? Toque também no chamado da lista. Um aviso diz que a tela não foi desenhada, e é verdade: ela é sua.</p>
+<p>Acrescente a segunda pergunta da triagem e as telas <code>resolvido</code>, com os botões da sua tabela, e <code>motivo</code>, em que a pessoa conta o que ainda não funciona. Lembra que a coordenação quis o motivo por escrito? O campo não pode passar vazio. Gere de novo a cada mudança.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">protótipo é para jogar fora</span></div>
+<p>Ele não grava nada, e o código dele não vai para o sistema. O que se aproveita é a <strong>decisão</strong>: que telas existem, em que ordem, com que palavras. Não gaste uma aula deixando bonito o que cinco pessoas podem mandar mudar.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Funciona para todo mundo?</h3><p> A <a href="md6.html#figura-md6-2">Figura MD6.2</a> mostra a mesma tela antes e depois.</p>
+<figure id="figura-md6-2"><a aria-label="Ampliar a figura MD6.2" class="ampliar" href="figuras/figMD62.webp"><img alt="Duas telas de celular lado a lado, com o título Novo chamado, depois de um toque no botão com os campos vazios. Na primeira, Antes, o nome do campo Sala está em cinza muito claro, com a nota contraste de 2,5; a mensagem é Erro 412, com a nota não diz o que fazer; o botão laranja é baixo, com texto branco e a nota contraste de 2,1; e o texto do botão é OK, com a nota para quê?. Na segunda, Depois, o nome do campo é escuro e fixo; a mensagem é Escreva a sala, como Lab 2 ou 105; e o botão azul, mais alto, diz Abrir chamado.. O mesmo erro, em duas telas. A segunda não é só mais bonita: ela diz como sair do problema." height="950" loading="lazy" src="figuras/figMD62.webp" width="1600"/></a><figcaption><b>Figura MD6.2</b> O mesmo erro, em duas telas. A segunda não é só mais bonita: ela diz como sair do problema.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">acessibilidade</span></div>
+<p>Uma tela é <strong>acessível</strong> quando pessoas com deficiência também conseguem usar: quem não enxerga e ouve a tela por um leitor, quem enxerga pouco, quem não distingue cores, quem não usa o mouse. No Brasil, a Lei Brasileira de Inclusão (Lei 13.146/2015, artigo 63) torna obrigatória a acessibilidade nos sites de empresas e de órgãos do governo. A <strong>WCAG 2.2</strong> é a recomendação internacional que diz como fazer, e a norma <strong>ABNT NBR 17225</strong>, de 2025, se baseia nela. E ajuda todo mundo: contraste bom serve a quem está no sol, e botão grande serve a quem está andando.</p>
+</div>
+<p>Uma parte se mede. O <strong>contraste</strong> entre duas cores vai de 1, quando são iguais, a 21, preto no branco. A WCAG pede pelo menos <strong>4,5</strong> para texto comum e <strong>3</strong> para texto grande. Um botão deve ter pelo menos <strong>24 por 24</strong> pixels. Rode:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir_telas.py
+</pre></div>
+<div class="code plain"><pre tabindex="0">FALTA: contraste de texto_fraco com fundo é 2.5; o mínimo é 4.5
+FALTA: contraste de texto_botao com botao é 2.1; o mínimo é 4.5
+FALTA: botão com 20 de altura; o mínimo é 24
+FALTA: lista: 'Projetor sem som, sala 105' leva a 'resolvido', que não existe
+FALTA: lista: 'Projetor sem som, sala 105' mostra a situação só pela cor
+...
+</pre></div>
+<p>No arquivo original são <strong>10 problemas</strong>. Conserte até aparecer <code>OK: passou no que dá para medir</code>. Troque as cores uma por vez e veja o número mudar.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Sobre fundo branco, o cinza <code>#767676</code> tem contraste de 4,54, e o <code>#777777</code>, de 4,48. O vermelho puro tem 4,0, e o amarelo puro, 1,07. Quais servem para um texto comum? E para um título bem grande? <em>Confira:</em> só um serve para texto comum. Dá para ver a diferença entre os dois cinzas a olho?</p>
+<p>A outra parte nenhum programa confere por você. Faça os três testes, no protótipo:</p>
+<ol>
+<li><strong>Sem mouse.</strong> Só com <strong>Tab</strong>, <strong>Enter</strong>, barra de espaço e setas, abra um chamado. Dá para ver sempre onde você está?</li>
+<li><strong>Letra em 200%.</strong> Aperte <strong>Ctrl</strong> e <strong>+</strong> até 200%. Algum texto ou botão ficou cortado? É o RNF03.</li>
+<li><strong>Sem cor.</strong> Tire uma foto da tela e ponha em preto e branco. Dá para saber qual chamado está resolvido?</li>
+</ol>
+<h3 class="passo" id="passo-6"><span class="num">6</span> As palavras também são tela</h3><p> Quase sempre a pessoa só lê com atenção quando algo dá errado. Pegue as mensagens que você escreveu no exercício 9 do <a href="md5.html">MD5</a> e ponha no protótipo.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">a mensagem de erro em três partes</span></div>
+<p>Diga <strong>o que houve</strong>, sem culpar ninguém; <strong>como resolver</strong>, com um exemplo; e não perca o que a pessoa já escreveu. “Campo inválido” vira “Escreva a sala, como Lab 2 ou 105”. E o botão diz a ação: “Devolver para a Carla”, e não “OK”. Se a pessoa lê só o botão, ela ainda sabe o que vai acontecer.</p>
+</div>
+<p>Releia tudo em voz alta. Tire o que só a equipe entende: “registro”, “status”, “em atendimento”. Quem abriu quer saber <strong>quem</strong> está com o chamado e <strong>quando</strong> fica pronto.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Cinco pessoas que nunca viram</h3><p> Você já não consegue testar a sua própria tela, porque sabe onde está tudo.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">teste de usabilidade</span></div>
+<p>Uma pessoa tenta fazer uma <strong>tarefa</strong> real, e você <strong>observa sem ajudar</strong>. Ela não está em prova. Quem está é a tela. Com umas cinco pessoas parecidas com quem vai usar, a maioria dos problemas comuns já aparece. Não adianta perguntar “você gostou?”: gentileza não mostra defeito.</p>
+</div>
+<p>Em trio, dividam os papéis: um <strong>conduz</strong>, um <strong>cronometra</strong> e um <strong>anota</strong>. Escrevam o <code>roteiro_teste.md</code> com a abertura e três tarefas:</p>
+<div class="code plain"><pre tabindex="0">Abertura   Quem está em teste é a tela, não você. Pode desistir quando quiser.
+           Posso anotar? Não escrevo o seu nome.
+Tarefa 1   O projetor da sala 105 está sem som, e a sua turma está esperando.
+           Peça ajuda pelo sistema.
+Tarefa 2   Você recebeu um aviso de que ficou pronto. Você testou e continua sem som.
+Tarefa 3   Até quando esse chamado precisa ser resolvido?
+</pre></div>
+<p>A tarefa conta uma <strong>situação</strong> e não usa as palavras da tela. “Toque em Novo chamado e preencha a sala” testa se a pessoa sabe ler, e não se o sistema é claro.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Conserte as tarefas de um aplicativo de cinema: (a) “Clique em Sessões e escolha a das 19h.” (b) “Veja se o botão de comprar está fácil de achar.” (c) “Você gostou do mapa de lugares?” <em>Confira:</em> cada uma virou uma situação com um motivo, e nenhuma tem nome de botão.</p>
+<p>Façam primeiro um <strong>ensaio</strong> com um colega da turma. Depois, com cinco pessoas de fora. Na Tarefa 1, a pessoa faz em silêncio, porque o tempo conta. Nas outras, peça que <strong>pense em voz alta</strong>. Se ela travar, espere dez segundos e pergunte “o que você está procurando?”. Não aponte. Se precisar ajudar, anote que ajudou.</p>
+<p>O resultado vai para o <code>teste.csv</code>, com as mesmas colunas do <code>teste_exemplo.csv</code>: a pessoa é P1, P2, e não o nome. Rode <code>python resumo_teste.py teste.csv</code>. Com os dados do exemplo, sai isto:</p>
+<div class="code plain"><pre tabindex="0">abrir chamado: 3 de 5 em até 60 s, NÃO cumprido
+recusar solução: 4 de 5 em até 60 s, cumprido
+achar o prazo: 5 de 5 em até 30 s, cumprido
+</pre></div>
+<p>No exemplo, uma pessoa abriu o chamado em 58 segundos, mas alguém ajudou. Por isso ela não conta.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">cuidado com quem testa</span></div>
+<p>Peça licença, não filme e não anote nome, turma ou dificuldade de leitura de ninguém. Se a pessoa ficar sem graça, agradeça e encerre: “você achou um defeito nosso”. É a mesma LGPD do <a href="md1.html">MD1</a>, e também é boa educação.</p>
+</div>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Conserte e teste de novo</h3><p> Junte as anotações do trio. Para cada problema, escreva o que a pessoa <strong>fez</strong>, e não o que você acha: “P2 e P4 tocaram no título, e não no botão”. Depois multiplique: <strong>quantas pessoas</strong> tiveram × <strong>gravidade</strong>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Gravidade</th>
+<th scope="col">Quer dizer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>Não terminou, ou terminou errado sem perceber</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Terminou, com demora ou ajuda</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Reclamou, e seguiu</td>
+</tr>
+</tbody>
+</table></div>
+<p>Escolha os <strong>três</strong> maiores, mude o <code>telas.json</code> e teste de novo com <strong>duas pessoas novas</strong>. Quem já viu a tela sabe o caminho. Escreva o <code>teste.md</code> com uma linha por problema: o que se viu, quantas pessoas, o que mudou e se resolveu.</p>
+<p>Se um problema for de regra, e não de tela, leve para a coordenação. Se o RNF02 não foi cumprido, escreva isso. Um número ruim agora custa uma tarde. Depois do Java pronto, custa semanas.</p>
+<p>Rode o conferidor uma última vez, faça commit e crie a tag <code>prototipo-v1.0</code>.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O nome do campo está só no exemplo cinza de dentro</td>
+<td>Falta o rótulo, e o exemplo some quando a pessoa escreve</td>
+<td>Preencha <code>rotulo</code>; a <code>ajuda</code> é só o exemplo</td>
+</tr>
+<tr>
+<td>Vermelho e verde são a única diferença</td>
+<td>A situação está só na cor</td>
+<td>Escreva a situação ao lado</td>
+</tr>
+<tr>
+<td>Todos os botões iguais</td>
+<td>Nenhuma ação é a principal</td>
+<td>Ponha a principal primeiro: o gerador destaca a primeira</td>
+</tr>
+<tr>
+<td>A pessoa pergunta “e agora?” depois de gravar</td>
+<td>A tela não confirma</td>
+<td>Diga o que foi gravado, o número e o próximo passo</td>
+</tr>
+<tr>
+<td>Todo mundo conseguiu, e rápido demais</td>
+<td>Quem conduz ajudou, ou a tarefa deu a resposta</td>
+<td>Conte a situação, sem as palavras da tela</td>
+</tr>
+<tr>
+<td><code>JSONDecodeError</code> ao gerar</td>
+<td>Vírgula sobrando ou faltando no <code>telas.json</code></td>
+<td>Olhe a linha indicada; o último item não leva vírgula</td>
+</tr>
+<tr>
+<td><code>KeyError: 'opcoes'</code></td>
+<td>Uma <code>escolha</code> sem a lista de opções</td>
+<td>Acrescente <code>"opcoes": ["Sim", "Não"]</code></td>
+</tr>
+<tr>
+<td>Mudei o JSON, e a tela continua igual</td>
+<td>O HTML é gerado</td>
+<td>Rode o <code>gerar_prototipo.py</code> e recarregue a página</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “crie a tela de abrir chamado de um help desk”. Vem algo lindo, com categoria, subcategoria, anexo, nível de urgência e um gráfico. Conte os campos. Cada um que ninguém pediu tira segundos dos seus 60. E rode o conferidor nas cores dela: cinza-claro sobre branco é moda, e não passa.</p>
+<p>O uso que ajuda: cole as suas mensagens de erro e peça três versões mais curtas, ou peça “finja que você usa um leitor de tela e descreva esta tela na ordem”. Ela não substitui as cinco pessoas. Uma IA que “faz o papel do usuário” responde o que é provável, e o teste existe para achar o que ninguém esperava.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Aqui o celular é o lugar principal. Baixe o <code>prototipo.html</code> do seu repositório e abra no navegador do aparelho, porque o RNF02 fala de celular. Se não der, no computador, aperte <strong>F12</strong> e o ícone de celular para ver a tela na largura certa. Aproveite para ligar o leitor de tela do aparelho (TalkBack no Android, VoiceOver no iPhone) e ouvir a sua tela com os olhos fechados. Antes, aprenda a desligar.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Experiência do usuário</td>
+<td>User experience (UX)</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>User interface (UI)</td>
+</tr>
+<tr>
+<td>Rascunho de tela</td>
+<td>Wireframe</td>
+</tr>
+<tr>
+<td>Protótipo</td>
+<td>Prototype</td>
+</tr>
+<tr>
+<td>Rótulo</td>
+<td>Label</td>
+</tr>
+<tr>
+<td>Contraste</td>
+<td>Contrast ratio</td>
+</tr>
+<tr>
+<td>Leitor de tela</td>
+<td>Screen reader</td>
+</tr>
+<tr>
+<td>Acessibilidade</td>
+<td>Accessibility (a11y)</td>
+</tr>
+<tr>
+<td>Teste de usabilidade</td>
+<td>Usability test</td>
+</tr>
+<tr>
+<td>Pensar em voz alta</td>
+<td>Think aloud</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A tela pode prometer o que o sistema não faz. No <code>telas.json</code>, acrescente a cada tela o campo <code>situacao</code> do chamado mostrado e, em cada botão que muda alguma coisa, o campo <code>evento</code>, com o nome usado no <code>vida.json</code> do <a href="md5.html">MD5</a>. Escreva o <code>conferir_acoes.py</code>, que compara os dois arquivos e mostra os botões que o diagrama de estados proíbe e os eventos sem nenhum botão. <em>Confira:</em> não sobra botão proibido, e entre os eventos sem botão está o <code>fechar_sem_resposta</code>. Ele está esquecido ou está certo? E os outros dois, em que protótipo vão aparecer?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Fato ou palpite?</strong> Para o perfil de quem abre chamado: (a) “Abre no meio da aula” (dito na entrevista); (b) “Prefere telas azuis”; (c) “Usa letra aumentada no celular” (dito na entrevista); (d) “Não gosta de tecnologia”; (e) “Dos 40 chamados de março, 10 vieram do corredor”; (f) “Vai ler as instruções”. <em>Confira:</em> são três de cada. Transforme um palpite em pergunta.</li>
+<li><strong>O que a tela não diz?</strong> Para cada uma, diga qual das três perguntas ficou sem resposta (onde estou, o que posso fazer, como volto): (a) um formulário sem título; (b) uma tela de erro sem nenhum botão; (c) cinco botões iguais, um ao lado do outro. <em>Confira:</em> cada pergunta aparece uma vez.</li>
+<li><strong>Rascunho ou protótipo?</strong> Qual é o bastante para responder: (a) “Cabe tudo numa tela?” (b) “A pessoa acha o botão sozinha em um minuto?” (c) “O campo sala vem antes da descrição?” (d) “Ela percebe que o chamado foi gravado?” <em>Confira:</em> são dois de cada.</li>
+<li><strong>Troque as palavras.</strong> Reescreva: (a) “Erro 500: falha na operação.” (b) “Data inválida.” (c) “Nenhum registro encontrado.” (d) um botão “Enviar”, num pedido de férias. <em>Confira:</em> as três mensagens dizem o que fazer agora, e o botão tem verbo e coisa.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Conserte a cor.</strong> O texto <code>#9CA3AF</code> sobre fundo branco não passa. Sem trocar o fundo, escureça aos poucos no <code>telas.json</code> até passar. <em>Confira:</em> o conferidor mostra 4.5 ou mais em <code>texto_fraco com fundo</code>. Anote a cor mais clara que você achou e compare com a do colega.</li>
+<li><strong>Que botões aparecem?</strong> Crie o <code>telas_lista.py</code> com a função <code>botoes(situacao, perfil)</code>, que devolve a lista dos botões, conforme a tabela do Passo 2. Use os textos “Assumir”, “Marcar como resolvido”, “Ficou bom”, “Ainda não resolveu” e “Reabrir”. <em>Confira:</em> <code>python -m pytest test_lista.py -k ex06</code> passa nos 6 casos.</li>
+<li><strong>Quantos toques?</strong> No mesmo arquivo, escreva <code>toques(inicio, destino, telas)</code>, que devolve o menor número de toques entre duas telas, ou <code>None</code> se não há caminho. <em>Confira:</em> <code>python -m pytest test_lista.py</code> passa nos 10 casos. Rode no seu <code>telas.json</code>: quantos toques até recusar uma solução?</li>
+<li><strong>Só com o teclado.</strong> Troque de computador com um colega e use o protótipo dele sem o mouse: abra um chamado e recuse uma solução. <em>Confira:</em> anote em que ponto você se perdeu, se algum, e quantas vezes apertou <strong>Tab</strong> até o botão principal.</li>
+<li><strong>Cinco pessoas, uma decisão.</strong> Num teste, os tempos para marcar uma consulta foram 38, 52, 45, 130 e 41 segundos. A de 130 desistiu. O combinado era “4 de 5 em até 50 segundos”. <em>Confira:</em> não foi cumprido. Quem ficou de fora, e por quê? Se o limite fosse 55, o que mudaria? Por que a média, aqui, não ajuda?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Dois perfis, duas listas.</strong> A tela da técnica não pode ser a mesma da professora. Rascunhe a lista de chamados da Carla: o que aparece primeiro, em que ordem, com que botão. <em>Confira:</em> a ordem usa o prazo, e não a data de abertura, e cada linha diz a situação sem depender da cor. Que requisito do <a href="md2.html">MD2</a> manda a professora ver menos chamados?</li>
+<li><strong>O pedido repetido.</strong> O computador 12 já tem chamado aberto, e alguém abre outro. A RN07 junta os dois. O que a pessoa vê? Escreva a tela no <code>telas.json</code>. <em>Confira:</em> mostre a alguém e pergunte: “o seu pedido foi aceito? Precisa fazer algo?”. As duas respostas têm de sair certas na primeira vez.</li>
+<li><strong>O que consertar primeiro?</strong> Num teste com cinco pessoas: três acharam a letra feia (gravidade 1); duas gravaram sem perceber que faltava a sala (3); quatro demoraram para achar o prazo (2); uma apagou o texto sem querer (3). <em>Confira:</em> a ordem começa com 8 pontos. A letra feia empatou com quem, e qual das duas você conserta antes?</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>O formulário comprido.</strong> O cadastro de uma piscina pública pede: nome, data de nascimento, idade, time do coração, telefone, telefone de novo, nome da mãe, tipo sanguíneo, atestado médico e “como nos conheceu”. Corte e explique cada corte. <em>Confira:</em> sobram no máximo seis, a idade saiu porque o sistema calcula, e você sabe dizer por que o tipo sanguíneo pede cuidado especial.</li>
+<li><strong>Preto, branco e a rua.</strong> Fotografe três placas, cartazes ou embalagens que são difíceis de ler. Para cada uma, diga a causa: contraste, tamanho, excesso de texto ou lugar. <em>Confira:</em> pelo menos duas causas diferentes. Não fotografe pessoas. Refaça uma delas no papel, com as mesmas informações.</li>
+<li><strong>A porta que se empurra.</strong> Ache em casa ou na rua dois objetos que as pessoas usam errado na primeira vez, como um chuveiro, uma porta ou um controle remoto. Descreva o que a pessoa <strong>faz</strong>, o que o objeto <strong>sugere</strong> e a mudança mais barata. <em>Confira:</em> nenhuma das duas mudanças é “colocar um aviso”.</li>
+<li><strong>Preto ou branco?</strong> Crie o <code>telas_treino.py</code> com a função <code>melhor_texto(fundo)</code>, que devolve <code>"#000000"</code> ou <code>"#FFFFFF"</code>, o que tiver mais contraste com o fundo. Importe a função <code>contraste</code> do <code>conferir_telas.py</code>. <em>Confira:</em> <code>python -m pytest test_treino.py -k ex16</code> passa nos 4 casos. No laranja, o resultado foi o que você esperava?</li>
+<li><strong>A fila dos consertos.</strong> No mesmo arquivo, escreva <code>primeiros_consertos(notas, quantos)</code>. Cada nota tem <code>pessoa</code>, <code>problema</code> e <code>gravidade</code>. A função soma <strong>pessoas diferentes</strong> × a maior gravidade e devolve os primeiros problemas; no empate, vale a ordem alfabética. <em>Confira:</em> <code>python -m pytest test_treino.py</code> passa nos 8 casos. A mesma pessoa reclamando duas vezes conta uma.</li>
+<li><strong>O protótipo de gente (em trio, 20 minutos).</strong> Um é a <strong>pessoa</strong>, um é o <strong>sistema</strong> e um <strong>observa</strong>, em silêncio. O sistema tem telas desenhadas em papel e troca a folha conforme a pessoa toca, sem falar. São três rodadas de 6 minutos, trocando de papel: comprar passagem na rodoviária, marcar corte de cabelo e pedir uma pizza de dois sabores. Desenhem as folhas em 2 minutos, feias mesmo. <em>Confira:</em> em cada rodada, quem observou anotou pelo menos um momento em que a pessoa parou ou tocou no lugar errado.</li>
+<li><strong>Cinco minutos sem ver (no celular).</strong> Num aplicativo que você usa, ligue o leitor de tela e tente fazer uma tarefa simples, como achar uma conversa. Aprenda antes como desligar. <em>Confira:</em> anote dois botões que o leitor disse sem dar para entender, como “botão” ou “imagem”, e o nome que você daria a cada um.</li>
+<li><strong>O aviso do elevador.</strong> O elevador da escola vai parar das 13h às 15h. Escreva o aviso três vezes: no cartaz ao lado da porta, na mensagem de celular para quem usa cadeira de rodas e na tela da recepção. <em>Confira:</em> os três têm o horário e <strong>o que fazer</strong> nesse tempo, e cada um cabe no lugar onde vai ser lido.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>O ponto de ônibus.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Copie a pasta <code>oficina</code> para dentro da <code>md6</code>.</p>
+<p>A prefeitura tem um aplicativo que diz quando o ônibus passa, e quase ninguém usa. Uma equipe passou uma manhã no Ponto da Praça Central e anotou:</p>
+<ol>
+<li>Uma senhora aproximou o celular do rosto três vezes e perguntou a hora do ônibus para a pessoa do lado.</li>
+<li>Um estudante olhou a tela por quatro segundos, correu e perdeu o ônibus.</li>
+<li>Um homem que não distingue vermelho de verde perguntou: “a linha 30 está atrasada ou não?”.</li>
+<li>Uma mãe, com uma criança no colo, tentou tocar no botão quatro vezes.</li>
+<li>Uma visitante não sabia o nome do ponto em que estava. O número estava na placa.</li>
+<li>“O 12 não passou, e não tem como avisar ninguém”, disse um senhor.</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Perfis (10 min)</td>
+<td>Dois perfis, em <code>oficina/perfis.md</code>, com o número da anotação ao lado de cada linha</td>
+<td>Cada linha com fonte. Cada uma das seis anotações muda alguma coisa na tela</td>
+</tr>
+<tr>
+<td>2. Caminho (10 min)</td>
+<td>O mapa das telas, no papel, para duas tarefas: saber quando passa e avisar que não passou</td>
+<td>Quanto falta para o ônibus aparece <strong>sem nenhum toque</strong></td>
+</tr>
+<tr>
+<td>3. Rascunho (10 min)</td>
+<td>Quatro versões da primeira tela, em papel dobrado</td>
+<td>Dá para achar o próximo ônibus em quatro segundos. Mostre a alguém e conte</td>
+</tr>
+<tr>
+<td>4. Protótipo (30 min)</td>
+<td>O <code>oficina/telas.json</code> é a versão antiga, com 11 problemas. Conserte, corte o que não ajuda e acrescente o que falta</td>
+<td>O conferidor mostra <code>OK</code>, e o aviso “o ônibus não passou” funciona</td>
+</tr>
+<tr>
+<td>5. Sem medir (10 min)</td>
+<td>Teclado, letra em 200% e tela sem cor</td>
+<td>Os três funcionam. O homem da anotação 3 saberia responder à própria pergunta</td>
+</tr>
+<tr>
+<td>6. Teste (20 min)</td>
+<td>Duas tarefas, com dois colegas que não viram o seu</td>
+<td>As tarefas não usam as palavras da tela, e você anotou o que eles <strong>fizeram</strong></td>
+</tr>
+<tr>
+<td>7. Trocar (15 min)</td>
+<td>Troque de protótipo com um colega. Cada um aponta o problema mais grave do outro, com o motivo, e conserta o seu</td>
+<td>A mudança está no arquivo, e quem apontou concorda que resolveu</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para gerar e conferir, dentro da <code>md6</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>gerar_prototipo.py<span class="w"> </span>oficina/telas.json
+python<span class="w"> </span>conferir_telas.py<span class="w"> </span>oficina/telas.json
+</pre></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Uma ferramenta de mercado.</strong> O <strong>Figma</strong> é muito usado para desenhar telas. A versão gratuita para escolas depende de cadastro com e-mail da escola e de idade para aceitar os termos. Se você tiver acesso, refaça a tela Novo chamado e compare: o que ficou mais fácil do que no JSON? O que o seu conferidor fazia e ele não faz sozinho?</li>
+<li><strong>A norma por dentro.</strong> A tradução em português da WCAG 2.2 está em <a href="https://w3.org/Translations/WCAG22-pt-BR" rel="noopener">w3.org/Translations/WCAG22-pt-BR</a>. Leia os critérios 1.4.1, 2.4.7 e 2.5.8. Para cada um, ache no seu protótipo onde ele é cumprido.</li>
+<li><strong>Modo escuro.</strong> Crie um <code>telas_escuro.json</code> com fundo quase preto e troque as cores até o conferidor mostrar <code>OK</code>. Preto puro com branco puro tem contraste 21. Por que muita gente prefere um pouco menos?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O <code>perfis.md</code> tem dois perfis, com a fonte ao lado de cada linha, e a tabela de botões completa</li>
+<li>O <code>conferir_telas.py</code> mostra <code>OK</code></li>
+<li>Dá para abrir um chamado e recusar uma solução só com o teclado e com a letra em 200%</li>
+<li>Nenhum botão se chama “OK”, e toda mensagem de erro diz como resolver</li>
+<li>O <code>teste.csv</code> tem cinco pessoas sem nome, e você sabe dizer se o RNF02 foi cumprido</li>
+<li>O <code>teste.md</code> tem três mudanças, cada uma por causa de algo que alguém fez</li>
+<li>A tag <code>prototipo-v1.0</code> está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre UX e interface? Dê um exemplo de tela bonita com experiência ruim.</li>
+<li>Por que começar no papel, se o computador faz mais bonito?</li>
+<li>O que significa um contraste de 4,5? Entre que números ele varia?</li>
+<li>Por que a tarefa do teste não pode ter o nome do botão?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>O conferidor mostrou <code>OK</code>. Cite três problemas de acessibilidade que ainda podem existir.</li>
+<li>No teste, quatro pessoas terminaram em menos de 60 segundos, e uma delas com ajuda. O RNF02 foi cumprido? Explique.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>A coordenação insiste: “eu quero o botão vermelho de urgente”. O que você mostra a ela, e com que dado?</li>
+<li>Um colega diz: “acessibilidade é para uma minoria, deixa para a versão 2”. Responda com um argumento de lei, um de uso e um de custo.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Olhar sem perguntar.</strong> Para o problema do projeto do seu grupo, observe por 15 minutos <strong>uma pessoa</strong> fazendo a tarefa que vocês querem melhorar, com a licença dela. Anote o que ela <strong>faz</strong>, onde para, o que segura nas mãos e o que consulta. Não registre nome. Entregue meia página: cinco anotações, cada uma com o que ela muda numa tela, e a maior diferença entre o que vocês imaginavam e o que viram. Se a tarefa não puder ser observada, peça que a pessoa mostre como faz.</p>
+<p><strong>Tarefa 2 — A tela de papel do seu projeto.</strong> Desenhe no papel de três a cinco telas da tarefa principal do projeto, uma por folha, em tamanho de celular. Teste com <strong>duas pessoas de fora do grupo</strong>: você troca as folhas, e elas tocam com o dedo. Entregue as folhas, as duas tarefas que você pediu, o que cada pessoa fez e <strong>uma mudança</strong>, com a folha antiga e a nova. Se vocês descobrirem que o projeto nem precisa de tela, como um dispositivo com uma luz e um botão, teste isso do mesmo jeito, com um modelo de papelão.</p>
+<p><strong>Na correção, esteja pronto para:</strong> entregar as folhas a um colega, dar a ele uma tarefa e ficar calado enquanto ele tenta.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Observação</td>
+<td>As cinco anotações dizem o que a pessoa fez, e não opinião, sem dado pessoal</td>
+</tr>
+<tr>
+<td>Do fato à tela</td>
+<td>Cada anotação muda algo concreto, e a diferença em relação ao imaginado aparece</td>
+</tr>
+<tr>
+<td>Telas de papel</td>
+<td>Dá para fazer a tarefa inteira, e cada tela diz onde estou, o que faço e como volto</td>
+</tr>
+<tr>
+<td>Teste e mudança</td>
+<td>As tarefas são situações, e a mudança nasce de algo que uma pessoa fez</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-md6-1"><strong>Questão SAEP MD6.1 — Média.</strong> Em um formulário de matrícula, os campos preenchidos de forma errada ficam apenas com a borda vermelha. Usuários que não distinguem cores enviam o formulário várias vezes sem perceber o problema. Qual alteração resolve melhor a situação?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Trocar a borda vermelha por uma borda verde, mais fácil de enxergar.</li>
+<li><strong>B)</strong> Aumentar a espessura da borda vermelha em todos os campos.</li>
+<li><strong>C)</strong> Mostrar, no alto da página, a frase “Existem erros no formulário”.</li>
+<li><strong>D)</strong> Manter a cor e escrever, ao lado de cada campo, o que está errado e como corrigir.</li>
+</ul>
+<p class="questao" id="questao-saep-md6-2"><strong>Questão SAEP MD6.2 — Média.</strong> Uma equipe vai testar o protótipo de um aplicativo de agendamento com cinco pacientes de uma clínica. Qual orientação deve ser dada a quem conduz o teste?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Explicar antes cada tela, para que o paciente não perca tempo durante a tarefa.</li>
+<li><strong>B)</strong> Descrever uma situação real, observar o que o paciente faz e só intervir se ele não puder continuar.</li>
+<li><strong>C)</strong> Mostrar onde está o botão sempre que o paciente demorar mais de cinco segundos.</li>
+<li><strong>D)</strong> Perguntar no fim se o paciente gostou do aplicativo e usar as respostas para decidir as mudanças.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>WCAG 2.2 em português</strong>, <a href="https://w3.org/Translations/WCAG22-pt-BR" rel="noopener">w3.org/Translations/WCAG22-pt-BR</a>: a tradução autorizada das diretrizes de acessibilidade.</li>
+<li><strong>ABNT NBR 17225:2025</strong>, <em>Acessibilidade em conteúdo e aplicações web</em>: a norma brasileira. O <a href="https://Ceweb.br" rel="noopener">Ceweb.br</a> reúne materiais sobre ela em <a href="https://acervo.ceweb.br" rel="noopener">acervo.ceweb.br</a>.</li>
+<li><strong>Nielsen Norman Group</strong>, <em>Usability Testing 101</em>, em <a href="https://nngroup.com/articles/usability-testing-101" rel="noopener">nngroup.com/articles/usability-testing-101</a> (em inglês): como planejar um teste com poucas pessoas.</li>
+<li><strong>Lei Brasileira de Inclusão</strong>, Lei nº 13.146/2015, artigo 63, em <a href="https://planalto.gov.br" rel="noopener">planalto.gov.br</a>.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> Você tem as regras, as classes, os estados e as telas testadas. Agora vem uma pergunta que todo mundo quis fazer primeiro: <strong>em que tecnologia construir?</strong> Java, PHP, Node, Python? No capítulo <a href="md7.html">MD7</a>, você compara as opções com o mesmo pedaço do help desk, decide com critérios e desenha como as partes conversam com segurança. Leve anotado: que linguagem você escolheria hoje, e que motivo daria sem usar as palavras “melhor” e “moderna”?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Quem está em teste é a tela</span></div>
+<p>Nas questões de interface, desconfie da alternativa que muda só a cor, que culpa o usuário ou que pede opinião. A certa costuma dizer o que fazer com texto, observar o que a pessoa faz e respeitar quem usa de um jeito diferente.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="md5.html"><span>Anterior</span><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a><a class="prox" href="md7.html"><span>Próximo</span><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Quem, onde e com que pressa</a></li><li class="n3"><a href="#passo-2">2. O caminho antes da tela</a></li><li class="n3"><a href="#passo-3">3. Rascunhe rápido, no papel</a></li><li class="n3"><a href="#passo-4">4. O protótipo que clica</a></li><li class="n3"><a href="#passo-5">5. Funciona para todo mundo?</a></li><li class="n3"><a href="#passo-6">6. As palavras também são tela</a></li><li class="n3"><a href="#passo-7">7. Cinco pessoas que nunca viram</a></li><li class="n3"><a href="#passo-8">8. Conserte e teste de novo</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html" aria-current="page"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{
+  "sistema": "Help desk da escola",
+  "versao": "0.1",
+  "data": "17/05/2027",
+  "resumo": "",
+  "partes": {
+    "regras": {
+      "arquivo": "../md1/regras.json",
+      "responde": "O que pode e o que não pode?",
+      "versao": "1.2"
+    },
+    "requisitos": {
+      "arquivo": "../md2/requisitos.json",
+      "responde": "O que o sistema precisa fazer?",
+      "versao": "1.2"
+    },
+    "casos": {
+      "arquivo": "../md3/casos.json",
+      "responde": "Quem faz o quê?",
+      "versao": "1.2"
+    },
+    "classes": {
+      "arquivo": "../md5/helpdesk.py",
+      "responde": "Quais são as classes e o que elas recusam?",
+      "versao": "1.2"
+    },
+    "vida": {
+      "arquivo": "../md5/vida.json",
+      "responde": "Em que situações um chamado pode estar?",
+      "versao": "1.2"
+    },
+    "telas": {
+      "arquivo": "../md6/telas.json",
+      "responde": "O que a pessoa vê e toca?",
+      "versao": "1.0"
+    },
+    "mensagens": {
+      "arquivo": "../md7/mensagens.json",
+      "responde": "O que uma parte manda para a outra?",
+      "versao": "1.0"
+    }
+  },
+  "limites": [
+    {
+      "nome": "Horas sem resposta até fechar",
+      "regra": "RN03",
+      "escrito": [
+        "72 horas",
+        "LIMITE_RESPOSTA = 72"
+      ],
+      "antes": [
+        "48 horas",
+        "LIMITE_RESPOSTA = 48"
+      ],
+      "onde": [
+        "regras",
+        "requisitos"
+      ]
+    }
+  ],
+  "rastro": {
+    "RF01": {
+      "metodo": "HelpDesk.abrir",
+      "tela": "novo",
+      "mensagem": "abrir_chamado"
+    }
+  },
+  "dados": [
+    {
+      "dado": "Nome de quem abre",
+      "para_que": "",
+      "quem_ve": [],
+      "ate_quando": ""
+    }
+  ],
+  "duvidas": []
+}

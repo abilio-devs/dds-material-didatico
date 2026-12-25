@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MD2 Requisitos funcionais e não funcionais | Específico I</title>
+<meta name="description" content="MD2, Requisitos funcionais e não funcionais. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">MD2</p>
+<h1>Requisitos funcionais e não funcionais</h1>
+<dl><div><dt>Tempo</dt><dd>11 aulas</dd></div><div><dt>Habilidades</dt><dd>H134, H136, H138</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Volte com perguntas melhores</a></li><li class="n3"><a href="#passo-2">2. Da regra ao requisito funcional</a></li><li class="n3"><a href="#passo-3">3. Critério de aceite</a></li><li class="n3"><a href="#passo-4">4. Dê número ao “rápido”</a></li><li class="n3"><a href="#passo-5">5. Seis lugares onde o RNF se esconde</a></li><li class="n3"><a href="#passo-6">6. O que vem primeiro</a></li><li class="n3"><a href="#passo-7">7. Cada requisito, uma Issue</a></li><li class="n3"><a href="#passo-8">8. Quem programa é outra dupla</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capMD02">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>A <strong>lista de requisitos do help desk</strong>: o que o sistema precisa fazer e como precisa se comportar, cada item com origem, prioridade e critério de aceite. Um programa confere se alguma regra do <a href="md1.html">MD1</a> ficou esquecida, e no fim cada requisito vira uma <strong>Issue</strong> no GitHub, pronta para alguém programar.</p></div><div class="arquivos"><p><a class="botao" href="codigo/md2.zip" download>Baixar os arquivos do MD2</a></p><details><summary>Ver a lista (11 arquivos)</summary><ul><li><a href="codigo/md2/conferir_requisitos.py">conferir_requisitos.py</a></li><li><a href="codigo/md2/links_issues.py">links_issues.py</a></li><li><a href="codigo/md2/medir.py">medir.py</a></li><li><a href="codigo/md2/oficina/regras_padaria.json">oficina/regras_padaria.json</a></li><li><a href="codigo/md2/oficina/tempos_padaria.csv">oficina/tempos_padaria.csv</a></li><li><a href="codigo/md2/requisitos.json">requisitos.json</a></li><li><a href="codigo/md2/tempos.csv">tempos.csv</a></li><li><a href="codigo/md2/tempos.py">tempos.py</a></li><li><a href="codigo/md2/test_lista.py">test_lista.py</a></li><li><a href="codigo/md2/test_tempos.py">test_tempos.py</a></li><li><a href="codigo/md2/test_treino.py">test_treino.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No <a href="md1.html">MD1</a> você escreveu sete regras que valeriam até num caderno. Falta dizer o que o <strong>programa</strong> faz com elas. A regra RN04 diz que o chamado pode ser reaberto em até 120 horas. Quem aperta o quê? O que aparece na hora 121? O número do chamado muda?</p>
+<p>E sobrou o J6: “o aplicativo tem que ser rápido”. No gancho do <a href="md1.html">MD1</a> você anotou quantos segundos espera antes de achar um aplicativo lento. Compare com um colega. Se os números forem diferentes, vocês dois acabaram de descobrir o problema deste capítulo: <strong>“rápido” para quem?</strong></p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>No repositório <code>helpdesk-modelagem</code>, crie a pasta <code>md2</code> ao lado da <code>md1</code> e copie para ela os arquivos do capítulo. O seu <code>md1/regras.json</code> precisa estar com as sete regras e com <code>OK</code> no conferidor.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Volte com perguntas melhores</h3><p> Com as regras prontas, a equipe conversou de novo com as três pessoas. Os códigos continuam de onde pararam:</p>
+<ul>
+<li><strong>J7.</strong> “Rápido é a lista aparecer em até dois segundos. No celular também.”</li>
+<li><strong>J8.</strong> “Se o sistema der problema, posso perder a última hora de registros. Mais do que isso, não.”</li>
+<li><strong>D6.</strong> “Eu abro chamado em pé, na porta da sala, com o celular. Se levar mais de um minuto, eu desisto.”</li>
+<li><strong>D7.</strong> “Tenho colega que só lê com a letra bem grande. Se a tela cortar o texto, ele não usa.”</li>
+<li><strong>C7.</strong> “Eu uso o Chrome. Na biblioteca é o Firefox. E celular tem de tudo.”</li>
+<li><strong>C8.</strong> “No fim do mês, preciso saber quantos chamados passaram do prazo.”</li>
+</ul>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">requisito funcional e não funcional</span></div>
+<p><strong>Requisito</strong> é algo que o sistema precisa cumprir. O <strong>funcional</strong> (RF) diz <strong>o que o sistema faz</strong>: abrir, calcular, avisar, listar. O <strong>não funcional</strong> (RNF) diz <strong>como ele se comporta</strong> enquanto faz: em quanto tempo, com que segurança, em que aparelho. Um teste ajuda: se dá para completar a frase “o sistema deve permitir que alguém…”, quase sempre é funcional. Se a frase vale para várias telas ao mesmo tempo, como “abrir em até 2 segundos”, quase sempre é não funcional.</p>
+</div>
+<p>Leia as seis falas e marque RF ou RNF ao lado de cada uma. Só uma delas é funcional.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Agora num aplicativo de ônibus. RF ou RNF? (a) Mostrar a que horas passa o próximo. (b) Funcionar sem internet. (c) Avisar quando o ônibus estiver a 500 metros. (d) Mostrar a posição com no máximo 10 segundos de atraso. (e) Salvar uma linha como favorita. <em>Confira:</em> são três funcionais.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Da regra ao requisito funcional</h3><p> A regra é da escola. O requisito é do sistema, e uma regra pode pedir mais de um. A <a href="md2.html#figura-md2-1">Figura MD2.1</a> mostra o caminho da RN04.</p>
+<figure id="figura-md2-1"><a aria-label="Ampliar a figura MD2.1" class="ampliar" href="figuras/figMD21.webp"><img alt="Quatro caixas ligadas por setas, da esquerda para a direita. A primeira, “Regra RN04, da escola”: pode reabrir até 120 horas depois do fechamento. A segunda, “Requisito RF06, do sistema”: permitir que quem abriu reabra o chamado até 120 horas. A terceira, “Critérios de aceite”: 120 horas volta para aberto; 121 horas não reabre e oferece um novo. A quarta, “Issue no GitHub”: alguém programa e marca cada critério. Embaixo, uma linha volta da quarta para a primeira com o texto “Se a regra mudar, você sabe o que mexer”.. O rastro de um requisito, da regra da escola até a tarefa de quem programa." height="560" loading="lazy" src="figuras/figMD21.webp" width="1600"/></a><figcaption><b>Figura MD2.1</b> O rastro de um requisito, da regra da escola até a tarefa de quem programa.</figcaption></figure>
+<p>Abra o <code>requisitos.json</code>. O RF06 já está pronto:</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RF06"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"titulo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Reabrir chamado"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"categoria"</span><span class="p">:</span><span class="w"> </span><span class="s2">"funcional"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"texto"</span><span class="p">:</span><span class="w"> </span><span class="s2">"O sistema deve permitir que quem abriu o chamado o reabra até 120 horas depois do fechamento."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"origem"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"RN04"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"prioridade"</span><span class="p">:</span><span class="w"> </span><span class="s2">"importante"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"criterios"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"Dado um chamado fechado há 120 horas, quando quem abriu pede para reabrir, então ele volta para aberto com o mesmo número."</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"Dado um chamado fechado há 121 horas, quando quem abriu pede para reabrir, então o sistema não reabre e oferece abrir um novo."</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+<p>Repare no que <strong>não</strong> está ali: botão, cor, menu. O requisito diz o que precisa acontecer, e a tela você desenha no <a href="md6.html">MD6</a>. Repare também no <code>origem</code>: se alguém perguntar “quem pediu isso?”, a resposta está no arquivo.</p>
+<p>Rode <code>python conferir_requisitos.py</code> dentro da pasta <code>md2</code>. Ele lê os seus requisitos e as regras do <a href="md1.html">MD1</a>:</p>
+<div class="code plain"><pre tabindex="0">FALTA: RN01: nenhum requisito cita esta regra
+FALTA: RN02: nenhum requisito cita esta regra
+FALTA: RN03: nenhum requisito cita esta regra
+FALTA: RN05: nenhum requisito cita esta regra
+FALTA: RN06: nenhum requisito cita esta regra
+FALTA: RN07: nenhum requisito cita esta regra
+funcionais: 1, não funcionais: 1, regras: 7
+</pre></div>
+<p>Essa lista é o seu plano de trabalho. Em dupla, escreva os funcionais que faltam: abrir chamado, calcular prioridade e prazo, assumir, marcar como resolvido, fechar sem resposta, avisar a coordenação, listar conforme o perfil, juntar pedido repetido e o relatório da C8. Por enquanto, preencha só <code>id</code>, <code>titulo</code>, <code>categoria</code>, <code>texto</code> e <code>origem</code>.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">um requisito, uma ação</span></div>
+<p>“O usuário gerencia chamados” esconde quatro ou cinco requisitos, e ninguém sabe dizer quando ele está pronto. Se o texto tem dois verbos que podem ser entregues em dias diferentes, são dois requisitos. Por isso “marcar como resolvido” e “fechar sem resposta” estão separados, mesmo vindo da mesma RN03.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Quantos requisitos há em cada frase? (a) “O sistema deve cadastrar o aluno, trocar a foto dele e imprimir a carteirinha.” (b) “O sistema deve somar os itens e mostrar o total da compra.” <em>Confira:</em> três na primeira e um na segunda. Conte os verbos da segunda e explique por que ela não se divide.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Critério de aceite</h3><p> Quando um requisito está pronto? Quando alguém consegue conferir sem perguntar nada a você.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">Dado, quando, então</span></div>
+<p>O <strong>critério de aceite</strong> descreve um caso concreto em três partes. <strong>Dado</strong> é a situação de partida, <strong>quando</strong> é o que alguém faz, e <strong>então</strong> é o resultado que dá para ver. É a mesma estrutura de um teste: preparar, executar e conferir. No PA6, cada critério destes vira um teste em Java, quase palavra por palavra.</p>
+</div>
+<p>Todo requisito funcional precisa de <strong>pelo menos dois</strong> critérios: um em que dá certo e um em que <strong>não</strong> dá. O segundo é o que mais se esquece. Para achar o caso que não dá certo, pergunte:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Pergunta</th>
+<th scope="col">Exemplo no help desk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E se faltar um dado?</td>
+<td>Chamado enviado sem a sala</td>
+</tr>
+<tr>
+<td>E se for a pessoa errada?</td>
+<td>Um professor tenta marcar como resolvido</td>
+</tr>
+<tr>
+<td>E no limite?</td>
+<td>47 e 48 horas sem resposta</td>
+</tr>
+<tr>
+<td>E se não houver nada?</td>
+<td>Relatório de um mês sem chamados</td>
+</tr>
+</tbody>
+</table></div>
+<p>Com a pergunta certa, falta escrever sem deixar brecha. Compare:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério fraco</th>
+<th scope="col">O que falta</th>
+<th scope="col">Critério que dá para conferir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O prazo é calculado certo</td>
+<td>Situação e resultado</td>
+<td>Dado um problema que afeta a sala inteira, quando o chamado é aberto às 8h, então a prioridade é alta e o prazo vence às 10h</td>
+</tr>
+<tr>
+<td>Quando o aluno abrir a lista, então vê os chamados</td>
+<td>De quem? Quantos?</td>
+<td>Dado um aluno com dois chamados, quando ele abre a lista, então vê só os dois</td>
+</tr>
+<tr>
+<td>Dado um chamado repetido, quando ele é enviado, então o sistema trata</td>
+<td>O que é repetido? O que é tratar?</td>
+<td>Dado um chamado aberto do computador 12, quando chega outro pedido para ele, então o pedido vira comentário no primeiro</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os três da direita têm algo em comum: <strong>nome de coisa e número</strong>. Computador 12, dois chamados, 8 horas. Quem testa não precisa inventar nada.</p>
+<p>Agora olhe de novo a RN06. O caso que dá certo é o aluno ver só os chamados dele. O caso que não dá certo é mais esperto: ele copia o endereço de um chamado seu, troca o número no fim e aperta Enter. Se o chamado de outra pessoa abrir, a regra foi quebrada, mesmo com a lista certinha. Ponha esse caso no seu requisito.</p>
+<p>Preencha os <code>criterios</code> de todos os funcionais. Leia cada um em voz alta para a dupla. Se ela perguntar “mas o que aparece?”, o <strong>então</strong> ainda está fraco.</p>
+<p><strong>Treino rápido (5 minutos).</strong> Conserte sozinho e depois troque com a dupla: (a) “Dado um livro atrasado, quando o leitor volta, então o sistema trata a multa.” (b) “Quando o ingresso acabar, então avisa.” <em>Confira:</em> cada critério tem as três partes, pelo menos um número e um resultado que dá para ver. Se a dupla fizer alguma pergunta, a resposta dela entra no critério.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Dê número ao “rápido”</h3><p> A coordenação já respondeu: dois segundos. Resolvido? Ainda não. Uma colega montou uma tela de teste e mediu 40 aberturas da lista, metade no computador e metade no celular. Está tudo no <code>tempos.csv</code> (medições inventadas). Rode <code>python tempos.py</code>:</p>
+<div class="code plain"><pre tabindex="0">40 medições
+média: 1.53 s
+pior: 3.6 s
+em até 2 s: 85%
+</pre></div>
+<p>Pela <strong>média</strong>, está ótimo: 1,53 segundo. Só que 6 das 40 aberturas passaram de dois segundos. Veja onde elas estão na <a href="md2.html#figura-md2-2">Figura MD2.2</a>.</p>
+<figure id="figura-md2-2"><a aria-label="Ampliar a figura MD2.2" class="ampliar" href="figuras/figMD22.webp"><img alt="Gráfico de pontos com duas linhas, uma para computador e uma para celular, e uma escala de 0 a 4 segundos. Uma linha vertical marca o limite de 2 segundos. Os 20 pontos do computador estão todos antes do limite, entre 0,7 e 1,4 segundo. No celular, 14 pontos estão até o limite e 6 passam dele, entre 2,3 e 3,6 segundos.. As 40 medições, uma por ponto. A média de 1,53 s esconde que quase um terço das aberturas no celular passa do limite." height="560" loading="lazy" src="figuras/figMD22.webp" width="1600"/></a><figcaption><b>Figura MD2.2</b> As 40 medições, uma por ponto. A média de 1,53 s esconde que quase um terço das aberturas no celular passa do limite.</figcaption></figure>
+<p>A média mistura o computador, que é rápido, com o celular, onde a Denise abre os chamados. Por isso um requisito de tempo não fala em média. Ele diz <strong>quantas vezes em cem</strong> o limite precisa ser cumprido. Este é o RNF01, que já está no arquivo:</p>
+<blockquote>
+<p>A lista de chamados deve abrir em até <strong>2 segundos</strong> em <strong>95%</strong> das vezes. <em>Critério:</em> dado um banco com <strong>5000 chamados</strong>, quando a lista é aberta 40 vezes entre celular e computador, então pelo menos 38 aberturas levam até 2 segundos.</p>
+</blockquote>
+<p>São três números: o limite, a proporção e o tamanho do banco. Sem o último, alguém testa com dez chamados e diz que passou.</p>
+<p>De onde saiu o 38? De 95% de 40. Existe um jeito de conferir sem programa: ponha os 40 tempos em ordem, do menor para o maior, e olhe o 38º. Se ele for de até 2 segundos, o requisito foi cumprido. No <code>tempos.csv</code>, o 38º é 3,1 segundos.</p>
+<p>Agora meça você. O <code>medir.py</code> inventa 5000 chamados, grava num arquivo e conta o tempo de ler e filtrar os abertos, 40 vezes. Rode <code>python medir.py</code>. A primeira linha é igual para todos: <code>1250 abertos de 5000</code>. Os milissegundos mudam de computador para computador, e o seu resultado deve ficar bem abaixo de 2 segundos.</p>
+<p>Então está cumprido? Também não. O programa mediu só a leitura no <strong>seu</strong> computador. No celular da Denise ainda entram a rede, o servidor e o desenho da tela. Por isso o critério diz “quando a lista é aberta”, que é o que a pessoa sente, e não “quando o arquivo é lido”.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">RNF se mede</span></div>
+<p>Um requisito não funcional completo responde a três perguntas: <strong>o que</strong> se mede, <strong>qual é o limite</strong> e <strong>em que condição</strong>. A conta de quantas medições ficaram dentro do limite é a função <code>percentual_dentro</code>, do <code>tempos.py</code>. Ela divide as que passaram pelo total, como você fez com os chamados no prazo.</p>
+</div>
+<p><strong>Treino rápido (5 minutos).</strong> Dez aberturas de uma tela, em segundos: 1,2 · 0,9 · 1,4 · 1,1 · 1,0 · 1,3 · 5,8 · 1,2 · 0,8 · 1,3. O limite é de 2 segundos. Sem computador, diga a média e se a tela cumpre o limite em 90% das vezes. E em 95%? <em>Confira:</em> a média é 1,6 segundo. Cumpre um dos dois e não cumpre o outro.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Seis lugares onde o RNF se esconde</h3><p> Quase ninguém pede segurança numa entrevista. As pessoas só reclamam depois que falta. Para não depender da memória, use uma lista de categorias, com uma pergunta para cada:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Categoria</th>
+<th scope="col">Pergunta para fazer</th>
+<th scope="col">Fala que já responde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desempenho</td>
+<td>Em quanto tempo? Com quantos dados?</td>
+<td>J6, J7</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td>Quem não pode ver? O que não pode vazar?</td>
+<td>J5</td>
+</tr>
+<tr>
+<td>Usabilidade</td>
+<td>Quem usa, em que situação, e o que a atrapalha?</td>
+<td>D6, D7</td>
+</tr>
+<tr>
+<td>Confiabilidade</td>
+<td>E se cair? Quanto dá para perder?</td>
+<td>J8</td>
+</tr>
+<tr>
+<td>Compatibilidade</td>
+<td>Em que aparelhos e programas?</td>
+<td>C7</td>
+</tr>
+<tr>
+<td>Manutenção</td>
+<td>Quem vai mexer nisso depois?</td>
+<td>ninguém falou</td>
+</tr>
+</tbody>
+</table></div>
+<p>Essas categorias resumem a norma internacional <strong>ISO/IEC 25010</strong>, que lista as características de qualidade de um software. A edição de 2023 tem nove. Para o help desk, essas seis bastam.</p>
+<p>Escreva pelo menos <strong>cinco</strong> não funcionais, contando o RNF01, e cubra cinco categorias diferentes. Manutenção não tem fala nenhuma, então não invente: abra uma dúvida para a coordenação.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">“seguro” não é requisito</span></div>
+<p>“O sistema deve ser seguro” não diz nada a quem programa nem a quem testa. Troque pelo que <strong>não pode acontecer</strong>: “nenhum chamado pode ser lido sem entrar com uma conta”. O critério fica fácil: dado alguém sem entrar no sistema, quando abre 10 endereços de chamados, então os 10 levam para a tela de entrada.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O que vem primeiro</h3><p> Com uns 15 requisitos na mão, a coordenação pergunta o que fica pronto primeiro. Use três níveis:</p>
+<ul>
+<li><strong>Essencial:</strong> sem ele, a primeira versão não serve para nada.</li>
+<li><strong>Importante:</strong> faz falta, mas existe um jeito de se virar por algumas semanas.</li>
+<li><strong>Desejável:</strong> só entra se sobrar tempo.</li>
+</ul>
+<p>O que fica fora da versão vai para uma lista à parte, por escrito. O modo escuro mora ali.</p>
+<p>Quem decide a prioridade é a coordenação, e você ajuda com a pergunta certa: “se este ficar para o mês que vem, o que acontece?”. Preencha o campo <code>prioridade</code> e rode o conferidor até aparecer <code>OK</code>. Se mais de 60% estiver como essencial, ele reclama: quando quase tudo é essencial, nada foi priorizado.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Cada requisito, uma Issue</h3><p> O JSON é bom para conferir, mas a equipe trabalha no GitHub. No repositório, abra <strong>Issues</strong>, depois <strong>Labels</strong>, e crie cinco rótulos: <code>funcional</code>, <code>não funcional</code>, <code>essencial</code>, <code>importante</code> e <code>desejável</code>.</p>
+<p>Copiar 15 requisitos à mão cansa e dá erro. O GitHub aceita um endereço que já abre a Issue preenchida, e o <code>links_issues.py</code> monta esse endereço para cada requisito. Troque pelo seu usuário e rode:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>links_issues.py<span class="w"> </span>seu-usuario/helpdesk-modelagem
+</pre></div>
+<p>Abra o <code>links.md</code> no VS Code, aperte <strong>Ctrl+Shift+V</strong> para ver a página pronta e clique no primeiro link. Confira o título, o texto, as caixinhas dos critérios e os rótulos, e então clique em <strong>Create</strong>. O programa não usa a sua senha: quem cria a Issue é você, no navegador.</p>
+<p>Se os rótulos não aparecerem, é porque o nome está diferente ou a sua conta não pode mexer neles. O endereço funciona mesmo assim, e o rótulo você põe à mão.</p>
+<p>Crie todas, faça commit com a mensagem “Requisitos do help desk com critérios de aceite” e push.</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Quem programa é outra dupla</h3><p> Você sabe o que quis dizer. O teste é saber se <strong>outra pessoa</strong> entende. Troque de repositório com uma dupla vizinha. Vocês agora são quem vai programar, e só podem usar o que está nas Issues. Escolham dois funcionais e um não funcional e, para cada um:</p>
+<ol>
+<li>Digam em voz alta o que o sistema faria, passo a passo. Pararam para adivinhar alguma coisa? Escrevam a dúvida como <strong>comentário na Issue</strong>.</li>
+<li>Procurem um caso que nenhum critério cobre. Por exemplo: quem reabre um chamado que já foi reaberto uma vez?</li>
+<li>Façam a pergunta do conferidor que o programa não sabe fazer: “isso é mesmo o que a regra diz?”.</li>
+</ol>
+<p>De volta ao seu repositório, leia os comentários. Há três respostas possíveis: corrigir o critério, acrescentar um caso ou responder que a coordenação precisa decidir. Quando mudar algo, mude <strong>no JSON e na Issue</strong>, e responda ao comentário dizendo o que fez. Faça o último commit do capítulo.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">dúvida é por escrito</span></div>
+<p>Uma dúvida resolvida só na conversa volta na semana seguinte. Um comentário na Issue fica junto do requisito, com data e autor, e quem chegar depois não precisa perguntar de novo. É também assim que uma equipe trabalha quando as pessoas não estão na mesma sala.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O requisito diz “botão azul no canto”</td>
+<td>Descreve a tela, não o que o sistema faz</td>
+<td>Escreva a ação; guarde o desenho para o <a href="md6.html">MD6</a></td>
+</tr>
+<tr>
+<td>O critério repete o requisito com outras palavras</td>
+<td>Falta um caso concreto</td>
+<td>Ponha um dado real: 48 horas, computador 12, às 8h</td>
+</tr>
+<tr>
+<td>Só há critério em que tudo dá certo</td>
+<td>Ninguém perguntou “e se não?”</td>
+<td>Use as quatro perguntas do Passo 3</td>
+</tr>
+<tr>
+<td>“Deve ser fácil de usar”</td>
+<td>RNF sem medida</td>
+<td>Diga quem, fazendo o quê, em quanto tempo</td>
+</tr>
+<tr>
+<td>O teste passou, mas o celular é lento</td>
+<td>A conta foi feita pela média</td>
+<td>Meça a proporção dentro do limite, por aparelho</td>
+</tr>
+<tr>
+<td><code>FileNotFoundError</code> com <code>requisitos.json</code></td>
+<td>O comando rodou fora da pasta <code>md2</code></td>
+<td>Entre na pasta com <code>cd md2</code> e rode de novo</td>
+</tr>
+<tr>
+<td><code>FileNotFoundError</code> com <code>../md1/regras.json</code></td>
+<td>A pasta do <a href="md1.html">MD1</a> tem outro nome ou está em outro lugar</td>
+<td>Passe o caminho: <code>python conferir_requisitos.py requisitos.json caminho/regras.json</code></td>
+</tr>
+<tr>
+<td><code>FALTA: RF09: a origem RN08 não está nas regras</code></td>
+<td>Código errado, ou regra que ninguém aprovou</td>
+<td>Confira o <code>regras.json</code> antes de criar regra nova</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “escreva critérios de aceite para reabrir um chamado de suporte”. Ela devolve um texto bem formatado, com prazos como 7 ou 30 dias. O seu é de 120 horas, e quem decidiu foi a coordenação. Critério bonito com o número errado vira teste errado, e o programa passa no teste errado.</p>
+<p>Um uso melhor é ao contrário: cole o <strong>seu</strong> requisito com os critérios e peça “que casos eu esqueci?”. Confira cada sugestão com a pergunta “de que regra ou fala isso sai?”. Se não sair de nenhuma, não é critério, é pergunta para a coordenação.</p>
+<h2 id="no-celular">No celular</h2>
+<p>No GitHub Mobile, abra as Issues do <code>helpdesk-modelagem</code> e filtre pelo rótulo <code>essencial</code>. Dá para comentar, marcar um critério e mudar o rótulo no ônibus. Aproveite e cronometre: quanto tempo o <strong>seu</strong> celular leva para abrir três sites que você usa? Anote para o exercício 4.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requisito funcional</td>
+<td>Functional requirement</td>
+</tr>
+<tr>
+<td>Requisito não funcional</td>
+<td>Non-functional requirement</td>
+</tr>
+<tr>
+<td>Critério de aceite</td>
+<td>Acceptance criterion (plural: criteria)</td>
+</tr>
+<tr>
+<td>Dado, quando, então</td>
+<td>Given, when, then</td>
+</tr>
+<tr>
+<td>Desempenho</td>
+<td>Performance</td>
+</tr>
+<tr>
+<td>Confiabilidade</td>
+<td>Reliability</td>
+</tr>
+<tr>
+<td>Rastreabilidade</td>
+<td>Traceability</td>
+</tr>
+<tr>
+<td>Prioridade</td>
+<td>Priority</td>
+</tr>
+<tr>
+<td>Rótulo</td>
+<td>Label</td>
+</tr>
+<tr>
+<td>Escopo</td>
+<td>Scope</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A coordenação quer ver o rastro inteiro numa página. Escreva o <code>rastro.py</code>, que lê o <code>regras.json</code> e o <code>requisitos.json</code> e grava o <code>rastro.md</code> com uma tabela: código da regra, nome da regra e os requisitos que a citam. Uma regra sem requisito aparece com <strong>NENHUM</strong>. <em>Confira:</em> são 9 linhas (cabeçalho, separador e sete regras), e a RN03 tem pelo menos dois requisitos. Depois apague a origem de um deles e rode de novo. Por fim, faça o contrário: liste os requisitos que <strong>não</strong> citam regra nenhuma e diga, para cada um, por que ele existe.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Regra, RF ou RNF?</strong> (a) “O prazo do chamado médio é de 24 horas.” (b) “O sistema deve enviar um aviso quando o técnico assumir.” (c) “A tela deve abrir em até 3 segundos em 95% das vezes.” (d) “O sistema deve permitir anexar uma foto.” (e) “Só a coordenação muda a prioridade de um chamado, mesmo no papel.” (f) “O sistema deve funcionar no Firefox e no Chrome.” (g) “O sistema deve mostrar os chamados de uma sala.” (h) “Equipamento emprestado volta no mesmo dia.” (i) “A senha nunca pode ficar gravada como foi digitada.” <em>Confira:</em> são três de cada.</li>
+<li><strong>Que categoria?</strong> Ligue cada RNF a uma das categorias do Passo 5: (a) voltar a funcionar em até 30 minutos depois de uma queda; (b) funcionar em telas de 360 pixels de largura e no computador; (c) bloquear a conta depois de 5 senhas erradas; (d) aguentar 200 pessoas ao mesmo tempo sem passar de 2 segundos; (e) uma pessoa que usa só o teclado consegue abrir um chamado. <em>Confira:</em> são cinco categorias diferentes.</li>
+<li><strong>Troque o vago.</strong> Reescreva com número e condição: (a) “A busca deve ser rápida.” (b) “O sistema deve estar sempre no ar.” (c) “O cadastro deve ser simples.” (d) “O relatório deve aguentar muitos dados.” <em>Confira:</em> troque com um colega. Ele precisa conseguir dizer, para cada um, um resultado que passa e um que não passa.</li>
+<li><strong>Dois segundos é muito?</strong> Meça com o cronômetro do celular a abertura de três sites, três vezes cada. <em>Confira:</em> você tem nove números. Qual foi o pior? Você escreveria o limite de 2 segundos para esses sites? Diga por quê, em duas linhas.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O caso que não dá certo.</strong> Escreva um critério para o caso ruim de cada requisito: (a) emprestar um livro; (b) sacar dinheiro; (c) entrar com senha; (d) enviar um trabalho com data limite. <em>Confira:</em> cada um tem dado, quando e então, e pelo menos dois têm um número no limite.</li>
+<li><strong>Passou ou não passou?</strong> Crie o <code>requisitos_lista.py</code> com a função <code>atende(tempos, limite, minimo)</code>, que usa a <code>percentual_dentro</code> e devolve <code>True</code> se pelo menos <code>minimo</code> por cento dos tempos ficou no limite. Sem nenhuma medição, devolve <code>False</code>. <em>Confira:</em> <code>python -m pytest test_lista.py -k ex06</code> passa nos 4 casos. Por que a lista vazia precisou de um caso só para ela?</li>
+<li><strong>Quem é afetado?</strong> No mesmo arquivo, escreva <code>afetados(origem, requisitos)</code>, que devolve a lista dos ids dos requisitos que citam aquela origem. <em>Confira:</em> <code>python -m pytest test_lista.py</code> passa nos 7 casos.</li>
+<li><strong>Por aparelho.</strong> Mude o <code>tempos.py</code> para mostrar o percentual do computador e o do celular em separado. <em>Confira:</em> 100% e 70%. O RNF01 está sendo cumprido? O que você diria à coordenação, numa frase?</li>
+<li><strong>Parta em pedaços.</strong> “O sistema deve gerenciar o cadastro de equipamentos.” Divida em requisitos de uma ação só, cada um com origem inventada e prioridade. <em>Confira:</em> são pelo menos quatro, e cada um poderia ser entregue num dia diferente.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Dois requisitos em briga.</strong> Alguém pediu, por segurança, que a pessoa digite a senha de novo a cada 5 minutos. Releia a D6. Explique o conflito, proponha duas saídas e diga quem decide. <em>Confira:</em> cada saída tem um número e diz o que se perde com ela.</li>
+<li><strong>Vinte dias.</strong> A equipe tem 20 dias para a primeira versão. O custo em dias é: RF01 4, RF02 2, RF03 3, RF04 3, RF05 2, RF06 2, RF07 3, RF08 3, RF09 4, RF10 3 e RNF06 4. Escolha o que entra, começando pelo que é essencial. <em>Confira:</em> a soma de tudo é 33, a sua escolha não passa de 20, e uma pessoa consegue abrir, atender e resolver um chamado com ela.</li>
+<li><strong>A regra mudou.</strong> A coordenação decidiu que o chamado resolvido fecha em 72 horas sem resposta, e não em 48. Use a <code>afetados</code> para achar o que pode mudar. <em>Confira:</em> escreva quais requisitos você abriu, qual precisou mudar de verdade e quantos números trocou nele. Depois volte para 48.</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>Cinco defeitos.</strong> Diga o que está errado em cada um e reescreva: (a) “O sistema deve cadastrar clientes, emitir notas e controlar o estoque.” (b) “O sistema deve ter um botão verde de salvar no alto da tela.” (c) “O sistema deve ser moderno e intuitivo.” (d) “A busca deve responder em até 2 segundos.” (e) “Dado um cliente, quando ele compra, então dá tudo certo.” <em>Confira:</em> são cinco defeitos diferentes, e um deles está numa frase que tem número.</li>
+<li><strong>No limite.</strong> Escreva dois critérios para cada regra, um de cada lado do limite e o mais perto possível dele: (a) o ingresso do cinema pode ser trocado até 1 hora antes da sessão; (b) o estacionamento é grátis até 15 minutos; (c) o frete é grátis a partir de R$ 100,00; (d) o brinquedo do parque exige pelo menos 1,40 metro de altura. <em>Confira:</em> em cada par, só um valor muda, e muda o mínimo que a unidade permite.</li>
+<li><strong>Na ponta do lápis.</strong> Vinte tempos, em segundos: 1,1 · 0,8 · 2,4 · 1,3 · 1,9 · 0,9 · 1,6 · 2,0 · 1,2 · 1,4 · 1,0 · 1,8 · 1,5 · 0,7 · 1,7 · 1,1 · 2,1 · 1,3 · 1,6 · 1,9. O limite é de 2 segundos. O sistema cumpre 75%? E 90%? E 95%? <em>Confira:</em> cumpre dois dos três. Diga qual posição da fila em ordem decide cada resposta.</li>
+<li><strong>Quantas precisam?</strong> Crie o <code>requisitos_treino.py</code> com a função <code>quantos_precisam(total, minimo)</code>, que devolve quantas medições têm de ficar no limite. Para 40 medições e 95%, são 38. <em>Confira:</em> <code>python -m pytest test_treino.py -k ex16</code> passa nos 4 casos. O que a sua função faz com 28,5?</li>
+<li><strong>Cadê o caso ruim?</strong> No mesmo arquivo, escreva <code>sem_caso_ruim(requisitos)</code>, que devolve os ids dos funcionais em que nenhum critério tem a palavra “não”. <em>Confira:</em> <code>python -m pytest test_treino.py</code> passa nos 6 casos. Rode a função no seu <code>requisitos.json</code>. Depois escreva um critério ruim <strong>sem</strong> a palavra “não”: o programa se engana com ele?</li>
+<li><strong>Três papéis (em trio, 20 minutos).</strong> Um é cliente e quer que a cantina receba pedidos pelo celular. Outro é analista e só pergunta. O terceiro escreve, sem falar. Em 6 minutos, saiam com dois RF e um RNF. Troquem os papéis e façam mais duas rodadas, com uma academia e uma oficina de celulares. <em>Confira:</em> o trio tem seis RF e três RNF por escrito, e o cliente de cada rodada concorda com o que está no papel.</li>
+<li><strong>De trás para a frente.</strong> Escolha um aplicativo do seu celular. Observando o que ele faz, escreva três RF e dois RNF que a equipe dele deve ter escrito, com um critério para cada. <em>Confira:</em> rode você mesmo os cinco critérios no aplicativo e anote “passou” ou “não passou”. Nos RNF, meça.</li>
+<li><strong>Quem pode ver?</strong> A enfermaria da escola quer registrar os atendimentos: nome, turma, dia e hora, sintoma, remédio que o aluno toma e telefone da família. Faça uma tabela com cada dado e quem precisa vê-lo: enfermaria, coordenação, professores ou o próprio aluno. Depois escreva dois RNF de segurança. <em>Confira:</em> nenhum dado ficou com “todos”, e cada critério diz quantas tentativas o teste faz.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A padaria.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Copie a pasta <code>oficina</code> para dentro da <code>md2</code>.</p>
+<p>Uma padaria anota as encomendas de bolo num caderno. A dona já aprovou cinco regras, que estão no <code>regras_padaria.json</code>:</p>
+<ul>
+<li><strong>RN01.</strong> A encomenda precisa ser feita pelo menos 48 horas antes da retirada.</li>
+<li><strong>RN02.</strong> A padaria aceita até 10 bolos para o mesmo dia de retirada.</li>
+<li><strong>RN03.</strong> Quem cancela até 24 horas antes da retirada recebe o sinal de volta.</li>
+<li><strong>RN04.</strong> A encomenda só é confirmada com um sinal de metade do valor.</li>
+<li><strong>RN05.</strong> A encomenda que ninguém buscou até 2 horas depois do horário marcado vai para a venda no balcão.</li>
+</ul>
+<p>E as pessoas disseram:</p>
+<ol>
+<li>Dona: “De manhã cedo eu quero ver tudo o que sai do forno naquele dia.”</li>
+<li>Dona: “No domingo a internet cai, e eu não posso ficar sem os pedidos.”</li>
+<li>Atendente: “Eu anoto com o cliente no telefone. Se passar de dois minutos, ele desliga.”</li>
+<li>Confeiteiro: “Eu trabalho de luva, com farinha na mão. Letra miúda não dá.”</li>
+<li>Dona: “O telefone do cliente não pode ficar à mostra no balcão.”</li>
+<li>Atendente: “Sábado passado saíram 13 bolos, e dois atrasaram.”</li>
+<li>Confeiteiro: “Põe um alarme com som de galinha.”</li>
+<li>Dona: “A lista do dia tem que abrir em três segundos no tablet da cozinha, nove vezes em dez.”</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Separar (10 min)</td>
+<td>Classifique as oito falas: fato, RF, RNF ou solução pedida</td>
+<td>Um fato, um RF, uma solução e cinco RNF</td>
+</tr>
+<tr>
+<td>2. Funcionais (35 min)</td>
+<td>Em <code>oficina/requisitos.json</code>, um RF para cada regra e um para a fala 1, com dois critérios cada</td>
+<td>O conferidor não reclama de nenhuma regra</td>
+</tr>
+<tr>
+<td>3. Não funcionais (15 min)</td>
+<td>Três RNF de categorias diferentes, com número e condição</td>
+<td>O conferidor mostra <code>OK</code> e <code>funcionais: 6, não funcionais: 3, regras: 5</code></td>
+</tr>
+<tr>
+<td>4. Medir (15 min)</td>
+<td>O <code>tempos_padaria.csv</code> tem 50 aberturas da lista, no caixa e no tablet. Calcule o percentual até 3 segundos, no total e por aparelho</td>
+<td>O total dá 90%. A dona pode comemorar?</td>
+</tr>
+<tr>
+<td>5. Escolher (10 min)</td>
+<td>Há 10 dias para a primeira versão. Registrar custa 3 dias, limitar 2, cancelar 3, sinal 2, balcão 2 e lista do dia 3</td>
+<td>Tudo soma 15. Com a sua escolha, dá para aceitar uma encomenda e assar o bolo certo no dia certo</td>
+</tr>
+<tr>
+<td>6. A regra mudou (10 min)</td>
+<td>No domingo, o limite cai para 6 bolos. Ache o que muda e escreva os critérios novos</td>
+<td>Você tem dois casos para o domingo, um de cada lado do 6, e os de sábado continuam valendo</td>
+</tr>
+<tr>
+<td>7. Trocar (15 min)</td>
+<td>Troque de arquivo com um colega e finja que vai programar. Escreva três perguntas no <code>oficina/perguntas.md</code> dele e responda às que receber</td>
+<td>Cada resposta virou um critério melhor ou uma pergunta para a dona</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para conferir, rode dentro da <code>md2</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir_requisitos.py<span class="w"> </span>oficina/requisitos.json<span class="w"> </span>oficina/regras_padaria.json
+</pre></div>
+<p>O resultado é o <code>oficina/requisitos.json</code>, com o <code>perguntas.md</code> do lado. Um programador que nunca entrou na padaria conseguiria começar por ele.</p>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Quem define o “bom”?</strong> O Google publica limites para a velocidade de páginas, em <a href="https://web.dev/articles/vitals" rel="noopener">web.dev/articles/vitals</a>. O conteúdo principal deve aparecer em até 2,5 segundos, em 75% das visitas. Compare com o RNF01: qual é mais exigente? Em que os dois se parecem?</li>
+<li><strong>História de usuário.</strong> Muitas equipes escrevem o requisito assim: “Como professora, quero abrir um chamado pelo celular, para não perder tempo de aula”. Reescreva três dos seus nesse formato. O que ele mostra melhor? O que ele esconde?</li>
+<li><strong>Um modelo para a equipe.</strong> Crie o arquivo <code>.github/ISSUE_TEMPLATE/requisito.md</code> com as seções Texto, Origem, Prioridade e Critérios de aceite. No topo do arquivo, entre duas linhas <code>---</code>, escreva <code>name: Requisito</code> e, embaixo, <code>about: Um requisito com critérios de aceite</code>. Depois do push, abra uma Issue nova e veja o modelo aparecer.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O <code>requisitos.json</code> tem pelo menos dez funcionais e cinco não funcionais, e o conferidor mostra <code>OK</code></li>
+<li>Todo funcional tem um critério em que dá certo e um em que não dá</li>
+<li>Todo não funcional tem número e condição, e nenhum fala em média</li>
+<li>Nenhum requisito descreve botão, cor ou posição na tela</li>
+<li>As sete regras do <a href="md1.html">MD1</a> estão cobertas, e você sabe mostrar o rastro de uma delas</li>
+<li>Cada requisito tem a sua Issue, com rótulos de tipo e de prioridade</li>
+<li>A outra dupla comentou pelo menos três Issues, e cada comentário tem resposta</li>
+<li>A dúvida sobre manutenção está registrada, com o nome do papel que vai responder</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Explique a diferença entre regra de negócio, requisito funcional e requisito não funcional com um exemplo do help desk para cada.</li>
+<li>Quais são as três partes de um critério de aceite? O que cada uma responde?</li>
+<li>Por que “média de 1,53 segundo” não prova que o RNF01 foi cumprido?</li>
+<li>Para que serve o campo <code>origem</code>?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva dois critérios de aceite para “o sistema deve permitir cancelar um chamado aberto por engano”. Que pergunta você precisa fazer antes?</li>
+<li>A RN03 virou dois requisitos. Mostre um caso em que um deles está pronto e o outro não.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>O conferidor mostra <code>OK</code> e todas as regras estão cobertas. Ainda assim, pode faltar um requisito importante. Dê um exemplo e diga como você descobriria.</li>
+<li>Um cliente quer 100% em vez de 95% no RNF01. O que você responde, em até quatro linhas?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Achados e perdidos (no celular ou no papel).</strong> A escola quer um sistema para os objetos perdidos. A secretaria disse:</p>
+<ol>
+<li>“Quem acha entrega aqui, e a gente anota o que é, onde achou e o dia.”</li>
+<li>“O aluno precisa conseguir procurar pelo celular.”</li>
+<li>“Se em 30 dias corridos ninguém buscar, o objeto vai para doação.”</li>
+<li>“A página não pode mostrar foto de documento nem de cartão.”</li>
+<li>“Tem que abrir rápido, porque o pessoal usa o 4G.”</li>
+<li>“Podia ter um mascote na tela.”</li>
+</ol>
+<p>(a) Diga o que cada fala é: regra, RF, RNF ou solução pedida. Uma fala pode ter mais de uma resposta, com explicação. (b) Escreva <strong>três</strong> funcionais, cada um com dois critérios. (c) Escreva <strong>dois</strong> não funcionais com número e condição. Invente o número que faltar e escreva a pergunta que você faria para confirmar.</p>
+<p><strong>Tarefa 2 — O problema do seu grupo.</strong> Abra o caderno de problemas (<code>problemas.md</code>) e escolha <strong>um</strong> problema que ainda interessa a você. Escreva em meia página: quem sofre com ele, <strong>três</strong> coisas que um sistema precisaria fazer e <strong>um</strong> requisito não funcional que decidiria se as pessoas usariam ou não. Termine com a pergunta que você ainda não sabe responder. O problema não precisa ser o que o grupo vai escolher no fim. É um treino para descobrir se ele dá um projeto.</p>
+<p><strong>Na correção, esteja pronto para:</strong> ouvir um critério seu lido em voz alta e dizer o que aconteceria no caso contrário.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classificação</td>
+<td>As seis falas têm o tipo certo, com explicação quando há mais de um</td>
+</tr>
+<tr>
+<td>Funcionais</td>
+<td>Os três têm uma ação só e dois critérios, um deles em que não dá certo</td>
+</tr>
+<tr>
+<td>Não funcionais</td>
+<td>Os dois têm número e condição, com a pergunta para confirmar</td>
+</tr>
+<tr>
+<td>Problema do grupo</td>
+<td>Diz quem sofre, três ações do sistema, um RNF que decide o uso e a dúvida que ficou</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-md2-1"><strong>Questão SAEP MD2.1 — Fácil.</strong> Uma farmácia contratou uma equipe para criar um sistema de vendas e listou quatro necessidades. Qual delas é um requisito não funcional?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Registrar a venda de um medicamento com a data e o nome do atendente.</li>
+<li><strong>B)</strong> Concluir a consulta de preço em até 1 segundo com 50 mil produtos cadastrados.</li>
+<li><strong>C)</strong> Emitir um relatório com os produtos que vencem no mês.</li>
+<li><strong>D)</strong> Avisar o gerente quando o estoque de um produto chegar ao mínimo.</li>
+</ul>
+<p class="questao" id="questao-saep-md2-2"><strong>Questão SAEP MD2.2 — Difícil.</strong> Uma biblioteca definiu a regra: “cada leitor pode ficar com até 3 livros ao mesmo tempo”. O técnico escreveu o requisito “o sistema deve registrar empréstimos conforme o limite de livros por leitor”. Qual critério de aceite verifica melhor se a regra foi respeitada?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Dado um leitor cadastrado, quando ele pede um livro, então o sistema registra o empréstimo corretamente.</li>
+<li><strong>B)</strong> Dado um leitor com 1 livro, quando ele pede mais um, então o sistema registra o empréstimo em até 2 segundos.</li>
+<li><strong>C)</strong> Dado um leitor com muitos livros, quando ele pede mais um, então o sistema mostra um aviso amigável.</li>
+<li><strong>D)</strong> Dado um leitor com 3 livros, quando ele pede mais um, então o sistema não registra o empréstimo e informa o limite.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>LIMA, A. D. S.</strong> <em>UML 2.5: do requisito à solução</em>. São Paulo: Érica, 2014: livro da bibliografia do curso.</li>
+<li><strong>SOMMERVILLE, I.</strong> <em>Engenharia de Software</em>. 10. ed. Pearson: o capítulo 4 trata só de requisitos.</li>
+<li><strong>ISO/IEC 25010:2023</strong>, resumo em <a href="https://quality.arc42.org/standards/iso-25010" rel="noopener">quality.arc42.org/standards/iso-25010</a> (em inglês): as nove características de qualidade de um software.</li>
+<li><strong><a href="https://web.dev" rel="noopener">web.dev</a></strong>, <em>Web Vitals</em>, em <a href="https://web.dev/articles/vitals" rel="noopener">web.dev/articles/vitals</a>: como medir a velocidade de uma página e por que não usar a média.</li>
+<li><strong>GitHub Docs</strong>, <a href="https://docs.github.com" rel="noopener">docs.github.com</a>: a página sobre criar Issues mostra os jeitos de abrir uma, inclusive por endereço. A tradução às vezes chama a Issue de “problema”.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> Você tem uns 15 requisitos soltos. Quem usa cada um? A professora abre e reabre, a técnica assume e resolve, e ninguém aperta botão nenhum para o RF05, que fecha sozinho. No capítulo <a href="md3.html">MD3</a>, tudo isso cabe num desenho só, o <strong>diagrama de casos de uso</strong>, e vira um documento que a coordenação consegue ler e aprovar. Leve anotado: quem faz a ação do RF05, se não é uma pessoa?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Dá para medir?</span></div>
+<p>Nas questões de requisito, sublinhe o verbo. Se é uma ação do sistema, é funcional. Se é tempo, segurança, aparelho ou facilidade, é não funcional. Entre dois critérios parecidos, escolha o que testa o limite da regra e diz o resultado que dá para ver.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="md1.html"><span>Anterior</span><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a><a class="prox" href="md3.html"><span>Próximo</span><b>MD3</b> Casos de uso e documento de requisitos</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Volte com perguntas melhores</a></li><li class="n3"><a href="#passo-2">2. Da regra ao requisito funcional</a></li><li class="n3"><a href="#passo-3">3. Critério de aceite</a></li><li class="n3"><a href="#passo-4">4. Dê número ao “rápido”</a></li><li class="n3"><a href="#passo-5">5. Seis lugares onde o RNF se esconde</a></li><li class="n3"><a href="#passo-6">6. O que vem primeiro</a></li><li class="n3"><a href="#passo-7">7. Cada requisito, uma Issue</a></li><li class="n3"><a href="#passo-8">8. Quem programa é outra dupla</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html" aria-current="page"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MD8 Projeto: o dossiê do aplicativo | Específico I</title>
+<meta name="description" content="MD8, Projeto: o dossiê do aplicativo. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">MD8</p>
+<h1>Projeto: o dossiê do aplicativo</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Habilidades</dt><dd>H137, H140, H141</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O que já existe e o que vale</a></li><li class="n3"><a href="#passo-2">2. Ache quem desmente quem</a></li><li class="n3"><a href="#passo-3">3. Siga o rastro até o fim</a></li><li class="n3"><a href="#passo-4">4. Os dados das pessoas</a></li><li class="n3"><a href="#passo-5">5. A ordem de construir</a></li><li class="n3"><a href="#passo-6">6. Monte a porta de entrada</a></li><li class="n3"><a href="#passo-7">7. Entregue e fique em silêncio</a></li><li class="n3"><a href="#passo-8">8. Conserte, feche e marque</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capMD08">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O <strong>dossiê do help desk</strong>: um índice que diz onde está cada parte, a prova de que nenhuma desmente a outra, o destino de cada dado pessoal e um plano com a ordem de construção. Ele fica pronto quando <strong>outro grupo</strong> consegue usá-lo sem perguntar nada a você.</p></div><div class="arquivos"><p><a class="botao" href="codigo/md8.zip" download>Baixar os arquivos do MD8</a></p><details><summary>Ver a lista (21 arquivos)</summary><ul><li><a href="codigo/md8/conferir_dossie.py">conferir_dossie.py</a></li><li><a href="codigo/md8/conferir_plano.py">conferir_plano.py</a></li><li><a href="codigo/md8/dossie.json">dossie.json</a></li><li><a href="codigo/md8/exemplo/casos.json">exemplo/casos.json</a></li><li><a href="codigo/md8/exemplo/dossie.json">exemplo/dossie.json</a></li><li><a href="codigo/md8/exemplo/ferramenteca.py">exemplo/ferramenteca.py</a></li><li><a href="codigo/md8/exemplo/plano.json">exemplo/plano.json</a></li><li><a href="codigo/md8/exemplo/regras.json">exemplo/regras.json</a></li><li><a href="codigo/md8/exemplo/requisitos.json">exemplo/requisitos.json</a></li><li><a href="codigo/md8/exemplo/telas.json">exemplo/telas.json</a></li><li><a href="codigo/md8/gerar_dossie.py">gerar_dossie.py</a></li><li><a href="codigo/md8/oficina/casos.json">oficina/casos.json</a></li><li><a href="codigo/md8/oficina/dossie.json">oficina/dossie.json</a></li><li><a href="codigo/md8/oficina/excursao.py">oficina/excursao.py</a></li><li><a href="codigo/md8/oficina/plano.json">oficina/plano.json</a></li><li><a href="codigo/md8/oficina/regras.json">oficina/regras.json</a></li><li><a href="codigo/md8/oficina/requisitos.json">oficina/requisitos.json</a></li><li><a href="codigo/md8/oficina/telas.json">oficina/telas.json</a></li><li><a href="codigo/md8/plano.json">plano.json</a></li><li><a href="codigo/md8/test_lista.py">test_lista.py</a></li><li><a href="codigo/md8/test_treino.py">test_treino.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>O gancho do <a href="md7.html">MD7</a> pediu uma caça: em qual dos seus arquivos a regra das 72 horas aparece, e em qual ela ainda diz 48? Diga o que encontrou.</p>
+<p>Se você achou um 48, parabéns: a sua equipe acabou de economizar um defeito. Se não achou, como sabe que procurou em todos? São sete pastas e dezenas de números. E há uma pergunta pior: existe um <code>helpdesk.py</code> na <code>md4</code> e outro na <code>md5</code>. Qual dos dois vale? Você sabe. Quem chegar amanhã, não.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Crie a pasta <code>md8</code> no <code>helpdesk-modelagem</code> e copie os arquivos do capítulo.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> O que já existe e o que vale</h3><p> Abra o <code>dossie.json</code>. A primeira parte, <code>partes</code>, já lista sete arquivos, cada um com a pergunta que ele responde:</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nt">"classes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"arquivo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"../md5/helpdesk.py"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"responde"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Quais são as classes e o que elas recusam?"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"versao"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.2"</span>
+<span class="p">}</span>
+</pre></div>
+<p>Confira se os caminhos batem com as suas pastas. A versão é a do documento de requisitos que aquela parte segue. O <code>helpdesk.py</code> da <code>md5</code> tem o <code>recusar</code>, que nasceu na 1.2, e o da <code>md4</code> não tem. É ele que vale. Depois escreva o <code>resumo</code>, em até quatro linhas, para alguém que nunca ouviu falar do projeto.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">dossiê e fonte da verdade</span></div>
+<p>Um <strong>dossiê</strong> reúne o que é preciso para decidir ou continuar um trabalho. Ele não copia tudo para um arquivo só, porque cópia envelhece. Ele <strong>aponta</strong>. Para cada informação, a equipe escolhe <strong>um</strong> lugar que manda, a <strong>fonte da verdade</strong>, e os outros repetem. No help desk, quem manda no prazo é a RN03. Se a tela disser outra coisa, a tela está errada.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Uma sorveteria fecha às 22h no cartaz da porta, às 21h na rede social e às 22h30 no mapa do celular. Quem está certo? O que a dona faz <strong>primeiro</strong>: corrige a rede social, corrige o mapa ou outra coisa? <em>Confira:</em> antes de corrigir, alguém precisa decidir. Que lugar você escolheria como fonte da verdade, e por quê?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Ache quem desmente quem</h3><p> Antes de mexer no seu, treine num dossiê pequeno. A pasta <code>exemplo</code> traz a ferramenteca do bairro, onde os moradores pegam furadeira e escada emprestadas. Rode:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir_dossie.py<span class="w"> </span>exemplo/dossie.json
+</pre></div>
+<div class="code plain"><pre tabindex="0">LIMITE: RN02: telas não diz 7 dias nem PRAZO = 7
+LIMITE: RN02: telas ainda diz 10 dias
+LIMITE: RN03: classes não diz 15 dias nem SUSPENSAO = 15
+RASTRO: RF02: método 'Ferramenteca.devolver' não existe
+RASTRO: RF03: sem método, e ninguém disse por quê
+DADOS: Nome e telefone do morador: até quando?
+5 partes, 2 limites, 3 linhas de rastro, 1 dados pessoais
+</pre></div>
+<p>São seis linhas e cinco defeitos, porque as duas primeiras são o mesmo. Conserte os três primeiros (os dois números e o nome do método) e rode de novo depois de <strong>cada</strong> um. Os outros dois são do Passo 3 e do Passo 4.</p>
+<figure id="figura-md8-1"><a aria-label="Ampliar a figura MD8.1" class="ampliar" href="figuras/figMD81.webp"><img alt="Seis caixas ligadas por setas, da esquerda para a direita, com o mesmo número em cada parte. Regra, MD1, 72 horas. Requisito, MD2, 72 horas. Caso de uso, MD3, 48 horas, em vermelho. Classe, MD4, LIMITE igual a 72. Estados, MD5, 72 horas. Tela, MD6, 72 horas. Uma seta aponta para o caso de uso com o texto: esta parte desmente as outras; quem programar por ela fecha o chamado um dia antes.. O mesmo número em seis lugares. Basta um diferente para duas pessoas programarem sistemas diferentes." height="630" loading="lazy" src="figuras/figMD81.webp" width="1600"/></a><figcaption><b>Figura MD8.1</b> O mesmo número em seis lugares. Basta um diferente para duas pessoas programarem sistemas diferentes.</figcaption></figure>
+<p>Agora o seu. No <code>limites</code> do <code>dossie.json</code>, a RN03 já está pronta:</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span>
+<span class="w">  </span><span class="nt">"nome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Horas sem resposta até fechar"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"regra"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RN03"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"escrito"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"72 horas"</span><span class="p">,</span><span class="w"> </span><span class="s2">"LIMITE_RESPOSTA = 72"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"antes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"48 horas"</span><span class="p">,</span><span class="w"> </span><span class="s2">"LIMITE_RESPOSTA = 48"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"onde"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"regras"</span><span class="p">,</span><span class="w"> </span><span class="s2">"requisitos"</span><span class="p">,</span><span class="w"> </span><span class="s2">"casos"</span><span class="p">,</span><span class="w"> </span><span class="s2">"classes"</span><span class="p">,</span><span class="w"> </span><span class="s2">"vida"</span><span class="p">,</span><span class="w"> </span><span class="s2">"telas"</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+<p>O <code>escrito</code> traz os jeitos aceitos de escrever o valor, o <code>antes</code> traz o que não pode mais aparecer, e o <code>onde</code> diz que partes prometem falar dele. Rode <code>python conferir_dossie.py</code> e conserte <strong>na parte</strong>, e não no dossiê. Depois acrescente os outros quatro limites: os três prazos da RN02 e as 120 horas da RN04. Numa das telas, o prazo de reabrir aparece de outro jeito. Vale? Decida e escreva.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o programa acha a palavra, e não o sentido</span></div>
+<p>Se a tela disser “em 72 horas o técnico responde”, o conferidor fica satisfeito, e a frase está errada. Ele serve para o que cansa: procurar o mesmo número em sete arquivos, toda vez que algo muda. Ler continua sendo trabalho seu.</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Siga o rastro até o fim</h3><p> No <a href="md3.html">MD3</a>, você ligou regra, requisito e caso de uso. Agora o rastro vai até o método, a tela e a mensagem. Uma linha está pronta:</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nt">"RF01"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"metodo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HelpDesk.abrir"</span><span class="p">,</span><span class="w"> </span><span class="nt">"tela"</span><span class="p">:</span><span class="w"> </span><span class="s2">"novo"</span><span class="p">,</span><span class="w"> </span><span class="nt">"mensagem"</span><span class="p">:</span><span class="w"> </span><span class="s2">"abrir_chamado"</span><span class="p">}</span>
+</pre></div>
+<p>Em dupla, um lê os requisitos e o outro procura nas partes. Preencha do RF02 ao RF11. O programa confere se o método existe mesmo na classe, se a tela existe no <code>telas.json</code> e se a mensagem existe no <code>mensagens.json</code>.</p>
+<p>Você vai encontrar buracos. O RF07, o aviso à coordenação, não tem método, tela nem mensagem. <strong>Não invente</strong> para o programa ficar quieto. Deixe a coluna vazia e use o campo <code>falta</code> para dizer o que falta e quem vai fazer:</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nt">"RF10"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"metodo"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="nt">"tela"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="nt">"mensagem"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="nt">"falta"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Tudo: tarefa T11"</span><span class="p">}</span>
+</pre></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">rastreabilidade</span></div>
+<p><strong>Rastrear</strong> é poder ir da regra até o código e voltar. Na ida, você descobre o que ninguém fez ainda. Na volta, descobre o que alguém fez sem ninguém pedir. E, quando uma regra muda, o rastro mostra o que abrir. Um buraco escrito é um <strong>plano</strong>. Um buraco escondido é uma surpresa em novembro.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Uma escola de dança pediu: (1) marcar aula experimental; (2) avisar quando a turma lota; (3) mostrar as fotos do festival. O aplicativo entregue tem as telas Marcar aula, Fotos, Loja de roupas e Cadastro. Faça o rastro do pedido à tela e o caminho de volta. <em>Confira:</em> um pedido ficou sem tela, e uma tela ficou sem pedido. Qual dos dois é mais caro descobrir no fim? E o Cadastro?</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Os dados das pessoas</h3><p> O help desk guarda nomes, setores e textos escritos por alguém com pressa. Antes de passar o projeto adiante, a equipe responde por esses dados. Na parte <code>dados</code> do <code>dossie.json</code>, escreva uma linha para cada <strong>dado pessoal</strong>: o que é, para que serve, quem vê e até quando fica.</p>
+<p>Procure em três lugares: nos atributos das classes, nas mensagens e nos campos em que a pessoa escreve o que quiser. O último é o mais esquecido. Na descrição do problema cabe uma senha, o nome de um colega e até uma doença.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">finalidade e necessidade</span></div>
+<p>A Lei Geral de Proteção de Dados (<strong>LGPD</strong>, Lei nº 13.709/2018) chama de <strong>dado pessoal</strong> a informação de uma pessoa identificada ou que dê para identificar. Alguns são <strong>sensíveis</strong>, como os de saúde, religião e biometria, e pedem mais cuidado. Dois princípios resolvem quase toda discussão de projeto. <strong>Finalidade</strong>: o dado serve para um motivo claro, que a pessoa conhece. <strong>Necessidade</strong>: só se pede o mínimo para esse motivo. Quando o motivo acaba, o dado é apagado, salvo nas exceções da lei. Com crianças e adolescentes, vale o que for melhor para eles.</p>
+</div>
+<p>“Até quando” não é uma pergunta para você responder sozinho. Escreva a dúvida em <code>duvidas</code>, com <strong>quem</strong> decide e <strong>antes de que tarefa</strong> a resposta precisa chegar. Dúvida sem dono e sem data fica aberta para sempre.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Uma academia de natação pede, na inscrição: nome, telefone de emergência, religião, se tem problema de coração, CPF do vizinho, foto do rosto e data de nascimento. Para cada um: serve para quê? É sensível? Precisa mesmo? <em>Confira:</em> dois saem sem fazer falta. Um dos que ficam é sensível, e só algumas pessoas podem ver.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">analisar sem expor</span></div>
+<p>A coordenação pergunta: “quais salas dão mais problema?”. Para responder, você não precisa de nenhum nome. Tire o que identifica, conte e diga o período e o total: “de março a maio, foram 214 chamados; o Lab 2 teve 61”. Se uma sala teve um caso só, juntar em “outras” evita que todo mundo descubra de quem foi.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> A ordem de construir</h3><p> Uma lista de requisitos não diz por onde começar. O <code>plano.json</code> diz. Cada tarefa tem requisitos, dependências, um tempo estimado em aulas e uma frase que diz quando está <strong>pronta</strong>. Uma pessoa apressada começou por você. Rode:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir_plano.py
+</pre></div>
+<div class="code plain"><pre tabindex="0">PRESAS, uma espera a outra: T01, T02
+FALTA: RF03 é essencial e não está em nenhuma tarefa
+...
+FALTA: T02: como saber que está pronta?
+DIVIDA: T02: 8 aulas numa tarefa só
+</pre></div>
+<p>A T01 espera a T02, e a T02 espera a T01. Ninguém começa. Conserte e complete, em trio:</p>
+<ol>
+<li><strong>Dependência de verdade.</strong> Pergunte “dá para começar esta com aquela pela metade?”. Se dá, não depende. A tela pode ser feita com dados de mentira, sem esperar o banco.</li>
+<li><strong>Pronta quando.</strong> Escreva algo que se confere: “com 71 horas não fecha, com 72 fecha”. “Funcionando bem” não serve.</li>
+<li><strong>Uma fatia de ponta a ponta.</strong> Em vez de fazer todas as telas e depois todo o servidor, escolha o menor caminho que atravessa todas as partes.</li>
+</ol>
+<figure id="figura-md8-2"><a aria-label="Ampliar a figura MD8.2" class="ampliar" href="figuras/figMD82.webp"><img alt="Um diagrama de tarefas ligadas por setas. Dentro de uma moldura chamada primeira fatia, um chamado de verdade, do celular ao banco, estão T01 Classes em Java, que leva a T03 Gravar no banco, que leva a T04 Ver só os seus, que leva a T05 Ligar tela e servidor. A T02 Tela Novo chamado também leva à T05. Fora da moldura, T05 leva a T06 Telas do técnico, que leva a T07 Confirmar ou recusar, que leva a T08 Fechar em 72 h. T05 leva também a T12 Alerta do sensor. T08 e T12 são importantes; as outras são essenciais.. Um plano possível. A primeira fatia já deixa alguém abrir um chamado de verdade." height="720" loading="lazy" src="figuras/figMD82.webp" width="1600"/></a><figcaption><b>Figura MD8.2</b> Um plano possível. A primeira fatia já deixa alguém abrir um chamado de verdade.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">dependência e caminho crítico</span></div>
+<p>Tarefas sem seta entre elas podem andar <strong>ao mesmo tempo</strong>, com pessoas diferentes. A sequência mais longa de tarefas que uma espera a outra é o <strong>caminho crítico</strong>. Um dia de atraso nela é um dia de atraso na entrega. Um dia de atraso fora dela pode não mudar nada.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Um churrasco tem as tarefas: comprar carne (1 h), acender o fogo (30 min), assar (1 h), fazer a salada (30 min) e pôr a mesa (15 min). Assar espera a carne e o fogo. Com gente de sobra, em quanto tempo dá para servir? <em>Confira:</em> se a salada atrasar 20 minutos, nada muda. Se a compra atrasar 20, tudo atrasa. Qual é o caminho crítico?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Monte a porta de entrada</h3><p> Mude a <code>versao</code> do dossiê para <code>0.9</code>, ponha a data e gere:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>gerar_dossie.py
+</pre></div>
+<p>O <code>dossie.md</code> traz o resumo, a tabela de onde achar cada coisa, os números que mandam, o rastro, os dados, o plano e as dúvidas. Se ainda houver contradição, ele avisa logo no começo. Abra no VS Code, com <strong>Ctrl+Shift+V</strong>, e clique em todos os links.</p>
+<p>Confira também o <code>README.md</code> do repositório. Ele precisa ter três coisas: o que é o projeto, em duas linhas; o link para o <code>md8/dossie.md</code>; e como rodar os conferidores e os testes. Faça commit e envie.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">combine as regras da casa</span></div>
+<p>Toda empresa tem um jeito de nomear arquivos, escrever commits, aprovar mudanças e guardar documentos. Num projeto, essas <strong>diretrizes</strong> evitam discussão repetida. Escreva as da sua equipe no README, em cinco linhas: como se nomeia, quem revisa, onde a dúvida é registrada, quem aprova uma versão e o que nunca vai para o repositório.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Entregue e fique em silêncio</h3><p> Troque de dossiê com outro grupo. Vocês têm 25 minutos com o projeto deles, só com o link do repositório, e eles <strong>não podem ajudar</strong>. Cumpram as seis missões e anotem o tempo e o arquivo em que acharam:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Missão</th>
+<th scope="col">Tempo</th>
+<th scope="col">Onde achamos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. O que acontece se quem abriu disser que não resolveu?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2. Quem pode ver o chamado de um aluno?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3. Que campos a tela manda para abrir um chamado?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4. O que ainda não foi desenhado, e em que tarefa entra?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5. Se vocês começassem amanhã, que duas tarefas fariam ao mesmo tempo?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6. Achem uma coisa errada ou que dê para entender de dois jeitos</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Mais de três minutos sem achar já é uma resposta: a informação existe só na cabeça de alguém. Devolvam a tabela em forma de <strong>Issues</strong> no repositório do outro grupo, uma para cada problema, com o arquivo e uma sugestão. Problema é do documento, e nunca da pessoa.</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Conserte, feche e marque</h3><p> Leia as Issues sem se defender. Para cada uma, escolha: <strong>corrigir</strong> agora, virar <strong>dúvida</strong> com dono ou <strong>não mudar</strong>, com o motivo escrito. Depois:</p>
+<ol>
+<li>Rode os três: <code>conferir_dossie.py</code>, <code>conferir_plano.py</code> e <code>gerar_dossie.py</code>, com a versão <code>1.0</code>.</li>
+<li>Confira se o histórico do Git mostra o trabalho de todos do grupo.</li>
+<li>Faça commit e marque:</li>
+</ol>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>dossie-v1.0<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Dossiê completo, revisado por outro grupo"</span>
+git<span class="w"> </span>push
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>dossie-v1.0
+</pre></div>
+<p>Aqui termina a <strong>Parte I</strong>. Em fevereiro você tinha uma frase, “quero um aplicativo”. Agora tem regras com fonte, requisitos com critério, desenhos, telas testadas, mensagens combinadas e um plano. Nenhuma linha de Java foi escrita, e a parte mais cara do trabalho, que é descobrir o que fazer, já está feita.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PARTE: telas: não achei ../md6/telas.json</code></td>
+<td>O nome da pasta ou do arquivo é outro no seu repositório</td>
+<td>Corrija o caminho em <code>partes</code>; ele conta a partir da <code>md8</code></td>
+</tr>
+<tr>
+<td><code>JSONDecodeError: Expecting ',' delimiter</code></td>
+<td>Falta uma vírgula entre dois itens, ou sobrou uma no fim</td>
+<td>O número da linha está na mensagem; olhe também a linha de cima</td>
+</tr>
+<tr>
+<td><code>casos não diz 72 horas</code>, e ele diz</td>
+<td>Está escrito de outro jeito, como “72h”</td>
+<td>Escreva igual nas partes, ou acrescente o jeito em <code>escrito</code></td>
+</tr>
+<tr>
+<td><code>RF11: está no rastro, mas não é requisito</code></td>
+<td>O RF11 não entrou no <code>md2/requisitos.json</code></td>
+<td>Volte ao Passo 8 do <a href="md5.html">MD5</a></td>
+</tr>
+<tr>
+<td><code>mensagem 'mostrar_chamado' não existe</code></td>
+<td>O exercício 8 do <a href="md7.html">MD7</a> não foi feito</td>
+<td>Faça agora ou registre em <code>falta</code></td>
+</tr>
+<tr>
+<td>O conferidor diz <code>OK</code> com o dossiê quase vazio</td>
+<td>Ele só confere o que você declarou</td>
+<td>Olhe a última linha: 7 partes, 5 limites e 11 linhas de rastro</td>
+</tr>
+<tr>
+<td>Corrigi o <code>dossie.md</code>, e a correção sumiu</td>
+<td>Ele é gerado</td>
+<td>Corrija no <code>dossie.json</code>, no <code>plano.json</code> ou na parte</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Um dossiê organizado é o melhor contexto que uma IA pode receber. Peça a ela que faça o papel do outro grupo: cole o <code>dossie.md</code> e pergunte “você vai programar isto amanhã; que cinco perguntas faria antes de começar?”. Compare com as Issues do Passo 7. O que ela perguntou e ninguém tinha notado?</p>
+<p>Tome dois cuidados. Se você pedir “encontre contradições”, ela costuma encontrar, mesmo quando não há. Confira cada uma no arquivo antes de mudar. E, se ela <strong>responder</strong> as dúvidas em aberto, não aceite: “guardar por 5 anos” parece uma resposta, mas quem decide é a coordenação. Antes de colar qualquer coisa, veja se não vai junto um dado de pessoa real.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Abra o repositório no navegador do celular e leia o <code>dossie.md</code> desenhado, com as tabelas e os links. É um bom teste: se o caminho até a resposta tem mais de três toques, a tabela “Por onde começar” precisa melhorar. As Issues do Passo 7 podem ser escritas no aplicativo do GitHub. Os três programas rodam no Pydroid 3 ou no a-Shell, desde que as pastas <code>md1</code> a <code>md8</code> estejam uma ao lado da outra.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entrega do projeto a outra equipe</td>
+<td>Handoff</td>
+</tr>
+<tr>
+<td>Fonte da verdade</td>
+<td>Single source of truth</td>
+</tr>
+<tr>
+<td>Rastreabilidade</td>
+<td>Traceability</td>
+</tr>
+<tr>
+<td>Dependência</td>
+<td>Dependency</td>
+</tr>
+<tr>
+<td>Caminho crítico</td>
+<td>Critical path</td>
+</tr>
+<tr>
+<td>Critério de pronto</td>
+<td>Definition of done</td>
+</tr>
+<tr>
+<td>Fatia de ponta a ponta</td>
+<td>Vertical slice</td>
+</tr>
+<tr>
+<td>Dado pessoal</td>
+<td>Personal data</td>
+</tr>
+<tr>
+<td>Dado sensível</td>
+<td>Sensitive data</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>O <code>conferir_plano.py</code> tem um ponto cego: ele deixa uma tarefa <strong>essencial</strong> esperar por uma <strong>desejável</strong>. Escreva, no <code>conferir_extra.py</code>, a função <code>essencial_presa(tarefas)</code>, que devolve uma frase para cada caso em que uma tarefa espera por outra menos urgente. <em>Confira:</em> com a T05 essencial dependendo da T11 desejável, aparece <code>T05 é essencial e espera T11, desejável</code>. No seu plano, a lista sai vazia. Depois escreva em duas linhas o que fazer quando ela não sai: mudar a prioridade ou cortar a dependência?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Quem manda?</strong> Diga qual é a fonte da verdade: (a) o preço na etiqueta, no caixa e no folheto; (b) o horário da prova no grupo de mensagens, no mural e no plano do professor; (c) o prazo de 24 horas no <code>requisitos.json</code>, na tela e no <code>regras.json</code>. <em>Confira:</em> em cada item, uma coisa é a fonte e as outras são cópias. O que faz de um lugar uma boa fonte?</li>
+<li><strong>Que parte abrir?</strong> Diga em qual das sete partes está a resposta: (a) um chamado fechado pode ir direto para resolvido? (b) por que a professora não pode fechar o próprio chamado? (c) o patrimônio é obrigatório na mensagem? (d) o que a pessoa lê quando esquece a sala? (e) quem é o ator que fecha o chamado sem resposta? <em>Confira:</em> são cinco partes diferentes.</li>
+<li><strong>Está pronta?</strong> Reescreva o que não dá para conferir: (a) “a tela ficou boa”; (b) “com 120 horas reabre, com 121 não”; (c) “o login está quase pronto”; (d) “cinco pessoas abriram um chamado sem ajuda, em até 60 segundos”. <em>Confira:</em> só duas precisam mudar.</li>
+<li><strong>Pessoal, sensível ou nenhum?</strong> (a) A temperatura do Lab 2. (b) O nome de quem abriu o chamado. (c) “Faltei por causa da cirurgia”, num comentário. (d) O patrimônio do projetor. (e) A digital da catraca. (f) O telefone da mãe de um aluno. <em>Confira:</em> são dois de cada.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O que muda junto.</strong> A coordenação quer passar a prioridade média de 24 para <strong>36</strong> horas. Sem mudar nada, use o seu dossiê e liste cada arquivo e cada linha que mudaria. <em>Confira:</em> o RF07 fala em metade do prazo. O que acontece com o exemplo dele? E que critério do <a href="md2.html">MD2</a> não muda?</li>
+<li><strong>A versão mais nova.</strong> Crie o <code>dossie_lista.py</code> com <code>mais_nova(versoes)</code>, que recebe versões como <code>"1.9"</code> e <code>"1.10"</code> e devolve a mais nova. <em>Confira:</em> <code>python -m pytest test_lista.py -k ex06</code> passa nos 5 casos. Por que o <code>max</code> puro erra o terceiro?</li>
+<li><strong>Contar sem expor.</strong> No mesmo arquivo, escreva <code>resumo_sem_nomes(chamados, minimo)</code>, que devolve quantos chamados cada sala teve, sem nome nenhum, e soma em <code>"outras"</code> as salas com menos que o mínimo. <em>Confira:</em> <code>python -m pytest test_lista.py</code> passa nos 9 casos.</li>
+<li><strong>O programa não viu.</strong> Numa <strong>cópia</strong> da pasta <code>exemplo</code> já consertada, plante três contradições: uma que o conferidor pega e duas que ele deixa passar. <em>Confira:</em> troque com um colega. Ele acha as duas lendo? Escreva que tipo de erro só a leitura pega.</li>
+<li><strong>Se duas pessoas faltarem.</strong> No seu plano, some as aulas do caminho crítico. Depois tire uma pessoa do grupo por uma semana. <em>Confira:</em> escreva que tarefa você adiaria, qual não pode ser adiada e o que a coordenação deixaria de receber primeiro.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Entrou alguém no grupo.</strong> Um colega novo chega na metade do ano. Escreva o roteiro da primeira hora dele: o que ler, em que ordem, o que rodar e qual a primeira tarefa. <em>Confira:</em> tem no máximo seis itens, e cada um aponta para um arquivo. Peça a alguém de outro grupo para seguir os dois primeiros.</li>
+<li><strong>Guardar ou apagar?</strong> A técnica quer guardar todos os chamados para sempre, “para comparar os anos”. Uma aluna pede que apaguem os dela quando se formar. <em>Confira:</em> uma proposta que dê à técnica a comparação sem os nomes, com o que é apagado, o que fica e quem aprova.</li>
+<li><strong>Aceita a mudança?</strong> Com o dossiê fechado, a coordenação pede um chat ao vivo com o técnico. Escreva a resposta em até oito linhas. <em>Confira:</em> ela diz o que o pedido muda, quanto custa em aulas, o que sairia do lugar e duas opções. Não diz só “sim” nem só “não”.</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>O armário de remédios.</strong> Uma casa tem remédios na cozinha, no banheiro e na mochila. Escreva o índice de um “dossiê de remédios” para um parente que vai cuidar de alguém: o que é, onde está, quem decide a dose e até quando vale. <em>Confira:</em> o parente acha cada coisa sem telefonar, e a dose tem <strong>uma</strong> fonte. Use remédios inventados.</li>
+<li><strong>O manual que desmente a caixa.</strong> Compare os dois textos: a caixa diz “bateria de 10 horas; à prova d’água; garantia de 1 ano”. O manual diz “não molhe; a bateria dura até 8 horas com a tela apagada; garantia de 12 meses, exceto a bateria, com 6”. <em>Confira:</em> duas informações se desmentem de verdade. Na garantia, 1 ano e 12 meses são a mesma coisa, mas a caixa esconde o quê? Qual das três é a mais perigosa para quem compra?</li>
+<li><strong>A receita como plano.</strong> Escreva as tarefas de um almoço de que você gosta, com tempo e dependências, e desenhe as setas. <em>Confira:</em> diga o caminho crítico, duas tarefas que andam juntas e uma que dá para fazer na véspera.</li>
+<li><strong>Quem atrasa junto?</strong> Crie o <code>dossie_treino.py</code> com <code>atrasa_junto(depende, atrasou)</code>, que recebe um dicionário de tarefas e devolve todas as que esperam pela que atrasou, direta ou indiretamente. <em>Confira:</em> <code>python -m pytest test_treino.py -k ex16</code> passa nos 4 casos.</li>
+<li><strong>Hora de apagar.</strong> No mesmo arquivo, escreva <code>para_apagar(registros, hoje)</code>, que devolve os códigos que já passaram do prazo de guarda. No último dia, o registro ainda fica. <em>Confira:</em> <code>python -m pytest test_treino.py</code> passa nos 8 casos.</li>
+<li><strong>O dossiê sem voz (em trio, 20 minutos).</strong> Uma pessoa monta uma figura com cinco objetos da mochila, sem mostrar, e escreve instruções. A segunda monta outra igual só lendo, sem perguntar. A terceira anota cada vez que quem lê hesita. Troquem os papéis. <em>Confira:</em> depois das três rodadas, escrevam as duas palavras que mais causaram dúvida e o que pôr no lugar delas.</li>
+<li><strong>O que o aplicativo sabe de você (no celular).</strong> Abra as configurações de um aplicativo que você usa e veja as permissões dele e a página de privacidade. <em>Confira:</em> anote três dados que ele pede e, ao lado, para que servem. Algum não tem motivo claro? Você pode desligar?</li>
+<li><strong>Carta para fevereiro.</strong> Escreva meia página para o seu “eu” do começo do ano: o que você achava que era fazer um sistema, o que mudou e que erro você não repetiria. <em>Confira:</em> cita dois capítulos, um arquivo seu e uma coisa que você ainda não sabe fazer. Mostre só se quiser.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A excursão da associação.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Copie a pasta <code>oficina</code> para dentro da <code>md8</code>.</p>
+<p>Uma associação de bairro faz uma excursão por mês, com um ônibus. Quem modelou o sistema saiu do projeto e deixou regras, requisitos, casos, classes e telas. Ninguém conferiu se combinam. O que se sabe:</p>
+<ol>
+<li>A regra foi aprovada pela diretoria: “o ônibus leva 40 pessoas”. No ano passado, eram 44.</li>
+<li>A diretoria também aprovou: “desiste até 10 dias antes, recebe de volta”. Antes, eram 7.</li>
+<li>“Menor de idade só embarca com autorização. E criança com alergia já passou mal com o lanche.”</li>
+<li>“Quando alguém desiste, o primeiro da fila tem 24 horas para responder.”</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Conhecer (10 min)</td>
+<td>Leia as cinco partes e escreva o <code>resumo</code> no <code>oficina/dossie.json</code></td>
+<td>Quem lê entende o que é, para quem e o que o sistema não faz</td>
+</tr>
+<tr>
+<td>2. Limites (20 min)</td>
+<td>Declare três limites, com o valor antigo quando houver, e conserte as partes</td>
+<td>O conferidor acusou <strong>dois</strong> valores errados, e agora não acusa nenhum</td>
+</tr>
+<tr>
+<td>3. Rastro (15 min)</td>
+<td>Uma linha para cada requisito, com método e tela</td>
+<td>Falta um caso de uso, e um requisito não tem método. O campo <code>falta</code> diz o que fazer</td>
+</tr>
+<tr>
+<td>4. Dados (15 min)</td>
+<td>Os dados pessoais, com motivo, leitores e fim</td>
+<td>A alergia está lá, com menos gente vendo do que o nome</td>
+</tr>
+<tr>
+<td>5. Plano (20 min)</td>
+<td>De quatro a seis tarefas em <code>oficina/plano.json</code></td>
+<td>Sem <code>PRESAS</code>, sem <code>FALTA</code>, e a primeira fatia inscreve uma pessoa</td>
+</tr>
+<tr>
+<td>6. A mudança (10 min)</td>
+<td>“Agora são dois ônibus, com 40 lugares cada.” O que muda?</td>
+<td>Uma lista de arquivos, e a pergunta que você faria antes de mudar</td>
+</tr>
+<tr>
+<td>7. Trocar (20 min)</td>
+<td>Gere o <code>dossie.md</code> e entregue a um colega. Ele responde às missões 1, 4 e 6 do Passo 7, adaptadas</td>
+<td>Ele achou tudo sem perguntar, ou você consertou</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para conferir, dentro da <code>md8</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir_dossie.py<span class="w"> </span>oficina/dossie.json
+python<span class="w"> </span>conferir_plano.py<span class="w"> </span>oficina/plano.json<span class="w"> </span>oficina/requisitos.json
+python<span class="w"> </span>gerar_dossie.py<span class="w"> </span>oficina
+</pre></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Conferir sozinho.</strong> Pesquise o que é o <strong>GitHub Actions</strong> e escreva, em português, os passos de uma verificação automática que rode o <code>conferir_dossie.py</code> a cada envio. O que aconteceria com um commit que traz o 48 de volta?</li>
+<li><strong>O diagrama do plano.</strong> Escreva a função <code>mermaid(tarefas)</code>, que transforma o <code>plano.json</code> num <code>flowchart LR</code>, e cole o resultado no README. <em>Dica:</em> o <a href="md5.html">MD5</a> fez parecido com os estados.</li>
+<li><strong>O dossiê dos outros.</strong> Escolha um projeto de código aberto no GitHub e cumpra três missões: o que ele faz, como se roda e como alguém de fora sugere uma mudança. Quanto tempo levou cada uma, e o que você copiaria para o seu README?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O <code>conferir_dossie.py</code> mostra <code>OK</code>, com 7 partes, 5 limites e 11 linhas de rastro</li>
+<li>Cada buraco do rastro diz o que falta e em que tarefa entra</li>
+<li>Todo dado pessoal tem motivo, leitores e fim, ou uma dúvida com dono</li>
+<li>O <code>conferir_plano.py</code> termina com <code>OK: o plano pode começar</code></li>
+<li>O README leva ao dossiê e tem as diretrizes da equipe</li>
+<li>Outro grupo cumpriu as seis missões, e cada Issue tem uma resposta</li>
+<li>A tag <code>dossie-v1.0</code> está no GitHub, e nenhum dado de pessoa real está no repositório</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que é a fonte da verdade? Qual é a das 72 horas?</li>
+<li>O que o rastro mostra na ida e o que mostra na volta?</li>
+<li>O que é um dado sensível? Dê um exemplo que poderia aparecer num chamado.</li>
+<li>Quando uma tarefa depende da outra?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>O conferidor mostra <code>OK</code>. O dossiê está certo? Dê um exemplo do que ele não vê.</li>
+<li>A tarefa A leva 3 aulas, a B leva 5, e as duas são exigidas pela C, que leva 2. Com duas pessoas, em quantas aulas termina? E se a A atrasar uma?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Um grupo propõe juntar tudo num documento só, de 60 páginas, “para ninguém se perder”. Diga uma vantagem, um risco e o que você faria.</li>
+<li>O projeto ficou pronto sem o dossiê, e funciona. O que a escola perde se o grupo se formar em dezembro?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — O rastro de um pedido.</strong> Escolha <strong>um</strong> requisito essencial do help desk e conte a história dele em uma página, da frase da entrevista até a tarefa do plano. Cite o arquivo e o código em cada parada, e mostre um lugar em que a história quase se perdeu.</p>
+<p><strong>Tarefa 2 — O dossiê do seu projeto.</strong> Para o projeto do seu grupo, comece um dossiê de até duas páginas: o resumo em quatro linhas; a tabela do que já existe, com onde está e quem manda; os dados pessoais, com motivo e fim; de quatro a seis tarefas, com dependência e critério de pronto; e as dúvidas, com dono e data. Se uma parte ainda não existe, escreva “não existe ainda” e em que tarefa ela nasce. Entregue a alguém de fora da turma e anote a primeira pergunta que a pessoa fizer.</p>
+<p><strong>Na correção, esteja pronto para:</strong> dizer o que muda no seu plano se uma tarefa atrasar uma semana.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rastro</td>
+<td>Vai da entrevista à tarefa, com arquivo e código em cada parada</td>
+</tr>
+<tr>
+<td>Índice</td>
+<td>Diz onde está cada parte, quem manda e o que ainda não existe</td>
+</tr>
+<tr>
+<td>Dados</td>
+<td>Só pede o necessário, com motivo, leitores e fim</td>
+</tr>
+<tr>
+<td>Plano</td>
+<td>Dependências de verdade, critério que se confere e dúvidas com dono</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-md8-1"><strong>Questão SAEP MD8.1 — Média.</strong> Uma equipe assume o sistema de manutenção de uma fábrica. O manual diz que o alarme da caldeira toca a 80 °C. O documento de requisitos aprovado, versão 1.3, diz 75 °C, e o programa usa 80. O que a equipe deve fazer primeiro?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Manter os 80 °C, porque dois dos três documentos concordam.</li>
+<li><strong>B)</strong> Trocar o valor no programa e avisar o cliente quando a versão nova for publicada.</li>
+<li><strong>C)</strong> Confirmar com o responsável que o 75 da versão aprovada vale e, a partir dela, corrigir o manual e o programa.</li>
+<li><strong>D)</strong> Apagar o valor do manual, para que não haja mais diferença.</li>
+</ul>
+<p class="questao" id="questao-saep-md8-2"><strong>Questão SAEP MD8.2 — Difícil.</strong> Uma rede de clínicas quer descobrir em quais unidades a espera é maior e vai entregar os registros a uma equipe de análise. A planilha tem nome, CPF, doença, unidade, data, hora de chegada e hora do atendimento. Qual preparação respeita a finalidade e a necessidade dos dados?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Entregar só unidade, data e os dois horários, e registrar quem recebeu e para quê.</li>
+<li><strong>B)</strong> Entregar a planilha inteira com senha, já que a equipe trabalha para a própria rede.</li>
+<li><strong>C)</strong> Tirar o nome e manter o CPF, para que a equipe consiga separar os pacientes repetidos.</li>
+<li><strong>D)</strong> Tirar nome e CPF e manter a doença, que pode ser útil em outra análise no futuro.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Lei nº 13.709/2018 (LGPD)</strong>, em <a href="https://planalto.gov.br" rel="noopener">planalto.gov.br</a>: leia o artigo 5º, com as definições, e o artigo 6º, com os princípios.</li>
+<li><strong>GitHub Docs</strong>, <em>Sobre READMEs</em>, em <a href="https://docs.github.com/pt" rel="noopener">docs.github.com/pt</a>: o que pôr na porta de entrada de um repositório.</li>
+<li><strong>Documentação do Git em português</strong>, em <a href="https://git-scm.com/book/pt-br" rel="noopener">git-scm.com/book/pt-br</a>: o capítulo sobre tags e o trabalho em equipe.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> O dossiê está fechado, e a primeira tarefa do plano diz “Classes em Java, com os testes do <a href="md4.html">MD4</a> e do <a href="md5.html">MD5</a>”. Você sabe <strong>o que</strong> a classe <code>Chamado</code> precisa recusar, e já escreveu isso em Python. No capítulo <a href="pa1.html">PA1</a>, que abre a Parte II, você liga o JDK, escreve o primeiro programa em Java e descobre por que ele reclama antes mesmo de rodar. Antes disso, rode <code>java -version</code> no seu computador. Se aparecer um erro, o Anexo mostra como instalar.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Procure a palavra “primeiro”</span></div>
+<p>Quando a questão pergunta o que fazer primeiro, várias alternativas podem ser boas em outra hora. Desconfie da que age sem conferir e da que esconde o problema. Descobrir qual informação vale costuma vir antes de corrigir qualquer coisa.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="md7.html"><span>Anterior</span><b>MD7</b> Escolher a tecnologia, integrar e proteger</a><a class="prox" href="parte2.html"><span>Próximo</span><b>Parte II</b> Programação de Aplicativos</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O que já existe e o que vale</a></li><li class="n3"><a href="#passo-2">2. Ache quem desmente quem</a></li><li class="n3"><a href="#passo-3">3. Siga o rastro até o fim</a></li><li class="n3"><a href="#passo-4">4. Os dados das pessoas</a></li><li class="n3"><a href="#passo-5">5. A ordem de construir</a></li><li class="n3"><a href="#passo-6">6. Monte a porta de entrada</a></li><li class="n3"><a href="#passo-7">7. Entregue e fique em silêncio</a></li><li class="n3"><a href="#passo-8">8. Conserte, feche e marque</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html" aria-current="page"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

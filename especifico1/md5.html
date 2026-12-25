@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MD5 O sistema em movimento: atividades, sequência e estados | Específico I</title>
+<meta name="description" content="MD5, O sistema em movimento: atividades, sequência e estados. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">MD5</p>
+<h1>O sistema em movimento: atividades, sequência e estados</h1>
+<dl><div><dt>Tempo</dt><dd>11 aulas</dd></div><div><dt>Habilidades</dt><dd>H134, H135</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Cada pergunta tem o seu desenho</a></li><li class="n3"><a href="#passo-2">2. O caminho do trabalho</a></li><li class="n3"><a href="#passo-3">3. Ande pelo desenho</a></li><li class="n3"><a href="#passo-4">4. Quem chama quem</a></li><li class="n3"><a href="#passo-5">5. Desenhe antes, espie depois</a></li><li class="n3"><a href="#passo-6">6. A vida de um objeto</a></li><li class="n3"><a href="#passo-7">7. O desenho vira teste</a></li><li class="n3"><a href="#passo-8">8. A regra volta para o documento</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capMD05">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>A vida de um chamado contada em <strong>três diagramas</strong>: o de atividades, que mostra o caminho do trabalho; o de sequência, que mostra quem chama quem; e o de estados, que mostra em que situações o chamado pode ficar. O último é conferido pelo programa: 24 testes comparam o seu desenho com o seu código. No caminho, você acha uma regra que faltava desde o <a href="md1.html">MD1</a>.</p></div><div class="arquivos"><p><a class="botao" href="codigo/md5.zip" download>Baixar os arquivos do MD5</a></p><details><summary>Ver a lista (8 arquivos)</summary><ul><li><a href="codigo/md5/cena.py">cena.py</a></li><li><a href="codigo/md5/espiar.py">espiar.py</a></li><li><a href="codigo/md5/mostrar_vida.py">mostrar_vida.py</a></li><li><a href="codigo/md5/oficina/test_encomenda.py">oficina/test_encomenda.py</a></li><li><a href="codigo/md5/test_lista.py">test_lista.py</a></li><li><a href="codigo/md5/test_treino.py">test_treino.py</a></li><li><a href="codigo/md5/test_vida.py">test_vida.py</a></li><li><a href="codigo/md5/vida.json">vida.json</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>O diagrama do <a href="md4.html">MD4</a> é uma foto. Ele diz que existem <code>Chamado</code> e <code>Tecnico</code>, e não diz o que acontece primeiro. O gancho pedia: de “aberto”, para quais situações um chamado pode ir direto? Olhe o seu <code>helpdesk.py</code>. Só uma: “em atendimento”. Qualquer outra tentativa cai no <code>_exigir</code>.</p>
+<p>Agora uma pergunta mais difícil. A técnica marcou como resolvido, a professora testou, e o projetor <strong>continua sem som</strong>. O que ela faz no sistema? Procure no código. Guarde a resposta para o Passo 3.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Crie a pasta <code>md5</code> no <code>helpdesk-modelagem</code>, copie os arquivos do capítulo e copie também o seu <code>helpdesk.py</code> do <code>md4</code>. Os 16 testes do <a href="md4.html">MD4</a> precisam estar passando.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Cada pergunta tem o seu desenho</h3><p> Você já fez dois diagramas, e nenhum deles responde a “e depois?”. A UML tem outros para isso:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">A pergunta</th>
+<th scope="col">O diagrama</th>
+<th scope="col">O que aparece</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quem usa, e para quê?</td>
+<td>Casos de uso (<a href="md3.html">MD3</a>)</td>
+<td>Atores e objetivos</td>
+</tr>
+<tr>
+<td>O que existe, e o que cada coisa sabe?</td>
+<td>Classes (<a href="md4.html">MD4</a>)</td>
+<td>Dados, métodos e ligações</td>
+</tr>
+<tr>
+<td>Qual é o caminho do trabalho, e quem faz cada parte?</td>
+<td><strong>Atividades</strong></td>
+<td>Ações, decisões e raias</td>
+</tr>
+<tr>
+<td>Quem chama quem, e em que ordem?</td>
+<td><strong>Sequência</strong></td>
+<td>Objetos e mensagens</td>
+</tr>
+<tr>
+<td>Em que situações isto pode ficar, e como sai de cada uma?</td>
+<td><strong>Estados</strong></td>
+<td>Estados e eventos</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os três primeiros conversam bem com o cliente. Os dois últimos são mais úteis entre quem programa. Ninguém desenha os cinco para tudo: escolha pela pergunta que está travando a equipe.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> O caminho do trabalho</h3><p> Comece pelo desenho que a coordenação entende sem explicação. A <a href="md5.html#figura-md5-1">Figura MD5.1</a> mostra uma assistência de celulares.</p>
+<figure id="figura-md5-1"><a aria-label="Ampliar a figura MD5.1" class="ampliar" href="figuras/figMD51.webp"><img alt="Diagrama de atividades em duas raias, Cliente e Loja. Começa num círculo cheio na raia Cliente e segue para Deixar o celular. Desce para a raia Loja, Fazer o orçamento, e volta para um losango na raia Cliente. A saída com a condição não aprovou vai direto para outro losango, que junta os caminhos. A saída aprovou desce para Consertar, na Loja. Depois, uma barra grossa divide o caminho em dois, com o texto ao mesmo tempo: Avisar o cliente e Emitir a nota. Outra barra junta os dois, com o texto espera os dois, e a seta sobe para o losango. Dali vai para Buscar o celular, na raia Cliente, e termina num círculo com borda.. O caminho de um conserto, com duas raias, uma decisão e duas ações ao mesmo tempo." height="640" loading="lazy" src="figuras/figMD51.webp" width="1600"/></a><figcaption><b>Figura MD5.1</b> O caminho de um conserto, com duas raias, uma decisão e duas ações ao mesmo tempo.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">diagrama de atividades</span></div>
+<p>Ele mostra um trabalho do começo ao fim. O <strong>círculo cheio</strong> é o início, e o círculo com borda é o fim. Cada retângulo arredondado é uma <strong>ação</strong>, com verbo. O <strong>losango</strong> separa caminhos, e cada saída leva uma <strong>guarda</strong>, a condição entre colchetes: <code>[aprovou]</code>. Outro losango junta os caminhos de volta. A <strong>barra grossa</strong> divide o trabalho em partes que andam <strong>ao mesmo tempo</strong>, e a segunda barra espera todas terminarem. As <strong>raias</strong> dizem quem faz cada ação.</p>
+</div>
+<p>Repare que as duas guardas do losango cobrem tudo: ou aprovou, ou não aprovou. Se existe um terceiro caso, falta uma saída.</p>
+<p><strong>Treino rápido (5 minutos).</strong> Num posto, o motorista pede o combustível. O frentista abastece e, ao mesmo tempo, limpa o vidro. O motorista paga com cartão; se for recusado, tenta outro. Depois, sai. Desenhe no papel. <em>Confira:</em> são duas raias, duas barras, um losango com duas guardas e uma seta que volta.</p>
+<p>Agora o help desk. No <a href="https://draw.io" rel="noopener">draw.io</a>, com três raias (<strong>Solicitante</strong>, <strong>Sistema</strong> e <strong>Técnico</strong>), desenhe o caminho desde o problema até o chamado fechado. As descrições de Abrir chamado e de Marcar como resolvido, no <code>md3/casos.json</code>, já têm quase todas as ações. Inclua o equipamento que já tem chamado aberto e as 72 horas sem resposta. Salve o PNG como <code>atividades.png</code>.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o nome da raia é um papel</span></div>
+<p>“Técnico”, e não “Carla”. E ponha na raia <strong>Sistema</strong> só o que o programa faz sozinho. Se a raia do sistema tem uma ação e a do técnico tem dez, talvez o programa esteja ajudando pouco.</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Ande pelo desenho</h3><p> Um diagrama de atividades se testa com o dedo. Percorra o seu com estes três chamados, do início ao fim, sem pular nada:</p>
+<ol>
+<li>O computador 12 não liga, e já existe um chamado aberto para ele.</li>
+<li>A internet do Lab 2 caiu. A técnica resolveu, e a professora não respondeu.</li>
+<li>O projetor da 105 está sem som. A técnica marcou como resolvido, e <strong>continua sem som</strong>.</li>
+</ol>
+<p>O terceiro emperra. Depois de “resolvido”, o seu sistema só conhece “confirmar” e “esperar 72 horas”. A professora teria de ficar quieta, deixar fechar e reabrir. E a regra? A RN03 diz quando fecha, e não diz o que acontece quando a pessoa responde <strong>não</strong>. Lá na Lista do <a href="md1.html">MD1</a>, a função <code>situacao_do_resolvido</code> devolvia “aberto” nesse caso, mas aquilo era um palpite nosso. Ninguém tinha perguntado.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">leve o caso, e não o diagrama</span></div>
+<p>Para a coordenação, não pergunte “qual é a transição que falta?”. Conte: “a Denise testou e continua sem som. O chamado volta para a fila ou para a Carla? E a prioridade muda?”. Quem decide entende na hora, e a resposta vem com o motivo.</p>
+</div>
+<p>A coordenação respondeu: “Volta para <strong>o mesmo técnico</strong>, que já conhece o problema, com a <strong>mesma prioridade</strong>. E eu quero o motivo escrito.” É uma regra nova, e ela apareceu porque você andou pelo desenho. Acrescente a decisão e a seta que volta para <strong>Consertar</strong>.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Quem chama quem</h3><p> O diagrama de atividades não diz que objeto faz o trabalho. Quando a dúvida é “onde ponho este código?”, o desenho é outro. A <a href="md5.html#figura-md5-2">Figura MD5.2</a> mostra a venda de um ingresso de cinema.</p>
+<figure id="figura-md5-2"><a aria-label="Ampliar a figura MD5.2" class="ampliar" href="figuras/figMD52.webp"><img alt="Diagrama de sequência com três participantes no alto: tela, sessao do tipo Sessao, e ingresso do tipo Ingresso, que aparece mais abaixo porque é criado durante a cena. A tela manda vender, com Ana, para a sessao. A sessao chama a si mesma com tem lugar. Uma moldura com a etiqueta alt tem duas partes. Na primeira, com a condição há lugar, a sessao cria o ingresso e devolve o ingresso para a tela, em linha tracejada. Na segunda, com a condição sessão lotada, a sessao devolve o erro ValueError, lotada, para a tela.. A venda de um ingresso em sequência. O tempo passa de cima para baixo." height="690" loading="lazy" src="figuras/figMD52.webp" width="1600"/></a><figcaption><b>Figura MD5.2</b> A venda de um ingresso em sequência. O tempo passa de cima para baixo.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">diagrama de sequência</span></div>
+<p>Cada coluna é um <strong>objeto</strong>, e a linha tracejada que desce dele é a <strong>linha de vida</strong>. A seta cheia é uma <strong>mensagem</strong>: um objeto chama um método do outro. A seta tracejada é a <strong>resposta</strong>. Quem está mais alto acontece antes. A moldura <strong>alt</strong> mostra caminhos alternativos, cada um com a sua guarda, e a moldura <strong>loop</strong> mostra uma parte que se repete.</p>
+</div>
+<p>Toda seta cheia vira uma linha de código, e o método mora na classe <strong>onde a seta chega</strong>. Em “tela manda <code>vender("Ana")</code> para sessao”, quem precisa ter o método <code>vender</code> é a <code>Sessao</code>.</p>
+<p><strong>Treino rápido (5 minutos).</strong> O aplicativo pede à conta de Ana para transferir 50 reais à conta de Beto. A conta de Ana confere o próprio saldo. Se dá, ela manda a conta de Beto receber e responde com o recibo. Se não dá, responde com um erro. Desenhe. <em>Confira:</em> são três participantes, uma seta de um objeto para ele mesmo e uma moldura <code>alt</code> com duas partes. Que classe tem o método <code>receber</code>?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Desenhe antes, espie depois</h3><p> Você vai desenhar o <code>abrir</code> do <code>HelpDesk</code> quando chegam <strong>dois pedidos para o mesmo computador</strong>. Não olhe o código. Faça em Mermaid, no arquivo <code>sequencia_minha.md</code>, dentro de um bloco <code>mermaid</code>:</p>
+<div class="code plain"><pre tabindex="0">sequenceDiagram
+    participant T as Tela
+    participant H as HelpDesk
+    participant C as Chamado
+    T-&gt;&gt;H: abrir("Não liga", PC-12)
+    H-&gt;&gt;C: criar
+</pre></div>
+<p>A seta <code>-&gt;&gt;</code> é chamada, e <code>--&gt;&gt;</code> é resposta. Continue até o segundo pedido virar comentário no primeiro chamado. Faça commit, push e abra no GitHub para ver o desenho.</p>
+<p>Agora compare com o que o código faz <strong>de verdade</strong>. O <code>espiar.py</code> roda a cena que está no <code>cena.py</code>, anota cada chamada e grava o <code>sequencia.md</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>espiar.py
+</pre></div>
+<div class="code plain"><pre tabindex="0">Tela-&gt;&gt;HelpDesk1: abrir()
+HelpDesk1-&gt;&gt;Chamado1: em_aberto()
+Chamado1--&gt;&gt;HelpDesk1: True
+HelpDesk1-&gt;&gt;Chamado1: comentar()
+Chamado1-&gt;&gt;Comentario2: criar
+HelpDesk1--&gt;&gt;Tela: Chamado1
+</pre></div>
+<p>Esse é o segundo pedido. Os seus nomes de método podem ser outros. O que importa é a comparação: o que você esqueceu? Muita gente esquece o <code>em_aberto</code>, a pergunta que decide tudo. E olhe a última linha: a tela recebe o <code>Chamado1</code>, o mesmo do primeiro pedido, e não um novo. Anote uma diferença no <code>lista.md</code>.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">uma cena por diagrama</span></div>
+<p>Um diagrama de sequência com seis caminhos ninguém lê. Escolha <strong>uma</strong> situação que gera dúvida, com no máximo uns cinco participantes. O caminho óbvio nem precisa de desenho.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> A vida de um objeto</h3><p> Falta a pergunta da Ponte: de cada situação, para onde se pode ir? A <a href="md5.html#figura-md5-3">Figura MD5.3</a> mostra a vida de um pedido de entrega.</p>
+<figure id="figura-md5-3"><a aria-label="Ampliar a figura MD5.3" class="ampliar" href="figuras/figMD53.webp"><img alt="Diagrama de estados de um pedido. Um círculo cheio leva ao estado recebido. O evento preparar leva a em preparo. O evento enviar, com a guarda há entregador, leva a a caminho. O evento entregar leva a entregue, que vai para o fim. De recebido e de em preparo sai o evento cancelar, que leva a cancelado, que também vai para o fim. Três notas explicam: evento é o que acontece; guarda só passa se for verdade; nenhuma seta de cancelar sai de a caminho, então é proibido.. A vida de um pedido de entrega. O que não tem seta não pode acontecer." height="570" loading="lazy" src="figuras/figMD53.webp" width="1600"/></a><figcaption><b>Figura MD5.3</b> A vida de um pedido de entrega. O que não tem seta não pode acontecer.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">estado, evento e transição</span></div>
+<p><strong>Estado</strong> é uma situação em que o objeto fica por um tempo, à espera de algo: “em preparo”. <strong>Evento</strong> é o que acontece e pode tirá-lo dali: “enviar”. A seta entre dois estados é a <strong>transição</strong>, escrita como <code>evento [guarda]</code>. Se a guarda é falsa, o objeto fica onde está. O diagrama inteiro é uma <strong>máquina de estados</strong>, e vale para <strong>um</strong> objeto por vez.</p>
+</div>
+<p>Estado e evento se confundem. Faça o teste do tempo: dá para dizer “está assim <strong>há duas horas</strong>”? “Em preparo há duas horas” faz sentido, é estado. “Enviar há duas horas” não faz, é evento.</p>
+<p><strong>Treino rápido (5 minutos).</strong> Um micro-ondas fica parado, funcionando ou pausado. Ele só começa, ou continua, com a porta fechada. Abrir a porta pausa. Quando o tempo acaba, ele para. Desenhe. <em>Confira:</em> são três estados e quatro setas, e duas delas têm a mesma guarda.</p>
+<p>Para o help desk, o desenho sai de um arquivo. O <code>vida.json</code> já tem o estado inicial e duas transições. Rode <code>python mostrar_vida.py</code>:</p>
+<div class="code plain"><pre tabindex="0">                aberto          em atendimento  resolvido
+assumir         em atendimento  -               -
+resolver        -               resolvido       -
+
+ATENÇÃO: ninguém sai de 'resolvido'. Falta uma seta, ou é um fim?
+estados: 3, transições: 2
+</pre></div>
+<p>O programa fez a pergunta do Passo 3 sozinho. Complete o <code>vida.json</code> com as transições que faltam: <code>confirmar</code>, <code>recusar</code> (a regra nova), <code>fechar_sem_resposta</code> e <code>reabrir</code>. Escreva a guarda no campo <code>condicao</code>, com os limites de 72 e de 120 horas. Rode de novo até ver <code>estados: 4, transições: 6</code>, sem nenhum aviso. O <code>vida.md</code> tem o desenho em Mermaid.</p>
+<p>E o “fechado” é um fim? Enquanto a pessoa ainda pode reabrir, não. Por isso a lista <code>fim</code> fica vazia.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O desenho vira teste</h3><p> Olhe a tabela. São 6 eventos e 4 estados, então há 24 combinações. Só 6 têm destino. As outras 18 têm um traço, e o traço também é uma regra: <strong>não pode</strong>. Quem testaria 18 coisas que não podem acontecer? O computador.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Na <a href="md5.html#figura-md5-3">Figura MD5.3</a>, conte os estados, os eventos e as combinações. Em quantas o pedido muda de estado, e em quantas não pode? <em>Confira:</em> são 20 combinações, e 15 são proibidas. Quais delas um cliente tentaria?</p>
+<p>O <code>test_vida.py</code> lê o seu desenho. Para cada combinação, ele leva um chamado novo até aquele estado, provoca o evento e confere onde o chamado parou. Rode só essa parte:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_vida.py<span class="w"> </span>-k<span class="w"> </span>desenho
+</pre></div>
+<p>São <strong>23</strong> testes passando e <strong>1</strong> falhando, com a mensagem <code>o desenho tem 'recusar', e a classe não tem o método</code>. O desenho está na frente do código. É isso que se quer: a regra foi combinada, desenhada e só agora vai ser programada.</p>
+<p>Escreva o método <code>recusar(motivo)</code> na classe <code>Chamado</code>:</p>
+<ul>
+<li>exige que o chamado esteja resolvido;</li>
+<li>guarda o motivo como comentário, com o nome do solicitante;</li>
+<li>volta para “em atendimento”, com o <strong>mesmo</strong> técnico;</li>
+<li>esquece a hora em que foi resolvido, porque a espera de 72 horas recomeça na próxima vez.</li>
+</ul>
+<p>Rode o arquivo inteiro, sem o <code>-k</code>: <strong>27 passed</strong>. Rode também os 16 testes do <a href="md4.html">MD4</a>, para saber se nada quebrou.</p>
+<p>Agora faça o contrário. Apague do <code>vida.json</code> a transição <code>reabrir</code> e rode. O teste falha de novo, e desta vez é o código que faz algo que o desenho não mostra. Desenho e código se vigiam. Desfaça.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">teste também o que não pode</span></div>
+<p>Quase todo programa é testado no caminho certo. Os defeitos caros moram nas outras combinações: o pedido entregue que alguém cancela, o chamado fechado que alguém assume. Uma tabela de estados mostra todas de uma vez, e nenhuma fica esquecida.</p>
+</div>
+<h3 class="passo" id="passo-8"><span class="num">8</span> A regra volta para o documento</h3><p> O código sabe uma regra que o documento aprovado não tem. Siga o rastro do <a href="md3.html">MD3</a>:</p>
+<ol>
+<li>No <code>md1/regras.json</code>, complete a RN03: quem abriu pode recusar a solução, com o motivo, e o chamado volta para o mesmo técnico, com a mesma prioridade.</li>
+<li>No <code>md2/requisitos.json</code>, crie o requisito <strong>Recusar a solução</strong>, com dois critérios. O próximo número livre deve ser o RF11.</li>
+<li>No <code>md3/casos.json</code>, ligue o requisito novo ao caso Confirmar solução. Recusar é o fluxo alternativo dele, e não um caso novo.</li>
+<li>No <code>md3/versoes.json</code>, acrescente a versão <strong>1.2</strong>, com a mudança e quem pediu.</li>
+<li>Rode os conferidores do <a href="md2.html">MD2</a> e do <a href="md3.html">MD3</a>, gere o documento, faça commit e crie a tag <code>requisitos-v1.2</code>.</li>
+</ol>
+<p>Por fim, ponha no <code>README.md</code> do repositório o link para os três diagramas, com uma linha dizendo a pergunta que cada um responde.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Losango com setas sem nada escrito</td>
+<td>Faltam as guardas</td>
+<td>Escreva a condição entre colchetes em cada saída</td>
+</tr>
+<tr>
+<td>Uma ação chamada “Estoque”</td>
+<td>Coisa no lugar de ação</td>
+<td>Use verbo: “Conferir estoque”</td>
+</tr>
+<tr>
+<td>Losango usado para duas coisas ao mesmo tempo</td>
+<td>Decisão confundida com paralelo</td>
+<td>Escolha um caminho: losango. Fazer os dois: barra</td>
+</tr>
+<tr>
+<td>“Resolver” desenhado como estado</td>
+<td>Evento confundido com estado</td>
+<td>Teste do tempo: “está assim há duas horas”?</td>
+</tr>
+<tr>
+<td>Seta de sequência saindo de quem <strong>tem</strong> o método</td>
+<td>Direção trocada</td>
+<td>A seta sai de quem chama e chega em quem tem o método</td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError: No module named 'helpdesk'</code></td>
+<td>O arquivo não está na pasta <code>md5</code></td>
+<td>Copie o seu <code>helpdesk.py</code> do <code>md4</code></td>
+</tr>
+<tr>
+<td><code>o desenho tem 'recusar', e a classe não tem o método</code></td>
+<td>O código está atrás do desenho</td>
+<td>Escreva o método; o nome precisa ser igual</td>
+</tr>
+<tr>
+<td><code>AssertionError: assert 'fechado' == 'resolvido'</code></td>
+<td>O código muda, e o desenho não tem a seta</td>
+<td>Decida quem está certo e corrija o outro</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “desenhe em Mermaid os estados de um chamado de help desk”. Costuma vir “Novo”, “Aguardando peça”, “Cancelado”, “Escalado”. São estados comuns no mercado, e nenhum foi combinado com a sua escola. Cada um traria método, tela, coluna no banco e teste.</p>
+<p>O uso que ajuda é outro. Cole a <strong>sua</strong> tabela e peça: “que situação da vida real não cabe nesta tabela?”. Ela pode lembrar do técnico que saiu de férias ou do chamado aberto por engano. Leve as boas para a coordenação. Peça também para passar um desenho seu do papel para o Mermaid, e confira seta por seta.</p>
+<h2 id="no-celular">No celular</h2>
+<p>O GitHub desenha o Mermaid no navegador do celular. No Pydroid 3, o <code>mostrar_vida.py</code> roda na mesma pasta do <code>vida.json</code>, então dá para mudar uma transição e ver a tabela no ônibus. Fotografe os rascunhos de papel: muitas vezes a primeira versão explica melhor do que a limpa.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diagrama de atividades</td>
+<td>Activity diagram</td>
+</tr>
+<tr>
+<td>Raia</td>
+<td>Swimlane, partition</td>
+</tr>
+<tr>
+<td>Guarda</td>
+<td>Guard</td>
+</tr>
+<tr>
+<td>Diagrama de sequência</td>
+<td>Sequence diagram</td>
+</tr>
+<tr>
+<td>Linha de vida</td>
+<td>Lifeline</td>
+</tr>
+<tr>
+<td>Mensagem, resposta</td>
+<td>Message, reply</td>
+</tr>
+<tr>
+<td>Estado</td>
+<td>State</td>
+</tr>
+<tr>
+<td>Evento</td>
+<td>Event</td>
+</tr>
+<tr>
+<td>Transição</td>
+<td>Transition</td>
+</tr>
+<tr>
+<td>Máquina de estados</td>
+<td>State machine</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Os 24 testes conferem <strong>um</strong> evento por vez. E uma história comprida, com dez eventos em qualquer ordem? Escreva o <code>historias.py</code>, que sorteia 10 eventos da lista <code>EVENTOS</code> do <code>test_vida.py</code>, aplica todos num chamado novo e compara a situação com o <code>vida.json</code> depois de cada um. Repita para 1.000 chamados. <em>Confira:</em> nenhuma história termina diferente do desenho. Depois apague o <code>_exigir</code> do método <code>confirmar</code> e rode de novo: o programa acha o defeito? Qual é a história mais curta que mostra o problema?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Qual desenho?</strong> Que diagrama responde melhor: (a) “Que dados o livro guarda?” (b) “Qual objeto calcula o frete, e quem pede?” (c) “Pedido entregue ainda pode ser cancelado?” (d) “Depois que o cliente paga, quem faz o quê?” (e) “Quem usa o sistema, e para quê?” (f) “A tela pergunta ao estoque antes ou depois do pagamento?” (g) “Em que situações uma matrícula pode ficar?” (h) “Que partes do trabalho a loja faz ao mesmo tempo?” <em>Confira:</em> classes e casos de uso aparecem uma vez cada, e os outros três, duas.</li>
+<li><strong>Ação, guarda ou decisão?</strong> (a) Conferir estoque; (b) <code>[tem estoque]</code>; (c) um losango com duas saídas; (d) Emitir nota; (e) <code>[pagamento recusado]</code>; (f) o ponto em que se separa quem paga à vista de quem paga a prazo. <em>Confira:</em> são duas de cada.</li>
+<li><strong>Leia a sequência.</strong> Sobre a <a href="md5.html#figura-md5-2">Figura MD5.2</a>: (a) Que classe tem o método <code>vender</code>? (b) Se a sessão está lotada, o ingresso chega a existir? (c) Quem chama o <code>tem_lugar</code>? (d) Quantos lugares a sala tem? <em>Confira:</em> uma das quatro o desenho não responde.</li>
+<li><strong>Estado ou evento?</strong> (a) pago; (b) pagar; (c) em preparo; (d) cancelar; (e) o prazo acabou; (f) aguardando retirada; (g) entregar; (h) devolvido. <em>Confira:</em> são quatro de cada. Use o teste do tempo.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Conserte o caminho.</strong> Um colega desenhou as atividades de uma compra: começa em “Escolher produto”, sem círculo; passa por uma ação chamada “Estoque”; chega a um losango com duas setas sem nada escrito; de “Pagar” saem duas setas soltas, para “Emitir nota” e “Separar produto”, que acontecem juntas; e “Entregar” não leva a lugar nenhum. <em>Confira:</em> são cinco consertos. Redesenhe.</li>
+<li><strong>Para onde vai?</strong> Crie o <code>vida_lista.py</code> com a função <code>proximo(estado, evento, transicoes)</code>, que devolve o estado de chegada ou <code>None</code> quando não há seta. <em>Confira:</em> <code>python -m pytest test_lista.py -k ex06</code> passa nos 4 casos.</li>
+<li><strong>Beco sem saída.</strong> No mesmo arquivo, escreva <code>sem_saida(transicoes)</code>, que devolve os estados a que se chega e de onde ninguém sai. <em>Confira:</em> <code>python -m pytest test_lista.py</code> passa nos 7 casos. Rode com as transições do <code>vida.json</code>: por que o resultado fica vazio?</li>
+<li><strong>A sequência da recusa.</strong> Escreva em Mermaid a cena de <code>resolver</code>, com uma moldura <code>alt</code>: quem marca é técnico, ou não é. <em>Confira:</em> monte no <code>cena.py</code> a cena com um técnico, rode o <code>espiar.py</code> e compare. Para a outra cena, ponha a chamada num <code>try</code> com <code>except ValueError</code>. No caminho em que não é técnico, a resposta é um erro, e nenhum estado muda.</li>
+<li><strong>O que a pessoa lê.</strong> Escolha três traços da sua tabela que um usuário tentaria de verdade. Para cada um, escreva a mensagem que ele deveria ver. <em>Confira:</em> cada mensagem diz o que houve <strong>e</strong> o que dá para fazer agora, sem usar as palavras estado, evento ou transição.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>A vida do equipamento.</strong> Um computador está em uso, quebra, vai para o conserto e volta, ou é descartado quando não tem conserto. Também pode ir para a reserva e depois ser instalado de novo. Escreva o <code>equipamento.json</code>. <em>Confira:</em> <code>python mostrar_vida.py equipamento.json</code> mostra 4 estados e 5 transições, sem aviso. Que estado entrou na lista <code>fim</code>?</li>
+<li><strong>A técnica saiu de férias.</strong> Um chamado em atendimento precisa voltar para a fila, sem técnico. Acrescente ao <code>vida.json</code> o evento <code>devolver</code> e rode o <code>test_vida.py</code>. <em>Confira:</em> só <strong>um</strong> teste falha. Depois escreva o método e ensine o teste a chamá-lo, na lista <code>EVENTOS</code>: são <strong>31</strong> testes passando. De quem você precisaria do ok antes de fazer isso de verdade?</li>
+<li><strong>O chamado teimoso.</strong> Aberto na segunda às 8h e assumido às 9h. Resolvido às 11h. Recusado na terça às 10h. Resolvido de novo na terça às 15h, e ninguém respondeu. Quando ele fecha? Até quando dá para reabrir? Liste todos os estados por que passou. <em>Confira:</em> fecha na sexta, no mesmo horário em que foi resolvido pela segunda vez, e a lista tem seis estados, com dois repetidos.</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>Do texto ao caminho.</strong> Numa escola de idiomas, o candidato preenche a ficha. A secretaria confere os documentos; se falta algum, pede, e o candidato manda de novo. Com tudo certo, a secretaria reserva a vaga e gera o boleto ao mesmo tempo. O candidato paga, e a matrícula está feita. Desenhe as atividades. <em>Confira:</em> são duas raias, um losango, uma seta que volta e duas barras. Ande com o dedo por um candidato que esqueceu dois documentos, um de cada vez.</li>
+<li><strong>Quatro defeitos.</strong> A vida de uma partida de um jogo tem estas transições: de <code>aberta</code>, com <code>iniciar</code>, para <code>jogando</code>; de <code>aberta</code>, com <code>iniciar</code>, para <code>cancelada</code>; de <code>jogando</code>, com <code>pausada</code>, para <code>pausada</code>; de <code>em revisão</code>, com <code>aprovar</code>, para <code>encerrada</code>. Os fins são <code>cancelada</code> e <code>encerrada</code>. Ache os defeitos no papel e depois passe para um JSON. <em>Confira:</em> o <code>mostrar_vida.py</code> acha três. O quarto é um nome, e só você acha.</li>
+<li><strong>Do código à sequência.</strong> O método <code>total(self, cupom)</code> de um <code>Carrinho</code> percorre os itens com <code>soma += item.preco()</code> e termina com <code>return cupom.aplicar(soma)</code>. Desenhe a sequência quando a tela pede o total de um carrinho com 3 itens. <em>Confira:</em> são cinco chamadas de verdade e só três setas cheias no desenho, porque uma está numa moldura <code>loop</code>. Que classe conhece o desconto?</li>
+<li><strong>A história inteira.</strong> Crie o <code>vida_treino.py</code> com <code>percorrer(inicio, eventos, transicoes)</code>, que devolve a lista dos estados visitados, com o inicial. Um evento impossível dá <code>ValueError</code>, com o nome do evento na mensagem. <em>Confira:</em> <code>python -m pytest test_treino.py -k ex16</code> passa nos 4 casos. Use a função para conferir o exercício 12.</li>
+<li><strong>Dá para chegar lá?</strong> No mesmo arquivo, escreva <code>alcancaveis(inicio, transicoes)</code>, que devolve todos os estados a que se pode chegar a partir do inicial, com ele incluído. Cuidado com o caminho que volta: a função precisa terminar. <em>Confira:</em> <code>python -m pytest test_treino.py</code> passa nos 8 casos.</li>
+<li><strong>Máquina humana (em trio, 20 minutos).</strong> Um é o objeto e segura um papel com o estado atual. Outro só grita eventos, em qualquer ordem, inclusive os impossíveis. O terceiro é o fiscal, com a tabela na mão, e diz “muda” ou “não pode”. São três rodadas de 6 minutos, trocando de papel: a catraca do ônibus, o semáforo de pedestres com botão e a porta do elevador. Antes de cada uma, façam a tabela juntos. <em>Confira:</em> em cada rodada o fiscal barrou pelo menos dois eventos, e toda discussão virou uma seta, uma guarda ou uma pergunta.</li>
+<li><strong>A vida do seu pedido (no celular).</strong> Num aplicativo de entrega, de transporte ou de compras, abra um pedido antigo ou a página de ajuda. Desenhe os estados que aparecem, com os eventos e quem provoca cada um: você, a loja, o entregador ou o tempo. <em>Confira:</em> pelo menos uma seta não depende de você, e você sabe dizer a partir de que estado o botão de cancelar some.</li>
+<li><strong>Um desenho por plateia (no papel).</strong> Você tem três conversas hoje: a direção quer saber por que um conserto demora; uma programadora nova quer saber onde fica a regra do pedido repetido; a secretaria quer saber se um chamado fechado pode voltar. Escolha um diagrama para cada conversa e escreva a frase com que você começaria. <em>Confira:</em> são três diagramas diferentes, e nenhuma frase usa a sigla UML.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A portaria do condomínio.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Copie a pasta <code>oficina</code> para dentro da <code>md5</code>.</p>
+<p>Um condomínio recebe dezenas de encomendas por dia, e o caderno da portaria não dá conta. A síndica já aprovou estas regras:</p>
+<ul>
+<li><strong>RN01.</strong> A encomenda registrada fica <strong>na portaria</strong>, e o morador é avisado na mesma hora.</li>
+<li><strong>RN02.</strong> Só retira quem é da unidade que está na etiqueta. A encomenda fica <strong>retirada</strong>.</li>
+<li><strong>RN03.</strong> Com 5 dias ou mais, a encomenda que ninguém buscou pode ir para o depósito e fica <strong>no depósito</strong>. De lá, ainda pode ser retirada.</li>
+<li><strong>RN04.</strong> O morador pode recusar a encomenda, na portaria ou no depósito. Ela fica <strong>recusada</strong>.</li>
+<li><strong>RN05.</strong> A recusada pode ser devolvida a qualquer momento. A que está no depósito, só com 30 dias ou mais desde a chegada. Ela fica <strong>devolvida</strong>.</li>
+</ul>
+<p>A classe é <code>Encomenda(unidade, chegou_em)</code>, com <code>situacao</code> só para leitura e os métodos <code>retirar(unidade)</code>, <code>guardar(agora)</code>, <code>recusar()</code> e <code>devolver(agora)</code>. Tudo o que quebra uma regra dá <code>ValueError</code>, com uma mensagem que explica o motivo.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Atividades (20 min)</td>
+<td>O caminho da encomenda, da chegada até a retirada ou o depósito, com as raias Porteiro, Sistema e Morador</td>
+<td>Há duas ações ao mesmo tempo, logo depois do registro. Ande com o dedo por uma encomenda que ninguém buscou</td>
+</tr>
+<tr>
+<td>2. Estados (20 min)</td>
+<td>O <code>oficina/vida.json</code>, com os quatro eventos: <code>retirar</code>, <code>guardar</code>, <code>recusar</code> e <code>devolver</code></td>
+<td><code>mostrar_vida.py</code> mostra <strong>5 estados e 7 transições</strong>, sem aviso. Dois estados são fim</td>
+</tr>
+<tr>
+<td>3. O que não pode (10 min)</td>
+<td>Conte as combinações proibidas e escolha três que um morador tentaria. Escreva a mensagem de cada uma</td>
+<td>São 13 proibidas</td>
+</tr>
+<tr>
+<td>4. Código (25 min)</td>
+<td>O <code>oficina/encomenda.py</code></td>
+<td>Os <strong>23</strong> testes passam</td>
+</tr>
+<tr>
+<td>5. Sequência (10 min)</td>
+<td>A cena de <code>retirar</code>, com a moldura <code>alt</code>: unidade certa ou unidade errada</td>
+<td>A seta chega em quem tem o método, e no caminho errado a situação não muda</td>
+</tr>
+<tr>
+<td>6. A regra mudou (15 min)</td>
+<td>Quem recusou por engano pode voltar atrás com <code>aceitar</code>, enquanto a encomenda não foi devolvida. Ela volta para a portaria. Mude o desenho, o código e escreva dois testes</td>
+<td>São 8 transições, e os 23 testes antigos continuam passando</td>
+</tr>
+<tr>
+<td>7. Trocar (10 min)</td>
+<td>Seu colega escreve cinco histórias, cada uma com três ou quatro eventos. Diga onde cada encomenda termina, só com a tabela</td>
+<td>Vocês concordam nas cinco, ou acharam uma pergunta para a síndica</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para ver a tabela e rodar os testes, dentro da <code>md5</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>mostrar_vida.py<span class="w"> </span>oficina/vida.json
+python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>oficina
+</pre></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Um estado que é uma classe.</strong> Leia sobre <code>Enum</code> em <a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/library/enum.html e troque os textos “aberto” e “resolvido” por uma classe <code>Situacao</code>. O que acontece agora com um “resolvidoo”? O PA3 traz o <code>enum</code> do Java.</li>
+<li><strong>O código que lê o desenho.</strong> Faça uma versão da <code>Chamado</code> em que o <code>_exigir</code> consulta o <code>vida.json</code>, em vez de ter o estado escrito em cada método. O que ficou mais fácil de mudar? O que ficou mais difícil de entender?</li>
+<li><strong>O histórico.</strong> Guarde na <code>Chamado</code> uma lista com cada mudança: de que estado saiu e para qual foi. Que pergunta da coordenação essa lista responde e que o diagrama não responde?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O diagrama de atividades tem três raias, uma guarda em cada saída de losango, começo e fim</li>
+<li>Os três chamados do Passo 3 percorrem o desenho sem emperrar</li>
+<li>O <code>sequencia_minha.md</code> aparece desenhado no GitHub, e você anotou uma diferença em relação ao <code>sequencia.md</code></li>
+<li>O <code>mostrar_vida.py</code> mostra 4 estados e 6 transições, sem aviso</li>
+<li><code>python -m pytest test_vida.py</code> passa em 27 testes, e os 16 do <a href="md4.html">MD4</a> continuam passando</li>
+<li>A recusa está na RN03, no requisito novo, no caso Confirmar solução e na versão 1.2</li>
+<li>Você sabe dizer que pergunta cada um dos três diagramas responde</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Que pergunta cada um responde: atividades, sequência e estados?</li>
+<li>Qual é a diferença entre o losango e a barra grossa? Dê um exemplo de cada.</li>
+<li>Como você distingue um estado de um evento?</li>
+<li>Numa seta de sequência, em que classe mora o método: na de quem manda ou na de quem recebe?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>O que significa <strong>não</strong> haver seta de um estado para outro? Dê um exemplo do help desk e diga qual teste confere isso.</li>
+<li>Depois de uma recusa, o chamado volta para “em atendimento”, e o prazo da RN02 pode já ter passado. O que o método <code>atrasado</code> responde? Isso é um defeito ou uma pergunta para a coordenação?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>A regra da recusa faltava desde o <a href="md1.html">MD1</a>, e quatro capítulos passaram sem ninguém notar. Por que ela só apareceu agora? Que lição isso traz para o projeto do seu grupo?</li>
+<li>Um colega diz: “se o teste já compara tudo, o desenho não serve para nada”. Dê um argumento a favor dele e um contra.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Como é hoje (no papel ou no <a href="https://draw.io" rel="noopener">draw.io</a>).</strong> Volte ao problema do projeto do seu grupo. Desenhe o diagrama de atividades de <strong>como as coisas acontecem hoje</strong>, sem o sistema de vocês: de duas a quatro raias, com papéis e não nomes, e pelo menos uma decisão com guardas. Se puder, mostre a alguém que vive o problema e corrija. Depois marque com uma estrela o ponto em que mais se perde tempo, dinheiro ou paciência, e escreva em três linhas por que é ali. Se a ideia de vocês não mexe na estrela, vale conversar com o grupo.</p>
+<p><strong>Tarefa 2 — A vida de um objeto perdido (no papel ou no computador).</strong> A secretaria dos Achados e perdidos contou mais uma coisa: “Às vezes a pessoa diz que é dela, mas esqueceu de trazer uma prova. Aí eu <strong>seguro por 2 dias</strong>. Se ela não volta, o objeto fica disponível de novo.” Junte isso ao que você já sabia: o objeto é guardado, devolvido ao dono ou vai para doação depois de mais de 30 dias. (a) Desenhe os estados, com eventos e guardas. (b) Faça a tabela de evento por estado, com um traço no que não pode. (c) Escolha dois traços e escreva o teste de cada um com uma frase: “Dado…, quando…, então…”. (d) O que acontece com um objeto reservado que completa 31 dias? Diga se a regra responde ou se você precisa perguntar.</p>
+<p><strong>Na correção, esteja pronto para:</strong> receber uma sequência de três eventos e dizer, só pela sua tabela, em que estado o objeto termina.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Como é hoje</td>
+<td>Mostra o problema de hoje, e não a solução; raias com papéis, guardas em cada saída</td>
+</tr>
+<tr>
+<td>Ponto da estrela</td>
+<td>Está num lugar do desenho, com motivo que alguém poderia conferir</td>
+</tr>
+<tr>
+<td>Estados</td>
+<td>De quatro estados para cima, nenhum evento no lugar de estado, guardas de 2 e de 30 dias</td>
+</tr>
+<tr>
+<td>Tabela e testes</td>
+<td>A tabela bate com o desenho, e os dois testes conferem algo que não pode</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-md5-1"><strong>Questão SAEP MD5.1 — Média.</strong> No diagrama de estados de uma loja virtual, um pedido passa de “pago” para “enviado” com o evento <code>despachar</code> e a guarda <code>[endereço conferido]</code>. Há uma seta de “pago” para “cancelado” com o evento <code>cancelar</code>, e nenhuma seta sai de “enviado” com esse evento. Um cliente pede o cancelamento de um pedido enviado. O que o sistema deve fazer?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Recusar o cancelamento, com uma mensagem, e manter o pedido como “enviado”.</li>
+<li><strong>B)</strong> Voltar o pedido para “pago” e, em seguida, passar para “cancelado”.</li>
+<li><strong>C)</strong> Cancelar o pedido, porque o evento <code>cancelar</code> existe no diagrama.</li>
+<li><strong>D)</strong> Cancelar o pedido somente se o endereço tiver sido conferido.</li>
+</ul>
+<p class="questao" id="questao-saep-md5-2"><strong>Questão SAEP MD5.2 — Média.</strong> Em um sistema de vendas, o estoque está sendo baixado antes de o pagamento ser confirmado. A equipe sabe quais classes existem e quer enxergar a ordem em que os objetos trocam mensagens durante a venda, para encontrar a chamada fora do lugar. Qual diagrama atende melhor a essa necessidade?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Diagrama de classes.</li>
+<li><strong>B)</strong> Diagrama de casos de uso.</li>
+<li><strong>C)</strong> Diagrama de sequência.</li>
+<li><strong>D)</strong> Diagrama de estados.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong><a href="https://uml-diagrams.org" rel="noopener">uml-diagrams.org</a></strong>, <em>Activity Diagrams Reference</em> e <em>State Machine Diagrams Reference</em>, em <a href="https://uml-diagrams.org/activity-diagrams-reference.html" rel="noopener">uml-diagrams.org/activity-diagrams-reference.html</a> e <a href="https://uml-diagrams.org/state-machine-diagrams-reference.html" rel="noopener">uml-diagrams.org/state-machine-diagrams-reference.html</a> (em inglês): cada símbolo, com exemplos.</li>
+<li><strong>Mermaid</strong>, <a href="https://mermaid.js.org/syntax/sequenceDiagram" rel="noopener">mermaid.js.org/syntax/sequenceDiagram</a> e <a href="https://mermaid.js.org/syntax/stateDiagram.html" rel="noopener">mermaid.js.org/syntax/stateDiagram.html</a> (em inglês): como escrever sequência e estados em texto.</li>
+<li><strong>LIMA, A. D. S.</strong> <em>UML 2.5: do requisito à solução</em>. São Paulo: Érica, 2014: livro da bibliografia do curso.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> Você sabe quem usa, o que existe e como tudo se move. E ninguém viu uma tela ainda. No exercício 9 você escreveu o que a pessoa lê quando algo não pode. No capítulo <a href="md6.html">MD6</a>, isso vira <strong>interface</strong>: você pesquisa com usuários, desenha o protótipo, cuida de quem não enxerga bem ou não usa o mouse e testa com gente de verdade. Leve anotado: na sua tabela de estados, que botões devem aparecer para um chamado “resolvido”, e para quem?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Siga as setas</span></div>
+<p>Em questão com diagrama de estados, ponha o dedo no estado atual e procure o evento pedido. Não achou a seta? Então não pode, mesmo que pareça razoável. E, para escolher o diagrama, procure a pergunta escondida no enunciado: “ordem das mensagens” é sequência, “caminho do trabalho” é atividades, “situações possíveis” é estados.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="md4.html"><span>Anterior</span><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a><a class="prox" href="md6.html"><span>Próximo</span><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Cada pergunta tem o seu desenho</a></li><li class="n3"><a href="#passo-2">2. O caminho do trabalho</a></li><li class="n3"><a href="#passo-3">3. Ande pelo desenho</a></li><li class="n3"><a href="#passo-4">4. Quem chama quem</a></li><li class="n3"><a href="#passo-5">5. Desenhe antes, espie depois</a></li><li class="n3"><a href="#passo-6">6. A vida de um objeto</a></li><li class="n3"><a href="#passo-7">7. O desenho vira teste</a></li><li class="n3"><a href="#passo-8">8. A regra volta para o documento</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html" aria-current="page"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

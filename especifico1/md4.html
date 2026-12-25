@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MD4 Diagrama de classes: do modelo do banco ao modelo do programa | Específico I</title>
+<meta name="description" content="MD4, Diagrama de classes: do modelo do banco ao modelo do programa. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">MD4</p>
+<h1>Diagrama de classes: do modelo do banco ao modelo do programa</h1>
+<dl><div><dt>Tempo</dt><dd>12 aulas</dd></div><div><dt>Habilidades</dt><dd>H135</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O que o dicionário não segura</a></li><li class="n3"><a href="#passo-2">2. A primeira classe</a></li><li class="n3"><a href="#passo-3">3. O objeto responde</a></li><li class="n3"><a href="#passo-4">4. A porta com fechadura</a></li><li class="n3"><a href="#passo-5">5. O critério vira método</a></li><li class="n3"><a href="#passo-6">6. Do banco ao programa</a></li><li class="n3"><a href="#passo-7">7. Desenhe, depois escreva</a></li><li class="n3"><a href="#passo-8">8. O código desenha a si mesmo</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capMD04">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>As <strong>classes do help desk</strong>, desenhadas em UML e escritas em Python. Pela primeira vez, as regras que você vem anotando desde o <a href="md1.html">MD1</a> vão <strong>recusar</strong> um erro sozinhas: ninguém reabre um chamado na hora 121, e só um técnico marca como resolvido. Dezesseis testes, tirados dos critérios de aceite do <a href="md2.html">MD2</a>, provam isso. No PA3, este mesmo desenho vira Java.</p></div><div class="arquivos"><p><a class="botao" href="codigo/md4.zip" download>Baixar os arquivos do MD4</a></p><details><summary>Ver a lista (8 arquivos)</summary><ul><li><a href="codigo/md4/chamado_dict.py">chamado_dict.py</a></li><li><a href="codigo/md4/helpdesk.py">helpdesk.py</a></li><li><a href="codigo/md4/ligacoes.txt">ligacoes.txt</a></li><li><a href="codigo/md4/mostrar_classes.py">mostrar_classes.py</a></li><li><a href="codigo/md4/oficina/test_campeonato.py">oficina/test_campeonato.py</a></li><li><a href="codigo/md4/test_helpdesk.py">test_helpdesk.py</a></li><li><a href="codigo/md4/test_lista.py">test_lista.py</a></li><li><a href="codigo/md4/test_treino.py">test_treino.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Você grifou os substantivos do documento: chamado, solicitante, técnico, equipamento, comentário. Vários já foram <strong>tabelas</strong> no banco do 2º ano. A tabela <code>chamado</code> sabe guardar o número, a sala, a prioridade e a data. Mas ela não <strong>faz</strong> nada.</p>
+<p>A pergunta do gancho era: quem deveria saber se um chamado está atrasado, o técnico, a tela ou o próprio chamado? Pense no que acontece se for a tela. Haverá uma tela no computador, outra no celular e um relatório. São três cópias da mesma conta, e um dia uma delas vai dizer 24 onde deveria ser 2.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Crie a pasta <code>md4</code> no <code>helpdesk-modelagem</code> e copie os arquivos do capítulo.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> O que o dicionário não segura</h3><p> No 2º ano, um chamado era um dicionário, e as contas ficavam em funções soltas. Rode <code>python chamado_dict.py</code>:</p>
+<div class="code plain"><pre tabindex="0">vence: 2027-03-08 10:00:00
+situação: resolvidoo
+</pre></div>
+<p>A primeira linha está certa. A segunda tem um erro de digitação que <strong>ninguém recusou</strong>. Qualquer parte do programa pode escrever o que quiser no dicionário. E a regra “só um técnico marca como resolvido”? Não está em lugar nenhum.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">classe e objeto</span></div>
+<p>Uma <strong>classe</strong> é um molde: diz que dados uma coisa guarda e o que ela sabe fazer. Um <strong>objeto</strong> é uma coisa feita com esse molde. <code>Chamado</code> é a classe; o chamado 41, do Lab 2, é um objeto. Os dados são os <strong>atributos</strong>, e o que o objeto faz são os <strong>métodos</strong>. Você já usa objetos há tempos: em <code>nome.upper()</code>, o <code>nome</code> é um objeto e o <code>upper</code> é um método dele.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Pense no semáforo de uma esquina. Escreva a classe no papel, com dois atributos e dois métodos, e dê dois objetos dela que existem na sua cidade. <em>Confira:</em> os atributos são coisas que se guardam, os métodos são ações ou perguntas, e mudar a cor de um semáforo não muda a do outro.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> A primeira classe</h3><p> Abra o <code>helpdesk.py</code>. A classe <code>Tecnico</code> já está lá:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">class</span><span class="w"> </span><span class="nc">Tecnico</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Quem atende chamados."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">matricula</span><span class="p">,</span> <span class="n">nome</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">matricula</span> <span class="o">=</span> <span class="n">matricula</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nome</span> <span class="o">=</span> <span class="n">nome</span>
+</pre></div>
+<p>O <code>__init__</code> roda sozinho quando você escreve <code>Tecnico("T03", "Carla")</code>. Ele é o <strong>construtor</strong>: recebe os dados e guarda no objeto. O <code>self</code> é <strong>este objeto</strong>. <code>self.nome</code> quer dizer “o nome deste técnico”, e cada técnico tem o seu.</p>
+<p>Escreva a classe <code>Solicitante</code>, com <code>nome</code> e <code>setor</code>. Depois, no fim do arquivo, a <code>Chamado</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">class</span><span class="w"> </span><span class="nc">Chamado</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Um pedido de atendimento, com as regras que ele precisa cumprir."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">numero</span><span class="p">,</span> <span class="n">solicitante</span><span class="p">,</span> <span class="n">sala</span><span class="p">,</span> <span class="n">prioridade</span><span class="p">,</span> <span class="n">aberto_em</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">prioridade</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">PRAZOS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"prioridade desconhecida: </span><span class="si">{</span><span class="n">prioridade</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">numero</span> <span class="o">=</span> <span class="n">numero</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">solicitante</span> <span class="o">=</span> <span class="n">solicitante</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sala</span> <span class="o">=</span> <span class="n">sala</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">prioridade</span> <span class="o">=</span> <span class="n">prioridade</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">aberto_em</span> <span class="o">=</span> <span class="n">aberto_em</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tecnico</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">situacao</span> <span class="o">=</span> <span class="s2">"aberto"</span>
+</pre></div>
+<p>Um chamado com prioridade “urgente” nem chega a existir: o <code>raise</code> interrompe a criação. E o técnico começa como <code>None</code>, porque ninguém assumiu ainda. Confira com <code>python -m pytest test_helpdesk.py -k passo2</code>: são 2 testes.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Ache os três defeitos, sem rodar:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">class</span><span class="w"> </span><span class="nc">Ingresso</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="n">filme</span><span class="p">,</span> <span class="n">valor</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">filme</span> <span class="o">=</span> <span class="n">filme</span>
+        <span class="n">valor</span> <span class="o">=</span> <span class="n">valor</span>
+
+<span class="n">ingresso</span> <span class="o">=</span> <span class="n">Ingresso</span><span class="p">(</span><span class="s2">"A fila"</span><span class="p">)</span>
+</pre></div>
+<p><em>Confira:</em> um está no nome dos parâmetros, um num dado que se perde e um na criação do objeto. Digite a versão certa e mostre <code>ingresso.valor</code>.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O objeto responde</h3><p> Agora o chamado aprende a fazer a conta da RN02. Acrescente à classe e, no começo do arquivo, a linha <code>from datetime import timedelta</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">    <span class="k">def</span><span class="w"> </span><span class="nf">vencimento</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""RN02: a data e a hora em que o prazo acaba."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">aberto_em</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="n">PRAZOS</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">prioridade</span><span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">atrasado</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">agora</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""True se o prazo passou e o chamado ainda não foi resolvido."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">em_aberto</span><span class="p">()</span> <span class="ow">and</span> <span class="n">agora</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">vencimento</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">em_aberto</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""True enquanto ninguém marcou como resolvido."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">situacao</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"aberto"</span><span class="p">,</span> <span class="s2">"em atendimento"</span><span class="p">)</span>
+</pre></div>
+<p>Repare em três coisas. Os métodos ficam <strong>dentro</strong> da classe, recuados. O <code>vencimento</code> não recebe nada além do <code>self</code>, porque o objeto já sabe a própria prioridade. E o <code>atrasado</code> recebe a hora como parâmetro, em vez de olhar o relógio do computador. Assim o teste pode perguntar “e às 10h30?” sem esperar até as 10h30. Os testes do <code>passo3</code> são 4.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">a regra mora com o dado</span></div>
+<p>Se a conta usa a prioridade e a data do chamado, ela é do chamado. Tela, relatório e celular só perguntam <code>chamado.atrasado(agora)</code>. Quando a coordenação mudar o prazo, você mexe num lugar só.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> A porta com fechadura</h3><p> Ainda dá para escrever <code>chamado.situacao = "resolvidoo"</code>. Vamos fechar isso.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">encapsulamento</span></div>
+<p><strong>Encapsular</strong> é esconder o dado e deixar só portas controladas. Em Python, um nome que começa com <code>_</code> avisa: “uso interno, não mexa por fora”. O <code>@property</code> cria uma leitura sem escrita: <code>chamado.situacao</code> continua funcionando, e <code>chamado.situacao = "x"</code> dá erro. É um acordo reforçado, não um cofre: quem escrever <code>chamado._situacao</code> de propósito ainda consegue. Em Java, no PA3, o compilador proíbe de verdade.</p>
+</div>
+<p>No <code>__init__</code>, troque <code>self.situacao</code> por <code>self._situacao</code>, e faça o mesmo no <code>em_aberto</code>. Depois acrescente:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">situacao</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""A situação pode ser lida por todos, e só os métodos mudam."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_situacao</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">assumir</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tecnico</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""RF03: um técnico fica responsável pelo chamado aberto."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_exigir</span><span class="p">(</span><span class="s2">"aberto"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tecnico</span> <span class="o">=</span> <span class="n">tecnico</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_situacao</span> <span class="o">=</span> <span class="s2">"em atendimento"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">resolver</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">quem</span><span class="p">,</span> <span class="n">agora</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""RN03: só um técnico marca como resolvido."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">quem</span><span class="p">,</span> <span class="n">Tecnico</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"só um técnico marca como resolvido"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_exigir</span><span class="p">(</span><span class="s2">"em atendimento"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_situacao</span> <span class="o">=</span> <span class="s2">"resolvido"</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_resolvido_em</span> <span class="o">=</span> <span class="n">agora</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_exigir</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">esperada</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_situacao</span> <span class="o">!=</span> <span class="n">esperada</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"o chamado está </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_situacao</span><span class="si">}</span><span class="s2">, e não </span><span class="si">{</span><span class="n">esperada</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+<p>O <code>isinstance(quem, Tecnico)</code> pergunta se o objeto foi feito com o molde <code>Tecnico</code>. O <code>_exigir</code> é uma ajuda interna, por isso o <code>_</code>. Crie também <code>self._resolvido_em = None</code> e <code>self._fechado_em = None</code> no <code>__init__</code>: todo atributo nasce ali, mesmo vazio. O <code>passo4</code> tem 3 testes.</p>
+<p><strong>Treino rápido (5 minutos).</strong> Leia e responda antes de rodar:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">class</span><span class="w"> </span><span class="nc">Cofrinho</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_moedas</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">moedas</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_moedas</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">guardar</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">quantas</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">quantas</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"guarde pelo menos uma moeda"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_moedas</span> <span class="o">+=</span> <span class="n">quantas</span>
+
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">Cofrinho</span><span class="p">(),</span> <span class="n">Cofrinho</span><span class="p">()</span>
+<span class="n">a</span><span class="o">.</span><span class="n">guardar</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">b</span><span class="o">.</span><span class="n">guardar</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">a</span><span class="o">.</span><span class="n">guardar</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+<p>Quanto valem <code>a.moedas</code> e <code>b.moedas</code>? O que acontece com <code>a.guardar(0)</code>? E com <code>a.moedas = 100</code>? <em>Confira:</em> rode uma linha por vez. As duas últimas dão erro, e os erros têm nomes diferentes. Quem recusou em cada caso, a regra ou a fechadura?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O critério vira método</h3><p> Agora é a sua vez. Abra o <code>md2/requisitos.json</code> e releia o RF04, o RF05 e o RF06. Escreva:</p>
+<ul>
+<li><code>confirmar(agora)</code>: exige que esteja resolvido, muda para fechado e guarda a hora em <code>_fechado_em</code>;</li>
+<li><code>fechar_sem_resposta(agora)</code>: se está resolvido há 72 horas ou mais, fecha e devolve <code>True</code>; senão, não muda nada e devolve <code>False</code>;</li>
+<li><code>reabrir(motivo, agora)</code>: exige que esteja fechado; até 120 horas, volta para aberto e fica sem técnico; depois disso, <code>raise ValueError</code>.</li>
+</ul>
+<p>A subtração de duas datas dá um <code>timedelta</code>, que você compara com outro: <code>agora - self._fechado_em &gt; timedelta(hours=LIMITE_REABERTURA)</code>. Use as constantes do começo do arquivo, e não os números soltos. Rode <code>-k passo5</code>: são 4 testes, com 71 e 72 horas, 120 e 121. São os mesmos números dos critérios de aceite.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Do banco ao programa</h3><p> As classes não vivem sozinhas. No banco, a ligação era uma <strong>chave estrangeira</strong>: o chamado guardava o <code>id_usuario</code>. A <a href="md4.html#figura-md4-1">Figura MD4.1</a> mostra o que muda.</p>
+<figure id="figura-md4-1"><a aria-label="Ampliar a figura MD4.1" class="ampliar" href="figuras/figMD41.webp"><img alt="À esquerda, a tabela chamado, com as colunas numero (PK), sala, nivel prioridade, status, data abertura e id usuario (FK). À direita, a classe Chamado, em três partes: o nome; os atributos + numero, + sala, + prioridade, − situacao, + aberto em e + solicitante; e os métodos + vencimento, + atrasado, + assumir, + resolver e + reabrir. Setas ligam as colunas aos atributos. A seta de id usuario para solicitante está em destaque, com o texto “guardava o código, agora guarda o objeto”. Os métodos têm o texto “o que a tabela não tinha”.. A mesma coisa vista pelo banco e pelo programa. A classe ganha os métodos e troca o código pelo objeto." height="640" loading="lazy" src="figuras/figMD41.webp" width="1600"/></a><figcaption><b>Figura MD4.1</b> A mesma coisa vista pelo banco e pelo programa. A classe ganha os métodos e troca o código pelo objeto.</figcaption></figure>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">No banco</th>
+<th scope="col">Na classe</th>
+<th scope="col">Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tabela</td>
+<td>Classe</td>
+<td><code>chamado</code> vira <code>Chamado</code></td>
+</tr>
+<tr>
+<td>Linha</td>
+<td>Objeto</td>
+<td>O chamado 41</td>
+</tr>
+<tr>
+<td>Coluna</td>
+<td>Atributo</td>
+<td><code>sala</code></td>
+</tr>
+<tr>
+<td>Chave estrangeira</td>
+<td>Atributo que guarda <strong>o objeto</strong></td>
+<td><code>id_usuario</code> vira <code>solicitante</code></td>
+</tr>
+<tr>
+<td>Tabela fraca, que depende de outra</td>
+<td>Lista <strong>dentro</strong> do objeto</td>
+<td><code>andamento</code> vira <code>comentarios</code></td>
+</tr>
+<tr>
+<td><code>CHECK</code> e regra escrita no papel</td>
+<td>Método que recusa</td>
+<td><code>resolver</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Com o objeto guardado, dá para escrever <code>chamado.solicitante.setor</code> e chegar ao setor sem <code>JOIN</code>.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">associação, multiplicidade e composição</span></div>
+<p><strong>Associação</strong> é uma linha entre duas classes que se conhecem. Os números nas pontas são a <strong>multiplicidade</strong>: quantos objetos podem estar daquele lado. <code>1</code> é exatamente um; <code>0..1</code>, nenhum ou um; <code>0..*</code>, nenhum ou vários; <code>1..*</code>, pelo menos um. <strong>Composição</strong> é a ligação em que a parte só existe dentro do todo, com um <strong>losango cheio</strong> do lado do todo. Apagou o chamado, os comentários vão junto. Apagou o chamado, o técnico continua trabalhando: aí é só associação.</p>
+</div>
+<p>A <a href="md4.html#figura-md4-2">Figura MD4.2</a> mostra essas peças numa biblioteca.</p>
+<figure id="figura-md4-2"><a aria-label="Ampliar a figura MD4.2" class="ampliar" href="figuras/figMD42.webp"><img alt="Diagrama de classes de uma biblioteca. Leitor tem os atributos mais matricula e mais nome. Emprestimo tem mais retirado em, menos devolvido em, e os métodos mais devolver, com a data, e mais atrasado, com a data. Livro tem mais titulo e mais autor. Exemplar tem mais etiqueta e mais estado. Uma linha liga Leitor, com multiplicidade 1, a Emprestimo, com 0... Outra liga Emprestimo, com 0.., a Exemplar, com 1. Livro liga-se a Exemplar por uma linha com losango cheio do lado de Livro, com 1 em Livro e 1.. em Exemplar.*. Um diagrama de classes de biblioteca. Leia cada linha nos dois sentidos." height="700" loading="lazy" src="figuras/figMD42.webp" width="1600"/></a><figcaption><b>Figura MD4.2</b> Um diagrama de classes de biblioteca. Leia cada linha nos dois sentidos.</figcaption></figure>
+<p>Leia em voz alta: “um leitor tem nenhum ou vários empréstimos; um empréstimo é de exatamente um leitor”. O número que você lê é sempre o da <strong>ponta de chegada</strong>. É a mesma cardinalidade do diagrama ER do ano passado, só que com 0 e 1 escritos.</p>
+<p><strong>Treino rápido (5 minutos).</strong> Desenhe as ligações de um aplicativo de música, com os números nas duas pontas: uma playlist pode estar vazia, e a mesma música entra em várias; toda música tem pelo menos um artista, e um artista pode ainda não ter música; a faixa só existe dentro de um álbum, que tem pelo menos uma. <em>Confira:</em> são três ligações. <code>0..*</code> aparece três vezes, <code>1..*</code> duas e <code>1</code> uma, e há um losango cheio.</p>
+<p>Na caixa, <code>+</code> quer dizer <strong>público</strong> e <code>-</code> quer dizer <strong>privado</strong>. Uma caixa sem métodos não está errada, mas pergunte sempre: essa classe não sabe fazer nada mesmo?</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Desenhe, depois escreva</h3><p> No papel ou no <a href="https://draw.io" rel="noopener">draw.io</a>, desenhe o help desk com seis classes: <code>Solicitante</code>, <code>Tecnico</code>, <code>Equipamento</code>, <code>Chamado</code>, <code>Comentario</code> e <code>HelpDesk</code>, que guarda a lista de chamados e dá o número a cada um. Ponha as cinco ligações com multiplicidade nas duas pontas. Só depois volte ao código:</p>
+<ol>
+<li><code>Equipamento(patrimonio, tipo)</code>. No <code>Chamado</code>, acrescente o parâmetro <code>equipamento=None</code> no fim do <code>__init__</code>: nem todo problema tem equipamento.</li>
+<li><code>Comentario(autor, texto)</code>. O chamado nasce com <code>self.comentarios = []</code> e ganha o método <code>comentar(autor, texto)</code>, que <strong>cria</strong> o comentário e põe na lista. Faça o <code>reabrir</code> guardar o motivo assim, com o nome do solicitante.</li>
+<li><code>HelpDesk</code>, com <code>abrir(solicitante, sala, descricao, prioridade, agora, equipamento=None)</code> e <code>atrasados(agora)</code>. O <code>abrir</code> cumpre a RN07: se o equipamento já tem chamado em aberto, a descrição vira comentário nele, e o método devolve o chamado que já existia. Senão, cria um novo, com a descrição como primeiro comentário.</li>
+</ol>
+<p>Rode <code>python -m pytest test_helpdesk.py</code>, agora sem o <code>-k</code>: <strong>16 passed</strong>.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">nome é documentação</span></div>
+<p>Classe é substantivo no singular, com inicial maiúscula: <code>Chamado</code>, e não <code>chamados</code> nem <code>GerenciarChamado</code>. Método é verbo ou pergunta: <code>assumir</code>, <code>atrasado</code>. Quem lê <code>if chamado.atrasado(agora)</code> entende sem comentário. Nomes no código vão sem acento, por isso <code>Tecnico</code>.</p>
+</div>
+<h3 class="passo" id="passo-8"><span class="num">8</span> O código desenha a si mesmo</h3><p> Desenho e código se separam rápido: alguém cria um método e esquece o diagrama. O <code>mostrar_classes.py</code> lê o seu <code>helpdesk.py</code> e escreve o diagrama em Mermaid, aquele texto que o GitHub transforma em desenho.</p>
+<p>As caixas ele tira do código. As ligações, com os números, são <strong>decisão sua</strong> e ficam no <code>ligacoes.txt</code>, uma por linha. A primeira já está lá:</p>
+<div class="code plain"><pre tabindex="0">Solicitante "1" -- "0..*" Chamado : abre
+</pre></div>
+<p>Escreva as outras quatro. Para a composição, use <code>*--</code>, com o asterisco do lado do todo. Rode:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>mostrar_classes.py
+</pre></div>
+<p>O programa conta atributos e métodos de cada classe e grava o <code>classes.md</code>. Faça commit e push, e abra o arquivo no GitHub. Compare com o desenho que você fez no Passo 7. O que apareceu a mais no código? O que você desenhou e não escreveu? Corrija o que estiver errado, no desenho ou no código, e anote uma diferença no <code>lista.md</code>.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">diagrama serve para conversar</span></div>
+<p>Ninguém precisa de um desenho com os 22 itens da classe <code>Chamado</code>. Para discutir as ligações, mostre só os nomes. Para discutir uma regra, mostre uma classe com os métodos. O diagrama completo é para consulta, e o programa gera de novo quando você quiser.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TypeError: Chamado.vencimento() takes 0 positional arguments but 1 was given</code></td>
+<td>Faltou o <code>self</code> na definição</td>
+<td><code>def vencimento(self):</code></td>
+</tr>
+<tr>
+<td><code>NameError: name 'prioridade' is not defined</code> dentro de um método</td>
+<td>O dado é do objeto</td>
+<td><code>self.prioridade</code></td>
+</tr>
+<tr>
+<td><code>AttributeError: property 'situacao' of 'Chamado' object has no setter</code></td>
+<td>Alguém tentou mudar a situação por fora</td>
+<td>É a proteção funcionando: chame o método certo</td>
+</tr>
+<tr>
+<td><code>AttributeError: 'Chamado' object has no attribute '_fechado_em'</code></td>
+<td>O atributo não nasceu no <code>__init__</code></td>
+<td>Crie com <code>None</code> no construtor</td>
+</tr>
+<tr>
+<td>Dois chamados com os mesmos comentários</td>
+<td>A lista foi criada fora do <code>__init__</code> e é da classe inteira</td>
+<td><code>self.comentarios = []</code> no construtor</td>
+</tr>
+<tr>
+<td>Atributo <code>id_solicitante</code> na classe</td>
+<td>Chave estrangeira copiada do banco</td>
+<td>Guarde o objeto: <code>self.solicitante</code></td>
+</tr>
+<tr>
+<td>Classe <code>Relatorio</code> ou <code>Botao</code> no diagrama</td>
+<td>Tela confundida com o assunto do sistema</td>
+<td>Fique com o que a escola conhece; a tela vem no <a href="md6.html">MD6</a></td>
+</tr>
+<tr>
+<td>Losango do lado da parte</td>
+<td>Ponta trocada</td>
+<td>O losango fica no <strong>todo</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Cole a sua tabela <code>chamado</code> numa IA e peça “crie a classe em Python”. Quase sempre vem uma cópia da tabela: <code>id_usuario</code>, <code>id_categoria</code>, todos os atributos públicos e nenhum método, ou um <code>set_status(novo)</code> que aceita qualquer texto. Funciona, e deixa passar os mesmos erros do dicionário do Passo 1.</p>
+<p>Passe na resposta as perguntas do capítulo: as chaves viraram objetos? As regras RN03 e RN04 estão em algum método? Dá para pôr “resolvidoo”? Depois rode os seus 16 testes no código dela. Teste que veio do critério de aceite não se impressiona com código bonito.</p>
+<h2 id="no-celular">No celular</h2>
+<p>O GitHub mostra o Mermaid no navegador do celular: abra o <code>classes.md</code> e aproxime. No Pydroid 3, dá para escrever classes pequenas e rodar os exercícios 5 e 6 da Lista. Copie só o <code>lista_classes.py</code> e teste chamando os métodos com <code>print</code>.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classe, objeto</td>
+<td>Class, object</td>
+</tr>
+<tr>
+<td>Atributo</td>
+<td>Attribute</td>
+</tr>
+<tr>
+<td>Método</td>
+<td>Method</td>
+</tr>
+<tr>
+<td>Construtor</td>
+<td>Constructor</td>
+</tr>
+<tr>
+<td>Encapsulamento</td>
+<td>Encapsulation</td>
+</tr>
+<tr>
+<td>Público, privado</td>
+<td>Public, private</td>
+</tr>
+<tr>
+<td>Associação</td>
+<td>Association</td>
+</tr>
+<tr>
+<td>Multiplicidade</td>
+<td>Multiplicity</td>
+</tr>
+<tr>
+<td>Composição</td>
+<td>Composition</td>
+</tr>
+<tr>
+<td>Diagrama de classes</td>
+<td>Class diagram</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A RN05 ainda não está em lugar nenhum: “se o chamado completa a metade do prazo sem técnico, a coordenação recebe um aviso”. Escreva no <code>Chamado</code> o método <code>precisa_alertar(agora)</code>, que devolve <code>True</code> ou <code>False</code>, e no <code>HelpDesk</code> o método <code>alertas(agora)</code>, que devolve os chamados nessa situação. <em>Confira</em> com testes escritos por você: um chamado médio aberto às 8h não alerta depois de 11 horas, alerta depois de 12 e <strong>para</strong> de alertar quando alguém assume. Depois pense: se o <code>alertas</code> rodar a cada minuto, a coordenação recebe quantos avisos? O que falta guardar para ela receber só um?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Classe, objeto, atributo ou método?</strong> (a) <code>Impressora</code>; (b) <code>trocar_toner()</code>; (c) a impressora da secretaria; (d) <code>nivel_do_toner</code>; (e) <code>Tecnico</code>; (f) <code>matricula</code>; (g) a técnica Carla; (h) <code>assumir()</code>. <em>Confira:</em> são dois de cada.</li>
+<li><strong>Leia as pontas.</strong> Pela <a href="md4.html#figura-md4-2">Figura MD4.2</a>: (a) Um leitor pode não ter nenhum empréstimo? (b) Pode existir livro sem exemplar? (c) Um empréstimo pode levar dois exemplares? (d) Se o livro sair do acervo, o que acontece com os exemplares? <em>Confira:</em> duas respostas são “não”.</li>
+<li><strong>Ponha os números.</strong> Escreva a multiplicidade nas duas pontas: (a) Turma e Aluno, sabendo que o aluno está em uma turma só e a turma pode estar vazia; (b) Pedido e Item, sabendo que não existe pedido sem item; (c) Armário e Aluno, sabendo que cada armário tem no máximo um aluno e vice-versa. <em>Confira:</em> aparecem <code>1</code>, <code>0..1</code>, <code>0..*</code> e <code>1..*</code>.</li>
+<li><strong>Composição ou associação?</strong> (a) Pedido e Item do pedido; (b) Professor e Turma; (c) Prova e Questão escrita só para ela; (d) Computador e Sala; (e) Conversa e Mensagem. <em>Confira:</em> são três composições. Para cada uma, diga o que acontece com a parte quando o todo é apagado.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O toner.</strong> No <code>lista_classes.py</code>, escreva a classe <code>Toner(local, nivel)</code>: <code>nivel</code> pode ser lido e não pode ser mudado por fora; <code>imprimir(gasto)</code> desconta e dá <code>ValueError</code> se faltar; <code>trocar()</code> volta a 100; <code>acabando()</code> devolve <code>True</code> com 15 ou menos. <em>Confira:</em> <code>python -m pytest test_lista.py -k ex05</code> passa nos 4 casos.</li>
+<li><strong>O kit e os itens.</strong> Escreva <code>Item(nome, quantidade)</code> e <code>Kit(nome)</code>, com a lista <code>itens</code>, o método <code>guardar(nome, quantidade)</code>, que cria o item, e <code>total()</code>, que soma as quantidades. <em>Confira:</em> <code>python -m pytest test_lista.py</code> passa nos 6 casos. Desenhe a ligação entre as duas classes.</li>
+<li><strong>Da tabela à classe.</strong> A tabela é <code>emprestimo(numero PK, matricula_aluno FK, patrimonio_notebook FK, retirado_em, devolvido_em)</code>. Desenhe a classe <code>Emprestimo</code>: atributos, dois métodos que façam sentido e as ligações. <em>Confira:</em> nenhum atributo começa com <code>matricula</code> ou <code>patrimonio</code>.</li>
+<li><strong>Ache o defeito.</strong> Um colega escreveu <code>itens = []</code> logo abaixo de <code>class Kit:</code>, fora do <code>__init__</code>. Faça isso numa cópia, crie dois kits e guarde um LED no primeiro. <em>Confira:</em> que teste do exercício 6 falha? Explique em duas linhas o que o segundo kit mostrou.</li>
+<li><strong>O erro certo.</strong> Escreva no <code>test_helpdesk.py</code> dois testes novos: confirmar um chamado que ainda não foi resolvido dá <code>ValueError</code>; e um chamado resolvido <strong>não</strong> conta como atrasado, mesmo depois do prazo. <em>Confira:</em> agora são 18 testes passando.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>A regra mudou de novo.</strong> A coordenação testa um prazo de 4 horas para a prioridade alta. Mude o código. <em>Confira:</em> você mexeu em <strong>um</strong> número. Quantos testes falharam, e quais? Eles falharam porque o código está errado ou porque o requisito mudou? Depois volte para 2.</li>
+<li><strong>O banco vai reclamar.</strong> O <code>CHECK</code> da tabela <code>chamado</code> do 2º ano aceita só <code>aberto</code>, <code>em atendimento</code> e <code>fechado</code>. Compare com as situações da sua classe. <em>Confira:</em> falta uma. Escreva o que precisa mudar no banco antes do PA7 e qual documento do <a href="md3.html">MD3</a> você abre para mostrar que a mudança foi combinada.</li>
+<li><strong>Uma pessoa, dois papéis.</strong> Carla é técnica e abriu um chamado do próprio computador. Do jeito que está, como você representa isso com as suas classes? Escreva o código de 4 linhas e diga um incômodo dessa solução. <em>Confira:</em> o seu <code>chamado.resolver</code> ainda aceita a Carla. Guarde a resposta: o PA4 traz a ferramenta para isso.</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>De quem é a regra?</strong> Diga a classe e o método que devem guardar cada regra: (a) “O cartão de ônibus não passa sem saldo para a tarifa.” (b) “A sessão de cinema não vende mais do que 80 lugares.” (c) “A encomenda sabe dizer se está atrasada.” (d) “A nota final é a média das três provas da turma.” <em>Confira:</em> cada método está na classe que guarda os dados da conta, e nenhuma classe se chama <code>Sistema</code>, <code>Tela</code> ou <code>Gerenciador</code>.</li>
+<li><strong>Dois nomes, um objeto.</strong> Faça o teste de mesa no papel e só depois rode. A classe <code>Placar</code> recebe o time, começa com <code>gols = 0</code> e tem o método <code>marcar()</code>, que soma 1. O programa faz <code>a = Placar("Azul")</code>, <code>b = Placar("Verde")</code> e <code>c = a</code>; depois chama <code>a.marcar()</code>, <code>c.marcar()</code> e <code>b.marcar()</code>. Quanto valem <code>a.gols</code>, <code>b.gols</code> e <code>c.gols</code>? <em>Confira:</em> são três nomes e <strong>dois</strong> objetos. O que isso explica sobre dois chamados com o mesmo <code>solicitante</code>?</li>
+<li><strong>O diagrama com defeitos.</strong> Uma locadora de carros entregou: (1) <code>Locacao</code> com o atributo <code>id_cliente</code>; (2) a classe <code>TelaDeLocacao</code>; (3) o losango cheio do lado de <code>Foto</code>, na ligação entre <code>Carro</code> e <code>Foto</code>; (4) a ligação entre <code>Cliente</code> e <code>Locacao</code> sem números; (5) a classe <code>Carros</code>, com o método <code>placa</code>. Conserte tudo. <em>Confira:</em> são cinco itens, e o último tem dois defeitos. Redesenhe com quatro classes.</li>
+<li><strong>O cartão de ônibus.</strong> Crie o <code>classes_treino.py</code> com a classe <code>Cartao(saldo)</code> e a tarifa de 5 reais numa constante. O <code>saldo</code> pode ser lido e não pode ser mudado por fora; <code>passar()</code> desconta a tarifa e dá <code>ValueError</code> se faltar; <code>recarregar(valor)</code> recusa zero e negativo; <code>viagens()</code> diz quantas ainda cabem no saldo. <em>Confira:</em> <code>python -m pytest test_treino.py -k ex16</code> passa nos 4 casos.</li>
+<li><strong>A fila do posto.</strong> No mesmo arquivo, escreva <code>Senha(numero, nome, preferencial)</code> e <code>Fila()</code>. O método <code>chegar(nome, preferencial=False)</code> cria a senha com o próximo número e a devolve; <code>chamar()</code> tira da fila e devolve a próxima, com as preferenciais primeiro e a ordem de chegada dentro de cada grupo; <code>esperando()</code> diz quantas faltam. Chamar com a fila vazia dá <code>ValueError</code>. <em>Confira:</em> <code>python -m pytest test_treino.py</code> passa nos 8 casos. Desenhe a ligação entre as duas classes.</li>
+<li><strong>Objetos vivos (em trio, 20 minutos).</strong> Cada pessoa é um objeto da cantina, com os atributos num papel que só ela pode ler e mudar: <code>Cliente</code>, <code>Pedido</code> e <code>Estoque</code>, que começa com 3 sucos. Para saber ou mudar algo do outro, é preciso <strong>pedir em voz alta</strong>, como numa chamada de método. Façam três cenas, trocando de papel em cada uma e continuando do estoque que ficou: o cliente pede 2 sucos; o cliente pede mais 2; o cliente cancela o primeiro pedido. <em>Confira:</em> o estoque termina cada cena com 1, 1 e 3. Alguém escreveu no papel do outro? Em que linha do código isso seria um erro?</li>
+<li><strong>As classes de uma tela (no celular).</strong> Abra uma tela de um aplicativo que você usa, como a de um pedido ou a de uma conversa. No papel, desenhe três classes que existem por trás dela, com dois atributos, um método e as ligações com números. <em>Confira:</em> toque numa ação da tela e diga qual método ela chama, em qual objeto. Se uma classe tem nome de botão ou de menu, troque.</li>
+<li><strong>O teste antes da classe (no papel).</strong> Um <code>Cupom</code> vale até uma data, inclusive ela, e pode ser usado no máximo 3 vezes. Antes de escrever a classe, faça uma tabela com <strong>cinco</strong> casos: data, quantas vezes já foi usado e se deve aceitar ou recusar. <em>Confira:</em> há um caso de cada lado do limite da data, um de cada lado do limite de usos e um em que as duas regras recusam. Só então escreva os nomes dos métodos.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>O campeonato de futsal.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Copie a pasta <code>oficina</code> para dentro da <code>md4</code>.</p>
+<p>O grêmio organiza um campeonato e anota tudo num quadro. No último, alguém marcou gol num jogo que já tinha acabado. Estas são as regras:</p>
+<ul>
+<li><strong>RN01.</strong> Um time inscreve até 12 jogadores, e o número da camisa não se repete dentro do time.</li>
+<li><strong>RN02.</strong> Uma partida é entre dois times diferentes. Ela está <code>marcada</code>, depois <code>em andamento</code> e depois <code>encerrada</code>, sempre nessa ordem.</li>
+<li><strong>RN03.</strong> Só se marca gol com a partida em andamento, e só jogador de um dos dois times marca.</li>
+<li><strong>RN04.</strong> Vitória vale 3 pontos, empate vale 1 e derrota não vale nada. Só partida encerrada conta.</li>
+</ul>
+<p>E estas são as classes e os métodos que os testes esperam:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Classe</th>
+<th scope="col">Como se cria</th>
+<th scope="col">O que sabe fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Jogador</code></td>
+<td><code>Jogador(nome, camisa)</code></td>
+<td>Só guarda os dados</td>
+</tr>
+<tr>
+<td><code>Time</code></td>
+<td><code>Time(nome)</code></td>
+<td><code>inscrever(nome, camisa)</code> cria o jogador, guarda em <code>jogadores</code> e devolve</td>
+</tr>
+<tr>
+<td><code>Gol</code></td>
+<td><code>Gol(jogador, minuto)</code></td>
+<td>Só guarda os dados</td>
+</tr>
+<tr>
+<td><code>Partida</code></td>
+<td><code>Partida(casa, visitante)</code></td>
+<td><code>situacao</code> só para leitura, <code>comecar()</code>, <code>marcar_gol(jogador, minuto)</code>, <code>encerrar()</code>, <code>gols_de(time)</code> e <code>vencedor()</code>, que devolve o time ou <code>None</code> no empate</td>
+</tr>
+<tr>
+<td><code>Campeonato</code></td>
+<td><code>Campeonato()</code></td>
+<td><code>marcar(casa, visitante)</code> cria a partida, guarda em <code>partidas</code> e devolve; <code>pontos(time)</code> soma os pontos</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tudo o que quebra uma regra dá <code>ValueError</code>, com uma mensagem que explica o motivo. Pedir o vencedor antes do fim também.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Desenhar (15 min)</td>
+<td>As cinco classes, com atributos, métodos e ligações</td>
+<td>Cada regra tem uma classe dona. Entre <code>Time</code> e <code>Partida</code> há <strong>duas</strong> linhas: casa e visitante</td>
+</tr>
+<tr>
+<td>2. Time (20 min)</td>
+<td><code>Jogador</code> e <code>Time</code>, em <code>oficina/campeonato.py</code></td>
+<td><code>-k etapa2</code> passa em 4 testes</td>
+</tr>
+<tr>
+<td>3. Partida (25 min)</td>
+<td><code>Gol</code> e <code>Partida</code>, até o <code>gols_de</code></td>
+<td><code>-k etapa3</code> passa em 6 testes</td>
+</tr>
+<tr>
+<td>4. Pontos (15 min)</td>
+<td><code>vencedor</code> e <code>Campeonato</code></td>
+<td><code>-k etapa4</code> passa em 4 testes, e o arquivo todo, em 14</td>
+</tr>
+<tr>
+<td>5. Diagrama (10 min)</td>
+<td>O <code>ligacoes.txt</code> e o desenho feito pelo programa</td>
+<td>A última linha diz <code>5 classes, 6 ligações</code></td>
+</tr>
+<tr>
+<td>6. A regra mudou (15 min)</td>
+<td>Agora existe <strong>gol contra</strong>, que vale para o outro time. Mude o que for preciso e escreva dois testes seus</td>
+<td>Os 14 testes antigos continuam passando sem você mexer neles</td>
+</tr>
+<tr>
+<td>7. Trocar (10 min)</td>
+<td>Seu colega tem cinco minutos para deixar o seu campeonato com um placar errado, só chamando métodos</td>
+<td>Cada brecha que ele achou virou um teste seu</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para rodar os testes, dentro da <code>md4</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>oficina<span class="w"> </span>-k<span class="w"> </span>etapa2
+</pre></div>
+<p>Para gerar o diagrama, entre na pasta:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>oficina
+python<span class="w"> </span>../mostrar_classes.py<span class="w"> </span>campeonato.py<span class="w"> </span>ligacoes.txt
+</pre></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Menos digitação.</strong> Leia sobre <code>dataclass</code> em <a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/library/dataclasses.html e reescreva <code>Solicitante</code>, <code>Tecnico</code> e <code>Equipamento</code> com ela. O que você ganhou? O <code>mostrar_classes.py</code> ainda enxerga os atributos? Por quê?</li>
+<li><strong>O objeto se apresenta.</strong> <code>print(chamado)</code> mostra algo como <code>&lt;helpdesk.Chamado object at 0x…&gt;</code>. Escreva o método <code>__str__</code> para mostrar <code>Chamado 1 (Lab 2): aberto</code>. Onde isso ajuda?</li>
+<li><strong>Que horas são?</strong> Descubra o que <code>datetime.now()</code> devolve no seu computador. Por que passar a hora como parâmetro deixou os testes mais fáceis? E se a escola tivesse uma unidade em outro fuso?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li><code>python -m pytest test_helpdesk.py</code> passa em todos os testes</li>
+<li>Nenhuma classe guarda código de outra: ela guarda o objeto</li>
+<li>A situação só muda pelos métodos, e cada recusa tem uma mensagem que explica o motivo</li>
+<li>Os números 2, 24, 120 e 72 aparecem uma vez só, nas constantes do começo do arquivo</li>
+<li>O diagrama tem seis classes e cinco ligações, com multiplicidade nas duas pontas e um losango no lado certo</li>
+<li>O <code>classes.md</code> aparece desenhado no GitHub</li>
+<li>Você sabe dizer de que requisito saiu cada método da <code>Chamado</code></li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre classe e objeto? Dê um exemplo fora da informática.</li>
+<li>Para que serve o <code>self</code>? E o <code>__init__</code>?</li>
+<li>O que a classe <code>Chamado</code> tem que a tabela <code>chamado</code> não tinha?</li>
+<li>Leia nos dois sentidos: <code>Tecnico "0..1" -- "0..*" Chamado</code>.</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Por que a classe guarda <code>solicitante</code>, e não <code>id_solicitante</code>? O que fica mais curto de escrever?</li>
+<li><code>Comentario</code> é composição e <code>Tecnico</code> é associação. Explique com o que acontece quando um chamado é apagado.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Um colega fez tudo público e disse: “na minha equipe todo mundo sabe que não pode mexer na situação”. O que você responde? Use um exemplo de erro.</li>
+<li>As regras poderiam ficar todas no banco, com <code>CHECK</code> e gatilhos, em vez de nas classes. Dê uma vantagem de cada lugar.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Achados e perdidos vira código (no computador ou no Pydroid 3).</strong> Escreva no <code>achados.py</code> a classe <code>Objeto</code>, com <code>descricao</code>, <code>local</code>, <code>achado_em</code> e a situação <code>guardado</code>. Ela tem dois métodos: <code>devolver(nome, agora)</code>, que só funciona se o objeto estiver guardado e anota para quem foi; e <code>vai_para_doacao(agora)</code>, que devolve <code>True</code> se o objeto ainda está guardado e já passaram <strong>mais de 30 dias</strong>. Escreva <strong>quatro</strong> testes no <code>test_achados.py</code>: dois para os 30 e 31 dias, um para devolver duas vezes e um à sua escolha. Quem não tiver computador escreve a classe no papel e faz uma tabela com os quatro casos e o resultado esperado de cada um.</p>
+<p><strong>Tarefa 2 — As classes do seu projeto (no papel ou no <a href="https://draw.io" rel="noopener">draw.io</a>).</strong> Com a página do projeto do <a href="md3.html">MD3</a>, desenhe de <strong>três a cinco</strong> classes do problema do grupo: atributos, pelo menos <strong>um método em duas delas</strong> e as ligações com multiplicidade. Embaixo, escreva uma regra do problema e diga em qual método ela fica. Se todas as classes ficaram sem métodos, talvez o problema seja só guardar dados, e uma planilha resolva. Diga isso ao grupo, porque também é uma descoberta.</p>
+<p><strong>Na correção, esteja pronto para:</strong> dizer o que acontece, linha por linha, quando alguém devolve o mesmo objeto pela segunda vez.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classe</td>
+<td>Os atributos nascem no <code>__init__</code>, e a situação só muda pelo método</td>
+</tr>
+<tr>
+<td>Regras</td>
+<td>Devolver duas vezes é recusado, e a doação respeita 30 e 31 dias</td>
+</tr>
+<tr>
+<td>Testes</td>
+<td>Os quatro existem, e você sabe o que cada um protege</td>
+</tr>
+<tr>
+<td>Classes do projeto</td>
+<td>De três a cinco, com métodos que fazem sentido, multiplicidade nas duas pontas e uma regra no lugar certo</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-md4-1"><strong>Questão SAEP MD4.1 — Média.</strong> No diagrama de classes de uma clínica, há uma linha entre <code>Medico</code> e <code>Consulta</code>, com <code>1</code> ao lado de <code>Medico</code> e <code>0..*</code> ao lado de <code>Consulta</code>. O que isso significa?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Cada consulta pode ter vários médicos, e cada médico tem uma consulta.</li>
+<li><strong>B)</strong> Cada consulta tem exatamente um médico, e um médico pode ter nenhuma ou várias consultas.</li>
+<li><strong>C)</strong> Cada médico precisa ter pelo menos uma consulta para existir no sistema.</li>
+<li><strong>D)</strong> As consultas são apagadas quando o médico sai da clínica.</li>
+</ul>
+<p class="questao" id="questao-saep-md4-2"><strong>Questão SAEP MD4.2 — Difícil.</strong> Uma loja tem a regra “um pedido enviado não pode ser cancelado”. Hoje, a tela verifica a situação antes de chamar o cancelamento, e um pedido enviado foi cancelado pelo aplicativo novo, que não fazia essa verificação. Qual mudança evita que isso se repita em qualquer tela?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Copiar a verificação para o aplicativo novo e avisar a equipe para lembrar dela.</li>
+<li><strong>B)</strong> Tornar público o atributo da situação, para que toda tela possa consultá-lo.</li>
+<li><strong>C)</strong> Criar uma classe <code>TelaDeCancelamento</code> e usá-la no aplicativo novo.</li>
+<li><strong>D)</strong> Fazer o método <code>cancelar</code> da classe <code>Pedido</code> verificar a situação e recusar.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Documentação do Python</strong>, <a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br/3/tutorial/classes.html: o capítulo 9 do tutorial oficial, em português.</li>
+<li><strong><a href="https://uml-diagrams.org" rel="noopener">uml-diagrams.org</a></strong>, <em>Class Diagrams Reference</em>, em <a href="https://uml-diagrams.org/class-reference.html" rel="noopener">uml-diagrams.org/class-reference.html</a> (em inglês): cada símbolo do diagrama.</li>
+<li><strong>Mermaid</strong>, <a href="https://mermaid.js.org/syntax/classDiagram.html" rel="noopener">mermaid.js.org/syntax/classDiagram.html</a> (em inglês): como escrever classes e ligações em texto.</li>
+<li><strong>LIMA, A. D. S.</strong> <em>UML 2.5: do requisito à solução</em>. São Paulo: Érica, 2014: livro da bibliografia do curso.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> O diagrama de classes é uma foto: mostra o que existe, e não o que acontece. A sua <code>Chamado</code> tem quatro situações, e só alguns caminhos entre elas são permitidos. Quais? No capítulo <a href="md5.html">MD5</a>, você desenha a vida inteira de um chamado em <strong>movimento</strong>, com três diagramas, e o último deles vira teste. Leve anotado: de “aberto”, para quais situações um chamado pode ir direto?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Leia a outra ponta</span></div>
+<p>Para saber quantos objetos de B um objeto de A tem, olhe o número <strong>ao lado de B</strong>. Depois leia ao contrário. E quando a questão perguntar onde colocar uma regra, prefira a classe dona do dado: ela protege todas as telas de uma vez.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="md3.html"><span>Anterior</span><b>MD3</b> Casos de uso e documento de requisitos</a><a class="prox" href="md5.html"><span>Próximo</span><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O que o dicionário não segura</a></li><li class="n3"><a href="#passo-2">2. A primeira classe</a></li><li class="n3"><a href="#passo-3">3. O objeto responde</a></li><li class="n3"><a href="#passo-4">4. A porta com fechadura</a></li><li class="n3"><a href="#passo-5">5. O critério vira método</a></li><li class="n3"><a href="#passo-6">6. Do banco ao programa</a></li><li class="n3"><a href="#passo-7">7. Desenhe, depois escreva</a></li><li class="n3"><a href="#passo-8">8. O código desenha a si mesmo</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html" aria-current="page"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

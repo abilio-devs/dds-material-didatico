@@ -2,7 +2,7 @@
 
 - [Introdutório](introdutorio/) (versão 0.19): Lógica de Programação, Eletroeletrônica e Banco de Dados
 - [Específico I](especifico1/) (versão 0.9): Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas
-- [Inovação e TCC](inovacao/) (versão 0.1): Guia para fazer o projeto, do problema à entrega
+- [Inovação e TCC](inovacao/) (versão 0.2): Guia para fazer o projeto, do problema à entrega
 
 Cada livro tem uma pasta, com uma página por capítulo, os arquivos de apoio em `codigo/` e, quando o livro fecha, o PDF em `pdf/`.
 

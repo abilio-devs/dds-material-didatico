@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PA3 Classes e objetos: dados trancados e regras no lugar certo | Específico I</title>
+<meta name="description" content="PA3, Classes e objetos: dados trancados e regras no lugar certo. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">PA3</p>
+<h1>Classes e objetos: dados trancados e regras no lugar certo</h1>
+<dl><div><dt>Tempo</dt><dd>12 aulas</dd></div><div><dt>Habilidades</dt><dd>H99, H101, H106</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Um tipo que você inventou</a></li><li class="n3"><a href="#passo-2">2. Nascer certo e ficar trancado</a></li><li class="n3"><a href="#passo-3">3. O objeto responde por si</a></li><li class="n3"><a href="#passo-4">4. As outras peças</a></li><li class="n3"><a href="#passo-5">5. A vida do chamado</a></li><li class="n3"><a href="#passo-6">6. Quem guarda os chamados</a></li><li class="n3"><a href="#passo-7">7. O menu usa as classes</a></li><li class="n3"><a href="#passo-8">8. Em equipe</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capPA03">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>As classes <code>Chamado</code>, <code>Tecnico</code> e <code>Equipamento</code> <strong>em uso</strong> no Help Desk da equipe. As quatro listas do <a href="pa2.html">PA2</a> viram uma só, de chamados. Cada chamado tem o próprio número, conhece as próprias regras e recusa o que não pode acontecer. O menu ganha duas opções novas, e as antigas continuam respondendo igual ao programa em Python.</p></div><div class="arquivos"><p><a class="botao" href="codigo/pa3.zip" download>Baixar os arquivos do PA3</a></p><details><summary>Ver a lista (19 arquivos)</summary><ul><li><a href="codigo/pa3/classes/.gitattributes">classes/.gitattributes</a></li><li><a href="codigo/pa3/classes/.gitignore">classes/.gitignore</a></li><li><a href="codigo/pa3/classes/confere/ConfereAbertura.java">classes/confere/ConfereAbertura.java</a></li><li><a href="codigo/pa3/classes/confere/ConfereHelpDesk.java">classes/confere/ConfereHelpDesk.java</a></li><li><a href="codigo/pa3/classes/confere/ConferePecas.java">classes/confere/ConferePecas.java</a></li><li><a href="codigo/pa3/classes/confere/ConfereVida.java">classes/confere/ConfereVida.java</a></li><li><a href="codigo/pa3/classes/entrada.txt">classes/entrada.txt</a></li><li><a href="codigo/pa3/classes/rodar.sh">classes/rodar.sh</a></li><li><a href="codigo/pa3/classes/src/.gitkeep">classes/src/.gitkeep</a></li><li><a href="codigo/pa3/classes/triagem.py">classes/triagem.py</a></li><li><a href="codigo/pa3/lista/ConfereAquario.java">lista/ConfereAquario.java</a></li><li><a href="codigo/pa3/lista/ConfereCartaoCafe.java">lista/ConfereCartaoCafe.java</a></li><li><a href="codigo/pa3/lista/ConfereDrone.java">lista/ConfereDrone.java</a></li><li><a href="codigo/pa3/lista/ConfereRifa.java">lista/ConfereRifa.java</a></li><li><a href="codigo/pa3/oficina/.gitattributes">oficina/.gitattributes</a></li><li><a href="codigo/pa3/oficina/.gitignore">oficina/.gitignore</a></li><li><a href="codigo/pa3/oficina/confere/ConferePatinete.java">oficina/confere/ConferePatinete.java</a></li><li><a href="codigo/pa3/oficina/rodar.sh">oficina/rodar.sh</a></li><li><a href="codigo/pa3/treino/Solto.java">treino/Solto.java</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>O <a href="pa2.html">PA2</a> terminou com uma pergunta: quantos lugares do seu programa podem mudar a prioridade de um chamado? A resposta honesta é <strong>qualquer linha que enxergue a lista</strong>. Um <code>prioridades.set(0, "urgentíssima")</code> passa sem nenhum aviso.</p>
+<p>Abra também a resposta do exercício 12 da lista do <a href="pa2.html">PA2</a>: para guardar quem abriu o chamado, você teria de mexer em cinco lugares ou mais, e esquecer um só apareceria depois. Os dois problemas têm a mesma causa: os dados de um chamado estão espalhados, e as regras que cuidam deles estão longe. No <a href="md4.html">MD4</a> você já desenhou a saída.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Crie a pasta <code>pa3</code> no <code>helpdesk-modelagem</code> e copie os arquivos do capítulo. O trabalho principal é na pasta <code>classes</code>. Copie para a <code>classes/src</code> cinco classes do <a href="pa2.html">PA2</a>: <code>Regras</code>, <code>Leitura</code>, <code>Cabecalho</code>, <code>Cartao</code> e <code>Resumo</code>. A <code>Fila</code> e o <code>Principal</code> ficam para trás, porque você vai escrever outros.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Um tipo que você inventou</h3><p> <code>String</code> e <code>int</code> vieram com o Java. Uma <strong>classe</strong> cria um tipo novo, com o nome e as partes que você escolher. Leia o <code>Solto.java</code>, da pasta <code>treino</code>, e escreva o que ele vai mostrar <strong>antes</strong> de rodar:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">Solto</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Solto</span><span class="p">();</span>
+<span class="n">chamado</span><span class="p">.</span><span class="na">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">41</span><span class="p">;</span>
+<span class="n">chamado</span><span class="p">.</span><span class="na">sala</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Lab 2"</span><span class="p">;</span>
+<span class="n">chamado</span><span class="p">.</span><span class="na">prioridade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"urgentíssima"</span><span class="p">;</span>
+
+<span class="n">Solto</span><span class="w"> </span><span class="n">outro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chamado</span><span class="p">;</span>
+<span class="n">outro</span><span class="p">.</span><span class="na">sala</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Biblioteca"</span><span class="p">;</span>
+<span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">chamado</span><span class="p">.</span><span class="na">sala</span><span class="p">);</span>
+</pre></div>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">java<span class="w"> </span>treino/Solto.java
+</pre></div>
+<p>A última linha deste trecho mostra <code>Biblioteca</code>, embora ninguém tenha mexido em <code>chamado</code>. O <code>new</code> cria <strong>um</strong> objeto. A variável não guarda o objeto: guarda a <strong>referência</strong>, que diz onde ele está. <code>outro = chamado</code> copia a referência, e as duas variáveis passam a apontar para o mesmo lugar.</p>
+<figure id="figura-pa3-1"><a aria-label="Ampliar a figura PA3.1" class="ampliar" href="figuras/figPA31.webp"><img alt="À esquerda, três variáveis: chamado, outro e vazio. À direita, dois objetos da classe Solto. As setas de chamado e de outro chegam ao mesmo objeto, com número 41, sala Biblioteca e prioridade urgentíssima. A seta de vazio chega a outro objeto, com número 0, sala null e prioridade null.. Três variáveis e dois objetos. Quem conta os objetos conta os new, e não os nomes." height="560" loading="lazy" src="figuras/figPA31.webp" width="1600"/></a><figcaption><b>Figura PA3.1</b> Três variáveis e dois objetos. Quem conta os objetos conta os new, e não os nomes.</figcaption></figure>
+<p>O programa mostra ainda <code>0 null</code>. Um objeto recém-criado começa com zero nos números, <code>false</code> nos <code>boolean</code> e <strong><code>null</code></strong> no resto. O <code>null</code> é o <code>None</code> do Python: “não aponta para nada”.</p>
+<p>Repare no que <strong>não</strong> aconteceu: nenhum aviso para a prioridade “urgentíssima”. Os dados estão juntos, e ainda não estão protegidos.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">classe e objeto</span></div>
+<p>A <strong>classe</strong> é a definição: que dados existem e o que se pode fazer com eles. O <strong>objeto</strong> é um caso concreto, criado com <code>new</code>. Uma classe <code>Chamado</code>, trezentos chamados. Os dados de cada objeto são os <strong>atributos</strong>, e as ações são os <strong>métodos</strong>. No paradigma orientado a objetos, em vez de perguntar “que função eu chamo com estes dados?”, você pergunta “<strong>quem</strong> sabe fazer isto?”.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Num aplicativo de álbum de figurinhas, diga o que é classe, o que é objeto e o que é atributo: (a) Figurinha; (b) a figurinha 87 da Joana; (c) a raridade; (d) Álbum; (e) o número de páginas; (f) a segunda figurinha 87 da Joana, repetida. <em>Confira:</em> são duas classes, dois objetos e dois atributos. A (b) e a (f) são iguais. São o <strong>mesmo</strong> objeto?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Nascer certo e ficar trancado</h3><p> Crie o <code>Chamado.java</code> na <code>classes/src</code>:</p>
+<div class="code java"><div class="cbar"><span>Chamado.java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// Chamado.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.time.LocalDateTime</span><span class="p">;</span>
+
+<span class="cm">/** Um pedido de atendimento, com as regras que ele precisa cumprir. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Chamado</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">numero</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">sala</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">problema</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">prioridade</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">abertoEm</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">Chamado</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">sala</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">problema</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">abertoEm</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Regras</span><span class="p">.</span><span class="na">prazo</span><span class="p">(</span><span class="n">prioridade</span><span class="p">);</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">numero</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">sala</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sala</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">problema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">problema</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">prioridade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">prioridade</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">abertoEm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">abertoEm</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">getNumero</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">numero</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Você escreveu</th>
+<th scope="col">Quer dizer</th>
+<th scope="col">No Python do <a href="md4.html">MD4</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>private</code></td>
+<td>Só o código <strong>desta classe</strong> enxerga</td>
+<td>O <code>_</code> no começo do nome, que era só um pedido</td>
+</tr>
+<tr>
+<td><code>public</code></td>
+<td>Qualquer classe pode usar</td>
+<td>O normal</td>
+</tr>
+<tr>
+<td><code>final</code></td>
+<td>Recebe valor uma vez e não muda mais</td>
+<td>Não tem</td>
+</tr>
+<tr>
+<td><code>public Chamado(...)</code>, sem <code>void</code> nem tipo</td>
+<td>O <strong>construtor</strong>: roda no <code>new</code></td>
+<td><code>__init__</code></td>
+</tr>
+<tr>
+<td><code>this</code></td>
+<td>Este objeto</td>
+<td><code>self</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>O construtor exige tudo o que um chamado precisa ter. Não existe mais chamado sem sala, nem por um instante. A primeira linha dele, <code>Regras.prazo(prioridade)</code>, reaproveita a regra do <a href="pa2.html">PA2</a>: com uma prioridade desconhecida, ela interrompe com o <code>throw</code>, e o objeto <strong>nem nasce</strong>.</p>
+<p>O <code>this.numero = numero</code> diz “o atributo recebe o parâmetro”. Tire o <code>this.</code> de uma linha e compile, para ver a reclamação. Depois devolva.</p>
+<p>O <code>getNumero</code> é um <strong>getter</strong>: deixa ler sem deixar mudar. Escreva os getters de <code>sala</code>, <code>problema</code> e <code>prioridade</code>.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">encapsulamento</span></div>
+<p>Encapsular é guardar os dados junto com as regras que cuidam deles e deixar à vista só o necessário. A vantagem não é esconder: é ter <strong>um lugar só</strong> para olhar quando um dado estiver errado. Se a prioridade é <code>private final</code> e passa pelo construtor, a pergunta da Ponte muda de resposta: ninguém pode mudá-la.</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O objeto responde por si</h3><p> Com a data de abertura guardada, o chamado calcula o próprio prazo. Acrescente:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="cm">/** RN02: a data e a hora em que o prazo acaba. */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="nf">vencimento</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">abertoEm</span><span class="p">.</span><span class="na">plusHours</span><span class="p">(</span><span class="n">Regras</span><span class="p">.</span><span class="na">prazo</span><span class="p">(</span><span class="n">prioridade</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** True se o prazo passou. */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">atrasado</span><span class="p">(</span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">agora</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">agora</span><span class="p">.</span><span class="na">isAfter</span><span class="p">(</span><span class="n">vencimento</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>O <code>LocalDateTime</code> é o <code>datetime</code> do Java. <code>plusHours</code> devolve <strong>outra</strong> data, sem mexer na original, e <code>isAfter</code> pergunta “é depois de?”. O <code>atrasado</code> recebe a hora de fora, em vez de olhar o relógio, e assim você testa qualquer hora do dia. Confira:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>classes
+bash<span class="w"> </span>rodar.sh<span class="w"> </span>ConfereAbertura
+</pre></div>
+<p>São 8 casos. Agora tente arrombar. Crie um <code>Mexe.java</code> na <code>src</code>, só para isto:</p>
+<div class="code java"><div class="cbar"><span>Mexe.java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// Mexe.java</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Mexe</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">mexer</span><span class="p">(</span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">chamado</span><span class="p">.</span><span class="na">prioridade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"urgentíssima"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">src/Mexe.java:4: error: prioridade has private access in Chamado
+</pre></div>
+<p>Em Python, o <code>_</code> pedia educação. Aqui, o programa <strong>não compila</strong>. Apague o <code>Mexe.java</code> e siga.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">não crie set por costume</span></div>
+<p>Muitos tutoriais criam um <code>get</code> e um <code>set</code> para cada atributo. Com <code>setPrioridade</code> público, a tranca está lá e a chave ficou na porta. Só crie um método que muda algo quando alguém <strong>precisa</strong> mudar aquilo, e dê a ele o nome da ação: <code>assumir</code>, e não <code>setTecnico</code>.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> As outras peças</h3><p> Crie a classe <code>Tecnico</code>, com <code>matricula</code> e <code>nome</code>, e a classe <code>Equipamento</code>, com <code>patrimonio</code> e <code>tipo</code>. Todos os atributos são <code>private final</code> e têm getter. O construtor do técnico recusa matrícula ou nome em branco, e o do equipamento recusa patrimônio em branco. O modelo da recusa:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">patrimonio</span><span class="p">.</span><span class="na">isBlank</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IllegalArgumentException</span><span class="p">(</span><span class="s">"equipamento precisa de patrimônio"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+</pre></div>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">bash<span class="w"> </span>rodar.sh<span class="w"> </span>ConferePecas
+</pre></div>
+<p>São 7 casos. Um chamado <strong>pode</strong> ter um equipamento, e nem todo chamado tem. Por isso, ele não entra no construtor. No <code>Chamado</code>, acrescente o atributo, sem <code>final</code>, o método que o preenche e o getter:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Equipamento</span><span class="w"> </span><span class="n">equipamento</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/** Diz qual aparelho está com defeito. */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">informarEquipamento</span><span class="p">(</span><span class="n">Equipamento</span><span class="w"> </span><span class="n">equipamento</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">equipamento</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">equipamento</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Equipamento</span><span class="w"> </span><span class="nf">getEquipamento</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">equipamento</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>Enquanto ninguém informa, ele vale <code>null</code>, e <code>chamado.getEquipamento().getTipo()</code> interrompe o programa com <code>NullPointerException</code>: você pediu algo a ninguém. Quem usa um dado que pode faltar pergunta antes, com <code>if (chamado.getEquipamento() != null)</code>.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">static, enfim</span></div>
+<p>Desde o <a href="pa1.html">PA1</a> você escreve <code>static</code> sem explicação. Um método <strong>sem</strong> <code>static</code> pertence a um objeto e usa os dados dele: <code>chamado.vencimento()</code> precisa saber de <strong>qual</strong> chamado. Um método <strong>com</strong> <code>static</code> pertence à classe e trabalha só com o que recebe: <code>Regras.prazo("alta")</code> dá 2 para todo mundo. A pergunta que decide é: “preciso de um objeto para responder?”. O <code>main</code> é <code>static</code> porque, quando o programa começa, ainda não existe objeto nenhum.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Num jogo de bichinho virtual, cada bichinho tem nome e fome. Com ou sem <code>static</code>? (a) <code>alimentar()</code>; (b) <code>converterMinutosEmHoras(int minutos)</code>; (c) <code>estaComFome()</code>; (d) <code>nomeValido(String nome)</code>, usado <strong>antes</strong> de criar o bichinho. <em>Confira:</em> são dois de cada. O que aconteceria se a <code>fome</code> fosse <code>static</code>?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> A vida do chamado</h3><p> No <a href="md5.html">MD5</a> você desenhou os estados. Agora eles viram código. A situação é uma de quatro, e para uma lista fechada de valores o Java tem o <strong><code>enum</code></strong>:</p>
+<div class="code java"><div class="cbar"><span>Situacao.java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// Situacao.java</span>
+<span class="cm">/** As situações de um chamado. Não existe outra. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">enum</span><span class="w"> </span><span class="n">Situacao</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ABERTO</span><span class="p">,</span><span class="w"> </span><span class="n">EM_ATENDIMENTO</span><span class="p">,</span><span class="w"> </span><span class="n">RESOLVIDO</span><span class="p">,</span><span class="w"> </span><span class="n">FECHADO</span>
+<span class="p">}</span>
+</pre></div>
+<p>Com um <code>String</code>, “abreto” passaria. Com o <code>enum</code>, <code>Situacao.ABRETO</code> nem compila. Os valores de um <code>enum</code> podem ser comparados com <code>==</code>, porque só existe um de cada.</p>
+<figure id="figura-pa3-2"><a aria-label="Ampliar a figura PA3.2" class="ampliar" href="figuras/figPA32.webp"><img alt="Quatro estados em linha: ABERTO, EM_ATENDIMENTO, RESOLVIDO e FECHADO. Setas para a direita com os métodos: assumir, resolver e, entre RESOLVIDO e FECHADO, confirmar ou fecharSemResposta com 72 horas. Uma seta volta de RESOLVIDO para EM_ATENDIMENTO, com recusar. Outra volta de FECHADO para ABERTO, com reabrir, até 120 horas.. Cada seta é um método. O que não tem seta é recusado." height="540" loading="lazy" src="figuras/figPA32.webp" width="1600"/></a><figcaption><b>Figura PA3.2</b> Cada seta é um método. O que não tem seta é recusado.</figcaption></figure>
+<p>Acrescente ao <code>Chamado</code> os atributos que mudam ao longo da vida e os primeiros métodos. O histórico pede <code>import java.util.ArrayList;</code> e <code>import java.util.List;</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">historico</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Tecnico</span><span class="w"> </span><span class="n">tecnico</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Situacao</span><span class="w"> </span><span class="n">situacao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Situacao</span><span class="p">.</span><span class="na">ABERTO</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">resolvidoEm</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">fechadoEm</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/** Guarda um texto no histórico. */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">anotar</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">texto</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">historico</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">texto</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">getHistorico</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">copyOf</span><span class="p">(</span><span class="n">historico</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** RF03: um técnico fica responsável pelo chamado aberto. */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">assumir</span><span class="p">(</span><span class="n">Tecnico</span><span class="w"> </span><span class="n">tecnico</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">exigir</span><span class="p">(</span><span class="n">Situacao</span><span class="p">.</span><span class="na">ABERTO</span><span class="p">);</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">tecnico</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tecnico</span><span class="p">;</span>
+<span class="w">        </span><span class="n">situacao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Situacao</span><span class="p">.</span><span class="na">EM_ATENDIMENTO</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** RN03: não ficou bom, e volta para o mesmo técnico. */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">recusar</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">motivo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">exigir</span><span class="p">(</span><span class="n">Situacao</span><span class="p">.</span><span class="na">RESOLVIDO</span><span class="p">);</span>
+<span class="w">        </span><span class="n">anotar</span><span class="p">(</span><span class="n">motivo</span><span class="p">);</span>
+<span class="w">        </span><span class="n">situacao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Situacao</span><span class="p">.</span><span class="na">EM_ATENDIMENTO</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">exigir</span><span class="p">(</span><span class="n">Situacao</span><span class="w"> </span><span class="n">esperada</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">situacao</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">esperada</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IllegalStateException</span><span class="p">(</span><span class="s">"o chamado está "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">situacao</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">", e não "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">esperada</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>O <code>exigir</code> é <code>private</code> porque é um ajudante interno. O <code>getHistorico</code> devolve uma <strong>cópia</strong>: entregar a lista de verdade seria entregar a referência, e com ela qualquer um apagaria o histórico.</p>
+<p>Os outros métodos são seus. Escreva um de cada vez, com os getters de <code>situacao</code> e <code>tecnico</code>:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Método</th>
+<th scope="col">Exige</th>
+<th scope="col">O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>emAberto()</code></td>
+<td>nada</td>
+<td><code>true</code> em <code>ABERTO</code> ou <code>EM_ATENDIMENTO</code></td>
+</tr>
+<tr>
+<td><code>resolver(Tecnico quem, LocalDateTime agora)</code></td>
+<td><code>EM_ATENDIMENTO</code></td>
+<td>Guarda quem resolveu e quando</td>
+</tr>
+<tr>
+<td><code>confirmar(LocalDateTime agora)</code></td>
+<td><code>RESOLVIDO</code></td>
+<td>Fecha e guarda a hora</td>
+</tr>
+<tr>
+<td><code>fecharSemResposta(LocalDateTime agora)</code></td>
+<td>nada</td>
+<td>Se está resolvido há 72 horas ou mais, fecha e devolve <code>true</code>. Senão, devolve <code>false</code></td>
+</tr>
+<tr>
+<td><code>reabrir(String motivo, LocalDateTime agora)</code></td>
+<td><code>FECHADO</code></td>
+<td>Até 120 horas depois de fechar, volta para <code>ABERTO</code>, sem técnico, e anota o motivo. Depois disso, <code>IllegalStateException</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>E o <code>atrasado</code> precisa de um conserto: chamado resolvido não atrasa mais. <em>Dica:</em> <code>emAberto() &amp;&amp;</code> no começo.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">bash<span class="w"> </span>rodar.sh<span class="w"> </span>ConfereVida
+</pre></div>
+<p>São 14 casos, com 71, 72, 120 e 121 horas, os mesmos limites do <a href="md5.html">MD5</a>. A regra “só um técnico resolve” não aparece em nenhum <code>if</code>: quem garante é o <strong>tipo</strong> do parâmetro. <code>chamado.resolver("Denise", agora)</code> não compila.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Um ingresso de show pode estar <code>EMITIDO</code>, <code>USADO</code> ou <code>CANCELADO</code>. Desenhe os estados e diga o que cada chamada deve fazer: (a) <code>usar()</code> num ingresso emitido; (b) <code>usar()</code> de novo; (c) <code>cancelar()</code> num ingresso usado; (d) <code>usar()</code> num cancelado. <em>Confira:</em> só uma muda o estado. O que a portaria perde se o programa só ignorar as outras três, sem avisar?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Quem guarda os chamados</h3><p> Falta quem dê os números e responda pela fila inteira. Crie a classe <code>HelpDesk</code>:</p>
+<div class="code java"><div class="cbar"><span>HelpDesk.java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// HelpDesk.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.time.LocalDateTime</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayList</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.LinkedHashMap</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Map</span><span class="p">;</span>
+
+<span class="cm">/** Guarda os chamados e dá o número de cada um. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">HelpDesk</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">Chamado</span><span class="o">&gt;</span><span class="w"> </span><span class="n">chamados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">proximoNumero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/** RF01: abre um chamado e devolve o objeto. */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Chamado</span><span class="w"> </span><span class="nf">abrir</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">sala</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">problema</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">abertoEm</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Chamado</span><span class="w"> </span><span class="n">novo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Chamado</span><span class="p">(</span><span class="n">proximoNumero</span><span class="p">,</span><span class="w"> </span><span class="n">sala</span><span class="p">,</span><span class="w"> </span><span class="n">problema</span><span class="p">,</span><span class="w"> </span><span class="n">prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">abertoEm</span><span class="p">);</span>
+<span class="w">        </span><span class="n">chamados</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">novo</span><span class="p">);</span>
+<span class="w">        </span><span class="n">proximoNumero</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">novo</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** Devolve o chamado com esse número, ou null se não existe. */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Chamado</span><span class="w"> </span><span class="nf">buscar</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">numero</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">chamados</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">chamado</span><span class="p">.</span><span class="na">getNumero</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">numero</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">chamado</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Chamado</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">getChamados</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">copyOf</span><span class="p">(</span><span class="n">chamados</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>O número agora nasce com o chamado e não muda. Lembra do Desafio do <a href="pa2.html">PA2</a>, em que fechar o 1 mudava o número dos outros? Acabou.</p>
+<p>Complete a classe com cinco métodos. Quatro já existem na sua <code>Fila</code> do <a href="pa2.html">PA2</a>, e o que muda é que eles leem <strong>objetos</strong>, em vez de quatro listas:</p>
+<ul>
+<li><code>contarAbertos()</code> devolve quantos chamados estão em aberto.</li>
+<li><code>contarAtrasados(LocalDateTime agora)</code> pergunta a cada chamado: <code>chamado.atrasado(agora)</code>.</li>
+<li><code>contarPorSala()</code> devolve um <code>Map&lt;String, Integer&gt;</code>. Use <code>LinkedHashMap</code>, pelo motivo que o <code>diff</code> mostrou.</li>
+<li><code>mostrar(LocalDateTime agora)</code> mostra só os em aberto, da prioridade alta à baixa, e o resumo no fim. O <code>Cartao.montar</code> e o <code>Resumo.montar</code> continuam servindo.</li>
+<li><code>mostrarSalas()</code> mostra a contagem.</li>
+</ul>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">bash<span class="w"> </span>rodar.sh<span class="w"> </span>ConfereHelpDesk
+</pre></div>
+<p>São 8 casos.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O menu usa as classes</h3><p> Escreva o <code>Principal</code> com as mesmas quatro opções do <a href="pa2.html">PA2</a>. No começo, um objeto no lugar das quatro listas:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">        </span><span class="n">HelpDesk</span><span class="w"> </span><span class="n">desk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HelpDesk</span><span class="p">();</span>
+<span class="w">        </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">agora</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="p">.</span><span class="na">now</span><span class="p">();</span>
+</pre></div>
+<p>Na opção 1, a pessoa ainda diz há quantas horas o problema começou, e o programa transforma isso numa data:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">                    </span><span class="n">String</span><span class="w"> </span><span class="n">prioridade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Regras</span><span class="p">.</span><span class="na">classificar</span><span class="p">(</span><span class="n">salaInteira</span><span class="p">,</span><span class="w"> </span><span class="n">impede</span><span class="p">);</span>
+<span class="w">                    </span><span class="n">Chamado</span><span class="w"> </span><span class="n">novo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">desk</span><span class="p">.</span><span class="na">abrir</span><span class="p">(</span><span class="n">sala</span><span class="p">,</span><span class="w"> </span><span class="n">problema</span><span class="p">,</span><span class="w"> </span><span class="n">prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">agora</span><span class="p">.</span><span class="na">minusHours</span><span class="p">(</span><span class="n">horas</span><span class="p">));</span>
+</pre></div>
+<p>As opções 2 e 3 viram uma linha cada: <code>desk.mostrar(agora)</code> e <code>desk.mostrarSalas()</code>. Agora, a prova. Você trocou tudo por dentro, e quem usa não pode perceber:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-X<span class="w"> </span>utf8<span class="w"> </span>triagem.py<span class="w"> </span>&lt;<span class="w"> </span>entrada.txt<span class="w"> </span>&gt;<span class="w"> </span>python.txt
+bash<span class="w"> </span>rodar.sh<span class="w"> </span>&lt;<span class="w"> </span>entrada.txt<span class="w"> </span>&gt;<span class="w"> </span>java.txt
+diff<span class="w"> </span>python.txt<span class="w"> </span>java.txt
+</pre></div>
+<p>Só siga com o <code>diff</code> vazio. Faça um commit neste ponto.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">refatorar</span></div>
+<p>Mudar o código por dentro sem mudar o que ele faz tem nome: <strong>refatorar</strong>. A regra é a do <a href="pa2.html">PA2</a>: primeiro fique igual, com uma prova, e só depois acrescente. Dois commits separados deixam claro onde procurar quando algo quebrar.</p>
+</div>
+<p>Agora acrescente as opções <strong>4 assumir</strong> e <strong>5 resolver</strong>. Crie antes do laço um técnico de exemplo, <code>new Tecnico("T03", "Carla")</code>. Cada opção pergunta o número, busca o chamado e trata dois casos: o número que não existe e a ação que o chamado recusa. Para o segundo, use o <code>try</code> e o <code>catch</code>, que são o <code>try</code> e o <code>except</code> do Python:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">chamado</span><span class="p">.</span><span class="na">assumir</span><span class="p">(</span><span class="n">carla</span><span class="p">);</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Chamado #"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">getNumero</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">": "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">getSituacao</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">IllegalStateException</span><span class="w"> </span><span class="n">erro</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Não deu: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">erro</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+</pre></div>
+<p>Como o programa agora acompanha o tempo passar, leve a linha do <code>agora</code> para <strong>dentro</strong> do laço. Teste: abra um chamado, tente resolver sem assumir, assuma, resolva e veja a fila.</p>
+<div class="code plain"><pre tabindex="0">Não deu: o chamado está ABERTO, e não EM_ATENDIMENTO
+</pre></div>
+<p>Repare em quem deu a bronca: foi o chamado, e não o menu. Quando a tela web chegar, no PA10, ela vai receber a mesma recusa sem ninguém reescrever a regra.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Rode de novo o <code>diff</code>. As linhas do menu mudaram, e isso era esperado. Mas o resumo também mudou: de dois atrasados para três. Ninguém mexeu na regra. <em>Confira:</em> ache na <code>entrada.txt</code> o chamado de prioridade média aberto há <strong>24</strong> horas e explique o que alguns milésimos de segundo fazem com ele.</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Em equipe</h3><p> Leve tudo para o <code>helpdesk-app</code>, por ramos e pedidos:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Ramo</th>
+<th scope="col">Leva</th>
+<th scope="col">Quem revisa confere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pecas</code></td>
+<td><code>Tecnico</code>, <code>Equipamento</code>, <code>Situacao</code> e o <code>ConferePecas</code></td>
+<td>7 de 7, e nenhum <code>set</code></td>
+</tr>
+<tr>
+<td><code>chamado</code></td>
+<td><code>Chamado</code>, <code>ConfereAbertura</code> e <code>ConfereVida</code></td>
+<td>8 de 8 e 14 de 14. Entra depois das peças</td>
+</tr>
+<tr>
+<td><code>help-desk</code></td>
+<td><code>HelpDesk</code> e o <code>ConfereHelpDesk</code></td>
+<td>8 de 8, com a lista <code>private</code></td>
+</tr>
+<tr>
+<td><code>menu-objetos</code></td>
+<td><code>Principal</code>, sem a <code>Fila</code> e o <code>ConfereFila</code></td>
+<td>As opções 4 e 5, com um número que não existe</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">revisar uma classe</span></div>
+<p>Na revisão, comece pelos atributos e faça três perguntas: “por que este não é <code>private</code>?”, “por que este não é <code>final</code>?” e “quem pode mudar este, e por qual método?”. Se o autor responde às três, o resto da leitura fica fácil. Escreva como pergunta, e não como ordem.</p>
+</div>
+<p>Com tudo na <code>main</code>, rodem os conferidores mais uma vez e marquem a versão:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>pull
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>app-v0.3<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Chamado, Tecnico e Equipamento em uso"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>app-v0.3
+</pre></div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prioridade has private access in Chamado</code></td>
+<td>Outra classe tentou usar o atributo direto</td>
+<td>Use um método. Se não existe, pergunte se deveria existir</td>
+</tr>
+<tr>
+<td><code>variable numero might not have been initialized</code></td>
+<td>Faltou o <code>this.</code>, e o parâmetro recebeu ele mesmo</td>
+<td><code>this.numero = numero;</code></td>
+</tr>
+<tr>
+<td>O atributo ficou <code>0</code> ou <code>null</code>, sem nenhum erro</td>
+<td>A mesma falta do <code>this.</code>, num atributo sem <code>final</code></td>
+<td>O mesmo conserto. O <code>final</code> teria avisado</td>
+</tr>
+<tr>
+<td><code>constructor Tecnico in class Tecnico cannot be applied to given types</code></td>
+<td>O <code>new</code> não trouxe o que o construtor pede</td>
+<td>Compare com as linhas <code>required</code> e <code>found</code></td>
+</tr>
+<tr>
+<td><code>non-static method abrir(...) cannot be referenced from a static context</code></td>
+<td>Você chamou <code>HelpDesk.abrir(...)</code>, com o nome da classe</td>
+<td>Crie o objeto e chame <code>desk.abrir(...)</code></td>
+</tr>
+<tr>
+<td><code>cannot assign a value to final variable</code></td>
+<td>O atributo é <code>final</code></td>
+<td>Ele deveria mudar? Se sim, tire o <code>final</code>. Se não, tire a linha</td>
+</tr>
+<tr>
+<td><code>NullPointerException: Cannot invoke "Tecnico.getNome()" because the return value of "Chamado.getTecnico()" is null</code></td>
+<td>O chamado ainda não tem técnico</td>
+<td>Leia a mensagem: ela diz quem é o <code>null</code>. Pergunte antes, com <code>!= null</code></td>
+</tr>
+<tr>
+<td>A tela mostra <code>Chamado@6483f5ae</code></td>
+<td>Você mostrou o objeto inteiro</td>
+<td>Mostre um getter, ou veja o exercício 12</td>
+</tr>
+<tr>
+<td>O construtor nunca roda</td>
+<td>Você escreveu <code>public void Chamado(...)</code>, e virou um método comum</td>
+<td>Construtor não tem tipo nem <code>void</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “crie em Java uma classe <code>Chamado</code> com número, sala, prioridade e situação”. É bem comum receber um <code>get</code> e um <code>set</code> para tudo. Conte quantas linhas de fora poderiam deixar o chamado num estado impossível.</p>
+<p>Agora peça de novo e diga as <strong>regras</strong>: “a prioridade não muda depois de criada; só se resolve o que está em atendimento; não crie <code>set</code>”. Compare as duas. A IA escreve a classe depressa, e quem sabe o que precisa ser proibido é você.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Num compilador de Java no navegador, dá para escrever uma classe e um <code>main</code> no mesmo arquivo. Só a classe do <code>main</code> leva <code>public</code>. Sem internet, pratique no papel: desenhe uma variável como uma etiqueta e um objeto como uma caixa, e siga as setas a cada linha. Foi assim que você resolveu o Passo 1.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classe, objeto</td>
+<td>Class, object</td>
+</tr>
+<tr>
+<td>Atributo</td>
+<td>Field, attribute</td>
+</tr>
+<tr>
+<td>Construtor</td>
+<td>Constructor</td>
+</tr>
+<tr>
+<td>Encapsulamento</td>
+<td>Encapsulation</td>
+</tr>
+<tr>
+<td>Referência</td>
+<td>Reference</td>
+</tr>
+<tr>
+<td>Método que lê, método que muda</td>
+<td>Getter, setter</td>
+</tr>
+<tr>
+<td>Orientação a objetos</td>
+<td>Object-oriented programming (OOP)</td>
+</tr>
+<tr>
+<td>Lista fechada de valores</td>
+<td>Enum</td>
+</tr>
+<tr>
+<td>Lançar uma exceção</td>
+<td>To throw an exception</td>
+</tr>
+<tr>
+<td>Refatorar</td>
+<td>To refactor</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A <strong>RN07</strong> do <a href="md5.html">MD5</a> diz: se o mesmo equipamento já tem um chamado em aberto, o pedido novo vira um comentário no que existe. Crie no <code>HelpDesk</code> um <strong>segundo</strong> método <code>abrir</code>, com o <code>Equipamento</code> como último parâmetro. O Java aceita dois métodos com o mesmo nome quando os parâmetros são diferentes. <em>Dica:</em> dois objetos <code>Equipamento</code> com o mesmo patrimônio são o mesmo aparelho, e o <code>==</code> não sabe disso. <em>Confira:</em> abra dois chamados para o patrimônio <code>PC-0340</code>. O segundo <code>abrir</code> devolve o <strong>primeiro</strong> chamado, com o problema novo no histórico. Feche o chamado e abra de novo: agora nasce outro.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Classe, objeto ou atributo?</strong> (a) Planeta; (b) Marte; (c) a massa; (d) a distância até o Sol; (e) Lua; (f) a lua Europa. <em>Confira:</em> há duas classes, dois objetos e dois atributos. Escreva a linha com <code>new</code> que cria Marte.</li>
+<li><strong>Ache o que não compila.</strong> A classe <code>Vela</code> tem <code>private final int altura;</code>, <code>private boolean acesa;</code> e o construtor <code>public Vela(int altura)</code>. De <strong>outra</strong> classe, quais linhas são recusadas? (a) <code>Vela v = new Vela();</code>; (b) <code>Vela v = new Vela(12);</code>; (c) <code>v.acesa = true;</code>; (d) <code>v.acender();</code>, com o método <code>public</code>; (e) <code>Vela.acender();</code>. <em>Confira:</em> três são recusadas, por três motivos diferentes.</li>
+<li><strong>Siga as setas.</strong> Desenhe as variáveis e os objetos a cada linha: <code>Skate a = new Skate("azul"); Skate b = new Skate("azul"); Skate c = a; c.pintar("preto"); b = c;</code>. <em>Confira:</em> quantos objetos foram criados? De que cor é o skate de cada variável no fim? Que objeto ninguém mais alcança?</li>
+<li><strong>Com ou sem <code>static</code>?</strong> (a) <code>celsiusParaFahrenheit(double c)</code>; (b) <code>termometro.ler()</code>; (c) <code>sortearNumero(int maximo)</code>; (d) <code>conta.saldo()</code>. <em>Confira:</em> são dois de cada. Para cada um sem <code>static</code>, diga de que atributo ele precisa.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Do Python para o Java.</strong> Reescreva com <code>private</code>, construtor e getter: <code>class Lampada:</code>, com <code>__init__(self, potencia)</code>, que guarda a potência e começa apagada, e <code>alternar(self)</code>, que acende se está apagada e apaga se está acesa. <em>Confira:</em> chame <code>alternar</code> três vezes: ela termina acesa. A potência é <code>final</code>?</li>
+<li><strong>O cartão do café.</strong> A cada café, um selo. Com 10 selos, a pessoa troca por um café grátis, e os selos que sobram continuam valendo. Crie <code>CartaoCafe</code>, com o construtor que recebe o nome, <code>getNome()</code>, <code>getSelos()</code>, <code>carimbar()</code> e <code>trocar()</code>, que recusa quem tem menos de 10. <em>Confira:</em> na pasta <code>lista</code>, os 5 casos ficam certos:</li>
+</ol>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">javac<span class="w"> </span>-d<span class="w"> </span>bin<span class="w"> </span>ConfereCartaoCafe.java
+java<span class="w"> </span>-Dstdout.encoding<span class="o">=</span>UTF-8<span class="w"> </span>-cp<span class="w"> </span>bin<span class="w"> </span>ConfereCartaoCafe
+</pre></div>
+<ol start="7">
+<li><strong>O aquário.</strong> Os peixes vivem entre 18 e 30 graus, incluindo os dois. Crie <code>Aquario</code>, com o construtor que recebe a temperatura, <code>getTemperatura()</code> e <code>mudar(int graus)</code>, que pode ser negativo. Nada pode levar a água para fora da faixa, nem o construtor. <em>Confira:</em> o <code>ConfereAquario</code> mostra 7 de 7. A regra está escrita uma vez ou duas?</li>
+<li><strong>Quem pode mudar?</strong> Compare o seu programa do <a href="pa2.html">PA2</a> com o de hoje. Para a sala, a prioridade e a situação de um chamado, escreva quem consegue mudar cada uma, e por qual linha. <em>Confira:</em> faça uma tabela de três linhas e duas colunas. Na coluna de hoje, duas respostas são “ninguém”.</li>
+<li><strong>A quinta lista, de novo.</strong> Num ramo de teste, faça o construtor do <code>Chamado</code> receber também <strong>quem abriu</strong>, um <code>String</code>, e compile. <em>Confira:</em> o compilador lista os lugares que faltam arrumar. Compare com a lista que você fez no exercício 12 do <a href="pa2.html">PA2</a>: qual das duas maneiras avisa quando você esquece um? Depois descarte o ramo.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong><code>set</code> demais.</strong> Um jogo tem <code>Jogador</code>, com <code>setVida(int vida)</code>. O código do jogo faz <code>j.setVida(j.getVida() - dano)</code> em 14 lugares, e às vezes a vida fica negativa. Reescreva sem <code>set</code>, com <code>levarDano(int dano)</code>, <code>curar(int pontos)</code> e <code>vivo()</code>. A vida vai de 0 a 100. <em>Confira:</em> com vida 30, um dano de 50 deixa 0. Um dano de -10 é recusado: por quê?</li>
+<li><strong>Iguais ou o mesmo?</strong> Crie dois <code>Equipamento</code> com o patrimônio <code>PC-0340</code> e mostre <code>a == b</code>, <code>a.equals(b)</code> e <code>a.getPatrimonio().equals(b.getPatrimonio())</code>. <em>Confira:</em> só um dá <code>true</code>. Por que o <code>equals</code> funciona com <code>String</code> e não com a sua classe?</li>
+<li><strong>O objeto se apresenta.</strong> Mostre um chamado com <code>System.out.println(chamado)</code>. Depois acrescente à classe o método <code>public String toString()</code>, que devolve <code>#41 | Lab 2 | alta | ABERTO</code>, e mostre de novo. <em>Confira:</em> você não chamou o <code>toString</code> em lugar nenhum. Quem chamou?</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>O dicionário das classes.</strong> Continue a sua tabela do <a href="pa2.html">PA2</a> com 10 linhas sobre classes: <code>__init__</code>, <code>self</code>, <code>_nome</code>, <code>None</code>, <code>raise</code>, <code>try</code> e <code>except</code>, criar um objeto, chamar um método e mais duas suas. <em>Confira:</em> cada linha tem um exemplo que compila.</li>
+<li><strong>O histórico vazou.</strong> Troque o <code>getHistorico</code> para devolver <code>historico</code> direto, sem a cópia. De fora da classe, apague tudo com uma linha. <em>Confira:</em> o histórico some, e todos os atributos continuam <code>private</code>. Explique em três linhas como isso é possível. Depois desfaça.</li>
+<li><strong>Conserte a classe.</strong> Ache os quatro problemas: <code>public class Forno { public int temperatura; private String marca; public void Forno(String marca) { marca = marca; } public static void esquentar() { temperatura += 10; } }</code>. <em>Confira:</em> um deles impede a compilação. Quais dos outros três só aparecem quando o programa roda, ou nunca?</li>
+<li><strong>O drone.</strong> Sai da caixa com 100% de bateria e gasta 3% por minuto. Crie <code>Drone</code>, com <code>getBateria()</code>, <code>voar(int minutos)</code> e <code>carregar(int quanto)</code>. Se a bateria não dá para o voo inteiro, ele nem decola. A carga para em 100. <em>Confira:</em> o <code>ConfereDrone</code> mostra 7 de 7.</li>
+<li><strong>A rifa.</strong> Uma rifa tem números de 1 até um total. Crie <code>Rifa</code>, com o construtor que recebe o total, <code>vender(int numero, String nome)</code>, <code>dono(int numero)</code>, que devolve o nome ou <code>livre</code>, e <code>livres()</code>. Ninguém vende um número duas vezes, nem um que não existe. <em>Dica:</em> <code>HashMap&lt;Integer, String&gt;</code>. <em>Confira:</em> o <code>ConfereRifa</code> mostra 8 de 8.</li>
+<li><strong>O objeto humano (em trio, 20 minutos).</strong> Uma pessoa é um objeto: escolhe uma classe, anota os atributos num papel <strong>dobrado</strong> e deixa à vista só a lista de métodos. A segunda é o programa e só pode chamar métodos, em voz alta. A terceira é o compilador e barra o que não está na lista. O programa tem dez chamadas para descobrir todos os atributos. Troquem os papéis. <em>Confira:</em> escrevam qual método entregou mais do que devia.</li>
+<li><strong>O que o aplicativo esconde? (no celular)</strong> Abra um aplicativo que você usa e escolha uma tela. Liste três classes que devem existir por trás, com dois atributos e um método cada. <em>Confira:</em> para cada classe, diga um dado que a tela <strong>não</strong> mostra e que com certeza existe.</li>
+<li><strong>Os botões da sua casa.</strong> Escolha um aparelho, como a geladeira, o chuveiro ou o ventilador. Liste o que você pode fazer por fora, que são os métodos públicos, e o que acontece por dentro sem você ver. <em>Confira:</em> ache uma coisa que o aparelho <strong>recusa</strong> fazer. O que aconteceria se não recusasse?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>Os patinetes da praça.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Copie a pasta <code>oficina</code> para dentro da <code>pa3</code>.</p>
+<p>Uma família aluga patinetes elétricos na praça e anota tudo num caderno. O que se sabe:</p>
+<ol>
+<li>“Cada patinete tem um código. Ou está livre, ou está na rua, ou está carregando.”</li>
+<li>“São R$ 2,00 para liberar e mais 30 centavos por minuto.”</li>
+<li>“Gasta 2% de bateria por minuto. Voltou com menos de 20%, vai direto para a tomada.”</li>
+<li>“Já aluguei o mesmo patinete para duas pessoas. Foi uma briga.”</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Desenhar (15 min)</td>
+<td>Os três estados e as setas, com o nome de cada método</td>
+<td>O que não tem seta será recusado</td>
+</tr>
+<tr>
+<td>2. Patinete (35 min)</td>
+<td>Crie a pasta <code>src</code>, com o <code>enum Estado</code>, com <code>LIVRE</code>, <code>EM_USO</code> e <code>CARREGANDO</code>, e a classe <code>Patinete</code>: construtor com código e bateria, <code>liberar()</code>, <code>devolver(int minutos)</code>, que devolve o preço em centavos, <code>carregar()</code>, <code>getCodigo()</code>, <code>getBateria()</code> e <code>getEstado()</code></td>
+<td><code>bash rodar.sh ConferePatinete</code> mostra 12 de 12</td>
+</tr>
+<tr>
+<td>3. Frota (25 min)</td>
+<td>Uma classe que guarda os patinetes, busca pelo código, conta quantos há em cada estado e soma o caixa do dia</td>
+<td>Nenhum código se repete, e a lista é <code>private</code></td>
+</tr>
+<tr>
+<td>4. Um dia na praça (15 min)</td>
+<td>Um <code>Principal</code> com três patinetes, duas corridas e uma recusa tratada</td>
+<td>O caixa bate com a sua conta no papel</td>
+</tr>
+<tr>
+<td>5. A mudança (10 min)</td>
+<td>“Agora a primeira corrida do dia de cada patinete não paga a liberação.”</td>
+<td>Só o <code>Patinete</code> mudou. Um caso do conferidor passa a acusar: qual, e por que está certo que acuse?</td>
+</tr>
+<tr>
+<td>6. A pergunta (5 min)</td>
+<td>Escreva o que falta perguntar à família</td>
+<td>Pelo menos uma sobre a bateria que acaba no meio do passeio</td>
+</tr>
+<tr>
+<td>7. Trocar (15 min)</td>
+<td>O colega tenta deixar um patinete num estado impossível, só chamando métodos</td>
+<td>Ele não consegue, ou você ganha uma Issue</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Uma classe em uma linha.</strong> Para objetos que só guardam dados, o Java tem o <code>record</code>: <code>public record Equipamento(String patrimonio, String tipo) { }</code>. Descubra o que ele cria sozinho, como se chamam os getters e o que o <code>equals</code> passa a fazer. Refaça o exercício 11 com ele.</li>
+<li><strong>O <code>enum</code> que sabe o prazo.</strong> Um <code>enum</code> também tem construtor e atributos. Crie <code>Prioridade</code>, com <code>ALTA(2)</code>, <code>MEDIA(24)</code> e <code>BAIXA(120)</code>, e o método <code>prazo()</code>. Que linhas do <code>Regras</code> deixariam de existir? Que problema aparece com o acento na hora de mostrar?</li>
+<li><strong>A tranca do Python.</strong> Abra a sua classe <code>Chamado</code> do <a href="md5.html">MD5</a> e tente mudar a <code>_situacao</code> por fora. Funciona? Troque por <code>__situacao</code>, com dois sublinhados, e tente de novo. Pesquise o que o Python faz com o nome.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li><code>ConfereAbertura</code>, <code>ConferePecas</code>, <code>ConfereVida</code> e <code>ConfereHelpDesk</code> mostram tudo certo</li>
+<li>Todos os atributos são <code>private</code>, e os que não mudam são <code>final</code></li>
+<li>Não existe nenhum método <code>set</code></li>
+<li>O <code>diff</code> saiu vazio antes das opções 4 e 5, e há um commit desse momento</li>
+<li>As opções 4 e 5 respondem bem a um número que não existe e a uma ação recusada</li>
+<li>Cada parte entrou no <code>helpdesk-app</code> por um pedido aprovado por outra pessoa</li>
+<li>A tag <code>app-v0.3</code> está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Que diferença há entre classe e objeto?</li>
+<li>Para que serve o construtor? Como reconhecer um no meio do código?</li>
+<li>O que o <code>private</code> impede, e quem impede?</li>
+<li>Quando um método é <code>static</code>?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Depois de <code>Chamado b = a;</code>, você chama <code>b.assumir(carla)</code>. O que <code>a.getSituacao()</code> devolve? Por quê?</li>
+<li>Um atributo é <code>private</code>, tem <code>get</code> e tem um <code>set</code> que aceita qualquer valor. Que proteção ele ganhou?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>O <code>HelpDesk</code> poderia mudar a situação do chamado com um <code>setSituacao</code>. O que se perde em comparação com <code>assumir</code> e <code>resolver</code>?</li>
+<li>“Classe dá mais trabalho que quatro listas.” Em que programa isso é verdade? A partir de que momento deixa de ser?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Um objeto que sabe dizer não.</strong> Escolha algo do seu dia que tenha pelo menos dois estados e uma regra que proíbe alguma coisa. Escreva a classe em Java, com atributos <code>private</code>, construtor e dois métodos que mudam o objeto, um deles capaz de recusar. Entregue com um <code>main</code> que mostra um uso certo e uma recusa tratada, e com o desenho dos estados.</p>
+<p><strong>Tarefa 2 — A primeira classe do seu software.</strong> Escolha a classe <strong>mais importante</strong> do programa que o seu grupo vai construir: aquela sem a qual ele não existe. Escreva a classe em Java, com pelo menos três atributos, um construtor que recusa dados sem sentido e um método que cumpre uma regra de verdade do projeto. Para cada atributo, anote quem pode mudá-lo e por quê. Se o grupo vai usar outra linguagem no projeto, escreva em Java mesmo assim: o desenho serve para as duas. O código entra no repositório por um pedido revisado.</p>
+<p><strong>Na correção, esteja pronto para:</strong> receber uma linha de código que tenta estragar o seu objeto e dizer <strong>quem</strong> a recusa: o compilador, o construtor ou um método.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atributos</td>
+<td>São <code>private</code>, <code>final</code> quando não mudam, e cada um tem um motivo</td>
+</tr>
+<tr>
+<td>Construtor</td>
+<td>O objeto nasce completo, e dados sem sentido são recusados com uma mensagem clara</td>
+</tr>
+<tr>
+<td>Métodos</td>
+<td>Têm nome de ação e cumprem uma regra do projeto</td>
+</tr>
+<tr>
+<td>Explicação</td>
+<td>Diz quem recusa cada tentativa e mostra a linha</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-pa3-1"><strong>Questão SAEP PA3.1 — Média.</strong> Num sistema em Java para uma companhia de água, a classe <code>Hidrometro</code> tem o atributo <code>public int leitura</code>. Uma tela gravou por engano uma leitura menor que a anterior, e a conta do cliente saiu negativa. A leitura só pode aumentar, e várias telas usam a classe. Qual mudança impede que o erro se repita em <strong>qualquer</strong> tela?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Manter o atributo <code>public</code> e escrever um comentário que avise que a leitura só pode aumentar.</li>
+<li><strong>B)</strong> Tornar o atributo <code>private</code> e criar um método <code>setLeitura</code>, que guarda o valor recebido.</li>
+<li><strong>C)</strong> Tornar o atributo <code>static</code>, para que todas as telas usem a mesma leitura.</li>
+<li><strong>D)</strong> Tornar o atributo <code>private</code> e criar um método <code>registrarLeitura</code>, que recusa valor menor que o atual.</li>
+</ul>
+<p class="questao" id="questao-saep-pa3-2"><strong>Questão SAEP PA3.2 — Difícil.</strong> Um estúdio de ensaio tem três salas. No sistema, cada sala é um objeto da classe <code>Sala</code>, que tem o atributo <code>private static int reservas</code> e o método <code>reservar()</code>, que soma 1 a ele. A sala A recebeu duas reservas, a sala B recebeu uma, e a sala C, nenhuma. O relatório mostra 3 reservas em cada sala. O que explica o resultado e corrige o sistema?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> As três variáveis apontam para o mesmo objeto; é preciso criar cada sala com um <code>new</code>.</li>
+<li><strong>B)</strong> O atributo <code>static</code> é um só para a classe inteira; sem o <code>static</code>, cada sala guarda a própria contagem.</li>
+<li><strong>C)</strong> O atributo <code>private</code> não pode ser lido pelo relatório; é preciso torná-lo <code>public</code>.</li>
+<li><strong>D)</strong> O método <code>reservar()</code> deveria ser <code>static</code>, para somar na sala que foi chamada.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>MANZANO, J. A. N. G.; COSTA JÚNIOR, R. A.</strong> <em>Programação de computadores com Java</em>. São Paulo: Érica, 2014. Os capítulos sobre classes, objetos e encapsulamento.</li>
+<li><strong>dev.java/learn</strong>, em inglês: os tutoriais oficiais do Java. Procure <em>Classes and Objects</em>.</li>
+<li><strong>Capítulos <a href="md4.html">MD4</a> e <a href="md5.html">MD5</a> deste livro</strong>: o diagrama de classes e o de estados que você acabou de programar. Compare com o código e corrija o desenho, se ele ficou para trás.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> Todo chamado do seu programa segue as mesmas regras. Na escola de verdade, não é assim: um pedido de conta bloqueada, um projetor quebrado e a instalação de um programa têm prazos e passos diferentes. O jeito mais rápido seria encher o <code>Chamado</code> de <code>if</code>. Antes do PA4, escreva quantos <code>if</code> ele teria com cinco tipos de chamado e três regras para cada um. Como dar a cada tipo a <strong>própria</strong> regra sem copiar a classe inteira?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Pergunte de quem é o dado</span></div>
+<p>Em questão com classes, faça três marcas no enunciado: quantos <code>new</code> aparecem, o que é <code>static</code> e o que é <code>private</code>. Os <code>new</code> dizem quantos objetos existem. O <code>static</code> diz o que todos dividem. O <code>private</code> diz quem pode mexer. Quase toda alternativa errada troca uma dessas três respostas.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="pa2.html"><span>Anterior</span><b>PA2</b> Do Python ao Java: tipos, decisões, repetições, métodos e coleções</a><a class="prox" href="anexo.html"><span>Próximo</span><b>Anexo</b> Instalar as linguagens sem administrador</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Um tipo que você inventou</a></li><li class="n3"><a href="#passo-2">2. Nascer certo e ficar trancado</a></li><li class="n3"><a href="#passo-3">3. O objeto responde por si</a></li><li class="n3"><a href="#passo-4">4. As outras peças</a></li><li class="n3"><a href="#passo-5">5. A vida do chamado</a></li><li class="n3"><a href="#passo-6">6. Quem guarda os chamados</a></li><li class="n3"><a href="#passo-7">7. O menu usa as classes</a></li><li class="n3"><a href="#passo-8">8. Em equipe</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="t-el capitulo"><a href="pa2.html"><b>PA2</b> Do Python ao Java: tipos, decisões, repetições, métodos e coleções</a></li><li class="t-el capitulo"><a href="pa3.html" aria-current="page"><b>PA3</b> Classes e objetos: dados trancados e regras no lugar certo</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

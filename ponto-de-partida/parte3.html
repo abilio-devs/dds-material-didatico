@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parte 3 A mensagem e o banco na nuvem | Ponto de partida</title>
+<meta name="description" content="Parte 3, A mensagem e o banco na nuvem. Caderno Ponto de partida: O que você precisa saber antes dos livros do 3º ano.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-geral" data-livro="ponto-de-partida">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Ponto de partida</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">Parte 3</p>
+<h1>A mensagem e o banco na nuvem</h1>
+<dl><div><dt>Tempo</dt><dd>duas tarefas, de cerca de 45 minutos cada</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#tarefa-c-a-mensagem-do-sensor">Tarefa C — A mensagem do sensor</a></li><li class="n3"><a href="#passo-1">1. Quem pede e quem responde</a></li><li class="n3"><a href="#passo-2">2. JSON não é Python</a></li><li class="n3"><a href="#passo-3">3. Faça o papel do sensor</a></li><li class="n3"><a href="#passo-4">4. Pense como sensor</a></li><li class="n2"><a href="#tarefa-d-o-banco-na-nuvem">Tarefa D — O banco na nuvem</a></li><li class="n3"><a href="#passo-5">5. Um banco novo no Neon</a></li><li class="n3"><a href="#passo-6">6. A senha mora fora do código</a></li><li class="n3"><a href="#passo-7">7. Monte e consulte</a></li><li class="n3"><a href="#passo-8">8. A pergunta que vira comando</a></li><li class="n3"><a href="#passo-9">9. Guarde sem o segredo</a></li><li class="n2"><a href="#se-der-errado">Se der errado</a></li><li class="n2"><a href="#so-com-o-celular">Só com o celular</a></li><li class="n2"><a href="#na-correcao">Na correção</a></li><li class="n2"><a href="#antes-do-ic7-e-do-pa7">Antes do IC7 e do PA7</a></li></ol></nav>
+<article data-pagina="capPT03">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar</h2><p>No repositório <code>ponto-de-partida</code>, um sensor de mentira que conversa com um servidor de verdade (Tarefa C) e uma consulta segura ao banco do help desk (Tarefa D). A senha do banco <strong>não</strong> vai junto, e isso também é parte da entrega.</p></div><div class="arquivos"><p><a class="botao" href="codigo/kit-parte3.zip" download>Baixar o kit-parte3</a></p><details><summary>Ver a lista (8 arquivos)</summary><ul><li><a href="codigo/kit-parte3/.env.exemplo">.env.exemplo</a></li><li><a href="codigo/kit-parte3/buscar.py">buscar.py</a></li><li><a href="codigo/kit-parte3/conectar.py">conectar.py</a></li><li><a href="codigo/kit-parte3/helpdesk.sql">helpdesk.sql</a></li><li><a href="codigo/kit-parte3/montar_banco.py">montar_banco.py</a></li><li><a href="codigo/kit-parte3/sensor.py">sensor.py</a></li><li><a href="codigo/kit-parte3/servidor.py">servidor.py</a></li><li><a href="codigo/kit-parte3/test_sensor.py">test_sensor.py</a></li></ul></details></div></section>
+
+
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tarefa</th>
+<th scope="col">Entregue antes de</th>
+<th scope="col">Porque lá você vai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C. A mensagem do sensor</strong></td>
+<td>Começar o IC7</td>
+<td>Fazer o ESP32 mandar leituras para um programa</td>
+</tr>
+<tr>
+<td><strong>D. O banco na nuvem</strong></td>
+<td>Começar o PA7</td>
+<td>Ligar o Java ao banco do help desk</td>
+</tr>
+</tbody>
+</table></div>
+<p>Atualize a sua pasta com <code>git pull</code> e copie para dentro dela os oito arquivos do <code>kit-parte3</code>. Um deles se chama <code>.env.exemplo</code> e começa com ponto: confira se ele foi junto.</p>
+<h2 id="tarefa-c-a-mensagem-do-sensor">Tarefa C — A mensagem do sensor</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Quem pede e quem responde</h3>
+<p>Quando você abre um site, o navegador <strong>pede</strong> e um computador distante <strong>responde</strong>. Quem pede é o <strong>cliente</strong>, e quem fica ligado esperando pedidos é o <strong>servidor</strong>. A língua dessa conversa é o <strong>HTTP</strong>. Todo pedido diz duas coisas:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Parte</th>
+<th scope="col">Exemplo</th>
+<th scope="col">O que diz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Método</td>
+<td><code>GET</code> ou <code>POST</code></td>
+<td><code>GET</code> pede para ver; <code>POST</code> manda algo novo</td>
+</tr>
+<tr>
+<td>Endereço</td>
+<td><code>http://localhost:8020/leituras</code></td>
+<td>Onde fica o que você quer</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>localhost</code> quer dizer “este mesmo computador”, e <code>8020</code> é a <strong>porta</strong>, o número que separa um programa do outro na mesma máquina.</p>
+<p>Abra um terminal e ligue o servidor do kit. Ele fica ocupado, e isso é normal:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>servidor.py
+</pre></div>
+<p>Agora abra <code>http://localhost:8020/leituras</code> no navegador. Você acabou de fazer um <code>GET</code>, e a resposta veio em JSON. Ela traz <strong>uma</strong> leitura, do Lab 3:</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">[{</span><span class="nt">"sala"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lab 3"</span><span class="p">,</span><span class="w"> </span><span class="nt">"temperatura"</span><span class="p">:</span><span class="w"> </span><span class="mf">24.5</span><span class="p">,</span><span class="w"> </span><span class="nt">"alerta"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">}]</span>
+</pre></div>
+<h3 class="passo" id="passo-2"><span class="num">2</span> JSON não é Python</h3>
+<p>Os dois são parecidos, mas não são iguais:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Em Python</th>
+<th scope="col">Em JSON</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>True</code> e <code>False</code></td>
+<td><code>true</code> e <code>false</code></td>
+</tr>
+<tr>
+<td><code>None</code></td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td>Aspas simples ou duplas</td>
+<td><strong>Só</strong> aspas duplas</td>
+</tr>
+<tr>
+<td>Dicionário e lista</td>
+<td>Objeto e lista</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quem traduz é a biblioteca <code>json</code>: <code>json.dumps(dicionario)</code> transforma em texto, e <code>json.loads(texto)</code> faz o caminho de volta. Você não escreve JSON na mão dentro do programa.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Ache o erro de cada JSON: (a) <code>{'sala': 'Lab 2'}</code>; (b) <code>{"alerta": True}</code>; (c) <code>{"temperatura": 31,5}</code>; (d) <code>{"sala": "Lab 2" "alerta": true}</code>. <em>Confira:</em> são quatro erros diferentes. Um deles é um costume brasileiro.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Faça o papel do sensor</h3>
+<p>Com o servidor ligado, abra <strong>outro</strong> terminal e rode:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>sensor.py<span class="w"> </span><span class="s2">"Lab 2"</span><span class="w"> </span><span class="m">31</span>.5
+</pre></div>
+<div class="code plain"><pre tabindex="0">400 {'erro': 'a temperatura precisa ser um número'}
+</pre></div>
+<p>O número no começo é o <strong>código da resposta</strong>. Guarde três famílias:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Começa com</th>
+<th scope="col">Quer dizer</th>
+<th scope="col">Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>Deu certo</td>
+<td>200, está aqui; 201, criado</td>
+</tr>
+<tr>
+<td>4</td>
+<td>O <strong>pedido</strong> está errado</td>
+<td>400, mensagem errada; 404, esse endereço não existe</td>
+</tr>
+<tr>
+<td>5</td>
+<td>O <strong>servidor</strong> falhou</td>
+<td>500, erro lá dentro</td>
+</tr>
+</tbody>
+</table></div>
+<p>O 400 diz que o problema é seu, e a mensagem diz qual. Abra o <code>sensor.py</code>: a função <code>montar_leitura</code> só põe a sala. Complete com:</p>
+<ul>
+<li><code>temperatura</code>, o número que ela recebeu;</li>
+<li><code>alerta</code>, verdadeiro quando a temperatura <strong>passa</strong> do <code>LIMITE</code>. Com exatamente 30 graus, ainda não.</li>
+</ul>
+<p>Rode os testes. No começo são <code>4 failed, 1 passed</code>, e no fim, <code>5 passed</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_sensor.py
+</pre></div>
+<p>Mande a leitura de novo. Agora vem o 201:</p>
+<div class="code plain"><pre tabindex="0">201 {'sala': 'Lab 2', 'temperatura': 31.5, 'alerta': True}
+</pre></div>
+<p>Recarregue a página no navegador: a leitura está lá.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Pense como sensor</h3>
+<p>Escreva no <code>mensagem.md</code>, com uma ou duas frases para cada:</p>
+<ol>
+<li>Desligue o servidor com <code>Ctrl+C</code>, ligue de novo e recarregue a página. O que aconteceu com a sua leitura? O que falta nesse servidor?</li>
+<li>Desligue o servidor e mande uma leitura. Que mensagem aparece? O que um sensor de verdade poderia fazer nessa hora?</li>
+<li>O painel do laboratório quer saber da temperatura assim que ela muda. Com <code>GET</code>, ele teria de perguntar de quanto em quanto tempo? O que há de ruim nisso?</li>
+</ol>
+<p>A terceira resposta é a porta do IC7. Lá, em vez de perguntar o tempo todo, quem se interessa <strong>assina</strong> um assunto e recebe a notícia.</p>
+<p>Guarde com <code>git add .</code>, <code>git commit -m "Monta a mensagem do sensor"</code> e <code>git push</code>.</p>
+<h2 id="tarefa-d-o-banco-na-nuvem">Tarefa D — O banco na nuvem</h2>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Um banco novo no Neon</h3>
+<p>Em 2026 você usou o Neon e o DBeaver. O help desk deste livro é parecido com o seu, mas as tabelas têm outras colunas. Para não misturar, crie um <strong>projeto novo</strong>:</p>
+<ol>
+<li>Entre em <strong><a href="https://neon.com" rel="noopener">neon.com</a></strong> com a sua conta e crie o projeto <code>helpdesk-2027</code>.</li>
+<li>Clique em <strong>Connect</strong> e copie a <strong>string de conexão</strong>. Ela é uma linha só e leva tudo o que é preciso para entrar:</li>
+</ol>
+<div class="code plain"><pre tabindex="0">postgresql://neondb_owner:SUA-SENHA@ep-exemplo-123456.sa-east-1.aws.neon.tech/neondb?sslmode=require
+</pre></div>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Pedaço</th>
+<th scope="col">O que é</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>neondb_owner</code></td>
+<td>O usuário</td>
+</tr>
+<tr>
+<td><code>SUA-SENHA</code></td>
+<td>A senha</td>
+</tr>
+<tr>
+<td><code>ep-exemplo-....neon.tech</code></td>
+<td>O servidor</td>
+</tr>
+<tr>
+<td><code>neondb</code></td>
+<td>O banco</td>
+</tr>
+<tr>
+<td><code>sslmode=require</code></td>
+<td>Só conversa com a ligação protegida</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quem tem essa linha entra no seu banco e pode apagar tudo. Trate a linha inteira como uma senha.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> A senha mora fora do código</h3>
+<p>Copie o <code>.env.exemplo</code> com o nome <code>.env</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">cp<span class="w"> </span>.env.exemplo<span class="w"> </span>.env
+</pre></div>
+<p>Abra o <code>.env</code> no VS Code, troque a linha <code>DATABASE_URL=</code> pela sua e salve. <strong>Antes de qualquer commit</strong>, confira se o Git está mesmo ignorando o arquivo:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>check-ignore<span class="w"> </span>.env
+git<span class="w"> </span>status
+</pre></div>
+<p>O primeiro comando tem de responder <code>.env</code>. No <code>git status</code>, o <code>.env.exemplo</code> aparece, e o <code>.env</code> <strong>não</strong>. Se ele aparecer, pare: falta a linha <code>.env</code> no <code>.gitignore</code>.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o exemplo vai, o segredo fica</span></div>
+<p>O <code>.env.exemplo</code> vai para o GitHub com valores inventados, para a próxima pessoa saber o que preencher. O <code>.env</code> fica só na máquina. No laboratório, <strong>apague o <code>.env</code> no fim da aula</strong>, porque o computador é de todos. A string continua no painel do Neon, e você copia de novo quando precisar.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Monte e consulte</h3>
+<p>O Python fala com o PostgreSQL por uma biblioteca, o <code>psycopg</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"psycopg[binary]"</span>
+python<span class="w"> </span>conectar.py
+python<span class="w"> </span>montar_banco.py
+</pre></div>
+<p>O <code>conectar.py</code> mostra o servidor com a senha escondida, o banco e o usuário. O <code>montar_banco.py</code> cria as dez tabelas do help desk com chamados de exemplo:</p>
+<div class="code plain"><pre tabindex="0">usuario: 15
+tecnico: 8
+chamado: 80
+andamento: 28
+</pre></div>
+<p>A primeira conexão pode demorar alguns segundos, porque o Neon “dorme” quando ninguém usa. Se você rodar o <code>montar_banco.py</code> outra vez, ele avisa que as tabelas já existem e não muda nada.</p>
+<p>Abra o banco no DBeaver, como em 2026, ou no <strong>SQL Editor</strong> do Neon, e rode a consulta que junta o chamado com quem abriu:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">descricao</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="mf">.</span><span class="n">nome</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="n">c</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">u</span><span class="mf">.</span><span class="n">id_usuario</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">id_usuario</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'aberto'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">sala</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'204'</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">c</span><span class="mf">.</span><span class="n">numero</span><span class="p">;</span>
+</pre></div>
+<p><em>Confira:</em> são três chamados, e o primeiro é o 68.</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> A pergunta que vira comando</h3>
+<p>Rode o <code>python buscar.py</code> e digite <code>204</code>. Aparecem os mesmos três chamados. Rode de novo e, no lugar da sala, digite isto, com todas as aspas:</p>
+<div class="code plain"><pre tabindex="0">x' OR '1'='1
+</pre></div>
+<p>Aparecem <strong>80</strong> chamados: todas as salas, até os fechados. Você não quebrou senha nenhuma. O programa colou o que você digitou dentro do comando, e o banco leu assim:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'aberto'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">sala</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'x'</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="s1">'1'</span><span class="o">=</span><span class="s1">'1'</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">numero</span>
+</pre></div>
+<p>Como <code>'1'='1'</code> é sempre verdade, passa tudo. Isso se chama <strong>injeção de SQL</strong>. O conserto é nunca colar texto no comando. No lugar do valor vai um <code>%s</code>, e o valor segue <strong>separado</strong>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">conexao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT nome FROM usuario WHERE setor = </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="p">(</span><span class="n">setor</span><span class="p">,))</span>
+</pre></div>
+<p>O banco recebe o comando de um lado e o valor do outro, e o valor nunca vira comando. Repare na vírgula em <code>(setor,)</code>: é ela que faz disso uma lista de um valor só.</p>
+<p>Conserte a <code>abertos_da_sala</code>, no <code>buscar.py</code>, do mesmo jeito. <em>Confira:</em> tire o <code>f</code> da frente do texto e as aspas simples em volta do <code>%s</code>. Com <code>204</code>, continuam 3 chamados. Com o texto estranho, agora são <strong>0</strong>, porque nenhuma sala tem esse nome.</p>
+<blockquote>
+<p><strong>Só no que é seu.</strong> Você fez esse teste no seu banco. Fazer o mesmo no sistema de outra pessoa, sem autorização, pode ser crime.</p>
+</blockquote>
+<p>No PA7, o Java faz a mesma coisa com um <code>?</code> no lugar do <code>%s</code>.</p>
+<h3 class="passo" id="passo-9"><span class="num">9</span> Guarde sem o segredo</h3>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>status
+git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Busca chamados por sala com parâmetro"</span>
+git<span class="w"> </span>push
+</pre></div>
+<p>Leia o <code>git status</code> antes do <code>add</code>. Depois do push, abra o repositório no GitHub e procure o <code>.env</code>. Ele não pode estar lá. No laboratório, termine com <code>rm .env</code> e a rotina de saída da Parte 1.</p>
+<h2 id="se-der-errado">Se der errado</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">O que apareceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ninguém responde</code></td>
+<td>O servidor está desligado</td>
+<td>Rode <code>python servidor.py</code> em outro terminal e deixe aberto</td>
+</tr>
+<tr>
+<td><code>Address already in use</code>, ou <code>WinError 10048</code></td>
+<td>O servidor já está ligado em outro terminal</td>
+<td>Use o que está ligado, ou pare com <code>Ctrl+C</code></td>
+</tr>
+<tr>
+<td><code>Não achei o .env</code></td>
+<td>O arquivo não existe ou ficou como <code>.env.txt</code></td>
+<td>Rode <code>ls -a</code> e confira o nome</td>
+</tr>
+<tr>
+<td><code>password authentication failed</code></td>
+<td>A string foi copiada pela metade</td>
+<td>Copie de novo no botão <strong>Connect</strong> do Neon</td>
+</tr>
+<tr>
+<td><code>No module named 'psycopg'</code></td>
+<td>Falta a biblioteca neste computador</td>
+<td>Rode o <code>pip install</code> do Passo 7</td>
+</tr>
+<tr>
+<td><code>connection timeout expired</code></td>
+<td>A rede não deixou passar, ou o banco estava dormindo</td>
+<td>Tente de novo. Se continuar, use o SQL Editor no navegador e avise a professora ou o professor</td>
+</tr>
+<tr>
+<td><code>Este banco já tem a tabela usuario</code></td>
+<td>A string é do seu projeto antigo, ou você já montou</td>
+<td>Confira se é a do <code>helpdesk-2027</code></td>
+</tr>
+<tr>
+<td>O <code>.env</code> foi para o GitHub</td>
+<td>Faltou a linha no <code>.gitignore</code></td>
+<td>Apagar não resolve. No Neon, gere uma senha nova para o usuário na hora (<strong>Reset password</strong>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="so-com-o-celular">Só com o celular</h2>
+<ul>
+<li><strong>Tarefa C:</strong> faça os Passos 2 e 4 no papel e escreva a <code>montar_leitura</code> no Pydroid 3 ou no a-Shell. Confira com <code>print(montar_leitura("Lab 2", 30))</code>: o <code>alerta</code> tem de ser <code>False</code>.</li>
+<li><strong>Tarefa D:</strong> crie o projeto no Neon pelo navegador. No <strong>SQL Editor</strong>, cole e rode o conteúdo do <code>helpdesk.sql</code>, uma vez só, e depois a consulta do Passo 7. O conserto do Passo 8 vai no papel. Não mande a string de conexão para ninguém, nem em print.</li>
+</ul>
+<h2 id="na-correcao">Na correção</h2>
+<p><strong>Esteja pronto para:</strong> dizer o que significa um código que a turma escolher (201, 400, 404 ou 500) e mostrar no GitHub que o <code>.env</code> não está lá.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mensagem</td>
+<td>Os 5 testes passam e você explica o que é o 400</td>
+</tr>
+<tr>
+<td>Pensar como sensor</td>
+<td>As três respostas mostram o que falta: guardar, tentar de novo e não perguntar o tempo todo</td>
+</tr>
+<tr>
+<td>Segredo</td>
+<td>O <code>.env</code> não está no GitHub, o <code>.env.exemplo</code> está, e você explica a diferença</td>
+</tr>
+<tr>
+<td>Consulta segura</td>
+<td>A injeção devolve 0 chamados e você explica por que o <code>%s</code> protege</td>
+</tr>
+</tbody>
+</table></div>
+<p class="questao" id="questao-saep-p3-1"><strong>Questão SAEP P3.1 — Fácil.</strong> Um sensor envia uma leitura por <code>POST</code>, e o servidor responde com o código 400 e o texto “a temperatura precisa ser um número”. O que o técnico deve verificar primeiro?</p>
+<ul class="alternativas">
+<li>A) Se o servidor está ligado.</li>
+<li>B) A mensagem que o sensor está montando.</li>
+<li>C) Se o endereço do servidor existe.</li>
+<li>D) O espaço livre no banco de dados do servidor.</li>
+</ul>
+<p class="questao" id="questao-saep-p3-2"><strong>Questão SAEP P3.2 — Difícil.</strong> Uma equipe percebeu que o arquivo <code>.env</code>, com a senha do banco, está no GitHub há dois dias. Qual é a primeira providência?</p>
+<ul class="alternativas">
+<li>A) Apagar o arquivo e fazer um novo commit.</li>
+<li>B) Tornar o repositório privado.</li>
+<li>C) Gerar uma senha nova no banco, para a antiga deixar de funcionar.</li>
+<li>D) Acrescentar <code>.env</code> ao <code>.gitignore</code>.</li>
+</ul>
+<h2 id="antes-do-ic7-e-do-pa7">Antes do IC7 e do PA7</h2>
+<ul class="checks">
+<li><code>python -m pytest test_sensor.py</code> mostra <code>5 passed</code></li>
+<li>Você sabe a diferença entre <code>GET</code> e <code>POST</code></li>
+<li>O projeto <code>helpdesk-2027</code> está no Neon, com as dez tabelas</li>
+<li>O <code>buscar.py</code> devolve 0 chamados com o texto da injeção</li>
+<li>O <code>.env</code> não está no GitHub nem no computador do laboratório</li>
+</ul>
+<p>Com isso, o caderno termina. Daqui em diante, os livros são os seus.</p>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="parte2.html"><span>Anterior</span><b>Parte 2</b> As funções e as tabelas</a><a class="prox" href="index.html"><span>Fim do caderno</span>Página do caderno</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#tarefa-c-a-mensagem-do-sensor">Tarefa C — A mensagem do sensor</a></li><li class="n3"><a href="#passo-1">1. Quem pede e quem responde</a></li><li class="n3"><a href="#passo-2">2. JSON não é Python</a></li><li class="n3"><a href="#passo-3">3. Faça o papel do sensor</a></li><li class="n3"><a href="#passo-4">4. Pense como sensor</a></li><li class="n2"><a href="#tarefa-d-o-banco-na-nuvem">Tarefa D — O banco na nuvem</a></li><li class="n3"><a href="#passo-5">5. Um banco novo no Neon</a></li><li class="n3"><a href="#passo-6">6. A senha mora fora do código</a></li><li class="n3"><a href="#passo-7">7. Monte e consulte</a></li><li class="n3"><a href="#passo-8">8. A pergunta que vira comando</a></li><li class="n3"><a href="#passo-9">9. Guarde sem o segredo</a></li><li class="n2"><a href="#se-der-errado">Se der errado</a></li><li class="n2"><a href="#so-com-o-celular">Só com o celular</a></li><li class="n2"><a href="#na-correcao">Na correção</a></li><li class="n2"><a href="#antes-do-ic7-e-do-pa7">Antes do IC7 e do PA7</a></li></ol><h3><a href="index.html">Página do caderno</a></h3><ol class="capitulos"><li class="t-geral capitulo"><a href="parte1.html"><b>Parte 1</b> O help desk, o Git e o Python</a></li><li class="t-geral capitulo"><a href="parte2.html"><b>Parte 2</b> As funções e as tabelas</a></li><li class="t-geral capitulo"><a href="parte3.html" aria-current="page"><b>Parte 3</b> A mensagem e o banco na nuvem</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no caderno</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: git push, JOIN, .env"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

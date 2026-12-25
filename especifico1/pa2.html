@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PA2 Do Python ao Java: tipos, decisões, repetições, métodos e coleções | Específico I</title>
+<meta name="description" content="PA2, Do Python ao Java: tipos, decisões, repetições, métodos e coleções. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">PA2</p>
+<h1>Do Python ao Java: tipos, decisões, repetições, métodos e coleções</h1>
+<dl><div><dt>Tempo</dt><dd>12 aulas</dd></div><div><dt>Habilidades</dt><dd>H99, H106</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Leia antes de traduzir</a></li><li class="n3"><a href="#passo-2">2. Cada nome tem um tipo</a></li><li class="n3"><a href="#passo-3">3. Decidir</a></li><li class="n3"><a href="#passo-4">4. Texto não se compara com ==</a></li><li class="n3"><a href="#passo-5">5. Repetir para conferir</a></li><li class="n3"><a href="#passo-6">6. Guardar vários</a></li><li class="n3"><a href="#passo-7">7. O menu</a></li><li class="n3"><a href="#passo-8">8. Mesma entrada, mesma saída</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capPA02">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>A <strong>triagem de chamados do 2º ano, reescrita em Java</strong>: o menu, as perguntas que não aceitam qualquer resposta, a prioridade, o prazo e a fila. A prova de que ficou certo não é a sua palavra: o programa em Python e o programa em Java recebem a <strong>mesma entrada</strong> e precisam dar a <strong>mesma saída</strong>, letra por letra.</p></div><div class="arquivos"><p><a class="botao" href="codigo/pa2.zip" download>Baixar os arquivos do PA2</a></p><details><summary>Ver a lista (20 arquivos)</summary><ul><li><a href="codigo/pa2/lista/ConfereApelido.java">lista/ConfereApelido.java</a></li><li><a href="codigo/pa2/lista/ConfereBrinquedo.java">lista/ConfereBrinquedo.java</a></li><li><a href="codigo/pa2/lista/ConferePassos.java">lista/ConferePassos.java</a></li><li><a href="codigo/pa2/lista/ConfereVotos.java">lista/ConfereVotos.java</a></li><li><a href="codigo/pa2/oficina/.gitattributes">oficina/.gitattributes</a></li><li><a href="codigo/pa2/oficina/.gitignore">oficina/.gitignore</a></li><li><a href="codigo/pa2/oficina/confere/ConferePapelaria.java">oficina/confere/ConferePapelaria.java</a></li><li><a href="codigo/pa2/oficina/entrada.txt">oficina/entrada.txt</a></li><li><a href="codigo/pa2/oficina/papelaria.py">oficina/papelaria.py</a></li><li><a href="codigo/pa2/oficina/rodar.sh">oficina/rodar.sh</a></li><li><a href="codigo/pa2/treino/Iguais.java">treino/Iguais.java</a></li><li><a href="codigo/pa2/treino/Tipos.java">treino/Tipos.java</a></li><li><a href="codigo/pa2/triagem/.gitattributes">triagem/.gitattributes</a></li><li><a href="codigo/pa2/triagem/.gitignore">triagem/.gitignore</a></li><li><a href="codigo/pa2/triagem/confere/ConfereFila.java">triagem/confere/ConfereFila.java</a></li><li><a href="codigo/pa2/triagem/confere/ConfereLeitura.java">triagem/confere/ConfereLeitura.java</a></li><li><a href="codigo/pa2/triagem/confere/ConfereRegras.java">triagem/confere/ConfereRegras.java</a></li><li><a href="codigo/pa2/triagem/entrada.txt">triagem/entrada.txt</a></li><li><a href="codigo/pa2/triagem/rodar.sh">triagem/rodar.sh</a></li><li><a href="codigo/pa2/triagem/triagem.py">triagem/triagem.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>O gancho do <a href="pa1.html">PA1</a> pediu para você abrir o seu programa de triagem do 2º ano. Ele ainda roda? Você ainda entende o que escreveu?</p>
+<p>Se entendeu, repare: faz um ano, e o que ajudou foram os nomes e as funções curtas. Se não entendeu, anote o que faltou, porque alguém vai ler o seu Java no ano que vem. A boa notícia é que <strong>você já sabe programar</strong>. Decidir, repetir, separar em funções e guardar em listas são as mesmas ideias. O que muda é a língua, e a nova é mais exigente: ela quer saber que tipo de coisa cada nome guarda.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Crie a pasta <code>pa2</code> no <code>helpdesk-modelagem</code> e copie os arquivos do capítulo. O trabalho principal é na pasta <code>triagem</code>. Copie para a <code>triagem/src</code> as três classes que já existem no <code>helpdesk-app</code>: <code>Cabecalho</code>, <code>Cartao</code> e <code>Resumo</code>. Primeiro cada pessoa escreve o programa inteiro. No fim, a equipe junta o melhor de cada um.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Leia antes de traduzir</h3><p> O <code>triagem.py</code> é a triagem do 2º ano num arquivo só. Rode e abra dois chamados:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>triagem
+python<span class="w"> </span>triagem.py
+</pre></div>
+<p>Agora leia o código e preencha, no <code>lista.md</code>, uma linha para cada função: o que entra, o que sai e que tipo cada coisa tem. Uma está pronta:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Função</th>
+<th scope="col">Entra</th>
+<th scope="col">Sai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>classificar</code></td>
+<td><code>sala_inteira</code> e <code>impede</code>, verdadeiro ou falso</td>
+<td>um texto: “alta”, “média” ou “baixa”</td>
+</tr>
+</tbody>
+</table></div>
+<p>São seis, sem contar a <code>main</code>. Esse levantamento é metade da tradução.</p>
+<figure id="figura-pa2-1"><a aria-label="Ampliar a figura PA2.1" class="ampliar" href="figuras/figPA21.webp"><img alt="A mesma função em duas caixas. Em Python: def prazo_curto(horas, urgente), limite = 24, if urgente and horas maior que 2, return True, return horas maior que limite. Em Java: boolean prazoCurto(int horas, boolean urgente) abre chave, int limite = 24 ponto e vírgula, if entre parênteses urgente &amp;&amp; horas maior que 2 abre chave, return true, fecha chave, return horas maior que limite, fecha chave. A legenda usa três cores: laranja, o tipo de cada coisa; azul, onde começa e onde termina; verde, a mesma ideia com outra palavra.. A mesma função nas duas línguas. A lógica é igual. O Java acrescenta os tipos e os limites." height="610" loading="lazy" src="figuras/figPA21.webp" width="1600"/></a><figcaption><b>Figura PA2.1</b> A mesma função nas duas línguas. A lógica é igual. O Java acrescenta os tipos e os limites.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">paradigma e linguagem</span></div>
+<p><strong>Paradigma</strong> é o jeito de organizar um programa. No <strong>procedural</strong>, que é o deste capítulo, o programa é um conjunto de funções que recebem dados e devolvem resultados. No <strong>orientado a objetos</strong>, do <a href="pa3.html">PA3</a>, os dados e as funções que cuidam deles moram juntos. Python e Java aceitam os dois. A linguagem é a ferramenta, e o paradigma é o modo de pensar. Quem troca de linguagem sem trocar de paradigma, como você agora, só precisa aprender a escrita nova.</p>
+</div>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Cada nome tem um tipo</h3><p> Em Python, <code>horas = 24</code> basta. Em Java, você diz o tipo <strong>uma vez</strong>, ao criar a variável, e ela não muda mais:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kt">int</span><span class="w"> </span><span class="n">horas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">24</span><span class="p">;</span>
+<span class="n">horas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span><span class="w">          </span><span class="c1">// pode: continua inteiro</span>
+<span class="n">String</span><span class="w"> </span><span class="n">sala</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Lab 2"</span><span class="p">;</span>
+<span class="kt">boolean</span><span class="w"> </span><span class="n">impede</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">temperatura</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">27.5</span><span class="p">;</span>
+</pre></div>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tipo</th>
+<th scope="col">Guarda</th>
+<th scope="col">Em Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td>número inteiro, até cerca de 2 bilhões</td>
+<td><code>int</code></td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>número com casas decimais, com <strong>ponto</strong></td>
+<td><code>float</code></td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td><code>true</code> ou <code>false</code>, com minúscula</td>
+<td><code>bool</code></td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td><strong>uma</strong> letra, com aspas simples: <code>'A'</code></td>
+<td>não tem</td>
+</tr>
+<tr>
+<td><code>String</code></td>
+<td>texto, com aspas duplas</td>
+<td><code>str</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Abra o <code>Tipos.java</code>, na pasta <code>treino</code>. <strong>Antes</strong> de rodar, escreva ao lado de cada linha o que ela vai mostrar. Depois confira:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">java<span class="w"> </span>treino/Tipos.java
+</pre></div>
+<p>(Para um arquivo solto, o <code>java</code> aceita o <code>.java</code> direto e compila na memória. Num projeto, continue com o <code>rodar.sh</code>.)</p>
+<p>Três linhas costumam surpreender. <code>7 / 2</code> dá <code>3</code>, porque inteiro dividido por inteiro dá inteiro. <code>"2" + 1</code> dá <code>21</code>, porque com texto o <code>+</code> junta. E o maior <code>int</code> mais 1 vira um número <strong>negativo</strong>, sem nenhum aviso: a conta não cabe, e o valor dá a volta, como um marcador de quilômetros que zera.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">tipagem estática e dinâmica</span></div>
+<p>Em Python, o tipo é descoberto <strong>quando a linha roda</strong>: é a tipagem <strong>dinâmica</strong>. Em Java, ele é conferido <strong>na compilação</strong>: é a <strong>estática</strong>. Escrever o tipo dá mais trabalho e compra duas coisas: o compilador acusa quem mistura texto com número antes de alguém usar o programa, e quem lê sabe o que o método espera sem ter de adivinhar.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Uma ficha de inscrição de corrida de rua tem estes campos. Diga o tipo de cada um: (a) nome; (b) número de peito; (c) tempo em minutos, com decimais; (d) já pagou; (e) telefone; (f) categoria, A, B ou C. <em>Confira:</em> cinco tipos diferentes aparecem. Por que o telefone não é <code>int</code>, mesmo só tendo algarismos?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Decidir</h3><p> Crie o <code>Regras.java</code> na <code>src</code>, com a primeira regra:</p>
+<div class="code java"><div class="cbar"><span>Regras.java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// Regras.java</span>
+<span class="cm">/** As regras de triagem do help desk. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Regras</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">classificar</span><span class="p">(</span><span class="kt">boolean</span><span class="w"> </span><span class="n">salaInteira</span><span class="p">,</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">impede</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">salaInteira</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="s">"alta"</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">impede</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="s">"média"</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"baixa"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>A condição fica <strong>sempre</strong> entre parênteses, e o bloco, entre chaves. O <code>elif</code> se escreve <code>else if</code>. As palavras viram símbolos: <code>and</code> é <code>&amp;&amp;</code>, <code>or</code> é <code>||</code> e <code>not</code> é <code>!</code>. No lugar do <code>def</code> vem o tipo do que o método devolve, ou <code>void</code>, quando não devolve nada. E o costume dos nomes muda: <code>sala_inteira</code> vira <code>salaInteira</code>, com as palavras grudadas e maiúscula a partir da segunda.</p>
+<p>Para o prazo, o Python usava um dicionário. Quando há uma lista fechada de casos, o Java tem o <code>switch</code>. Acrescente à classe, antes da última chave:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">prazo</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">prioridade</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">prioridade</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="s">"alta"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="s">"média"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">24</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="s">"baixa"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">120</span><span class="p">;</span>
+<span class="w">            </span><span class="k">default</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IllegalArgumentException</span><span class="p">(</span><span class="s">"prioridade desconhecida: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">prioridade</span><span class="p">);</span>
+<span class="w">        </span><span class="p">};</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>Leia assim: “conforme a prioridade, devolva 2, 24 ou 120; em qualquer outro caso, interrompa”. O <code>throw</code> é o <code>raise</code> que você usou no <a href="md4.html">MD4</a>. Sem o <code>default</code>, o compilador reclama, porque ficaria um caso sem resposta.</p>
+<p>Falta uma: <code>atrasado(String prioridade, int horas)</code>, que devolve <code>true</code> quando o chamado passou do prazo. Escreva sozinho e confira:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">bash<span class="w"> </span>rodar.sh<span class="w"> </span>ConfereRegras
+</pre></div>
+<p>São 9 casos. Com 24 horas, um chamado de prioridade média <strong>não</strong> está atrasado.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Uma piscina de bolinhas aceita crianças de 3 a 8 anos, com meia. Qual condição está certa? (a) <code>idade &gt; 3 &amp;&amp; idade &lt; 8 &amp;&amp; temMeia</code>; (b) <code>idade &gt;= 3 &amp;&amp; idade &lt;= 8 &amp;&amp; temMeia</code>; (c) <code>idade &gt;= 3 || idade &lt;= 8 &amp;&amp; temMeia</code>. <em>Confira:</em> teste cada uma com 3 anos, 8 anos e 40 anos, todos com meia. Uma delas deixa entrar o adulto.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Texto não se compara com ==</h3><p> Rode o <code>Iguais.java</code>, da pasta <code>treino</code>, e digite <code>alta</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">java<span class="w"> </span>treino/Iguais.java
+</pre></div>
+<div class="code plain"><pre tabindex="0">Digite alta: alta
+false
+true
+</pre></div>
+<p>A primeira linha compara com <code>==</code>, e a segunda, com <code>equals</code>. As duas palavras são iguais, e o <code>==</code> diz que não!</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o mesmo objeto ou o mesmo conteúdo</span></div>
+<p>Uma <code>String</code> é um <strong>objeto</strong>, e a variável guarda o <strong>endereço</strong> dele. O <code>==</code> pergunta “é o <strong>mesmo</strong> objeto?”. O <code>equals</code> pergunta “o <strong>conteúdo</strong> é igual?”. Duas pessoas com a mesma camiseta passam no <code>equals</code>, mas não são a mesma pessoa. Com <code>int</code>, <code>double</code>, <code>boolean</code> e <code>char</code>, a variável guarda o próprio valor, e o <code>==</code> está certo. O perigo é que, às vezes, o <code>==</code> com texto <strong>funciona</strong>, porque o Java reaproveita textos escritos no código. O defeito aparece só com o que vem de fora.</p>
+</div>
+<p>Agora crie o <code>Leitura.java</code>. O <code>IO.readln</code> é o <code>input</code> do Java:</p>
+<div class="code java"><div class="cbar"><span>Leitura.java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// Leitura.java</span>
+<span class="cm">/** Pergunta no terminal e só aceita resposta que serve. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Leitura</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">lerSimNao</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">pergunta</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">String</span><span class="w"> </span><span class="n">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IO</span><span class="p">.</span><span class="na">readln</span><span class="p">(</span><span class="n">pergunta</span><span class="p">).</span><span class="na">strip</span><span class="p">().</span><span class="na">toLowerCase</span><span class="p">();</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">texto</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="s">"s"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">texto</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="s">"n"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Responda s ou n."</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>O <code>while</code> é igual ao do Python, com parênteses e chaves. Acrescente <code>lerTexto(String pergunta)</code>, que insiste até vir alguma coisa e avisa <code>Escreva alguma coisa.</code>. <em>Dica:</em> <code>texto.isEmpty()</code> diz se está vazio, e o <code>!</code> na frente inverte.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Repetir para conferir</h3><p> O que o terminal devolve é sempre <strong>texto</strong>. Para virar número, existe o <code>Integer.parseInt(texto)</code>. Só que, com <code>três</code> ou <code>12a</code>, ele interrompe o programa. Antes de converter, confira letra por letra:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">ehInteiro</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">texto</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">texto</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">texto</span><span class="p">.</span><span class="na">length</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">texto</span><span class="p">.</span><span class="na">length</span><span class="p">();</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Character</span><span class="p">.</span><span class="na">isDigit</span><span class="p">(</span><span class="n">texto</span><span class="p">.</span><span class="na">charAt</span><span class="p">(</span><span class="n">i</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>O <code>for</code> do Java tem três partes, separadas por <code>;</code>: <strong>onde começa</strong> (<code>int i = 0</code>), <strong>até quando</strong> (<code>i &lt; texto.length()</code>) e <strong>o que muda a cada volta</strong> (<code>i++</code>, que soma 1). É o <code>for i in range(len(texto))</code>. O <code>charAt(i)</code> pega a letra da posição <code>i</code>, contando do zero.</p>
+<p>O limite de 6 algarismos não é enfeite: um número de 20 algarismos não cabe num <code>int</code>, e o <code>parseInt</code> pararia o programa.</p>
+<p>Escreva agora <code>lerInteiro(String pergunta)</code>, que usa o <code>ehInteiro</code> e avisa <code>Digite só números, como 3.</code>. Confira com <code>bash rodar.sh ConfereLeitura</code>: são 7 casos.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">nunca confie no que foi digitado</span></div>
+<p>Todo dado que vem de fora é conferido <strong>na entrada</strong>, num lugar só. O resto do programa trabalha tranquilo. O aviso diz o que fazer, com um exemplo: “Digite só números, como 3” ajuda. “Entrada inválida” não ajuda. É o que você testou com pessoas no <a href="md6.html">MD6</a>.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Quantas vezes cada laço escreve “oi”? (a) <code>for (int i = 0; i &lt; 5; i++)</code>; (b) <code>for (int i = 1; i &lt;= 5; i++)</code>; (c) <code>for (int i = 0; i &lt;= 5; i++)</code>; (d) <code>for (int i = 5; i &gt; 0; i--)</code>; (e) <code>for (int i = 0; i &lt; 5; i--)</code>. <em>Confira:</em> três deles escrevem 5 vezes. Um escreve uma vez a mais. E o último?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Guardar vários</h3><p> A lista do Python é o <strong><code>ArrayList</code></strong> do Java. Entre <code>&lt;</code> e <code>&gt;</code>, você diz o que cabe dentro:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">salas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+<span class="n">salas</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="s">"Lab 2"</span><span class="p">);</span><span class="w">              </span><span class="c1">// append</span>
+<span class="n">salas</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span><span class="w">                    </span><span class="c1">// salas[0]</span>
+<span class="n">salas</span><span class="p">.</span><span class="na">size</span><span class="p">();</span><span class="w">                    </span><span class="c1">// len(salas)</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">sala</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">salas</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span><span class="w">    </span><span class="c1">// for sala in salas</span>
+</pre></div>
+<p>Ele fica guardado numa biblioteca que vem com o Java. Por isso, a primeira linha do arquivo o traz: <code>import java.util.ArrayList;</code>.</p>
+<p>No Python, cada chamado era um dicionário com quatro chaves de tipos diferentes. Aqui, uma lista só aceita <strong>um</strong> tipo. Por enquanto, vamos usar quatro listas, uma para cada informação:</p>
+<figure id="figura-pa2-2"><a aria-label="Ampliar a figura PA2.2" class="ampliar" href="figuras/figPA22.webp"><img alt="Quatro listas lado a lado, com as posições 0 a 3 à esquerda. salas, ArrayList de String: Lab 2, Biblioteca, Lab 2, 105. problemas, ArrayList de String: Mouse falhando, Sem internet, Conta bloqueada, Projetor sem som. prioridades, ArrayList de String: baixa, alta, média, média. horas, ArrayList de Integer: 130, 1, 24, 25. A linha da posição 1 está destacada nas quatro. O texto diz: um chamado é uma linha inteira, a posição 1 das quatro listas. Se uma lista perder um item sozinha, os dados de um chamado passam para outro, e o Java não avisa.. Quatro listas que precisam andar juntas. Funciona, e é frágil. No PA3 você troca isso por algo melhor." height="650" loading="lazy" src="figuras/figPA22.webp" width="1600"/></a><figcaption><b>Figura PA2.2</b> Quatro listas que precisam andar juntas. Funciona, e é frágil. No <a href="pa3.html">PA3</a> você troca isso por algo melhor.</figcaption></figure>
+<p>Repare no <code>ArrayList&lt;Integer&gt;</code>. Dentro de uma coleção só cabem objetos, e o <code>Integer</code> é o <code>int</code> embrulhado num objeto. O Java embrulha e desembrulha sozinho.</p>
+<p>Crie o <code>Fila.java</code>. O primeiro método conta os atrasados e precisa da posição, porque olha duas listas ao mesmo tempo:</p>
+<div class="code java"><div class="cbar"><span>Fila.java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// Fila.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayList</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.HashMap</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Map</span><span class="p">;</span>
+
+<span class="cm">/** Mostra e conta os chamados abertos. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Fila</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">contarAtrasados</span><span class="p">(</span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">prioridades</span><span class="p">,</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">horas</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">atrasados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">prioridades</span><span class="p">.</span><span class="na">size</span><span class="p">();</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Regras</span><span class="p">.</span><span class="na">atrasado</span><span class="p">(</span><span class="n">prioridades</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">horas</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="n">i</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">atrasados</span><span class="o">++</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">atrasados</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">contarPorSala</span><span class="p">(</span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">salas</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">contagem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HashMap</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">sala</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">salas</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">contagem</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="n">sala</span><span class="p">,</span><span class="w"> </span><span class="n">contagem</span><span class="p">.</span><span class="na">getOrDefault</span><span class="p">(</span><span class="n">sala</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">contagem</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>O <strong><code>HashMap</code></strong> é o dicionário. O <code>put</code> guarda, e o <code>getOrDefault(sala, 0)</code> é o <code>.get(sala, 0)</code> que você conhece. Confira com <code>bash rodar.sh ConfereFila</code>: são 4 casos.</p>
+<p>Faltam dois métodos, e os dois são <code>void</code>, porque só mostram:</p>
+<ul>
+<li><code>mostrarSalas(ArrayList&lt;String&gt; salas)</code>: chama o <code>contarPorSala</code> e escreve uma linha para cada sala, como <code>Lab 2: 2</code>. <em>Dica:</em> <code>for (String sala : contagem.keySet())</code>.</li>
+<li><code>mostrar(salas, problemas, prioridades, horas)</code>, com os quatro tipos: os chamados do mais urgente ao menos urgente, com o <code>Cartao.montar</code>, e no fim o <code>Resumo.montar</code>. <em>Dica:</em> um laço dentro do outro. O de fora passa por <code>List.of("alta", "média", "baixa")</code>, e o de dentro passa por todos os chamados e mostra só os daquela prioridade. O número do chamado é a posição mais 1.</li>
+</ul>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">nomes que seguem a casa</span></div>
+<p>Cada linguagem tem um costume, e quem é da área percebe na hora. Em Java: classe com maiúscula (<code>Fila</code>), método e variável em <em>camelCase</em> (<code>contarPorSala</code>), constante toda em maiúsculas (<code>LIMITE_RESPOSTA</code>), um arquivo para cada classe. Escrever <code>Contar_por_sala</code> compila, mas soa como um sotaque muito forte.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O menu</h3><p> Crie o <code>Principal.java</code>, que só conversa com a pessoa e chama as outras classes:</p>
+<div class="code java"><div class="cbar"><span>Principal.java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// Principal.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.ArrayList</span><span class="p">;</span>
+
+<span class="cm">/** O menu da triagem. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Principal</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">salas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">problemas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">prioridades</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">horas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">Cabecalho</span><span class="p">.</span><span class="na">montar</span><span class="p">(</span><span class="s">"Escola do Bairro"</span><span class="p">,</span><span class="w"> </span><span class="s">"07/06/2027"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">opcao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">opcao</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="s">"0"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"1 abrir | 2 ver a fila | 3 contar por sala | 0 sair"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">opcao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IO</span><span class="p">.</span><span class="na">readln</span><span class="p">(</span><span class="s">"Opção: "</span><span class="p">).</span><span class="na">strip</span><span class="p">();</span>
+<span class="w">            </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">opcao</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="s">"1"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">salas</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">Leitura</span><span class="p">.</span><span class="na">lerTexto</span><span class="p">(</span><span class="s">"Sala: "</span><span class="p">));</span>
+<span class="w">                    </span><span class="c1">// complete: problema, horas, as duas perguntas e a prioridade</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="s">"2"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Fila</span><span class="p">.</span><span class="na">mostrar</span><span class="p">(</span><span class="n">salas</span><span class="p">,</span><span class="w"> </span><span class="n">problemas</span><span class="p">,</span><span class="w"> </span><span class="n">prioridades</span><span class="p">,</span><span class="w"> </span><span class="n">horas</span><span class="p">);</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="s">"3"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Fila</span><span class="p">.</span><span class="na">mostrarSalas</span><span class="p">(</span><span class="n">salas</span><span class="p">);</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="s">"0"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Até logo!"</span><span class="p">);</span>
+<span class="w">                </span><span class="k">default</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Escolha 1, 2, 3 ou 0."</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>Complete o caso <code>"1"</code>, olhando a <code>main</code> do Python. As perguntas, a ordem e os textos têm de ser <strong>iguais</strong>. No fim, ele mostra <code>Chamado #1: prioridade alta, prazo de 2 h</code>. Rode com <code>bash rodar.sh</code> e abra um chamado.</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Mesma entrada, mesma saída</h3><p> Testar digitando cansa, e ninguém digita igual duas vezes. O <code>entrada.txt</code> traz tudo o que uma pessoa digitaria, com alguns enganos no meio. O <code>&lt;</code> manda o arquivo para o programa como se fosse o teclado, e o <code>&gt;</code> guarda o que apareceria na tela:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-X<span class="w"> </span>utf8<span class="w"> </span>triagem.py<span class="w"> </span>&lt;<span class="w"> </span>entrada.txt<span class="w"> </span>&gt;<span class="w"> </span>python.txt
+bash<span class="w"> </span>rodar.sh<span class="w"> </span>&lt;<span class="w"> </span>entrada.txt<span class="w"> </span>&gt;<span class="w"> </span>java.txt
+diff<span class="w"> </span>python.txt<span class="w"> </span>java.txt
+</pre></div>
+<p>O <code>diff</code> compara os dois arquivos e mostra só o que é <strong>diferente</strong>. Se não mostrar nada, são iguais. É bem provável que mostre isto:</p>
+<div class="code plain"><pre tabindex="0">24,25c24,25
+&lt; Opção: Lab 2: 2
+&lt; Biblioteca: 1
+---
+&gt; Opção: Biblioteca: 1
+&gt; Lab 2: 2
+</pre></div>
+<p>As linhas com <code>&lt;</code> são do primeiro arquivo, o do Python, e as com <code>&gt;</code>, do seu. As contas estão certas, e a <strong>ordem</strong> não. O dicionário do Python guarda a ordem de chegada. O <code>HashMap</code> não promete ordem nenhuma. Quem promete é o <strong><code>LinkedHashMap</code></strong>. Troque no <code>import</code> e no <code>new</code> e rode de novo.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">reescrever pede uma referência</span></div>
+<p>Empresas trocam sistemas antigos o tempo todo, e o maior risco é mudar o comportamento sem perceber. Por isso, o programa antigo vira a <strong>referência</strong>: a mesma entrada passa pelos dois, e cada diferença é explicada. Primeiro fique igual. Só depois melhore, em outro commit. Se você muda e melhora ao mesmo tempo, nunca sabe de onde veio a diferença.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Uma professora copiou as notas de um caderno para uma planilha. Em vez de reler tudo, ela somou as notas nos dois lugares e deu a mesma soma. <em>Confira:</em> cite dois enganos que a soma <strong>não</strong> pega. O <code>diff</code> pegaria?</p>
+<p>Agora, a equipe. Cada pessoa leva <strong>uma</strong> classe para o <code>helpdesk-app</code>, pelo caminho do <a href="pa1.html">PA1</a>: ramo, pedido, revisão e merge.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Ramo</th>
+<th scope="col">Leva</th>
+<th scope="col">Quem revisa confere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>regras</code></td>
+<td><code>Regras.java</code> e o <code>ConfereRegras.java</code></td>
+<td>9 de 9, e os limites</td>
+</tr>
+<tr>
+<td><code>leitura</code></td>
+<td><code>Leitura.java</code> e o <code>ConfereLeitura.java</code></td>
+<td>7 de 7, e uma resposta esquisita</td>
+</tr>
+<tr>
+<td><code>fila</code></td>
+<td><code>Fila.java</code> e o <code>ConfereFila.java</code></td>
+<td>4 de 4. Entra depois da <code>Regras</code>. Por quê?</td>
+</tr>
+<tr>
+<td><code>menu</code></td>
+<td><code>Principal.java</code>, <code>triagem.py</code> e <code>entrada.txt</code></td>
+<td>O <code>diff</code> sai vazio. É o último a entrar</td>
+</tr>
+</tbody>
+</table></div>
+<p>O <code>Principal</code> antigo, com os três chamados fixos, dá lugar ao menu. Antes de abrir o pedido, comparem as versões dos colegas e escolham a mais fácil de ler. Com tudo na <code>main</code>, rodem o <code>diff</code> mais uma vez e marquem:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>pull
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>app-v0.2<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Triagem do 2º ano em Java, igual à de Python"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>app-v0.2
+</pre></div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>incompatible types: possible lossy conversion from double to int</code></td>
+<td>Um número com decimais não cabe num <code>int</code> sem perder a parte quebrada</td>
+<td>Use <code>double</code>, ou arredonde de propósito com <code>Math.round</code></td>
+</tr>
+<tr>
+<td><code>incompatible types: int cannot be converted to boolean</code>, num <code>if</code></td>
+<td>Você escreveu <code>if (horas = 2)</code></td>
+<td>Um <code>=</code> guarda; dois <code>==</code> comparam</td>
+</tr>
+<tr>
+<td><code>missing return statement</code></td>
+<td>Existe um caminho em que o método não devolve nada</td>
+<td>Escreva o <code>return</code> do último caso</td>
+</tr>
+<tr>
+<td><code>variable ... might not have been initialized</code></td>
+<td>A variável foi criada e usada sem receber valor</td>
+<td>Dê um valor ao criar</td>
+</tr>
+<tr>
+<td><code>cannot find symbol</code>, <code>class ArrayList</code></td>
+<td>Falta o <code>import</code></td>
+<td><code>import java.util.ArrayList;</code> no topo</td>
+</tr>
+<tr>
+<td><code>unexpected type</code>, <code>required: reference</code>, <code>found: int</code></td>
+<td>Você escreveu <code>ArrayList&lt;int&gt;</code></td>
+<td><code>ArrayList&lt;Integer&gt;</code></td>
+</tr>
+<tr>
+<td><code>IndexOutOfBoundsException: Index 4 out of bounds for length 4</code></td>
+<td>Uma volta a mais: a última posição é <code>size() - 1</code></td>
+<td>Troque <code>&lt;=</code> por <code>&lt;</code> no <code>for</code></td>
+</tr>
+<tr>
+<td><code>NumberFormatException: For input string: "12a"</code></td>
+<td>O <code>parseInt</code> recebeu algo que não é número</td>
+<td>Confira antes, com o <code>ehInteiro</code></td>
+</tr>
+<tr>
+<td>O menu diz <code>Escolha 1, 2, 3 ou 0</code> com tudo certo</td>
+<td>Sobrou um espaço, ou a comparação usa <code>==</code></td>
+<td><code>.strip()</code> na leitura e <code>equals</code> na comparação</td>
+</tr>
+<tr>
+<td>O <code>diff</code> mostra <strong>todas</strong> as linhas</td>
+<td>Os arquivos têm codificação ou fim de linha diferentes</td>
+<td>Rode com o <code>-X utf8</code> e o <code>rodar.sh</code>, como no Passo 8</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Traduzir código é uma das coisas que a IA faz melhor, e você acabou de criar a ferramenta para conferir. Peça: “traduza esta função de Python para Java, sem mudar o comportamento, em um método <code>static</code>”. Faça isso com o <code>mostrar_salas</code> <strong>depois</strong> de escrever o seu, ponha a versão dela no projeto e rode o <code>diff</code>. Ela usou <code>HashMap</code> ou <code>LinkedHashMap</code>? Avisou que a ordem muda?</p>
+<p>Se a tradução vier com <code>stream()</code>, <code>record</code> ou outra coisa que você não conhece, peça uma versão com <code>for</code>. O que entra no projeto é o que a equipe consegue explicar na revisão.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Num compilador de Java no navegador do celular, dá para treinar métodos curtos, como o <code>ehInteiro</code>. Muitos usam uma versão antiga, sem o <code>IO.readln</code>: teste chamando o método direto no <code>main</code>, com um texto fixo. Sem internet, escreva a tabela de tradução Python e Java no papel, de memória, e confira depois. É um ótimo jeito de achar o que ainda não entrou.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tipagem estática, tipagem dinâmica</td>
+<td>Static typing, dynamic typing</td>
+</tr>
+<tr>
+<td>Paradigma procedural</td>
+<td>Procedural paradigm</td>
+</tr>
+<tr>
+<td>Método que não devolve valor</td>
+<td>Void method</td>
+</tr>
+<tr>
+<td>Parâmetro</td>
+<td>Parameter</td>
+</tr>
+<tr>
+<td>Laço</td>
+<td>Loop</td>
+</tr>
+<tr>
+<td>Coleção</td>
+<td>Collection</td>
+</tr>
+<tr>
+<td>Lista que cresce</td>
+<td>ArrayList</td>
+</tr>
+<tr>
+<td>Dicionário</td>
+<td>Map, HashMap</td>
+</tr>
+<tr>
+<td>Estouro de inteiro</td>
+<td>Integer overflow</td>
+</tr>
+<tr>
+<td>Reescrever em outra linguagem</td>
+<td>To port</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Acrescente a opção <strong>4, fechar um chamado</strong>: a pessoa digita o número, e ele sai da fila. O item precisa sair das <strong>quatro</strong> listas, na mesma posição, e um número que não existe recebe um aviso. <em>Dica:</em> <code>lista.remove(posicao)</code>. <em>Confira:</em> abra três chamados, feche o 1 e veja a fila. O que aconteceu com o número dos outros dois? Escreva por que isso é um problema para quem anotou “o meu é o 3”.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Que tipo?</strong> Escolha o tipo e escreva a linha em Java: (a) a temperatura do forno, com meio grau; (b) se a loja abre no domingo; (c) a inicial do sobrenome; (d) o CEP; (e) quantos irmãos. <em>Confira:</em> são cinco tipos diferentes. O CEP pode começar com zero. O que isso decide?</li>
+<li><strong>Ache o que não compila.</strong> Sem rodar, diga qual das linhas o compilador recusa e por quê: (a) <code>int nota = 7.5;</code>; (b) <code>double nota = 7;</code>; (c) <code>String nome = 'Ana';</code>; (d) <code>boolean ok = 1;</code>; (e) <code>int total = "3" + 2;</code>. <em>Confira:</em> quatro são recusadas. A que passa guarda que valor?</li>
+<li><strong>Traduza a condição.</strong> Escreva em Java: (a) <code>if idade &gt;= 18 and not suspenso:</code>; (b) <code>if dia == "sábado" or dia == "domingo":</code>; (c) <code>if not (chuva and vento):</code>. <em>Confira:</em> a (b) não tem nenhum <code>==</code>.</li>
+<li><strong>Teste de mesa.</strong> Preencha uma tabela com <code>i</code> e <code>soma</code> a cada volta: <code>int soma = 0; for (int i = 1; i &lt;= 4; i++) { soma += i * 2; }</code>. <em>Confira:</em> termina com <code>soma</code> igual a 20. Quanto vale o <code>i</code> quando o laço para?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Do Python para o Java.</strong> Reescreva como método <code>static</code>, com os tipos: <code>def saudacao(nome, hora): return "Bom dia, " + nome if hora &lt; 12 else "Boa tarde, " + nome</code>. <em>Confira:</em> teste com 11 e com 12. Escreva com <code>if</code>, sem procurar um atalho.</li>
+<li><strong>A montanha-russa.</strong> Crie a classe <code>Brinquedo</code>, com <code>entrada(int altura, boolean comAdulto)</code>, em centímetros. Com 140 ou mais, <code>entra</code>. De 120 a 139, <code>entra</code> com adulto e <code>só com adulto</code> sem. Abaixo de 120, <code>não entra</code>. <em>Confira:</em> na pasta <code>lista</code>, os 5 casos ficam certos:</li>
+</ol>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">javac<span class="w"> </span>-d<span class="w"> </span>bin<span class="w"> </span>ConfereBrinquedo.java
+java<span class="w"> </span>-Dstdout.encoding<span class="o">=</span>UTF-8<span class="w"> </span>-cp<span class="w"> </span>bin<span class="w"> </span>ConfereBrinquedo
+</pre></div>
+<ol start="7">
+<li><strong>Os passos da semana.</strong> Um relógio conta os passos de cada dia. Crie a classe <code>Passos</code>, com quatro métodos que recebem um <code>ArrayList&lt;Integer&gt;</code>: <code>total</code>, <code>maior</code>, <code>diasNaMeta</code> (recebe também a meta) e <code>media</code>, sem a parte quebrada. <em>Confira:</em> o <code>ConferePassos</code> mostra 5 de 5. O que a média faz com uma lista vazia?</li>
+<li><strong>O caso que falta.</strong> O <code>ConfereRegras</code> testa 24 e 25 horas para a prioridade média. Escreva mais <strong>quatro</strong> casos, dois para a alta e dois para a baixa, sempre no limite. <em>Confira:</em> agora são 13. Troque um <code>&gt;</code> por <code>&gt;=</code> no <code>atrasado</code> e veja quantos acusam.</li>
+<li><strong>A entrada maldosa.</strong> Crie o <code>entrada2.txt</code>, com um roteiro que tente derrubar os dois programas: espaços, letras no lugar de número, opção vazia, <code>S</code> maiúsculo. <em>Confira:</em> o <code>diff</code> continua vazio. Se um dos dois parou com erro, qual foi, e com que linha? O arquivo precisa terminar com <code>0</code>: descubra o que acontece sem ele.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Mapa ou switch?</strong> O Python guardava os prazos num dicionário, e o seu Java usa <code>switch</code>. Reescreva o <code>prazo</code> com um <code>Map.of("alta", 2, "média", 24, "baixa", 120)</code>. <em>Confira:</em> o <code>ConfereRegras</code> continua com 9 de 9. O que cada versão faz com “urgente”? Qual você prefere, e por quê?</li>
+<li><strong>Dinheiro não é double.</strong> Some dez vezes <code>0.1</code> num <code>double</code> e mostre. Depois some dez vezes <code>10</code> num <code>int</code>, em centavos. <em>Confira:</em> o primeiro não dá 1. Explique para um cliente por que o sistema dele guarda centavos.</li>
+<li><strong>A quinta lista.</strong> A coordenação pede para guardar também <strong>quem abriu</strong> cada chamado. Sem programar, liste tudo o que você teria de mudar, método por método. <em>Confira:</em> conte os lugares. O que aconteceria se você esquecesse um? Guarde a resposta: o <a href="pa3.html">PA3</a> começa por ela.</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>O dicionário de bolso.</strong> Monte uma tabela com 15 linhas, Python de um lado e Java do outro: o que você mais esquece. <em>Confira:</em> tem pelo menos dois exemplos de cada: tipo, decisão, laço, lista e dicionário. Faça à mão e use na próxima aula.</li>
+<li><strong>O tabuleiro.</strong> Com um <code>for</code> dentro do outro, desenhe um tabuleiro de 8 por 8 com <code>#</code> e <code>.</code> alternados. <em>Dica:</em> a soma da linha com a coluna é par ou ímpar? O <code>System.out.print</code> escreve sem pular linha. <em>Confira:</em> a primeira linha começa com <code>#</code>, e a segunda, com <code>.</code>.</li>
+<li><strong>Quem está mentindo?</strong> Leia sem rodar: <code>String a = "sol"; String b = "sol"; String c = IO.readln("");</code>, e a pessoa digita <code>sol</code>. Diga o resultado de <code>a.equals(c)</code>, <code>a == c</code> e <code>a == b</code>. <em>Confira:</em> rode. O terceiro surpreendeu? Por que ele é o mais perigoso dos três?</li>
+<li><strong>O apelido do jogo.</strong> Um jogo aceita apelidos de 3 a 12 letras ou números, sem espaço, começando com letra. Crie a classe <code>Apelido</code>, com <code>valido(String apelido)</code>. <em>Dica:</em> <code>Character.isLetter</code> e <code>Character.isLetterOrDigit</code>. <em>Confira:</em> o <code>ConfereApelido</code> mostra 7 de 7.</li>
+<li><strong>O nome do mascote.</strong> A turma votou no nome do robô. Crie a classe <code>Votos</code>, com <code>vencedor(ArrayList&lt;String&gt; votos)</code>, que devolve o mais votado, <code>empate</code> ou <code>sem votos</code>. <em>Confira:</em> o <code>ConfereVotos</code> mostra 5 de 5.</li>
+<li><strong>O compilador humano (em trio, 20 minutos).</strong> Uma pessoa escreve um método de até seis linhas, com <strong>um</strong> erro escondido. A segunda é o compilador: lê em voz alta e só pode dizer a linha e o que esperava. A terceira conserta sem ver a folha inteira. Troquem os papéis. <em>Confira:</em> depois de três rodadas, escrevam qual erro foi o mais difícil de achar.</li>
+<li><strong>Quanto cabe? (no celular)</strong> Pesquise o que aconteceu com o contador de visualizações de um vídeo muito famoso, no YouTube, em 2014. <em>Confira:</em> explique em três linhas o que isso tem a ver com o <code>int</code> e diga que tipo do Java resolve.</li>
+<li><strong>A regra da sua casa.</strong> Escolha uma decisão que a sua família toma sempre do mesmo jeito, como quem lava a louça ou quando se pede comida. Escreva um método em Java que decide. <em>Confira:</em> tem pelo menos dois parâmetros e três resultados. Mostre a alguém da casa e pergunte que caso você esqueceu.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>O balcão da papelaria.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Copie a pasta <code>oficina</code> para dentro da <code>pa2</code>.</p>
+<p>Uma papelaria usa um programa em Python no balcão de impressão. Ele funciona, mas o novo computador do caixa só roda programas em Java. O que se sabe:</p>
+<ol>
+<li>“Até 10 páginas, 50 centavos cada. De 11 a 50, sai a 40. Mais que isso, 30.”</li>
+<li>“Colorido custa o triplo.”</li>
+<li>“Se a pessoa volta no mesmo dia, eu somo na conta dela.”</li>
+<li>“O fechamento tem de sair <strong>igualzinho</strong> ao de hoje, porque a contadora confere linha por linha.”</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Ler (10 min)</td>
+<td>Rode o <code>papelaria.py</code> e faça a tabela: o que entra, o que sai e o tipo</td>
+<td>O dinheiro está em centavos, num <code>int</code></td>
+</tr>
+<tr>
+<td>2. Preços (20 min)</td>
+<td>Crie a pasta <code>src</code> e a classe <code>Tabela</code>, com <code>precoDaPagina(int paginas)</code>, <code>total(int paginas, boolean colorido)</code> e <code>emReais(int centavos)</code></td>
+<td><code>bash rodar.sh ConferePapelaria</code> mostra 8 de 8</td>
+</tr>
+<tr>
+<td>3. Balcão (30 min)</td>
+<td>O <code>Principal</code>, com o laço dos clientes e a conta de cada um</td>
+<td>Aceita dois pedidos da mesma pessoa e recusa <code>onze</code> e <code>0</code></td>
+</tr>
+<tr>
+<td>4. Comparar (10 min)</td>
+<td>O <code>diff</code> com o <code>entrada.txt</code></td>
+<td>Sai vazio, inclusive a ordem dos clientes</td>
+</tr>
+<tr>
+<td>5. Quebrar (10 min)</td>
+<td>Um <code>entrada2.txt</code> com 10, 11, 50 e 51 páginas, colorido e preto</td>
+<td>O <code>diff</code> continua vazio</td>
+</tr>
+<tr>
+<td>6. A mudança (15 min)</td>
+<td>“Agora, quem gastar mais de R$ 20 no dia ganha 10% no fechamento.”</td>
+<td>O <code>diff</code> mostra <strong>só</strong> as linhas que deviam mudar, e você explica cada uma</td>
+</tr>
+<tr>
+<td>7. Trocar (15 min)</td>
+<td>O colega roda o seu programa com a entrada dele</td>
+<td>Nenhum erro na tela, ou uma Issue com a linha</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>O leitor clássico.</strong> Em quase todo material de Java você vai ver <code>Scanner leitor = new Scanner(System.in);</code>. Faça um programa que leia uma idade com <code>nextInt()</code> e, logo depois, um nome com <code>nextLine()</code>. O nome vem vazio! Pesquise o motivo e escreva o conserto.</li>
+<li><strong>Cinco línguas.</strong> O <a href="md7.html">MD7</a> trouxe a triagem também em JavaScript, PHP e Rust. Compare a função <code>classificar</code> nas cinco. Que duas são as mais parecidas? Em quais o tipo é obrigatório?</li>
+<li><strong>Quanto demora?</strong> Some os números de 1 a 500 milhões em Python e em Java, com um <code>for</code>, e meça com <code>time</code> na frente do comando. Use <code>long</code> no Java. Quantas vezes um foi mais rápido? Isso importa para um menu de help desk?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>A tabela do Passo 1 está no <code>lista.md</code>, com as seis funções e os tipos</li>
+<li><code>ConfereRegras</code>, <code>ConfereLeitura</code> e <code>ConfereFila</code> mostram tudo certo</li>
+<li>O <code>diff</code> entre o Python e o Java sai vazio</li>
+<li>Nenhuma comparação de texto usa <code>==</code></li>
+<li>Cada classe entrou no <code>helpdesk-app</code> por um pedido aprovado por outra pessoa</li>
+<li>A tag <code>app-v0.2</code> está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que é tipagem estática? Que erro ela pega antes?</li>
+<li>Por que se usa <code>equals</code>, e não <code>==</code>, para comparar textos?</li>
+<li>O que cada uma das três partes do <code>for</code> faz?</li>
+<li>Que diferença há entre <code>ArrayList</code> e <code>HashMap</code>?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>O que mostra <code>System.out.println(9 / 2 + " e " + 9 % 2);</code>? E <code>"9" + 2</code>?</li>
+<li>Um <code>for</code> vai de <code>0</code> a <code>i &lt;= lista.size()</code>. O que acontece, e em que volta?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Python é melhor, porque escreve menos.” Responda com uma situação em que você escolheria Python e uma em que escolheria Java.</li>
+<li>O <code>diff</code> saiu vazio. Isso prova que o programa em Java está certo? O que mais você precisaria saber?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — A tradução comentada.</strong> Escolha uma função <strong>sua</strong>, de qualquer capítulo do 2º ano, com pelo menos uma decisão e um laço. Reescreva em Java, com um programa que a testa em três casos. Entregue as duas versões lado a lado e comente três diferenças: uma que deu mais trabalho, uma que evitou um engano e uma que você ainda acha estranha.</p>
+<p><strong>Tarefa 2 — Uma regra do seu projeto.</strong> No projeto do seu grupo, escolha <strong>uma</strong> regra que decide alguma coisa: quem pode, quanto custa, o que vem primeiro. Escreva um método em Java que a cumpra, com pelo menos cinco casos conferidos, incluindo os limites. Se o programa ainda não existe, comece por a regra que alguém aplica de cabeça hoje. Mostre a quem conhece o assunto e anote um caso que você não tinha previsto. O código entra no repositório por um pedido revisado.</p>
+<p><strong>Na correção, esteja pronto para:</strong> receber um caso novo e dizer, <strong>antes</strong> de rodar, o que o seu método vai responder.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tradução</td>
+<td>Tem o mesmo comportamento e segue os costumes do Java</td>
+</tr>
+<tr>
+<td>Tipos</td>
+<td>Cada tipo tem um motivo, e nenhum texto é comparado com <code>==</code></td>
+</tr>
+<tr>
+<td>Casos</td>
+<td>Cinco ou mais, com os dois lados de cada limite</td>
+</tr>
+<tr>
+<td>Explicação</td>
+<td>Prevê a resposta de um caso novo e mostra a linha que decide</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-pa2-1"><strong>Questão SAEP PA2.1 — Média.</strong> Um programa em Java para uma cancela lê a placa digitada pelo porteiro na variável <code>lida</code> e a compara com a placa autorizada: <code>if (lida == autorizada)</code>. O porteiro digita a placa certa, sem espaços, e a cancela não abre. Qual correção resolve o problema?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Trocar a condição por <code>lida.equals(autorizada)</code>, que compara o conteúdo dos textos.</li>
+<li><strong>B)</strong> Trocar a condição por <code>lida = autorizada</code>, que torna os dois textos iguais.</li>
+<li><strong>C)</strong> Declarar as duas variáveis como <code>char</code>, que aceita a comparação com <code>==</code>.</li>
+<li><strong>D)</strong> Converter as duas placas com <code>Integer.parseInt</code> antes de comparar.</li>
+</ul>
+<p class="questao" id="questao-saep-pa2-2"><strong>Questão SAEP PA2.2 — Difícil.</strong> Uma empresa reescreve em Java um relatório que existe em Python. Com os mesmos dados, os totais por cidade são iguais, mas as cidades saem em outra ordem, e o sistema que recebe o relatório depende da ordem de chegada. No código em Java, os totais ficam num <code>HashMap</code>. O que a equipe deve fazer?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Manter como está, porque os totais conferem e a ordem é só aparência.</li>
+<li><strong>B)</strong> Ordenar as cidades em ordem alfabética, para que a saída seja sempre a mesma.</li>
+<li><strong>C)</strong> Usar um <code>LinkedHashMap</code>, que guarda a ordem de inserção, e comparar de novo as duas saídas.</li>
+<li><strong>D)</strong> Trocar o <code>HashMap</code> por duas variáveis <code>int</code> e somar as cidades uma por vez.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>MANZANO, J. A. N. G.; COSTA JÚNIOR, R. A.</strong> <em>Programação de computadores com Java</em>. São Paulo: Érica, 2014. Os capítulos sobre tipos, decisões e laços. O livro usa uma versão mais antiga, com o <code>Scanner</code> no lugar do <code>IO.readln</code>.</li>
+<li><strong>dev.java/learn</strong>, em inglês: os tutoriais oficiais do Java. Comece por <em>Getting Started</em> e por <em>Java Language Basics</em>.</li>
+<li><strong>Livro Introdutório</strong>, capítulos <a href="../introdutorio/lp7.html">LP7</a> a <a href="../introdutorio/lp12.html">LP12</a>: se uma ideia travou, volte à versão em Python antes de procurar a de Java.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> A triagem funciona, e uma coisa nela incomoda. Um chamado está espalhado em quatro listas, e nada garante que elas andem juntas. Qualquer linha do programa pode apagar um item de uma só, ou guardar a prioridade “urgentíssima”. No <a href="md4.html">MD4</a>, você desenhou a solução e a escreveu em Python: a classe <code>Chamado</code>. No <a href="pa3.html">PA3</a>, ela chega ao Java, com uma diferença: em Java, dá para <strong>trancar</strong> os dados por dentro. Antes disso, responda: no seu programa de hoje, quantos lugares podem mudar a prioridade de um chamado?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Rode o código com o dedo</span></div>
+<p>Quando a questão traz um trecho de código, não julgue pela aparência. Escolha um valor simples, siga linha por linha e anote as variáveis no canto da folha. Depois teste o valor do <strong>limite</strong>. É ali que <code>&lt;</code> e <code>&lt;=</code> se separam, e é ali que mora a alternativa certa.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="pa1.html"><span>Anterior</span><b>PA1</b> O ambiente Java e o projeto de equipe</a><a class="prox" href="pa3.html"><span>Próximo</span><b>PA3</b> Classes e objetos: dados trancados e regras no lugar certo</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Leia antes de traduzir</a></li><li class="n3"><a href="#passo-2">2. Cada nome tem um tipo</a></li><li class="n3"><a href="#passo-3">3. Decidir</a></li><li class="n3"><a href="#passo-4">4. Texto não se compara com ==</a></li><li class="n3"><a href="#passo-5">5. Repetir para conferir</a></li><li class="n3"><a href="#passo-6">6. Guardar vários</a></li><li class="n3"><a href="#passo-7">7. O menu</a></li><li class="n3"><a href="#passo-8">8. Mesma entrada, mesma saída</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="t-el capitulo"><a href="pa2.html" aria-current="page"><b>PA2</b> Do Python ao Java: tipos, decisões, repetições, métodos e coleções</a></li><li class="t-el capitulo"><a href="pa3.html"><b>PA3</b> Classes e objetos: dados trancados e regras no lugar certo</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

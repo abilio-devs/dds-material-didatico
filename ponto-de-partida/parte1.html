@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parte 1 O help desk, o Git e o Python | Ponto de partida</title>
+<meta name="description" content="Parte 1, O help desk, o Git e o Python. Caderno Ponto de partida: O que você precisa saber antes dos livros do 3º ano.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-geral" data-livro="ponto-de-partida">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Ponto de partida</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">Parte 1</p>
+<h1>O help desk, o Git e o Python</h1>
+<dl><div><dt>Tempo</dt><dd>3 aulas</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n3"><a href="#passo-1">1. Descubra de onde você parte</a></li><li class="n3"><a href="#passo-2">2. Conheça o help desk</a></li><li class="n3"><a href="#passo-3">3. Ponha o projeto no GitHub</a></li><li class="n3"><a href="#passo-4">4. Rode a triagem</a></li><li class="n3"><a href="#passo-5">5. De arquivo para dicionário</a></li><li class="n3"><a href="#passo-6">6. Deixe o teste mostrar o caminho</a></li><li class="n3"><a href="#passo-7">7. Guarde e saia</a></li><li class="n2"><a href="#se-der-errado">Se der errado</a></li><li class="n2"><a href="#quando-o-livro-falar-do-2o-ano">Quando o livro falar do 2º ano</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#antes-de-ir-para-o-md1">Antes de ir para o MD1</a></li></ol></nav>
+<article data-pagina="capPT01">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar</h2><p>O repositório <code>ponto-de-partida</code> no seu GitHub, com o programa de triagem do help desk funcionando, uma regra escrita por você e os 8 testes passando.</p></div><div class="arquivos"><p><a class="botao" href="codigo/kit-parte1.zip" download>Baixar o kit-parte1</a></p><details><summary>Ver a lista (6 arquivos)</summary><ul><li><a href="codigo/kit-parte1/.gitignore">.gitignore</a></li><li><a href="codigo/kit-parte1/chamados.csv">chamados.csv</a></li><li><a href="codigo/kit-parte1/regras.py">regras.py</a></li><li><a href="codigo/kit-parte1/resumo.py">resumo.py</a></li><li><a href="codigo/kit-parte1/test_regras.py">test_regras.py</a></li><li><a href="codigo/kit-parte1/triagem.py">triagem.py</a></li></ul></details></div></section>
+
+
+<h3 class="passo" id="passo-1"><span class="num">1</span> Descubra de onde você parte</h3>
+<p>Responda no papel, sozinho, em 10 minutos. Não vale nota. Se não souber, escreva “não sei”, porque é isso que mostra onde a aula precisa ir mais devagar.</p>
+<ol>
+<li>
+<p>Você mudou um arquivo e quer guardar essa versão no Git. Quais comandos usa?</p>
+</li>
+<li>
+<p>O que o <code>git push</code> faz que o <code>git commit</code> não faz?</p>
+</li>
+<li>
+<p>Por que uma senha nunca vai para o GitHub?</p>
+</li>
+<li>
+<p>O que este programa mostra?</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">horas</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="k">if</span> <span class="n">horas</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"atrasado"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"no prazo"</span><span class="p">)</span>
+</pre></div>
+</li>
+<li>
+<p>E este?</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">dobro</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">*</span> <span class="mi">2</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">dobro</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</li>
+<li>
+<p>Se <code>chamado = {"sala": "Lab 2", "horas": 3}</code>, como você pega só a sala?</p>
+</li>
+<li>
+<p>O que <code>for sala in ["Lab 2", "204"]:</code> faz?</p>
+</li>
+<li>
+<p>Num arquivo CSV, o que separa uma coluna da outra? E o que costuma haver na primeira linha?</p>
+</li>
+<li>
+<p>Para que serve um teste automático?</p>
+</li>
+<li>
+<p>No banco de dados, para que serve uma chave estrangeira?</p>
+</li>
+</ol>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Conheça o help desk</h3>
+<p>O pedido do aplicativo chegou errado. Você abre o chat, explica o problema e recebe um número de protocolo. Alguém registrou um problema, ele ganhou um número, e uma pessoa ficou responsável por resolver. Esse registro é um <strong>chamado</strong>, e o sistema que recebe, organiza e acompanha os chamados é um <strong>help desk</strong>.</p>
+<p>O projeto da turma é o help desk da escola. A história até aqui:</p>
+<ul>
+<li><strong>O problema.</strong> O computador 12 não liga, o projetor do Lab 3 está sem imagem, falta internet no Lab 2. Cada pessoa avisava de um jeito, e muita coisa se perdia.</li>
+<li><strong>O programa.</strong> Um programa em Python passou a registrar cada chamado e a decidir a prioridade dele. Decidir a prioridade se chama <strong>triagem</strong>.</li>
+<li><strong>O banco.</strong> Os chamados foram para um banco PostgreSQL, com tabelas para quem abre, para quem atende e para o próprio chamado.</li>
+<li><strong>A estação.</strong> Uma placa com sensor passou a medir a temperatura do laboratório. Você já usou o Arduino. A estação usa o <strong>ESP32</strong>, uma placa parecida que já vem com Wi-Fi. Você vai conhecê-la em Internet das Coisas.</li>
+<li><strong>Agora.</strong> Tudo isso só funciona para quem senta no computador do técnico. Neste ano, a turma transforma o help desk num aplicativo para a escola inteira.</li>
+</ul>
+<p><strong>As regras da triagem.</strong> Guarde esta tabela, porque ela volta o ano todo:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Situação</th>
+<th scope="col">Prioridade</th>
+<th scope="col">Prazo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Para a sala inteira</td>
+<td>alta</td>
+<td>2 horas</td>
+</tr>
+<tr>
+<td>Impede alguém de trabalhar</td>
+<td>média</td>
+<td>24 horas</td>
+</tr>
+<tr>
+<td>O resto</td>
+<td>baixa</td>
+<td>120 horas</td>
+</tr>
+</tbody>
+</table></div>
+<p>A primeira linha que servir decide. Se faltou internet no laboratório todo, é alta, e a segunda pergunta nem importa.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Dê a prioridade: (a) o projetor da sala não liga, e a aula depende dele; (b) o mouse da biblioteca está sem pilha, e há outro na gaveta; (c) a secretária não consegue entrar no sistema de matrículas; (d) a sala 204 inteira está sem energia. <em>Confira:</em> são duas altas, uma média e uma baixa.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Ponha o projeto no GitHub</h3>
+<p>O <strong>Git</strong> guarda versões do projeto no seu computador. Cada versão guardada é um <strong>commit</strong>, com uma mensagem que diz o que mudou. O <strong>GitHub</strong> é o site que guarda uma cópia na nuvem, chamada <strong>repositório</strong>. No laboratório, isso resolve um problema bem prático: o computador é de todos, e o seu trabalho precisa ir embora com você.</p>
+<ol>
+<li>Entre em <strong><a href="https://github.com" rel="noopener">github.com</a></strong>. Se ainda não tem conta, crie uma, com um nome de usuário que você poria num currículo.</li>
+<li>Clique em <strong>New repository</strong>. Nome: <code>ponto-de-partida</code>. Marque <strong>Private</strong> e a opção de criar com um <strong>README</strong>.</li>
+<li>Na página do repositório, clique em <strong>Code</strong> e copie o endereço que começa com <code>https</code>.</li>
+<li>Abra o Git Bash no VS Code e digite, com o seu endereço, o seu nome e o seu e-mail:</li>
+</ol>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>clone<span class="w"> </span>https://github.com/seu-usuario/ponto-de-partida.git
+<span class="nb">cd</span><span class="w"> </span>ponto-de-partida
+git<span class="w"> </span>config<span class="w"> </span>user.name<span class="w"> </span><span class="s2">"Ana Ribeiro"</span>
+git<span class="w"> </span>config<span class="w"> </span>user.email<span class="w"> </span><span class="s2">"o-email-da-sua-conta@exemplo.com"</span>
+</pre></div>
+<p>O <code>clone</code> traz o repositório para o computador. Se abrir uma janela pedindo login, entre pelo navegador. Não use <code>--global</code> no <code>git config</code>, porque a próxima pessoa a usar a máquina faria commits com o seu nome.</p>
+<ol start="5">
+<li>Copie para dentro da pasta <code>ponto-de-partida</code> os seis arquivos do <code>kit-parte1</code>, que você recebeu pelo canal da turma.</li>
+<li>Guarde e envie:</li>
+</ol>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>status
+git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Traz o kit do help desk"</span>
+git<span class="w"> </span>push
+</pre></div>
+<p>Leia o que cada um faz e atualize a página do repositório: os arquivos estão lá.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Comando</th>
+<th scope="col">O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git status</code></td>
+<td>Mostra o que mudou. Use sempre que estiver em dúvida</td>
+</tr>
+<tr>
+<td><code>git add .</code></td>
+<td>Escolhe o que entra na próxima versão</td>
+</tr>
+<tr>
+<td><code>git commit -m "..."</code></td>
+<td>Guarda a versão <strong>no seu computador</strong></td>
+</tr>
+<tr>
+<td><code>git push</code></td>
+<td>Envia para o GitHub</td>
+</tr>
+<tr>
+<td><code>git pull</code></td>
+<td>Traz do GitHub o que foi feito em outra máquina</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o que não vai</span></div>
+<p>O arquivo <code>.gitignore</code> do kit lista o que o Git deve ignorar. O <code>.env</code> está lá porque é nele que ficam as senhas. Senha não vai para o GitHub nem em repositório privado, e apagar depois não resolve: ela continua no histórico.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Rode a triagem</h3>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>triagem.py
+</pre></div>
+<p>Abra três chamados, um de cada prioridade, e peça a fila com a opção 2. Repare que ela não sai na ordem em que você digitou.</p>
+<p>Agora abra o <code>regras.py</code>. A função que decide a prioridade tem cinco linhas. Aqui está ela nas duas línguas que você já usou:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Portugol Webstudio</th>
+<th scope="col">Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>funcao cadeia classificar(logico salaInteira, logico impede) {</code></td>
+<td><code>def classificar(sala_inteira, impede):</code></td>
+</tr>
+<tr>
+<td><code>se (salaInteira) { retorne "alta" }</code></td>
+<td><code>if sala_inteira:</code> e, na linha de baixo, <code>return "alta"</code></td>
+</tr>
+<tr>
+<td><code>se (impede) { retorne "média" }</code></td>
+<td><code>if impede:</code> e, na linha de baixo, <code>return "média"</code></td>
+</tr>
+<tr>
+<td><code>retorne "baixa"</code></td>
+<td><code>return "baixa"</code></td>
+</tr>
+<tr>
+<td><code>}</code></td>
+<td>a função acaba quando o recuo acaba</td>
+</tr>
+</tbody>
+</table></div>
+<p>A lógica é a mesma. O Portugol usa <strong>chaves</strong> e diz o <strong>tipo</strong> de cada coisa, e o Python usa o <strong>recuo</strong>. Guarde essa diferença: o Java, que você aprende neste ano, também usa chaves e tipos. Nisso, quem fez Portugol já sai na frente.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> De arquivo para dicionário</h3>
+<p>Digitar chamado por chamado cansa. O <code>chamados.csv</code> já traz oito:</p>
+<div class="code plain"><pre tabindex="0">numero,sala,problema,prioridade,horas
+1,Lab 2,Sem internet,alta,3
+2,204,Computador 12 não liga,média,10
+</pre></div>
+<p>O <code>resumo.py</code> lê esse arquivo, e cada linha vira um <strong>dicionário</strong>, em que cada valor tem um nome:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span><span class="s2">"numero"</span><span class="p">:</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"Lab 2"</span><span class="p">,</span> <span class="s2">"problema"</span><span class="p">:</span> <span class="s2">"Sem internet"</span><span class="p">,</span> <span class="s2">"prioridade"</span><span class="p">:</span> <span class="s2">"alta"</span><span class="p">,</span> <span class="s2">"horas"</span><span class="p">:</span> <span class="s2">"3"</span><span class="p">}</span>
+</pre></div>
+<p>Com ele numa variável <code>chamado</code>, <code>chamado["sala"]</code> dá <code>"Lab 2"</code>. Numa lista, você teria de lembrar que a sala é a posição 1.</p>
+<p>Repare nas aspas do <code>"3"</code>: <strong>tudo o que vem de um CSV chega como texto</strong>. Por isso o programa escreve <code>int(chamado["horas"])</code> antes de comparar.</p>
+<p>Rode <code>python resumo.py</code>. Ele conta os chamados e grava o resultado no <code>resumo.json</code>:</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span>
+<span class="w">  </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"alta"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"média"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"baixa"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"atrasados"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="p">}</span>
+</pre></div>
+<p>O <strong>JSON</strong> é um texto com cara de dicionário, que programas em qualquer linguagem sabem ler. Neste ano você vai usar muito: nas regras, nos requisitos e nas mensagens do sensor.</p>
+<p>Mas há algo errado nesse resumo. Olhe o chamado 1 no CSV: prioridade alta, prazo de 2 horas, aberto há 3. Ele está atrasado, e o programa diz que não há nenhum.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Deixe o teste mostrar o caminho</h3>
+<p>Rode os testes:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-m<span class="w"> </span>pytest
+</pre></div>
+<p>Se aparecer <code>No module named pytest</code>, rode <code>python -m pip install pytest</code> e tente de novo. A última linha deve ser parecida com esta:</p>
+<div class="code plain"><pre tabindex="0">3 failed, 5 passed
+</pre></div>
+<p>Um <strong>teste</strong> é um programa que confere outro. Ele chama a função com valores conhecidos e usa o <code>assert</code> para dizer qual resposta espera. Veja um dos que passaram, no <code>test_regras.py</code>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">test_sala_inteira_e_alta</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">classificar</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"alta"</span>
+</pre></div>
+<p>Os três que falharam são da função <code>atrasado</code>, que ninguém terminou. Eles usam o <code>parametrize</code>, que repete o mesmo teste com vários valores, um por linha:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">    <span class="p">(</span><span class="s2">"alta"</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>      <span class="c1"># exatamente no prazo: ainda não atrasou</span>
+    <span class="p">(</span><span class="s2">"alta"</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+</pre></div>
+<p>Leia as linhas antes de programar. Elas dizem até o que fazer no limite: com exatamente 2 horas, o chamado <strong>ainda não</strong> está atrasado.</p>
+<p>Abra o <code>regras.py</code> e troque a linha marcada na função <code>atrasado</code>. O prazo de cada prioridade está no dicionário <code>PRAZOS</code>. Rode os testes até ver <code>8 passed</code>. Depois rode o <code>resumo.py</code> de novo. <em>Confira:</em> agora são <strong>3 atrasados</strong>.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Guarde e saia</h3>
+<ol>
+<li>No GitHub, abra a aba <strong>Issues</strong> do seu repositório e crie uma: “Mostrar os atrasados primeiro na fila”. <strong>Issue</strong> é um chamado sobre o próprio programa: uma tarefa com número, para não esquecer. Deixe aberta.</li>
+<li>Guarde o que você fez:</li>
+</ol>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Calcula o atraso pelo prazo da prioridade"</span>
+git<span class="w"> </span>push
+</pre></div>
+<ol start="3">
+<li>Saia da sua conta do GitHub no navegador.</li>
+<li>Apague o login que ficou guardado na máquina. Abra o <strong>PowerShell</strong>, cole o bloco inteiro e aperte Enter:</li>
+</ol>
+<div class="code sh"><div class="cbar"><span>PowerShell</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="sh">@"</span>
+<span class="sh">protocol=https</span>
+<span class="sh">host=github.com</span>
+<span class="sh">"@</span> <span class="p">|</span> <span class="n">git</span> <span class="n">credential-manager</span> <span class="nb">erase</span>
+</pre></div>
+<p>Faça os passos 2 a 4 no fim de <strong>toda</strong> aula. Sem o último, a próxima pessoa a usar o computador consegue enviar código para a sua conta.</p>
+<h2 id="se-der-errado">Se der errado</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">O que apareceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fatal: not a git repository</code></td>
+<td>Você está fora da pasta do projeto</td>
+<td><code>cd ponto-de-partida</code></td>
+</tr>
+<tr>
+<td><code>Author identity unknown</code></td>
+<td>Faltou dizer quem você é nesta pasta</td>
+<td>Rode os dois <code>git config</code> do Passo 3</td>
+</tr>
+<tr>
+<td><code>! [rejected]</code> no push</td>
+<td>O GitHub tem algo que esta máquina não tem</td>
+<td><code>git pull</code> e depois <code>git push</code></td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError: No module named 'regras'</code></td>
+<td>O <code>regras.py</code> não foi copiado, ou está em outra pasta</td>
+<td>Os seis arquivos ficam juntos, na mesma pasta</td>
+</tr>
+<tr>
+<td><code>FileNotFoundError: chamados.csv</code></td>
+<td>O terminal está em outra pasta</td>
+<td><code>cd ponto-de-partida</code> e rode de novo</td>
+</tr>
+<tr>
+<td><code>KeyError</code></td>
+<td>O nome entre colchetes não existe no dicionário</td>
+<td>Confira a grafia e o acento: <code>"média"</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="quando-o-livro-falar-do-2o-ano">Quando o livro falar do 2º ano</h2>
+<p>Os livros citam capítulos que você não leu. Use esta tabela:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">O livro diz</th>
+<th scope="col">Você usa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“No ano passado você fez um programa que organiza os chamados”</td>
+<td>O <code>triagem.py</code> deste kit</td>
+</tr>
+<tr>
+<td>As regras de triagem do <strong><a href="../introdutorio/lp4.html">LP4</a></strong></td>
+<td>A tabela do Passo 2</td>
+</tr>
+<tr>
+<td>Dicionário e CSV, “como no <strong><a href="../introdutorio/lp10.html">LP10</a></strong>”</td>
+<td>O Passo 5 e o <code>resumo.py</code></td>
+</tr>
+<tr>
+<td>A função <code>classificar</code> do <strong><a href="../introdutorio/lp14.html">LP14</a></strong></td>
+<td>O <code>regras.py</code> deste kit</td>
+</tr>
+<tr>
+<td>A história do help desk no <strong><a href="../introdutorio/bd2.html">BD2</a></strong></td>
+<td>O Passo 2</td>
+</tr>
+<tr>
+<td>A <strong>LGPD</strong>, que você conheceu no <strong><a href="../introdutorio/bd8.html">BD8</a></strong></td>
+<td>É a lei que protege os dados pessoais. Para o <a href="../especifico1/md1.html">MD1</a>, basta a ideia de guardar só o necessário</td>
+</tr>
+<tr>
+<td>A estação que mede a temperatura</td>
+<td>O Passo 2, e depois o começo de Internet das Coisas</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>A mudança explicada (no computador ou no celular).</strong> Imagine que a coordenação mudou o prazo da prioridade média de 24 para 12 horas. Responda em meia página:</p>
+<ol>
+<li>Qual linha de qual arquivo muda?</li>
+<li>Quais testes passam a falhar, e por quê?</li>
+<li>Quantos chamados do CSV ficam atrasados depois da mudança?</li>
+</ol>
+<p>No celular, dá para abrir os arquivos no GitHub e responder sem rodar. No computador, faça a mudança para conferir e <strong>não</strong> envie: <code>git restore regras.py</code> traz de volta a última versão guardada.</p>
+<p><strong>Na correção, esteja pronto para:</strong> mostrar no <code>regras.py</code> por que mudar um número só basta.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Onde muda</td>
+<td>Aponta o arquivo e a linha certos e explica por que só ela</td>
+</tr>
+<tr>
+<td>Testes</td>
+<td>Diz quais falham e por quê</td>
+</tr>
+<tr>
+<td>Conta</td>
+<td>O número de atrasados está certo, com os chamados citados</td>
+</tr>
+</tbody>
+</table></div>
+<p class="questao" id="questao-saep-p1-1"><strong>Questão SAEP P1.1 — Fácil.</strong> Um técnico corrigiu o programa de triagem no computador do laboratório e rodou <code>git add .</code> e <code>git commit -m "Corrige prazo"</code>. Em casa, abriu o repositório no GitHub e não encontrou a correção. O que explica a situação?</p>
+<ul class="alternativas">
+<li>A) O GitHub só mostra commits feitos pelo navegador.</li>
+<li>B) O commit ficou no computador do laboratório, porque faltou o <code>git push</code>.</li>
+<li>C) O <code>git add .</code> deveria ter sido feito depois do commit.</li>
+<li>D) A mensagem do commit é curta demais para ser aceita.</li>
+</ul>
+<p class="questao" id="questao-saep-p1-2"><strong>Questão SAEP P1.2 — Média.</strong> Um programa lê <code>horas</code> de um arquivo CSV e executa <code>if chamado["horas"] &gt; 24:</code>. Ele para com a mensagem <code>TypeError: '&gt;' not supported between instances of 'str' and 'int'</code>. Qual mudança corrige o problema?</p>
+<ul class="alternativas">
+<li>A) Trocar <code>&gt;</code> por <code>&gt;=</code>.</li>
+<li>B) Escrever o número entre aspas: <code>"24"</code>.</li>
+<li>C) Escrever <code>int(chamado["horas"]) &gt; 24</code>.</li>
+<li>D) Trocar o arquivo CSV por uma planilha.</li>
+</ul>
+<h2 id="antes-de-ir-para-o-md1">Antes de ir para o MD1</h2>
+<ul class="checks">
+<li>O repositório <code>ponto-de-partida</code> está no GitHub, com pelo menos dois commits seus</li>
+<li><code>python -m pytest</code> mostra <code>8 passed</code></li>
+<li>Você sabe dizer a prioridade e o prazo de um chamado sem olhar a tabela</li>
+<li>Você fez a rotina de saída: push, sair do GitHub e apagar o login da máquina</li>
+</ul>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="index.html"><span>Voltar</span>Página do caderno</a><a class="prox" href="parte2.html"><span>Próximo</span><b>Parte 2</b> As funções e as tabelas</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n3"><a href="#passo-1">1. Descubra de onde você parte</a></li><li class="n3"><a href="#passo-2">2. Conheça o help desk</a></li><li class="n3"><a href="#passo-3">3. Ponha o projeto no GitHub</a></li><li class="n3"><a href="#passo-4">4. Rode a triagem</a></li><li class="n3"><a href="#passo-5">5. De arquivo para dicionário</a></li><li class="n3"><a href="#passo-6">6. Deixe o teste mostrar o caminho</a></li><li class="n3"><a href="#passo-7">7. Guarde e saia</a></li><li class="n2"><a href="#se-der-errado">Se der errado</a></li><li class="n2"><a href="#quando-o-livro-falar-do-2o-ano">Quando o livro falar do 2º ano</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#antes-de-ir-para-o-md1">Antes de ir para o MD1</a></li></ol><h3><a href="index.html">Página do caderno</a></h3><ol class="capitulos"><li class="t-geral capitulo"><a href="parte1.html" aria-current="page"><b>Parte 1</b> O help desk, o Git e o Python</a></li><li class="t-geral capitulo"><a href="parte2.html"><b>Parte 2</b> As funções e as tabelas</a></li><li class="t-geral capitulo"><a href="parte3.html"><b>Parte 3</b> A mensagem e o banco na nuvem</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no caderno</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: git push, JOIN, .env"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

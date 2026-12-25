@@ -1,0 +1,127 @@
+[
+  {
+    "id": "RF01",
+    "titulo": "Consultar peças livres",
+    "texto": "O sistema deve mostrar as peças livres numa data.",
+    "categoria": "funcional",
+    "origem": [
+      "Entrevista com a dona",
+      "RN01"
+    ],
+    "prioridade": "essencial",
+    "criterios": [
+      "Dado um vestido sem reserva no dia 20, quando a cliente consulta o dia 20, então ele aparece.",
+      "Dado um vestido na lavagem no dia 20, quando a cliente consulta o dia 20, então ele não aparece."
+    ]
+  },
+  {
+    "id": "RF02",
+    "titulo": "Reservar peça",
+    "texto": "O sistema deve reservar uma peça livre para a data escolhida.",
+    "categoria": "funcional",
+    "origem": [
+      "RN01"
+    ],
+    "prioridade": "essencial",
+    "criterios": [
+      "Dado um terno livre no dia 20, quando a cliente reserva, então ele fica reservado para ela.",
+      "Dado um terno já reservado no dia 20, quando outra cliente tenta, então o sistema não reserva e mostra peças livres."
+    ]
+  },
+  {
+    "id": "RF03",
+    "titulo": "Registrar retirada",
+    "texto": "O sistema deve registrar a retirada e calcular a data de devolução, 3 dias depois.",
+    "categoria": "funcional",
+    "origem": [
+      "RN02"
+    ],
+    "prioridade": "essencial",
+    "criterios": [
+      "Dado uma retirada no dia 5, quando a atendente registra, então a devolução fica para o dia 8.",
+      "Dado uma peça sem reserva, quando a atendente registra a retirada, então o sistema não aceita e pede a reserva."
+    ]
+  },
+  {
+    "id": "RF04",
+    "titulo": "Registrar devolução",
+    "texto": "O sistema deve registrar a devolução e mandar a peça para a lavagem.",
+    "categoria": "funcional",
+    "origem": [
+      "RN01"
+    ],
+    "prioridade": "essencial",
+    "criterios": [
+      "Dado uma peça alugada, quando a atendente registra a devolução, então a peça fica na lavagem.",
+      "Dado uma peça já devolvida, quando a atendente registra de novo, então o sistema não aceita."
+    ]
+  },
+  {
+    "id": "RF05",
+    "titulo": "Cobrar multa",
+    "texto": "O sistema deve calcular e mostrar a multa da peça devolvida com atraso.",
+    "categoria": "funcional",
+    "origem": [
+      "RN03"
+    ],
+    "prioridade": "importante",
+    "criterios": [
+      "Dado 2 dias de atraso, quando a atendente registra a devolução, então o sistema mostra 40 reais.",
+      "Dado uma devolução no prazo, quando a atendente registra, então o sistema não mostra multa."
+    ]
+  },
+  {
+    "id": "RF06",
+    "titulo": "Cancelar reserva esquecida",
+    "texto": "O sistema deve cancelar a reserva não retirada até as 18h e enviar uma mensagem à cliente.",
+    "categoria": "funcional",
+    "origem": [
+      "RN04"
+    ],
+    "prioridade": "importante",
+    "criterios": [
+      "Dado uma reserva para hoje sem retirada, quando passa das 18h, então a reserva é cancelada e a mensagem é enviada.",
+      "Dado uma peça já retirada, quando passa das 18h, então o sistema não cancela."
+    ]
+  },
+  {
+    "id": "RF07",
+    "titulo": "Lembrar a devolução",
+    "texto": "O sistema deve enviar uma mensagem à cliente na véspera da devolução.",
+    "categoria": "funcional",
+    "origem": [
+      "Entrevista com a dona"
+    ],
+    "prioridade": "desejável",
+    "criterios": [
+      "Dado uma devolução marcada para o dia 8, quando chega o dia 7, então a mensagem é enviada.",
+      "Dado uma peça já devolvida, quando chega o dia 7, então o sistema não envia."
+    ]
+  },
+  {
+    "id": "RNF01",
+    "titulo": "Consulta rápida",
+    "texto": "A consulta de peças livres deve abrir em até 2 segundos em 90% das vezes.",
+    "categoria": "desempenho",
+    "origem": [
+      "Entrevista com a dona"
+    ],
+    "prioridade": "importante",
+    "criterios": [
+      "Dado 300 peças cadastradas, quando a consulta é aberta 20 vezes, então pelo menos 18 levam até 2 segundos."
+    ]
+  },
+  {
+    "id": "RNF02",
+    "titulo": "Cada cliente vê o que é seu",
+    "texto": "A cliente deve ver somente as próprias reservas.",
+    "categoria": "segurança",
+    "origem": [
+      "Entrevista com a dona"
+    ],
+    "prioridade": "essencial",
+    "criterios": [
+      "Dado duas clientes com reserva, quando uma tenta abrir a reserva da outra 3 vezes, então o sistema recusa as 3."
+    ]
+  }
+]

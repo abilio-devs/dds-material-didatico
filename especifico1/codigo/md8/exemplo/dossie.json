@@ -1,0 +1,93 @@
+{
+  "sistema": "Ferramenteca do bairro",
+  "versao": "0.1",
+  "data": "10/05/2027",
+  "resumo": "Moradores pegam ferramentas emprestadas na associação. O sistema registra quem pegou, quando devolve e quem está suspenso.",
+  "partes": {
+    "regras": {
+      "arquivo": "regras.json",
+      "responde": "O que pode e o que não pode?",
+      "versao": "1.1"
+    },
+    "requisitos": {
+      "arquivo": "requisitos.json",
+      "responde": "O que o sistema precisa fazer?",
+      "versao": "1.1"
+    },
+    "casos": {
+      "arquivo": "casos.json",
+      "responde": "Quem faz o quê?",
+      "versao": "1.1"
+    },
+    "classes": {
+      "arquivo": "ferramenteca.py",
+      "responde": "Quais são as classes?",
+      "versao": "1.1"
+    },
+    "telas": {
+      "arquivo": "telas.json",
+      "responde": "O que a pessoa vê?",
+      "versao": "1.1"
+    }
+  },
+  "limites": [
+    {
+      "nome": "Prazo do empréstimo",
+      "regra": "RN02",
+      "escrito": [
+        "7 dias",
+        "PRAZO = 7"
+      ],
+      "antes": [
+        "10 dias"
+      ],
+      "onde": [
+        "regras",
+        "requisitos",
+        "classes",
+        "telas"
+      ]
+    },
+    {
+      "nome": "Suspensão por atraso",
+      "regra": "RN03",
+      "escrito": [
+        "15 dias",
+        "SUSPENSAO = 15"
+      ],
+      "onde": [
+        "regras",
+        "requisitos",
+        "classes",
+        "telas"
+      ]
+    }
+  ],
+  "rastro": {
+    "RF01": {
+      "metodo": "Ferramenteca.emprestar",
+      "tela": "retirada"
+    },
+    "RF02": {
+      "metodo": "Ferramenteca.devolver",
+      "tela": "devolucao"
+    },
+    "RF03": {
+      "metodo": "",
+      "tela": "devolucao"
+    }
+  },
+  "dados": [
+    {
+      "dado": "Nome e telefone do morador",
+      "para_que": "Avisar do atraso",
+      "quem_ve": [
+        "Voluntários"
+      ],
+      "ate_quando": ""
+    }
+  ],
+  "duvidas": [
+    "Ferramenta quebrada conta como devolvida? Pergunta para a diretoria."
+  ]
+}

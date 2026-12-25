@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MD7 Escolher a tecnologia, integrar e proteger | Específico I</title>
+<meta name="description" content="MD7, Escolher a tecnologia, integrar e proteger. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">MD7</p>
+<h1>Escolher a tecnologia, integrar e proteger</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Habilidades</dt><dd>H131, H132, H136</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O que a escolha precisa resolver</a></li><li class="n3"><a href="#passo-2">2. A mesma regra, quatro linguagens</a></li><li class="n3"><a href="#passo-3">3. Decida e mostre a conta</a></li><li class="n3"><a href="#passo-4">4. Desenhe as partes e as setas</a></li><li class="n3"><a href="#passo-5">5. Combine as mensagens</a></li><li class="n3"><a href="#passo-6">6. Feche as portas</a></li><li class="n3"><a href="#passo-7">7. E se uma parte cair?</a></li><li class="n3"><a href="#passo-8">8. Troque de contrato com outro grupo</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capMD07">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>A <strong>arquitetura do help desk</strong>, em quatro arquivos: a decisão da linguagem, com critérios e provas; o desenho das partes; o <strong>formato das mensagens</strong> entre a tela, o sensor e o servidor; e a lista do que acontece quando algo falha. Junto vai um pequeno servidor que você vai <strong>fechar</strong>, porque ele chega com as portas abertas.</p></div><div class="arquivos"><p><a class="botao" href="codigo/md7.zip" download>Baixar os arquivos do MD7</a></p><details><summary>Ver a lista (18 arquivos)</summary><ul><li><a href="codigo/md7/conferir_contrato.py">conferir_contrato.py</a></li><li><a href="codigo/md7/conferir_mensagens.py">conferir_mensagens.py</a></li><li><a href="codigo/md7/decidir.py">decidir.py</a></li><li><a href="codigo/md7/decisao.json">decisao.json</a></li><li><a href="codigo/md7/exemplos.json">exemplos.json</a></li><li><a href="codigo/md7/mensagens.json">mensagens.json</a></li><li><a href="codigo/md7/oficina/exemplos.json">oficina/exemplos.json</a></li><li><a href="codigo/md7/oficina/mensagens.json">oficina/mensagens.json</a></li><li><a href="codigo/md7/pedir.py">pedir.py</a></li><li><a href="codigo/md7/servicos/Triagem.java">servicos/Triagem.java</a></li><li><a href="codigo/md7/servicos/triagem.js">servicos/triagem.js</a></li><li><a href="codigo/md7/servicos/triagem.php">servicos/triagem.php</a></li><li><a href="codigo/md7/servicos/triagem.py">servicos/triagem.py</a></li><li><a href="codigo/md7/servicos/triagem.rs">servicos/triagem.rs</a></li><li><a href="codigo/md7/servidor.py">servidor.py</a></li><li><a href="codigo/md7/test_lista.py">test_lista.py</a></li><li><a href="codigo/md7/test_servidor.py">test_servidor.py</a></li><li><a href="codigo/md7/test_treino.py">test_treino.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No <a href="md6.html">MD6</a>, você anotou que linguagem escolheria hoje e um motivo sem as palavras “melhor” e “moderna”. Leia o seu motivo em voz alta. Ele fala do help desk ou fala de você?</p>
+<p>As duas respostas podem ser honestas. O problema é decidir pela segunda e escrever a primeira. Neste capítulo, você vê o mesmo pedaço do help desk em quatro linguagens, decide com números que dá para discutir e descobre que a linguagem é a parte <strong>mais fácil</strong> da escolha. Difícil é combinar como as partes conversam e quem pode ver o quê.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Crie a pasta <code>md7</code> no <code>helpdesk-modelagem</code> e copie os arquivos do capítulo.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> O que a escolha precisa resolver</h3><p> Antes de comparar linguagens, escreva o que o sistema exige. Volte ao <code>requisitos.json</code> e ao protótipo e comece o <code>decisao.md</code> com cinco linhas:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">O que já sabemos</th>
+<th scope="col">De onde veio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abre no Chrome e no Firefox, no computador e no celular</td>
+<td>RNF05</td>
+</tr>
+<tr>
+<td>Ninguém lê um chamado sem conta, e cada um só vê os seus</td>
+<td>RNF06 e RN06</td>
+</tr>
+<tr>
+<td>Os dados já estão no PostgreSQL</td>
+<td>2º ano</td>
+</tr>
+<tr>
+<td>Um sensor do laboratório vai abrir chamados sozinho</td>
+<td>Plano do ano</td>
+</tr>
+<tr>
+<td>Quem vai construir é a sua turma, sem instalar nada pesado</td>
+<td>Laboratório</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">as partes e a stack</span></div>
+<p>O <strong>front-end</strong> é o que roda no aparelho de quem usa: a tela. O <strong>back-end</strong> é o que roda no <strong>servidor</strong>, o computador que atende a todos: as regras e as permissões. O <strong>banco</strong> guarda. A <em>stack</em> (pilha) é o conjunto de tecnologias escolhido para essas partes. Você não escolhe uma linguagem. Escolhe uma <strong>combinação</strong>.</p>
+</div>
+<p>No navegador, a escolha já vem quase feita: a página é HTML e CSS, e a linguagem que todo navegador executa é o JavaScript. A decisão de hoje é a do <strong>servidor</strong>.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Front-end, back-end ou banco? (a) O botão fica cinza enquanto o vídeo carrega. (b) O site da loja recusa um cupom vencido. (c) O histórico de compras de 2025. (d) O placar do jogo muda sem recarregar a página. (e) A nota do aluno é calculada. <em>Confira:</em> são dois de front-end, dois de back-end e um de banco. O que aconteceria se o cupom fosse conferido só na tela?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> A mesma regra, quatro linguagens</h3><p> Na pasta <code>servicos</code> há quatro programas que fazem a mesma coisa: recebem as duas respostas da triagem e devolvem a prioridade e o prazo (RN01 e RN02). Abra os quatro e procure, em cada um, a função <code>triar</code>.</p>
+<div class="code plain"><pre tabindex="0">function triar(bool $salaInteira, bool $impede): array
+{
+    if ($salaInteira) {
+        return ["prioridade" =&gt; "alta", "horas" =&gt; 2];
+    }
+</pre></div>
+<p>Você nunca estudou PHP, e provavelmente entendeu. A <strong>regra</strong> é a mesma. Mudam os sinais.</p>
+<p>Rode o de Python num terminal. Em outro, faça os pedidos:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>servicos/triagem.py
+python<span class="w"> </span>conferir_contrato.py<span class="w"> </span>http://localhost:8001
+</pre></div>
+<p>O <code>conferir_contrato.py</code> não sabe em que linguagem o serviço foi escrito. Ele manda sete mensagens e confere as respostas. Depois, faça o mesmo com as outras linguagens. O <strong>Anexo</strong>, no fim do livro, mostra como instalar cada uma na sua pasta, sem a senha de administrador:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Linguagem</th>
+<th scope="col">Como ligar</th>
+<th scope="col">Endereço</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JavaScript, com Node</td>
+<td><code>node servicos/triagem.js</code></td>
+<td>http://localhost:8002</td>
+</tr>
+<tr>
+<td>PHP</td>
+<td><code>php -S localhost:8003 servicos/triagem.php</code></td>
+<td>http://localhost:8003</td>
+</tr>
+<tr>
+<td>Java</td>
+<td><code>java servicos/Triagem.java</code></td>
+<td>http://localhost:8004</td>
+</tr>
+</tbody>
+</table></div>
+<p>No computador em que o livro foi preparado, as quatro passaram nos sete casos, e cada pedido levou cerca de <strong>1 milésimo de segundo ou menos</strong>. O RNF01 dá dois <strong>segundos</strong> para a lista abrir. Para este sistema, a velocidade da linguagem não decide nada: quem pesa é a rede e o banco.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">quando o erro aparece</span></div>
+<p>Troque, na chamada da função <code>triar</code>, o primeiro valor pelo texto <code>"não"</code>. Em <strong>Python</strong> e em <strong>JavaScript</strong>, o programa roda e responde prioridade <strong>alta</strong>: um texto que não está vazio vale como verdadeiro. Em <strong>PHP</strong>, com o tipo escrito na função, ele para na hora do pedido. Em <strong>Java</strong>, ele <strong>nem começa</strong>: o compilador lê tudo antes, vê um texto no lugar de um <code>boolean</code> e aponta a linha. Quanto antes o erro aparece, menos gente ele atinge.</p>
+</div>
+<p>E Rust? Abra o <code>triagem.rs</code>, que tem só a regra. Ele também aponta o erro antes de rodar e ainda controla o uso da memória com muito rigor. Por isso há equipes que reescrevem nele programas que precisam ser rápidos e não podem travar, como partes de navegadores e de sistemas operacionais. O preço é aprender mais regras antes de fazer algo útil. Um help desk não tem esse problema para resolver.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Quando você gostaria de descobrir cada erro: antes de rodar, no teste ou com o cliente? E o que faria ele aparecer cedo? (a) O preço foi guardado como texto. (b) O desconto de 10% foi calculado como 100%. (c) O botão de comprar some no celular. <em>Confira:</em> só um deles um compilador pega sozinho.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Decida e mostre a conta</h3><p> Abra o <code>decisao.json</code>. Uma pessoa apressada já preencheu, e o Python ganhou. Rode <code>python decidir.py</code>:</p>
+<div class="code plain"><pre tabindex="0">FALTA: 'É a mais usada' não tem prova: de onde saíram as notas?
+FALTA: 'Conversa com o PostgreSQL' tem a mesma nota para todas: não ajuda a decidir
+Python    21
+Node      18
+Java      12
+PHP       12
+mudaria: 'Eu já conheço' com peso 0: Node e Python
+</pre></div>
+<p>Refaça a tabela em trio. Escolham de três a cinco critérios que saiam do Passo 1, deem um peso de 1 a 5 e uma nota de 0 a 3 para cada linguagem, com a <strong>prova</strong> ao lado.</p>
+<ol>
+<li><strong>Primeiro, os que eliminam.</strong> “Conversa com o PostgreSQL” não recebe nota: ou conversa, ou está fora. As quatro conversam. Tire da tabela.</li>
+<li><strong>Depois, os que separam.</strong> Se todas têm a mesma nota, o critério não ajuda.</li>
+<li><strong>Pesos antes das notas.</strong> Quem dá o peso depois de ver o resultado está só enfeitando a preferência.</li>
+</ol>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">popularidade é um dado, não uma decisão</span></div>
+<p>Na pesquisa de 2026 do Stack Overflow, com mais de 30 mil respostas do mundo todo, 62% usaram bastante JavaScript no último ano, 58% Python, 44% TypeScript, 28% Java, 18% PHP e 18% Rust. Isso ajuda a prever se há material e gente para contratar. Não diz o que se usa nas empresas da sua cidade, nem o que serve ao seu sistema. Outro dado que pesa é o <strong>suporte</strong>: até quando a versão recebe correções de segurança. O Java 25, por exemplo, tem correções previstas até pelo menos 2033, e o Node 26, até abril de 2029.</p>
+</div>
+<p>Agora leia as linhas <code>mudaria</code>. Elas dizem que peso derrubaria a sua escolha. Se uma mudança pequena vira o resultado, a decisão está <strong>apertada</strong>, e vale dizer isso.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">registre a decisão em quatro partes</span></div>
+<p>No <code>decisao.md</code>, escreva o <strong>contexto</strong> (o que era preciso resolver), a <strong>decisão</strong> (uma frase), as <strong>alternativas</strong> (por que não as outras) e as <strong>consequências</strong>, inclusive as ruins. Esse registro se chama <strong>ADR</strong> (<em>Architecture Decision Record</em>). Daqui a um ano, quem perguntar “por que Java?” encontra a resposta, e não uma discussão.</p>
+</div>
+<p>Neste livro, o help desk vai ser feito em <strong>Java</strong>. O curso escolheu com três critérios: ele aponta erros de tipo antes de rodar, obriga a escrever as classes como você desenhou no <a href="md4.html">MD4</a> e tem suporte longo. As consequências ruins também contam: você ainda não conhece a linguagem, escreve mais linhas e, para ler JSON com segurança, precisa de uma biblioteca. Se a sua tabela deu outra, ótimo. Escreva o que teria de ser verdade para a sua ganhar.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Desenhe as partes e as setas</h3><p> A <a href="md7.html#figura-md7-1">Figura MD7.1</a> mostra a arquitetura.</p>
+<figure id="figura-md7-1"><a aria-label="Ampliar a figura MD7.1" class="ampliar" href="figuras/figMD71.webp"><img alt="Quatro caixas ligadas por setas. À esquerda, em cima, Tela, no navegador do computador ou do celular; embaixo, Sensor, o ESP32 do Lab 2. No meio, Servidor, que confere quem é, confere se pode, confere a mensagem e aplica as regras. À direita, Banco, PostgreSQL, que guarda os dados. Da tela ao servidor vai um pedido, e volta uma resposta. Do sensor ao servidor vai um alerta. Do servidor ao banco vai SQL, e voltam linhas. Uma linha pontilhada da tela ao banco está cortada por um X, com o texto a tela nunca fala direto com o banco. Embaixo do servidor: só ele conhece a senha do banco e as chaves de cada pessoa e sensor.. As quatro partes do help desk. O que protege o sistema é a seta que não existe." height="790" loading="lazy" src="figuras/figMD71.webp" width="1600"/></a><figcaption><b>Figura MD7.1</b> As quatro partes do help desk. O que protege o sistema é a seta que não existe.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">cliente e servidor</span></div>
+<p>O <strong>cliente</strong> pede, e o <strong>servidor</strong> responde. A tela e o sensor são clientes. O que está no aparelho de alguém pode ser lido e mudado por essa pessoa: qualquer um abre o F12 e vê o código da página. Por isso a senha do banco não pode ir para a tela, e <strong>esconder um botão não é proteger</strong>. Quem decide é o servidor.</p>
+</div>
+<p>Desenhe a sua no <code>arquitetura.md</code>, com o Mermaid. Comece assim e complete com o sensor:</p>
+<div class="code plain"><pre tabindex="0">flowchart LR
+  tela[Tela&lt;br&gt;navegador] --&gt;|POST /chamados| servidor[Servidor&lt;br&gt;Java]
+  servidor --&gt;|SQL| banco[(Banco&lt;br&gt;PostgreSQL)]
+</pre></div>
+<p>Embaixo do desenho, escreva para cada seta: quem começa, o que vai dentro e o que volta. Seta sem mensagem é enfeite.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Desenhe as partes de um aplicativo de táxi: celular do passageiro, celular do motorista, servidor, banco e o serviço de mapas de outra empresa. Quais setas <strong>não</strong> devem existir? <em>Confira:</em> os dois celulares não falam um com o outro, e só uma parte fala com o banco. Quem calcula o preço da corrida?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Combine as mensagens</h3><p> Um sensor feito por uma dupla e um servidor feito por outra só se entendem se o formato estiver escrito <strong>antes</strong>. Esse combinado se chama <strong>contrato</strong>, e o conjunto de pedidos que o servidor aceita é a sua <strong>API</strong>.</p>
+<p>Abra o <code>mensagens.json</code>. O <code>abrir_chamado</code> está pronto, e o <code>alerta_sensor</code>, quase vazio:</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nt">"alerta_sensor"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"de"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor"</span><span class="p">,</span><span class="w"> </span><span class="nt">"para"</span><span class="p">:</span><span class="w"> </span><span class="s2">"servidor"</span><span class="p">,</span><span class="w"> </span><span class="nt">"pedido"</span><span class="p">:</span><span class="w"> </span><span class="s2">"POST /alertas"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"campos"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"nome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sala"</span><span class="p">,</span><span class="w"> </span><span class="nt">"tipo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"texto"</span><span class="p">,</span><span class="w"> </span><span class="nt">"obrigatorio"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"minimo"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"maximo"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="nt">"nome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"valor"</span><span class="p">,</span><span class="w"> </span><span class="nt">"tipo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"texto"</span><span class="p">,</span><span class="w"> </span><span class="nt">"obrigatorio"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+<p>Os tipos são <code>texto</code>, <code>inteiro</code>, <code>número</code>, <code>sim ou não</code> e <code>data e hora</code>. O <code>minimo</code> e o <code>maximo</code> valem para o número ou para o tamanho do texto, e <code>opcoes</code> lista os valores aceitos. O <code>exemplos.json</code> traz dez mensagens, boas e ruins, com o campo em que está o problema. Rode:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir_mensagens.py
+</pre></div>
+<p>Começa com <strong>3 de 10</strong>. Complete o combinado, sem mexer nos exemplos, até chegar a 10 de 10. Você vai precisar decidir quatro coisas:</p>
+<ul>
+<li><strong>A unidade e o limite.</strong> Um sensor quebrado manda 850 graus. Quem recusa?</li>
+<li><strong>A hora, com o fuso.</strong> <code>14:03</code> em que cidade? O formato <code>2027-05-10T14:03:00-03:00</code> não deixa dúvida.</li>
+<li><strong>Uma identificação.</strong> Se a mesma mensagem chegar duas vezes, como o servidor percebe?</li>
+<li><strong>O que não entra.</strong> Repare no terceiro exemplo: a tela mandou <code>prioridade: alta</code>. O contrato recusa, porque quem calcula a prioridade é o servidor. É a RN01 outra vez.</li>
+</ul>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o código da resposta</span></div>
+<p>Toda resposta HTTP traz um número. Os que começam com <strong>2</strong> dizem que deu certo: 200, ok; 201, criado. Os que começam com <strong>4</strong> dizem que o problema está no <strong>pedido</strong>: 400, mensagem errada; 401, não sei quem você é; 403, sei quem é, e não pode; 404, não existe. Os que começam com <strong>5</strong> dizem que o problema está no <strong>servidor</strong>. Quem programa o cliente decide pelo número, sem adivinhar pelo texto.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Uma catraca de academia manda ao servidor: <code>{"nome": "João", "hora": "7h", "entrou": "s"}</code>. Ache três problemas e reescreva a mensagem. <em>Confira:</em> a pessoa virou um código, a hora tem dia e fuso, e o “s” virou <code>true</code>. O que o servidor deve responder se o plano estiver vencido?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Feche as portas</h3><p> Ligue o servidor da aula num terminal e, em outro, faça os pedidos:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>servidor.py
+python<span class="w"> </span>pedir.py<span class="w"> </span>denise<span class="w"> </span>/chamados
+python<span class="w"> </span>pedir.py<span class="w"> </span>denise<span class="w"> </span>/chamados/18
+</pre></div>
+<div class="code plain"><pre tabindex="0">200 [{'numero': 17, 'dono': 'Denise', 'texto': 'Projetor sem som'}]
+200 {'numero': 18, 'dono': 'Rafael', 'texto': 'Trocar a senha do e-mail'}
+</pre></div>
+<p>A lista mostra só o chamado da Denise, como manda a RN06. Mas ela trocou o número no endereço e leu o do Rafael. Nenhuma senha foi quebrada. <strong>Ninguém conferiu.</strong></p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">quem é, e o que pode</span></div>
+<p><strong>Autenticação</strong> responde “quem é você?”. <strong>Autorização</strong> responde “você pode fazer isso, com <strong>este</strong> item?”. A segunda é a mais esquecida: a falha de controle de acesso está em <strong>primeiro lugar</strong> na lista OWASP Top 10 de 2025, que reúne os riscos mais sérios em aplicações web. A regra que protege é <strong>negar por padrão</strong>: só passa quem tem permissão escrita, e a conferência fica no servidor.</p>
+</div>
+<figure id="figura-md7-2"><a aria-label="Ampliar a figura MD7.2" class="ampliar" href="figuras/figMD72.webp"><img alt="Um pedido passa por três portas, da esquerda para a direita. Porta 1, Quem é você?, a chave existe? Se não, a resposta é 401, não sei quem é. Porta 2, Você pode?, é dono, técnico ou sensor? Se não, 403, sei quem é, e não pode. Porta 3, A mensagem está certa?, igual ao combinado? Se não, 400, corrija e mande de novo. Quem passa pelas três chega a uma caixa verde: faz o trabalho e responde 200 ou 201.. As três portas, nesta ordem. Cada uma tem o seu código." height="580" loading="lazy" src="figuras/figMD72.webp" width="1600"/></a><figcaption><b>Figura MD7.2</b> As três portas, nesta ordem. Cada uma tem o seu código.</figcaption></figure>
+<p>Rode <code>python -m pytest test_servidor.py</code>: são <strong>7 falhas</strong>. Seis são deste passo. No <code>servidor.py</code>:</p>
+<ol>
+<li>Em <code>ver_um</code>, só passa quem é técnico ou dono do chamado. Os outros recebem 403.</li>
+<li>Um sensor não precisa ler chamado nenhum. Se roubarem a chave dele, o estrago fica pequeno.</li>
+<li>Em <code>receber_alerta</code>, use a função <code>conferir</code>, do <code>conferir_mensagens.py</code>, com o seu <code>mensagens.json</code>. Com problema, devolva 400 e diga qual.</li>
+</ol>
+<p>Desligue e ligue o servidor, e peça de novo o chamado 18 como <code>denise</code> e como <code>carla</code>.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">teste só o que é seu</span></div>
+<p>Trocar o número do endereço no <strong>seu</strong> servidor é teste. Fazer isso no sistema de outra pessoa, sem autorização, pode ser crime, mesmo sem estragar nada. Se você achar uma falha dessas por acaso, pare, não copie nada e avise o responsável.</p>
+</div>
+<p>Faltam três cuidados, que não estão neste servidor. Anote no <code>arquitetura.md</code> para as próximas unidades:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Risco</th>
+<th scope="col">O cuidado</th>
+<th scope="col">Onde você viu ou vai ver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alguém lê a mensagem no caminho</td>
+<td><strong>HTTPS</strong>, que embaralha a conversa</td>
+<td>Publicação do sistema</td>
+</tr>
+<tr>
+<td>A chave vai parar no GitHub</td>
+<td>Fica num arquivo fora do repositório</td>
+<td>Banco de Dados, no 2º ano</td>
+</tr>
+<tr>
+<td>Um texto vira comando no banco</td>
+<td>Consulta com <strong>parâmetro</strong>, e nunca texto colado no SQL</td>
+<td>Banco de Dados e PA7</td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> E se uma parte cair?</h3><p> O Wi-Fi do Lab 2 oscila. O sensor mandou o alerta, o servidor abriu o chamado, e a <strong>resposta</strong> se perdeu. Sem saber, o sensor manda de novo. Quantos chamados aparecem?</p>
+<p>O último teste que falha é esse. Guarde o <code>id</code> do alerta no chamado. Se chegar um <code>id</code> que você já tem, devolva o chamado que existe, com 200, sem criar outro. Quando tudo estiver certo, aparece <code>14 passed</code>.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">repetir sem estragar</span></div>
+<p>Uma operação que pode ser repetida com o mesmo resultado se chama <strong>idempotente</strong>. Apertar três vezes o botão do elevador não chama três elevadores. Numa rede que falha, quem manda precisa poder tentar de novo, e quem recebe precisa saber que já fez.</p>
+</div>
+<p>Complete a tabela no <code>arquitetura.md</code>:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Se parar</th>
+<th scope="col">O que a pessoa vê</th>
+<th scope="col">O que não pode acontecer</th>
+<th scope="col">Quem percebe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O sensor</td>
+<td></td>
+<td>Achar que está tudo bem porque não chegou alerta</td>
+<td></td>
+</tr>
+<tr>
+<td>O servidor</td>
+<td>“Não deu para enviar agora. O que você escreveu continua aqui.”</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>O banco</td>
+<td></td>
+<td>Responder 201 sem ter gravado</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Troque de contrato com outro grupo</h3><p> Entregue a outro trio só o <code>mensagens.json</code> e o <code>arquitetura.md</code>. Eles escrevem uma mensagem de alerta <strong>sem perguntar nada</strong>, e você confere com o programa. Cada pergunta que fizerem mostra um buraco no combinado. Conserte.</p>
+<p>Por fim, a coordenação pede: “o alerta podia dizer quanto falta de bateria no sensor”. Já existem sensores mandando mensagens sem esse campo. Acrescente <code>bateria</code> como <strong>opcional</strong>, de 0 a 100, e rode os exemplos de novo: os antigos continuam valendo. Faça commit e crie a tag <code>arquitetura-v1.0</code>.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ninguém responde em http://localhost:8001</code></td>
+<td>O serviço não está ligado, ou é outra porta</td>
+<td>Deixe o serviço ligado num terminal e use outro para os pedidos</td>
+</tr>
+<tr>
+<td><code>Address already in use</code> ou <code>Only one usage of each socket address</code></td>
+<td>Já há um servidor ligado nessa porta</td>
+<td>Pare o outro com <strong>Ctrl+C</strong></td>
+</tr>
+<tr>
+<td>Mudei o <code>servidor.py</code>, e nada mudou</td>
+<td>O programa antigo continua ligado</td>
+<td><strong>Ctrl+C</strong> e ligue de novo</td>
+</tr>
+<tr>
+<td><code>KeyError: 'tipo'</code> no conferidor</td>
+<td>Um campo do <code>mensagens.json</code> ficou sem <code>tipo</code></td>
+<td>Compare com o <code>abrir_chamado</code></td>
+</tr>
+<tr>
+<td><code>31,5</code> vira erro no JSON</td>
+<td>O JSON usa ponto nas casas decimais</td>
+<td>Escreva <code>31.5</code></td>
+</tr>
+<tr>
+<td>O 403 conta demais</td>
+<td>A mensagem de erro repete o texto do chamado</td>
+<td>Diga só que a pessoa não pode</td>
+</tr>
+<tr>
+<td>O critério favorito tem peso 5</td>
+<td>O peso foi escolhido depois das notas</td>
+<td>Apague as notas, refaça os pesos em trio e só então dê as notas</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Pergunte a uma IA: “qual a melhor linguagem para um help desk?”. A resposta vem segura e bem escrita, e muda se você perguntar “por que Node é a melhor linguagem para um help desk?”. Ela acompanha a sua pergunta. Use de outro jeito: cole o seu <code>decisao.md</code> e peça “três argumentos contra a minha escolha e o dado que eu precisaria para responder a cada um”. Confira os dados na fonte.</p>
+<p>Em código de servidor, tome um cuidado a mais. Peça “uma rota que mostre um chamado pelo número” e procure a linha que confere o <strong>dono</strong>. É comum ela não vir, porque você não pediu. A IA não conhece a sua RN06. E nunca cole numa IA uma chave ou uma senha de verdade.</p>
+<h2 id="no-celular">No celular</h2>
+<p>O <code>conferir_mensagens.py</code> e o <code>decidir.py</code> rodam no Pydroid 3 ou no a-Shell, com os arquivos JSON na mesma pasta. O <code>servidor.py</code> também liga no celular, mas o <code>pedir.py</code> precisa de um segundo terminal. O <code>test_servidor.py</code> não precisa do servidor ligado e serve para conferir os Passos 6 e 7. O diagrama em Mermaid aparece desenhado quando você abre o <code>arquitetura.md</code> no GitHub, pelo navegador.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pilha de tecnologias</td>
+<td>Stack</td>
+</tr>
+<tr>
+<td>Arquitetura</td>
+<td>Architecture</td>
+</tr>
+<tr>
+<td>Servidor</td>
+<td>Server, back-end</td>
+</tr>
+<tr>
+<td>Pedido e resposta</td>
+<td>Request and response</td>
+</tr>
+<tr>
+<td>Contrato da API</td>
+<td>API contract</td>
+</tr>
+<tr>
+<td>Autenticação</td>
+<td>Authentication</td>
+</tr>
+<tr>
+<td>Autorização</td>
+<td>Authorization</td>
+</tr>
+<tr>
+<td>Negar por padrão</td>
+<td>Deny by default</td>
+</tr>
+<tr>
+<td>Idempotente</td>
+<td>Idempotent</td>
+</tr>
+<tr>
+<td>Registro de decisão</td>
+<td>Architecture decision record (ADR)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Escolha uma linguagem que você <strong>nunca</strong> usou e escreva o serviço de triagem nela: Go, C#, Ruby, Kotlin, TypeScript ou outra. Pode usar documentação e IA. Quem dá a palavra final é o contrato. <em>Confira:</em> o <code>conferir_contrato.py</code> mostra <code>7 de 7 casos</code>, sem mudar uma linha dele. Escreva em três frases o que foi fácil, o que travou e em que momento a linguagem apontou os seus erros: antes de rodar ou depois. Sem outra linguagem no computador, use um ambiente de programação no navegador para testar só a função <code>triar</code>, com os quatro casos possíveis.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Motivo do sistema ou de quem escolhe?</strong> (a) “A equipe já fez dois sistemas com ela.” (b) “Vi um vídeo dizendo que é a do futuro.” (c) “A empresa de hospedagem só aceita PHP.” (d) “O logotipo é bonito.” (e) “A versão recebe correções até 2033.” (f) “Meu primo usa.” <em>Confira:</em> são três de cada. O (a) é sobre a equipe: por que ele conta como motivo do sistema?</li>
+<li><strong>Que porta?</strong> Diga o código da resposta: (a) a chave não existe; (b) a Denise pede o chamado do Rafael; (c) a técnica pede o chamado 999; (d) o sensor manda “quente” no valor; (e) a tela abre um chamado novo. <em>Confira:</em> são cinco códigos diferentes, e só um começa com 2.</li>
+<li><strong>Quem é ou o que pode?</strong> Autenticação ou autorização: (a) digitar a senha do celular; (b) só o gerente cancela a venda; (c) o crachá abre a portaria, mas não a sala de servidores; (d) o banco manda um código por mensagem. <em>Confira:</em> são dois de cada. Em qual delas aparecem as duas?</li>
+<li><strong>Onde mora?</strong> Tela, servidor ou banco: (a) a senha do banco; (b) a conta do prazo que vale; (c) a cor do botão; (d) o aviso “escreva a sala”, antes de enviar; (e) a conferência de que a sala veio preenchida; (f) os chamados de 2026. <em>Confira:</em> o (d) e o (e) parecem iguais, e os dois são necessários. Por quê?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O mesmo erro, quatro vezes.</strong> Copie a pasta <code>servicos</code> e troque o primeiro valor da chamada de <code>triar</code> pelo texto <code>"não"</code>, em cada linguagem que o seu computador tiver. <em>Confira:</em> a tabela tem três colunas: linguagem, o que aconteceu e <strong>quando</strong> apareceu. O Python responde <code>alta</code>.</li>
+<li><strong>Uma porta de cada vez.</strong> Crie o <code>portas_lista.py</code> com a função <code>codigo(entrou, pode, dados_certos)</code>, que devolve 401, 403, 400 ou 200, na ordem da <a href="md7.html#figura-md7-2">Figura MD7.2</a>. <em>Confira:</em> <code>python -m pytest test_lista.py -k ex06</code> passa nos 5 casos. Por que não contar que os dados estão errados a quem nem pode mandar?</li>
+<li><strong>O que quebra?</strong> No mesmo arquivo, escreva <code>quebra(antes, depois)</code>, que recebe duas listas de campos e devolve os nomes que fariam uma mensagem antiga deixar de valer. Quebra quem sumiu, quem mudou de tipo, quem era opcional e virou obrigatório e quem é novo e obrigatório. <em>Confira:</em> <code>python -m pytest test_lista.py</code> passa nos 10 casos.</li>
+<li><strong>A mensagem que volta.</strong> Falta no <code>mensagens.json</code> a resposta que o servidor manda para a tela com um chamado: número, situação, sala, prazo e nome do técnico, se houver. Escreva <code>mostrar_chamado</code> e dois exemplos no <code>exemplos.json</code>, um bom e um ruim. <em>Confira:</em> o conferidor mostra 12 de 12. O prazo é a data do vencimento ou o número de horas? Escolha e explique.</li>
+<li><strong>Decisão apertada.</strong> Mude o peso de cada critério da sua <code>decisao.json</code> em um ponto, para cima e para baixo. <em>Confira:</em> escreva qual critério chega mais perto de virar a decisão e que dado você buscaria para ter mais certeza da nota dele.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Cinco alertas de calor.</strong> O Lab 2 passou de 30 graus às 14h, e o sensor manda um alerta por minuto, cada um com um <code>id</code> diferente. Quantos chamados aparecem às 14h05? Que regra do <a href="md1.html">MD1</a> já respondia a isso? <em>Confira:</em> escreva o teste antes, no <code>test_servidor.py</code>, e mude o servidor até existir <strong>um</strong> chamado, com o último valor.</li>
+<li><strong>404 ou 403?</strong> A Denise pede o chamado 18, que é do Rafael. Um colega propõe responder 404, “não existe”, no lugar de 403. Outro diz que isso é mentira. <em>Confira:</em> escreva um argumento para cada lado e diga o que alguém mal-intencionado descobre ao tentar do 1 ao 500 em cada caso.</li>
+<li><strong>O sistema de outra pessoa.</strong> A escola já tem um sistema de matrículas com o nome e a turma dos alunos. O help desk poderia ler direto o banco dele, pedir a uma API ou receber uma planilha toda segunda. <em>Confira:</em> uma tabela com o que acontece, em cada caso, quando o outro sistema muda o nome de uma coluna, quando ele cai e quando um aluno sai da escola.</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>O garçom é a API.</strong> Num restaurante, você não entra na cozinha. Diga quem é o cliente, o servidor, o banco e a mensagem, e o que seria um erro 400, um 403, um 404 e um 500. <em>Confira:</em> o 500 não é culpa de quem pediu.</li>
+<li><strong>O bilhete completo.</strong> Escreva a mensagem, em JSON, de um bebedouro que avisa quando a água acaba, de uma bicicleta alugada que é devolvida e de um semáforo com lâmpada queimada. <em>Confira:</em> cada uma diz <strong>o quê</strong>, <strong>onde</strong>, <strong>quando</strong>, com fuso, e tem identificação. Nenhuma leva dado pessoal sem precisar.</li>
+<li><strong>Três escolhas, três clientes.</strong> Uma padaria quer um site de uma página com o cardápio. Um hospital quer um sistema que vai durar 15 anos. Um grupo de amigos quer testar uma ideia até sexta. Escreva, para cada um, os dois critérios de maior peso. <em>Confira:</em> nenhum par se repete, e nenhum critério é “ser a melhor”.</li>
+<li><strong>Tentar de novo, com calma.</strong> Se 200 sensores tentarem juntos a cada segundo, o servidor que acabou de voltar cai de novo. Crie o <code>portas_treino.py</code> com <code>esperas(tentativas, maximo)</code>, que devolve os segundos entre as tentativas: 1, 2, 4, 8, dobrando até o máximo. <em>Confira:</em> <code>python -m pytest test_treino.py -k ex16</code> passa nos 4 casos.</li>
+<li><strong>O registro que fala demais.</strong> No mesmo arquivo, escreva <code>esconder(texto)</code>, que troca o valor de <code>chave=</code> e de <code>senha=</code> por <code>***</code>, para o registro do servidor não guardar segredos. <em>Confira:</em> <code>python -m pytest test_treino.py</code> passa nos 8 casos.</li>
+<li><strong>A rede de gente (em trio, 20 minutos).</strong> Um é a <strong>tela</strong>, um é o <strong>servidor</strong> e um é o <strong>banco</strong>, sentados longe um do outro. Só se conversa por papel, e um papel só vai para o vizinho da <a href="md7.html#figura-md7-1">Figura MD7.1</a>. Façam três rodadas de 6 minutos, trocando de papel: reservar um livro, comprar um ingresso que acabou de esgotar e consultar a nota de outra pessoa. Em cada rodada, o servidor “perde” um papel de resposta, sem avisar. <em>Confira:</em> anotem o que a tela fez quando a resposta não veio e se algo foi feito duas vezes.</li>
+<li><strong>O cadeado do endereço (no celular).</strong> Abra três sites que você usa e toque no ícone ao lado do endereço. <em>Confira:</em> anote se a conexão é segura e que permissões o site pediu. O cadeado diz que a conversa é protegida. Ele diz que o site é honesto?</li>
+<li><strong>Por que mudou?</strong> Escreva o registro de uma decisão de verdade da sua vida ou da sua família, como trocar de operadora, de caminho ou de curso, com contexto, decisão, alternativas e consequências. <em>Confira:</em> tem uma alternativa que quase ganhou, uma consequência ruim e nada que você não queira mostrar a um colega.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A horta comunitária.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Copie a pasta <code>oficina</code> para dentro da <code>md7</code>.</p>
+<p>Doze famílias cuidam de uma horta com 12 canteiros, num terreno da prefeitura. Elas contaram:</p>
+<ol>
+<li>“Tem canteiro que ganha água três vezes no mesmo dia e canteiro que seca.”</li>
+<li>“Uma vizinha instalou sensores de umidade, movidos a pilha. O Wi-Fi da praça cai toda hora.”</li>
+<li>“Cada família cuida de um canteiro. Quem não é da horta pode olhar, mas não anotar.”</li>
+<li>“Quem mantém o site da associação é um rapaz que sabe PHP. Ele ajuda aos sábados.”</li>
+<li>“Da outra vez, o sistema mostrou o telefone de todo mundo.”</li>
+<li>“Água é medida em regador, e o nosso tem 12 litros.”</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Exigências (10 min)</td>
+<td>As exigências do sistema, em <code>oficina/decisao.md</code>, com o número do relato ao lado</td>
+<td>Pelo menos cinco, e uma delas fala da rede que cai</td>
+</tr>
+<tr>
+<td>2. Decisão (15 min)</td>
+<td>Três critérios com peso, nota e prova, em <code>oficina/decisao.json</code>, e a escolha do servidor</td>
+<td><code>decidir.py</code> não mostra <code>FALTA</code>. O relato 4 pesou, e você sabe dizer quanto</td>
+</tr>
+<tr>
+<td>3. Desenho (10 min)</td>
+<td>As partes e as setas, em Mermaid ou no papel</td>
+<td>Quem só olha também tem uma seta, e nenhuma tela chega ao banco</td>
+</tr>
+<tr>
+<td>4. Mensagens (25 min)</td>
+<td>Complete o <code>oficina/mensagens.json</code>: a leitura do sensor e a rega anotada na tela</td>
+<td>O conferidor começa em 0 de 10 e chega a 10 de 10</td>
+</tr>
+<tr>
+<td>5. Portas (15 min)</td>
+<td>Uma tabela: família do canteiro, outra família, visitante e sensor; o que cada um lê e escreve</td>
+<td>O que não está na tabela é negado, e ninguém vê telefone</td>
+</tr>
+<tr>
+<td>6. Quando cai (10 min)</td>
+<td>O que o sensor faz sem Wi-Fi, o que o servidor faz com leitura repetida e o que a tela mostra se a última leitura tem dois dias</td>
+<td>A tela não mostra leitura velha como se fosse de agora</td>
+</tr>
+<tr>
+<td>7. Trocar (20 min)</td>
+<td>Entregue a um colega só as mensagens e a tabela das portas. Ele tenta mandar três mensagens que deveriam ser recusadas</td>
+<td>As três foram recusadas, ou você consertou o combinado</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para conferir, dentro da <code>md7</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>decidir.py<span class="w"> </span>oficina/decisao.json
+python<span class="w"> </span>conferir_mensagens.py<span class="w"> </span>oficina/mensagens.json<span class="w"> </span>oficina/exemplos.json
+</pre></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>A lista dos dez.</strong> Leia os nomes das dez categorias do OWASP Top 10 de 2025, em <a href="https://top10.owasp.org/2025" rel="noopener">top10.owasp.org/2025</a>. Escolha três e escreva, para cada uma, como ela apareceria no help desk.</li>
+<li><strong>TypeScript, o meio do caminho.</strong> Pesquise o que o TypeScript acrescenta ao JavaScript. Escreva a função <code>triar</code> nele e tente chamá-la com <code>"não"</code>. Em que momento o erro aparece? E, se você ignorar o aviso, o programa roda?</li>
+<li><strong>Que horas são no banco?</strong> Um alerta chega como <code>2027-05-10T14:03:00-03:00</code>, e o banco mostra <code>17:03+00</code>. Alguém errou? Explique com um exemplo de um voo que sai de Manaus e chega a São Paulo.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O <code>decisao.md</code> tem contexto, decisão, alternativas e consequências, inclusive uma ruim</li>
+<li>O <code>decidir.py</code> não mostra <code>FALTA</code>, e você sabe que critério viraria a escolha</li>
+<li>No <code>arquitetura.md</code>, cada seta tem uma mensagem, e a tela não fala com o banco</li>
+<li>O <code>conferir_mensagens.py</code> aceita as mensagens boas e recusa as ruins pelo motivo certo</li>
+<li>O <code>test_servidor.py</code> mostra <code>14 passed</code></li>
+<li>Outro trio escreveu uma mensagem só lendo o seu combinado</li>
+<li>Nenhuma chave ou senha de verdade está no repositório, e a tag <code>arquitetura-v1.0</code> está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que é uma stack? Cite as partes da stack do help desk.</li>
+<li>Qual é a diferença entre 401 e 403?</li>
+<li>Por que a tela não pode falar direto com o banco?</li>
+<li>O que o compilador do Java apontou que o Python deixou passar?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Uma tela esconde o botão “Excluir” de quem não é técnico. O sistema está protegido? O que falta?</li>
+<li>O sensor mandou o mesmo alerta três vezes, e o servidor respondeu 201, 200 e 200. O que aconteceu em cada vez?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>A pesquisa mostra que JavaScript é usado por mais gente que Java. Isso prova que a escolha do livro está errada? O que mais você precisaria saber?</li>
+<li>Um colega quer aceitar qualquer campo a mais nas mensagens, “para facilitar”. Diga uma vantagem, um risco e como você decidiria.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — A decisão do seu projeto.</strong> Para o projeto do seu grupo, escolha <strong>uma</strong> decisão de tecnologia que ainda está aberta: aplicativo ou página, com ou sem sensor, planilha ou banco. Escreva um registro de meia página com contexto, decisão, duas alternativas e consequências. Traga uma <strong>prova</strong> para o critério de maior peso: uma medida, uma página oficial ou uma conversa com quem vai usar. “Não precisa de sistema” é uma alternativa que vale.</p>
+<p><strong>Tarefa 2 — As partes e as portas.</strong> Desenhe no papel ou no Mermaid as partes do seu projeto, com uma mensagem em cada seta. Escreva a mensagem mais importante com uns cinco campos: nome, tipo, se é obrigatório e um exemplo. Depois faça a tabela de quem lê e quem escreve o quê, com pelo menos três perfis, e responda: se a parte mais frágil parar, o que a pessoa vê? Se o projeto não tiver programa, use as partes que ele tem, como pessoas, formulários e peças: as setas continuam existindo.</p>
+<p><strong>Na correção, esteja pronto para:</strong> receber uma mensagem estragada de um colega e dizer que porta a recusa.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decisão</td>
+<td>Tem as quatro partes, com alternativas de verdade e uma consequência ruim</td>
+</tr>
+<tr>
+<td>Prova</td>
+<td>O critério de maior peso tem uma fonte ou medida que dá para conferir</td>
+</tr>
+<tr>
+<td>Partes e mensagem</td>
+<td>Cada seta tem mensagem, e a principal tem tipos, obrigatórios e exemplo</td>
+</tr>
+<tr>
+<td>Portas e falha</td>
+<td>O que não está permitido é negado, e a falha tem uma resposta que a pessoa entende</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-md7-1"><strong>Questão SAEP MD7.1 — Média.</strong> Em um portal de clínicas, o paciente entra com a própria senha e abre o resultado do exame no endereço <code>/exames/2041</code>. Ao trocar o número para 2042, ele vê o exame de outra pessoa. Qual correção resolve a falha?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Exigir senhas mais longas e com caracteres especiais.</li>
+<li><strong>B)</strong> Conferir no servidor, a cada pedido, se o exame pertence a quem está conectado.</li>
+<li><strong>C)</strong> Esconder o endereço da página, para que o paciente não veja o número.</li>
+<li><strong>D)</strong> Usar HTTPS em todas as páginas do portal.</li>
+</ul>
+<p class="questao" id="questao-saep-md7-2"><strong>Questão SAEP MD7.2 — Difícil.</strong> Uma empresa vai ligar sensores de vários fabricantes ao mesmo sistema de monitoramento. Nos testes, um sensor envia a temperatura como texto, outro envia sem o horário, e um terceiro repete a mesma leitura quando a rede oscila. Qual ação deve vir primeiro para a integração funcionar com todos?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Trocar a linguagem do servidor por uma mais rápida.</li>
+<li><strong>B)</strong> Pedir que todos os sensores gravem diretamente no banco de dados.</li>
+<li><strong>C)</strong> Aumentar a memória do servidor, para receber as mensagens repetidas.</li>
+<li><strong>D)</strong> Definir um formato único de mensagem, com tipos, horário e identificação, e recusar o que não o seguir.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>OWASP Top 10:2025</strong>, em <a href="https://top10.owasp.org/2025" rel="noopener">top10.owasp.org/2025</a> (em inglês): os dez riscos mais sérios em aplicações web, com exemplos.</li>
+<li><strong>MDN</strong>, <em>Códigos de status de respostas HTTP</em>, em <a href="https://developer.mozilla.org/pt-BR" rel="noopener">developer.mozilla.org/pt-BR</a>: a lista completa, em português.</li>
+<li><strong>Stack Overflow Developer Survey 2026</strong>, em survey.stackoverflow.co (em inglês): o que as pessoas usam, com o número de respostas de cada pergunta.</li>
+<li><strong>Adoptium</strong>, em <a href="https://adoptium.net/support" rel="noopener">adoptium.net/support</a>: até quando cada versão do Java recebe correções.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> Regras, requisitos, casos de uso, classes, estados, telas e, agora, a arquitetura. Está tudo pronto, espalhado em sete pastas. Uma equipe que nunca falou com você conseguiria programar o help desk só com isso? No capítulo <a href="md8.html">MD8</a>, você junta tudo num <strong>dossiê</strong>, confere se uma parte não desmente a outra e entrega a outro grupo. Leve anotado: em qual dos seus arquivos a regra das 72 horas aparece, e em qual ela ainda diz 48?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Leia o que falhou, não o que assusta</span></div>
+<p>Em questões de segurança e integração, várias alternativas são boas ideias. HTTPS, senha forte e mais memória fazem bem, mas só uma resolve <strong>aquele</strong> problema. Pergunte: em que porta o pedido deveria ter parado?</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="md6.html"><span>Anterior</span><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a><a class="prox" href="md8.html"><span>Próximo</span><b>MD8</b> Projeto: o dossiê do aplicativo</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O que a escolha precisa resolver</a></li><li class="n3"><a href="#passo-2">2. A mesma regra, quatro linguagens</a></li><li class="n3"><a href="#passo-3">3. Decida e mostre a conta</a></li><li class="n3"><a href="#passo-4">4. Desenhe as partes e as setas</a></li><li class="n3"><a href="#passo-5">5. Combine as mensagens</a></li><li class="n3"><a href="#passo-6">6. Feche as portas</a></li><li class="n3"><a href="#passo-7">7. E se uma parte cair?</a></li><li class="n3"><a href="#passo-8">8. Troque de contrato com outro grupo</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html" aria-current="page"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

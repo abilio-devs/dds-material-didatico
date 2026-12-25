@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MD3 Casos de uso e documento de requisitos | Específico I</title>
+<meta name="description" content="MD3, Casos de uso e documento de requisitos. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">MD3</p>
+<h1>Casos de uso e documento de requisitos</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Habilidades</dt><dd>H137, H138</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Quem está do lado de fora</a></li><li class="n3"><a href="#passo-2">2. Do requisito ao objetivo</a></li><li class="n3"><a href="#passo-3">3. As peças do desenho</a></li><li class="n3"><a href="#passo-4">4. Desenhe</a></li><li class="n3"><a href="#passo-5">5. Conte a história de um caso</a></li><li class="n3"><a href="#passo-6">6. Um documento só</a></li><li class="n3"><a href="#passo-7">7. Aprovar e marcar a versão</a></li><li class="n3"><a href="#passo-8">8. A mudança chegou</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capMD03">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O <strong>diagrama de casos de uso</strong> do help desk, que mostra numa página quem usa o sistema e para quê, e o <strong>documento de requisitos</strong> versão 1.0. O documento é montado por um programa a partir do que você já fez no <a href="md1.html">MD1</a> e no <a href="md2.html">MD2</a>, fica marcado no Git e pode ser aprovado pela coordenação.</p></div><div class="arquivos"><p><a class="botao" href="codigo/md3.zip" download>Baixar os arquivos do MD3</a></p><details><summary>Ver a lista (11 arquivos)</summary><ul><li><a href="codigo/md3/abertura.md">abertura.md</a></li><li><a href="codigo/md3/casos.json">casos.json</a></li><li><a href="codigo/md3/conferir_casos.py">conferir_casos.py</a></li><li><a href="codigo/md3/gerar_documento.py">gerar_documento.py</a></li><li><a href="codigo/md3/oficina/abertura.md">oficina/abertura.md</a></li><li><a href="codigo/md3/oficina/regras.json">oficina/regras.json</a></li><li><a href="codigo/md3/oficina/requisitos.json">oficina/requisitos.json</a></li><li><a href="codigo/md3/oficina/versoes.json">oficina/versoes.json</a></li><li><a href="codigo/md3/test_lista.py">test_lista.py</a></li><li><a href="codigo/md3/test_treino.py">test_treino.py</a></li><li><a href="codigo/md3/versoes.json">versoes.json</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No fim do <a href="md2.html">MD2</a> você tinha uns 15 requisitos, cada um na sua Issue. Agora faça um teste: mostre a lista para alguém de fora da turma por um minuto, esconda e pergunte “o que esse sistema faz?”. Quase ninguém responde bem. A lista está certa, mas não conta a história.</p>
+<p>E ficou a pergunta do gancho: quem faz a ação do RF05, o chamado que fecha sozinho depois de 48 horas? Não é a professora, não é a técnica, não é a coordenação. Guarde a sua resposta para o Passo 1.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Crie a pasta <code>md3</code> ao lado de <code>md1</code> e <code>md2</code> e copie para ela os arquivos do capítulo. O <code>md2/requisitos.json</code> precisa estar com <code>OK</code> no conferidor do <a href="md2.html">MD2</a>.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Quem está do lado de fora</h3><p> Um sistema existe para alguém. O primeiro desenho mostra quem é esse alguém.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">ator</span></div>
+<p><strong>Ator</strong> é quem está <strong>fora</strong> do sistema e troca alguma coisa com ele. Ele é um <strong>papel</strong>, e não uma pessoa: a Denise e um aluno que abre chamado são o mesmo ator, o <strong>Solicitante</strong>. E a mesma pessoa pode ser dois atores. Quando a Carla abre um chamado para o próprio computador, ela é Solicitante; quando atende, é Técnico. Um ator também pode ser <strong>outro sistema</strong> ou o <strong>tempo</strong>.</p>
+</div>
+<p>Aí está a resposta do RF05. Ninguém aperta nada: o que dispara a ação é o tempo que passou. Para mostrar isso, muitas equipes desenham um ator chamado <strong>Relógio</strong>. A UML não obriga esse nome, então combine com a equipe e use sempre o mesmo.</p>
+<p>Abra o seu <code>envolvidos.md</code> do <a href="md1.html">MD1</a>. Nem todo envolvido é ator. Quem sente o efeito do sistema, mas não troca nada com ele, continua importante na entrevista e fica fora do desenho. Preencha a lista <code>atores</code> do <code>casos.json</code>, que já traz o Solicitante. Faltam três.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Uma lanchonete recebe pedidos por aplicativo. João é o dono, faz entregas no sábado e, de folga, pede um lanche como todo mundo. A loja sai do ar sozinha às 23h, e um serviço de mapas de outra empresa calcula a rota. Quantas pessoas há na história? E quantos atores? <em>Confira:</em> uma pessoa e cinco atores, e dois deles não são gente.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Do requisito ao objetivo</h3><p> O ator não acorda querendo “calcular prioridade”. Ele quer <strong>abrir um chamado</strong>, e o cálculo acontece no caminho.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">caso de uso</span></div>
+<p><strong>Caso de uso</strong> é um objetivo que o ator alcança usando o sistema. O nome começa com verbo no infinitivo e é escrito do ponto de vista dele: “Abrir chamado”, “Assumir chamado”. Um teste ajuda: depois de fazer só isso, a pessoa pode fechar o sistema satisfeita? Se sim, é caso de uso. “Digitar a sala” não passa no teste. “Abrir chamado” passa.</p>
+</div>
+<p>Um caso de uso pode atender mais de um requisito, e um requisito pode aparecer em mais de um caso:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Requisito</th>
+<th scope="col">Pergunta</th>
+<th scope="col">Caso de uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RF01 e RF02, abrir e calcular prazo</td>
+<td>O que a pessoa quer no fim?</td>
+<td>Abrir chamado</td>
+</tr>
+<tr>
+<td>RF04, resolver e confirmar</td>
+<td>São dois atores em momentos diferentes?</td>
+<td>Marcar como resolvido; Confirmar solução</td>
+</tr>
+<tr>
+<td>RF05, fechar sem resposta</td>
+<td>Quem dispara?</td>
+<td>Fechar chamado sem resposta, com o Relógio</td>
+</tr>
+<tr>
+<td>RNF01, abrir a lista em 2 segundos</td>
+<td>É um objetivo de alguém?</td>
+<td>Nenhum: vale para o caso Acompanhar chamados</td>
+</tr>
+</tbody>
+</table></div>
+<p>Repare na última linha. Requisito <strong>não funcional não vira elipse</strong>. Ele fica no documento, ao lado dos casos que precisam respeitá-lo.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Um consultório tem quatro requisitos: RF01, agendar consulta; RF02, recusar horário já ocupado; RF03, avisar o paciente um dia antes; RNF01, mostrar a agenda em até 2 segundos. Que casos de uso saem daí, e de que ator é cada um? <em>Confira:</em> são dois casos. Diga o que aconteceu com os outros dois requisitos.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">“fazer login” é caso de uso?</span></div>
+<p>Quase sempre, não. Ninguém abre o help desk para entrar nele e ir embora. Entrar com a conta é uma <strong>condição</strong> para os outros casos, e é assim que se escreve: “antes: o solicitante entrou com a sua conta”.</p>
+</div>
+<p>Agora abra o <code>casos.json</code>. O UC07 já está lá, ligado ao RF06. Rode <code>python conferir_casos.py</code>, que compara os casos com os funcionais do <a href="md2.html">MD2</a>:</p>
+<div class="code plain"><pre tabindex="0">FALTA: RF01: nenhum caso de uso atende este requisito
+FALTA: RF02: nenhum caso de uso atende este requisito
+...
+atores: 1, casos: 1, linhas: 1, include: 0, extend: 0
+</pre></div>
+<p>Se a sua numeração do <a href="md2.html">MD2</a> for diferente, os códigos também serão. Em dupla, crie os casos que faltam. Por enquanto, preencha <code>id</code>, <code>nome</code>, <code>atores</code> e <code>requisitos</code>.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> As peças do desenho</h3><p> Antes do help desk, leia um diagrama pronto. A <a href="md3.html#figura-md3-1">Figura MD3.1</a> mostra uma biblioteca.</p>
+<figure id="figura-md3-1"><a aria-label="Ampliar a figura MD3.1" class="ampliar" href="figuras/figMD31.webp"><img alt="Diagrama de casos de uso de uma biblioteca. Um retângulo com o nome Biblioteca contém seis elipses: Pegar livro emprestado, Renovar empréstimo, Devolver livro, Verificar pendências, Cobrar multa e Avisar atraso. Do lado de fora, à esquerda, o boneco Leitor está ligado por linhas a Pegar livro emprestado, Renovar empréstimo e Devolver livro, e o boneco Relógio está ligado a Avisar atraso. À direita, o boneco Bibliotecária está ligado a Devolver livro. Setas tracejadas com a palavra include vão de Pegar livro emprestado e de Renovar empréstimo para Verificar pendências. Uma seta tracejada com a palavra extend vai de Cobrar multa para Devolver livro, com a condição: devolveu com atraso.. As peças de um diagrama de casos de uso, no exemplo de uma biblioteca." height="750" loading="lazy" src="figuras/figMD31.webp" width="1600"/></a><figcaption><b>Figura MD3.1</b> As peças de um diagrama de casos de uso, no exemplo de uma biblioteca.</figcaption></figure>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Peça</th>
+<th scope="col">Como se desenha</th>
+<th scope="col">O que diz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ator</td>
+<td>Boneco, fora do retângulo</td>
+<td>Quem troca algo com o sistema</td>
+</tr>
+<tr>
+<td>Sistema</td>
+<td>Retângulo com o nome</td>
+<td>O que está dentro é nosso trabalho; o que está fora, não</td>
+</tr>
+<tr>
+<td>Caso de uso</td>
+<td>Elipse com verbo</td>
+<td>Um objetivo</td>
+</tr>
+<tr>
+<td>Associação</td>
+<td>Linha simples, sem seta</td>
+<td>Este ator participa deste caso</td>
+</tr>
+<tr>
+<td>Include</td>
+<td>Seta tracejada, do caso principal <strong>para</strong> o incluído</td>
+<td>“Sempre passa por aqui”</td>
+</tr>
+<tr>
+<td>Extend</td>
+<td>Seta tracejada, do caso extra <strong>para</strong> o principal</td>
+<td>“Às vezes acontece também”, com a condição</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">include e extend</span></div>
+<p>Use <strong>include</strong> quando uma parte acontece <strong>sempre</strong> e aparece em mais de um caso. Na biblioteca, pegar e renovar sempre verificam pendências, e escrever isso uma vez só evita dois textos diferentes. Use <strong>extend</strong> quando uma parte só acontece <strong>sob uma condição</strong> e o caso principal funciona sem ela. Dá para devolver um livro sem multa. O nome das setas fica em inglês, porque é o da UML.</p>
+</div>
+<p>As setas confundem todo mundo no começo. Leia a frase na direção da seta: “Pegar livro <strong>inclui</strong> Verificar pendências”; “Cobrar multa <strong>estende</strong> Devolver livro”. Se a frase ficar estranha, a seta está ao contrário.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Num hotel, reservar um quarto e mudar uma reserva <strong>sempre</strong> conferem as datas livres. Ao fechar a conta, cobra-se o frigobar <strong>se</strong> o hóspede usou. Desenhe os cinco casos e as três setas. <em>Confira:</em> duas setas chegam ao mesmo caso, e a terceira <strong>sai</strong> do caso extra. Leia cada uma em voz alta.</p>
+<p>Agora procure no help desk:</p>
+<ol>
+<li>Que ação acontece <strong>sempre</strong>, tanto quando o técnico marca como resolvido quanto quando a coordenação é alertada? Crie um caso para ela, sem ator, e use <code>"inclui": ["UC11"]</code> nos dois casos, com o código que você deu.</li>
+<li>Que ação só acontece quando o equipamento <strong>já tem chamado aberto</strong>? No caso dela, use <code>"estende": {"caso": "UC01", "condicao": "o equipamento já tem chamado aberto"}</code>.</li>
+</ol>
+<p>Pare por aí. Diagrama com dez setas tracejadas ninguém lê. Rode o conferidor até aparecer <code>OK</code>.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Desenhe</h3><p> Abra o <strong><a href="https://app.diagrams.net" rel="noopener">app.diagrams.net</a></strong>, o mesmo <a href="https://draw.io" rel="noopener">draw.io</a> dos diagramas do banco, e salve em <strong>Dispositivo</strong>.</p>
+<ol>
+<li>Desenhe um retângulo grande com o nome <strong>Help desk</strong>.</li>
+<li>Ponha os atores do lado de fora. O boneco está na seção <strong>UML</strong> do painel da esquerda.</li>
+<li>Dentro, uma elipse para cada caso. Deixe perto do ator os casos que são dele, para as linhas não se cruzarem.</li>
+<li>Ligue atores e casos com linha <strong>sem seta</strong>. Para o include e o extend, use linha tracejada com seta aberta e escreva <code>«include»</code> ou <code>«extend»</code> nela.</li>
+<li>Exporte como PNG, com a cópia do diagrama incluída, e salve como <code>casos-de-uso.png</code> na pasta <code>md3</code>.</li>
+</ol>
+<p>Como saber se o desenho está certo? A última linha do conferidor dá a contagem: atores, casos, linhas, include e extend. <strong>Conte no desenho.</strong> Se o arquivo diz 13 linhas e você contou 12, falta alguma.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o diagrama é o índice</span></div>
+<p>Ele não mostra ordem, tela nem prazo, e nem tenta. Serve para responder em meio minuto “quem faz o quê”. O detalhe fica na descrição de cada caso, que é o próximo passo. Se você está com vontade de escrever “depois” ou “se” numa elipse, é porque aquilo é descrição.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Conte a história de um caso</h3><p> Uma elipse não diz o que acontece quando o motivo fica vazio. Para os casos principais, escreva a <strong>descrição</strong>. A <a href="md3.html#figura-md3-2">Figura MD3.2</a> mostra a do UC07.</p>
+<figure id="figura-md3-2"><a aria-label="Ampliar a figura MD3.2" class="ampliar" href="figuras/figMD32.webp"><img alt="Fluxo do caso Reabrir chamado. Em cima, o fluxo principal, em quatro caixas ligadas por setas: 1, o solicitante abre um chamado fechado da lista; 2, o solicitante pede para reabrir e escreve o motivo; 3, o sistema confere se passaram até 120 horas; 4, o sistema volta para aberto, com o mesmo número. Embaixo, dois fluxos alternativos em vermelho. Do passo 2 sai “O motivo ficou vazio”: o sistema pede o motivo e volta ao passo 2. Do passo 3 sai “Passaram mais de 120 horas”: não reabre, oferece um novo e o caso termina.. O caso Reabrir chamado: um caminho em que tudo dá certo e dois desvios." height="560" loading="lazy" src="figuras/figMD32.webp" width="1600"/></a><figcaption><b>Figura MD3.2</b> O caso Reabrir chamado: um caminho em que tudo dá certo e dois desvios.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">fluxo principal e alternativo</span></div>
+<p>O <strong>fluxo principal</strong> é a sequência em que tudo dá certo, com passos numerados que alternam entre o ator e o sistema. O <strong>fluxo alternativo</strong> é um desvio: diz <strong>de qual passo</strong> sai, <strong>em que condição</strong> e <strong>como termina</strong>. Antes de tudo vem a <strong>pré-condição</strong> (o que já precisa ser verdade) e, no fim, a <strong>pós-condição</strong> (o que passou a ser verdade).</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Recarregar o cartão do ônibus saiu embaralhado: (a) o sistema soma o valor ao saldo; (b) o passageiro aproxima o cartão; (c) o sistema mostra o saldo; (d) o passageiro escolhe o valor e paga; (e) o pagamento foi recusado. Ponha em ordem. <em>Confira:</em> quatro frases são o fluxo principal, e uma é a condição de um alternativo. De que passo ele sai, e como termina?</p>
+<p>Veja no <code>casos.json</code> como o UC07 guarda isso, em <code>antes</code>, <code>principal</code>, <code>alternativos</code> e <code>depois</code>. Depois compare com os critérios do RF06, no <a href="md2.html">MD2</a>. São as mesmas 120 horas, contadas de outro jeito: o critério <strong>testa um caso</strong>, e a descrição <strong>conta o caminho inteiro</strong>. Se os dois discordarem, um deles está errado.</p>
+<p>Escreva a descrição de mais dois casos: <strong>Abrir chamado</strong> e <strong>Marcar como resolvido</strong>. Para cada um:</p>
+<ul>
+<li>escreva o principal com 3 a 6 passos, começando cada um por “O solicitante…”, “O técnico…” ou “O sistema…”;</li>
+<li>olhe os critérios em que <strong>não</strong> dá certo: cada um deles é candidato a fluxo alternativo;</li>
+<li>não fale de botão nem de menu. “Escolhe a sala” sobrevive a qualquer tela, e “clica na lista azul” morre na primeira mudança.</li>
+</ul>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Um documento só</h3><p> A coordenação não vai abrir três arquivos JSON. Ela precisa de um texto para ler, discutir e aprovar.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">documentação técnica e escopo</span></div>
+<p>O <strong>documento de requisitos</strong> é o acordo entre quem pede e quem constrói. Ele não é o único documento de um projeto. O <strong>README</strong> explica como rodar o código, o <strong>manual</strong> explica como usar o sistema pronto, e o <strong>diagrama de classes</strong>, do <a href="md4.html">MD4</a>, explica o programa para quem programa. Escolher o documento certo começa pela pergunta “quem vai ler, e para decidir o quê?”. A parte que mais evita briga é o <strong>escopo</strong>: o que entra e, principalmente, o que <strong>não entra</strong>.</p>
+</div>
+<p>Abra o <code>abertura.md</code> e troque tudo o que está entre parênteses: objetivo, dentro do escopo, fora do escopo, palavras do documento e dúvidas em aberto. Para o “fora do escopo”, olhe os requisitos desejáveis, o modo escuro e o botão vermelho do <a href="md1.html">MD1</a>. Escreva o motivo ao lado de cada um: “aplicativo na loja do celular: fora desta versão, porque o sistema abre no navegador”.</p>
+<p>O resto já existe, e copiar à mão é pedir para errar. Rode:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>gerar_documento.py
+</pre></div>
+<p>Ele junta a abertura, as sete regras, o diagrama, os casos e os requisitos no <code>documento.md</code>. Abra no VS Code e aperte <strong>Ctrl+Shift+V</strong>. Leia como a coordenação leria, sem pular nada. Achou um erro? <strong>Não corrija no <code>documento.md</code></strong>, porque a próxima execução apaga a correção. Corrija no arquivo de origem e rode de novo.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Aprovar e marcar a versão</h3><p> Troque de papel com outra dupla. Ela é a coordenação, tem 10 minutos para ler o documento e precisa responder a três perguntas:</p>
+<ol>
+<li>O que o sistema <strong>não</strong> vai fazer?</li>
+<li>O que acontece se eu não responder a um chamado resolvido?</li>
+<li>Você assinaria? Se não, o que falta?</li>
+</ol>
+<p>Se ela não achar uma resposta em um minuto, o documento falhou, não o leitor. Ajuste. Depois acrescente ao <code>versoes.json</code> uma entrada com versão <code>1.0</code>, a data de hoje, “Versão aprovada pela coordenação” em <code>mudou</code> e <code>aprovado</code> em <code>situacao</code>. Gere de novo e marque no Git:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Documento de requisitos 1.0"</span>
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>requisitos-v1.0<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Aprovado pela coordenação"</span>
+git<span class="w"> </span>push
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>requisitos-v1.0
+</pre></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">versão e tag</span></div>
+<p>Um <strong>commit</strong> é um ponto no caminho, e você faz vários por aula. Uma <strong>tag</strong> é uma placa num desses pontos, com um nome que todo mundo entende: “foi <strong>isto</strong> que a coordenação aprovou”. O <code>git push</code> comum não leva as tags, por isso a última linha. No GitHub, elas aparecem ao lado da lista de ramos.</p>
+</div>
+<h3 class="passo" id="passo-8"><span class="num">8</span> A mudança chegou</h3><p> Uma semana depois, a coordenação avisa: “48 horas é pouco, porque o pessoal só vê o aviso na segunda. Passe para <strong>72</strong>.” No <a href="md2.html">MD2</a> você achou o que mudaria no RF05. Agora a mudança é de verdade, e o acordo já estava aprovado. Siga o rastro:</p>
+<ol>
+<li>No <code>md1/regras.json</code>, mude a RN03, inclusive os exemplos.</li>
+<li>No <code>md2/requisitos.json</code>, mude o texto e os critérios do RF05.</li>
+<li>No <code>casos.json</code>, procure as descrições que falam em 48 horas.</li>
+<li>No <code>versoes.json</code>, acrescente a versão <code>1.1</code> com a mudança e quem pediu.</li>
+<li>Gere o documento e compare com o que tinha sido aprovado:</li>
+</ol>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>diff<span class="w"> </span>--word-diff<span class="w"> </span>requisitos-v1.0<span class="w"> </span>--<span class="w"> </span>documento.md
+</pre></div>
+<p>O Git mostra só as palavras que mudaram, com o antes entre <code>[-</code> e <code>-]</code> e o depois entre <code>{+</code> e <code>+}</code>:</p>
+<div class="code plain"><pre tabindex="0">O sistema deve fechar o chamado resolvido que ficar [-48-]{+72+} horas sem resposta.
+</pre></div>
+<p>Essa saída é o que você mostra para a coordenação: ela não precisa reler tudo, só o que mudou. Se um “48” ficou para trás, ele <strong>não</strong> aparece aqui, então procure também com <strong>Ctrl+F</strong> no documento. Com o aceite, faça o commit, crie a tag <code>requisitos-v1.1</code> e envie as duas coisas. Atualize também a Issue do RF05.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">versão aprovada não se mexe</span></div>
+<p>Não apague nem recrie a tag 1.0 para “corrigir” o que foi aprovado. Mudou, virou 1.1. Daqui a dois meses, quando alguém perguntar “mas não eram 48?”, o histórico responde quem pediu, quando e por quê.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Um ator chamado “Denise”</td>
+<td>Ator é papel, não pessoa</td>
+<td>Use Solicitante, Técnico, Coordenação</td>
+</tr>
+<tr>
+<td>O banco de dados virou ator</td>
+<td>Ele está <strong>dentro</strong> do sistema</td>
+<td>Tire do desenho; ator fica fora do retângulo</td>
+</tr>
+<tr>
+<td>Uma elipse para cada campo ou botão</td>
+<td>Passo confundido com objetivo</td>
+<td>Faça o teste: a pessoa pode fechar o sistema satisfeita?</td>
+</tr>
+<tr>
+<td>Seta do extend saindo do caso principal</td>
+<td>Direção trocada</td>
+<td>Leia a frase: “o extra <strong>estende</strong> o principal”</td>
+</tr>
+<tr>
+<td>Setas ligando um caso ao próximo, como fluxograma</td>
+<td>O diagrama não mostra ordem</td>
+<td>Apague as setas; a ordem vai na descrição</td>
+</tr>
+<tr>
+<td><code>FALTA: UC11: ninguém usa: falta ator, include ou extend</code></td>
+<td>O caso existe, mas nenhum outro aponta para ele</td>
+<td>Confira o código dentro de <code>inclui</code></td>
+</tr>
+<tr>
+<td>A correção sumiu do <code>documento.md</code></td>
+<td>Ele é gerado, e foi gerado de novo</td>
+<td>Corrija na origem: abertura, regras, requisitos ou casos</td>
+</tr>
+<tr>
+<td>A tag não aparece no GitHub</td>
+<td>O <code>git push</code> não leva tags</td>
+<td><code>git push origin requisitos-v1.0</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “liste os casos de uso de um help desk escolar”. Costumam aparecer “Fazer login”, “Gerenciar usuários”, “Gerar relatórios” e um ator “Administrador” que ninguém entrevistou. Parece completo, e cada item inventado vira semanas de trabalho.</p>
+<p>Agora o uso que ajuda: cole a <strong>sua</strong> descrição de Abrir chamado e peça “em que passo isto pode dar errado de um jeito que eu não escrevi?”. Para cada resposta, decida: já existe regra? Vira fluxo alternativo. Não existe? Vira dúvida em aberto no documento, com o nome de quem responde. A IA sugere a pergunta. Quem fecha o escopo é a coordenação.</p>
+<h2 id="no-celular">No celular</h2>
+<p>O <a href="https://draw.io" rel="noopener">draw.io</a> abre no navegador do celular e aceita o dedo, mas desenhar 11 elipses ali cansa. Use o celular para <strong>ler</strong>: no GitHub Mobile, abra o <code>documento.md</code> e veja se as tabelas e o diagrama continuam legíveis numa tela pequena. É assim que muita gente vai abrir o seu documento.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Caso de uso</td>
+<td>Use case</td>
+</tr>
+<tr>
+<td>Ator</td>
+<td>Actor</td>
+</tr>
+<tr>
+<td>Limite do sistema</td>
+<td>System boundary</td>
+</tr>
+<tr>
+<td>Incluir, estender</td>
+<td>Include, extend</td>
+</tr>
+<tr>
+<td>Pré-condição, pós-condição</td>
+<td>Precondition, postcondition</td>
+</tr>
+<tr>
+<td>Fluxo principal</td>
+<td>Main flow</td>
+</tr>
+<tr>
+<td>Fluxo alternativo</td>
+<td>Alternative flow</td>
+</tr>
+<tr>
+<td>Dentro do escopo, fora do escopo</td>
+<td>In scope, out of scope</td>
+</tr>
+<tr>
+<td>Documento de requisitos</td>
+<td>Requirements document</td>
+</tr>
+<tr>
+<td>Etiqueta de versão (no Git)</td>
+<td>Tag</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>O <a href="md2.html">MD2</a> ligou regra a requisito, e agora existe mais um elo. Escreva o <code>rastro_completo.py</code>, que mostra uma linha para cada regra: o código, os requisitos que a citam e os casos de uso que atendem esses requisitos. <em>Confira:</em> a RN04 leva a um requisito e a um caso, e nenhuma das sete regras termina vazia. Depois responda: se a coordenação cancelar a RN05, quais casos de uso você revisa? Algum deixa de existir?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Ator ou não?</strong> Para um sistema de vendas da cantina: (a) o cliente que faz o pedido no celular; (b) o banco de dados; (c) o sistema do banco que confirma o Pix; (d) a tela de pagamento; (e) a cozinheira que vê os pedidos; (f) o horário de fechar, que cancela os pedidos esquecidos; (g) a senha do cliente; (h) o fornecedor que só entrega o pão. <em>Confira:</em> são quatro atores.</li>
+<li><strong>Caso de uso ou passo?</strong> (a) Comprar ingresso; (b) digitar o CPF; (c) cancelar compra; (d) conferir se o CPF é válido; (e) escolher o assento; (f) consultar programação; (g) clicar em confirmar; (h) trocar ingresso. <em>Confira:</em> são quatro de cada.</li>
+<li><strong>Include ou extend?</strong> (a) Sacar e transferir sempre pedem a senha. (b) Ao comprar um lanche, o cliente <strong>pode</strong> usar um cupom. (c) Matricular e rematricular sempre conferem os documentos. (d) Ao entregar um trabalho, se passou da data, o sistema registra o atraso. <em>Confira:</em> são dois de cada. Escreva também de onde sai e aonde chega cada seta.</li>
+<li><strong>Leia o desenho.</strong> Sobre a <a href="md3.html#figura-md3-1">Figura MD3.1</a>, responda e diga que peça prova: (a) A bibliotecária renova empréstimo? (b) Dá para devolver sem pagar multa? (c) Dá para renovar sem verificar pendências? (d) O que acontece primeiro, pegar ou devolver? <em>Confira:</em> uma das quatro não pode ser respondida pelo diagrama.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Conserte.</strong> Um colega entregou: ator “João da secretaria”; caso “Tela de matrícula”; seta <strong>include</strong> saindo de “Conferir documentos” para “Matricular aluno”; e o caso “Sistema rápido”. <em>Confira:</em> são quatro erros. Escreva a versão certa de cada um.</li>
+<li><strong>O que cada um faz?</strong> Crie o <code>casos_lista.py</code> com a função <code>casos_do_ator(ator, casos)</code>, que devolve a lista dos <strong>nomes</strong> dos casos ligados ao ator. Um caso pode não ter o campo <code>atores</code>. <em>Confira:</em> <code>python -m pytest test_lista.py -k ex06</code> passa nos 3 casos.</li>
+<li><strong>Mudou o requisito.</strong> No mesmo arquivo, escreva <code>afetados(requisito, casos)</code>, que devolve os ids dos casos que citam o requisito <strong>e</strong> dos casos que incluem um deles, sem repetir. A função <code>quem_inclui</code>, do <code>conferir_casos.py</code>, ajuda. <em>Confira:</em> <code>python -m pytest test_lista.py</code> passa nos 6 casos.</li>
+<li><strong>Mais uma descrição.</strong> Escreva a do caso <strong>Confirmar solução</strong>, com pré-condição, 3 ou 4 passos, dois alternativos e pós-condição. <em>Confira:</em> um dos alternativos é a pessoa responder que <strong>não</strong> foi resolvido. O que acontece com o chamado? Se a regra não diz, onde você anota?</li>
+<li><strong>Dentro ou fora?</strong> Escreva três itens para o “fora do escopo” do help desk que alguém pode jurar que estavam combinados, cada um com o motivo. <em>Confira:</em> leia para um colega. Ele ficou surpreso com algum? Era esse que precisava estar escrito.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Um sistema como ator.</strong> No fim do ano, a estação de sensores do laboratório vai abrir um chamado sozinha quando a sala passar de 30 °C. Mude o diagrama: que ator entra, em que caso ele se liga e que passo da descrição de Abrir chamado não funciona para ele? <em>Confira:</em> o conferidor aceita o tipo do novo ator, e você tem uma pergunta para a coordenação sobre a prioridade.</li>
+<li><strong>Qual documento?</strong> Diga qual documento cada pessoa precisa abrir e por quê: (a) a professora nova que quer abrir um chamado; (b) o programador que vai continuar o projeto e quer rodar o código; (c) a direção, que quer saber se o relatório por sala estava combinado; (d) você, daqui a um mês, sem lembrar por que o prazo é de 72 horas. <em>Confira:</em> são três documentos diferentes, e um deles serve a duas pessoas.</li>
+<li><strong>O que mudou?</strong> Rode <code>git diff --stat requisitos-v1.0 requisitos-v1.1</code>. <em>Confira:</em> aparecem pelo menos os arquivos das regras, dos requisitos, dos casos, das versões e o documento. Explique em duas linhas por que um número só mexeu em cinco arquivos e qual deles você <strong>não</strong> editou à mão.</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>O desenho diz isso?</strong> Uma academia tem este diagrama, aqui em texto: Aluno ligado a “Marcar aula”; Professor ligado a “Cancelar aula”; “Cancelar aula” com include para “Avisar alunos”; “Entrar na fila de espera” com extend para “Marcar aula”, com a condição “turma cheia”. Responda verdadeiro, falso ou “o desenho não diz”: (a) Todo cancelamento avisa os alunos. (b) Todo aluno que marca aula entra na fila. (c) O aluno pode cancelar a aula. (d) O professor precisa cancelar com um dia de antecedência. (e) O aluno marca antes de o professor cancelar. <em>Confira:</em> uma verdadeira, duas falsas e duas que o desenho não diz.</li>
+<li><strong>Nomes que não ajudam.</strong> Reescreva como objetivo de alguém e diga o ator: (a) “Cadastro”; (b) “Tela de busca”; (c) “Clicar em salvar”; (d) “Gerenciar tudo”; (e) “Relatório”; (f) “Sistema grava os dados”. O sistema é de uma clínica veterinária. <em>Confira:</em> dois dos seis não viram caso de uso, porque são passos de outro. Um deles vira vários casos.</li>
+<li><strong>Conserte a descrição.</strong> Um colega descreveu “Marcar consulta” assim. Antes: (vazio). 1. “O paciente clica no botão verde.” 2. “Escolhe-se o médico e o horário.” 3. “O sistema grava a consulta.” Alternativo: “Se der erro, avisa.” Depois: “Fim.” <em>Confira:</em> são cinco consertos. Leia a sua versão para alguém: a pessoa sabe o que acontece se o horário acabou de ser ocupado?</li>
+<li><strong>O desenho em frases.</strong> Crie o <code>casos_treino.py</code> com a função <code>frases(casos)</code>, que devolve uma frase para cada ligação do diagrama: “Leitor participa de Renovar empréstimo”, “Renovar empréstimo inclui Verificar pendências” e “Cobrar multa estende Devolver livro quando devolveu com atraso”. <em>Confira:</em> <code>python -m pytest test_treino.py -k ex16</code> passa nos 3 casos. Rode com o seu <code>casos.json</code> e compare frase por frase com o seu desenho.</li>
+<li><strong>Quem faz o passo?</strong> No mesmo arquivo, escreva <code>passos_sem_dono(passos, atores)</code>, que devolve os <strong>números</strong> dos passos que não começam com “O sistema” nem com “O” ou “A” e o nome de um ator. <em>Confira:</em> <code>python -m pytest test_treino.py</code> passa nos 6 casos. Rode nas suas três descrições. O programa aceita “O sistema fica feliz”: o que ele não confere?</li>
+<li><strong>Telefone com desenho (em trio, 20 minutos).</strong> O primeiro explica em dois minutos um sistema que imaginou. O segundo desenha o diagrama só com o que ouviu. O terceiro, que ficou longe e não ouviu nada, lê o desenho e conta o que o sistema faz. São três rodadas de 6 minutos, trocando de papel: carona para a escola, aluguel de bicicletas e fila do posto de saúde. <em>Confira:</em> em cada rodada, o terceiro acertou os atores e os objetivos. Anotem o que se perdeu e se a falha foi da fala, do desenho ou da leitura.</li>
+<li><strong>O índice de um aplicativo (no celular).</strong> Escolha um aplicativo que você usa e desenhe no papel o diagrama dele, com cinco casos, pelo menos dois atores e uma seta tracejada. <em>Confira:</em> abra o aplicativo e tente cumprir cada caso do começo ao fim. O que não deu para cumprir é passo, e não caso. E um dos atores não é você.</li>
+<li><strong>Isso estava combinado?</strong> A direção aprovou um sistema para o campeonato da escola: inscrever time, trocar jogador e ver a tabela. Depois da entrega, chegaram quatro cobranças: (a) “Cadê o pagamento da inscrição?” (b) “Trocaram um jogador no meio da final!” (c) “A tabela não abre no celular.” (d) “Não tem na loja de aplicativos?” Diga o que faltou escrever em cada uma: um item de fora do escopo, uma regra ou um requisito não funcional. <em>Confira:</em> duas são de fora do escopo. Escreva as quatro frases que evitariam a discussão.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A loja de roupas de festa.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Copie a pasta <code>oficina</code> para dentro da <code>md3</code>.</p>
+<p>Uma loja aluga vestidos e ternos. As <strong>4 regras</strong> e os <strong>9 requisitos</strong> já estão prontos, no <code>regras.json</code> e no <code>requisitos.json</code>. Faltam os casos de uso e o documento. A dona contou o dia a dia:</p>
+<blockquote>
+<p>A cliente vê pelo celular o que está livre na data da festa e reserva. A atendente também consulta, para quem liga. Na loja, é a atendente que registra a retirada e a devolução. Se a peça volta atrasada, ela cobra a multa. Quem não aparece até fechar perde a reserva, e eu queria que isso acontecesse sozinho. Também queria uma mensagem na véspera da devolução. A costureira ajusta as peças, mas ela não quer saber de computador.</p>
+</blockquote>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Atores (10 min)</td>
+<td>Comece o <code>oficina/casos.json</code>, no mesmo formato do help desk, pelos atores</td>
+<td>São três, e um deles não é gente. Por que a costureira ficou de fora?</td>
+</tr>
+<tr>
+<td>2. Casos (25 min)</td>
+<td>Crie os casos com as ligações. Há uma ação que acontece <strong>sempre</strong> em dois deles, e outra que só acontece <strong>às vezes</strong></td>
+<td>O conferidor mostra <code>OK</code>, com 2 include e 1 extend</td>
+</tr>
+<tr>
+<td>3. Desenho (15 min)</td>
+<td>Desenhe no <a href="https://draw.io" rel="noopener">draw.io</a> e exporte o <code>casos-de-uso.png</code> para a pasta <code>oficina</code></td>
+<td>As contagens batem com a última linha do conferidor</td>
+</tr>
+<tr>
+<td>4. Descrição (20 min)</td>
+<td>Descreva <strong>Reservar peça</strong>, com 3 a 5 passos e dois alternativos</td>
+<td>Um dos alternativos fala da peça que ainda está na lavagem</td>
+</tr>
+<tr>
+<td>5. Documento (10 min)</td>
+<td>Complete o <code>abertura.md</code>, com dois itens fora do escopo, e gere o documento</td>
+<td>O <code>documento.md</code> abre com o nome da loja e não tem texto entre parênteses do modelo</td>
+</tr>
+<tr>
+<td>6. A mudança (10 min)</td>
+<td>O aluguel passa de 3 para <strong>4</strong> dias. Siga o rastro e gere a versão 1.1</td>
+<td>O prazo antigo não aparece em lugar nenhum do documento, e o histórico diz o que mudou</td>
+</tr>
+<tr>
+<td>7. Trocar (15 min)</td>
+<td>Seu colega é a dona da loja, lê o documento por 5 minutos e responde às três perguntas do Passo 7</td>
+<td>O que ele não achou em um minuto virou um ajuste seu</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para conferir os casos, rode dentro da <code>md3</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir_casos.py<span class="w"> </span>oficina/casos.json<span class="w"> </span>oficina/requisitos.json
+</pre></div>
+<p>Para gerar o documento, entre na pasta:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>oficina
+python<span class="w"> </span>../gerar_documento.py<span class="w"> </span>.<span class="w"> </span>.
+</pre></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Ator que herda.</strong> Na UML, um ator pode ser um tipo de outro, com uma seta de ponta triangular vazia do específico para o geral. Técnico e Coordenação acompanham <strong>todos</strong> os chamados. Crie um ator geral para os dois e redesenhe. O desenho ficou mais simples ou mais difícil de ler?</li>
+<li><strong>Diagrama como texto.</strong> O PlantUML desenha casos de uso a partir de um texto curto. Leia <a href="https://plantuml.com/use-case-diagram" rel="noopener">plantuml.com/use-case-diagram</a> (em inglês), escreva o seu diagrama nesse formato e guarde em <code>casos.puml</code>. Que vantagem isso traz na hora do <code>git diff</code>?</li>
+<li><strong>Uma publicação de verdade.</strong> No GitHub, crie uma <strong>Release</strong> a partir da tag <code>requisitos-v1.1</code>, com três linhas sobre o que mudou. Mande o link para um colega e pergunte se ele achou o documento.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O conferidor mostra <code>OK</code>, e a contagem dele bate com o desenho</li>
+<li>Os atores são papéis e estão fora do retângulo; o Relógio está ligado ao que acontece sozinho</li>
+<li>Todo caso de uso começa com verbo e passa no teste da pessoa satisfeita, a não ser o incluído e o que estende</li>
+<li>Três casos têm descrição, com pelo menos um fluxo alternativo cada</li>
+<li>O <code>documento.md</code> abre com objetivo, escopo e fora do escopo, sem nenhum texto entre parênteses do modelo</li>
+<li>Outra dupla leu e respondeu às três perguntas</li>
+<li>As tags <code>requisitos-v1.0</code> e <code>requisitos-v1.1</code> estão no GitHub, e nenhum “48” ficou para trás</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre envolvido e ator? Dê um exemplo de envolvido que não é ator.</li>
+<li>Por que “Fazer login” quase nunca é um caso de uso?</li>
+<li>Explique include e extend com um exemplo seu, diferente dos do capítulo.</li>
+<li>O que o diagrama de casos de uso <strong>não</strong> mostra? Cite três coisas.</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>O RNF01 não aparece no diagrama. Onde ele fica, e a que caso de uso ele se aplica?</li>
+<li>Escreva um fluxo alternativo para “Assumir chamado” quando dois técnicos tentam assumir ao mesmo tempo. De que passo ele sai?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>A coordenação aprovou a versão 1.0, e você descobre uma regra errada nela. Explique o que você faz, passo a passo, e por que não basta corrigir e enviar.</li>
+<li>Um colega diz: “documento é perda de tempo, o código já diz tudo”. Dê uma situação em que ele tem razão e uma em que não tem.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Achados e perdidos, a continuação (no papel ou no <a href="https://draw.io" rel="noopener">draw.io</a>).</strong> Use as seis falas da secretaria no <a href="md2.html">MD2</a> e os seus requisitos. Se não estiver com eles, comece por estes: registrar objeto entregue; procurar objeto pelo celular; devolver ao dono; separar para doação o que passou de 30 dias.</p>
+<p>(a) Desenhe o diagrama com <strong>três</strong> atores, sendo um deles o Relógio, e <strong>pelo menos quatro</strong> casos de uso. (b) Escreva a descrição de <strong>Devolver ao dono</strong>: pré-condição, 3 a 5 passos, dois fluxos alternativos e pós-condição. Pense na pessoa que diz que é dona e não é. (c) Escreva duas linhas de “fora do escopo”, com o motivo.</p>
+<p><strong>Tarefa 2 — Uma página do seu projeto.</strong> O grupo volta ao problema que você testou no <a href="md2.html">MD2</a>, ou a outro do <code>problemas.md</code>. Escreva <strong>uma página</strong> com: objetivo em três linhas; quem usa (atores) e quem só sente o efeito; três casos de uso; dois itens fora do escopo; e <strong>uma pessoa de verdade</strong>, dita pelo papel e sem o nome, que poderia ler e dizer se faz sentido. Se nenhum caso de uso resolver o problema descrito, volte ao problema antes de seguir.</p>
+<p><strong>Na correção, esteja pronto para:</strong> explicar uma seta do seu desenho e dizer o que mudaria se ela virasse a outra.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diagrama</td>
+<td>Três atores fora do sistema, quatro casos com verbo, ligações certas</td>
+</tr>
+<tr>
+<td>Descrição</td>
+<td>Ator e sistema se alternam; os dois alternativos dizem de que passo saem e como terminam</td>
+</tr>
+<tr>
+<td>Escopo</td>
+<td>Os dois itens são coisas que alguém poderia esperar, com motivo</td>
+</tr>
+<tr>
+<td>Página do projeto</td>
+<td>Os casos de uso resolvem o problema descrito, e há alguém que pode ler e opinar</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-md3-1"><strong>Questão SAEP MD3.1 — Média.</strong> Em um sistema de caixa eletrônico, os casos de uso “Sacar dinheiro” e “Transferir valor” sempre exigem a conferência da senha, descrita em “Validar senha”. Como representar essa relação no diagrama de casos de uso?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Com include, com a seta saindo de “Sacar dinheiro” e de “Transferir valor” para “Validar senha”.</li>
+<li><strong>B)</strong> Com extend, com a seta saindo de “Validar senha” para “Sacar dinheiro” e “Transferir valor”.</li>
+<li><strong>C)</strong> Com include, com a seta saindo de “Validar senha” para “Sacar dinheiro” e “Transferir valor”.</li>
+<li><strong>D)</strong> Com uma associação simples entre “Validar senha” e o ator Cliente.</li>
+</ul>
+<p class="questao" id="questao-saep-md3-2"><strong>Questão SAEP MD3.2 — Média.</strong> Uma equipe terminou o levantamento de um sistema para uma transportadora. Antes de programar, o gerente do cliente quer confirmar o que será entregue, o que ficou de fora e quais regras serão seguidas. Qual documento a equipe deve apresentar?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> O README do repositório, com os comandos para instalar e executar o sistema.</li>
+<li><strong>B)</strong> O manual do usuário, com o passo a passo das telas.</li>
+<li><strong>C)</strong> O documento de requisitos, com escopo, regras, requisitos e casos de uso.</li>
+<li><strong>D)</strong> O diagrama de classes, com os atributos e os métodos do programa.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>LIMA, A. D. S.</strong> <em>UML 2.5: do requisito à solução</em>. São Paulo: Érica, 2014: livro da bibliografia do curso.</li>
+<li><strong><a href="https://uml-diagrams.org" rel="noopener">uml-diagrams.org</a></strong>, <em>Use Case Diagrams Reference</em>, em <a href="https://uml-diagrams.org/use-case-reference.html" rel="noopener">uml-diagrams.org/use-case-reference.html</a> (em inglês): cada peça do diagrama, com exemplos.</li>
+<li><strong>PlantUML</strong>, <a href="https://plantuml.com/use-case-diagram" rel="noopener">plantuml.com/use-case-diagram</a> (em inglês): casos de uso escritos como texto.</li>
+<li><strong>Pro Git</strong>, <a href="https://git-scm.com/book" rel="noopener">git-scm.com/book</a>, em português: o trecho sobre criação de tags.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> Leia o seu documento e grife os substantivos que mais se repetem: chamado, solicitante, técnico, equipamento, aviso. No ano passado, vários deles viraram tabelas no banco. No capítulo <a href="md4.html">MD4</a>, eles viram <strong>classes</strong>: além de guardar dados, cada um passa a saber <strong>fazer</strong> alguma coisa. Leve anotado: quem deveria saber se um chamado está atrasado, o técnico, a tela ou o próprio chamado?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Sempre ou às vezes?</span></div>
+<p>Nas questões de caso de uso, procure no enunciado a palavra que decide. “Sempre”, “obrigatoriamente” e “toda vez” pedem include, com a seta para o que é incluído. “Pode”, “se” e “caso” pedem extend, com a seta para o caso principal.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="md2.html"><span>Anterior</span><b>MD2</b> Requisitos funcionais e não funcionais</a><a class="prox" href="md4.html"><span>Próximo</span><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Quem está do lado de fora</a></li><li class="n3"><a href="#passo-2">2. Do requisito ao objetivo</a></li><li class="n3"><a href="#passo-3">3. As peças do desenho</a></li><li class="n3"><a href="#passo-4">4. Desenhe</a></li><li class="n3"><a href="#passo-5">5. Conte a história de um caso</a></li><li class="n3"><a href="#passo-6">6. Um documento só</a></li><li class="n3"><a href="#passo-7">7. Aprovar e marcar a versão</a></li><li class="n3"><a href="#passo-8">8. A mudança chegou</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html" aria-current="page"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

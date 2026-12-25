@@ -1,0 +1,44 @@
+{
+  "sistema": "Help desk",
+  "atores": [
+    {
+      "nome": "Solicitante",
+      "tipo": "pessoa",
+      "descricao": "Quem abre o chamado: professor, aluno ou funcionário."
+    }
+  ],
+  "casos": [
+    {
+      "id": "UC07",
+      "nome": "Reabrir chamado",
+      "atores": [
+        "Solicitante"
+      ],
+      "requisitos": [
+        "RF06"
+      ],
+      "descricao": {
+        "antes": "O chamado está fechado, e o solicitante é quem o abriu.",
+        "principal": [
+          "O solicitante abre um chamado fechado da sua lista.",
+          "O solicitante pede para reabrir e escreve o motivo.",
+          "O sistema confere se passaram até 120 horas do fechamento.",
+          "O sistema volta o chamado para aberto, com o mesmo número."
+        ],
+        "alternativos": [
+          {
+            "no_passo": 2,
+            "condicao": "o motivo ficou vazio",
+            "resultado": "o sistema pede o motivo e continua no passo 2."
+          },
+          {
+            "no_passo": 3,
+            "condicao": "passaram mais de 120 horas",
+            "resultado": "o sistema não reabre, oferece abrir um chamado novo e o caso termina."
+          }
+        ],
+        "depois": "O chamado está aberto de novo, e o motivo ficou registrado."
+      }
+    }
+  ]
+}

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MD1 Do problema ao sistema: entrevista, envolvidos e regras de negócio | Específico I</title>
+<meta name="description" content="MD1, Do problema ao sistema: entrevista, envolvidos e regras de negócio. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">MD1</p>
+<h1>Do problema ao sistema: entrevista, envolvidos e regras de negócio</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Habilidades</dt><dd>H134, H139</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O pedido não é o problema</a></li><li class="n3"><a href="#passo-2">2. Olhe os dados antes de perguntar</a></li><li class="n3"><a href="#passo-3">3. Quem está envolvido</a></li><li class="n3"><a href="#passo-4">4. O roteiro da entrevista</a></li><li class="n3"><a href="#passo-5">5. Entreviste e separe o que ouviu</a></li><li class="n3"><a href="#passo-6">6. Da fala à regra</a></li><li class="n3"><a href="#passo-7">7. Confira a forma e teste o limite</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capMD01">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>As <strong>regras de negócio do help desk</strong>: sete regras tiradas de entrevistas, cada uma com a fonte, um exemplo que cumpre e um exemplo que quebra. Elas ficam num arquivo <code>regras.json</code> que um programa confere, e uma delas já vira código com teste. Junto vão o mapa das pessoas envolvidas e um roteiro de entrevista usado de verdade.</p></div><div class="arquivos"><p><a class="botao" href="codigo/md1.zip" download>Baixar os arquivos do MD1</a></p><details><summary>Ver a lista (10 arquivos)</summary><ul><li><a href="codigo/md1/chamados_marco.csv">chamados_marco.csv</a></li><li><a href="codigo/md1/conferir_regras.py">conferir_regras.py</a></li><li><a href="codigo/md1/oficina/emprestimos_banda.csv">oficina/emprestimos_banda.csv</a></li><li><a href="codigo/md1/panorama.py">panorama.py</a></li><li><a href="codigo/md1/regras.json">regras.json</a></li><li><a href="codigo/md1/regras_novas.py">regras_novas.py</a></li><li><a href="codigo/md1/ruff.toml">ruff.toml</a></li><li><a href="codigo/md1/test_lista.py">test_lista.py</a></li><li><a href="codigo/md1/test_regras_novas.py">test_regras_novas.py</a></li><li><a href="codigo/md1/test_treino.py">test_treino.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No capítulo <a href="../introdutorio/lp4.html">LP4</a> você recebeu as regras de triagem prontas: sala inteira é prioridade alta, impede alguém de trabalhar é média, o resto é baixa. Você só precisou programar. No <a href="../introdutorio/bd2.html">BD2</a> aconteceu parecido: a história do help desk já vinha contada, e o seu trabalho foi achar as entidades.</p>
+<p>No trabalho, ninguém entrega as regras prontas. Quem precisa do sistema conhece o próprio dia, mas não sabe o que o técnico precisa saber. As regras existem, só que estão espalhadas na cabeça de várias pessoas, e às vezes uma contradiz a outra. <strong>Como você descobre uma regra que ninguém escreveu?</strong> É o que você aprende aqui, e não precisa de Java para isso. O Python que você já sabe basta.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Crie o repositório <code>helpdesk-modelagem</code> no GitHub, clone e abra no VS Code. Ele guarda tudo o que você produzir nesta Parte. Copie para a pasta <code>md1</code> os arquivos do capítulo, que estão na pasta do capítulo no repositório do livro.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> O pedido não é o problema</h3><p> A coordenação mandou esta mensagem para a equipe:</p>
+<blockquote>
+<p>Pessoal, precisamos de um aplicativo de chamados igual ao do banco, com um botão vermelho de URGENTE. É simples, dá para fazer em duas semanas?</p>
+</blockquote>
+<p>Dá para começar a programar agora. O botão ficaria vermelho, o aplicativo ficaria bonito, e os chamados continuariam sumindo, porque ninguém perguntou <strong>por que</strong> eles somem.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">pedido, problema e necessidade</span></div>
+<p>O <strong>pedido</strong> é o que a pessoa diz que quer, e quase sempre já é uma solução: “um botão vermelho”. O <strong>problema</strong> é o que atrapalha hoje: “o chamado grave espera junto com os outros”. A <strong>necessidade</strong> é o que precisa passar a acontecer: “o técnico vê primeiro o que para uma sala inteira”. O mesmo problema tem várias soluções, e o botão é só uma delas. Quem programa o pedido sem entender o problema entrega exatamente o que foi pedido e não resolve nada.</p>
+</div>
+<p>Para sair do pedido e chegar ao problema, pergunte <strong>o que acontece hoje</strong> e <strong>por que isso incomoda</strong>, até a resposta deixar de falar da tela:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Você pergunta</th>
+<th scope="col">A coordenação responde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Para que serve o botão vermelho?</td>
+<td>Para o técnico atender logo o que é grave</td>
+</tr>
+<tr>
+<td>O que acontece hoje com o que é grave?</td>
+<td>Fica misturado com o resto, e alguns esperam horas</td>
+</tr>
+<tr>
+<td>Como o técnico sabe que é grave?</td>
+<td>A pessoa liga ou para alguém no corredor</td>
+</tr>
+<tr>
+<td>E quando para alguém no corredor?</td>
+<td>Às vezes ninguém anota</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quatro perguntas depois, apareceu um problema que não estava na mensagem: <strong>chamado de corredor se perde</strong>. O botão vermelho não resolve isso. Crie o <code>problema.md</code> e escreva, com as suas palavras, o pedido, o problema e a necessidade, uma frase para cada um.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Num salão de beleza, diga se cada frase é pedido, problema ou necessidade: (a) “Quero uma agenda colorida no celular.” (b) “Toda semana, duas clientes aparecem no mesmo horário.” (c) “Cada horário fica com uma cliente só.” (d) “Põe um botão que manda mensagem.” (e) “A cliente falta, e a cadeira fica vazia.” (f) “A dona sabe da falta a tempo de chamar outra pessoa.” <em>Confira:</em> são duas de cada.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Olhe os dados antes de perguntar</h3><p> Uma boa entrevista começa antes da entrevista. A coordenação passou os chamados de um mês de março, no <code>chamados_marco.csv</code> (dados inventados). Duas colunas são novas: <code>canal</code>, que diz por onde o pedido chegou, e <code>reaberto</code>. Abra o <code>panorama.py</code> e veja a função principal dele:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">situacao</span><span class="p">(</span><span class="n">chamado</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Devolve "no prazo", "atrasado" ou "sem fechamento"."""</span>
+    <span class="n">horas</span> <span class="o">=</span> <span class="n">horas_ate_fechar</span><span class="p">(</span><span class="n">chamado</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">horas</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"sem fechamento"</span>
+    <span class="k">if</span> <span class="n">horas</span> <span class="o">&lt;=</span> <span class="nb">int</span><span class="p">(</span><span class="n">chamado</span><span class="p">[</span><span class="s2">"prazo"</span><span class="p">]):</span>
+        <span class="k">return</span> <span class="s2">"no prazo"</span>
+    <span class="k">return</span> <span class="s2">"atrasado"</span>
+</pre></div>
+<p>O resto conta quantos chamados caem em cada situação, com um dicionário, como no <a href="../introdutorio/lp10.html">LP10</a>. Rode <code>python panorama.py</code>:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">40 chamados, 5 reabertos
+
+canal         total  no prazo  atrasado  sem fech.
+corredor         10         0         3          7
+mensagem          8         5         3          0
+papel             7         0         3          4
+programa         15        14         1          0
+
+prioridade    total  no prazo  atrasado  sem fech.
+alta              7         4         3          0
+baixa            15         6         1          8
+média            18         9         6          3
+</pre></div>
+<p>Leia a primeira tabela com calma. Dos 15 chamados que entraram pelo programa, 14 foram fechados no prazo. Dos 17 que vieram pelo corredor ou no papel, <strong>nenhum</strong> foi fechado no prazo, e 11 nem têm registro de fechamento. A suspeita do Passo 1 ganhou números.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o dado levanta a pergunta, não a resposta</span></div>
+<p>A tabela mostra que os chamados de corredor ficam sem fechamento. Ela não diz por quê. Pode ser que o técnico tenha esquecido, ou que tenha resolvido e não anotou. As duas histórias pedem sistemas diferentes. Escreva a dúvida e leve para a entrevista: “sete chamados de corredor não têm fechamento; o que costuma acontecer com eles?”.</p>
+</div>
+<p>Escreva no <code>problema.md</code> três perguntas que nasceram dessas tabelas.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Quem está envolvido</h3><p> Agora, com quem conversar? A resposta apressada é “com quem usa”. Só que quem usa não é quem decide, e quem decide às vezes nunca abriu um chamado.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">envolvidos</span></div>
+<p><strong>Envolvido</strong> (em inglês, <em>stakeholder</em>; em português também se diz <em>parte interessada</em>) é toda pessoa ou grupo que usa o sistema, decide sobre ele ou sente o efeito dele, mesmo sem encostar na tela. O aluno que perde a aula porque o projetor não liga é envolvido, ainda que nunca abra um chamado. Esquecer um envolvido sai caro: a regra dele aparece quando o sistema já está pronto.</p>
+</div>
+<p>Para não esquecer ninguém, faça quatro perguntas: quem <strong>usa</strong>, quem <strong>decide</strong>, quem <strong>mantém</strong> e quem <strong>sente o efeito</strong>. Depois ponha cada um no mapa da <a href="md1.html#figura-md1-1">Figura MD1.1</a>, que cruza quanto a pessoa decide com quanto o sistema muda o dia dela.</p>
+<figure id="figura-md1-1"><a aria-label="Ampliar a figura MD1.1" class="ampliar" href="figuras/figMD11.webp"><img alt="Um quadro com dois eixos. Na vertical, “quanto decide sobre o sistema”, de pouco a muito. Na horizontal, “quanto o sistema muda o dia dela”, de pouco a muito. No quadrante de cima à direita, “Entreviste primeiro”, está a coordenação. Em cima à esquerda, “Mantenha informado e peça o ok”, estão a direção e a equipe de TI. Embaixo à direita, “Entreviste e observe”, estão os professores, os técnicos e a secretaria. Embaixo à esquerda, “Não esqueça”, estão os alunos e a biblioteca.. O mapa de envolvidos do help desk. O lugar de cada pessoa diz como você vai ouvi-la, e não quanto ela importa." height="620" loading="lazy" src="figuras/figMD11.webp" width="1600"/></a><figcaption><b>Figura MD1.1</b> O mapa de envolvidos do help desk. O lugar de cada pessoa diz como você vai ouvi-la, e não quanto ela importa.</figcaption></figure>
+<p>Monte o seu <code>envolvidos.md</code> com uma tabela de quatro colunas: envolvido, papel (usa, decide, mantém ou sente o efeito), o que quer do sistema e como você vai ouvi-lo. Precisa ter pelo menos <strong>seis</strong> linhas e pelo menos uma pessoa que <strong>não usa</strong> o sistema.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Uma van escolar vai ter um aplicativo que mostra a rota. Sem olhar o quadro de cima, liste cinco envolvidos e diga se cada um usa, decide, mantém ou sente o efeito. <em>Confira:</em> as quatro palavras aparecem, e pelo menos uma pessoa da lista nunca vai abrir o aplicativo.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> O roteiro da entrevista</h3><p> A pergunta errada dá uma resposta inútil, mesmo com a pessoa certa. Compare:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tipo</th>
+<th scope="col">Pergunta</th>
+<th scope="col">O que volta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sugestiva</strong></td>
+<td>Você não acha que um botão de urgente ajudaria?</td>
+<td>“Acho.” Você ouviu a sua própria ideia</td>
+</tr>
+<tr>
+<td><strong>Fechada</strong></td>
+<td>Você abre chamado toda semana?</td>
+<td>“Sim.” Serve para confirmar, não para descobrir</td>
+</tr>
+<tr>
+<td><strong>Aberta</strong></td>
+<td>Conte a última vez que um equipamento falhou na sua aula. O que você fez?</td>
+<td>Uma história, com detalhes que você não sabia que existiam</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">peça a última vez, não a opinião</span></div>
+<p>“O que você faria se o projetor quebrasse?” faz a pessoa imaginar, e todo mundo se imagina organizado. “<strong>Conte a última vez</strong> que o projetor quebrou” faz a pessoa lembrar, e a lembrança traz o corredor, o papel perdido e o técnico que não voltou. As regras escondidas moram nos casos concretos.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Você vai conversar com a dona de um mercadinho. Troque cada pergunta por uma que peça uma história: (a) “Você gosta de controlar o estoque no caderno?” (b) “Você compraria um sistema que avisa quando falta produto?” (c) “Falta produto com frequência?” <em>Confira:</em> nenhuma das três novas dá para responder com “sim” ou “não”, e nenhuma fala de caderno ou de sistema.</p>
+<p>Um roteiro funciona como um funil: começa largo, com histórias, e vai estreitando até confirmar números. Crie o <code>roteiro.md</code> com este esqueleto e escreva <strong>oito</strong> perguntas para uma professora que abre chamados:</p>
+<div class="code plain"><pre tabindex="0">1. Abertura    quem somos, para que serve a conversa, quanto dura, posso anotar?
+2. História    2 ou 3 perguntas abertas ("conte a última vez que...")
+3. Exceção     2 perguntas ("e quando não dá certo?", "já aconteceu de...?")
+4. Limite      2 perguntas ("até quando?", "a partir de quantos?", "quem pode?")
+5. Fechamento  "o que eu não perguntei e deveria?" e a confirmação do que entendi
+</pre></div>
+<p>As perguntas de <strong>exceção</strong> e de <strong>limite</strong> são as que mais rendem regras. “O chamado fecha quando o técnico resolve” parece completo, até você perguntar “e se o problema voltar no dia seguinte?”.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">peça licença e guarde pouco</span></div>
+<p>Explique para que serve a conversa e pergunte se pode anotar. Só grave se a pessoa concordar. Anote o <strong>papel</strong> (“professora do turno da manhã”), e não telefone, documento ou assunto pessoal que não tenha a ver com o sistema. Coletar só o necessário é um dos princípios da LGPD, que você conheceu no <a href="../introdutorio/bd8.html">BD8</a>.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Entreviste e separe o que ouviu</h3><p> Primeiro o ensaio. Em trio, cada pessoa ocupa um papel por oito minutos, e depois vocês trocam: uma <strong>entrevista</strong> com o roteiro, uma <strong>anota</strong> as frases como foram ditas e uma <strong>responde</strong>, no papel que a professora ou o professor entregar num cartão. Quem anota não resume. “Deviam me perguntar antes de fechar” vale mais do que “quer confirmação”, porque é a frase que você vai mostrar se alguém duvidar da regra.</p>
+<p>Agora leia as três entrevistas do help desk. Cada resposta tem um código, que você vai citar como <strong>fonte</strong>.</p>
+<p><strong>Denise Lopes, professora</strong></p>
+<ul>
+<li><strong>D1.</strong> “Foi numa sexta. O projetor da 105 ficou sem som. Falei com o Bruno no corredor, e ele disse que ia ver. Ninguém voltou, e nem sei se alguém anotou.”</li>
+<li><strong>D2.</strong> “Tem vez que fecham o chamado e o problema continua. Deviam me perguntar antes de fechar. Mas, se eu esquecer de responder, também não dá para ele ficar aberto para sempre.”</li>
+<li><strong>D3.</strong> “Quero poder reabrir um chamado quando eu quiser.”</li>
+<li><strong>D4.</strong> “Eu abri um chamado do computador 12, e o Caio abriu outro igual. Vieram dois técnicos.”</li>
+<li><strong>D5.</strong> “O aplicativo tem que ter um botão vermelho de urgente.”</li>
+</ul>
+<p><strong>Carla Mota, técnica</strong></p>
+<ul>
+<li><strong>C1.</strong> “O que está no programa eu vejo. O que me falam no corredor eu esqueço, não vou mentir.”</li>
+<li><strong>C2.</strong> “Só técnico deveria marcar como resolvido. Já teve professor fechando o chamado dele para limpar a lista.”</li>
+<li><strong>C3.</strong> “Fechou, fechou. Já reabriram um de um mês atrás, e era outro problema.”</li>
+<li><strong>C4.</strong> “Todo mundo diz que é urgente. Eu uso duas perguntas: afeta a sala inteira? Impede alguém de trabalhar?”</li>
+<li><strong>C5.</strong> “Quando já existe um chamado aberto do mesmo equipamento, eu junto: o segundo vira um comentário no primeiro.”</li>
+<li><strong>C6.</strong> “Um chamado de 24 horas aberto na sexta à tarde vence no sábado? Nunca entendi.”</li>
+</ul>
+<p><strong>Jonas Pires, coordenação</strong></p>
+<ul>
+<li><strong>J1.</strong> “O prazo é em horas corridas, contadas da abertura, e o fim de semana conta. São 2, 24 e 120 horas, como no programa de hoje.”</li>
+<li><strong>J2.</strong> “Reabrir, só até cinco dias corridos depois do fechamento. Passou disso, abre um novo.”</li>
+<li><strong>J3.</strong> “Eu quero saber antes de estourar. Se completou a metade do prazo e nenhum técnico assumiu, me avisem.”</li>
+<li><strong>J4.</strong> “Quem pediu tem 48 horas para dizer se ficou bom. Não respondeu, fecha.”</li>
+<li><strong>J5.</strong> “Um aluno não pode ver o chamado do outro. Cada um vê os seus. Técnicos e coordenação veem todos.”</li>
+<li><strong>J6.</strong> “E o aplicativo tem que ser rápido.”</li>
+</ul>
+<p>O D1 você já conhece: é o chamado 17 do CSV, um dos sete de corredor sem fechamento. A história explicou o dado.</p>
+<p>Nem tudo o que se ouve é regra. Marque cada resposta com uma etiqueta: <strong>fato</strong> (aconteceu ou é assim hoje), <strong>regra</strong> (deve ser sempre assim), <strong>solução pedida</strong> (alguém já desenhou a tela) ou <strong>dúvida</strong> (ninguém sabe ainda). Uma resposta pode levar duas etiquetas: o C2 tem uma regra e um fato.</p>
+<p>Repare no D3 e no C3. A professora quer reabrir <strong>quando quiser</strong>. A técnica não quer reabrir <strong>nunca</strong>. As duas têm razão no próprio dia, e as duas frases não cabem no mesmo sistema.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">quem resolve a contradição não é você</span></div>
+<p>Quando duas pessoas discordam, o técnico não escolhe a que acha melhor nem tira a média. Ele mostra as duas falas para quem <strong>decide</strong>, com a consequência de cada uma: “sem limite, reabrem um chamado antigo com outro problema; sem reabertura, a professora abre outro e perde o histórico. Qual fica?”. Foi assim que nasceu o J2. Tomar a iniciativa de perguntar é parte do trabalho, e decidir sozinho pelo cliente não é.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Da fala à regra</h3><p> Uma fala vira regra quando deixa de depender de quem lê. Veja o caminho do D3 e do C3 na <a href="md1.html#figura-md1-2">Figura MD1.2</a>.</p>
+<figure id="figura-md1-2"><a aria-label="Ampliar a figura MD1.2" class="ampliar" href="figuras/figMD12.webp"><img alt="Quatro caixas ligadas por setas, da esquerda para a direita. Caixa 1, “O que foi dito”: “quero reabrir quando eu quiser” e “fechou, fechou”. Caixa 2, “A pergunta de volta”: até quando? quem pode? e depois disso? Caixa 3, “A regra”: RN04, quem abriu pode reabrir até 120 horas depois do fechamento; depois disso, abre um novo. Caixa 4, “Os casos”: 119 horas reabre, 120 horas reabre, 121 horas não reabre. Embaixo, uma seta volta da caixa 4 para a caixa 1 com o texto “confirme com quem falou”.. O caminho de uma regra de negócio, da frase solta ao caso que dá para testar." height="610" loading="lazy" src="figuras/figMD12.webp" width="1600"/></a><figcaption><b>Figura MD1.2</b> O caminho de uma regra de negócio, da frase solta ao caso que dá para testar.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">regra de negócio</span></div>
+<p><strong>Regra de negócio</strong> é uma decisão da organização sobre como o trabalho dela deve funcionar. Para reconhecer uma, faça o teste do papel: <strong>se não existisse computador, a regra continuaria valendo?</strong> “Reabre até cinco dias depois” valeria num caderno, então é regra de negócio. “A lista mostra dez chamados por página” só existe por causa da tela, então não é. Uma regra boa é <strong>uma só</strong> por vez, usa palavras que se <strong>medem</strong> e tem <strong>dono</strong>, alguém que pode mudá-la.</p>
+</div>
+<p>As regras aparecem em quatro tipos. Saber o tipo ajuda a não esquecer um pedaço:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tipo</th>
+<th scope="col">O que faz</th>
+<th scope="col">Exemplo fora do help desk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Restrição</strong></td>
+<td>Diz o que pode ou não pode</td>
+<td>Menor de 16 anos não entra sem responsável</td>
+</tr>
+<tr>
+<td><strong>Decisão</strong></td>
+<td>Escolhe um valor conforme a situação</td>
+<td>Mais de 60 anos usa o caixa preferencial</td>
+</tr>
+<tr>
+<td><strong>Cálculo</strong></td>
+<td>Diz como se chega a um número</td>
+<td>A multa é de 1 real por dia de atraso</td>
+</tr>
+<tr>
+<td><strong>Ação</strong></td>
+<td>Quando algo acontece, outra coisa deve acontecer</td>
+<td>Se o estoque chega a 5, faz-se um pedido novo</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Treino rápido (3 minutos).</strong> De que tipo é cada regra? (a) “Cada cliente leva no máximo 5 unidades da promoção.” (b) “A entrega custa 4 reais por quilômetro.” (c) “Quando a geladeira das vacinas passa de 8 °C, o farmacêutico é avisado.” (d) “Pedido de até 50 quilos vai de moto; acima disso, de carro.” (e) “Pedido sem pagamento até as 18h é cancelado.” <em>Confira:</em> os quatro tipos aparecem, e um deles aparece duas vezes.</p>
+<p>Abra o <code>regras.json</code>. Duas das sete regras já estão lá. Esta é a RN04:</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RN04"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"nome"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Reabertura do chamado"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tipo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"restrição"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"regra"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Quem abriu o chamado pode reabri-lo até 120 horas depois do fechamento. Depois disso, abre um chamado novo."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"fonte"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Entrevistas com a professora e a técnica; decisão da coordenação"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cumpre"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fechado há 119 horas: reabre"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"quebra"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fechado há 121 horas e reaberto"</span>
+<span class="p">}</span>
+</pre></div>
+<p>Os campos <code>cumpre</code> e <code>quebra</code> são os mais importantes. Se você não consegue escrever um exemplo que quebra a regra, ela ainda está vaga. Os códigos vão acompanhar o projeto o ano inteiro: quando o RN04 aparecer num teste em Java, todo mundo sabe de onde ele veio. Por isso o código não muda, mesmo que a regra mude de texto.</p>
+<p>Faltam cinco. Volte às entrevistas e escreva a <strong>RN02</strong> (prazo), a <strong>RN03</strong> (fechamento), a <strong>RN05</strong> (aviso à coordenação), a <strong>RN06</strong> (quem vê o quê) e a <strong>RN07</strong> (pedido repetido). Use os códigos das respostas no campo <code>fonte</code>.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Confira a forma e teste o limite</h3><p> O <code>conferir_regras.py</code> lê o seu arquivo e procura campo vazio, código repetido, tipo que não existe e palavra vaga. Com uma RN03 mal escrita, ele responde assim:</p>
+<div class="code plain"><pre tabindex="0">FALTA: RN03: falta preencher 'quebra'
+FALTA: RN03: 'rapidamente' é vago; troque por algo que se mede
+</pre></div>
+<p>Quando estiver tudo certo, rode <code>python conferir_regras.py</code> e veja <code>OK: todas as regras têm a forma certa</code> e <code>7 regras</code>. O programa confere a <strong>forma</strong>. Ele não sabe se a coordenação disse 48 ou 72 horas. Quem confere o conteúdo é a pessoa entrevistada, e por isso o último passo de uma entrevista é voltar e ler as regras para ela.</p>
+<p>Falta provar que uma regra bem escrita vira código sem adivinhação. O <code>regras_novas.py</code> tem a RN04:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">LIMITE_REABERTURA</span> <span class="o">=</span> <span class="mi">120</span>  <span class="c1"># horas: 5 dias corridos, decisão da coordenação</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">pode_reabrir</span><span class="p">(</span><span class="n">horas_desde_o_fechamento</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""RN04: devolve True se o chamado fechado ainda pode ser reaberto."""</span>
+    <span class="k">return</span> <span class="n">horas_desde_o_fechamento</span> <span class="o">&lt;=</span> <span class="n">LIMITE_REABERTURA</span>
+</pre></div>
+<p>O teste vai direto ao limite, com o <code>parametrize</code> do pytest, que roda o mesmo teste com vários valores:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">"horas, esperado"</span><span class="p">,</span> <span class="p">[</span>
+    <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">119</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>   <span class="c1"># exatamente 5 dias: ainda pode</span>
+    <span class="p">(</span><span class="mi">121</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+<span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_rn04_reabertura</span><span class="p">(</span><span class="n">horas</span><span class="p">,</span> <span class="n">esperado</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">pode_reabrir</span><span class="p">(</span><span class="n">horas</span><span class="p">)</span> <span class="ow">is</span> <span class="n">esperado</span>
+</pre></div>
+<p>Rode <code>python -m pytest test_regras_novas.py</code>. São quatro testes, e todos passam. Troque o <code>&lt;=</code> por <code>&lt;</code> e rode de novo: só o caso de 120 horas falha. Esse sinal de um caractere é uma <strong>decisão da coordenação</strong>, e não do programador. Se a entrevista não perguntou “e exatamente no quinto dia?”, alguém decidiu sozinho sem perceber.</p>
+<p>Desfaça a troca. Escreva o <code>README.md</code> do repositório com um parágrafo sobre o problema e o link para cada arquivo, faça commit com a mensagem “Regras de negócio do help desk, com fontes e exemplos” e push.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A entrevista rendeu só “sim”, “não” e “acho que sim”</td>
+<td>As perguntas eram fechadas ou sugestivas</td>
+<td>Comece por “conte a última vez que…”</td>
+</tr>
+<tr>
+<td>A regra diz “resolver rápido” ou “prazo adequado”</td>
+<td>A fala foi copiada sem a pergunta de volta</td>
+<td>Pergunte “quanto tempo é rápido?” e anote o número</td>
+</tr>
+<tr>
+<td>A regra fala de botão, tela ou cor</td>
+<td>Uma solução pedida virou regra</td>
+<td>Faça o teste do papel; guarde o pedido para o <a href="md6.html">MD6</a></td>
+</tr>
+<tr>
+<td>Duas regras se contradizem</td>
+<td>Cada uma veio de uma pessoa</td>
+<td>Leve as duas falas para quem decide</td>
+</tr>
+<tr>
+<td>Uma regra tem três “e”</td>
+<td>Várias regras no mesmo código</td>
+<td>Separe: se uma parte pode mudar sozinha, ela é outra regra</td>
+</tr>
+<tr>
+<td><code>json.decoder.JSONDecodeError</code> ao conferir</td>
+<td>Vírgula sobrando ou faltando entre as regras</td>
+<td>Olhe a linha indicada; a última regra não leva vírgula depois da chave</td>
+</tr>
+<tr>
+<td><code>No module named pytest</code></td>
+<td>O ambiente virtual não está ativo</td>
+<td>Ative o venv e rode <code>python -m pip install pytest</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Cole numa IA só a mensagem da coordenação, do Passo 1, e peça: “liste as regras de negócio deste sistema”. Ela vai devolver uma lista bonita e completa. Agora confira a <strong>fonte</strong> de cada item: quem disse que o prazo é de 48 horas? Que existe categoria de chamado? Ninguém disse. A IA completou com o que é comum em outros sistemas, e regra inventada é pior do que regra faltando, porque parece pronta.</p>
+<p>Onde ela ajuda de verdade: peça “leia este roteiro e aponte perguntas fechadas ou sugestivas” ou “que exceções esta regra não cobre?”. Ela devolve boas <strong>perguntas</strong>, e a resposta você busca com as pessoas. Nunca cole uma entrevista real com nome ou dado pessoal.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Use o bloco de notas para anotar entrevistas, com o roteiro aberto em outra aba. No GitHub Mobile, abra uma Issue para cada dúvida que ficou sem resposta e escreva de quem você espera a resposta. O <code>conferir_regras.py</code> roda no Pydroid 3, na mesma pasta do <code>regras.json</code>.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Envolvido, parte interessada</td>
+<td>Stakeholder</td>
+</tr>
+<tr>
+<td>Levantamento de requisitos</td>
+<td>Requirements elicitation</td>
+</tr>
+<tr>
+<td>Entrevista</td>
+<td>Interview</td>
+</tr>
+<tr>
+<td>Pergunta aberta, pergunta fechada</td>
+<td>Open question, closed question</td>
+</tr>
+<tr>
+<td>Pergunta sugestiva</td>
+<td>Leading question</td>
+</tr>
+<tr>
+<td>Regra de negócio</td>
+<td>Business rule</td>
+</tr>
+<tr>
+<td>Restrição</td>
+<td>Constraint</td>
+</tr>
+<tr>
+<td>Exceção</td>
+<td>Exception</td>
+</tr>
+<tr>
+<td>Necessidade</td>
+<td>Need</td>
+</tr>
+<tr>
+<td>Fonte</td>
+<td>Source</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A coordenação não vai abrir um arquivo JSON. Escreva o <code>regras_para_md.py</code>, que lê o <code>regras.json</code> e grava o <code>regras.md</code> com uma tabela em Markdown de quatro colunas: código, regra, exemplo que cumpre e exemplo que quebra. As regras saem na ordem do código, mesmo que estejam fora de ordem no arquivo. <em>Confira:</em> o arquivo tem 9 linhas (cabeçalho, separador e sete regras), e o GitHub mostra a tabela desenhada. Depois mude o texto de uma regra no JSON e rode de novo: por que é melhor gerar a tabela do que digitar uma cópia?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Cada exercício diz como conferir sozinho. Os escritos vão no arquivo <code>lista.md</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Que etiqueta?</strong> Classifique cada frase como fato, regra, solução pedida ou dúvida: (a) “Ontem três chamados chegaram pelo corredor.” (b) “O aplicativo deveria ter modo escuro.” (c) “Todo chamado precisa ter uma sala.” (d) “Não sei quem fecha o chamado quando o técnico sai de férias.” (e) “A impressora da secretaria atolou duas vezes em março.” (f) “Aluno só abre chamado do laboratório em que tem aula.” (g) “Põe a lista do lado esquerdo.” (h) “Será que a biblioteca também entra?” <em>Confira:</em> são duas de cada.</li>
+<li><strong>Que pergunta?</strong> Diga se é aberta, fechada ou sugestiva: (a) “Você usa o programa de chamados?” (b) “Seria melhor pelo celular, não é?” (c) “Como você fica sabendo que o problema foi resolvido?” (d) “Quantos chamados você abriu este mês?” (e) “Conte um dia em que o laboratório parou.” (f) “Você concorda que o papel atrapalha?” <em>Confira:</em> são duas de cada. Reescreva as sugestivas como abertas.</li>
+<li><strong>Outra pergunta aos mesmos dados.</strong> No fim do <code>panorama.py</code>, mostre também a contagem por <code>sala</code>. <em>Confira:</em> os totais somam 40, e o Lab 3 e a 204 empatam em chamados sem fechamento, com 3 cada. Escreva uma pergunta de entrevista que nasce dessa tabela.</li>
+<li><strong>O teste do papel.</strong> Quais destas são regras de negócio? (a) “A senha aparece com asteriscos.” (b) “Chamado de prioridade alta tem prazo de 2 horas.” (c) “O botão Salvar fica verde.” (d) “Só a coordenação muda a prioridade de um chamado.” (e) “A lista carrega de dez em dez.” (f) “Equipamento emprestado volta no mesmo dia.” <em>Confira:</em> são três.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Fora do vago.</strong> Reescreva cada frase como regra que se mede, inventando o número que faltar, e escreva a pergunta que você faria para descobrir o número de verdade: (a) “Chamado antigo deve ser arquivado.” (b) “Aluno que abre chamado demais é avisado.” (c) “O técnico deve responder logo.” (d) “Equipamento muito velho não é consertado.” <em>Confira:</em> ponha as quatro num arquivo <code>vagas.json</code>, com todos os campos, e rode <code>python conferir_regras.py vagas.json</code> até aparecer <code>OK</code>.</li>
+<li><strong>O aviso da metade.</strong> Crie o <code>regras_lista.py</code> com a função <code>precisa_avisar(prazo, horas_aberto, tem_tecnico)</code>, que devolve <code>True</code> ou <code>False</code> conforme a RN05. Releia o J3 antes: e <strong>exatamente</strong> na metade? <em>Confira:</em> <code>python -m pytest test_lista.py -k ex06</code> passa nos 5 casos.</li>
+<li><strong>Resolvido não é fechado.</strong> No mesmo arquivo, escreva <code>situacao_do_resolvido(resposta, horas_sem_resposta)</code>, para um chamado que o técnico marcou como resolvido. A <code>resposta</code> de quem abriu é <code>"sim"</code>, <code>"não"</code> ou <code>""</code>, quando ainda não respondeu. A função devolve <code>"fechado"</code>, <code>"aberto"</code> ou <code>"aguardando"</code>. Antes de programar, desenhe no papel uma tabela com todas as combinações. <em>Confira:</em> <code>python -m pytest test_lista.py</code> passa nos 10 casos.</li>
+<li><strong>Só os graves.</strong> Use a função <code>contar_por</code> para contar, <strong>só entre os chamados de prioridade alta</strong>, a situação por canal. <em>Confira:</em> o programa tem 3 no prazo e 1 atrasado; a mensagem, 1 e 1; o corredor, só 1 atrasado. Esse resultado apoia o botão vermelho ou outra solução? Responda em duas linhas.</li>
+<li><strong>Ouvir de novo.</strong> Em dupla, um conta em dois minutos como funciona alguma coisa que faz toda semana, como treino, trabalho ou transporte. O outro só pode fazer perguntas de exceção e de limite. <em>Confira:</em> vocês saem com três regras, e quem contou a história concorda com a redação das três.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>A barbearia.</strong> O dono diz: “Atendo por ordem de chegada. Cliente com hora marcada passa na frente. Quem atrasa perde a vez. Cliente antigo eu espero um pouco. Não atendo depois das sete. Se a pessoa já está na cadeira, termino.” Escreva as regras, aponte <strong>duas</strong> contradições ou exceções e, para cada uma, a pergunta que você faria. <em>Confira:</em> troque com outra dupla; cada pergunta precisa poder ser respondida com um número, um nome ou um “sim” ou “não”.</li>
+<li><strong>Regra que muda.</strong> A coordenação decidiu que a reabertura passa de 5 para 7 dias corridos. Mude o que for preciso no <code>regras.json</code>, no <code>regras_novas.py</code> e no teste. <em>Confira:</em> os testes passam com os novos limites (167, 168 e 169 horas), o código continua RN04, e você consegue dizer em quantos lugares o número aparecia. Depois volte para 120.</li>
+<li><strong>O chamado difícil.</strong> Às 14 h de uma sexta, um professor abre um chamado médio. O técnico marca como resolvido às 10 h de sábado. O professor não responde. Ele descobre na quinta-feira seguinte, às 9 h, que o problema voltou. O chamado foi resolvido no prazo? Quando ele fechou? O professor pode reabrir? Cite a regra em cada resposta. <em>Confira:</em> o fechamento cai às 10 h de segunda, e a quinta está dentro do limite.</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>O que está por trás?</strong> Três pedidos: (a) dono de estacionamento: “quero uma câmera em cada vaga”; (b) síndica: “quero um grupo de mensagens só para as encomendas”; (c) treinador: “quero uma planilha com senha”. Para cada um, escreva um problema provável, a necessidade e duas perguntas que você faria para descobrir se acertou. <em>Confira:</em> nenhuma necessidade fala de câmera, grupo ou planilha.</li>
+<li><strong>Muito ou muitas vezes?</strong> Uma lavanderia contou os atrasos do mês: no balcão, 2 de 20 pedidos; no telefone, 4 de 10; no aplicativo, 5 de 50. Calcule a porcentagem de atraso de cada canal e escreva uma pergunta de entrevista que nasce da conta. <em>Confira:</em> o canal com <strong>mais</strong> atrasos não é o que atrasa <strong>mais vezes</strong>. Qual dos dois números você levaria para a dona, e por quê?</li>
+<li><strong>O roteiro furado.</strong> Um colega vai entrevistar um porteiro com estas perguntas, nesta ordem: 1) “Quantas encomendas chegam por dia?” 2) “O senhor não acha o caderno ultrapassado?” 3) “Conte como foi a chegada das encomendas ontem.” 4) “Qual é o seu CPF?” 5) “E quando o morador está viajando?” 6) “Por quantos dias uma encomenda pode ficar na portaria?” Conserte o roteiro. <em>Confira:</em> uma pergunta sai, uma é reescrita, e a conversa começa por uma história e termina nos números.</li>
+<li><strong>O preço da quadra.</strong> A regra é: “A quadra custa 60 reais por hora. Passou da hora, paga outra inteira, com 10 minutos de tolerância. O mínimo é uma hora. Sócio paga metade.” Crie o <code>regras_treino.py</code> com a função <code>valor_da_quadra(minutos, socio)</code>. Antes de programar, calcule no papel 60, 70 e 71 minutos. <em>Confira:</em> <code>python -m pytest test_treino.py -k ex16</code> passa nos 5 casos.</li>
+<li><strong>Que tipo falta?</strong> No mesmo arquivo, escreva <code>tipos_que_faltam(regras)</code>, que devolve, na ordem da tabela do Passo 6, os tipos que <strong>nenhuma</strong> regra da lista tem. <em>Confira:</em> <code>python -m pytest test_treino.py</code> passa nos 8 casos. Rode a função no seu <code>regras.json</code>. Se faltar um tipo, isso é um erro ou só uma pista para voltar às entrevistas?</li>
+<li><strong>Duas verdades (em trio, 20 minutos).</strong> Dois são envolvidos que discordam, e cada um defende o próprio lado com um caso que aconteceu. O terceiro entrevista os dois e <strong>não pode decidir</strong>. São três rodadas de 6 minutos, trocando de papel: o horário da máquina de lavar do prédio, o volume do som na festa da rua e quem usa a quadra no sábado. <em>Confira:</em> para cada rodada, o trio tem as duas falas escritas como foram ditas, a consequência de cada uma e a pergunta que vai para quem decide.</li>
+<li><strong>Regras no bolso (no celular).</strong> Abra a página de ajuda de um aplicativo de entrega, de transporte ou de jogo que você usa e ache três regras de negócio de <strong>tipos diferentes</strong>. Escreva cada uma com um exemplo que cumpre e um que quebra. <em>Confira:</em> as três passam no teste do papel, e você consegue mostrar o trecho da ajuda de onde cada uma saiu.</li>
+<li><strong>Prazos na ponta do lápis.</strong> Use a RN02 e a RN05 para dizer quando cada chamado vence e quando a coordenação é avisada, se ninguém assumir: (a) baixa, aberto na segunda às 9h; (b) média, aberto na sexta às 16h; (c) alta, aberto na terça às 13h30. <em>Confira:</em> um dos avisos cai de madrugada. Que pergunta você levaria para a coordenação por causa dele?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A banda da cidade.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Copie a pasta <code>oficina</code> para dentro da <code>md1</code>.</p>
+<p>Uma banda de música empresta instrumentos para os músicos estudarem em casa. O maestro, que é quem decide, mandou uma mensagem: “Quero um aplicativo com código de barras em cada instrumento.” Você conversou com três pessoas:</p>
+<ol>
+<li>Rita, que cuida dos instrumentos: “Mês passado sumiu um trompete. Ninguém sabe com quem está.”</li>
+<li>Júlia, clarinetista: “Para estudar direito, eu teria que ficar com o clarinete um mês.”</li>
+<li>Rita: “Por mim, instrumento volta no dia seguinte.”</li>
+<li>Maestro: “Cada músico fica com um instrumento de cada vez.”</li>
+<li>Maestro: “Pode ficar até 7 dias corridos. E, quando faltam 2 dias ou menos para uma apresentação, nada sai da sede.”</li>
+<li>Maestro: “Atrasou 3 dias, fica 3 dias sem levar nada. Atrasou 10, fica 10.”</li>
+<li>Rita: “Voltou com defeito, eu tiro do empréstimo e aviso o maestro.”</li>
+<li>Maestro: “Instrumento de mais de 2.000 reais só sai se eu autorizar. Os outros, a Rita libera.”</li>
+<li>Júlia: “O aplicativo podia mostrar a foto de cada instrumento.”</li>
+<li>Rita: “E quem é menor de idade? Alguém da família precisa assinar? Não sei.”</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Problema (10 min)</td>
+<td>Em <code>oficina/problema.md</code>, escreva o pedido, o problema e a necessidade</td>
+<td>A necessidade valeria também num caderno</td>
+</tr>
+<tr>
+<td>2. Dados (15 min)</td>
+<td>O <code>emprestimos_banda.csv</code> tem 24 empréstimos. <code>registro</code> diz onde foi anotado, e <code>dias</code> vazio quer dizer que não voltou. Conte quantos voltaram em até 7 dias, no total e por registro</td>
+<td>São 14 no total. Que pergunta os outros 10 levantam?</td>
+</tr>
+<tr>
+<td>3. Envolvidos (10 min)</td>
+<td>Cinco envolvidos, com o papel de cada um</td>
+<td>Pelo menos dois não estão entre os três entrevistados</td>
+</tr>
+<tr>
+<td>4. Separar (10 min)</td>
+<td>Classifique as dez falas: fato, regra, solução pedida ou dúvida</td>
+<td>Um fato, uma solução, uma dúvida e sete regras. Duas delas se contradizem, e uma terceira resolve</td>
+</tr>
+<tr>
+<td>5. Regras (30 min)</td>
+<td>Em <code>oficina/regras.json</code>, as regras que valem, com todos os campos</td>
+<td>O conferidor mostra <code>OK</code> e <strong>6 regras</strong>, dos quatro tipos</td>
+</tr>
+<tr>
+<td>6. No limite (15 min)</td>
+<td>Em <code>oficina/banda.py</code>, a função <code>pode_sair(dias_para_apresentacao)</code>, com um teste seu para 1, 2 e 3 dias</td>
+<td>Só um dos três sai. Troque o sinal da comparação: só um teste falha</td>
+</tr>
+<tr>
+<td>7. Trocar (15 min)</td>
+<td>Seu colega é o maestro e lê as suas seis regras. Ele escreve três perguntas em <code>oficina/perguntas.md</code>, e você responde</td>
+<td>Cada resposta veio de uma fala. A que não veio virou dúvida para o maestro</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para conferir as regras, rode dentro da <code>md1</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir_regras.py<span class="w"> </span>oficina/regras.json
+</pre></div>
+<p>Guarde a pasta. Quem quiser pode escrever, depois do <a href="md2.html">MD2</a>, os requisitos da banda a partir dessas seis regras.</p>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Observar em vez de perguntar.</strong> Com autorização, acompanhe por 20 minutos alguém que trabalha com fila: secretaria, cantina ou biblioteca. Anote só o que a pessoa <strong>faz</strong>. Depois pergunte como ela trabalha e compare. O que ela não contou, por achar óbvio, costuma ser regra.</li>
+<li><strong>O manifesto.</strong> O <em>Manifesto das Regras de Negócio</em> tem versão em português, em <a href="https://brcommunity.com/brg/BRManifestoPT.pdf" rel="noopener">brcommunity.com/brg/BRManifestoPT.pdf</a> (é português de Portugal: “excepção” é exceção). São dez artigos curtos. Escolha três e escreva, para cada um, um exemplo do help desk.</li>
+<li><strong>Tabela de decisão.</strong> A RN01 tem duas perguntas de sim ou não, o que dá quatro combinações. Escreva as quatro com a prioridade de cada uma e transforme a tabela num teste com <code>parametrize</code> para a função <code>classificar</code> do <a href="../introdutorio/lp14.html">LP14</a>. Em qual linha a segunda pergunta nem precisa ser feita?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O <code>problema.md</code> separa pedido, problema e necessidade, e tem três perguntas tiradas dos dados</li>
+<li>O <code>envolvidos.md</code> tem seis linhas ou mais, com pelo menos uma pessoa que não usa o sistema</li>
+<li>O <code>roteiro.md</code> tem oito perguntas, com exceção e limite, e nenhuma sugestiva</li>
+<li>O <code>regras.json</code> tem sete regras, cada uma com fonte, e o <code>conferir_regras.py</code> mostra <code>OK</code></li>
+<li>Você explica de quem é a decisão da RN04 e por que ela não é sua</li>
+<li>Os testes da RN04 passam, e você sabe dizer o que muda com <code>&lt;</code> no lugar de <code>&lt;=</code></li>
+<li>Nenhum arquivo tem dado pessoal de quem foi entrevistado de verdade, e o commit está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre pedido, problema e necessidade? Use o botão vermelho como exemplo.</li>
+<li>Dê um exemplo de envolvido que não usa o sistema e diga o que se perde ao esquecê-lo.</li>
+<li>Por que “conte a última vez que” funciona melhor do que “o que você acha de”?</li>
+<li>O que é o teste do papel? Aplique-o a uma regra e a um detalhe de tela.</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>O J6 diz que “o aplicativo tem que ser rápido”. Por que isso não é regra de negócio? Escreva a pergunta de volta. (Você usa a resposta no <a href="md2.html">MD2</a>.)</li>
+<li>A RN03 junta “só o técnico marca” com “fecha em 48 horas sem resposta”. Defenda que ela seja separada em duas regras ou que continue uma só.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>O <code>conferir_regras.py</code> disse <code>OK</code>, mas uma regra está errada. Como isso pode acontecer? Que outra verificação resolve?</li>
+<li>Um colega sugere pular as entrevistas e copiar as regras de um help desk famoso. Responda em até cinco linhas, com um ganho e um risco.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Uma entrevista de verdade.</strong> Entreviste por dez minutos alguém da família, um vizinho ou um comerciante sobre uma tarefa que essa pessoa faz sempre. Peça licença para anotar e não registre o nome, só o papel, como “dona de salão”. Entregue uma página com: o roteiro usado (seis perguntas, pelo menos uma de exceção e uma de limite), três falas anotadas como foram ditas e três regras de negócio, cada uma com um exemplo que cumpre e um que quebra. No fim, leia as regras para a pessoa e escreva o que ela corrigiu.</p>
+<p>Antes de se despedir, pergunte: “o que mais faz você perder tempo ou dinheiro nesse trabalho?”. Anote a resposta no <code>problemas.md</code>, o <strong>caderno de problemas</strong> do seu grupo, em três linhas: quem sofre com isso, o que acontece hoje e como a pessoa se vira. Não escreva a solução ainda. O projeto de inovação de vocês pode sair desse caderno, então continue anotando os problemas que encontrar na rua, no trabalho e na internet.</p>
+<p><strong>Tarefa 2 — Os armários da escola (no celular ou no papel).</strong> A secretaria explicou assim o empréstimo de armários:</p>
+<ol>
+<li>“Cada aluno matriculado pode ter um armário, só um.”</li>
+<li>“Vale até o último dia letivo do ano.”</li>
+<li>“Se a pessoa não esvaziar, a gente espera um pouquinho e abre, sempre com duas pessoas junto.” Você perguntou quanto é um pouquinho, e a resposta foi “cinco dias corridos depois do último dia letivo”.</li>
+<li>“Perdeu a chave, paga 15 reais. Na segunda vez em diante, 30.”</li>
+<li>“Aluno do terceiro ano tem preferência.”</li>
+</ol>
+<p>(a) Escreva as falas 1 a 4 como regras no <code>armarios.json</code>, com todos os campos, e confira com o <code>conferir_regras.py</code>. (b) A fala 5 ainda não pode virar regra. Explique por que e escreva duas perguntas de volta. (c) Marina perdeu a chave duas vezes. Quanto ela pagou ao todo? Que regra você usou?</p>
+<p><strong>Na correção, esteja pronto para:</strong> dizer de que fala saiu cada regra e responder “e se for exatamente no quinto dia?”.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entrevista</td>
+<td>O roteiro tem perguntas abertas, de exceção e de limite, e as três falas estão como foram ditas</td>
+</tr>
+<tr>
+<td>Regras da entrevista</td>
+<td>As três passam no teste do papel, usam palavras que se medem e têm os dois exemplos; o caderno tem um problema, sem solução</td>
+</tr>
+<tr>
+<td>Regras dos armários</td>
+<td>O <code>armarios.json</code> tem as quatro regras, sem trocar números, e o conferidor mostra <code>OK</code></td>
+</tr>
+<tr>
+<td>Dúvidas e decisão</td>
+<td>Explica por que a fala 5 é vaga, e as duas perguntas levam a uma resposta que se mede</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-md1-1"><strong>Questão SAEP MD1.1 — Fácil.</strong> Uma clínica contratou um técnico para criar um sistema de agendamento. Na entrevista, a recepcionista disse quatro frases. Qual delas é uma regra de negócio?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> “A tela de agendamento deveria ter fundo azul.”</li>
+<li><strong>B)</strong> “Ontem dois pacientes chegaram no mesmo horário.”</li>
+<li><strong>C)</strong> “O paciente que falta a três consultas seguidas só marca outra com autorização da gerência.”</li>
+<li><strong>D)</strong> “Acho que um aplicativo ajudaria bastante.”</li>
+</ul>
+<p class="questao" id="questao-saep-md1-2"><strong>Questão SAEP MD1.2 — Média.</strong> Para informatizar o empréstimo de ferramentas de uma oficina, um técnico entrevistou duas pessoas. O mecânico disse: “a ferramenta pode ficar comigo até eu terminar o serviço”. O almoxarife disse: “toda ferramenta volta no fim do dia”. O gerente da oficina é o responsável pelas normas do setor. Qual é a atitude mais adequada do técnico?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Apresentar as duas falas ao gerente, com a consequência de cada uma, e registrar como regra a decisão dele.</li>
+<li><strong>B)</strong> Adotar a fala do almoxarife, porque é ele quem controla as ferramentas.</li>
+<li><strong>C)</strong> Permitir as duas formas no sistema, para que cada usuário escolha a que preferir.</li>
+<li><strong>D)</strong> Definir um prazo de dois dias, que fica entre o que cada um pediu.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Manifesto das Regras de Negócio</strong>, <a href="https://brcommunity.com/brg/BRManifestoPT.pdf" rel="noopener">brcommunity.com/brg/BRManifestoPT.pdf</a>: os princípios de uma boa regra, em português.</li>
+<li><strong>GOV.UK Service Manual</strong>, gov.uk/service-manual/user-research/using-in-depth-interviews: como o governo britânico planeja e conduz entrevistas com usuários (em inglês).</li>
+<li><strong>LGPD</strong>, Lei nº 13.709/2018, artigo 6º, em <a href="https://planalto.gov.br" rel="noopener">planalto.gov.br</a>: os princípios da finalidade e da necessidade, que dizem para que e quanto dado você pode coletar.</li>
+<li><strong>Documentação do pytest</strong>, <a href="https://docs.pytest.org" rel="noopener">docs.pytest.org</a>, <em>How to parametrize fixtures and test functions</em>: o recurso usado no Passo 7.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> Você tem sete regras que valeriam até num caderno. E o J6, “o aplicativo tem que ser rápido”? E “o professor abre o chamado pelo celular”? Isso já não é regra do negócio, é o que o <strong>sistema</strong> precisa fazer e como precisa se comportar. No capítulo <a href="md2.html">MD2</a>, cada regra vira um ou mais <strong>requisitos</strong>, com critério de aceite, em Issues do GitHub. Leve anotado: quantos segundos você espera antes de achar um aplicativo lento?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Do pedido à regra</span></div>
+<p>O SAEP descreve uma conversa com o cliente e pergunta o que o técnico deve registrar ou fazer em seguida. Treine separar fato, opinião, solução pedida e regra, e desconfie da alternativa em que o técnico decide sozinho pelo cliente.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="parte1.html"><span>Anterior</span><b>Parte I</b> Modelagem de Sistemas</a><a class="prox" href="md2.html"><span>Próximo</span><b>MD2</b> Requisitos funcionais e não funcionais</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O pedido não é o problema</a></li><li class="n3"><a href="#passo-2">2. Olhe os dados antes de perguntar</a></li><li class="n3"><a href="#passo-3">3. Quem está envolvido</a></li><li class="n3"><a href="#passo-4">4. O roteiro da entrevista</a></li><li class="n3"><a href="#passo-5">5. Entreviste e separe o que ouviu</a></li><li class="n3"><a href="#passo-6">6. Da fala à regra</a></li><li class="n3"><a href="#passo-7">7. Confira a forma e teste o limite</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html" aria-current="page"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

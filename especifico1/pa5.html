@@ -452,7 +452,15 @@ java<span class="w"> </span>-Dstdout.encoding<span class="o">=</span>UTF-8<span 
 <h3 class="nivel" id="desafiando">Desafiando</h3>
 <ol start="10">
 <li><strong>O <code>catch</code> que mente.</strong> <code>try { salvar(); } catch (Exception e) { } System.out.println("Salvo!");</code>. Escreva três coisas que podem dar errado aqui e o que a pessoa vê em cada uma. Reescreva. <em>Confira:</em> “Salvo!” só aparece quando salvou.</li>
-<li><strong>A causa por trás.</strong> Quando o <code>Placar</code> troca uma <code>NumberFormatException</code> por uma exceção sua, o erro original se perde. Pesquise o construtor <code>Exception(String mensagem, Throwable causa)</code> e mude a <code>MedidaInvalida</code> do exercício 6 para guardar a causa. <em>Confira:</em> a pilha mostra uma parte com <code>Caused by:</code>. Para quem ela serve?</li>
+<li><strong>A causa por trás.</strong> Quando você troca uma <code>NumberFormatException</code> por uma exceção sua, o erro original se perde. Pesquise o construtor <code>Exception(String mensagem, Throwable causa)</code> e mude a <code>MedidaInvalida</code> do exercício 6 para guardar a causa. A pilha passa a ter duas partes:</li>
+</ol>
+<div class="code plain"><pre tabindex="0">Exception in thread "main" MedidaInvalida: medida que não entendi: 4,x
+	at Termometro.ler(Termometro.java:3)
+	at Termometro.main(Termometro.java:4)
+Caused by: java.lang.NumberFormatException: For input string: "4,x"
+</pre></div>
+<p><em>Confira:</em> traduza <em>caused by</em> e <em>for input string</em>. Qual das duas partes explica o problema para a pessoa e qual mostra à equipe onde ele nasceu? Numa pilha comprida, qual você leria primeiro?</p>
+<ol start="12">
 <li><strong>Quanto o diário cresce?</strong> Meça o tamanho do seu <code>registro.log</code> e o número de linhas. Uma rede de 40 escolas abre 200 chamados por dia em cada uma, com 4 linhas por chamado. <em>Confira:</em> calcule o tamanho em um ano e proponha uma regra: quando começar um arquivo novo e quando apagar os velhos.</li>
 </ol>
 <p><strong>Mais treino</strong></p>

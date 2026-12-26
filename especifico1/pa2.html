@@ -473,7 +473,17 @@ java<span class="w"> </span>-Dstdout.encoding<span class="o">=</span>UTF-8<span 
 </ol>
 <h3 class="nivel" id="desafiando">Desafiando</h3>
 <ol start="10">
-<li><strong>Mapa ou switch?</strong> O Python guardava os prazos num dicionário, e o seu Java usa <code>switch</code>. Reescreva o <code>prazo</code> com um <code>Map.of("alta", 2, "média", 24, "baixa", 120)</code>. <em>Confira:</em> o <code>ConfereRegras</code> continua com 9 de 9. O que cada versão faz com “urgente”? Qual você prefere, e por quê?</li>
+<li><strong>Em inglês: o compilador reclama.</strong> O <code>javac</code> escreve em inglês, e a frase quase sempre diz o conserto. Leia as duas, sem rodar:</li>
+</ol>
+<div class="code plain"><pre tabindex="0">A.java:3: error: incompatible types: possible lossy conversion from double to int
+        return soma / 2.0;
+                    ^
+A.java:6: error: incompatible types: String cannot be converted to int
+        int prazo = "24";
+                    ^
+</pre></div>
+<p>Para cada uma, escreva em português o que o compilador disse e uma correção. <em>Lossy</em> vem de <em>loss</em>, perda. <em>Confira:</em> digite e provoque as duas num arquivo seu. O que se perderia na primeira, se ele deixasse passar?</p>
+<ol start="11">
 <li><strong>Dinheiro não é double.</strong> Some dez vezes <code>0.1</code> num <code>double</code> e mostre. Depois some dez vezes <code>10</code> num <code>int</code>, em centavos. <em>Confira:</em> o primeiro não dá 1. Explique para um cliente por que o sistema dele guarda centavos.</li>
 <li><strong>A quinta lista.</strong> A coordenação pede para guardar também <strong>quem abriu</strong> cada chamado. Sem programar, liste tudo o que você teria de mudar, método por método. <em>Confira:</em> conte os lugares. O que aconteceria se você esquecesse um? Guarde a resposta: o <a href="pa3.html">PA3</a> começa por ela.</li>
 </ol>

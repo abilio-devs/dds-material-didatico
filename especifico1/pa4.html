@@ -448,7 +448,12 @@ java<span class="w"> </span>-Dstdout.encoding<span class="o">=</span>UTF-8<span 
 </ol>
 <h3 class="nivel" id="desafiando">Desafiando</h3>
 <ol start="10">
-<li><strong>A mãe que não existe.</strong> Existe “um instrumento”, sem ser nenhum em especial? Transforme o <code>Instrumento</code> do <code>Quem.java</code> em <code>abstract class</code>, com <code>abstract String som();</code>, e veja o que o compilador passa a recusar. <em>Confira:</em> são duas mudanças no <code>main</code>. O método <code>apresentar</code> continua com código?</li>
+<li><strong>A mãe que não existe.</strong> Existe “um instrumento”, sem ser nenhum em especial? Transforme o <code>Instrumento</code> do <code>Quem.java</code> em <code>abstract class</code>, com <code>abstract String som();</code>, e compile. O compilador diz, entre outras coisas:</li>
+</ol>
+<div class="code plain"><pre tabindex="0">error: Instrumento is abstract; cannot be instantiated
+</pre></div>
+<p><em>To instantiate</em> é criar um objeto com <code>new</code>. Diga em português o que ele recusou e arrume. Depois apague o <code>som</code> de uma das filhas, leia a mensagem nova e traduza também. <em>Confira:</em> são duas mudanças no <code>main</code>. O método <code>apresentar</code> continua com código?</p>
+<ol start="11">
 <li><strong>A filha que mente.</strong> <code>Pinguim extends Ave</code>, e <code>Ave</code> tem <code>voar()</code>. O pinguim substitui <code>voar</code> e lança uma exceção. Escreva um laço que funciona para todas as aves e quebra com ele. <em>Confira:</em> redesenhe para que o compilador impeça o problema. Pode usar uma interface.</li>
 <li><strong>Dois contratos.</strong> Crie a interface <code>Exportavel</code>, com <code>String emCsv()</code>, e faça o <code>Chamado</code> cumpri-la: <code>41;Lab 2;conta;ABERTO</code>. As filhas precisam escrever alguma coisa? <em>Confira:</em> mostre a fila inteira em CSV. Em que linha entra o <code>tipo()</code> certo de cada uma, sem nenhum <code>if</code>?</li>
 </ol>

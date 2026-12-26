@@ -311,8 +311,15 @@ git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </
 <ol start="10">
 <li><strong>Só quando muda.</strong> Faça a estação publicar a leitura se a temperatura mudou 0,5 °C <strong>ou</strong> se passou um minuto. <em>Confira:</em> para que serve o “ou”? Sem ele, como distinguir “igual” de “morta”?</li>
 <li><strong>A leitura assinada.</strong> Junte o <code>assinatura.py</code> do <a href="ic6.html">IC6</a>: a estação falsa assina, e o receptor recusa o que não confere. <em>Confira:</em> publique uma leitura falsa pelo <code>publicar.py</code>. O que o broker público ainda enxerga?</li>
-<li><strong>Broker cheio.</strong> Faça a estação falsa mandar 2.000 leituras sem pausa. <em>Confira:</em> quantas o receptor guardou por segundo? Onde está a demora: na rede, no JSON ou no <code>commit</code>? Meça antes de responder.</li>
+<li><strong>Em inglês: as três promessas.</strong> O manual do Mosquitto, um broker muito usado, resume os três níveis de QoS:</li>
 </ol>
+<div class="code plain"><pre tabindex="0">0: The broker/client will deliver the message once, with no confirmation.
+1: The broker/client will deliver the message at least once, with
+   confirmation required.
+2: The broker/client will deliver the message exactly once by using a
+   four step handshake.
+</pre></div>
+<p><em>At least</em> é “pelo menos”, e <em>exactly</em>, “exatamente”. <em>Handshake</em>, aperto de mão, é a conversa que confirma. <em>Confira:</em> em qual nível a mensagem pode chegar <strong>duas</strong> vezes? Que palavras dizem isso? Qual a estação usa, e quem trata a repetida?</p>
 <p><strong>Mais treino</strong></p>
 <p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
 <ol start="13">

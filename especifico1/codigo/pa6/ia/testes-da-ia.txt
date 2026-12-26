@@ -1,0 +1,25 @@
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
+
+class DaIATest {
+    @Test
+    void testPeriodoGratuito() {
+        assertEquals(0, Estacionamento.preco(10));
+    }
+
+    @Test
+    void testValorBase() {
+        assertEquals(1200, Estacionamento.preco(120));
+    }
+
+    @Test
+    void testHorasAdicionais() {
+        assertEquals(1600, Estacionamento.preco(240));
+    }
+
+    @Test
+    void testEntradaInvalida() {
+        assertEquals(0, Estacionamento.preco(-5));
+    }
+}

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PA11 Help Desk 1.0 | Específico I</title>
+<meta name="description" content="PA11, Help Desk 1.0. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">PA11</p>
+<h1>Help Desk 1.0</h1>
+<dl><div><dt>Tempo</dt><dd>9 aulas</dd></div><div><dt>Habilidades</dt><dd>H107, H108, H109</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O que ficou pronto, com prova</a></li><li class="n3"><a href="#passo-2">2. Congele e feche a última peça</a></li><li class="n3"><a href="#passo-3">3. O roteiro de aceitação</a></li><li class="n3"><a href="#passo-4">4. Nem todo defeito é igual</a></li><li class="n3"><a href="#passo-5">5. O pacote</a></li><li class="n3"><a href="#passo-6">6. O manual, e a pessoa de fora</a></li><li class="n3"><a href="#passo-7">7. Entregue</a></li><li class="n3"><a href="#passo-8">8. Olhe para trás</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capPA11">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>A <strong>versão 1.0</strong> do Help Desk: um pacote que outra pessoa abre num computador sem VS Code e usa sem perguntar nada. Ele sai com o manual, a lista do que funciona, com provas, e a lista honesta do que ainda não funciona.</p></div><div class="arquivos"><p><a class="botao" href="codigo/pa11.zip" download>Baixar os arquivos do PA11</a></p><details><summary>Ver a lista (12 arquivos)</summary><ul><li><a href="codigo/pa11/entrega/conferir_entrega.py">entrega/conferir_entrega.py</a></li><li><a href="codigo/pa11/entrega/empacotar.sh">entrega/empacotar.sh</a></li><li><a href="codigo/pa11/entrega/entrega.json">entrega/entrega.json</a></li><li><a href="codigo/pa11/lista/ConfereBondinho.java">lista/ConfereBondinho.java</a></li><li><a href="codigo/pa11/lista/ConfereRastro.java">lista/ConfereRastro.java</a></li><li><a href="codigo/pa11/lista/ConfereTriagem.java">lista/ConfereTriagem.java</a></li><li><a href="codigo/pa11/lista/ConfereVersao.java">lista/ConfereVersao.java</a></li><li><a href="codigo/pa11/lista/conferir.sh">lista/conferir.sh</a></li><li><a href="codigo/pa11/oficina/PEDIDO.md">oficina/PEDIDO.md</a></li><li><a href="codigo/pa11/oficina/sementes.css">oficina/sementes.css</a></li><li><a href="codigo/pa11/oficina/sementes.html">oficina/sementes.html</a></li><li><a href="codigo/pa11/oficina/sementes.js">oficina/sementes.js</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>O <a href="pa10.html">PA10</a> terminou com um pedido: escolha alguém de fora da turma para usar o sistema por dez minutos. Já tem um nome? Combine o dia agora, porque é no Passo 6.</p>
+<p>No <a href="md8.html">MD8</a>, outro grupo leu o seu dossiê, e você ficou calado. Doeu, e funcionou. Agora é a mesma coisa com o programa. Enquanto só você usa, ele funciona, porque você sabe onde <strong>não</strong> clicar. Uma versão 1.0 é uma promessa: “pode usar, eu respondo por isto”.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Este capítulo acontece no repositório da equipe, o <code>helpdesk-app</code>. Copie para a raiz os três arquivos da pasta <code>entrega</code>: <code>entrega.json</code>, <code>conferir_entrega.py</code> e <code>empacotar.sh</code>. Acrescente <code>dist/</code> ao <code>.gitignore</code>. Os escritos seus continuam na pasta <code>pa11</code> do <code>helpdesk-modelagem</code>.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> O que ficou pronto, com prova</h3><p> Rode:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir_entrega.py
+</pre></div>
+<p>A lista de faltas é longa. É ela que vai encolher durante o capítulo. Abra o <code>entrega.json</code>. Cada requisito do <a href="md2.html">MD2</a> está lá, com quatro campos:</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RF01"</span><span class="p">,</span><span class="w"> </span><span class="nt">"titulo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Abrir chamado"</span><span class="p">,</span><span class="w"> </span><span class="nt">"situacao"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pronto"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"prova"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"ServidorTest.abreEDevolveOChamado"</span><span class="p">,</span><span class="w"> </span><span class="s2">"R1"</span><span class="p">],</span><span class="w"> </span><span class="nt">"falta"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+<p>A <code>situacao</code> é uma destas três:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Situação</th>
+<th scope="col">Quer dizer</th>
+<th scope="col">Precisa de</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pronto</code></td>
+<td>Cumpre todos os critérios do requisito</td>
+<td>Prova</td>
+</tr>
+<tr>
+<td><code>parcial</code></td>
+<td>Cumpre uma parte</td>
+<td>Prova do que há e o que falta</td>
+</tr>
+<tr>
+<td><code>fora</code></td>
+<td>Não está nesta versão</td>
+<td>O motivo, em <code>falta</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>prova</strong> é o nome de um teste que existe ou de um passo do roteiro. “Eu testei ontem” não é prova. Em dupla, volte aos critérios do seu <code>requisitos.json</code> e preencha os onze. Seja duro: o RF03 diz “quando um professor tenta assumir, então o sistema não permite”. O seu sistema permite. Ele é <code>parcial</code>.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">pronto é uma combinação, e não uma sensação</span></div>
+<p>Antes de medir, a equipe escreve o que “pronto” exige. Aqui: critérios cumpridos, prova que outra pessoa pode repetir e nenhum defeito que impeça o uso. Sem isso, um diz “está pronto” pensando no código, outro ouve “está pronto” pensando no cliente, e os dois têm razão até o dia da entrega.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Uma gráfica encomendou um relógio de ponto. Pronto, parcial ou fora? (a) Marca a entrada, e há um teste. (b) Marca a saída, e ninguém nunca testou. (c) O relatório sai, mas sem o total de horas. (d) A equipe decidiu deixar a leitura do crachá para depois. <em>Confira:</em> só um está pronto. Que frase você escreveria no <code>falta</code> do (c)?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Congele e feche a última peça</h3><p> Olhe a lista. Dá vontade de fazer mais uma tela. Não faça. A partir daqui, o que é novo vira <strong>Issue</strong> para a próxima versão, e a equipe só termina o que começou.</p>
+<p>Uma peça vale terminar, porque a regra já existe no <code>Chamado</code> desde o <a href="pa3.html">PA3</a> e ninguém a chama: o RF05, que fecha o chamado depois de 72 horas sem resposta. No <code>HelpDesk</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="cm">/** RF05: fecha os resolvidos que ficaram 72 horas sem resposta e devolve quantos foram. */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">fecharSemResposta</span><span class="p">(</span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">agora</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">fechados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">chamados</span><span class="p">.</span><span class="na">listar</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">chamado</span><span class="p">.</span><span class="na">fecharSemResposta</span><span class="p">(</span><span class="n">agora</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">salvar</span><span class="p">(</span><span class="n">chamado</span><span class="p">);</span>
+<span class="w">                </span><span class="n">fechados</span><span class="o">++</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">fechados</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>Quem aperta esse botão? Ninguém: no diagrama do <a href="md5.html">MD5</a>, era o relógio. A saída mais simples é conferir toda vez que alguém pede a lista. No <code>Servidor</code>, o <code>GET</code> passa a chamar <code>listar()</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Resposta</span><span class="w"> </span><span class="nf">listar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">agora</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">relogio</span><span class="p">.</span><span class="na">get</span><span class="p">();</span>
+<span class="w">        </span><span class="n">desk</span><span class="p">.</span><span class="na">fecharSemResposta</span><span class="p">(</span><span class="n">agora</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Resposta</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="n">ChamadoEmJson</span><span class="p">.</span><span class="na">montarTodos</span><span class="p">(</span><span class="n">desk</span><span class="p">.</span><span class="na">getChamados</span><span class="p">(),</span><span class="w"> </span><span class="n">agora</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>Escreva o teste no <code>ServidorTest</code>, com o nome <code>fechaSozinhoDepoisDe72Horas</code>: com 71 horas, ainda está <code>RESOLVIDO</code>; com 72, <code>FECHADO</code>. É para isso que o relógio entra pelo construtor.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">cortar também é entregar</span></div>
+<p>No dia do prazo, sobram três jeitos de fechar a conta: cortar pedidos, atrasar ou entregar com defeito. O terceiro é o único que ninguém escolhe em voz alta. Corte cedo, corte por escrito e avise quem pediu. “Isto fica para a 1.1” dito hoje é planejamento. Dito no dia da entrega, é desculpa.</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O roteiro de aceitação</h3><p> Teste automático não vê botão fora da tela. Escreva no <code>entrega.json</code> pelo menos <strong>cinco</strong> passos para uma pessoa seguir. O primeiro já está lá:</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"R1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"situacao"</span><span class="p">:</span><span class="w"> </span><span class="s2">"O projetor da sala 105 ficou sem som no meio da aula. Peça ajuda."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"esperado"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Aparece um número de chamado e o prazo"</span><span class="p">,</span><span class="w"> </span><span class="nt">"resultado"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+<p>Cada um conta uma <strong>situação</strong>, como no <a href="md6.html">MD6</a>, e não diz onde clicar. Inclua um passo que dá errado de propósito, como abrir um chamado com o servidor desligado.</p>
+<p>Troquem com outro grupo. Eles usam o <strong>seu</strong> sistema com o <strong>seu</strong> roteiro, e você só observa. Preencha <code>resultado</code> com <code>passou</code> ou <code>falhou</code>. Tudo o que travar, confundir ou quebrar vira um defeito:</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"D1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"passo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"R4"</span><span class="p">,</span><span class="w"> </span><span class="nt">"descricao"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Quem digita “laboratorio 2” não acha o Lab 2"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"gravidade"</span><span class="p">:</span><span class="w"> </span><span class="s2">"atrapalha"</span><span class="p">,</span><span class="w"> </span><span class="nt">"destino"</span><span class="p">:</span><span class="w"> </span><span class="s2">"depois"</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Nem todo defeito é igual</h3><p> Com a lista na mão, a equipe dá a cada um a gravidade e o destino.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Gravidade</th>
+<th scope="col">Quer dizer</th>
+<th scope="col">O que a versão faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>impede</code></td>
+<td>A pessoa não consegue terminar, ou perde dado, ou vê o que não devia</td>
+<td><strong>Não sai</strong> com ele</td>
+</tr>
+<tr>
+<td><code>atrapalha</code></td>
+<td>Consegue, com esforço ou dúvida</td>
+<td>Conserta, se couber; se não, avisa no manual</td>
+</tr>
+<tr>
+<td><code>detalhe</code></td>
+<td>Incomoda quem repara</td>
+<td>Vai para a lista</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quem decide a gravidade é o efeito <strong>na pessoa</strong>, e não o trabalho que dá para consertar. Para cada conserto: um ramo, um teste que falha antes e passa depois, e um pedido revisado. Depois rode o roteiro <strong>inteiro</strong> de novo. Conserto feito com pressa é a maior fonte de defeito novo.</p>
+<figure id="figura-pa11-1"><a aria-label="Ampliar a figura PA11.1" class="ampliar" href="figuras/figPA111.webp"><img alt="Um caminho com cinco caixas: o que ficou pronto, roteiro com outro grupo, triagem dos defeitos, pacote, pessoa de fora usa. Da triagem, uma seta volta ao roteiro, com a palavra consertou, testa de novo. Da pessoa de fora, outra seta volta à triagem, com as palavras achou algo novo. No fim, a caixa versão 1.0.. O caminho até a 1.0 tem duas voltas. Quem planeja só as setas para a frente se atrasa." height="500" loading="lazy" src="figuras/figPA111.webp" width="1600"/></a><figcaption><b>Figura PA11.1</b> O caminho até a 1.0 tem duas voltas. Quem planeja só as setas para a frente se atrasa.</figcaption></figure>
+<p><strong>Treino rápido (3 minutos).</strong> A fonte musical de uma praça é controlada por um aplicativo. Dê a gravidade: (a) o título tem um erro de digitação; (b) o botão de parada de emergência não funciona; (c) a lista de músicas demora 8 segundos; (d) às vezes a fonte liga de madrugada, sozinha. <em>Confira:</em> dois impedem. Um deles é fácil de consertar e o outro, difícil. Isso muda a gravidade?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O pacote</h3><p> Quem vai usar não tem o seu VS Code, e não deve precisar compilar nada. O <code>empacotar.sh</code> monta uma pasta com tudo:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">bash<span class="w"> </span>empacotar.sh<span class="w"> </span><span class="m">1</span>.0.0
+</pre></div>
+<div class="code plain"><pre tabindex="0">pronto: dist/helpdesk-1.0.0.zip
+</pre></div>
+<p>Abra o arquivo e veja o que ele faz. A linha principal é esta:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">jar<span class="w"> </span>--create<span class="w"> </span>--file<span class="w"> </span><span class="s2">"</span><span class="nv">$PASTA</span><span class="s2">/helpdesk.jar"</span><span class="w"> </span>--manifest<span class="w"> </span>bin/manifesto.txt<span class="w"> </span>-C<span class="w"> </span>bin<span class="w"> </span>.
+</pre></div>
+<p>Um <strong><code>.jar</code></strong> é um arquivo só, com todas as suas classes. O <strong>manifesto</strong> diz qual classe começa e onde está o driver do banco. Ao lado do <code>helpdesk.jar</code> vão a pasta <code>web</code>, o <code>sql</code>, o manual, a licença e dois arquivos para ligar: <code>ligar.bat</code>, no Windows, e <code>ligar.sh</code>. Repare no que <strong>não</strong> vai: os testes, o código-fonte e, principalmente, o <code>banco.properties</code>.</p>
+<p>A prova do pacote é fora de casa. Copie o <code>.zip</code> para outra pasta, ou outro computador com Java 25, extraia e ligue por lá. Se funcionar só na sua pasta, ele depende de algo que você esqueceu de pôr.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o que o número da versão promete</span></div>
+<p>Em <code>1.4.2</code>, o último número sobe quando se <strong>conserta</strong> algo, o do meio, quando há <strong>novidade</strong>, e o primeiro, quando muda algo que <strong>quebra</strong> quem já usa. Ao subir um, os da direita voltam a zero. Isso se chama <strong>versão semântica</strong>. Quem lê <code>1.4.2</code> e depois <code>2.0.0</code> sabe que precisa ler o aviso antes de trocar. Antes da 1.0, tudo pode mudar: era o recado das suas tags <code>0.x</code>.</p>
+</div>
+<figure id="figura-pa11-2"><a aria-label="Ampliar a figura PA11.2" class="ampliar" href="figuras/figPA112.webp"><img alt="O número 1.4.2 em três blocos. Embaixo do 1, quebra: quem já usa precisa mudar algo, vai para 2.0.0. Embaixo do 4, novidade: tem mais, e o que havia continua, vai para 1.5.0. Embaixo do 2, conserto: faz o que já prometia, vai para 1.4.3.. Três números, três promessas." height="480" loading="lazy" src="figuras/figPA112.webp" width="1600"/></a><figcaption><b>Figura PA11.2</b> Três números, três promessas.</figcaption></figure>
+<p><strong>Treino rápido (3 minutos).</strong> Um jogo de tabuleiro para celular está na versão 2.3.5. Qual é a próxima? (a) Consertaram a contagem de pontos. (b) Acrescentaram um tabuleiro novo. (c) As partidas salvas na versão antiga não abrem mais. (d) Mudaram a cor de um botão. <em>Confira:</em> há um primeiro número novo, um do meio e um do fim. Em (d), a equipe pode discutir. O que ela responde a “isso é conserto ou novidade”?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O manual, e a pessoa de fora</h3><p> Dois textos curtos, para dois leitores:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Arquivo</th>
+<th scope="col">Quem lê</th>
+<th scope="col">Responde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MANUAL.md</code></td>
+<td>Quem vai usar</td>
+<td>Como peço ajuda? Como atendo? E se der errado?</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>Quem vai instalar ou mexer no código</td>
+<td>O que é, o que <strong>não</strong> faz, como ligar, equipe, créditos e licença</td>
+</tr>
+</tbody>
+</table></div>
+<p>O manual tem uma página, com as palavras <strong>que estão nos botões</strong>. O README diz, no alto, que não há login e que por isso o sistema não deve guardar dados de pessoas de verdade.</p>
+<p>Nos créditos, liste o que vocês usaram e não fizeram: o driver do PostgreSQL e o JUnit, cada um com a sua licença. Se uma IA ajudou em alguma parte, diga em qual. A pasta precisa de uma <code>LICENSE</code>. A <strong>MIT</strong> deixa qualquer um usar e mudar, com o nome de vocês, e é comum em projetos de estudo. O GitHub oferece o texto pronto ao criar o arquivo.</p>
+<p>Agora a pessoa de fora. Entregue o pacote e o manual, e fique <strong>calado</strong> por dez minutos. Anote onde ela parou, o que leu duas vezes e o que tentou. Ela não está sendo testada: diga isso a ela no começo. Não anote o nome.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">as notas da versão</span></div>
+<p>Quem baixa quer saber quatro coisas: <strong>o que faz</strong>, <strong>o que mudou</strong>, <strong>o que ainda não faz</strong> e <strong>os problemas conhecidos</strong>. Nesta ordem, em frases curtas, sem nome de classe. Esconder um defeito conhecido não o faz sumir. Só muda quem o descobre, e a hora.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Entregue</h3><p> Só quando o conferidor deixar:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir_entrega.py
+</pre></div>
+<div class="code plain"><pre tabindex="0">OK: pode sair
+</pre></div>
+<p>Ele confere requisitos, provas, roteiro, defeitos, documentos e se há senha no Git. O resto é responsabilidade da equipe. Marquem a versão:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>pull
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>app-v1.0.0<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Help Desk 1.0"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>app-v1.0.0
+</pre></div>
+<p>No GitHub, abra <strong>Releases</strong> e <strong>Draft a new release</strong>, escolha a tag <code>app-v1.0.0</code>, cole as notas da versão, arraste o <code>helpdesk-1.0.0.zip</code> e publique. Peça a um colega de outro grupo que baixe <strong>dali</strong> e ligue.</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Olhe para trás</h3><p> Vinte minutos, a equipe toda, sem computador. Cada pessoa escreve em papéis, sozinha: o que funcionou e queremos <strong>manter</strong>; o que atrapalhou; o que vamos <strong>tentar</strong> diferente. Juntem, agrupem e escolham <strong>uma</strong> mudança para a próxima unidade, com o nome de quem vai lembrar. Isso é uma <strong>retrospectiva</strong>.</p>
+<p>A regra é uma só: fala-se do <strong>jeito de trabalhar</strong>, e não das pessoas. “Os pedidos ficaram três dias sem revisão” serve. “Fulano não revisa” não serve.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Uma equipe de escoteiros montou um aplicativo de mapas e fez a retrospectiva. Reescreva sem acusar ninguém: (a) “A Bia sumiu na última semana.” (b) “O código do Léo só dá problema.” (c) “Ninguém me avisou que o prazo mudou.” <em>Confira:</em> cada frase nova diz o que aconteceu no <strong>trabalho</strong> e permite uma combinação. Qual combinação você proporia para a (c)?</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Unable to access jarfile</code></td>
+<td>O programa foi ligado de outra pasta</td>
+<td>Use o <code>ligar.bat</code> ou o <code>ligar.sh</code>, que entram na pasta certa</td>
+</tr>
+<tr>
+<td><code>no main manifest attribute</code></td>
+<td>O <code>.jar</code> foi feito sem o manifesto</td>
+<td>Rode o <code>empacotar.sh</code>, e não o <code>jar</code> à mão</td>
+</tr>
+<tr>
+<td><code>UnsupportedClassVersionError</code></td>
+<td>O outro computador tem um Java mais antigo</td>
+<td>Diga a versão no README e instale a certa</td>
+</tr>
+<tr>
+<td><code>NoClassDefFoundError: org/postgresql/…</code></td>
+<td>Faltou a pasta <code>lib</code> ao lado do <code>.jar</code></td>
+<td>Extraia o <code>.zip</code> inteiro, e não só um arquivo</td>
+</tr>
+<tr>
+<td>O navegador mostra “Não achei essa página”</td>
+<td>A pasta <code>web</code> não está ao lado do <code>.jar</code></td>
+<td>O mesmo</td>
+</tr>
+<tr>
+<td>Funciona no seu e não no do colega</td>
+<td>Depende do seu <code>banco.properties</code> ou de outra pasta</td>
+<td>Teste sempre a partir do <code>.zip</code></td>
+</tr>
+<tr>
+<td>O conferidor não acha a prova</td>
+<td>O nome do teste mudou</td>
+<td><code>Classe.metodo</code>, igual ao arquivo</td>
+</tr>
+<tr>
+<td>Consertou um defeito e apareceu outro</td>
+<td>O roteiro não foi repetido inteiro</td>
+<td>Rode tudo depois de cada conserto</td>
+</tr>
+<tr>
+<td>A tag aponta para o código errado</td>
+<td>Foi criada antes do <code>git pull</code></td>
+<td>Não mude a tag publicada: conserte e lance a 1.0.1</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Dê a uma IA o seu <code>MANUAL.md</code> e peça: “finja que você nunca viu este sistema e liste as perguntas que o manual não responde”. Escolha as três melhores. Ela não substitui a pessoa de fora, porque não se perde de verdade.</p>
+<p>Não peça que ela escreva o <code>entrega.json</code>. Uma IA diria “pronto” para tudo, com nomes de teste muito convincentes que não existem. O conferidor pega o nome inventado. E quem pega o “pronto” inventado?</p>
+<h2 id="no-celular">No celular</h2>
+<p>Abra a loja de aplicativos e leia as notas de versão de cinco aplicativos que você usa. Quantas dizem algo útil, e quantas dizem só “melhorias e correções”? Copie a melhor e a pior para o <code>lista.md</code> e reescreva a pior, imaginando uma mudança.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lançamento, versão publicada</td>
+<td>Release</td>
+</tr>
+<tr>
+<td>Notas da versão</td>
+<td>Release notes</td>
+</tr>
+<tr>
+<td>Teste de aceitação</td>
+<td>Acceptance test</td>
+</tr>
+<tr>
+<td>Triagem de defeitos</td>
+<td>Bug triage</td>
+</tr>
+<tr>
+<td>Congelar as novidades</td>
+<td>Feature freeze</td>
+</tr>
+<tr>
+<td>Versão semântica</td>
+<td>Semantic versioning</td>
+</tr>
+<tr>
+<td>Pacote</td>
+<td>Package</td>
+</tr>
+<tr>
+<td>Definição de pronto</td>
+<td>Definition of done</td>
+</tr>
+<tr>
+<td>Retrospectiva</td>
+<td>Retrospective</td>
+</tr>
+<tr>
+<td>Problema conhecido</td>
+<td>Known issue</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A 1.0 mal saiu, e alguém acha um defeito que impede o uso. Simule o conserto urgente. Peça a um colega que <strong>plante</strong> um defeito na <code>main</code>, sem dizer qual, com todos os testes passando. Partindo da tag <code>app-v1.0.0</code>, e não da <code>main</code>, lance a <strong>1.0.1</strong> só com o conserto: teste que falha, correção, pacote, notas e tag. <em>Dica:</em> <code>git switch -c conserto-1.0.1 app-v1.0.0</code>. <em>Confira:</em> <code>git log --oneline app-v1.0.0..app-v1.0.1</code> mostra <strong>só</strong> o que tem a ver com o conserto. Por que não partir da <code>main</code>?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Prova ou promessa?</strong> (a) “Rodei aqui e deu certo.” (b) <code>HelpDeskTest.pegaPeloNumero</code>. (c) “O professor viu.” (d) O passo R2, com <code>passou</code> e a data. (e) “É simples, não precisa.” <em>Confira:</em> só duas podem ser repetidas por outra pessoa.</li>
+<li><strong>Que número sobe?</strong> A partir da 1.0.0, na ordem: conserta um botão; acrescenta o relatório; conserta o relatório; muda o endereço <code>/api/chamados</code> para <code>/api/v2/pedidos</code>. <em>Confira:</em> a última é a 2.0.0. Quais são as três do meio do caminho?</li>
+<li><strong>Para quem é?</strong> README, manual, API.md ou notas da versão? (a) “Aperte Novo chamado.” (b) “Rode <code>bash testar.sh</code>.” (c) “Responde 409 se já tiver dono.” (d) “Agora a busca ignora acentos.” <em>Confira:</em> é um de cada.</li>
+<li><strong>Dentro ou fora do pacote?</strong> Pasta <code>teste</code>, <code>web</code>, <code>banco.properties</code>, <code>banco.exemplo.properties</code>, <code>LICENSE</code>, <code>.git</code>, <code>postgresql.jar</code>, <code>registro.log</code>. <em>Confira:</em> são quatro de cada. Qual dos de fora é o mais grave de esquecer lá dentro?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O roteiro do vizinho.</strong> Siga o roteiro de outro grupo ao pé da letra. <em>Confira:</em> anote cada vez que você precisou <strong>adivinhar</strong> algo. Devolva reescrito o passo que deu mais dúvida.</li>
+<li><strong>O número certo.</strong> Crie o <code>lista/Versao.java</code>, com <code>proxima(String atual, String tipo)</code> e <code>maisNova(List&lt;String&gt; versoes)</code>. <em>Confira:</em> <code>bash lista/conferir.sh Versao</code> mostra 6 de 6. Por que <code>"1.9.3"</code> vem depois de <code>"1.10.0"</code> quando se compara como texto?</li>
+<li><strong>A versão pode sair?</strong> Crie o <code>lista/Triagem.java</code>, com <code>podeSair(List&lt;String&gt; gravidades)</code> e <code>ordenar(List&lt;String&gt; gravidades)</code>. Um defeito que impede barra a versão, e três que atrapalham também. <em>Confira:</em> 6 de 6.</li>
+<li><strong>O pacote sem nada.</strong> Num computador ou pasta sem o seu projeto, siga <strong>só</strong> o README, do zero até o primeiro chamado. <em>Confira:</em> cronometre. Passou de cinco minutos? Em que linha você parou?</li>
+<li><strong>Quem usa o quê.</strong> Descubra a licença de três coisas que você usa no projeto ou no computador e responda: posso mudar? Posso vender? Preciso citar? <em>Confira:</em> a resposta tem o endereço de onde você leu.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>O pacote que se confere.</strong> Faça o <code>empacotar.sh</code> escrever ao lado do <code>.zip</code> um arquivo com a soma SHA-256 dele, como o <code>baixar.sh</code> usa. <em>Confira:</em> mude um byte do <code>.zip</code>, e <code>sha256sum -c</code> recusa. Contra o que isso protege, e contra o que <strong>não</strong> protege?</li>
+<li><strong>O teste da fumaça.</strong> Escreva o <code>fumaca.sh</code>, que recebe o <code>.zip</code>, extrai numa pasta temporária, liga, abre um chamado com o <code>curl</code>, confere o 201 e desliga. <em>Confira:</em> tire a pasta <code>web</code> do pacote, e ele tem de falhar.</li>
+<li><strong>O mais novo no ar.</strong> Na página da fila, mostre a versão no rodapé, vinda do servidor, num só lugar do código. <em>Confira:</em> mudar a versão muda a página, o pacote e o README? O que ainda ficou em dois lugares?</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>A linha do tempo da unidade.</strong> Desenhe uma linha com as tags do <a href="pa3.html">PA3</a> ao PA11 e, em cada uma, uma frase: o que o Help Desk passou a fazer. <em>Confira:</em> <code>git tag -n</code> ajuda. Qual salto foi o maior para <strong>quem usa</strong>?</li>
+<li><strong>O defeito que eu deixei.</strong> Escolha um problema conhecido do seu sistema e escreva o aviso dele para o manual, com um jeito de contornar. <em>Confira:</em> a pessoa consegue continuar, mesmo sem o conserto.</li>
+<li><strong>Cinco coisas de cabeça.</strong> Sem olhar, explique em uma linha cada: exceção, interface, transação, evento e código 409. <em>Confira:</em> abra os capítulos. Marque a que você errou e refaça o treino rápido dela.</li>
+<li><strong>O rastro.</strong> Crie o <code>lista/Rastro.java</code>, com <code>semProva(pedidos, provas)</code>, <code>sobrando(pedidos, provas)</code> e <code>porcentagem(pedidos, provas)</code>. Cada prova é um texto como <code>"P1:teste"</code>. <em>Confira:</em> 6 de 6. Cem por cento com prova quer dizer sem defeito?</li>
+<li><strong>A bilheteria do bondinho.</strong> Cinco pessoas compraram um bilhete num totem, e o tempo de cada uma está em segundos, com -1 para quem desistiu. Crie o <code>lista/Bondinho.java</code>, com <code>conseguiram</code>, <code>aprovado</code> e <code>maisDemorado</code>. <em>Confira:</em> 5 de 5. O que daria a média, se o -1 entrasse na conta?</li>
+<li><strong>O manual humano (em trio, 20 minutos).</strong> Uma pessoa lê o manual em voz alta. Outra usa o sistema e só pode fazer o que ouviu. A terceira anota cada vez que alguém disse “ah, é óbvio”. <em>Confira:</em> cada “óbvio” virou uma linha do manual ou sumiu da tela.</li>
+<li><strong>As estrelas dos outros (no celular).</strong> Leia dez comentários de uma estrela num aplicativo conhecido. Separe em <code>impede</code>, <code>atrapalha</code> e <code>detalhe</code>. <em>Confira:</em> quantos dariam um bom relato de defeito, sem perguntar mais nada? Não copie nomes.</li>
+<li><strong>Manual de casa.</strong> Escreva o manual de uma página de um aparelho da sua casa, para uma visita. <em>Confira:</em> alguém que não mora aí consegue usar. O que ela perguntou é o que faltou.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>O banco de sementes.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. A pasta <code>oficina</code> já está na <code>pa11</code>.</p>
+<p>Alguém começou uma página para uma horta comunitária e sumiu. Está na versão 0.9.0, e a coordenadora quer usar na sexta. Ela mandou o <code>PEDIDO.md</code> e disse:</p>
+<ol>
+<li>“Uma pessoa levou quatro pacotes, e o limite é três.”</li>
+<li>“A alface de 2025 ainda serve, e a página não deixa.”</li>
+<li>“Aparece ‘Erro 7’. O que é que eu faço com um 7?”</li>
+<li>“E deve ter mais coisa. Essas foram as que eu vi.”</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Ler (10 min)</td>
+<td>O <code>PEDIDO.md</code> e a página, sem abrir o código</td>
+<td>Um passo de roteiro para cada linha do pedido</td>
+</tr>
+<tr>
+<td>2. Testar (15 min)</td>
+<td>Siga o roteiro e anote os defeitos, com gravidade</td>
+<td>São <strong>7</strong> no total. Um deles só aparece com o teclado</td>
+</tr>
+<tr>
+<td>3. Decidir (5 min)</td>
+<td>O que entra até sexta</td>
+<td>Os que impedem estão todos dentro</td>
+</tr>
+<tr>
+<td>4. Consertar (30 min)</td>
+<td>Um commit por defeito</td>
+<td>O roteiro inteiro, de novo, no fim</td>
+</tr>
+<tr>
+<td>5. Entregar (20 min)</td>
+<td>Versão no rodapé, manual de meia página e notas</td>
+<td>O número novo está certo, e você sabe dizer por quê</td>
+</tr>
+<tr>
+<td>6. Trocar (10 min)</td>
+<td>O colega usa só com o manual</td>
+<td>Ele levou três pacotes e entendeu por que não leva o quarto</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Sem instalar o Java.</strong> Pesquise a ferramenta <code>jpackage</code>, que vem com o JDK. O que ela põe no pacote para dispensar o Java instalado? Quanto o tamanho aumenta?</li>
+<li><strong>O robô que empacota.</strong> Pesquise como o GitHub Actions cria uma versão sozinho quando chega uma tag. Que passo você <strong>não</strong> deixaria um robô fazer?</li>
+<li><strong>Aberto de verdade.</strong> Escolha um projeto de código aberto e leia o arquivo de como contribuir. O que ele pede antes de aceitar um conserto de alguém de fora?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>Os onze requisitos têm situação, e o que está pronto ou parcial tem prova</li>
+<li>O roteiro foi seguido por outro grupo, e nenhum defeito que impede ficou aberto</li>
+<li>O <code>.zip</code> liga em outra pasta, sem o código-fonte e sem a minha senha</li>
+<li>O manual usa as palavras dos botões, e o README diz o que o sistema não faz</li>
+<li>Créditos, licença e ajuda de IA estão declarados</li>
+<li>A versão <code>app-v1.0.0</code> está publicada, com notas e o pacote</li>
+<li>A equipe escolheu uma mudança para a próxima unidade</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre um requisito <code>parcial</code> e um <code>fora</code>?</li>
+<li>O que uma prova precisa ter, para valer?</li>
+<li>O que muda de <code>1.4.2</code> para <code>1.5.0</code>?</li>
+<li>Por que o pacote deve ser testado em outra pasta?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva dois passos de roteiro para o RF04, sem dizer onde clicar.</li>
+<li>Dê a gravidade e justifique: “o prazo aparece no fuso errado, três horas adiantado”.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Na véspera, a coordenação pede “só mais um campo”. O que você responde, e o que oferece?</li>
+<li>Todos os testes passam, e a pessoa de fora não conseguiu abrir um chamado. A versão sai? Explique.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — O pacote de alguém.</strong> Baixe um programa livre que você nunca usou e siga só a documentação dele até fazer uma coisa útil. Entregue uma página: onde você parou, o que o texto não dizia e as três ideias que vai copiar para o seu README. Se quiser, mande a sugestão ao projeto, com educação.</p>
+<p><strong>Tarefa 2 — A versão do grupo.</strong> Lance uma versão do software do grupo, com o número que ela merece, mesmo que seja 0.3.0. Ela tem: a lista do que está pronto, parcial e fora, com provas; um roteiro de cinco passos, seguido por alguém de fora do grupo; os defeitos com gravidade; e um pacote ou endereço que outra pessoa consegue abrir. As notas dizem o que ainda não faz.</p>
+<p><strong>Na correção, esteja pronto para:</strong> entregar o pacote a alguém escolhido na hora e ficar calado por três minutos.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Honestidade</td>
+<td>O que está escrito como pronto tem prova, e o que falta está dito</td>
+</tr>
+<tr>
+<td>Aceitação</td>
+<td>Alguém de fora seguiu o roteiro, e os defeitos têm gravidade e destino</td>
+</tr>
+<tr>
+<td>Pacote</td>
+<td>Abre em outro computador só com o README</td>
+</tr>
+<tr>
+<td>Explicação</td>
+<td>Diz o que cortou, por quê e quem foi avisado</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-pa11-1"><strong>Questão SAEP PA11.1 — Média.</strong> Uma equipe lançou a versão 3.1.4 de um sistema para barbearias. Depois, corrigiu um erro na soma do caixa, sem mudar mais nada. Os clientes atualizam sozinhos quando o número indica que é seguro. Qual versão a equipe deve publicar?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> 4.0.0, porque um erro no caixa é muito grave.</li>
+<li><strong>B)</strong> 3.1.5, porque só houve um conserto.</li>
+<li><strong>C)</strong> 3.2.0, porque a soma ficou melhor do que antes.</li>
+<li><strong>D)</strong> 3.1.4 de novo, para não confundir os clientes.</li>
+</ul>
+<p class="questao" id="questao-saep-pa11-2"><strong>Questão SAEP PA11.2 — Difícil.</strong> Na véspera da entrega de um sistema para uma creche, a equipe tem três defeitos abertos: um título desalinhado; um relatório que demora 20 segundos; e, às vezes, a lista de alergias de uma criança aparece na ficha de outra. Só há tempo para um conserto, e o cliente aceita adiar um dia. O que a equipe deve fazer?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Entregar no prazo com os três defeitos e avisar que haverá uma atualização.</li>
+<li><strong>B)</strong> Consertar o relatório, porque é o defeito que todos os dias alguém vai notar.</li>
+<li><strong>C)</strong> Consertar a troca das alergias, repetir o roteiro inteiro e, se preciso, usar o dia a mais, com os outros dois nas notas da versão.</li>
+<li><strong>D)</strong> Consertar o título, que é rápido, e entregar no prazo com um defeito a menos.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong><a href="https://semver.org/lang/pt-BR" rel="noopener">semver.org/lang/pt-BR</a></strong>: as regras da versão semântica, em português, numa página.</li>
+<li><strong><a href="https://choosealicense.com" rel="noopener">choosealicense.com</a></strong>, em inglês: ajuda a escolher uma licença, com o resumo do que cada uma permite.</li>
+<li><strong>Capítulos <a href="md2.html">MD2</a>, <a href="md6.html">MD6</a> e <a href="md8.html">MD8</a> deste livro</strong>: os critérios, o teste com pessoas e o dossiê. A 1.0 é a resposta a eles.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> O Help Desk espera que alguém <strong>conte</strong> que a sala está quente ou que a rede caiu. E se a própria sala avisasse? No <a href="md7.html">MD7</a>, você escreveu o contrato da mensagem de um sensor. Na Parte III, você constrói quem a envia: uma placa que mede, decide e fala com o seu servidor. Prepare-se olhando em volta: o que nesta sala poderia abrir um chamado sozinho?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Olhe para o efeito, e não para o susto</span></div>
+<p>Em questão de entrega, defeito ou prazo, pergunte quem é afetado e o que essa pessoa perde: tempo, dinheiro, dado ou segurança. A alternativa certa trata primeiro o dano maior, avisa quem precisa saber e deixa registro. Desconfie da que esconde, da que promete tudo e da que escolhe o conserto só por ser rápido.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="pa10.html"><span>Anterior</span><b>PA10</b> A tela conversa com o Java</a><a class="prox" href="anexo.html"><span>Próximo</span><b>Anexo</b> Instalar as linguagens sem administrador</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O que ficou pronto, com prova</a></li><li class="n3"><a href="#passo-2">2. Congele e feche a última peça</a></li><li class="n3"><a href="#passo-3">3. O roteiro de aceitação</a></li><li class="n3"><a href="#passo-4">4. Nem todo defeito é igual</a></li><li class="n3"><a href="#passo-5">5. O pacote</a></li><li class="n3"><a href="#passo-6">6. O manual, e a pessoa de fora</a></li><li class="n3"><a href="#passo-7">7. Entregue</a></li><li class="n3"><a href="#passo-8">8. Olhe para trás</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="t-el capitulo"><a href="pa2.html"><b>PA2</b> Do Python ao Java: tipos, decisões, repetições, métodos e coleções</a></li><li class="t-el capitulo"><a href="pa3.html"><b>PA3</b> Classes e objetos: dados trancados e regras no lugar certo</a></li><li class="t-el capitulo"><a href="pa4.html"><b>PA4</b> Composição, herança e interfaces: cada tipo com a sua regra</a></li><li class="t-el capitulo"><a href="pa5.html"><b>PA5</b> Quando dá errado: exceções, depuração, documentação e registro</a></li><li class="t-el capitulo"><a href="pa6.html"><b>PA6</b> Testes que ficam: escreva o conferidor</a></li><li class="t-el capitulo"><a href="pa7.html"><b>PA7</b> O Java conversa com o banco</a></li><li class="t-el capitulo"><a href="pa8.html"><b>PA8</b> A primeira tela: HTML e CSS</a></li><li class="t-el capitulo"><a href="pa9.html"><b>PA9</b> A página que reage: JavaScript</a></li><li class="t-el capitulo"><a href="pa10.html"><b>PA10</b> A tela conversa com o Java</a></li><li class="t-el capitulo"><a href="pa11.html" aria-current="page"><b>PA11</b> Help Desk 1.0</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

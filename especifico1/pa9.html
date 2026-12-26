@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PA9 A página que reage: JavaScript | Específico I</title>
+<meta name="description" content="PA9, A página que reage: JavaScript. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">PA9</p>
+<h1>A página que reage: JavaScript</h1>
+<dl><div><dt>Tempo</dt><dd>11 aulas</dd></div><div><dt>Habilidades</dt><dd>H101, H104</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Converse com o navegador</a></li><li class="n3"><a href="#passo-2">2. As regras, longe da página</a></li><li class="n3"><a href="#passo-3">3. Da lista para a tela</a></li><li class="n3"><a href="#passo-4">4. A página ouve</a></li><li class="n3"><a href="#passo-5">5. O formulário fala a sua língua</a></li><li class="n3"><a href="#passo-6">6. Lembrar</a></li><li class="n3"><a href="#passo-7">7. Ache o defeito</a></li><li class="n3"><a href="#passo-8">8. Em equipe</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capPA09">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O Help Desk <strong>funcionando no navegador</strong>: a fila é montada a partir de uma lista, a busca filtra enquanto a pessoa digita, o formulário mostra as <strong>suas</strong> mensagens de erro, e o chamado novo aparece na fila, mesmo depois de fechar a página. As regras passam em 21 conferências.</p></div><div class="arquivos"><p><a class="botao" href="codigo/pa9.zip" download>Baixar os arquivos do PA9</a></p><details><summary>Ver a lista (14 arquivos)</summary><ul><li><a href="codigo/pa9/confere/conferir.css">confere/conferir.css</a></li><li><a href="codigo/pa9/confere/cozinha.js">confere/cozinha.js</a></li><li><a href="codigo/pa9/confere/enigma.js">confere/enigma.js</a></li><li><a href="codigo/pa9/confere/kart.js">confere/kart.js</a></li><li><a href="codigo/pa9/confere/metro.js">confere/metro.js</a></li><li><a href="codigo/pa9/confere/nucleo.js">confere/nucleo.js</a></li><li><a href="codigo/pa9/confere/radio.js">confere/radio.js</a></li><li><a href="codigo/pa9/confere/regras.js">confere/regras.js</a></li><li><a href="codigo/pa9/conferir.html">conferir.html</a></li><li><a href="codigo/pa9/conferir_pagina.py">conferir_pagina.py</a></li><li><a href="codigo/pa9/quebrada/boliche.css">quebrada/boliche.css</a></li><li><a href="codigo/pa9/quebrada/boliche.html">quebrada/boliche.html</a></li><li><a href="codigo/pa9/quebrada/boliche.js">quebrada/boliche.js</a></li><li><a href="codigo/pa9/web/dados.js">web/dados.js</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No fim do <a href="pa8.html">PA8</a>, você procurou o que se repete em cada cartão da fila e o que muda. O que se repete é a <strong>estrutura</strong>. O que muda são os <strong>dados</strong>. Neste capítulo, você separa os dois: uma lista de dados e uma função que transforma cada um em cartão.</p>
+<p>A linguagem é nova, e as ideias não são. Variável, decisão, repetição, método e lista você já escreveu em Java. O que muda é o jeito de escrever e o que a linguagem <strong>deixa passar</strong>.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Crie a pasta <code>pa9</code> no <code>helpdesk-modelagem</code>, copie os arquivos do capítulo e, dentro de <code>web</code>, as suas páginas do <a href="pa8.html">PA8</a>. O arquivo <code>web/dados.js</code> já vem pronto, com quatro chamados inventados e um relógio parado em 9 de junho de 2027, às 11h. Use o Chrome ou o Edge.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Converse com o navegador</h3><p> Abra a <code>fila.html</code>, aperte <strong>F12</strong> e vá à aba <strong>Console</strong>. Digite uma linha por vez:</p>
+<div class="code js"><div class="cbar"><span>JavaScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">const</span><span class="w"> </span><span class="nx">sala</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Lab 2"</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="nx">abertos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3</span><span class="p">;</span>
+<span class="nx">abertos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">abertos</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
+<span class="sb">`</span><span class="si">${</span><span class="nx">sala</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="nx">abertos</span><span class="si">}</span><span class="sb"> abertos`</span>
+<span class="s2">"3"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">4</span>
+<span class="s2">"3"</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">4</span>
+<span class="s2">"3"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">3</span>
+<span class="s2">"3"</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">3</span>
+</pre></div>
+<p>As quatro últimas respondem <code>"34"</code>, <code>12</code>, <code>true</code> e <code>false</code>. O JavaScript <strong>converte sozinho</strong> quando os tipos não combinam, e nem sempre como você queria.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Em Java</th>
+<th scope="col">Em JavaScript</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>final String sala = "Lab 2";</code></td>
+<td><code>const sala = "Lab 2";</code></td>
+</tr>
+<tr>
+<td><code>int abertos = 3;</code></td>
+<td><code>let abertos = 3;</code></td>
+</tr>
+<tr>
+<td><code>sala.equals("Lab 2")</code></td>
+<td><code>sala === "Lab 2"</code></td>
+</tr>
+<tr>
+<td><code>"#" + numero + " " + problema</code></td>
+<td><code>`#${numero} ${problema}`</code></td>
+</tr>
+<tr>
+<td><code>static int dobro(int n) { return n * 2; }</code></td>
+<td><code>function dobro(n) { return n * 2; }</code></td>
+</tr>
+<tr>
+<td><code>for (Chamado c : lista)</code></td>
+<td><code>for (const c of lista)</code></td>
+</tr>
+<tr>
+<td><code>System.out.println(x);</code></td>
+<td><code>console.log(x);</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Não há tipo na frente da variável, e ninguém confere antes de rodar. O que o compilador do Java pegava, aqui aparece com a página aberta, na frente da pessoa.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">três hábitos que evitam metade dos defeitos</span></div>
+<p>Use <code>const</code> sempre, e <code>let</code> só quando o valor muda. Use <code>===</code>, que não converte nada. E tudo o que vem de um campo da página é <strong>texto</strong>: converta com <code>Number(...)</code> antes de fazer conta.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Num parque, visitantes anotam os pássaros que viram. O campo diz <code>"2"</code>, e a lista já tinha 5. Sem rodar, diga o que dá: (a) <code>"2" + 5</code>; (b) <code>Number("2") + 5</code>; (c) <code>"2" === 2</code>; (d) <code>Number("dois")</code>. <em>Confira:</em> rode no Console. Só um deles é o número 7. O que é o <code>NaN</code>?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> As regras, longe da página</h3><p> Crie o <code>web/regras.js</code>. Aqui ficam só funções que recebem dados e devolvem dados. Olhe antes um chamado, no <code>dados.js</code>:</p>
+<div class="code js"><div class="cbar"><span>JavaScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span><span class="w"> </span><span class="nx">numero</span><span class="o">:</span><span class="w"> </span><span class="mf">41</span><span class="p">,</span><span class="w"> </span><span class="nx">sala</span><span class="o">:</span><span class="w"> </span><span class="s2">"Lab 2"</span><span class="p">,</span><span class="w"> </span><span class="nx">problema</span><span class="o">:</span><span class="w"> </span><span class="s2">"Sem internet"</span><span class="p">,</span><span class="w"> </span><span class="nx">prioridade</span><span class="o">:</span><span class="w"> </span><span class="s2">"alta"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">abertoEm</span><span class="o">:</span><span class="w"> </span><span class="s2">"2027-06-09T08:00"</span><span class="p">,</span><span class="w"> </span><span class="nx">situacao</span><span class="o">:</span><span class="w"> </span><span class="s2">"ABERTO"</span><span class="p">,</span><span class="w"> </span><span class="nx">tecnico</span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+<p>Isso é um <strong>objeto literal</strong>: nomes e valores, sem precisar de uma classe. Para ler, <code>chamado.sala</code>. Uma lista fica entre colchetes.</p>
+<p>Agora as regras. Você já as conhece do <a href="pa2.html">PA2</a> e do <a href="pa4.html">PA4</a>:</p>
+<div class="code js"><div class="cbar"><span>JavaScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">const</span><span class="w"> </span><span class="nx">PRAZOS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">alta</span><span class="o">:</span><span class="w"> </span><span class="mf">2</span><span class="p">,</span><span class="w"> </span><span class="nx">média</span><span class="o">:</span><span class="w"> </span><span class="mf">24</span><span class="p">,</span><span class="w"> </span><span class="nx">baixa</span><span class="o">:</span><span class="w"> </span><span class="mf">120</span><span class="w"> </span><span class="p">};</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">emAberto</span><span class="p">(</span><span class="nx">chamado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">chamado</span><span class="p">.</span><span class="nx">situacao</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"ABERTO"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">chamado</span><span class="p">.</span><span class="nx">situacao</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"EM_ATENDIMENTO"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">vencimento</span><span class="p">(</span><span class="nx">chamado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">(</span><span class="nx">chamado</span><span class="p">.</span><span class="nx">abertoEm</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">data</span><span class="p">.</span><span class="nx">setHours</span><span class="p">(</span><span class="nx">data</span><span class="p">.</span><span class="nx">getHours</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">PRAZOS</span><span class="p">[</span><span class="nx">chamado</span><span class="p">.</span><span class="nx">prioridade</span><span class="p">]);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">data</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">atrasado</span><span class="p">(</span><span class="nx">chamado</span><span class="p">,</span><span class="w"> </span><span class="nx">agora</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">emAberto</span><span class="p">(</span><span class="nx">chamado</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">(</span><span class="nx">agora</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nx">vencimento</span><span class="p">(</span><span class="nx">chamado</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<p>O <code>classificar(salaInteira, impede)</code> é seu: devolve <code>"alta"</code>, <code>"média"</code> ou <code>"baixa"</code>, como no Java.</p>
+<p>E três ferramentas de lista, que recebem uma <strong>função</strong> e a aplicam a cada item:</p>
+<div class="code js"><div class="cbar"><span>JavaScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">function</span><span class="w"> </span><span class="nx">filtrar</span><span class="p">(</span><span class="nx">chamados</span><span class="p">,</span><span class="w"> </span><span class="nx">texto</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">procurado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">texto</span><span class="p">.</span><span class="nx">trim</span><span class="p">().</span><span class="nx">toLowerCase</span><span class="p">();</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">chamados</span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">chamado</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">    </span><span class="p">(</span><span class="nx">chamado</span><span class="p">.</span><span class="nx">sala</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">" "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">chamado</span><span class="p">.</span><span class="nx">problema</span><span class="p">).</span><span class="nx">toLowerCase</span><span class="p">().</span><span class="nx">includes</span><span class="p">(</span><span class="nx">procurado</span><span class="p">));</span>
+<span class="p">}</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">ordenar</span><span class="p">(</span><span class="nx">chamados</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">[...</span><span class="nx">chamados</span><span class="p">].</span><span class="nx">sort</span><span class="p">((</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">vencimento</span><span class="p">(</span><span class="nx">a</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">vencimento</span><span class="p">(</span><span class="nx">b</span><span class="p">));</span>
+<span class="p">}</span>
+</pre></div>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Escreva</th>
+<th scope="col">O que devolve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lista.filter(f)</code></td>
+<td>Só os itens para os quais <code>f</code> deu verdadeiro</td>
+</tr>
+<tr>
+<td><code>lista.map(f)</code></td>
+<td>Uma lista nova, com o resultado de <code>f</code> em cada item</td>
+</tr>
+<tr>
+<td><code>lista.find(f)</code></td>
+<td>O primeiro que serve, ou <code>undefined</code></td>
+</tr>
+<tr>
+<td><code>[...lista].sort(f)</code></td>
+<td>Uma <strong>cópia</strong> em ordem. Sem o <code>[...]</code>, a original muda</td>
+</tr>
+</tbody>
+</table></div>
+<p>O <code>(a, b) =&gt; …</code> é uma <strong>função de seta</strong>: uma função curta, sem nome. Leia “recebe a e b, e devolve”.</p>
+<p>Escreva você <code>contarPorSala(chamados)</code>, que devolve um objeto como <code>{ "Lab 2": 2 }</code>, e <code>resumir(chamados, agora)</code>, que devolve a mesma linha do <code>Resumo</code> em Java. Depois abra o <code>conferir.html</code> com dois cliques. Ele chama as suas funções e diz o que falta. As do Passo 5 ainda vão faltar.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Um painel de aeroporto tem a lista <code>voos</code>, e cada voo tem <code>destino</code>, <code>portao</code> e <code>atraso</code>, em minutos. Escreva: (a) os voos com mais de 15 minutos de atraso; (b) a lista só com os destinos; (c) o voo do portão 7. <em>Confira:</em> são <code>filter</code>, <code>map</code> e <code>find</code>, um de cada. O que o (c) devolve se não houver voo no portão 7?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Da lista para a tela</h3><p> Na <code>fila.html</code>, apague os três cartões e as linhas da tabela. Ficam só os lugares, com nome:</p>
+<div class="code html"><div class="cbar"><span>HTML</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">    <span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">"resumo"</span> <span class="na">role</span><span class="o">=</span><span class="s">"status"</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">class</span><span class="o">=</span><span class="s">"fila"</span> <span class="na">id</span><span class="o">=</span><span class="s">"fila"</span><span class="p">&gt;&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+</pre></div>
+<p>Dê também <code>id="salas"</code> ao <code>&lt;tbody&gt;</code>. No <code>&lt;head&gt;</code>, chame os arquivos, na ordem em que um precisa do outro:</p>
+<div class="code html"><div class="cbar"><span>HTML</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">  <span class="p">&lt;</span><span class="nt">script</span> <span class="na">defer</span> <span class="na">src</span><span class="o">=</span><span class="s">"dados.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">script</span> <span class="na">defer</span> <span class="na">src</span><span class="o">=</span><span class="s">"regras.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">script</span> <span class="na">defer</span> <span class="na">src</span><span class="o">=</span><span class="s">"fila.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</pre></div>
+<p>O <code>defer</code> manda esperar a página inteira existir. Agora o <code>web/fila.js</code>:</p>
+<div class="code js"><div class="cbar"><span>JavaScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">const</span><span class="w"> </span><span class="nx">lista</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#fila"</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">resumo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#resumo"</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">chamados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">CHAMADOS_DE_EXEMPLO</span><span class="p">;</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">criar</span><span class="p">(</span><span class="nx">etiqueta</span><span class="p">,</span><span class="w"> </span><span class="nx">texto</span><span class="p">,</span><span class="w"> </span><span class="nx">classe</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">elemento</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="nx">etiqueta</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">elemento</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">texto</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">classe</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">elemento</span><span class="p">.</span><span class="nx">className</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">classe</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">elemento</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">montarCartao</span><span class="p">(</span><span class="nx">chamado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">cartao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">criar</span><span class="p">(</span><span class="s2">"li"</span><span class="p">,</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="s2">"cartao"</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">cartao</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">toggle</span><span class="p">(</span><span class="s2">"atrasado"</span><span class="p">,</span><span class="w"> </span><span class="nx">atrasado</span><span class="p">(</span><span class="nx">chamado</span><span class="p">,</span><span class="w"> </span><span class="nx">AGORA</span><span class="p">));</span>
+
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">criar</span><span class="p">(</span><span class="s2">"a"</span><span class="p">,</span><span class="w"> </span><span class="sb">`#</span><span class="si">${</span><span class="nx">chamado</span><span class="p">.</span><span class="nx">numero</span><span class="si">}</span><span class="sb"> </span><span class="si">${</span><span class="nx">chamado</span><span class="p">.</span><span class="nx">problema</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">link</span><span class="p">.</span><span class="nx">href</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`chamado.html?numero=</span><span class="si">${</span><span class="nx">chamado</span><span class="p">.</span><span class="nx">numero</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">titulo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">criar</span><span class="p">(</span><span class="s2">"h2"</span><span class="p">,</span><span class="w"> </span><span class="s2">""</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">titulo</span><span class="p">.</span><span class="nx">append</span><span class="p">(</span><span class="nx">link</span><span class="p">);</span>
+
+<span class="w">  </span><span class="nx">cartao</span><span class="p">.</span><span class="nx">append</span><span class="p">(</span><span class="nx">titulo</span><span class="p">,</span><span class="w"> </span><span class="nx">criar</span><span class="p">(</span><span class="s2">"p"</span><span class="p">,</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">chamado</span><span class="p">.</span><span class="nx">sala</span><span class="si">}</span><span class="sb"> · prioridade </span><span class="si">${</span><span class="nx">chamado</span><span class="p">.</span><span class="nx">prioridade</span><span class="si">}</span><span class="sb">`</span><span class="p">));</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">cartao</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">desenhar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">visiveis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ordenar</span><span class="p">(</span><span class="nx">chamados</span><span class="p">.</span><span class="nx">filter</span><span class="p">(</span><span class="nx">emAberto</span><span class="p">));</span>
+<span class="w">  </span><span class="nx">lista</span><span class="p">.</span><span class="nx">replaceChildren</span><span class="p">(...</span><span class="nx">visiveis</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">montarCartao</span><span class="p">));</span>
+<span class="w">  </span><span class="nx">resumo</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">resumir</span><span class="p">(</span><span class="nx">visiveis</span><span class="p">,</span><span class="w"> </span><span class="nx">AGORA</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="nx">desenhar</span><span class="p">();</span>
+</pre></div>
+<p>Recarregue. A fila voltou, e agora sai dos dados. Mude uma sala no <code>dados.js</code> e veja.</p>
+<figure id="figura-pa9-1"><a aria-label="Ampliar a figura PA9.1" class="ampliar" href="figuras/figPA91.webp"><img alt="Três quadros da esquerda para a direita. No primeiro, os dados: um objeto com número 41, sala Lab 2, problema Sem internet e prioridade alta. Uma seta passa pela função montarCartao. No segundo, a árvore: um li com um h2 e um p dentro. Uma seta com a palavra navegador leva ao terceiro, o cartão pronto na tela, com #41 Sem internet e Lab 2, prioridade alta.. A função não escreve HTML em texto. Ela cria os elementos, e o navegador os desenha." height="500" loading="lazy" src="figuras/figPA91.webp" width="1600"/></a><figcaption><b>Figura PA9.1</b> A função não escreve HTML em texto. Ela cria os elementos, e o navegador os desenha.</figcaption></figure>
+<p>O <strong>DOM</strong> é a árvore que você viu no F12: a página, como objetos. <code>querySelector</code> acha um elemento com um seletor de CSS, <code>createElement</code> cria outro, e <code>append</code> põe no lugar.</p>
+<p>Falta a situação em palavras. Escreva no <code>regras.js</code> a função <code>emPalavras(chamado, agora)</code>, com “Atrasado: venceu em 09/06, 10:00”, “Com Carla até 10/06, 09:00” ou “Esperando um técnico, até 13/06, 14:00”. Para a data, use:</p>
+<div class="code js"><div class="cbar"><span>JavaScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nx">vencimento</span><span class="p">(</span><span class="nx">chamado</span><span class="p">).</span><span class="nx">toLocaleString</span><span class="p">(</span><span class="s2">"pt-BR"</span><span class="p">,</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">day</span><span class="o">:</span><span class="w"> </span><span class="s2">"2-digit"</span><span class="p">,</span><span class="w"> </span><span class="nx">month</span><span class="o">:</span><span class="w"> </span><span class="s2">"2-digit"</span><span class="p">,</span><span class="w"> </span><span class="nx">hour</span><span class="o">:</span><span class="w"> </span><span class="s2">"2-digit"</span><span class="p">,</span><span class="w"> </span><span class="nx">minute</span><span class="o">:</span><span class="w"> </span><span class="s2">"2-digit"</span><span class="w"> </span><span class="p">})</span>
+</pre></div>
+<p>Monte também a tabela por sala. <code>Object.entries(contarPorSala(chamados))</code> devolve pares de nome e valor.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">por que textContent, e não innerHTML</span></div>
+<p>Existe um atalho: <code>cartao.innerHTML = "&lt;h2&gt;" + problema + "&lt;/h2&gt;"</code>. Agora imagine que alguém abra um chamado com o problema <code>&lt;img src=x onerror=alert(1)&gt;</code>. Com <code>innerHTML</code>, aquilo vira etiqueta, e o código <strong>roda</strong> no navegador de quem abrir a fila. É a mesma falha do <a href="pa7.html">PA7</a>, com outro nome: texto de fora virou comando. O nome dela é <strong>XSS</strong>. O <code>textContent</code> mostra o texto como texto, sempre.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Um site de coral mostra os cantores. O programa faz <code>lista.innerHTML += "&lt;li&gt;" + nome + "&lt;/li&gt;"</code>. (a) O que aparece se o nome for <code>&lt;b&gt;Rui&lt;/b&gt;</code>? (b) Reescreva com <code>createElement</code>. (c) Que nome alguém mal-intencionado usaria? <em>Confira:</em> a sua versão mostra os sinais <code>&lt;</code> e <code>&gt;</code> na tela, e é isso que se quer.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> A página ouve</h3><p> Acrescente um campo de busca, com rótulo, antes do resumo:</p>
+<div class="code html"><div class="cbar"><span>HTML</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"campo"</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"busca"</span><span class="p">&gt;</span>Buscar por sala ou problema<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"busca"</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">autocomplete</span><span class="o">=</span><span class="s">"off"</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</pre></div>
+<p>No <code>fila.js</code>, pegue o campo com <code>querySelector</code>, mude o <code>desenhar</code> e <strong>registre</strong> quem deve ser avisado:</p>
+<div class="code js"><div class="cbar"><span>JavaScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">function</span><span class="w"> </span><span class="nx">desenhar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">visiveis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ordenar</span><span class="p">(</span><span class="nx">filtrar</span><span class="p">(</span><span class="nx">chamados</span><span class="p">.</span><span class="nx">filter</span><span class="p">(</span><span class="nx">emAberto</span><span class="p">),</span><span class="w"> </span><span class="nx">busca</span><span class="p">.</span><span class="nx">value</span><span class="p">));</span>
+<span class="w">  </span><span class="nx">lista</span><span class="p">.</span><span class="nx">replaceChildren</span><span class="p">(...</span><span class="nx">visiveis</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">montarCartao</span><span class="p">));</span>
+<span class="w">  </span><span class="nx">resumo</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">visiveis</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span>
+<span class="w">    </span><span class="o">?</span><span class="w"> </span><span class="sb">`Nenhum chamado com “</span><span class="si">${</span><span class="nx">busca</span><span class="p">.</span><span class="nx">value</span><span class="si">}</span><span class="sb">”. Tente só o nome da sala.`</span>
+<span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="nx">resumir</span><span class="p">(</span><span class="nx">visiveis</span><span class="p">,</span><span class="w"> </span><span class="nx">AGORA</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="nx">busca</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"input"</span><span class="p">,</span><span class="w"> </span><span class="nx">desenhar</span><span class="p">);</span>
+<span class="nx">desenhar</span><span class="p">();</span>
+</pre></div>
+<p>Digite “lab”. A cada letra acontece um <strong>evento</strong>, e o navegador chama a sua função. Repare: na última parte, <code>desenhar</code> vai <strong>sem</strong> parênteses. Você entrega a função, e não o resultado dela.</p>
+<figure id="figura-pa9-2"><a aria-label="Ampliar a figura PA9.2" class="ampliar" href="figuras/figPA92.webp"><img alt="Um ciclo com quatro caixas ligadas por setas. Evento, a pessoa digita. Dados, a lista e o texto da busca. Desenhar, filtra, ordena e monta. Tela, os cartões. Da tela, uma seta volta ao evento. No centro, a frase: a tela nunca é a fonte da verdade.. O evento muda os dados, e a tela é redesenhada a partir deles. Quem lê a tela para saber quantos chamados existem está olhando para o lado errado." height="560" loading="lazy" src="figuras/figPA92.webp" width="1600"/></a><figcaption><b>Figura PA9.2</b> O evento muda os dados, e a tela é redesenhada a partir deles. Quem lê a tela para saber quantos chamados existem está olhando para o lado errado.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">programa que espera</span></div>
+<p>O menu em Java perguntava e parava até a resposta. A página registra o que fazer em cada evento e fica livre. Quem manda na ordem é a pessoa. Isso se chama programação <strong>orientada a eventos</strong>, e é assim que funcionam aplicativos, jogos e as placas da unidade de Internet das Coisas.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O formulário fala a sua língua</h3><p> Primeiro a regra, no <code>regras.js</code>. Ela devolve um objeto com uma mensagem para cada campo com problema:</p>
+<div class="code js"><div class="cbar"><span>JavaScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">function</span><span class="w"> </span><span class="nx">conferirChamado</span><span class="p">(</span><span class="nx">dados</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">erros</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">dados</span><span class="p">.</span><span class="nx">sala</span><span class="p">.</span><span class="nx">trim</span><span class="p">()</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">erros</span><span class="p">.</span><span class="nx">sala</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Escreva a sala, como Lab 2 ou 105"</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">erros</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+<p>Complete: <code>problema</code> com pelo menos 5 letras, e <code>salaInteira</code> e <code>impede</code> iguais a <code>"s"</code> ou <code>"n"</code>. O <code>conferir.html</code> agora deve mostrar <strong>21 de 21</strong>.</p>
+<p>Na <code>novo.html</code>, dê <code>id="novo"</code> ao <code>&lt;form&gt;</code> e um lugar para cada mensagem, logo depois do campo:</p>
+<div class="code html"><div class="cbar"><span>HTML</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">        <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"erro"</span> <span class="na">id</span><span class="o">=</span><span class="s">"erro-sala"</span> <span class="na">data-campo</span><span class="o">=</span><span class="s">"sala"</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</pre></div>
+<p>O <code>aria-describedby</code> do campo ganha também o <code>erro-sala</code>, separado por espaço. Assim o leitor de tela lê a mensagem junto com o campo. No <code>estilo.css</code>, crie a classe <code>.erro</code>, com a cor de alerta. E o <code>web/novo.js</code>:</p>
+<div class="code js"><div class="cbar"><span>JavaScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">const</span><span class="w"> </span><span class="nx">formulario</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#novo"</span><span class="p">);</span>
+<span class="nx">formulario</span><span class="p">.</span><span class="nx">noValidate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">mostrarErros</span><span class="p">(</span><span class="nx">erros</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">aviso</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">formulario</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s2">".erro"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">nome</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">aviso</span><span class="p">.</span><span class="nx">dataset</span><span class="p">.</span><span class="nx">campo</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">aviso</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">erros</span><span class="p">[</span><span class="nx">nome</span><span class="p">]</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">""</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">campo</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">formulario</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="sb">`[name="</span><span class="si">${</span><span class="nx">nome</span><span class="si">}</span><span class="sb">"]`</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">campo</span><span class="p">.</span><span class="nx">setAttribute</span><span class="p">(</span><span class="s2">"aria-invalid"</span><span class="p">,</span><span class="w"> </span><span class="nx">nome</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nx">erros</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">formulario</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'[aria-invalid="true"]'</span><span class="p">)</span><span class="o">?</span><span class="p">.</span><span class="nx">focus</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="nx">formulario</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"submit"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">evento</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">evento</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">();</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">dados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Object</span><span class="p">.</span><span class="nx">fromEntries</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">FormData</span><span class="p">(</span><span class="nx">formulario</span><span class="p">));</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">erros</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">conferirChamado</span><span class="p">(</span><span class="nx">dados</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">mostrarErros</span><span class="p">(</span><span class="nx">erros</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">Object</span><span class="p">.</span><span class="nx">keys</span><span class="p">(</span><span class="nx">erros</span><span class="p">).</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"pode abrir"</span><span class="p">,</span><span class="w"> </span><span class="nx">dados</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">});</span>
+</pre></div>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Peça</th>
+<th scope="col">O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>noValidate</code></td>
+<td>Desliga as mensagens do navegador, porque agora existem as suas</td>
+</tr>
+<tr>
+<td><code>preventDefault()</code></td>
+<td>Não envia nem recarrega a página</td>
+</tr>
+<tr>
+<td><code>new FormData(formulario)</code></td>
+<td>Junta os campos, pelo <code>name</code></td>
+</tr>
+<tr>
+<td><code>erros[nome] ?? ""</code></td>
+<td>O erro ou, se não houver, um texto vazio</td>
+</tr>
+<tr>
+<td><code>?.focus()</code></td>
+<td>Leva a pessoa ao primeiro erro, se existir</td>
+</tr>
+</tbody>
+</table></div>
+<p>Por que não tirar o <code>required</code> do HTML? Porque, se o JavaScript não carregar, ele ainda ajuda.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Um site de amigo-secreto pede nome, e-mail e o valor máximo do presente. Escreva três mensagens de erro no padrão do <a href="md6.html">MD6</a>: o que houve e como resolver, com exemplo. <em>Confira:</em> nenhuma tem a palavra “inválido”. O que a pessoa já digitou some quando a mensagem aparece?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Lembrar</h3><p> Recarregue: o que a pessoa digitou se perdeu. O navegador tem um caderno pequeno para cada site, o <code>localStorage</code>, que guarda só <strong>texto</strong>. Crie o <code>web/memoria.js</code>:</p>
+<div class="code js"><div class="cbar"><span>JavaScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">const</span><span class="w"> </span><span class="nx">CHAVE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"helpdesk-chamados"</span><span class="p">;</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">lerChamados</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">localStorage</span><span class="p">.</span><span class="nx">getItem</span><span class="p">(</span><span class="nx">CHAVE</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">texto</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">CHAMADOS_DE_EXEMPLO</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">texto</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">guardarChamados</span><span class="p">(</span><span class="nx">chamados</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">localStorage</span><span class="p">.</span><span class="nx">setItem</span><span class="p">(</span><span class="nx">CHAVE</span><span class="p">,</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">chamados</span><span class="p">));</span>
+<span class="p">}</span>
+</pre></div>
+<p><strong>JSON</strong> é o formato de texto dos objetos. <code>stringify</code> escreve, e <code>parse</code> lê de volta. Quase todo programa que conversa com outro usa JSON, e o seu Java vai usar no PA10.</p>
+<p>Agora escreva <code>abrir(dados)</code> no <code>novo.js</code>: monta o chamado novo, com o maior número mais 1, a prioridade do <code>classificar</code> e <code>abertoEm: AGORA</code>; guarda a lista com ele no fim; e devolve o chamado. No lugar do <code>console.log</code>:</p>
+<div class="code js"><div class="cbar"><span>JavaScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">novo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">abrir</span><span class="p">(</span><span class="nx">dados</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">location</span><span class="p">.</span><span class="nx">href</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`chamado.html?numero=</span><span class="si">${</span><span class="nx">novo</span><span class="p">.</span><span class="nx">numero</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+</pre></div>
+<p>Troque também o <code>CHAMADOS_DE_EXEMPLO</code> do <code>fila.js</code> por <code>lerChamados()</code>, e chame o <code>memoria.js</code> nas páginas, antes de quem o usa.</p>
+<p>Falta a página do chamado. O número vem no endereço:</p>
+<div class="code js"><div class="cbar"><span>JavaScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">const</span><span class="w"> </span><span class="nx">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Number</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">URLSearchParams</span><span class="p">(</span><span class="nx">location</span><span class="p">.</span><span class="nx">search</span><span class="p">).</span><span class="nx">get</span><span class="p">(</span><span class="s2">"numero"</span><span class="p">));</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">lerChamados</span><span class="p">().</span><span class="nx">find</span><span class="p">((</span><span class="nx">cada</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">cada</span><span class="p">.</span><span class="nx">numero</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">numero</span><span class="p">);</span>
+</pre></div>
+<p>Escreva o <code>web/detalhe.js</code> e ponha <code>id</code> nos lugares que ele preenche. Se o <code>find</code> devolver <code>undefined</code>, a página diz “Não achei esse chamado” e mostra o caminho de volta.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o caderno fica aberto</span></div>
+<p>O <code>localStorage</code> é daquele navegador, naquele computador. Outra pessoa não vê os seus chamados, e quem usar a mesma máquina depois vê tudo, no F12. Nunca guarde ali senha nem dado de pessoa. Para o Help Desk é uma etapa: no PA10, quem guarda é o banco.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Ache o defeito</h3><p> Abra a <code>quebrada/boliche.html</code>, um placar que não funciona. São <strong>6</strong> defeitos, e nenhum está no conferidor. O método é o do <a href="pa6.html">PA6</a>: ler o erro, parar o programa e olhar os valores.</p>
+<ol>
+<li><strong>Console.</strong> O erro em vermelho diz o arquivo e a linha. Comece sempre por ele, e pelo primeiro.</li>
+<li><strong>Pausa.</strong> Na aba <strong>Fontes</strong>, abra o <code>boliche.js</code> e clique no número de uma linha. O programa para ali, e o mouse sobre uma variável mostra o valor. <strong>F10</strong> anda uma linha.</li>
+<li><strong>Tipo.</strong> Na pausa, olhe se há aspas: <code>"10"</code> e <code>10</code> não são a mesma coisa.</li>
+</ol>
+<p>Para cada defeito, escreva no <code>lista.md</code>: o que a pessoa vê, a causa e a correção. Um deles não dá erro nenhum. <em>Dica:</em> jogue com o nome <code>&lt;b&gt;Ana&lt;/b&gt;</code>.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Sem rodar, diga a causa mais provável: (a) <code>Cannot read properties of null (reading 'addEventListener')</code>; (b) <code>Assignment to constant variable</code>; (c) a página pisca e o formulário esvazia; (d) <code>emAbreto is not defined</code>. <em>Confira:</em> só um não aparece em vermelho no Console. Em (a), quem é <code>null</code>: o evento ou o elemento?</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Em equipe</h3><p> No <code>helpdesk-app</code>, na pasta <code>web</code>:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Ramo</th>
+<th scope="col">Leva</th>
+<th scope="col">Quem revisa confere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>js-regras</code></td>
+<td><code>dados.js</code>, <code>regras.js</code> e o conferidor</td>
+<td>21 de 21, e nenhum <code>document</code> nas regras</td>
+</tr>
+<tr>
+<td><code>js-fila</code></td>
+<td><code>fila.js</code>, <code>memoria.js</code> e a <code>fila.html</code></td>
+<td>Nenhum <code>innerHTML</code>, e a busca vazia mostra todos</td>
+</tr>
+<tr>
+<td><code>js-novo</code></td>
+<td><code>novo.js</code> e a <code>novo.html</code></td>
+<td>Dá para abrir só com o teclado, e o foco vai ao erro</td>
+</tr>
+<tr>
+<td><code>js-detalhe</code></td>
+<td><code>detalhe.js</code> e a <code>chamado.html</code></td>
+<td><code>?numero=99</code> e sem número nenhum</td>
+</tr>
+</tbody>
+</table></div>
+<p>O <code>js-regras</code> entra primeiro. O <code>memoria.js</code> vem logo depois, porque três páginas dependem dele.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o relato de defeito</span></div>
+<p>“O formulário não funciona” não ajuda ninguém. Escreva: “Na <code>novo.html</code>, no Edge, com a sala preenchida e o resto vazio, apertei Abrir chamado. Esperava as mensagens. A página recarregou e o campo esvaziou. O Console não mostra erro.” Página, navegador, passos, esperado e o que veio. Quem lê consegue repetir, e já desconfia de um <code>preventDefault</code>.</p>
+</div>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>pull
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>app-v0.9<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Páginas com JavaScript"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>app-v0.9
+</pre></div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cannot read properties of null</code></td>
+<td>O seletor não achou nada, ou o script rodou antes da página</td>
+<td>Confira o <code>#</code> e o <code>defer</code></td>
+</tr>
+<tr>
+<td><code>x is not defined</code></td>
+<td>Nome errado, ou o arquivo que o define não foi chamado antes</td>
+<td>Ordem dos <code>&lt;script&gt;</code> no <code>&lt;head&gt;</code></td>
+</tr>
+<tr>
+<td>A soma deu <code>34</code> em vez de 7</td>
+<td>Os valores são texto</td>
+<td><code>Number(...)</code> ao ler o campo</td>
+</tr>
+<tr>
+<td>A página pisca e esvazia</td>
+<td>Faltou o <code>preventDefault</code></td>
+<td>Primeira linha do <code>submit</code></td>
+</tr>
+<tr>
+<td>A função roda uma vez só, ao abrir</td>
+<td><code>addEventListener("input", desenhar())</code></td>
+<td>Tire os parênteses</td>
+</tr>
+<tr>
+<td>A lista da tela dobra a cada busca</td>
+<td><code>append</code> sem limpar antes</td>
+<td><code>replaceChildren</code></td>
+</tr>
+<tr>
+<td><code>[object Object]</code> na tela</td>
+<td>Um objeto virou texto</td>
+<td>Escolha o campo: <code>chamado.sala</code></td>
+</tr>
+<tr>
+<td>A ordem mudou em outro lugar</td>
+<td>O <code>sort</code> mexe na lista original</td>
+<td><code>[...lista].sort(...)</code></td>
+</tr>
+<tr>
+<td>A data aparece um dia antes</td>
+<td><code>new Date("2027-06-12")</code>, sem hora, é lido no horário de Londres</td>
+<td>Escreva a hora: <code>"2027-06-12T00:00"</code></td>
+</tr>
+<tr>
+<td>Mudei o <code>dados.js</code> e nada mudou</td>
+<td>O navegador está lendo o <code>localStorage</code></td>
+<td>No Console: <code>localStorage.clear()</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “crie uma lista de chamados em JavaScript, a partir de um array, com busca”. Procure na resposta: há <code>innerHTML</code> com dado de pessoa? O campo de busca tem rótulo? A busca vazia mostra tudo? Teste com o problema <code>&lt;img src=x onerror=alert(1)&gt;</code>, na <strong>sua</strong> máquina, e veja quem resiste.</p>
+<p>Para estudar, cole um erro do Console e a função onde ele aconteceu, e peça “explique a causa sem dar o código corrigido”. Você conserta, e a explicação fica com você.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Num aplicativo que você já usa, vá até um formulário e deixe um campo obrigatório vazio. <strong>Não</strong> envie nada de verdade. Anote: a mensagem diz como resolver? Aparece perto do campo? O que você já tinha escrito continuou lá? Compare com a sua <code>novo.html</code>.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evento, quem escuta o evento</td>
+<td>Event, event listener</td>
+</tr>
+<tr>
+<td>Árvore da página</td>
+<td>DOM (<em>Document Object Model</em>)</td>
+</tr>
+<tr>
+<td>Função de seta</td>
+<td>Arrow function</td>
+</tr>
+<tr>
+<td>Objeto literal</td>
+<td>Object literal</td>
+</tr>
+<tr>
+<td>Texto com valores dentro</td>
+<td>Template string</td>
+</tr>
+<tr>
+<td>Ponto de parada</td>
+<td>Breakpoint</td>
+</tr>
+<tr>
+<td>Armazenamento do navegador</td>
+<td>Local storage</td>
+</tr>
+<tr>
+<td>Injeção de código na página</td>
+<td>XSS (<em>cross-site scripting</em>)</td>
+</tr>
+<tr>
+<td>Impedir o comportamento padrão</td>
+<td>Prevent default</td>
+</tr>
+<tr>
+<td>Conferência dos dados</td>
+<td>Validation</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A pessoa digita “secretária” e não acha a “Secretaria”. Faça a busca <strong>ignorar acentos</strong> e aceitar <strong>mais de uma palavra</strong>, em qualquer ordem: “internet lab” acha “Lab 2, Sem internet”. As 21 conferências precisam continuar passando. <em>Dica:</em> pesquise <code>normalize("NFD")</code> e o método <code>every</code>. <em>Confira:</em> “lab internet” e “internet lab” dão o mesmo resultado, e “lab projetor” não acha nada.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>De Java para JavaScript.</strong> Traduza: <code>final int LIMITE = 72;</code>, <code>if (nome.equals("Ana"))</code>, <code>for (String s : salas) { System.out.println(s); }</code>. <em>Confira:</em> rode no Console. O que sumiu nas três?</li>
+<li><strong>O que sai?</strong> Sem rodar: <code>[1, 2, 3].map((n) =&gt; n * 2)</code>, <code>[1, 2, 3].filter((n) =&gt; n &gt; 1)</code>, <code>[1, 2, 3].find((n) =&gt; n &gt; 5)</code> e <code>[3, 1, 2].sort()</code>. <em>Confira:</em> uma delas é <code>undefined</code>. Agora tente <code>[10, 9, 1].sort()</code>. O que houve?</li>
+<li><strong>Qual evento?</strong> Pesquise e ligue: a pessoa digita, envia o formulário, clica no botão, escolhe outra opção, aperta uma tecla. <em>Confira:</em> são <code>input</code>, <code>submit</code>, <code>click</code>, <code>change</code> e <code>keydown</code>.</li>
+<li><strong>Três na tela.</strong> No Console da sua fila, faça: mudar o texto do <code>h1</code>, esconder a tabela e contar quantos cartões há. <em>Confira:</em> recarregue. Por que tudo voltou?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Só os meus.</strong> Na fila, acrescente um botão que mostra só os chamados com a Carla, e o mesmo botão volta a mostrar todos. <em>Confira:</em> a busca continua valendo junto, e o texto do botão diz o que ele fará <strong>agora</strong>.</li>
+<li><strong>A pista de kart.</strong> Crie o <code>lista/kart.js</code>, com <code>melhorVolta(voltas)</code>, <code>abaixoDe(voltas, limite)</code> e <code>emTexto(segundos)</code>, que transforma 75.3 em <code>"1:15.3"</code>. <em>Confira:</em> no <code>conferir.html</code>, o Kart mostra 7 de 7.</li>
+<li><strong>A sala de enigmas.</strong> Um jogo de fuga tem um cofre. Crie o <code>lista/enigma.js</code>, com <code>abre(tentativa, segredo)</code>, <code>noLugar(tentativa, segredo)</code>, que conta os dígitos certos no lugar certo, e <code>restam(usados)</code>, dos 60 minutos. <em>Confira:</em> 9 de 9. Por que <code>"0" == 0</code> e <code>"" == 0</code> dão verdadeiro, e que cofre isso abriria?</li>
+<li><strong>Quantas letras faltam.</strong> Mostre, embaixo de “O que aconteceu?”, quantas letras ainda cabem, das 300. <em>Confira:</em> o número muda a cada tecla, inclusive ao apagar e ao colar.</li>
+<li><strong>Parado na pausa.</strong> Ponha uma pausa dentro do <code>montarCartao</code> e recarregue. <em>Confira:</em> o programa para uma vez por chamado. Anote os valores de <code>chamado.numero</code>, na ordem. Que função decidiu essa ordem?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Desfazer.</strong> Depois de abrir um chamado, mostre na página dele, por 10 segundos, um botão “Desfazer”. <em>Confira:</em> apertou, o chamado sai da lista guardada. Não apertou, o botão some. Pesquise <code>setTimeout</code>. Que tipo de pessoa precisa de mais de 10 segundos?</li>
+<li><strong>O caderno rasgado.</strong> No Console, rode <code>localStorage.setItem("helpdesk-chamados", "{oi")</code> e abra a fila. <em>Confira:</em> ela quebra. Trate com <code>try</code> e <code>catch</code>, como em Java, mostrando os exemplos <strong>e</strong> um aviso.</li>
+<li><strong>Quanto o navegador aguenta?</strong> Gere 5.000 chamados com um laço e meça a busca com <code>console.time("busca")</code> e <code>console.timeEnd("busca")</code>. <em>Confira:</em> anote os tempos com 100, 1.000 e 5.000. Mostrar só os 50 primeiros muda quanto?</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>O dicionário.</strong> Faça uma tabela com dez coisas que você sabe em Java e como ficam em JavaScript, com exemplos seus. <em>Confira:</em> pelo menos duas linhas dizem “aqui ninguém confere antes”.</li>
+<li><strong>O defeito de propósito.</strong> Escreva uma função de cinco linhas com um defeito que <strong>não</strong> dá erro no Console e troque com um colega. <em>Confira:</em> em cinco minutos, ele achou? Se achou lendo, faça outro que só apareça com um valor especial.</li>
+<li><strong>O caminho do clique.</strong> Desenhe, em caixas e setas, tudo o que acontece desde “a pessoa aperta Abrir chamado” até o cartão aparecer na fila. <em>Confira:</em> o seu desenho passa por três arquivos <code>.js</code> e pelo <code>localStorage</code>.</li>
+<li><strong>A rádio da comunidade.</strong> Crie o <code>lista/radio.js</code>: cada pedido tem <code>ouvinte</code> e <code>musica</code>. Faça <code>semRepetir</code>, <code>votos</code>, <code>maisPedida</code> e <code>doOuvinte</code>. <em>Confira:</em> 5 de 5. Se duas músicas empatam, quem ganha na sua versão?</li>
+<li><strong>O metrô.</strong> Crie o <code>lista/metro.js</code>: <code>proxima(linha, estacao, sentido)</code>, com 1 para ir e -1 para voltar, <code>paradas(linha, de, ate)</code> e <code>trajeto(linha, de, ate)</code>, que devolve <code>"Porto &gt; Museu &gt; Mercado"</code>. <em>Confira:</em> 7 de 7. O que <code>linha[-1]</code> devolve em JavaScript, e o que faria em Java?</li>
+<li><strong>O navegador humano (em trio, 20 minutos).</strong> Uma pessoa é a <strong>lista</strong> e escreve os dados num papel. Outra é a <strong>tela</strong> e desenha os cartões. A terceira é o <strong>evento</strong> e pede: “chegou um chamado”, “busquei por lab”, “resolveram o 42”. A tela só pode desenhar o que a lista disser. <em>Confira:</em> em dez pedidos, a tela e a lista continuaram iguais? Quando se separaram, quem mexeu sem avisar?</li>
+<li><strong>Caça às mensagens (no celular).</strong> Junte cinco mensagens de erro de aplicativos, sem dados seus na imagem. Dê nota de 0 a 3: diz o que houve, diz como resolver, está perto do problema. <em>Confira:</em> reescreva a pior.</li>
+<li><strong>Eventos da casa.</strong> Liste oito coisas da sua casa que reagem a um evento, como a campainha. Para cada uma: qual é o evento, quem escuta e o que faz. <em>Confira:</em> pelo menos uma escuta <strong>o tempo</strong>, e não uma pessoa.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A cozinha da vila.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. A pasta <code>oficina</code> já está na <code>pa9</code>.</p>
+<p>Uma cozinha comunitária recebe doações de alimentos. A cozinheira explicou assim:</p>
+<ol>
+<li>“Cada doação tem o alimento, os quilos e a validade.”</li>
+<li>“O que vence primeiro eu uso primeiro. Quero a lista nessa ordem.”</li>
+<li>“Se vence em até três dias, escreva ‘usar logo’. No próprio dia ainda dá.”</li>
+<li>“Vencido eu não posso receber, nem com boa vontade.”</li>
+<li>“Menos de meio quilo não compensa registrar.”</li>
+<li>“Fecho o computador no fim do dia. De manhã, a lista tem de estar lá.”</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Exemplos (10 min)</td>
+<td>Seis doações no papel, com a situação de cada uma, para o dia 10/06/2027</td>
+<td>Uma vence hoje, uma em três dias e uma em quatro</td>
+</tr>
+<tr>
+<td>2. Regras (30 min)</td>
+<td><code>oficina/cozinha.js</code>: <code>diasAte</code>, <code>situacao</code>, <code>porValidade</code>, <code>quilosDe</code> e <code>conferirDoacao</code></td>
+<td>12 de 12 no <code>conferir.html</code></td>
+</tr>
+<tr>
+<td>3. Página (15 min)</td>
+<td><code>oficina/cozinha.html</code> e o estilo, com formulário e lista</td>
+<td><code>python conferir_pagina.py oficina</code> dá OK</td>
+</tr>
+<tr>
+<td>4. Ligação (25 min)</td>
+<td><code>oficina/tela.js</code>: eventos, erros, lista e memória</td>
+<td>A data que aparece é a da embalagem, e não a véspera</td>
+</tr>
+<tr>
+<td>5. Ataque (5 min)</td>
+<td>O alimento <code>&lt;b&gt;Pão&lt;/b&gt;</code></td>
+<td>Aparece com os sinais, sem negrito</td>
+</tr>
+<tr>
+<td>6. Trocar (15 min)</td>
+<td>O colega usa sem ajuda e escreve um relato de defeito</td>
+<td>O relato dá para repetir</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os nomes dos parâmetros e o que cada função devolve estão no <code>confere/cozinha.js</code>. Ler o teste para descobrir o combinado também é trabalho de quem programa.</p>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Quase com tipos.</strong> Ponha <code>// @ts-check</code> na primeira linha do <code>regras.js</code>, no VS Code. Que avisos apareceram? É uma amostra do <strong>TypeScript</strong>, o JavaScript com tipos.</li>
+<li><strong>Testes que rodam sozinhos.</strong> Pesquise como o <strong>Playwright</strong> abre uma página, digita e confere. Descreva em português três testes que você escreveria para a <code>novo.html</code>.</li>
+<li><strong>Fora do navegador.</strong> O <strong>Node.js</strong> roda JavaScript sem página, e muitos servidores são feitos com ele. O que o seu <code>regras.js</code> tem que permitiria usá-lo lá, e o que o <code>fila.js</code> tem que não permitiria?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O conferidor mostra 21 de 21, e o <code>regras.js</code> não fala com a página</li>
+<li>A fila, a tabela e o detalhe saem dos dados, sem nenhum <code>innerHTML</code></li>
+<li>A busca filtra a cada letra e explica quando não acha nada</li>
+<li>O formulário mostra as minhas mensagens e leva o foco ao primeiro erro</li>
+<li>O chamado novo continua na fila depois de fechar o navegador</li>
+<li>Os 6 defeitos do boliche estão no <code>lista.md</code>, com a causa de cada um</li>
+<li>O Console está limpo nas três páginas, e a tag <code>app-v0.9</code> está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre <code>==</code> e <code>===</code>?</li>
+<li>O que o <code>preventDefault</code> impede no envio de um formulário?</li>
+<li>O que é o DOM?</li>
+<li>Por que o <code>&lt;script&gt;</code> leva <code>defer</code>?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva a linha que pega, da lista <code>chamados</code>, só os da sala “Biblioteca”.</li>
+<li>O <code>localStorage</code> guardou <code>[object Object]</code>. O que faltou?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Um colega conta os chamados com <code>document.querySelectorAll(".cartao").length</code>. Funciona hoje. Quando vai dar errado?</li>
+<li>“A página já confere os dados, então o Java não precisa.” Responda, com o F12 na mão.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Uma ferramenta pequena.</strong> Faça uma página que resolve <strong>um</strong> problema de alguém da sua casa ou do bairro: dividir uma conta, contar pontos, converter uma receita, lembrar de quem é a vez. As contas ficam num arquivo separado da tela. Entregue os arquivos e uma tabela com cinco casos, incluindo um valor vazio e um absurdo, com o que a página respondeu em cada um.</p>
+<p><strong>Tarefa 2 — O seu software reage.</strong> Na tela que <strong>recebe</strong> dados, do programa do grupo, ponha a conferência com as suas mensagens. Na tela que <strong>mostra</strong>, monte tudo a partir de uma lista de dados inventados. As regras ficam num arquivo que não fala com a página. Entra no repositório por um pedido revisado, e quem revisa tenta quebrar a tela e escreve pelo menos um relato de defeito.</p>
+<p><strong>Na correção, esteja pronto para:</strong> parar o seu programa numa linha escolhida na hora e dizer o valor e o <strong>tipo</strong> de duas variáveis.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Separação</td>
+<td>As regras funcionam sem a página, e a tela sai dos dados</td>
+</tr>
+<tr>
+<td>Conferência</td>
+<td>Mensagens que dizem como resolver, com o foco no primeiro erro</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td>Texto de fora aparece como texto, sem <code>innerHTML</code></td>
+</tr>
+<tr>
+<td>Explicação</td>
+<td>Para o programa, lê os valores e diz o que acontece depois</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-pa9-1"><strong>Questão SAEP PA9.1 — Média.</strong> Numa página de vendas de ingressos, o programa lê a quantidade com <code>const qtd = document.querySelector("#qtd").value;</code> e calcula <code>const total = qtd + 2;</code>, para somar dois ingressos de cortesia. Quem digita 3 vê 32 ingressos. Qual é a causa e a correção?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> O <code>const</code> impede a conta. Deve-se trocar por <code>let</code>.</li>
+<li><strong>B)</strong> O valor de um campo é texto, e o <code>+</code> juntou os dois. Deve-se usar <code>Number(...)</code> ao ler o campo.</li>
+<li><strong>C)</strong> O seletor está errado. Deve-se tirar o <code>#</code>.</li>
+<li><strong>D)</strong> O navegador arredondou o resultado. Deve-se usar <code>Math.floor(...)</code>.</li>
+</ul>
+<p class="questao" id="questao-saep-pa9-2"><strong>Questão SAEP PA9.2 — Difícil.</strong> Um site de receitas permite comentários e os mostra com <code>lista.innerHTML += "&lt;li&gt;" + comentario + "&lt;/li&gt;";</code>. Depois de um comentário estranho, todos os visitantes passaram a ser levados para outro site. O que a equipe deve corrigir primeiro, para que isso não se repita?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Apagar aquele comentário e bloquear quem o escreveu.</li>
+<li><strong>B)</strong> Pôr <code>maxlength="100"</code> no campo do comentário.</li>
+<li><strong>C)</strong> Pedir que o visitante desligue o JavaScript do navegador.</li>
+<li><strong>D)</strong> Criar o elemento e pôr o comentário com <code>textContent</code>, para que ele seja sempre mostrado como texto.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong><a href="https://developer.mozilla.org" rel="noopener">developer.mozilla.org</a></strong>, com boa parte em português: o guia de JavaScript, com um exemplo que roda em quase toda página.</li>
+<li><strong>pt.javascript.info</strong>: um curso completo e gratuito, do primeiro <code>let</code> aos eventos. Uma parte ainda está em inglês.</li>
+<li><strong>Capítulo <a href="pa6.html">PA6</a> deste livro</strong>: o depurador do VS Code. O do navegador usa as mesmas ideias, com outros botões.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> Abra a sua fila em outro computador. Os chamados não estão lá: cada navegador tem o próprio caderno. O programa em Java tem o banco, e a página tem a tela. No PA10, os dois conversam: a página <strong>pede</strong> a lista, e o Java responde em <strong>JSON</strong>. Prepare-se olhando o <code>memoria.js</code>: são só duas funções. O que muda no resto do programa se elas passarem a falar com um servidor?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Leia o tipo antes da conta</span></div>
+<p>Em questão com código de página, pergunte de onde veio cada valor. Veio de um campo, do endereço ou do <code>localStorage</code>? É texto. Depois pergunte para onde vai. Se vai para a tela, tem de ir como texto. Boa parte dos defeitos de JavaScript mora numa dessas duas passagens.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="pa8.html"><span>Anterior</span><b>PA8</b> A primeira tela: HTML e CSS</a><a class="prox" href="anexo.html"><span>Próximo</span><b>Anexo</b> Instalar as linguagens sem administrador</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Converse com o navegador</a></li><li class="n3"><a href="#passo-2">2. As regras, longe da página</a></li><li class="n3"><a href="#passo-3">3. Da lista para a tela</a></li><li class="n3"><a href="#passo-4">4. A página ouve</a></li><li class="n3"><a href="#passo-5">5. O formulário fala a sua língua</a></li><li class="n3"><a href="#passo-6">6. Lembrar</a></li><li class="n3"><a href="#passo-7">7. Ache o defeito</a></li><li class="n3"><a href="#passo-8">8. Em equipe</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="t-el capitulo"><a href="pa2.html"><b>PA2</b> Do Python ao Java: tipos, decisões, repetições, métodos e coleções</a></li><li class="t-el capitulo"><a href="pa3.html"><b>PA3</b> Classes e objetos: dados trancados e regras no lugar certo</a></li><li class="t-el capitulo"><a href="pa4.html"><b>PA4</b> Composição, herança e interfaces: cada tipo com a sua regra</a></li><li class="t-el capitulo"><a href="pa5.html"><b>PA5</b> Quando dá errado: exceções, depuração, documentação e registro</a></li><li class="t-el capitulo"><a href="pa6.html"><b>PA6</b> Testes que ficam: escreva o conferidor</a></li><li class="t-el capitulo"><a href="pa7.html"><b>PA7</b> O Java conversa com o banco</a></li><li class="t-el capitulo"><a href="pa8.html"><b>PA8</b> A primeira tela: HTML e CSS</a></li><li class="t-el capitulo"><a href="pa9.html" aria-current="page"><b>PA9</b> A página que reage: JavaScript</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

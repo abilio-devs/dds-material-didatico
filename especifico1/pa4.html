@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PA4 Composição, herança e interfaces: cada tipo com a sua regra | Específico I</title>
+<meta name="description" content="PA4, Composição, herança e interfaces: cada tipo com a sua regra. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">PA4</p>
+<h1>Composição, herança e interfaces: cada tipo com a sua regra</h1>
+<dl><div><dt>Tempo</dt><dd>11 aulas</dd></div><div><dt>Habilidades</dt><dd>H101, H106</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Um objeto feito de objetos</a></li><li class="n3"><a href="#passo-2">2. A primeira classe filha</a></li><li class="n3"><a href="#passo-3">3. Mais dois tipos</a></li><li class="n3"><a href="#passo-4">4. A fila não pergunta o tipo</a></li><li class="n3"><a href="#passo-5">5. É um ou tem um?</a></li><li class="n3"><a href="#passo-6">6. Um contrato: a interface</a></li><li class="n3"><a href="#passo-7">7. O menu escolhe uma vez</a></li><li class="n3"><a href="#passo-8">8. Em equipe</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capPA04">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>Um Help Desk com <strong>tipos de chamado que têm regras próprias</strong>: conta bloqueada, equipamento quebrado e instalação de programa. Cada um calcula o prazo do seu jeito, e a fila não precisa saber qual é qual. Além disso, o sistema passa a <strong>avisar</strong>, e dá para trocar a forma do aviso sem mexer em mais nada.</p></div><div class="arquivos"><p><a class="botao" href="codigo/pa4.zip" download>Baixar os arquivos do PA4</a></p><details><summary>Ver a lista (20 arquivos)</summary><ul><li><a href="codigo/pa4/lista/ConfereEntrega.java">lista/ConfereEntrega.java</a></li><li><a href="codigo/pa4/lista/ConfereLuz.java">lista/ConfereLuz.java</a></li><li><a href="codigo/pa4/lista/ConfereMonstros.java">lista/ConfereMonstros.java</a></li><li><a href="codigo/pa4/lista/ConfereSenha.java">lista/ConfereSenha.java</a></li><li><a href="codigo/pa4/oficina/.gitattributes">oficina/.gitattributes</a></li><li><a href="codigo/pa4/oficina/.gitignore">oficina/.gitignore</a></li><li><a href="codigo/pa4/oficina/confere/ConfereLavagem.java">oficina/confere/ConfereLavagem.java</a></li><li><a href="codigo/pa4/oficina/rodar.sh">oficina/rodar.sh</a></li><li><a href="codigo/pa4/tipos/.gitattributes">tipos/.gitattributes</a></li><li><a href="codigo/pa4/tipos/.gitignore">tipos/.gitignore</a></li><li><a href="codigo/pa4/tipos/confere/ConfereAbertura.java">tipos/confere/ConfereAbertura.java</a></li><li><a href="codigo/pa4/tipos/confere/ConfereAvisos.java">tipos/confere/ConfereAvisos.java</a></li><li><a href="codigo/pa4/tipos/confere/ConfereHelpDesk.java">tipos/confere/ConfereHelpDesk.java</a></li><li><a href="codigo/pa4/tipos/confere/ConfereTipos.java">tipos/confere/ConfereTipos.java</a></li><li><a href="codigo/pa4/tipos/confere/ConfereVida.java">tipos/confere/ConfereVida.java</a></li><li><a href="codigo/pa4/tipos/entrada.txt">tipos/entrada.txt</a></li><li><a href="codigo/pa4/tipos/rodar.sh">tipos/rodar.sh</a></li><li><a href="codigo/pa4/tipos/src/.gitkeep">tipos/src/.gitkeep</a></li><li><a href="codigo/pa4/tipos/triagem.py">tipos/triagem.py</a></li><li><a href="codigo/pa4/treino/Quem.java">treino/Quem.java</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>O <a href="pa3.html">PA3</a> terminou com uma conta: cinco tipos de chamado, três regras para cada um. São <strong>15</strong> decisões dentro da mesma classe. Quando a escola inventar o sexto tipo, alguém vai abrir o <code>Chamado</code>, que já funciona, e mexer em vários <code>if</code> torcendo para não quebrar os outros cinco.</p>
+<p>A coordenação já trouxe três regras:</p>
+<ol>
+<li>“Conta bloqueada não pode esperar nunca mais de <strong>4 horas</strong>.”</li>
+<li>“Se o conserto depende de uma peça, soma <strong>72 horas</strong> ao prazo. E ninguém abre chamado de equipamento sem dizer <strong>qual</strong> é.”</li>
+<li>“Programa para uma aula tem de estar pronto <strong>um dia antes</strong> dela, e só começa a ser instalado depois que eu <strong>autorizo</strong>.”</li>
+</ol>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Crie a pasta <code>pa4</code> no <code>helpdesk-modelagem</code> e copie os arquivos do capítulo. O trabalho principal é na pasta <code>tipos</code>. Copie para a <code>tipos/src</code> todas as classes do <a href="pa3.html">PA3</a>, com o menu de <strong>antes</strong> das opções 4 e 5, que está naquele commit do <code>diff</code> vazio.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Um objeto feito de objetos</h3><p> O histórico do chamado guarda textos soltos, e não diz quem escreveu. Crie a classe <code>Comentario</code>, com <code>autor</code> e <code>texto</code>, os dois <code>private final</code>, getters e um construtor que recusa texto em branco. No <code>Chamado</code>, troque a lista:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">Comentario</span><span class="o">&gt;</span><span class="w"> </span><span class="n">historico</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+
+<span class="w">    </span><span class="cm">/** Guarda um comentário no histórico. */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">anotar</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">autor</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">texto</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">historico</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Comentario</span><span class="p">(</span><span class="n">autor</span><span class="p">,</span><span class="w"> </span><span class="n">texto</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Comentario</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">getHistorico</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">copyOf</span><span class="p">(</span><span class="n">historico</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>Compile. O <code>recusar</code> e o <code>reabrir</code> ainda chamam <code>anotar</code> com um texto só, e o compilador mostra onde. Nos dois, o autor é <code>"quem abriu"</code>. Depois rode o conferidor do <a href="pa3.html">PA3</a>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>tipos
+bash<span class="w"> </span>rodar.sh<span class="w"> </span>ConfereVida
+</pre></div>
+<p>Continua 14 de 14. Você mudou uma peça por dentro, e as regras antigas não notaram.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">composição</span></div>
+<p>Um objeto <strong>tem</strong> outros objetos. O chamado tem comentários, um técnico e, às vezes, um equipamento. Quando a parte só existe por causa do todo, como o comentário, a relação é de <strong>composição</strong>: o próprio <code>Chamado</code> faz o <code>new</code>, e a peça some junto com ele. O técnico vem de fora e continua existindo sem o chamado: é uma <strong>associação</strong>. No <a href="md4.html">MD4</a>, você desenhou essa diferença com o losango cheio.</p>
+</div>
+<h3 class="passo" id="passo-2"><span class="num">2</span> A primeira classe filha</h3><p> Hoje, o prazo é calculado dentro do <code>vencimento</code>. Separe essa conta num método, para que ela possa mudar. No <code>Chamado</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="cm">/** O nome do tipo, para mostrar na tela. */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">tipo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"comum"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** RN02: o prazo, em horas. Cada tipo de chamado pode ter o seu. */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">prazoEmHoras</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Regras</span><span class="p">.</span><span class="na">prazo</span><span class="p">(</span><span class="n">prioridade</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** RN02: a data e a hora em que o prazo acaba. */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="nf">vencimento</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">abertoEm</span><span class="p">.</span><span class="na">plusHours</span><span class="p">(</span><span class="n">prazoEmHoras</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>Agora a regra 1 ganha a <strong>própria</strong> classe:</p>
+<div class="code java"><div class="cbar"><span>ChamadoDeConta.java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// ChamadoDeConta.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.time.LocalDateTime</span><span class="p">;</span>
+
+<span class="cm">/** Conta bloqueada ou senha esquecida: nunca espera mais de 4 horas. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ChamadoDeConta</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Chamado</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">LIMITE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">ChamadoDeConta</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">sala</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">problema</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">abertoEm</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">super</span><span class="p">(</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">sala</span><span class="p">,</span><span class="w"> </span><span class="n">problema</span><span class="p">,</span><span class="w"> </span><span class="n">prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">abertoEm</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">tipo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"conta"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">prazoEmHoras</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Math</span><span class="p">.</span><span class="na">min</span><span class="p">(</span><span class="n">LIMITE</span><span class="p">,</span><span class="w"> </span><span class="kd">super</span><span class="p">.</span><span class="na">prazoEmHoras</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Você escreveu</th>
+<th scope="col">Quer dizer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>extends Chamado</code></td>
+<td>Esta classe <strong>é um</strong> <code>Chamado</code> e já nasce com tudo o que ele sabe fazer</td>
+</tr>
+<tr>
+<td><code>super(...)</code></td>
+<td>Chama o construtor da classe mãe. É a primeira coisa a fazer</td>
+</tr>
+<tr>
+<td><code>@Override</code></td>
+<td>“Estou <strong>substituindo</strong> um método da mãe”. O compilador confere se ele existe mesmo</td>
+</tr>
+<tr>
+<td><code>super.prazoEmHoras()</code></td>
+<td>A resposta que a mãe daria. Prioridade alta continua com 2 horas</td>
+</tr>
+</tbody>
+</table></div>
+<p>A classe tem poucas linhas e mesmo assim sabe assumir, resolver, recusar e reabrir. Nada foi copiado.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">herança</span></div>
+<p>A classe filha, ou <strong>subclasse</strong>, recebe os métodos da mãe, a <strong>superclasse</strong>, e muda só o que é diferente. Os atributos <code>private</code> da mãe continuam trancados até para a filha: ela usa os getters e o <code>super</code>. Em Java, cada classe tem <strong>uma</strong> mãe só.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Rode de cabeça o <code>Quem.java</code>, da pasta <code>treino</code>, e escreva as quatro linhas que ele mostra. Depois rode com <code>java treino/Quem.java</code>. <em>Confira:</em> a mãe tem o método <code>apresentar</code>, que chama <code>som</code>. Quando o objeto é um <code>Tambor</code>, qual <code>som</code> ela usa?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Mais dois tipos</h3><p> Escreva as outras duas classes. O que cada uma precisa:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Classe</th>
+<th scope="col">Construtor</th>
+<th scope="col">Regra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ChamadoDeEquipamento</code></td>
+<td>O da mãe e mais um <code>Equipamento</code>, que não pode ser <code>null</code></td>
+<td><code>pedirPeca(String peca)</code> anota no histórico, com o autor <code>"suporte"</code>, e o prazo ganha 72 horas</td>
+</tr>
+<tr>
+<td><code>ChamadoDeInstalacao</code></td>
+<td>Número, sala, problema, <code>abertoEm</code> e a data da <code>aula</code>. A prioridade é sempre <code>"baixa"</code></td>
+<td>O prazo vai da abertura até 24 horas antes da aula. Recusa aula com menos de 24 horas de antecedência. Só pode ser assumido depois de <code>autorizar()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Três ajudas. Para ler a data de abertura, a filha precisa de um <code>getAbertoEm()</code> na mãe. A distância entre duas datas é <code>Duration.between(inicio, fim).toHours()</code>, que devolve um <code>long</code>: escreva <code>(int)</code> na frente para guardar num <code>int</code>. E, para acrescentar uma condição ao <code>assumir</code>, substitua o método e deixe o resto com a mãe:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">assumir</span><span class="p">(</span><span class="n">Tecnico</span><span class="w"> </span><span class="n">tecnico</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">autorizado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IllegalStateException</span><span class="p">(</span><span class="s">"falta a autorização da coordenação"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="kd">super</span><span class="p">.</span><span class="na">assumir</span><span class="p">(</span><span class="n">tecnico</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>No <code>ChamadoDeEquipamento</code>, chame o <code>informarEquipamento</code> no construtor e declare a classe como <code>public final class</code>. Numa classe, <code>final</code> quer dizer que ninguém herda dela. Sem isso, o compilador avisa que uma filha futura poderia receber a chamada antes de estar pronta.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">bash<span class="w"> </span>rodar.sh<span class="w"> </span>ConfereTipos
+</pre></div>
+<p>São 12 casos.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> A fila não pergunta o tipo</h3><p> O <code>HelpDesk</code> cria sempre um <code>Chamado</code> comum. Ele precisa aceitar qualquer tipo. Troque o <code>proximoNumero</code> e o <code>abrir</code> por isto:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ultimoNumero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/** Dá um número que ainda não foi usado. */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">novoNumero</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ultimoNumero</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ultimoNumero</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** Guarda um chamado de qualquer tipo. */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">guardar</span><span class="p">(</span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">buscar</span><span class="p">(</span><span class="n">chamado</span><span class="p">.</span><span class="na">getNumero</span><span class="p">())</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IllegalArgumentException</span><span class="p">(</span><span class="s">"já existe o chamado "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">getNumero</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">chamados</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">chamado</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** RF01: abre um chamado comum e devolve o objeto. */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Chamado</span><span class="w"> </span><span class="nf">abrir</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">sala</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">problema</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">abertoEm</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Chamado</span><span class="w"> </span><span class="n">novo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Chamado</span><span class="p">(</span><span class="n">novoNumero</span><span class="p">(),</span><span class="w"> </span><span class="n">sala</span><span class="p">,</span><span class="w"> </span><span class="n">problema</span><span class="p">,</span><span class="w"> </span><span class="n">prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">abertoEm</span><span class="p">);</span>
+<span class="w">        </span><span class="n">guardar</span><span class="p">(</span><span class="n">novo</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">novo</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>No <code>mostrar</code>, troque o <code>Regras.prazo(prioridade)</code> por <code>chamado.prazoEmHoras()</code>. Os outros métodos <strong>não mudam</strong>. Leia o <code>contarAtrasados</code> e repare: ele chama <code>chamado.atrasado(agora)</code>, que chama <code>vencimento</code>, que chama <code>prazoEmHoras</code>, e cada objeto responde com a <strong>sua</strong> versão.</p>
+<figure id="figura-pa4-1"><a aria-label="Ampliar a figura PA4.1" class="ampliar" href="figuras/figPA41.webp"><img alt="À esquerda, um laço chama prazoEmHoras em cada chamado da lista. No meio, quatro objetos, todos com prioridade média ou baixa: Chamado, ChamadoDeConta, ChamadoDeEquipamento com peça pedida e ChamadoDeInstalacao com aula em 100 horas. À direita, as respostas: 24, 4, 96 e 76 horas.. A pergunta é a mesma, e cada objeto sabe a própria resposta. O laço não tem nenhum if." height="560" loading="lazy" src="figuras/figPA41.webp" width="1600"/></a><figcaption><b>Figura PA4.1</b> A pergunta é a mesma, e cada objeto sabe a própria resposta. O laço não tem nenhum if.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">polimorfismo</span></div>
+<p>Uma variável do tipo <code>Chamado</code> pode apontar para qualquer filha dele. Na hora da chamada, vale o método do <strong>objeto</strong>, e não o do tipo da variável. É o que permite criar o sexto tipo de chamado sem abrir o <code>HelpDesk</code>. A palavra quer dizer “muitas formas”.</p>
+</div>
+<p>Confira que os conferidores antigos e o menu do <a href="pa2.html">PA2</a> continuam iguais:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">bash<span class="w"> </span>rodar.sh<span class="w"> </span>ConfereHelpDesk
+python<span class="w"> </span>-X<span class="w"> </span>utf8<span class="w"> </span>triagem.py<span class="w"> </span>&lt;<span class="w"> </span>entrada.txt<span class="w"> </span>&gt;<span class="w"> </span>python.txt
+bash<span class="w"> </span>rodar.sh<span class="w"> </span>&lt;<span class="w"> </span>entrada.txt<span class="w"> </span>&gt;<span class="w"> </span>java.txt
+diff<span class="w"> </span>python.txt<span class="w"> </span>java.txt
+</pre></div>
+<p>Com o <code>diff</code> vazio, faça um commit.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Um aplicativo de música tem a lista <code>ArrayList&lt;Faixa&gt;</code>, com objetos de <code>Faixa</code>, <code>Podcast</code> e <code>Audiolivro</code>, que são filhas de <code>Faixa</code>. (a) <code>for (Faixa f : lista) f.tocar();</code> compila? (b) O <code>Podcast</code> tem <code>pularAbertura()</code>, que <code>Faixa</code> não tem. <code>f.pularAbertura()</code> compila? (c) Um <code>Podcast</code> que não substitui <code>tocar</code> faz o quê? <em>Confira:</em> só uma é recusada pelo compilador. Por quê, se o objeto <strong>tem</strong> o método?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> É um ou tem um?</h3><p> Herança é forte, e por isso dá para usar errado. Antes de escrever <code>extends</code>, diga a frase em voz alta:</p>
+<ul>
+<li>“Um chamado de conta <strong>é um</strong> chamado.” Faz sentido em qualquer situação: herança.</li>
+<li>“Um chamado <strong>é um</strong> técnico.” Não. “<strong>Tem um</strong> técnico”: atributo.</li>
+<li>“Um chamado urgente <strong>é um</strong> chamado.” Parece certo, e engana. A urgência pode mudar, e um objeto <strong>nunca troca de classe</strong>. Além disso, uma conta bloqueada pode ser urgente, e em Java só há uma mãe. Aqui, prioridade é um <strong>dado</strong>.</li>
+</ul>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">prefira ter a ser</span></div>
+<p>Na dúvida, use um atributo. A filha fica presa a tudo o que a mãe faz, hoje e no futuro: se a mãe muda, todas mudam. Com um atributo, você troca a peça. Guarde a herança para quando a frase “é um” for verdade <strong>sempre</strong> e a filha puder ocupar o lugar da mãe sem surpreender ninguém.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Herança ou atributo? (a) Violão e instrumento musical; (b) violão e corda; (c) aluno e representante de turma, num sistema em que o representante muda a cada semestre; (d) quadrado e cor. <em>Confira:</em> só uma é herança. A (c) é a mais discutida: que problema aparece quando o representante muda?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Um contrato: a interface</h3><p> A coordenação quer ser avisada quando chega um chamado e quando um prazo passa. Hoje, na tela. No <a href="pa5.html">PA5</a>, num arquivo. Um dia, por e-mail. O <code>HelpDesk</code> não deveria mudar a cada ideia. Ele só precisa de alguém que <strong>saiba avisar</strong>:</p>
+<div class="code java"><div class="cbar"><span>Avisador.java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// Avisador.java</span>
+<span class="cm">/** Quem sabe avisar alguém sobre um chamado. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">Avisador</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">avisar</span><span class="p">(</span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">mensagem</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<p>A <strong>interface</strong> diz <strong>o que</strong> se pode pedir, sem dizer como se faz. Quem cumpre o contrato escreve <code>implements</code>:</p>
+<div class="code java"><div class="cbar"><span>AvisoNaTela.java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// AvisoNaTela.java</span>
+<span class="cm">/** Mostra o aviso na tela. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">AvisoNaTela</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">Avisador</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">avisar</span><span class="p">(</span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">mensagem</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"[aviso] #"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">getNumero</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" ("</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">tipo</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"): "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mensagem</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>Crie também o <code>SemAviso</code>, que cumpre o contrato <strong>sem fazer nada</strong>. Parece inútil, e resolve um problema: quem não quer aviso não precisa de <code>null</code>, nem de <code>if</code>. No <code>HelpDesk</code>, o avisador vem de fora, pelo construtor:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Avisador</span><span class="w"> </span><span class="n">avisador</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">HelpDesk</span><span class="p">(</span><span class="n">Avisador</span><span class="w"> </span><span class="n">avisador</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">avisador</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">avisador</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** Um help desk que não avisa ninguém. */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">HelpDesk</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">SemAviso</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>O <code>this(...)</code> chama o outro construtor da mesma classe. Falta usar a peça. No fim do <code>guardar</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">        </span><span class="n">avisador</span><span class="p">.</span><span class="na">avisar</span><span class="p">(</span><span class="n">chamado</span><span class="p">,</span><span class="w"> </span><span class="s">"recebido, prazo de "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">prazoEmHoras</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" h"</span><span class="p">);</span>
+</pre></div>
+<p>E escreva o <code>avisarAtrasados(LocalDateTime agora)</code>: para cada chamado atrasado, avisa <code>"passou do prazo"</code>, e no fim devolve quantos foram.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">bash<span class="w"> </span>rodar.sh<span class="w"> </span>ConfereAvisos
+</pre></div>
+<p>São 8 casos. Abra o conferidor e procure <code>implements Avisador</code>: ele traz um avisador próprio, que <strong>anota</strong> em vez de mostrar. É assim que se testa um aviso sem ler a tela.</p>
+<figure id="figura-pa4-2"><a aria-label="Ampliar a figura PA4.2" class="ampliar" href="figuras/figPA42.webp"><img alt="Diagrama de classes. No alto à esquerda, HelpDesk, com losango cheio ligado a Chamado e uma seta para a interface Avisador. Abaixo de Avisador, com linhas tracejadas, AvisoNaTela e SemAviso. Abaixo de Chamado, com linhas cheias e triângulo, ChamadoDeConta, ChamadoDeEquipamento e ChamadoDeInstalacao.. O HelpDesk conhece só os dois de cima: Chamado e Avisador. Tudo o que está embaixo pode crescer sem ele saber." height="680" loading="lazy" src="figuras/figPA42.webp" width="1600"/></a><figcaption><b>Figura PA4.2</b> O HelpDesk conhece só os dois de cima: Chamado e Avisador. Tudo o que está embaixo pode crescer sem ele saber.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">herança, classe abstrata e interface</span></div>
+<p>A <strong>herança</strong> entrega código pronto, e a classe só pode ter uma mãe. A <strong>interface</strong> entrega só a promessa, e a classe pode cumprir várias. No meio, existe a <strong>classe abstrata</strong>, <code>abstract class</code>: tem código pronto <strong>e</strong> métodos que cada filha é obrigada a escrever, e ninguém pode criar um objeto dela com <code>new</code>. Pergunta que ajuda: “eles <strong>são</strong> a mesma coisa ou só <strong>sabem fazer</strong> a mesma coisa?”.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Uma casa inteligente desliga tudo às 23h: lâmpada, ventilador e caixa de som. (a) Eles são a mesma coisa ou sabem fazer a mesma coisa? (b) Escreva a interface, com um método. (c) A geladeira cumpre o contrato? <em>Confira:</em> a interface cabe em três linhas. O que o compilador diz se a <code>Lampada</code> promete e não escreve o método?</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O menu escolhe uma vez</h3><p> Traga de volta as opções 4 e 5 do <a href="pa3.html">PA3</a>. Depois, um único método decide qual classe criar:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="cm">/** O único lugar que escolhe a classe. Depois daqui, todos são chamados. */</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="n">Chamado</span><span class="w"> </span><span class="nf">criar</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">sala</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">problema</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">abertoEm</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">tipo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IO</span><span class="p">.</span><span class="na">readln</span><span class="p">(</span><span class="s">"Tipo (c conta | e equipamento | i instalação | Enter comum): "</span><span class="p">).</span><span class="na">strip</span><span class="p">();</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">tipo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="s">"c"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ChamadoDeConta</span><span class="p">(</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">sala</span><span class="p">,</span><span class="w"> </span><span class="n">problema</span><span class="p">,</span><span class="w"> </span><span class="n">prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">abertoEm</span><span class="p">);</span>
+<span class="w">            </span><span class="k">default</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Chamado</span><span class="p">(</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">sala</span><span class="p">,</span><span class="w"> </span><span class="n">problema</span><span class="p">,</span><span class="w"> </span><span class="n">prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">abertoEm</span><span class="p">);</span>
+<span class="w">        </span><span class="p">};</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>Complete com o <code>"e"</code>, que pergunta o patrimônio e o aparelho, e o <code>"i"</code>, que pergunta daqui a quantas horas é a aula. Na opção 1, o <code>desk.guardar(criar(desk.novoNumero(), ...))</code> fica dentro de um <code>try</code>, com <code>catch (IllegalArgumentException erro)</code>, porque um tipo pode recusar os dados. Crie o <code>desk</code> com <code>new HelpDesk(new AvisoNaTela())</code> e acrescente a opção <strong>6 atrasados</strong>. Teste com uma conta aberta há 5 horas e uma instalação para daqui a 10 horas:</p>
+<div class="code plain"><pre tabindex="0">[aviso] #1 (conta): recebido, prazo de 4 h
+Não deu: peça com pelo menos 24 horas de antecedência
+[aviso] #1 (conta): passou do prazo
+atrasados: 1
+</pre></div>
+<p>O próximo chamado aberto será o <strong>3</strong>. O número 2 foi dado e se perdeu na recusa. Isso é um defeito? Decida com a equipe e escreva o motivo.</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Em equipe</h3><p> Leve tudo para o <code>helpdesk-app</code>:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Ramo</th>
+<th scope="col">Leva</th>
+<th scope="col">Quem revisa confere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>comentario</code></td>
+<td><code>Comentario</code> e o <code>Chamado</code> novo</td>
+<td>O <code>ConfereVida</code> antigo continua 14 de 14</td>
+</tr>
+<tr>
+<td><code>tipos</code></td>
+<td>As três filhas e o <code>ConfereTipos</code></td>
+<td>12 de 12, e a frase “é um” em voz alta</td>
+</tr>
+<tr>
+<td><code>avisos</code></td>
+<td><code>Avisador</code>, os dois avisos, o <code>HelpDesk</code> e o <code>ConfereAvisos</code></td>
+<td>8 de 8, e nenhum <code>if</code> com o tipo</td>
+</tr>
+<tr>
+<td><code>menu-tipos</code></td>
+<td><code>Principal</code></td>
+<td>Um teste de cada tipo e uma recusa</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">explicar uma hierarquia</span></div>
+<p>Ao apresentar classes com herança, comece pelo que é <strong>comum</strong> e depois diga, em uma frase, o que cada filha muda: “a de conta limita o prazo a 4 horas”. Se você precisa de um parágrafo para explicar uma filha, talvez ela esteja fazendo duas coisas. Se não acha nada para dizer, talvez ela nem devesse existir.</p>
+</div>
+<p>Atualizem o diagrama do <a href="md4.html">MD4</a> com as classes novas. Com tudo na <code>main</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>pull
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>app-v0.4<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Tipos de chamado com regras próprias e avisos"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>app-v0.4
+</pre></div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>constructor Chamado in class Chamado cannot be applied to given types</code>, na filha</td>
+<td>A filha não chamou o construtor da mãe</td>
+<td><code>super(...)</code>, com tudo o que a mãe pede</td>
+</tr>
+<tr>
+<td><code>method does not override or implement a method from a supertype</code></td>
+<td>O nome ou os parâmetros são diferentes dos da mãe</td>
+<td>Compare letra por letra. Sem o <code>@Override</code>, o erro passaria calado</td>
+</tr>
+<tr>
+<td><code>prioridade has private access in Chamado</code>, na filha</td>
+<td><code>private</code> vale também para as filhas</td>
+<td>Use o getter ou o <code>super</code></td>
+</tr>
+<tr>
+<td><code>... is not abstract and does not override abstract method avisar(...)</code></td>
+<td>A classe prometeu a interface e não cumpriu</td>
+<td>Escreva o método que falta</td>
+</tr>
+<tr>
+<td><code>Avisador is abstract; cannot be instantiated</code></td>
+<td>Você tentou <code>new Avisador()</code></td>
+<td>Crie uma das classes que cumprem o contrato</td>
+</tr>
+<tr>
+<td><code>avisar(...) in ... cannot implement avisar(...)</code>, com <code>weaker access privileges</code></td>
+<td>Faltou o <code>public</code> no método</td>
+<td>Todo método de interface é público</td>
+</tr>
+<tr>
+<td><code>incompatible types: Chamado cannot be converted to ChamadoDeConta</code></td>
+<td>Todo chamado de conta é um chamado. O contrário não vale</td>
+<td>Guarde numa variável <code>Chamado</code></td>
+</tr>
+<tr>
+<td><code>StackOverflowError</code> no <code>prazoEmHoras</code></td>
+<td>O método chama a si mesmo, sem o <code>super.</code></td>
+<td><code>super.prazoEmHoras()</code></td>
+</tr>
+<tr>
+<td>A filha responde igual à mãe</td>
+<td>O método tem outro nome, e faltou o <code>@Override</code></td>
+<td>Ponha o <code>@Override</code> em todos</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Mostre a uma IA o seu <code>ChamadoDeConta</code> e peça: “crie um chamado de rede, com prazo máximo de 8 horas”. Ela deve seguir o padrão, e é um bom uso: o desenho é seu, e ela repete a forma. Confira se usou <code>super</code> ou se copiou a conta.</p>
+<p>Depois peça o contrário: “desenhe as classes de um sistema de help desk”. Conte quantos <code>extends</code> vieram e passe cada um pela frase do Passo 5. É comum aparecer herança onde bastava um atributo.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Num compilador de Java no navegador, dá para pôr a interface e as classes no mesmo arquivo: só a do <code>main</code> leva <code>public</code>. Sem internet, faça o jogo do “é um, tem um” com dez pares de coisas ao seu redor e procure um par que engane um colega.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Herança</td>
+<td>Inheritance</td>
+</tr>
+<tr>
+<td>Classe mãe, superclasse</td>
+<td>Parent class, superclass</td>
+</tr>
+<tr>
+<td>Classe filha, subclasse</td>
+<td>Child class, subclass</td>
+</tr>
+<tr>
+<td>Substituir um método</td>
+<td>To override</td>
+</tr>
+<tr>
+<td>Polimorfismo</td>
+<td>Polymorphism</td>
+</tr>
+<tr>
+<td>Composição</td>
+<td>Composition</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Interface</td>
+</tr>
+<tr>
+<td>Cumprir uma interface</td>
+<td>To implement</td>
+</tr>
+<tr>
+<td>Classe abstrata</td>
+<td>Abstract class</td>
+</tr>
+<tr>
+<td>Contrato</td>
+<td>Contract</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A instalação só anda depois de autorizada, e o menu não tem como autorizar. Acrescente a opção <strong>7 autorizar</strong>. O <code>buscar</code> devolve um <code>Chamado</code>, que não tem o método <code>autorizar()</code>. O Java permite perguntar: <code>if (chamado instanceof ChamadoDeInstalacao instalacao)</code>. Se for, a variável <code>instalacao</code> já pode ser usada. <em>Confira:</em> autorizar um chamado de conta recebe um aviso claro, e a instalação autorizada pode ser assumida. Depois responda: se o <code>instanceof</code> funciona, por que não usá-lo também no cálculo do prazo?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>É um ou tem um?</strong> (a) Gaita e instrumento; (b) guitarra e captador; (c) baleia e mamífero; (d) prédio e elevador; (e) triciclo e roda; (f) boleto e forma de pagamento. <em>Confira:</em> são três de cada.</li>
+<li><strong>Ache o que não compila.</strong> <code>Planta</code> tem <code>private int altura</code> e o construtor <code>Planta(int altura)</code>. <code>Cacto extends Planta</code>. Quais são recusadas? (a) em <code>Cacto</code>, um construtor vazio, <code>Cacto() { }</code>; (b) em <code>Cacto</code>, <code>return altura;</code>; (c) <code>Planta p = new Cacto(10);</code>, com o construtor certo; (d) <code>Cacto c = new Planta(10);</code>; (e) <code>class Bonsai extends Planta, Escultura</code>. <em>Confira:</em> só uma passa.</li>
+<li><strong>Quem responde?</strong> <code>Relogio</code> tem <code>String hora()</code>, que devolve <code>"10:00"</code>, e <code>String mostrar()</code>, que devolve <code>"São " + hora()</code>. <code>RelogioDigital extends Relogio</code> substitui só <code>hora()</code>, com <code>"10:00:32"</code>. O que mostra cada um: (a) <code>new Relogio().mostrar()</code>; (b) <code>new RelogioDigital().mostrar()</code>; (c) <code>Relogio r = new RelogioDigital(); r.hora()</code>? <em>Confira:</em> duas das respostas têm segundos.</li>
+<li><strong>Escreva o contrato.</strong> Crie a interface para: (a) tudo o que pode ser impresso; (b) tudo o que tem um preço em centavos; (c) tudo o que pode ser comparado com um texto de busca e responde sim ou não. <em>Confira:</em> cada uma tem um método, e nenhuma tem atributo. O que cada método devolve?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O chamado de rede.</strong> Crie o <code>ChamadoDeRede</code>: vale para a sala inteira, por isso a prioridade é sempre <code>alta</code>, e o construtor não a pede. O histórico já nasce com o comentário “verificar o roteador da sala”. <em>Confira:</em> ponha um na fila e rode o menu. Quantas linhas do <code>HelpDesk</code> você mudou?</li>
+<li><strong>A conta de luz.</strong> Cada kWh custa 90 centavos. Na tarifa social, os primeiros 50 kWh saem pela metade. Crie <code>ContaDeLuz</code>, com o construtor que recebe os kWh e recusa negativo, <code>getKwh()</code> e <code>valor()</code>, em centavos, e a filha <code>ContaSocial</code>. <em>Confira:</em> na pasta <code>lista</code>, os 6 casos ficam certos:</li>
+</ol>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">javac<span class="w"> </span>-d<span class="w"> </span>bin<span class="w"> </span>ConfereLuz.java
+java<span class="w"> </span>-Dstdout.encoding<span class="o">=</span>UTF-8<span class="w"> </span>-cp<span class="w"> </span>bin<span class="w"> </span>ConfereLuz
+</pre></div>
+<ol start="7">
+<li><strong>Quem entrega mais rápido?</strong> Crie a interface <code>Entregador</code>, com <code>String nome()</code> e <code>int minutos(int metros)</code>, e três classes: <code>APe</code>, 80 metros por minuto; <code>DeBicicleta</code>, 250; <code>DeMoto</code>, 500, e mais 5 minutos para sair. Minuto começado conta inteiro: <code>Math.ceil(metros / 80.0)</code>. Os nomes são <code>a pé</code>, <code>bicicleta</code> e <code>moto</code>. Crie também a <code>Central</code>, com <code>static Entregador maisRapido(ArrayList&lt;Entregador&gt; entregadores, int metros)</code>. <em>Confira:</em> o <code>ConfereEntrega</code> mostra 6 de 6. No último caso, aparece um entregador que a sua <code>Central</code> nunca viu.</li>
+<li><strong>O sexto tipo.</strong> Escreva, sem programar, o que muda no seu sistema para um tipo novo: arquivos criados, arquivos alterados e linhas. Faça o mesmo para uma versão com <code>if</code> no <code>Chamado</code>. <em>Confira:</em> na sua, só um arquivo antigo muda. Qual?</li>
+<li><strong>O aviso com memória.</strong> Crie o <code>AvisoContado</code>, que cumpre o <code>Avisador</code>, mostra na tela e conta quantos avisos já deu. <em>Dica:</em> ele pode <strong>ter</strong> um <code>AvisoNaTela</code>. <em>Confira:</em> troque uma linha no <code>Principal</code> e mostre o total ao sair. Você usou <code>extends</code> ou um atributo? Compare com um colega que fez do outro jeito.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>A mãe que não existe.</strong> Existe “um instrumento”, sem ser nenhum em especial? Transforme o <code>Instrumento</code> do <code>Quem.java</code> em <code>abstract class</code>, com <code>abstract String som();</code>, e veja o que o compilador passa a recusar. <em>Confira:</em> são duas mudanças no <code>main</code>. O método <code>apresentar</code> continua com código?</li>
+<li><strong>A filha que mente.</strong> <code>Pinguim extends Ave</code>, e <code>Ave</code> tem <code>voar()</code>. O pinguim substitui <code>voar</code> e lança uma exceção. Escreva um laço que funciona para todas as aves e quebra com ele. <em>Confira:</em> redesenhe para que o compilador impeça o problema. Pode usar uma interface.</li>
+<li><strong>Dois contratos.</strong> Crie a interface <code>Exportavel</code>, com <code>String emCsv()</code>, e faça o <code>Chamado</code> cumpri-la: <code>41;Lab 2;conta;ABERTO</code>. As filhas precisam escrever alguma coisa? <em>Confira:</em> mostre a fila inteira em CSV. Em que linha entra o <code>tipo()</code> certo de cada uma, sem nenhum <code>if</code>?</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>O dicionário da família.</strong> Acrescente à sua tabela oito linhas: <code>extends</code>, <code>super</code>, <code>@Override</code>, <code>implements</code>, <code>interface</code>, <code>abstract</code>, <code>final</code> numa classe e <code>instanceof</code>. <em>Confira:</em> cada linha tem uma frase sua e um exemplo de duas linhas.</li>
+<li><strong>A árvore errada.</strong> Um colega desenhou: <code>Pessoa</code>, com a filha <code>Cliente</code>, com a filha <code>ClienteVip</code>, com a filha <code>ClienteVipComCupom</code>. Aponte o que acontece quando um cliente perde o cupom. Redesenhe com uma ou duas classes. <em>Confira:</em> o seu cliente ganha e perde o cupom sem trocar de objeto.</li>
+<li><strong>Conserte a filha.</strong> Ache os quatro problemas: <code>public class Barco { private int velocidade; public Barco(int velocidade) { this.velocidade = velocidade; } public String descrever() { return "a " + velocidade + " nós"; } }</code> e <code>public class Veleiro extends Barco { public Veleiro(int velocidade) { this.velocidade = velocidade; } public String descreve() { return "à vela, " + descrever(); } }</code>. <em>Confira:</em> dois não deixam compilar. Outro só apareceria com um <code>@Override</code>. E o quarto só aparece depois que você conserta o nome do método.</li>
+<li><strong>Os monstros.</strong> Um <code>Monstro</code> tem vida, <code>getVida()</code> e <code>levarDano(int dano)</code>, e a vida nunca fica negativa. A <code>Tartaruga</code> leva só metade do dano. No <code>Fantasma</code>, o <strong>primeiro</strong> golpe não acerta. <em>Confira:</em> o <code>ConfereMonstros</code> mostra 6 de 6. A conta que impede a vida negativa está escrita quantas vezes?</li>
+<li><strong>As exigências da senha.</strong> Crie a interface <code>Exigencia</code>, com <code>boolean cumpre(String senha)</code> e <code>String mensagem()</code>; as classes <code>TamanhoMinimo</code>, com o número no construtor, e <code>TemNumero</code>; e o <code>Porteiro</code>, com <code>exigir(Exigencia exigencia)</code> e <code>problemas(String senha)</code>, que devolve um <code>ArrayList&lt;String&gt;</code> com as mensagens do que falta: <code>use pelo menos 8 caracteres</code> e <code>use pelo menos um número</code>. <em>Confira:</em> o <code>ConfereSenha</code> mostra 5 de 5. Acrescente uma exigência sua sem abrir o <code>Porteiro</code>.</li>
+<li><strong>A família em cartas (em trio, 20 minutos).</strong> Cada um escreve em papel uma classe mãe, com três métodos, e duas filhas, cada uma substituindo <strong>um</strong>. Embaralhem as seis filhas do trio. Um sorteia uma filha e lê o nome de um método; os outros dizem quem responde: a filha ou a mãe. Quem errar explica. <em>Confira:</em> escrevam a situação que mais enganou.</li>
+<li><strong>O mesmo gesto (no celular)</strong> Abra três aplicativos e procure o botão de compartilhar. Escreva a interface que está por trás: que método todos cumprem e o que ele recebe. <em>Confira:</em> cite duas coisas bem diferentes que podem ser compartilhadas. Elas são filhas de uma mesma mãe?</li>
+<li><strong>A tomada.</strong> Uma tomada não sabe o que vai ser ligado nela. Escolha outro encaixe da sua casa e escreva: qual é o contrato, quem cumpre e o que aconteceria sem ele. <em>Confira:</em> explique a alguém da casa o que é uma interface usando o seu exemplo.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>O lava-jato da esquina.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Copie a pasta <code>oficina</code> para dentro da <code>pa4</code>.</p>
+<p>O lava-jato tem uma vaga só, e a fila é um quadro branco. O que se sabe:</p>
+<ol>
+<li>“A simples leva 30 minutos e custa R$ 40. Moto é 20 minutos e R$ 25.”</li>
+<li>“A completa é a simples, mais uma hora, pelo <strong>dobro</strong> do preço.”</li>
+<li>“Se a completa vier com barro, cobro mais R$ 20 e leva mais 15 minutos. Só descubro quando o carro chega.”</li>
+<li>“Todo mundo pergunta a mesma coisa: quanto falta para a minha vez?”</li>
+<li>“Hoje eu grito a placa. Quero um painel, mas ainda não comprei a TV.”</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Desenhar (10 min)</td>
+<td>Quem é um quê, e quem tem o quê. Diga as frases em voz alta</td>
+<td>“Com barro” é uma classe ou um dado?</td>
+</tr>
+<tr>
+<td>2. Lavagens (30 min)</td>
+<td>Crie a pasta <code>src</code>, com <code>Lavagem</code>, <code>LavagemDeMoto</code> e <code>LavagemCompleta</code>: construtor com a placa, <code>getPlaca()</code>, <code>minutos()</code> e <code>preco()</code>, em centavos. A completa tem <code>encontrarBarro()</code></td>
+<td>A completa usa a resposta da simples, com <code>super</code></td>
+</tr>
+<tr>
+<td>3. Pátio (20 min)</td>
+<td>A classe <code>Patio</code>, com <code>receber(Lavagem lavagem)</code>, <code>esperaDe(String placa)</code> e <code>caixa()</code></td>
+<td><code>bash rodar.sh ConfereLavagem</code> mostra 12 de 12, e o <code>Patio</code> não tem <code>if</code> com tipo</td>
+</tr>
+<tr>
+<td>4. Painel (20 min)</td>
+<td>Uma interface para quem mostra a fila, uma versão na tela e uma desligada</td>
+<td>O <code>new Patio()</code>, sem nada, continua funcionando</td>
+</tr>
+<tr>
+<td>5. A mudança (10 min)</td>
+<td>“A simples subiu para R$ 45.”</td>
+<td>Quantos preços mudaram? Era o que o dono queria?</td>
+</tr>
+<tr>
+<td>6. O tipo novo (10 min)</td>
+<td>“Agora lavo bicicleta: 10 minutos, R$ 12.”</td>
+<td>Um arquivo novo, e nenhum antigo muda além do <code>Principal</code></td>
+</tr>
+<tr>
+<td>7. Trocar (15 min)</td>
+<td>O colega escreve um painel dele e liga no seu <code>Patio</code></td>
+<td>Funciona sem abrir o seu <code>Patio</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>A lista fechada de filhas.</strong> Pesquise <code>sealed</code> e <code>permits</code>. Feche o <code>Chamado</code> para as suas três filhas e escreva um <code>switch</code> que recebe um chamado e escolhe pelo tipo, sem <code>default</code>. O que o compilador faz quando você cria a quarta?</li>
+<li><strong>Um contrato que cabe numa linha.</strong> Uma interface com um método só aceita uma <strong>lambda</strong>: <code>Avisador a = (chamado, mensagem) -&gt; System.out.println(mensagem);</code>. Reescreva o avisador do <code>ConfereAvisos</code> assim. O que se ganha e o que se perde?</li>
+<li><strong>Em TypeScript.</strong> Escreva a interface <code>Avisador</code> e um avisador em TypeScript. Tire o <code>implements</code> da classe e veja se ainda compila. Pesquise o que é tipagem <strong>estrutural</strong> e compare com o Java.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li><code>ConfereVida</code>, <code>ConfereHelpDesk</code>, <code>ConfereTipos</code> e <code>ConfereAvisos</code> mostram tudo certo</li>
+<li>O <code>diff</code> saiu vazio no Passo 4, e há um commit desse momento</li>
+<li>Todo método substituído tem <code>@Override</code></li>
+<li>O <code>HelpDesk</code> não pergunta o tipo de nenhum chamado</li>
+<li>O tipo é escolhido num lugar só, no método <code>criar</code></li>
+<li>O diagrama de classes mostra as filhas e a interface</li>
+<li>A tag <code>app-v0.4</code> está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que uma classe filha recebe da mãe? O que continua trancado?</li>
+<li>Para que serve o <code>@Override</code>, se o programa funciona sem ele?</li>
+<li>Que diferença há entre <code>extends</code> e <code>implements</code>?</li>
+<li>Explique polimorfismo com o exemplo do prazo.</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li><code>Chamado c = new ChamadoDeConta(1, "105", "Senha", "baixa", agora);</code>. Quanto vale <code>c.prazoEmHoras()</code>? E se a prioridade for alta?</li>
+<li>Por que <code>ChamadoDeEquipamento</code> faz <code>super(...)</code> antes de conferir o equipamento? O que a mãe já conferiu?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Um colega quer <code>ChamadoAtrasado extends Chamado</code>. O que acontece quando o relógio passa do prazo?</li>
+<li>“Interface é perda de tempo se só existe uma classe que a cumpre.” Dê um argumento a favor e um contra, usando o <code>ConfereAvisos</code>.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Duas filhas de verdade.</strong> Escolha algo do seu dia que tenha tipos com uma regra diferente: passagens, cortes de cabelo, planos de celular. Escreva a classe mãe, duas filhas e um laço que usa as três sem perguntar o tipo. Entregue também uma frase “é um” para cada filha e <strong>um</strong> exemplo de herança que você pensou e descartou, com o motivo.</p>
+<p><strong>Tarefa 2 — O que varia no seu software.</strong> No programa do seu grupo, ache <strong>uma</strong> coisa que muda de um caso para outro ou que pode ser trocada no futuro: a forma de pagar, de avisar, de calcular, de entrar. Decida entre herança, interface e um simples atributo, e escreva o motivo em até cinco linhas. Depois programe a versão escolhida em Java, com pelo menos dois casos funcionando. Se a resposta certa for “um atributo basta”, entregue isso, com o motivo. O código entra no repositório por um pedido revisado.</p>
+<p><strong>Na correção, esteja pronto para:</strong> receber um tipo novo, inventado na hora, e dizer que arquivos mudam.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escolha</td>
+<td>O motivo compara pelo menos duas opções e usa a frase “é um” ou “sabe fazer”</td>
+</tr>
+<tr>
+<td>Código</td>
+<td>A regra comum está escrita uma vez, e cada tipo só tem o que é diferente</td>
+</tr>
+<tr>
+<td>Uso</td>
+<td>Quem usa os objetos não pergunta o tipo</td>
+</tr>
+<tr>
+<td>Explicação</td>
+<td>Diz o que muda com um tipo novo e aponta os arquivos</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-pa4-1"><strong>Questão SAEP PA4.1 — Média.</strong> Um supermercado paga funcionários de três formas: mensalistas, horistas e comissionados. No sistema em Java, a classe <code>Funcionario</code> tem um atributo <code>tipo</code> e um método <code>calcularPagamento()</code>, com um <code>if</code> para cada tipo. Toda forma nova de pagamento obriga a equipe a alterar esse método, e a última mudança quebrou o cálculo dos horistas. Qual reorganização reduz esse risco?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Trocar os <code>if</code> por um <code>switch</code> com os mesmos casos, dentro do mesmo método.</li>
+<li><strong>B)</strong> Copiar a classe <code>Funcionario</code> inteira para cada forma de pagamento e alterar cada cópia.</li>
+<li><strong>C)</strong> Criar uma subclasse para cada forma de pagamento, que substitui <code>calcularPagamento()</code>.</li>
+<li><strong>D)</strong> Tornar <code>calcularPagamento()</code> um método <code>static</code>, que recebe o tipo por parâmetro.</li>
+</ul>
+<p class="questao" id="questao-saep-pa4-2"><strong>Questão SAEP PA4.2 — Difícil.</strong> Num sistema para uma marina, um programador declarou <code>class Lancha extends Motor</code>, para aproveitar os métodos <code>ligar()</code> e <code>desligar()</code>. Agora a marina precisa registrar lanchas com dois motores e a troca de um motor por outro. O que explica a dificuldade e orienta a correção?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Lancha não é um motor, e sim tem motores: a relação deve ser de composição, com os motores guardados em atributos da lancha.</li>
+<li><strong>B)</strong> Falta a anotação <code>@Override</code> nos métodos <code>ligar()</code> e <code>desligar()</code> da classe <code>Lancha</code>.</li>
+<li><strong>C)</strong> A herança está invertida: a classe <code>Motor</code> é que deve herdar de <code>Lancha</code>.</li>
+<li><strong>D)</strong> A classe <code>Lancha</code> deve herdar de <code>Motor</code> duas vezes, uma para cada motor registrado.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>MANZANO, J. A. N. G.; COSTA JÚNIOR, R. A.</strong> <em>Programação de computadores com Java</em>. São Paulo: Érica, 2014. Os capítulos sobre herança, polimorfismo e interfaces.</li>
+<li><strong>dev.java/learn</strong>, em inglês: os tutoriais oficiais do Java. Procure <em>Inheritance</em> e <em>Interfaces</em>.</li>
+<li><strong>Capítulo <a href="md4.html">MD4</a> deste livro</strong>: composição e associação no diagrama. Compare o desenho de lá com a <a href="pa4.html#figura-pa4-2">Figura PA4.2</a>.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> O seu programa já recusa bastante coisa, com um <code>try</code> aqui e um <code>throw</code> ali. Mas faça uma cópia do <code>entrada.txt</code>, apague o <code>0</code> do fim e rode o programa com ela. O programa cai e leva junto todos os chamados do dia, porque nada foi guardado em lugar nenhum. Antes do <a href="pa5.html">PA5</a>, responda: quando algo dá errado de madrugada, sem ninguém olhando a tela, como a equipe descobre <strong>o que</strong> aconteceu?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Troque as palavras pela frase</span></div>
+<p>Quando a alternativa fala em herança, diga “<strong>é um</strong>”. Quando fala em composição, diga “<strong>tem um</strong>”. Quando fala em interface, diga “<strong>sabe fazer</strong>”. Ponha os nomes do enunciado na frase. Se ela soar absurda, como “a lancha é um motor”, você achou o erro do código ou a alternativa a riscar.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="pa3.html"><span>Anterior</span><b>PA3</b> Classes e objetos: dados trancados e regras no lugar certo</a><a class="prox" href="pa5.html"><span>Próximo</span><b>PA5</b> Quando dá errado: exceções, depuração, documentação e registro</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Um objeto feito de objetos</a></li><li class="n3"><a href="#passo-2">2. A primeira classe filha</a></li><li class="n3"><a href="#passo-3">3. Mais dois tipos</a></li><li class="n3"><a href="#passo-4">4. A fila não pergunta o tipo</a></li><li class="n3"><a href="#passo-5">5. É um ou tem um?</a></li><li class="n3"><a href="#passo-6">6. Um contrato: a interface</a></li><li class="n3"><a href="#passo-7">7. O menu escolhe uma vez</a></li><li class="n3"><a href="#passo-8">8. Em equipe</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="t-el capitulo"><a href="pa2.html"><b>PA2</b> Do Python ao Java: tipos, decisões, repetições, métodos e coleções</a></li><li class="t-el capitulo"><a href="pa3.html"><b>PA3</b> Classes e objetos: dados trancados e regras no lugar certo</a></li><li class="t-el capitulo"><a href="pa4.html" aria-current="page"><b>PA4</b> Composição, herança e interfaces: cada tipo com a sua regra</a></li><li class="t-el capitulo"><a href="pa5.html"><b>PA5</b> Quando dá errado: exceções, depuração, documentação e registro</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

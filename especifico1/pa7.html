@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PA7 O Java conversa com o banco | Específico I</title>
+<meta name="description" content="PA7, O Java conversa com o banco. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">PA7</p>
+<h1>O Java conversa com o banco</h1>
+<dl><div><dt>Tempo</dt><dd>13 aulas</dd></div><div><dt>Habilidades</dt><dd>H100</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O banco no ar</a></li><li class="n3"><a href="#passo-2">2. A primeira conversa</a></li><li class="n3"><a href="#passo-3">3. O campo que obedece</a></li><li class="n3"><a href="#passo-4">4. Uma promessa, dois lugares</a></li><li class="n3"><a href="#passo-5">5. Do objeto à linha, e de volta</a></li><li class="n3"><a href="#passo-6">6. Tudo ou nada</a></li><li class="n3"><a href="#passo-7">7. O banco na prova dos sete</a></li><li class="n3"><a href="#passo-8">8. Ligar tudo e entregar</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capPA07">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O Help Desk com <strong>memória</strong>: os chamados moram num PostgreSQL na internet. Você fecha o programa, abre em outro computador, e eles continuam lá. No caminho, você invade um sistema de mentira pelo campo de texto e aprende a fechar essa porta no seu.</p></div><div class="arquivos"><p><a class="botao" href="codigo/pa7.zip" download>Baixar os arquivos do PA7</a></p><details><summary>Ver a lista (24 arquivos)</summary><ul><li><a href="codigo/pa7/banco/.gitattributes">banco/.gitattributes</a></li><li><a href="codigo/pa7/banco/.github/workflows/testes.yml">banco/.github/workflows/testes.yml</a></li><li><a href="codigo/pa7/banco/.gitignore">banco/.gitignore</a></li><li><a href="codigo/pa7/banco/.vscode/settings.json">banco/.vscode/settings.json</a></li><li><a href="codigo/pa7/banco/baixar.sh">banco/baixar.sh</a></li><li><a href="codigo/pa7/banco/banco.exemplo.properties">banco/banco.exemplo.properties</a></li><li><a href="codigo/pa7/banco/rodar.sh">banco/rodar.sh</a></li><li><a href="codigo/pa7/banco/sql/01_criar.sql">banco/sql/01_criar.sql</a></li><li><a href="codigo/pa7/banco/src/.gitkeep">banco/src/.gitkeep</a></li><li><a href="codigo/pa7/banco/testar.sh">banco/testar.sh</a></li><li><a href="codigo/pa7/banco/teste/.gitkeep">banco/teste/.gitkeep</a></li><li><a href="codigo/pa7/banco/teste/ContratoDosChamados.java">banco/teste/ContratoDosChamados.java</a></li><li><a href="codigo/pa7/com_banco.sh">com_banco.sh</a></li><li><a href="codigo/pa7/correio/Correio.java">correio/Correio.java</a></li><li><a href="codigo/pa7/correio/correio.sql">correio/correio.sql</a></li><li><a href="codigo/pa7/lista/capsula/ConfereCapsula.java">lista/capsula/ConfereCapsula.java</a></li><li><a href="codigo/pa7/lista/capsula/capsula.sql">lista/capsula/capsula.sql</a></li><li><a href="codigo/pa7/lista/girias/ConfereGirias.java">lista/girias/ConfereGirias.java</a></li><li><a href="codigo/pa7/lista/girias/girias.sql">lista/girias/girias.sql</a></li><li><a href="codigo/pa7/lista/recordes/ConfereRecordes.java">lista/recordes/ConfereRecordes.java</a></li><li><a href="codigo/pa7/lista/recordes/recordes.sql">lista/recordes/recordes.sql</a></li><li><a href="codigo/pa7/lista/talentos/ConfereTalentos.java">lista/talentos/ConfereTalentos.java</a></li><li><a href="codigo/pa7/lista/talentos/talentos.sql">lista/talentos/talentos.sql</a></li><li><a href="codigo/pa7/oficina/ConfereViveiro.java">oficina/ConfereViveiro.java</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>O <a href="pa6.html">PA6</a> terminou com uma pergunta: o que acontece se alguém digitar um pedaço de SQL no campo “problema”? Anote o seu palpite. No Passo 3, você descobre.</p>
+<p>Você já sabe os dois lados desta conversa. De um lado, os objetos em Java. Do outro, tabelas, <code>SELECT</code> e <code>INSERT</code>. Falta quem traduza: um objeto tem técnico, situação e histórico, e uma linha de tabela só tem colunas.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Crie a pasta <code>pa7</code> no <code>helpdesk-modelagem</code> e copie os arquivos do capítulo. O trabalho principal é na pasta <code>banco</code>. Copie para ela as suas pastas <code>src</code> e <code>teste</code> do <a href="pa6.html">PA6</a> e baixe as bibliotecas:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>banco
+bash<span class="w"> </span>baixar.sh
+</pre></div>
+<div class="code plain"><pre tabindex="0">pronto: lib/junit.jar
+pronto: lib/postgresql.jar
+</pre></div>
+<p>O segundo arquivo é o <strong>driver</strong>: a peça que sabe falar com o PostgreSQL. O seu programa usa o <strong>JDBC</strong>, que vem com o Java e é igual para qualquer banco. Para trocar de banco, troca-se o driver.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> O banco no ar</h3><p> O banco mora no <strong>Neon</strong>, um PostgreSQL na nuvem com plano gratuito. Se você já tem um projeto lá, use o mesmo. Se não tem:</p>
+<ol>
+<li>Entre em <strong><a href="https://neon.com" rel="noopener">neon.com</a></strong> com a sua conta do GitHub.</li>
+<li>Crie um projeto chamado <code>helpdesk</code> e escolha a região de São Paulo, se ela aparecer.</li>
+<li>Clique em <strong>Connect</strong> e <strong>desligue</strong> a chave <em>Connection pooling</em>. Aparece o endereço do banco, com o usuário e a senha.</li>
+</ol>
+<p>Abra o <strong>SQL Editor</strong> do Neon, cole o <code>sql/01_criar.sql</code> e rode. Ele cria o esquema <code>app</code>, com quatro coisas: as tabelas <code>tecnico</code>, <code>chamado</code> e <code>comentario</code> e a sequência <code>numero_chamado</code>. Depois troque <code>app</code> por <code>teste</code> nas duas primeiras linhas e rode <strong>outra vez</strong>. Um <strong>esquema</strong> é uma pasta de tabelas dentro do banco: num deles vive o programa, e no outro os seus testes podem apagar tudo.</p>
+<p>Agora a senha. Copie o <code>banco.exemplo.properties</code> com o nome <code>banco.properties</code> e preencha:</p>
+<div class="code plain"><pre tabindex="0">url=jdbc:postgresql://ep-exemplo-123456.sa-east-1.aws.neon.tech/neondb?sslmode=require
+user=neondb_owner
+password=Senha@Exemplo
+</pre></div>
+<p>O Neon mostra tudo numa linha só, no formato <code>postgresql://usuario:senha@servidor/banco</code>. O Java quer a <code>url</code> <strong>sem</strong> o usuário e a senha, e com <code>jdbc:</code> na frente.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>status
+</pre></div>
+<p>O <code>banco.properties</code> <strong>não</strong> pode aparecer na lista. Quem cuida disso é o <code>.gitignore</code>.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">senha que vazou é senha trocada</span></div>
+<p>Se a senha foi num commit, num print ou numa conversa com IA, apagar não basta: existem cópias. Troque a senha no painel do Neon na mesma hora e atualize o seu arquivo.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Um site de observação de baleias usa <code>jdbc:postgresql://mar.exemplo.com:5432/baleias?sslmode=require</code>. Separe: (a) o servidor; (b) a porta; (c) o nome do banco; (d) o que o <code>sslmode=require</code> exige. <em>Confira:</em> falta alguma coisa para entrar. O quê, e onde ela deve ficar?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> A primeira conversa</h3><p> Crie a classe <code>Banco</code>, que sabe onde o banco está e abre conexões:</p>
+<div class="code java"><div class="cbar"><span>Banco.java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// Banco.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.Reader</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.Files</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.Path</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.sql.Connection</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.sql.DriverManager</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.sql.SQLException</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Properties</span><span class="p">;</span>
+
+<span class="cm">/** Sabe onde está o banco e abre conexões. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Banco</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Properties</span><span class="w"> </span><span class="n">dados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Properties</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">esquema</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">Banco</span><span class="p">(</span><span class="n">Path</span><span class="w"> </span><span class="n">arquivo</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">esquema</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Reader</span><span class="w"> </span><span class="n">leitor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Files</span><span class="p">.</span><span class="na">newBufferedReader</span><span class="p">(</span><span class="n">arquivo</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">dados</span><span class="p">.</span><span class="na">load</span><span class="p">(</span><span class="n">leitor</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">esquema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">esquema</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** Abre uma conexão. Quem pede precisa fechar: use try com recursos. */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Connection</span><span class="w"> </span><span class="nf">abrir</span><span class="p">()</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">SQLException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Connection</span><span class="w"> </span><span class="n">conexao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DriverManager</span><span class="p">.</span><span class="na">getConnection</span><span class="p">(</span><span class="n">dados</span><span class="p">.</span><span class="na">getProperty</span><span class="p">(</span><span class="s">"url"</span><span class="p">),</span><span class="w"> </span><span class="n">dados</span><span class="p">);</span>
+<span class="w">        </span><span class="n">conexao</span><span class="p">.</span><span class="na">setSchema</span><span class="p">(</span><span class="n">esquema</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">conexao</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>E a <code>Conectar</code>, que pergunta quem são os técnicos:</p>
+<div class="code java"><div class="cbar"><span>Conectar.java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// Conectar.java (com os import de Banco, mais PreparedStatement e ResultSet)</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Conectar</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="p">,</span><span class="w"> </span><span class="n">SQLException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Banco</span><span class="w"> </span><span class="n">banco</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Banco</span><span class="p">(</span><span class="n">Path</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"banco.properties"</span><span class="p">),</span><span class="w"> </span><span class="s">"app"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">sql</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"SELECT matricula, nome FROM tecnico ORDER BY nome"</span><span class="p">;</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Connection</span><span class="w"> </span><span class="n">conexao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">banco</span><span class="p">.</span><span class="na">abrir</span><span class="p">();</span>
+<span class="w">             </span><span class="n">PreparedStatement</span><span class="w"> </span><span class="n">comando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">conexao</span><span class="p">.</span><span class="na">prepareStatement</span><span class="p">(</span><span class="n">sql</span><span class="p">);</span>
+<span class="w">             </span><span class="n">ResultSet</span><span class="w"> </span><span class="n">linhas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">comando</span><span class="p">.</span><span class="na">executeQuery</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">linhas</span><span class="p">.</span><span class="na">next</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">linhas</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">"matricula"</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">linhas</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">"nome"</span><span class="p">));</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">bash<span class="w"> </span>rodar.sh<span class="w"> </span>Conectar
+</pre></div>
+<div class="code plain"><pre tabindex="0">T03 Carla
+T07 Davi
+</pre></div>
+<p>A primeira vez do dia demora alguns segundos: no plano gratuito, o banco dorme depois de cinco minutos parado e acorda sozinho.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Peça</th>
+<th scope="col">O que é</th>
+<th scope="col">Como pensar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Connection</code></td>
+<td>A ligação com o banco</td>
+<td>O telefone. Se você não desliga, a linha fica ocupada</td>
+</tr>
+<tr>
+<td><code>PreparedStatement</code></td>
+<td>O comando SQL, pronto para ser enviado</td>
+<td>A pergunta</td>
+</tr>
+<tr>
+<td><code>ResultSet</code></td>
+<td>As linhas da resposta</td>
+<td>Uma seta que começa <strong>antes</strong> da primeira linha</td>
+</tr>
+<tr>
+<td><code>linhas.next()</code></td>
+<td>Desce uma linha e diz se ela existe</td>
+<td>Sem ele, não há linha nenhuma para ler</td>
+</tr>
+</tbody>
+</table></div>
+<p>O <code>try</code> com recursos fecha os três, na ordem contrária, mesmo que algo falhe no meio. É o mesmo do <a href="pa5.html">PA5</a>, agora com três recursos.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O campo que obedece</h3><p> Na festa da escola, o correio elegante entrega bilhetes por código. Volte para a pasta <code>pa7</code>, rode o <code>correio/correio.sql</code> no SQL Editor e depois o programa:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>..
+bash<span class="w"> </span>com_banco.sh<span class="w"> </span>correio<span class="w"> </span>Correio
+</pre></div>
+<p>Digite <code>MILHO22</code>: aparece o bilhete da Lia. O programa também mostra o SQL que montou. Rode outra vez e digite exatamente isto:</p>
+<div class="code plain"><pre tabindex="0">' OR '1'='1
+</pre></div>
+<div class="code plain"><pre tabindex="0">SELECT para, texto FROM bilhete WHERE codigo = '' OR '1'='1'
+</pre></div>
+<p>Vieram <strong>todos</strong> os bilhetes. O apóstrofo que você digitou fechou o texto, e o resto virou <strong>comando</strong>. “O código é vazio <strong>ou</strong> 1 é igual a 1” vale para todas as linhas. Isso é a <strong>injeção de SQL</strong>. Com outro comando no lugar deste, daria para mudar ou apagar dados.</p>
+<p>A causa está numa linha só: o SQL foi montado <strong>colando</strong> o que a pessoa digitou. O conserto é mandar as duas coisas separadas:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">sql</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"SELECT para, texto FROM bilhete WHERE codigo = ?"</span><span class="p">;</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Connection</span><span class="w"> </span><span class="n">conexao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">banco</span><span class="p">.</span><span class="na">abrir</span><span class="p">();</span>
+<span class="w">             </span><span class="n">PreparedStatement</span><span class="w"> </span><span class="n">comando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">conexao</span><span class="p">.</span><span class="na">prepareStatement</span><span class="p">(</span><span class="n">sql</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">comando</span><span class="p">.</span><span class="na">setString</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">codigo</span><span class="p">);</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">ResultSet</span><span class="w"> </span><span class="n">linhas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">comando</span><span class="p">.</span><span class="na">executeQuery</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">linhas</span><span class="p">.</span><span class="na">next</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Para "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">linhas</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">"para"</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">": "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">linhas</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">"texto"</span><span class="p">));</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+</pre></div>
+<p>O <code>?</code> marca o lugar do valor, e o <code>setString(1, …)</code> preenche o <strong>primeiro</strong>. A contagem começa em 1. Conserte o <code>Correio.java</code>, ataque de novo e veja: nenhum bilhete. O banco procurou um código com aquele texto esquisito, e ele não existe.</p>
+<figure id="figura-pa7-1"><a aria-label="Ampliar a figura PA7.1" class="ampliar" href="figuras/figPA71.webp"><img alt="Duas faixas. Em cima, colando: o texto digitado entra no meio do comando, e o banco recebe uma frase só, com a parte digitada em vermelho, lida como comando. Embaixo, com interrogação: o comando e o valor seguem por caminhos separados, e o banco lê o valor só como texto.. Colado, o que a pessoa digita vira comando. Separado, continua sendo só um valor." height="640" loading="lazy" src="figuras/figPA71.webp" width="1600"/></a><figcaption><b>Figura PA7.1</b> Colado, o que a pessoa digita vira comando. Separado, continua sendo só um valor.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">por que filtrar apóstrofo não resolve</span></div>
+<p>Muita gente tenta apagar os apóstrofos do que foi digitado. Aí a “Caixa d'água” vira “Caixa dágua”, a pessoa chamada D'Ávila perde o nome, e sempre escapa um caso. O <code>?</code> não limpa nada: ele separa <strong>comando</strong> de <strong>dado</strong>. A regra não tem exceção: nenhum valor que veio de fora entra no SQL com <code>+</code>.</p>
+</div>
+<p>Só ataque sistemas <strong>seus</strong> ou feitos para treino, como este. Testar o truque no site dos outros, sem autorização, pode ser crime no Brasil, mesmo sem estragar nada.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Num jogo de caça ao tesouro, o programa faz <code>"SELECT dica FROM pista WHERE equipe = '" + equipe + "' AND numero = " + numero</code>. (a) Quantos valores estão colados? (b) Reescreva com <code>?</code>. (c) Escreva as linhas de <code>set</code>, sabendo que <code>numero</code> é <code>int</code>. <em>Confira:</em> não sobrou nenhuma aspa simples no SQL. Por que <code>'?'</code> não funcionaria?</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Uma promessa, dois lugares</h3><p> O <code>HelpDesk</code> tem um <code>ArrayList</code> lá dentro. Se você trocar a lista por SQL, os testes do <a href="pa6.html">PA6</a> passam a precisar de internet. Faça como no <a href="pa4.html">PA4</a>, com uma <strong>interface</strong>:</p>
+<div class="code java"><div class="cbar"><span>Chamados.java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// Chamados.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+
+<span class="cm">/** Onde os chamados moram. O help desk não precisa saber se é na memória ou num banco. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">Chamados</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="nf">novoNumero</span><span class="p">();</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">inserir</span><span class="p">(</span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">atualizar</span><span class="p">(</span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">Chamado</span><span class="w"> </span><span class="nf">buscar</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">numero</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Chamado</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">listar</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+<ol>
+<li>Crie a <code>ChamadosNaMemoria</code>, com a lista e o contador que estavam no <code>HelpDesk</code>. O <code>atualizar</code> fica vazio, com um comentário que diz por quê.</li>
+<li>No <code>HelpDesk</code>, troque a lista por <code>private final Chamados chamados;</code>, recebido no construtor. O construtor que só recebe o avisador continua existindo e usa <code>new ChamadosNaMemoria()</code>.</li>
+<li>Onde havia <code>for (Chamado chamado : chamados)</code>, use <code>chamados.listar()</code>. No <code>mostrar</code>, chame <strong>uma vez</strong> e guarde o resultado: logo cada chamada vai atravessar a internet.</li>
+<li>Crie o método <code>salvar(Chamado chamado)</code>, que chama o <code>atualizar</code>. No menu, use depois de <code>assumir</code> e de <code>resolver</code>.</li>
+</ol>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">bash<span class="w"> </span>testar.sh
+</pre></div>
+<p>Tudo verde, sem mudar <strong>nenhum</strong> teste. A suíte do <a href="pa6.html">PA6</a> acabou de se pagar: você trocou o coração do programa e soube em segundos que ele continua batendo.</p>
+<p>O capítulo traz também o <code>ContratoDosChamados</code>, com sete testes que valem para <strong>qualquer</strong> lugar que guarde chamados. Ele não roda sozinho. Crie a classe que diz qual lugar testar:</p>
+<div class="code java"><div class="cbar"><span>ChamadosNaMemoriaTest.java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// ChamadosNaMemoriaTest.java</span>
+<span class="kd">class</span> <span class="nc">ChamadosNaMemoriaTest</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">ContratoDosChamados</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="n">Chamados</span><span class="w"> </span><span class="nf">criarVazio</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ChamadosNaMemoria</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o repositório</span></div>
+<p>Uma classe que esconde <strong>onde</strong> e <strong>como</strong> os objetos são guardados se chama <strong>repositório</strong>. O resto do programa pede “guarde” e “busque”, sem ver SQL. Quando a tabela muda, muda uma classe só. É o mesmo nome do repositório do Git, mas a ideia é outra.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Do objeto à linha, e de volta</h3><p> Agora o lugar de verdade. Crie a <code>ChamadosNoBanco</code>, que recebe o <code>Banco</code> no construtor. Comece por guardar:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">inserir</span><span class="p">(</span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">sql</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"""</span>
+<span class="s">                INSERT INTO chamado (numero, tipo, sala, problema, prioridade, aberto_em, situacao)</span>
+<span class="s">                VALUES (?, ?, ?, ?, ?, ?, ?)</span>
+<span class="s">                """</span><span class="p">;</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Connection</span><span class="w"> </span><span class="n">conexao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">banco</span><span class="p">.</span><span class="na">abrir</span><span class="p">();</span>
+<span class="w">             </span><span class="n">PreparedStatement</span><span class="w"> </span><span class="n">comando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">conexao</span><span class="p">.</span><span class="na">prepareStatement</span><span class="p">(</span><span class="n">sql</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">comando</span><span class="p">.</span><span class="na">setInt</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">getNumero</span><span class="p">());</span>
+<span class="w">            </span><span class="n">comando</span><span class="p">.</span><span class="na">setString</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">tipo</span><span class="p">());</span>
+<span class="w">            </span><span class="n">comando</span><span class="p">.</span><span class="na">setString</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">getSala</span><span class="p">());</span>
+<span class="w">            </span><span class="n">comando</span><span class="p">.</span><span class="na">setString</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">getProblema</span><span class="p">());</span>
+<span class="w">            </span><span class="n">comando</span><span class="p">.</span><span class="na">setString</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">getPrioridade</span><span class="p">());</span>
+<span class="w">            </span><span class="n">comando</span><span class="p">.</span><span class="na">setObject</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">getAbertoEm</span><span class="p">());</span>
+<span class="w">            </span><span class="n">comando</span><span class="p">.</span><span class="na">setString</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">getSituacao</span><span class="p">().</span><span class="na">name</span><span class="p">());</span>
+<span class="w">            </span><span class="n">comando</span><span class="p">.</span><span class="na">executeUpdate</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">SQLException</span><span class="w"> </span><span class="n">erro</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">BancoFalhou</span><span class="p">(</span><span class="s">"não consegui guardar o chamado "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">getNumero</span><span class="p">(),</span><span class="w"> </span><span class="n">erro</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>As três aspas abrem um texto de várias linhas. <code>executeUpdate</code> serve para <code>INSERT</code>, <code>UPDATE</code> e <code>DELETE</code>, e devolve quantas linhas mudaram. <code>executeQuery</code> serve para <code>SELECT</code>. As datas vão com <code>setObject</code>, e o <code>name()</code> transforma a <code>Situacao</code> em texto.</p>
+<p>O <code>HelpDesk</code> não sabe o que é <code>SQLException</code>, e nem deve. Por isso o repositório troca o erro do banco por um do programa:</p>
+<div class="code java"><div class="cbar"><span>BancoFalhou.java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// BancoFalhou.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.sql.SQLException</span><span class="p">;</span>
+
+<span class="cm">/** O banco não respondeu ou recusou o pedido. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">BancoFalhou</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">RuntimeException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">BancoFalhou</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">tentativa</span><span class="p">,</span><span class="w"> </span><span class="n">SQLException</span><span class="w"> </span><span class="n">causa</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">super</span><span class="p">(</span><span class="n">tentativa</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" (código "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">causa</span><span class="p">.</span><span class="na">getSQLState</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">")"</span><span class="p">,</span><span class="w"> </span><span class="n">causa</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>Repare que a mensagem leva só o <strong>código</strong> do erro. O texto do PostgreSQL pode trazer a linha inteira que falhou, com o que a pessoa escreveu, e ele acabaria no seu registro. O código basta: <code>23505</code> é número repetido, <code>08001</code> é falta de conexão.</p>
+<p>O caminho de volta é ler as colunas e montar o objeto:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Chamado</span><span class="w"> </span><span class="nf">buscar</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">numero</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">sql</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BUSCA</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"WHERE c.numero = ?"</span><span class="p">;</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Connection</span><span class="w"> </span><span class="n">conexao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">banco</span><span class="p">.</span><span class="na">abrir</span><span class="p">();</span>
+<span class="w">             </span><span class="n">PreparedStatement</span><span class="w"> </span><span class="n">comando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">conexao</span><span class="p">.</span><span class="na">prepareStatement</span><span class="p">(</span><span class="n">sql</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">comando</span><span class="p">.</span><span class="na">setInt</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">numero</span><span class="p">);</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">ResultSet</span><span class="w"> </span><span class="n">linhas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">comando</span><span class="p">.</span><span class="na">executeQuery</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">linhas</span><span class="p">.</span><span class="na">next</span><span class="p">()</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">montar</span><span class="p">(</span><span class="n">conexao</span><span class="p">,</span><span class="w"> </span><span class="n">linhas</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">SQLException</span><span class="w"> </span><span class="n">erro</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">BancoFalhou</span><span class="p">(</span><span class="s">"não consegui buscar o chamado "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">erro</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p><code>BUSCA</code> é uma constante com o começo do <code>SELECT</code>, que o <code>listar</code> também usa. Ela traz o nome do técnico, que está em outra tabela:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">BUSCA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"""</span>
+<span class="s">            SELECT c.*, t.nome AS nome_tecnico</span>
+<span class="s">            FROM chamado c LEFT JOIN tecnico t ON t.matricula = c.tecnico</span>
+<span class="s">            """</span><span class="p">;</span>
+</pre></div>
+<p>Aqui o <code>+</code> pode: as duas partes são <strong>suas</strong>, e nenhuma veio de fora.</p>
+<p>O <code>montar</code> tem um problema novo. <code>new Chamado(…)</code> sempre nasce <strong>aberto</strong>, e o da tabela pode estar resolvido. Crie no <code>Chamado</code> um método sem <code>public</code>, que só as classes da mesma pasta enxergam:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="cm">/** Devolve ao objeto o que estava guardado. Não confere as regras: elas valeram quando tudo aconteceu. */</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">restaurar</span><span class="p">(</span><span class="n">Situacao</span><span class="w"> </span><span class="n">situacao</span><span class="p">,</span><span class="w"> </span><span class="n">Tecnico</span><span class="w"> </span><span class="n">tecnico</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">resolvidoEm</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">fechadoEm</span><span class="p">,</span>
+<span class="w">                   </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Comentario</span><span class="o">&gt;</span><span class="w"> </span><span class="n">comentarios</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">situacao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">situacao</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">tecnico</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tecnico</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">resolvidoEm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">resolvidoEm</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">fechadoEm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fechadoEm</span><span class="p">;</span>
+<span class="w">        </span><span class="n">historico</span><span class="p">.</span><span class="na">clear</span><span class="p">();</span>
+<span class="w">        </span><span class="n">historico</span><span class="p">.</span><span class="na">addAll</span><span class="p">(</span><span class="n">comentarios</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>E, na <code>ChamadosNoBanco</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Chamado</span><span class="w"> </span><span class="nf">montar</span><span class="p">(</span><span class="n">Connection</span><span class="w"> </span><span class="n">conexao</span><span class="p">,</span><span class="w"> </span><span class="n">ResultSet</span><span class="w"> </span><span class="n">linha</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">SQLException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">criar</span><span class="p">(</span><span class="n">linha</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">matricula</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">linha</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">"tecnico"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Tecnico</span><span class="w"> </span><span class="n">tecnico</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">matricula</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Tecnico</span><span class="p">(</span><span class="n">matricula</span><span class="p">,</span><span class="w"> </span><span class="n">linha</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">"nome_tecnico"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">chamado</span><span class="p">.</span><span class="na">restaurar</span><span class="p">(</span><span class="n">Situacao</span><span class="p">.</span><span class="na">valueOf</span><span class="p">(</span><span class="n">linha</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">"situacao"</span><span class="p">)),</span><span class="w"> </span><span class="n">tecnico</span><span class="p">,</span>
+<span class="w">                </span><span class="n">linha</span><span class="p">.</span><span class="na">getObject</span><span class="p">(</span><span class="s">"resolvido_em"</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="p">.</span><span class="na">class</span><span class="p">),</span><span class="w"> </span><span class="n">linha</span><span class="p">.</span><span class="na">getObject</span><span class="p">(</span><span class="s">"fechado_em"</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="p">.</span><span class="na">class</span><span class="p">),</span>
+<span class="w">                </span><span class="n">comentarios</span><span class="p">(</span><span class="n">conexao</span><span class="p">,</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">getNumero</span><span class="p">()));</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">chamado</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>Faltam três pedaços, que são seus:</p>
+<ul>
+<li><code>criar(linha)</code> lê a coluna <code>tipo</code> e escolhe a classe, com um <code>switch</code>. Faça os tipos <code>comum</code> e <code>conta</code>. Para qualquer outro, lance uma exceção que diga qual tipo veio. Os outros dois ficam para o exercício 5.</li>
+<li><code>comentarios(conexao, numero)</code> faz um <code>SELECT</code> na tabela <code>comentario</code>, com <code>ORDER BY id</code>.</li>
+<li><code>novoNumero()</code> roda <code>SELECT nextval('numero_chamado')</code> e lê a coluna 1. A <strong>sequência</strong> nunca dá o mesmo número duas vezes, mesmo com dez computadores pedindo juntos.</li>
+</ul>
+<figure id="figura-pa7-2"><a aria-label="Ampliar a figura PA7.2" class="ampliar" href="figuras/figPA72.webp"><img alt="À esquerda, um objeto Chamado, com número, situação, técnico e uma lista de comentários. À direita, três tabelas: chamado, tecnico e comentario. Setas ligam cada atributo ao lugar dele: o número e a situação a colunas, o técnico a uma chave estrangeira, e cada comentário a uma linha.. Um objeto, três tabelas. O repositório faz a tradução nos dois sentidos." height="640" loading="lazy" src="figuras/figPA72.webp" width="1600"/></a><figcaption><b>Figura PA7.2</b> Um objeto, três tabelas. O repositório faz a tradução nos dois sentidos.</figcaption></figure>
+<p><strong>Treino rápido (3 minutos).</strong> Um aplicativo de cartões-postais guarda <code>para</code>, <code>cidade</code>, <code>enviado_em</code> (data) e <code>selos</code> (número inteiro). (a) Escreva o <code>INSERT</code> com <code>?</code>. (b) Que <code>set</code> cada um usa? (c) Que método manda o comando? <em>Confira:</em> quatro colunas, quatro <code>?</code>, quatro <code>set</code>, do 1 ao 4. Se o postal não tem data, o que acontece com um <code>setObject(3, null)</code>?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Tudo ou nada</h3><p> Quando o Caio recusa um conserto, o objeto muda em <strong>dois</strong> lugares: a situação e um comentário novo. São duas tabelas e dois comandos. E se a internet cair entre um e outro? O chamado voltaria para a fila sem ninguém saber por quê.</p>
+<p>Uma <strong>transação</strong> junta os comandos: ou todos valem, ou nenhum.</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">atualizar</span><span class="p">(</span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Connection</span><span class="w"> </span><span class="n">conexao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">banco</span><span class="p">.</span><span class="na">abrir</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">conexao</span><span class="p">.</span><span class="na">setAutoCommit</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">gravarSituacao</span><span class="p">(</span><span class="n">conexao</span><span class="p">,</span><span class="w"> </span><span class="n">chamado</span><span class="p">);</span>
+<span class="w">                </span><span class="n">gravarComentariosNovos</span><span class="p">(</span><span class="n">conexao</span><span class="p">,</span><span class="w"> </span><span class="n">chamado</span><span class="p">);</span>
+<span class="w">                </span><span class="n">conexao</span><span class="p">.</span><span class="na">commit</span><span class="p">();</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">SQLException</span><span class="w"> </span><span class="n">erro</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">conexao</span><span class="p">.</span><span class="na">rollback</span><span class="p">();</span>
+<span class="w">                </span><span class="k">throw</span><span class="w"> </span><span class="n">erro</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">SQLException</span><span class="w"> </span><span class="n">erro</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">BancoFalhou</span><span class="p">(</span><span class="s">"não consegui atualizar o chamado "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">getNumero</span><span class="p">(),</span><span class="w"> </span><span class="n">erro</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>Normalmente, o JDBC confirma cada comando sozinho. O <code>setAutoCommit(false)</code> desliga isso, o <code>commit()</code> confirma tudo de uma vez e o <code>rollback()</code> desfaz. Os dois métodos recebem a <strong>mesma</strong> conexão: em conexões diferentes, seriam transações diferentes.</p>
+<ul>
+<li><code>gravarSituacao</code> faz um <code>UPDATE</code> da situação, do técnico e das duas datas, com <code>WHERE numero = ?</code>. O técnico pode ser nulo. O <code>Chamado</code> precisa de <code>getResolvidoEm</code> e <code>getFechadoEm</code>.</li>
+<li><code>gravarComentariosNovos</code> conta quantos comentários o chamado já tem no banco, com <code>SELECT count(*)</code>, e insere só os que vêm depois na lista.</li>
+</ul>
+<p>Esquecer o <code>WHERE</code> muda <strong>todos</strong> os chamados. Antes de rodar um <code>UPDATE</code> novo, leia o <code>WHERE</code> em voz alta.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Num concurso de pipas, inscrever alguém faz três coisas: tira uma vaga, anota o nome e guarda o número da pipa. (a) O que acontece sem transação, se cair depois da primeira? (b) Onde entram o <code>setAutoCommit(false)</code>, o <code>commit</code> e o <code>rollback</code>? <em>Confira:</em> o aviso “inscrição feita!” aparece antes ou depois do <code>commit</code>? Por quê?</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O banco na prova dos sete</h3><p> O contrato que passou na memória precisa passar no banco. Crie o <code>ChamadosNoBancoTest</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">class</span> <span class="nc">ChamadosNoBancoTest</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">ContratoDosChamados</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="n">Chamados</span><span class="w"> </span><span class="nf">criarVazio</span><span class="p">()</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Path</span><span class="w"> </span><span class="n">arquivo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Path</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"banco.properties"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">assumeTrue</span><span class="p">(</span><span class="n">Files</span><span class="p">.</span><span class="na">exists</span><span class="p">(</span><span class="n">arquivo</span><span class="p">),</span><span class="w"> </span><span class="s">"sem banco.properties: os testes do banco foram pulados"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Banco</span><span class="w"> </span><span class="n">banco</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Banco</span><span class="p">(</span><span class="n">arquivo</span><span class="p">,</span><span class="w"> </span><span class="s">"teste"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Connection</span><span class="w"> </span><span class="n">conexao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">banco</span><span class="p">.</span><span class="na">abrir</span><span class="p">();</span>
+<span class="w">             </span><span class="n">PreparedStatement</span><span class="w"> </span><span class="n">comando</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">conexao</span><span class="p">.</span><span class="na">prepareStatement</span><span class="p">(</span><span class="s">"TRUNCATE comentario, chamado"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">comando</span><span class="p">.</span><span class="na">executeUpdate</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ChamadosNoBanco</span><span class="p">(</span><span class="n">banco</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>O <code>TRUNCATE</code> esvazia as tabelas antes de cada teste. Leia duas vezes o nome do esquema: com <code>app</code> no lugar de <code>teste</code>, você apagaria os chamados <strong>de verdade</strong>.</p>
+<p>O <code>assumeTrue</code> vem de <code>org.junit.jupiter.api.Assumptions</code>. Sem o arquivo da senha, o teste é <strong>pulado</strong>, e não reprovado. É o que acontece no robô do GitHub, que não tem a sua senha e nem deve ter.</p>
+<p>Escreva mais dois testes, que só fazem sentido no banco:</p>
+<ol>
+<li>Inserir o mesmo chamado duas vezes lança <code>BancoFalhou</code>, e a mensagem tem o código <code>23505</code>.</li>
+<li>Se o comentário falha, a situação <strong>não</strong> muda. <em>Dica:</em> o PostgreSQL recusa um texto com o caractere <code>\u0000</code>. Assuma o chamado, anote um comentário com ele, espere a falha e leia o chamado de novo.</li>
+</ol>
+<p>Estes testes são mais lentos que os outros, porque cada um vai e volta pela internet. Por isso são poucos: as <strong>regras</strong> continuam sendo testadas na memória, em milissegundos.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">teste de integração</span></div>
+<p>O teste unitário confere uma peça sozinha. O <strong>teste de integração</strong> confere duas peças que precisam se entender, como a sua classe e o banco. Ele pega o que o unitário não vê: coluna com nome errado, tipo trocado, <code>commit</code> esquecido. Muitos unitários e poucos de integração é a proporção mais comum.</p>
+</div>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Ligar tudo e entregar</h3><p> No <code>Principal</code>, crie o <code>Banco</code> com o esquema <code>app</code> e passe <code>new ChamadosNoBanco(banco)</code> para o <code>HelpDesk</code>. São duas falhas novas para tratar, no estilo do <a href="pa5.html">PA5</a>:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">O que falha</th>
+<th scope="col">O que a pessoa lê</th>
+<th scope="col">O que vai para o registro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Falta o <code>banco.properties</code></td>
+<td>“Falta o arquivo banco.properties. Copie o banco.exemplo.properties e preencha.”</td>
+<td>A exceção</td>
+</tr>
+<tr>
+<td>O banco não responde</td>
+<td>“Não consegui falar com o banco. Confira a internet e abra o programa de novo.”</td>
+<td>O <code>BancoFalhou</code>, com o código</td>
+</tr>
+</tbody>
+</table></div>
+<p>O <code>catch (BancoFalhou erro)</code> vem <strong>antes</strong> do <code>catch (RuntimeException erro)</code>. A <code>guardarCopia</code> também lê os chamados, e por isso precisa dos dois: <code>catch (IOException | BancoFalhou erro)</code>.</p>
+<p>A prova final: abra um chamado com o problema <code>Caixa d'água vazando</code>, assuma, saia e abra o programa de novo. O chamado está lá, com o apóstrofo e com o técnico. Agora desligue o wi-fi e abra outra vez. O programa avisa e termina bem?</p>
+<p>Em equipe, no <code>helpdesk-app</code>, criem <strong>um</strong> projeto do Neon para o programa da equipe. Cada pessoa continua testando no seu.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Ramo</th>
+<th scope="col">Leva</th>
+<th scope="col">Quem revisa confere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>repositorio</code></td>
+<td>A interface, a versão na memória e o <code>HelpDesk</code></td>
+<td>Nenhum teste antigo mudou</td>
+</tr>
+<tr>
+<td><code>banco-leitura</code></td>
+<td><code>Banco</code>, <code>BancoFalhou</code>, <code>buscar</code>, <code>listar</code> e <code>novoNumero</code></td>
+<td>Todo valor de fora entra por <code>?</code></td>
+</tr>
+<tr>
+<td><code>banco-escrita</code></td>
+<td><code>inserir</code>, <code>atualizar</code> e os testes de integração</td>
+<td>A mesma conexão nos dois comandos, com <code>rollback</code></td>
+</tr>
+<tr>
+<td><code>ligar-banco</code></td>
+<td>O <code>Principal</code>, o script SQL e o README</td>
+<td><code>banco.properties</code> fora do Git</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o README de quem chega</span></div>
+<p>Escreva os passos para uma pessoa nova rodar o projeto: baixar as bibliotecas, criar o banco com o script, copiar o arquivo de exemplo, preencher e testar. Peça a alguém de <strong>outra</strong> equipe que siga o texto sem fazer perguntas. Cada pergunta que escapar é uma linha que falta.</p>
+</div>
+<p>Com tudo verde na <code>main</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>pull
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>app-v0.7<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Chamados guardados no PostgreSQL"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>app-v0.7
+</pre></div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>No suitable driver found for postgresql://…</code></td>
+<td>Falta o <code>jdbc:</code> no começo da <code>url</code></td>
+<td><code>jdbc:postgresql://…</code></td>
+</tr>
+<tr>
+<td><code>No suitable driver found for jdbc:postgresql://…</code></td>
+<td>O <code>postgresql.jar</code> não está na <code>lib</code> ou você rodou sem o <code>rodar.sh</code></td>
+<td>Rode o <code>baixar.sh</code></td>
+</tr>
+<tr>
+<td><code>The connection attempt failed</code></td>
+<td>Sem internet, servidor errado ou rede que bloqueia o banco</td>
+<td>Confira a <code>url</code> e teste em outra rede</td>
+</tr>
+<tr>
+<td><code>password authentication failed</code></td>
+<td>Senha ou usuário errados, ou um espaço no fim da linha</td>
+<td>Copie de novo do Neon</td>
+</tr>
+<tr>
+<td><code>relation "chamado" does not exist</code></td>
+<td>O script não rodou neste esquema</td>
+<td>Rode com <code>app</code> e com <code>teste</code></td>
+</tr>
+<tr>
+<td><code>perhaps you need to call next</code></td>
+<td>Leu a resposta antes do <code>next()</code></td>
+<td><code>if (linhas.next())</code> ou <code>while</code></td>
+</tr>
+<tr>
+<td><code>The column index is out of range: 1, number of columns: 0</code></td>
+<td>O <code>?</code> está entre aspas simples</td>
+<td>Tire as aspas</td>
+</tr>
+<tr>
+<td><code>No value specified for parameter 3</code></td>
+<td>Faltou um <code>set</code></td>
+<td>Um para cada <code>?</code></td>
+</tr>
+<tr>
+<td><code>No results were returned by the query</code></td>
+<td>Usou <code>executeQuery</code> num <code>INSERT</code></td>
+<td><code>executeUpdate</code></td>
+</tr>
+<tr>
+<td><code>current transaction is aborted</code></td>
+<td>Um comando falhou, e você continuou na mesma transação</td>
+<td><code>rollback()</code> no <code>catch</code></td>
+</tr>
+<tr>
+<td>Grava sem erro e some depois</td>
+<td>Faltou o <code>commit()</code></td>
+<td>Confirme no fim do <code>try</code> de dentro</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “escreva um método em Java que busca um cliente pelo nome no PostgreSQL”. Confira quatro coisas no código: há algum valor colado com <code>+</code>? A conexão fecha se der erro? A senha está escrita no programa? O <code>catch</code> engole a falha?</p>
+<p>Depois mande o seu <code>Correio.java</code> <strong>com</strong> o defeito e peça uma revisão de segurança. Ela achou? <strong>Nunca</strong> cole o <code>banco.properties</code> na conversa. Para mostrar a <code>url</code>, use o arquivo de exemplo.</p>
+<h2 id="no-celular">No celular</h2>
+<p>O Neon funciona no navegador do celular. Abra o seu projeto, entre no <strong>SQL Editor</strong> e rode <code>SELECT numero, sala, situacao FROM app.chamado ORDER BY numero;</code>. Peça a um colega que abra um chamado no <strong>seu</strong> programa, no computador, e rode de novo. Você está vendo, de longe, o mesmo banco. Não salve a senha no navegador de um celular emprestado.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conexão</td>
+<td>Connection</td>
+</tr>
+<tr>
+<td>Driver, controlador</td>
+<td>Driver</td>
+</tr>
+<tr>
+<td>Comando preparado</td>
+<td>Prepared statement</td>
+</tr>
+<tr>
+<td>Parâmetro</td>
+<td>Parameter</td>
+</tr>
+<tr>
+<td>Conjunto de resultados</td>
+<td>Result set</td>
+</tr>
+<tr>
+<td>Injeção de SQL</td>
+<td>SQL injection</td>
+</tr>
+<tr>
+<td>Repositório</td>
+<td>Repository</td>
+</tr>
+<tr>
+<td>Transação, confirmar, desfazer</td>
+<td>Transaction, commit, rollback</td>
+</tr>
+<tr>
+<td>Esquema</td>
+<td>Schema</td>
+</tr>
+<tr>
+<td>Teste de integração</td>
+<td>Integration test</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A Carla e o Davi estão com a fila aberta, cada um no seu computador. Os dois assumem o chamado 78 no mesmo segundo. Com o seu programa, os dois leem “aberto”, os dois gravam, e fica valendo quem gravou por último. A Carla sobe até o Lab 2, e o Davi também.</p>
+<p>Escreva na <code>ChamadosNoBanco</code> o método <code>boolean assumir(int numero, Tecnico tecnico)</code>, com <strong>um</strong> <code>UPDATE</code> que só muda o chamado se ele <strong>ainda</strong> estiver aberto. <em>Dica:</em> o <code>executeUpdate</code> diz quantas linhas mudaram. <em>Confira:</em> no teste, chame duas vezes seguidas, com os dois técnicos. A primeira devolve <code>true</code>, a segunda devolve <code>false</code>, e o chamado continua com a Carla.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Quem faz o quê?</strong> Ligue cada tarefa a <code>Connection</code>, <code>PreparedStatement</code> ou <code>ResultSet</code>: (a) guardar o valor do primeiro <code>?</code>; (b) passar para a próxima linha; (c) confirmar a transação; (d) ler a coluna <code>sala</code>; (e) mandar um <code>DELETE</code>. <em>Confira:</em> duas são do comando, duas da resposta e uma da ligação.</li>
+<li><strong><code>Query</code> ou <code>Update</code>?</strong> Diga que método usar: (a) contar as salas; (b) mudar o telefone de alguém; (c) apagar os testes; (d) <code>SELECT nextval('numero_chamado')</code>. <em>Confira:</em> só dois devolvem um <code>ResultSet</code>. O (d) parece mudar algo, e qual é a resposta?</li>
+<li><strong>Seguro ou não?</strong> Diga se há risco de injeção: (a) <code>"… WHERE nome = '" + nome + "'"</code>; (b) <code>"… WHERE nome = ?"</code> com <code>setString</code>; (c) <code>"… ORDER BY " + coluna</code>, com <code>coluna</code> digitada pela pessoa; (d) <code>BUSCA + "WHERE c.numero = ?"</code>. <em>Confira:</em> há dois perigosos. No (c), o <code>?</code> não serve para nome de coluna. O que você faria?</li>
+<li><strong>Ache os quatro erros.</strong> <code>Connection c = banco.abrir(); PreparedStatement p = c.prepareStatement("UPDATE jogador SET pontos = ?"); p.setInt(0, 50); p.executeQuery();</code>. <em>Confira:</em> um deles muda o jogo de todo mundo, e outro só aparece depois de muitas horas de uso.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Os outros dois tipos.</strong> Ensine a <code>ChamadosNoBanco</code> a guardar e montar o <code>ChamadoDeEquipamento</code> e o <code>ChamadoDeInstalacao</code>. As colunas já existem: <code>patrimonio</code>, <code>aparelho</code>, <code>espera_peca</code>, <code>aula</code> e <code>autorizado</code>. <em>Confira:</em> escreva um teste para cada tipo. Depois de pedir a peça e ler de novo, um de prioridade média tem prazo de 96 horas.</li>
+<li><strong>O fliperama.</strong> Rode o <code>lista/recordes/recordes.sql</code> e escreva a classe <code>Recordes</code>, na mesma pasta, com <code>registrar(jogador, pontos)</code>, <code>pontos(jogador)</code> e <code>primeiros(quantos)</code>. Só a maior pontuação de cada um fica. <em>Confira:</em> <code>bash com_banco.sh lista/recordes ConfereRecordes</code> mostra 6 de 6. Pesquise o <code>ON CONFLICT</code> do PostgreSQL.</li>
+<li><strong>A dupla do show de talentos.</strong> Na pasta <code>lista/talentos</code>, escreva a classe <code>Talentos</code>, com <code>inscreverDupla(um, outro, numero)</code> e <code>quantos()</code>. Uma dupla entra inteira ou não entra. <em>Confira:</em> 7 de 7 no <code>ConfereTalentos</code>. Tire o <code>rollback</code> e o <code>setAutoCommit</code>: que caso acusa?</li>
+<li><strong>O banco faz a conta.</strong> O <code>contarPorSala</code> traz <strong>todos</strong> os chamados para contar no Java. Escreva a mesma contagem com <code>GROUP BY</code> e compare as duas respostas num teste. <em>Confira:</em> com 50 mil chamados, o que atravessa a internet em cada jeito?</li>
+<li><strong>Quebre e leia.</strong> Provoque três erros da tabela “Erro comum” e anote o código (<code>getSQLState</code>) de cada um. <em>Confira:</em> qual deles o programa podia explicar melhor para a pessoa?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>O que o erro entrega.</strong> Num esquema de treino, insira um chamado com a prioridade <code>urgente</code> e leia a mensagem <strong>completa</strong> do PostgreSQL. <em>Confira:</em> que dado da pessoa apareceu ali? Por que o <code>BancoFalhou</code> só mostra o código?</li>
+<li><strong>Quem pode apagar?</strong> O seu programa entra no banco como <strong>dono</strong>, e o dono pode tudo. Escreva os comandos que criam um usuário que só lê, insere e atualiza no esquema <code>app</code>. <em>Confira:</em> com ele, um <code>DROP TABLE</code> é recusado. O que muda para quem conseguir uma injeção?</li>
+<li><strong>Conte as viagens.</strong> Quantas consultas o <code>listar</code> manda ao banco quando há 200 chamados? Siga o <code>montar</code> com o dedo. <em>Confira:</em> o número é 201. Como trazer todos os comentários com só mais <strong>uma</strong> consulta?</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>O cartão do JDBC.</strong> Numa página, escreva os cinco passos de uma consulta e os cinco de uma gravação, cada um com a linha de código. <em>Confira:</em> um colega consegue escrever um <code>SELECT</code> novo só com o seu cartão?</li>
+<li><strong>De classe para tabela.</strong> Escolha uma classe de qualquer capítulo anterior e escreva o <code>CREATE TABLE</code> dela. <em>Confira:</em> que tipo cada atributo virou? O que fazer com uma lista?</li>
+<li><strong>Conserte sem rodar.</strong> Reescreva com <code>?</code> e com <code>try</code> com recursos: <code>Statement s = conexao.createStatement(); s.executeUpdate("INSERT INTO recado VALUES ('" + nome + "', '" + texto + "')");</code>. <em>Confira:</em> o seu guarda o recado “É o copo d'água da Ana”?</li>
+<li><strong>A cápsula do tempo.</strong> Na pasta <code>lista/capsula</code>, escreva a classe <code>Capsula</code>, com <code>guardar(texto, autor, abreEm)</code> e <code>abertas(hoje)</code>. O autor pode ser <code>null</code>, e aí aparece como <code>sem nome</code>. <em>Confira:</em> 3 de 3 no <code>ConfereCapsula</code>. A data do banco vira <code>LocalDate</code>.</li>
+<li><strong>O dicionário de gírias.</strong> Na pasta <code>lista/girias</code>, escreva a classe <code>Girias</code>, com <code>buscar(trecho)</code>, que acha no meio da palavra, sem ligar para maiúsculas. <em>Confira:</em> 6 de 6 no <code>ConfereGirias</code>. O sinal <code>%</code> vai no <strong>valor</strong>, e não no SQL. O que acontece se a pessoa busca <code>%</code>?</li>
+<li><strong>O banco de papel (em trio, 20 minutos).</strong> Uma pessoa é o programa, outra é o banco, com uma tabela no caderno, e a terceira é a <strong>internet</strong>, que leva os papéis e pode sumir com um. O programa manda dois comandos numa transação. O banco só passa a limpo quando chega o papel do <code>commit</code>. <em>Confira:</em> a internet some com o segundo papel. O que ficou na tabela? E se sumir a <strong>resposta</strong> do <code>commit</code>?</li>
+<li><strong>Onde os dados moram? (no celular)</strong> Escolha um aplicativo seu. Ligue o modo avião e veja o que ainda aparece. <em>Confira:</em> o que apareceu estava guardado onde? E o que sumiu?</li>
+<li><strong>A transação da casa.</strong> Escolha uma tarefa que não pode parar no meio, como trocar o botijão ou formatar o celular. Escreva os passos, o ponto em que não dá mais para voltar e como desfazer antes dele. <em>Confira:</em> onde está o <code>commit</code>?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>O viveiro de mudas.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. A pasta <code>oficina</code> já está na <code>pa7</code>.</p>
+<p>A prefeitura dá mudas de árvore a quem quiser plantar. A responsável pelo viveiro explicou assim:</p>
+<ol>
+<li>“Chega um caminhão com 40 ipês. Se eu já tinha 10, passo a ter 50.”</li>
+<li>“Cada morador leva no máximo 3 mudas no total, somando todas as espécies.”</li>
+<li>“Não dá para entregar o que não tem.”</li>
+<li>“Quando entrego, tiro do estoque <strong>e</strong> anoto quem levou. Já aconteceu de tirar e não anotar.”</li>
+<li>“Uso o código do morador, tipo M1. Não quero nome nem CPF na lista.”</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Tabelas (15 min)</td>
+<td>Um SQL que cria o esquema <code>viveiro</code>, com <code>muda</code> (<code>especie</code>, <code>quantas</code>) e <code>entrega</code> (<code>morador</code>, <code>especie</code>, <code>quantas</code>)</td>
+<td>O banco recusa estoque negativo sozinho</td>
+</tr>
+<tr>
+<td>2. Chegada (15 min)</td>
+<td><code>Viveiro(Banco banco)</code>, <code>receber(especie, quantas)</code> e <code>estoque(especie)</code></td>
+<td><code>pau-d'arco</code> entra sem problema</td>
+</tr>
+<tr>
+<td>3. Entrega (30 min)</td>
+<td><code>entregar(morador, especie, quantas)</code>, que devolve <code>true</code> ou <code>false</code>, e <code>levou(morador)</code></td>
+<td>Uma transação só</td>
+</tr>
+<tr>
+<td>4. Conferir (10 min)</td>
+<td><code>bash com_banco.sh oficina ConfereViveiro</code></td>
+<td>12 de 12</td>
+</tr>
+<tr>
+<td>5. Atacar (10 min)</td>
+<td>Tente uma injeção em cada campo de texto</td>
+<td>Nada muda, e nada aparece a mais</td>
+</tr>
+<tr>
+<td>6. Explicar (5 min)</td>
+<td>Escreva o que acontece se a luz cair entre o <code>UPDATE</code> e o <code>INSERT</code></td>
+<td>Usa a palavra <code>commit</code></td>
+</tr>
+<tr>
+<td>7. Trocar (15 min)</td>
+<td>O colega lê o seu código procurando um <code>+</code> perigoso, uma conexão sem fechar e um <code>UPDATE</code> sem <code>WHERE</code></td>
+<td>Uma anotação para cada item</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Um estoque de conexões.</strong> Abrir uma conexão é lento. Pesquise o que é um <em>pool</em> de conexões e o HikariCP. Meça, com <code>System.nanoTime()</code>, quanto tempo leva o seu <code>abrir()</code> e quanto leva só a consulta.</li>
+<li><strong>O mesmo em Python.</strong> Escreva o <code>buscar</code> com o <code>psycopg</code>. O que faz o papel do <code>?</code>? E do <code>try</code> com recursos?</li>
+<li><strong>Sem escrever SQL.</strong> Pesquise o que é um <strong>ORM</strong>, como o Hibernate. Que parte da <code>ChamadosNoBanco</code> ele escreveria por você? O que você precisaria saber mesmo assim?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O <code>banco.properties</code> <strong>não</strong> está no Git, e o arquivo de exemplo está</li>
+<li>Nenhum valor de fora entra no SQL com <code>+</code></li>
+<li>Os testes do <a href="pa6.html">PA6</a> passam sem mudança, e o contrato passa nos dois lugares</li>
+<li>Os testes usam o esquema <code>teste</code>, e o programa usa o <code>app</code></li>
+<li>O <code>atualizar</code> é uma transação, e um teste prova o <code>rollback</code></li>
+<li>Sem internet, o programa avisa e termina bem</li>
+<li>Uma pessoa de outra equipe rodou o projeto só com o README, e a tag <code>app-v0.7</code> está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que o driver faz, e por que ele não vem com o Java?</li>
+<li>Qual é a diferença entre <code>executeQuery</code> e <code>executeUpdate</code>?</li>
+<li>Por que o <code>ResultSet</code> precisa do <code>next()</code> até quando há uma linha só?</li>
+<li>O que o <code>commit</code> e o <code>rollback</code> fazem?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Reescreva com <code>?</code>: <code>"DELETE FROM recado WHERE autor = '" + autor + "'"</code>. O que alguém conseguiria fazer com a versão original?</li>
+<li>Por que o programa e os testes usam esquemas diferentes?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“O nosso sistema é interno, ninguém vai injetar SQL.” Dê dois motivos para usar <code>?</code> mesmo assim.</li>
+<li>Que regras devem estar no Java, quais no banco e quais nos dois? Dê um exemplo de cada.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — O revisor de segurança.</strong> Escreva em Java, no papel ou no computador, três métodos curtos que leem ou gravam no banco: um com injeção, um com conexão que não fecha e um correto. Troque com um colega, sem dizer qual é qual. Entregue a sua análise dos três métodos dele: o que está errado, o que alguém poderia fazer e a versão consertada.</p>
+<p><strong>Tarefa 2 — A memória do seu software.</strong> Escolha a informação mais importante do programa do seu grupo e guarde num banco de verdade. Entregue o script que cria a tabela, uma classe que é a única a falar com o banco, com <code>inserir</code> e <code>buscar</code>, um teste que grava, lê e compara, e a senha fora do Git. Se duas gravações precisam acontecer juntas, use uma transação. O código entra no repositório por um pedido revisado, na linguagem do projeto.</p>
+<p><strong>Na correção, esteja pronto para:</strong> digitar um apóstrofo e uma tentativa de injeção no seu programa, na frente da turma, e mostrar a linha que impede.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tabela</td>
+<td>O script cria tudo do zero, com chave e pelo menos uma restrição que protege uma regra</td>
+</tr>
+<tr>
+<td>Classe do banco</td>
+<td>Só ela tem SQL, todo valor entra como parâmetro e a conexão sempre fecha</td>
+</tr>
+<tr>
+<td>Teste e segredo</td>
+<td>Grava, lê e compara num lugar separado, e a senha não está no Git nem no histórico</td>
+</tr>
+<tr>
+<td>Explicação</td>
+<td>Mostra por que a injeção não funciona e o que acontece se a rede cair no meio</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-pa7-1"><strong>Questão SAEP PA7.1 — Média.</strong> Numa academia de dança, um programa em Java registra a matrícula em duas tabelas: diminui uma vaga da turma e insere o aluno na lista. Numa tarde, a rede caiu entre os dois comandos: a vaga sumiu, e o aluno não entrou na lista. O que evita esse problema?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Inserir o aluno antes de diminuir a vaga, para que a ordem fique correta.</li>
+<li><strong>B)</strong> Usar uma conexão para cada comando, para que a falha de uma não afete a outra.</li>
+<li><strong>C)</strong> Mostrar uma mensagem de erro e pedir que a recepção confira a lista no fim do dia.</li>
+<li><strong>D)</strong> Executar os dois comandos na mesma transação e só confirmar depois que ambos derem certo.</li>
+</ul>
+<p class="questao" id="questao-saep-pa7-2"><strong>Questão SAEP PA7.2 — Difícil.</strong> Um sistema de uma clínica busca pacientes com <code>"SELECT * FROM paciente WHERE nome = '" + nome + "'"</code>. Depois de um teste de segurança, a equipe soube que dá para listar todos os pacientes pelo campo de busca. Ela também recebeu a reclamação de que o sistema falha ao procurar a paciente “Joana D'Arc”. Qual solução resolve os dois problemas?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Apagar os apóstrofos do texto digitado antes de montar o comando.</li>
+<li><strong>B)</strong> Usar um comando preparado, com um parâmetro no lugar do nome.</li>
+<li><strong>C)</strong> Limitar o campo de busca a 20 caracteres e exigir senha para usar o sistema.</li>
+<li><strong>D)</strong> Capturar a exceção e mostrar “paciente não encontrado”.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>dev.java/learn</strong> e <strong><a href="https://docs.oracle.com/javase/tutorial/jdbc" rel="noopener">docs.oracle.com/javase/tutorial/jdbc</a></strong>, em inglês: o tutorial oficial do JDBC.</li>
+<li><strong><a href="https://jdbc.postgresql.org/documentation" rel="noopener">jdbc.postgresql.org/documentation</a></strong>, em inglês: a página do driver que você usou.</li>
+<li><strong><a href="https://owasp.org" rel="noopener">owasp.org</a></strong>, em inglês: procure <em>SQL Injection Prevention Cheat Sheet</em>, a referência mais usada sobre o assunto.</li>
+<li><strong>MANZANO, J. A. N. G.; COSTA JÚNIOR, R. A.</strong> <em>Programação de computadores com Java</em>. São Paulo: Érica, 2014. Para rever classes, interfaces e exceções.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> O Help Desk lembra de tudo, e ainda assim só quem sabe usar o terminal consegue abrir um chamado. A professora do Lab 2 quer uma <strong>página</strong>. No PA8, você sai do Java por um tempo e escreve a primeira tela com <strong>HTML</strong> e <strong>CSS</strong>. Prepare-se olhando a tela que você desenhou no protótipo: o que nela é título, o que é formulário e o que é lista?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">O que veio de fora?</span></div>
+<p>Em questão com SQL e código juntos, faça duas perguntas. Primeira: que valor veio <strong>de fora</strong>, e ele entrou colado ou como parâmetro? Segunda: quantos comandos precisam valer <strong>juntos</strong>? Se a resposta for mais de um, procure a transação. Desconfie das alternativas que só escondem o erro ou só mudam a ordem.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="pa6.html"><span>Anterior</span><b>PA6</b> Testes que ficam: escreva o conferidor</a><a class="prox" href="anexo.html"><span>Próximo</span><b>Anexo</b> Instalar as linguagens sem administrador</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O banco no ar</a></li><li class="n3"><a href="#passo-2">2. A primeira conversa</a></li><li class="n3"><a href="#passo-3">3. O campo que obedece</a></li><li class="n3"><a href="#passo-4">4. Uma promessa, dois lugares</a></li><li class="n3"><a href="#passo-5">5. Do objeto à linha, e de volta</a></li><li class="n3"><a href="#passo-6">6. Tudo ou nada</a></li><li class="n3"><a href="#passo-7">7. O banco na prova dos sete</a></li><li class="n3"><a href="#passo-8">8. Ligar tudo e entregar</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="t-el capitulo"><a href="pa2.html"><b>PA2</b> Do Python ao Java: tipos, decisões, repetições, métodos e coleções</a></li><li class="t-el capitulo"><a href="pa3.html"><b>PA3</b> Classes e objetos: dados trancados e regras no lugar certo</a></li><li class="t-el capitulo"><a href="pa4.html"><b>PA4</b> Composição, herança e interfaces: cada tipo com a sua regra</a></li><li class="t-el capitulo"><a href="pa5.html"><b>PA5</b> Quando dá errado: exceções, depuração, documentação e registro</a></li><li class="t-el capitulo"><a href="pa6.html"><b>PA6</b> Testes que ficam: escreva o conferidor</a></li><li class="t-el capitulo"><a href="pa7.html" aria-current="page"><b>PA7</b> O Java conversa com o banco</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

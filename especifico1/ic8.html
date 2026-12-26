@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IC8 Na fábrica: OPC UA e coleta automática | Específico I</title>
+<meta name="description" content="IC8, Na fábrica: OPC UA e coleta automática. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">IC8</p>
+<h1>Na fábrica: OPC UA e coleta automática</h1>
+<dl><div><dt>Tempo</dt><dd>9 aulas</dd></div><div><dt>Habilidades</dt><dd>H111, H112</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A máquina que se apresenta</a></li><li class="n3"><a href="#passo-2">2. Três partes, um valor</a></li><li class="n3"><a href="#passo-3">3. Perguntar ou ser avisado</a></li><li class="n3"><a href="#passo-4">4. O coletor</a></li><li class="n3"><a href="#passo-5">5. Da medida à produção</a></li><li class="n3"><a href="#passo-6">6. Escrever, com cuidado</a></li><li class="n3"><a href="#passo-7">7. A ponte para o MQTT</a></li><li class="n3"><a href="#passo-8">8. Ache o defeito</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capIC08">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>Um <strong>coletor</strong> que entra na fábrica, pergunta à máquina o que ela mede e guarda tudo num banco, sem ninguém digitar. E um relatório que responde à pergunta do dono: quanto do tempo a máquina trabalhou <strong>de verdade</strong>?</p></div><div class="arquivos"><p><a class="botao" href="codigo/ic8.zip" download>Baixar os arquivos do IC8</a></p><details><summary>Ver a lista (28 arquivos)</summary><ul><li><a href="codigo/ic8/broker.py">broker.py</a></li><li><a href="codigo/ic8/coletor.py">coletor.py</a></li><li><a href="codigo/ic8/comandar.py">comandar.py</a></li><li><a href="codigo/ic8/conexao.py">conexao.py</a></li><li><a href="codigo/ic8/conferir_coleta.py">conferir_coleta.py</a></li><li><a href="codigo/ic8/escutar.py">escutar.py</a></li><li><a href="codigo/ic8/explorar.py">explorar.py</a></li><li><a href="codigo/ic8/injetora/maquina.json">injetora/maquina.json</a></li><li><a href="codigo/ic8/injetora/pontos.csv">injetora/pontos.csv</a></li><li><a href="codigo/ic8/leitura.py">leitura.py</a></li><li><a href="codigo/ic8/lista/controle.py">lista/controle.py</a></li><li><a href="codigo/ic8/lista/etiqueta.py">lista/etiqueta.py</a></li><li><a href="codigo/ic8/lista/paradas.py">lista/paradas.py</a></li><li><a href="codigo/ic8/lista/test_lista.py">lista/test_lista.py</a></li><li><a href="codigo/ic8/lista/unidades.py">lista/unidades.py</a></li><li><a href="codigo/ic8/maquina.py">maquina.py</a></li><li><a href="codigo/ic8/oee.py">oee.py</a></li><li><a href="codigo/ic8/oficina/PEDIDO.md">oficina/PEDIDO.md</a></li><li><a href="codigo/ic8/oficina/maquina.json">oficina/maquina.json</a></li><li><a href="codigo/ic8/oficina/pontos.csv">oficina/pontos.csv</a></li><li><a href="codigo/ic8/ponte.py">ponte.py</a></li><li><a href="codigo/ic8/quebrada/coletor.py">quebrada/coletor.py</a></li><li><a href="codigo/ic8/quebrada/maquina.json">quebrada/maquina.json</a></li><li><a href="codigo/ic8/quebrada/pontos.csv">quebrada/pontos.csv</a></li><li><a href="codigo/ic8/requirements.txt">requirements.txt</a></li><li><a href="codigo/ic8/test_leitura.py">test_leitura.py</a></li><li><a href="codigo/ic8/test_maquina.py">test_maquina.py</a></li><li><a href="codigo/ic8/test_oee.py">test_oee.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No fundo de quase todo aparelho há uma plaquinha: marca, modelo, tensão, potência. Quem chega para consertar lê a placa e não precisa adivinhar.</p>
+<p>Uma injetora de plástico tem centenas de medidas. Se cada fabricante as chama de um jeito, quem vai coletar precisa de um manual por máquina. O <strong>OPC UA</strong> é um padrão da indústria em que a própria máquina traz a plaquinha, e ela responde a perguntas: o que você mede, em que unidade, até quanto, e o que aceita fazer?</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>No <code>helpdesk-estacao</code>, crie a pasta <code>ic8</code> e copie os arquivos do capítulo. As versões estão fixadas no <code>requirements.txt</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</pre></div>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">versão fixada</span></div>
+<p>A biblioteca <code>asyncua</code> mudou os comandos na versão 3, de dezembro de 2026. Quase todo exemplo da internet ainda é da versão antiga e dá erro na nova. Por isso, o arquivo diz <code>==3.0.1</code>: o que funciona hoje funciona no mês que vem, em qualquer computador. Atualizar é uma decisão, com teste, e não um acidente.</p>
+</div>
+<h3 class="passo" id="passo-1"><span class="num">1</span> A máquina que se apresenta</h3><p> Num terminal, ligue a injetora de mentira. Ela é um servidor OPC UA de verdade, que só atende este computador.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>maquina.py<span class="w"> </span>injetora
+</pre></div>
+<p>Complete <code>percorrer</code> no <code>explorar.py</code>. Ela descreve um nó e, depois, tudo o que está dentro dele. É uma função que chama a si mesma, como abrir pastas dentro de pastas. Em outro terminal:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>explorar.py
+</pre></div>
+<div class="code plain"><pre tabindex="0">3:Injetora3
+  3:Temperatura = 211.4  [Good]
+    0:EngineeringUnits = °C  [Good]
+    0:EURange = de 0 a 300  [Good]
+</pre></div>
+<p>Cada item é um <strong>nó</strong>: um objeto, uma variável, uma propriedade ou um método. O número antes do nome é o <strong>espaço de nomes</strong>, que diz quem batizou aquilo. O <code>0</code> é do próprio padrão.</p>
+<figure id="figura-ic8-1"><a aria-label="Ampliar a figura IC8.1" class="ampliar" href="figuras/figIC81.webp"><img alt="À esquerda, a injetora 3 em forma de árvore: Temperatura em graus, de 0 a 300; Pressao em bar, de 0 a 200; Pecas; MetaPecas, que dá para escrever; e ReconhecerAlarme, que dá para chamar. À direita, uma leitura com três partes: valor 212,4; qualidade boa, ou por que não é; e hora da medida, com o fuso. Embaixo: sem as três, o número engana, porque 0 pode ser frio ou pode ser fio solto.. A máquina diz o que tem, e cada leitura vem com a qualidade e a hora." height="600" loading="lazy" src="figuras/figIC81.webp" width="1600"/></a><figcaption><b>Figura IC8.1</b> A máquina diz o que tem, e cada leitura vem com a qualidade e a hora.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o número pode mudar, o dono não</span></div>
+<p>Hoje o espaço de nomes da injetora é o <code>3</code>. Depois de uma atualização, pode ser o <code>4</code>. O que não muda é o endereço de quem batizou, a <strong>URI</strong>. Por isso o coletor procura pela URI e pergunta à máquina: “que número você deu a este?”. Guardar o <code>3</code> no código é uma bomba com data marcada.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Uma fábrica de lápis tem a máquina <code>Corte1</code>, com a velocidade em cortes por minuto, uma lâmina que se gasta e um botão de troca. (a) Desenhe a árvore dela. (b) O que é variável, o que é propriedade e o que é método? (c) O que dá para escrever? <em>Confira:</em> o desgaste da lâmina é medida ou é ordem?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Três partes, um valor</h3><p> Uma leitura OPC UA traz o <strong>valor</strong>, a <strong>qualidade</strong> e a <strong>hora</strong> em que foi medida. Complete <code>avaliar</code>, no <code>leitura.py</code>:</p>
+<ol>
+<li>A máquina diz que não presta? É <code>sem medida</code>, e o valor não interessa.</li>
+<li>Passou da validade? É <code>velha</code>.</li>
+<li>Está fora da faixa da plaquinha? É <code>impossivel</code>.</li>
+<li>Só então é <code>boa</code>.</li>
+</ol>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_leitura.py
+</pre></div>
+<p>Compare com o seu <a href="ic3.html">IC3</a>: o sensor sem eco não media zero, ele <strong>não media</strong>. Aqui o padrão já nasceu sabendo disso.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Num frigorífico de peixe, chegaram três leituras do túnel: <code>-22</code>, de agora, com qualidade ruim; <code>-21</code>, boa, de vinte minutos atrás; e <code>+180</code>, boa, de agora. (a) O que cada uma é? (b) Qual vai para o gráfico? (c) Qual delas chama alguém? <em>Confira:</em> as três chamam alguém, por motivos diferentes. Quais?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Perguntar ou ser avisado</h3><p> Perguntar de meio em meio segundo a 200 pontos dá 400 perguntas por segundo, quase todas com a mesma resposta. No OPC UA também há <strong>assinatura</strong>: o servidor avisa quando muda.</p>
+<p>Mesmo assim, medida treme. A pressão vai de 85,1 a 85,2 e volta, para sempre. A <strong>faixa morta</strong> diz o que é mudança de verdade. Complete <code>registrar</code>, que grava em três casos:</p>
+<ul>
+<li>é a primeira, ou o valor mudou a faixa morta <strong>ou mais</strong>;</li>
+<li>a medida sumiu, ou voltou;</li>
+<li>faz 60 segundos que nada é gravado, para mostrar que está vivo.</li>
+</ul>
+<figure id="figura-ic8-2"><a aria-label="Ampliar a figura IC8.2" class="ampliar" href="figuras/figIC82.webp"><img alt="Gráfico de 40 leituras de temperatura. Quase todas ficam perto de 210 graus, em pontos cinza, que não foram gravados. Em laranja, 10 gravações: a primeira, algumas mudanças, a subida até 241 graus com a descida, e a volta depois de um trecho sem medida.. Com faixa morta de 2 °C, um quarto das gravações conta a mesma história, com o pico e a falha." height="520" loading="lazy" src="figuras/figIC82.webp" width="1600"/></a><figcaption><b>Figura IC8.2</b> Com faixa morta de 2 °C, um quarto das gravações conta a mesma história, com o pico e a falha.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">a faixa morta sai do processo</span></div>
+<p>Larga demais, ela esconde o defeito. Estreita demais, enche o banco de tremido. A pergunta não é de informática: “que diferença faz alguém agir?”. Quem sabe é a pessoa que opera a máquina. Pergunte e escreva a resposta ao lado do número.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> O coletor</h3><p> O <code>coletor.py</code> já usa o seu <code>leitura.py</code>. Falta dizer o que coletar. Complete o <code>injetora/pontos.csv</code> com cinco pontos: <code>Temperatura</code>, <code>Pressao</code>, <code>Estado</code>, <code>Pecas</code> e <code>Refugo</code>, cada um com a sua faixa morta. Com a máquina ligada:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>coletor.py<span class="w"> </span>injetora<span class="w"> </span><span class="m">25</span>
+python<span class="w"> </span>conferir_coleta.py<span class="w"> </span>injetora
+</pre></div>
+<p>Se vier “linhas demais”, a faixa está estreita. Se o pico não entrou, está larga. Olhe o banco: a unidade não foi digitada por ninguém. Veio da máquina.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Uma usina de asfalto grava a temperatura da mistura, que precisa ficar entre 150 e 170 °C, e o nível do tanque, que baixa 1% por hora. (a) Proponha uma faixa morta para cada um. (b) Quantas linhas por dia dá o nível, se a faixa for 1%? (c) E se for 10%? <em>Confira:</em> a faixa da temperatura pode ser maior do que a distância até o limite?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Da medida à produção</h3><p> O dono não quer saber de graus. Quer saber: a máquina rendeu? A indústria usa o <strong>OEE</strong>, que multiplica três perguntas:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Pergunta</th>
+<th scope="col">Nome</th>
+<th scope="col">Conta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rodou quando devia?</td>
+<td>Disponibilidade</td>
+<td>tempo rodando ÷ tempo planejado</td>
+</tr>
+<tr>
+<td>Rodou no ritmo certo?</td>
+<td>Desempenho</td>
+<td>peças × ciclo ideal ÷ tempo rodando</td>
+</tr>
+<tr>
+<td>Fez peça boa?</td>
+<td>Qualidade</td>
+<td>peças boas ÷ peças</td>
+</tr>
+</tbody>
+</table></div>
+<p>Com 85%, 88% e 96%, o resultado é 72%. Nenhuma das três parece ruim sozinha. Complete <code>tempo_em</code> e <code>oee</code> no <code>oee.py</code>. Na primeira, lembre que o banco só guarda <strong>mudanças</strong>: cada estado vale até o próximo.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_oee.py
+</pre></div>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o número que vira arma</span></div>
+<p>“O OEE do turno da noite é 61%.” Antes de mandar, conte o que está dentro: a falta de matéria-prima entrou como parada? A troca de molde era planejada? O mesmo dado que ajuda a consertar uma máquina pode ser usado para culpar uma pessoa. No relatório, mostre as paradas e as causas, e nunca o nome de quem estava no turno.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Escrever, com cuidado</h3><p> A <code>MetaPecas</code> aceita escrita. Complete <code>mudar_meta</code>, no <code>comandar.py</code>. Ela tem três deveres: recusar o absurdo <strong>antes</strong> de mandar, escrever e <strong>ler de volta</strong>. A máquina pode ter cortado o valor, e só ela sabe.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>comandar.py<span class="w"> </span>meta<span class="w"> </span><span class="m">120</span>
+python<span class="w"> </span>comandar.py<span class="w"> </span>meta<span class="w"> </span><span class="m">900</span>
+python<span class="w"> </span>comandar.py<span class="w"> </span>reconhecer<span class="w"> </span>T01
+</pre></div>
+<p><code>ReconhecerAlarme</code> é um método: você não muda um valor, pede uma ação. E a temperatura? Tente escrever nela e veja a recusa. Quem decide é a máquina.</p>
+<blockquote>
+<p><strong>Antes de seguir.</strong> Escrever numa máquina de verdade move coisas de verdade. A nossa atende só <code>127.0.0.1</code> e sem segurança nenhuma, porque é de mentira. Numa fábrica, o OPC UA trabalha com <strong>certificados</strong> nos dois lados e no modo <em>assinar e cifrar</em>; cada usuário escreve só no que lhe cabe; e o sistema de escritório costuma apenas <strong>ler</strong>. As proteções de emergência ficam na própria máquina, com fio, e nunca dependem de um programa seu.</p>
+</blockquote>
+<h3 class="passo" id="passo-7"><span class="num">7</span> A ponte para o MQTT</h3><p> O seu painel do <a href="ic7.html">IC7</a> só entende MQTT. Complete <code>mensagem</code>, no <code>ponte.py</code>: o tópico <code>fabrica/EQUIPE/injetora3/temperatura</code> e um JSON com <code>valor</code>, <code>unidade</code>, <code>boa</code> e <code>medido_em</code>. Sem medida boa, o valor é <code>null</code>. Com os testes passando, ligue o broker, o <code>escutar.py</code> e a ponte:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_maquina.py
+python<span class="w"> </span>broker.py
+python<span class="w"> </span>escutar.py<span class="w"> </span><span class="s2">"fabrica/#"</span>
+python<span class="w"> </span>ponte.py
+</pre></div>
+<p><strong>Treino rápido (3 minutos).</strong> Uma fábrica de espelhos tem o OPC UA no chão da fábrica e o MQTT no escritório. (a) O que se perde, se a ponte levar só o número? (b) A ponte caiu. Que mensagem <strong>guardada</strong> ficou enganando o painel? (c) Que recurso do <a href="ic7.html">IC7</a> resolve? <em>Confira:</em> quem conta que a ponte morreu?</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Ache o defeito</h3><p> Uma torrefação de café tem um coletor feito com pressa. Ligue a máquina dela e, em outro terminal, rode o coletor de <strong>dentro</strong> da pasta <code>quebrada</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>maquina.py<span class="w"> </span>quebrada
+<span class="nb">cd</span><span class="w"> </span>quebrada<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>python<span class="w"> </span>coletor.py<span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..
+python<span class="w"> </span>conferir_coleta.py<span class="w"> </span>quebrada
+</pre></div>
+<p>São <strong>5</strong> defeitos: três no <code>coletor.py</code> e dois no <code>pontos.csv</code>. O primeiro esconde os outros quatro. Para cada um, anote o que você <strong>viu</strong>, a causa e a correção.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">echo</span><span class="w"> </span><span class="s2">"coleta.db"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>.gitignore
+git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Coletor OPC UA: três partes por leitura, faixa morta e OEE"</span>
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>coletor-v1.0<span class="w"> </span>-m<span class="w"> </span><span class="s2">"A máquina conta, e ninguém digita"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main<span class="w"> </span>coletor-v1.0
+</pre></div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BadNoMatch</code></td>
+<td>O caminho não existe: nome trocado ou espaço de nomes errado</td>
+<td>Rode o <code>explorar.py</code> e procure pela URI</td>
+</tr>
+<tr>
+<td><code>BadUserAccessDenied</code> ou <code>BadNotWritable</code></td>
+<td>O nó não aceita escrita, ou não a sua</td>
+<td>Confira na árvore. Não insista: pergunte</td>
+</tr>
+<tr>
+<td><code>ConnectionRefusedError</code></td>
+<td>A máquina está desligada ou em outra porta</td>
+<td>O <code>maquina.py</code> está rodando?</td>
+</tr>
+<tr>
+<td><code>TypeError</code> com “use from_string” ou “use from_browse_names”</td>
+<td>O exemplo é da versão antiga da biblioteca</td>
+<td>Siga o arquivo do capítulo</td>
+</tr>
+<tr>
+<td>O zero que não é zero</td>
+<td>A qualidade foi ignorada</td>
+<td>Sem medida se grava como vazio</td>
+</tr>
+<tr>
+<td>Todas as medidas têm a hora da chegada</td>
+<td>Usou <code>now()</code> no lugar da hora da medida</td>
+<td><code>SourceTimestamp</code>, que vem com o valor</td>
+</tr>
+<tr>
+<td>O alarme existiu, e o gráfico não mostra</td>
+<td>A faixa morta é maior do que o pico</td>
+<td>Volte ao processo e pergunte</td>
+</tr>
+<tr>
+<td>A máquina “recusou” calada</td>
+<td>Escreveu e não leu de volta</td>
+<td>Leia depois de escrever</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA um cliente <code>asyncua</code> que leia uma temperatura. Rode com a versão deste capítulo. É provável que venha no estilo antigo. Cole a mensagem de erro, diga a versão exata e compare a segunda resposta com a documentação.</p>
+<p>Depois pergunte: “o seu código olha a qualidade da leitura?”. Peça que ela mostre a linha.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Procure, em casa ou na rua, a placa de identificação de três aparelhos: uma geladeira, um elevador e uma bomba de água, por exemplo. Fotografe <strong>só a placa</strong>. Escreva cada uma como uma árvore de nós: o que é propriedade fixa? O que seria variável, se a máquina soubesse falar?</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nó</td>
+<td>Node</td>
+</tr>
+<tr>
+<td>Espaço de nomes</td>
+<td>Namespace</td>
+</tr>
+<tr>
+<td>Percorrer, explorar</td>
+<td>Browse</td>
+</tr>
+<tr>
+<td>Qualidade da leitura</td>
+<td>Status code, quality</td>
+</tr>
+<tr>
+<td>Hora da medida, na origem</td>
+<td>Source timestamp</td>
+</tr>
+<tr>
+<td>Faixa morta</td>
+<td>Deadband</td>
+</tr>
+<tr>
+<td>Assinatura</td>
+<td>Subscription</td>
+</tr>
+<tr>
+<td>Unidade de engenharia</td>
+<td>Engineering unit</td>
+</tr>
+<tr>
+<td>Eficiência global do equipamento</td>
+<td>Overall equipment effectiveness (OEE)</td>
+</tr>
+<tr>
+<td>Refugo</td>
+<td>Scrap</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Faça o <code>turno.py</code>, que lê o <code>coleta.db</code> da injetora e escreve o relatório: segundos planejados, produzindo e parada, peças, refugo e o OEE. O ciclo ideal é de 0,5 segundo. Atenção: o contador de peças da máquina <strong>volta a zero</strong> no meio da coleta. <em>Confira:</em> a sua conta de peças dá negativo? Em 25 segundos, a disponibilidade fica perto de 80%.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>. Os programas estão na pasta <code>lista</code>, todos em Python, com os testes no <code>test_lista.py</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Objeto, variável, propriedade ou método?</strong> Classifique: a esteira 2, a velocidade dela, “metros por segundo”, “parar” e o número de série. <em>Confira:</em> só um deles faz alguma coisa acontecer.</li>
+<li><strong>Boa, velha, impossível ou sem medida?</strong> Faixa de 0 a 100, validade de 10 segundos: 40 há 3 s; 40 há 40 s; 140 há 1 s; e qualquer valor com qualidade ruim. <em>Confira:</em> passe os quatro no seu <code>avaliar</code>.</li>
+<li><strong>Grava ou não grava?</strong> Faixa morta 5, com o último gravado em 50. Chegam, em ordem: 53, 55, 58, 61 e 60. <em>Confira:</em> gravam o 55 e o 61. Por que o 58, não?</li>
+<li><strong>OEE de cabeça.</strong> Uma máquina rodou metade do tempo, no ritmo certo, e metade das peças prestou. <em>Confira:</em> dá 25%. Qual das duas metades você atacaria primeiro, e por quê?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Pergunte à máquina.</strong> Sem olhar o <code>maquina.json</code>, descubra pelo <code>explorar.py</code>: quantas variáveis há, quais aceitam escrita e qual é o maior valor possível da pressão. <em>Confira:</em> são seis variáveis, e uma aceita escrita.</li>
+<li><strong>A fábrica de gelatina.</strong> Uma máquina fala em °F, outra em K, outra em psi. Complete <code>lista/unidades.py</code>. <em>Confira:</em> os dois testes das unidades passam. Por que recusar a unidade estranha é melhor do que deixar passar?</li>
+<li><strong>Os guarda-chuvas parados.</strong> O dono quer as paradas de 30 segundos ou mais. Complete <code>lista/paradas.py</code>. <em>Confira:</em> o teste das paradas passa. Cem paradinhas de 20 segundos são quantos minutos? Onde elas aparecem no OEE?</li>
+<li><strong>O preço de cada faixa.</strong> Rode a coleta com a faixa da temperatura em 0, 1, 2, 5 e 40. Anote as linhas gravadas e o maior valor. <em>Confira:</em> em qual delas a história se perde?</li>
+<li><strong>Duas máquinas.</strong> Ligue a <code>injetora</code> e, em outro terminal, a <code>oficina</code>, com <code>export MAQUINA=opc.tcp://127.0.0.1:4841/fabrica</code>. <em>Confira:</em> explore a segunda com a mesma variável. O que muda no coletor para atender as duas?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>O coletor que não desiste.</strong> Desligue a máquina no meio da coleta. O que acontece? Faça o coletor tentar de novo a cada 5 segundos e gravar a falha. <em>Confira:</em> o banco mostra o buraco, com começo e fim?</li>
+<li><strong>Alarme com memória.</strong> Conte quantas vezes a temperatura passou de 230 °C, e não quantas leituras passaram. <em>Confira:</em> por volta completa da máquina, é uma vez só. Que ideia do <a href="ic1.html">IC1</a> evita contar duas?</li>
+<li><strong>Quem pode o quê.</strong> Escreva a tabela de permissões da injetora para operador, técnico, gerente e o sistema de chamados. <em>Confira:</em> compare com o mínimo necessário do <a href="ic6.html">IC6</a>. O gerente precisa escrever?</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>MQTT ou OPC UA?</strong> Escolha para: 500 medidores de água na cidade, um torno novo, um celular que acompanha a estufa e um robô de pintura. <em>Confira:</em> onde importa a descrição rica, e onde importa gastar pouco? Os dois podem conviver?</li>
+<li><strong>A prancheta.</strong> Liste cinco erros que uma pessoa comete ao anotar números de hora em hora. <em>Confira:</em> quais o coletor resolve, e qual erro novo ele traz?</li>
+<li><strong>O fuso da fábrica.</strong> A máquina grava em UTC, o painel mostra a hora de Brasília, e a matriz fica em Lisboa. Uma peça foi feita às <code>02:10</code> UTC do dia 8. <em>Confira:</em> em Brasília, foi às 23h10 do dia 7. Em que dia ela entra no relatório?</li>
+<li><strong>A fábrica de bolas.</strong> Peso que foge do normal é defeito chegando. Complete <code>lista/controle.py</code>. <em>Confira:</em> o teste do controle passa. O que acontece se a referência já tiver bolas ruins dentro?</li>
+<li><strong>As etiquetas da fábrica de escadas.</strong> Toda máquina tem um código, e gente digita errado. Complete <code>lista/etiqueta.py</code>. <em>Confira:</em> os dois testes da etiqueta passam. Por que recusar minúscula, se dava para consertar?</li>
+<li><strong>Máquina humana (em trio, 20 minutos, sem computador).</strong> Um é a <strong>máquina</strong> e tem um papel com seis nós, que os outros não veem. Um é o <strong>explorador</strong> e só pergunta: “o que há dentro de…?” e “qual é o valor de…?”. O terceiro anota a árvore e as leituras, com qualidade. <em>Confira:</em> a árvore anotada é igual ao papel? Em quantas perguntas?</li>
+<li><strong>O medidor de casa (no celular).</strong> Anote a leitura do medidor de luz ou de água em três horários do mesmo dia. <em>Confira:</em> valor, unidade, hora e qualidade. O que seria uma leitura “velha” na conta do mês?</li>
+<li><strong>O OEE da tarefa (em casa).</strong> Meça uma tarefa da casa, como lavar a louça: tempo planejado, tempo fazendo, itens feitos e itens que voltaram para lavar. <em>Confira:</em> calcule os três números. Qual deles surpreendeu?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A fábrica de giz da dona Norma.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. O pedido completo está em <code>oficina/PEDIDO.md</code>.</p>
+<p>A dona Norma faz giz há quarenta anos e explicou assim:</p>
+<ol>
+<li>“Se seca demais, quebra. Se seca de menos, vira farelo. Um grau já faz diferença.”</li>
+<li>“De vez em quando a esteira para um tiquinho, ninguém vê, e queima uma fornada.”</li>
+<li>“A umidade desce devagar. Não precisa me contar de cada décimo.”</li>
+<li>“Às vezes o aparelho marca zero, e eu sei que não é zero. Isso não pode ir para o papel.”</li>
+<li>“Quem mexe na máquina é o Ademir. Computador nenhum mexe.”</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Perguntar (10 min)</td>
+<td>Três perguntas que você faria antes de começar</td>
+<td>Quanto tempo dura um “tiquinho”?</td>
+</tr>
+<tr>
+<td>2. Explorar (10 min)</td>
+<td>A árvore da máquina, com o <code>explorar.py</code></td>
+<td>Os três pontos, com unidade e faixa</td>
+</tr>
+<tr>
+<td>3. Coletar (25 min)</td>
+<td>O <code>pontos.csv</code> e a coleta</td>
+<td><code>python conferir_coleta.py oficina</code> dá <code>OK</code></td>
+</tr>
+<tr>
+<td>4. Contar (20 min)</td>
+<td>Um programa que lista as paradas da esteira, com hora e duração</td>
+<td>Achou a parada curta?</td>
+</tr>
+<tr>
+<td>5. Entregar (10 min)</td>
+<td>A <code>ficha.md</code>, com o motivo de cada faixa</td>
+<td>A frase 1 e a frase 3 estão nela</td>
+</tr>
+<tr>
+<td>6. Trocar (15 min)</td>
+<td>O colega muda uma faixa morta escondido</td>
+<td>Você descobre qual, só pelo banco?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Com certificado.</strong> A documentação da <code>asyncua</code> mostra como criar um certificado e usar o modo <em>SignAndEncrypt</em>. Faça a injetora recusar quem não tem.</li>
+<li><strong>O modelo pronto.</strong> Existem <em>companion specifications</em>: árvores combinadas entre fabricantes, por tipo de máquina. Procure a das injetoras, a OPC 40077, antiga EUROMAP 77, e compare os nomes com os nossos.</li>
+<li><strong>A máquina de 1995.</strong> Muitas máquinas só falam <strong>Modbus</strong>, em que uma medida é só um número numa posição. Pesquise e responda: o que a ponte de Modbus para OPC UA precisa saber, que a máquina não conta?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li><code>test_leitura.py</code>, <code>test_oee.py</code> e <code>test_maquina.py</code> passam</li>
+<li>O <code>explorar.py</code> mostra a árvore inteira da injetora</li>
+<li><code>python conferir_coleta.py injetora</code> dá OK</li>
+<li>A meta absurda é recusada antes de chegar à máquina</li>
+<li>A ponte publica, e a leitura sem medida vai como <code>null</code></li>
+<li>Os 5 defeitos da torrefação estão anotados: o que vi, a causa e a correção</li>
+<li>A tag <code>coletor-v1.0</code> está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Quais são as três partes de uma leitura?</li>
+<li>O que é faixa morta?</li>
+<li>Por que procurar pela URI, e não pelo número?</li>
+<li>Quais são as três perguntas do OEE?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Faixa morta 2, último gravado 30. Chegam 31, 32 e 33. O que é gravado?</li>
+<li>A máquina devia rodar 400 minutos e rodou 300. Com ciclo ideal de 1 minuto, fez 270 peças, e 27 foram refugadas. Qual é o OEE?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“O gráfico mostra zero às 3 h, então o forno apagou.” O que você confere antes de acordar alguém?</li>
+<li>Por que o sistema de escritório costuma só ler?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — A máquina da vida real.</strong> Escolha uma máquina que você já viu trabalhando: uma máquina de pão, de sorvete, de costura, uma bomba de combustível. Desenhe a árvore dela com pelo menos cinco nós, com unidade e faixa. Para dois deles, escolha a faixa morta e diga quem você ouviria para decidir. Imagine uma parada escondida, daquelas que ninguém anota, e como ela apareceria nos dados.</p>
+<p><strong>Tarefa 2 — As três partes no seu software.</strong> Com o grupo, achem no programa de vocês um dado que chega de fora: digitado, importado ou vindo de outro serviço. Hoje dá para saber <strong>quando</strong> ele nasceu e <strong>se é confiável</strong>? Acrescentem o que falta, com um teste para o dado ausente, que não pode virar zero nem texto vazio na tela. Tudo por um pedido revisado.</p>
+<p><strong>Na correção, esteja pronto para:</strong> receber três leituras minhas, dizer o que cada uma é e mostrar, no seu programa, o que aparece quando o dado não veio.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Árvore</td>
+<td>Cinco nós ou mais, com unidade, faixa e tipo certo</td>
+</tr>
+<tr>
+<td>Faixa morta</td>
+<td>Sai do processo, com quem decidiria</td>
+</tr>
+<tr>
+<td>Dado de fora</td>
+<td>Tem hora e confiança, e a ausência aparece como ausência, com teste</td>
+</tr>
+<tr>
+<td>Explicação</td>
+<td>Classifica as três leituras e justifica</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ic8-1"><strong>Questão SAEP IC8.1 — Média.</strong> Um sistema recebe, de um forno industrial, o valor <code>0</code>, com a qualidade “falha do sensor” e a hora de agora. O forno trabalha entre 180 e 220 °C. O que o sistema deve registrar?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> O valor 0 °C, porque é o que a máquina informou.</li>
+<li><strong>B)</strong> O valor 200 °C, que é a média da faixa de trabalho.</li>
+<li><strong>C)</strong> Que não há medida naquele horário, com o motivo informado, sem gravar o zero como temperatura.</li>
+<li><strong>D)</strong> Nada, porque leituras com falha não têm utilidade.</li>
+</ul>
+<p class="questao" id="questao-saep-ic8-2"><strong>Questão SAEP IC8.2 — Difícil.</strong> Um coletor registra a pressão de uma prensa somente quando ela muda 10 bar ou mais. A pressão normal é de 90 bar, e a máquina corre risco a partir de 98 bar. Depois de um acidente, o histórico mostrava 90 bar o dia inteiro. Qual foi a falha de projeto, e qual é a correção adequada?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> A faixa morta era maior do que a distância até o limite de risco. Deve ser menor do que ela, definida com quem conhece o processo.</li>
+<li><strong>B)</strong> O banco de dados perdeu registros. Deve-se trocar o banco por um mais rápido.</li>
+<li><strong>C)</strong> O coletor deveria gravar todas as leituras, sem nenhum filtro, para sempre.</li>
+<li><strong>D)</strong> O sensor estava descalibrado. Deve-se somar 10 bar a todas as leituras.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong><a href="https://reference.opcfoundation.org" rel="noopener">reference.opcfoundation.org</a></strong>: a especificação aberta do OPC UA, em inglês. Comece pela parte 1, com a visão geral.</li>
+<li><strong><a href="https://pypi.org/" rel="noopener">pypi.org</a>/project/asyncua</strong>: a biblioteca do capítulo, com o caminho para o guia de mudança da versão 3.</li>
+<li><strong><a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a></strong>: os módulos <code>statistics</code> e <code>datetime</code>.</li>
+<li><strong>ALMEIDA, P. S. D. Indústria 4.0.</strong> Érica, 2019. Os capítulos sobre integração de sistemas na fábrica.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> A injetora faz a peça, e alguém precisa tirá-la de lá. Um braço de metal, rápido e forte, que repete o mesmo gesto dez mil vezes e não enxerga quem está na frente. No IC9, você ensina um <strong>robô</strong> a pegar e largar: onde ele alcança, a que velocidade, com quanta carga, e o que o faz parar. Prepare-se: estique o braço, feche os olhos e toque o próprio nariz. Como o seu corpo sabia o caminho?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Valor, qualidade e hora</span></div>
+<p>Em questão de coleta, desconfie do zero e do “sempre igual”. Procure a alternativa que registra a <strong>ausência</strong> e a que ouve o processo. As erradas inventam um número, culpam o banco de dados ou trocam o filtro ruim por filtro nenhum.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ic7.html"><span>Anterior</span><b>IC7</b> MQTT: dispositivos que publicam e assinam</a><a class="prox" href="anexo.html"><span>Próximo</span><b>Anexo</b> Instalar as linguagens sem administrador</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A máquina que se apresenta</a></li><li class="n3"><a href="#passo-2">2. Três partes, um valor</a></li><li class="n3"><a href="#passo-3">3. Perguntar ou ser avisado</a></li><li class="n3"><a href="#passo-4">4. O coletor</a></li><li class="n3"><a href="#passo-5">5. Da medida à produção</a></li><li class="n3"><a href="#passo-6">6. Escrever, com cuidado</a></li><li class="n3"><a href="#passo-7">7. A ponte para o MQTT</a></li><li class="n3"><a href="#passo-8">8. Ache o defeito</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="t-el capitulo"><a href="pa2.html"><b>PA2</b> Do Python ao Java: tipos, decisões, repetições, métodos e coleções</a></li><li class="t-el capitulo"><a href="pa3.html"><b>PA3</b> Classes e objetos: dados trancados e regras no lugar certo</a></li><li class="t-el capitulo"><a href="pa4.html"><b>PA4</b> Composição, herança e interfaces: cada tipo com a sua regra</a></li><li class="t-el capitulo"><a href="pa5.html"><b>PA5</b> Quando dá errado: exceções, depuração, documentação e registro</a></li><li class="t-el capitulo"><a href="pa6.html"><b>PA6</b> Testes que ficam: escreva o conferidor</a></li><li class="t-el capitulo"><a href="pa7.html"><b>PA7</b> O Java conversa com o banco</a></li><li class="t-el capitulo"><a href="pa8.html"><b>PA8</b> A primeira tela: HTML e CSS</a></li><li class="t-el capitulo"><a href="pa9.html"><b>PA9</b> A página que reage: JavaScript</a></li><li class="t-el capitulo"><a href="pa10.html"><b>PA10</b> A tela conversa com o Java</a></li><li class="t-el capitulo"><a href="pa11.html"><b>PA11</b> Help Desk 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Internet das Coisas</a></li><li class="t-bd capitulo"><a href="ic1.html"><b>IC1</b> O que é Internet das Coisas: da estação ao laboratório conectado</a></li><li class="t-bd capitulo"><a href="ic2.html"><b>IC2</b> O ESP32 por dentro: C++, bits, registradores e interrupções</a></li><li class="t-bd capitulo"><a href="ic3.html"><b>IC3</b> Sensores: presença, distância, calibração e filtro</a></li><li class="t-bd capitulo"><a href="ic4.html"><b>IC4</b> Atuadores: servo, motor e relé</a></li><li class="t-bd capitulo"><a href="ic5.html"><b>IC5</b> Por onde a informação anda: Wi-Fi, Bluetooth, RFID, rádio e satélite</a></li><li class="t-bd capitulo"><a href="ic6.html"><b>IC6</b> Redes para dispositivos: endereço, roteador e segurança</a></li><li class="t-bd capitulo"><a href="ic7.html"><b>IC7</b> MQTT: dispositivos que publicam e assinam</a></li><li class="t-bd capitulo"><a href="ic8.html" aria-current="page"><b>IC8</b> Na fábrica: OPC UA e coleta automática</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

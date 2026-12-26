@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PA5 Quando dá errado: exceções, depuração, documentação e registro | Específico I</title>
+<meta name="description" content="PA5, Quando dá errado: exceções, depuração, documentação e registro. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">PA5</p>
+<h1>Quando dá errado: exceções, depuração, documentação e registro</h1>
+<dl><div><dt>Tempo</dt><dd>9 aulas</dd></div><div><dt>Habilidades</dt><dd>H102, H103, H104</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Leia a queda</a></li><li class="n3"><a href="#passo-2">2. Pare o programa e olhe dentro</a></li><li class="n3"><a href="#passo-3">3. Exceções que obrigam a pensar</a></li><li class="n3"><a href="#passo-4">4. O diário do programa</a></li><li class="n3"><a href="#passo-5">5. A cópia de segurança</a></li><li class="n3"><a href="#passo-6">6. Quem segura a queda</a></li><li class="n3"><a href="#passo-7">7. A caça</a></li><li class="n3"><a href="#passo-8">8. A documentação que sai do código</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capPA05">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>Um Help Desk que <strong>não some com o trabalho</strong> quando algo dá errado. Ele encerra com cuidado, guarda uma cópia dos chamados e anota num <strong>registro</strong> o que aconteceu, com data e lugar. O código ganha uma documentação que se abre no navegador, e você ganha um método para achar defeitos sem adivinhar.</p></div><div class="arquivos"><p><a class="botao" href="codigo/pa5.zip" download>Baixar os arquivos do PA5</a></p><details><summary>Ver a lista (23 arquivos)</summary><ul><li><a href="codigo/pa5/caca/ConfereKaraoke.java">caca/ConfereKaraoke.java</a></li><li><a href="codigo/pa5/caca/Karaoke.java">caca/Karaoke.java</a></li><li><a href="codigo/pa5/lista/ConfereDiario.java">lista/ConfereDiario.java</a></li><li><a href="codigo/pa5/lista/ConferePlacar.java">lista/ConferePlacar.java</a></li><li><a href="codigo/pa5/lista/ConfereTentativas.java">lista/ConfereTentativas.java</a></li><li><a href="codigo/pa5/lista/ConfereVacina.java">lista/ConfereVacina.java</a></li><li><a href="codigo/pa5/oficina/.gitattributes">oficina/.gitattributes</a></li><li><a href="codigo/pa5/oficina/.gitignore">oficina/.gitignore</a></li><li><a href="codigo/pa5/oficina/confere/ConferePesagem.java">oficina/confere/ConferePesagem.java</a></li><li><a href="codigo/pa5/oficina/pesagens.txt">oficina/pesagens.txt</a></li><li><a href="codigo/pa5/oficina/rodar.sh">oficina/rodar.sh</a></li><li><a href="codigo/pa5/registro/.gitattributes">registro/.gitattributes</a></li><li><a href="codigo/pa5/registro/.gitignore">registro/.gitignore</a></li><li><a href="codigo/pa5/registro/confere/ConfereAvisos.java">registro/confere/ConfereAvisos.java</a></li><li><a href="codigo/pa5/registro/confere/ConfereErros.java">registro/confere/ConfereErros.java</a></li><li><a href="codigo/pa5/registro/confere/ConfereHelpDesk.java">registro/confere/ConfereHelpDesk.java</a></li><li><a href="codigo/pa5/registro/confere/ConfereRegistro.java">registro/confere/ConfereRegistro.java</a></li><li><a href="codigo/pa5/registro/confere/ConfereTipos.java">registro/confere/ConfereTipos.java</a></li><li><a href="codigo/pa5/registro/confere/ConfereVida.java">registro/confere/ConfereVida.java</a></li><li><a href="codigo/pa5/registro/entrada_cortada.txt">registro/entrada_cortada.txt</a></li><li><a href="codigo/pa5/registro/rodar.sh">registro/rodar.sh</a></li><li><a href="codigo/pa5/registro/src/.gitkeep">registro/src/.gitkeep</a></li><li><a href="codigo/pa5/treino/Viagem.java">treino/Viagem.java</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>O <a href="pa4.html">PA4</a> pediu para apagar o <code>0</code> do fim do <code>entrada.txt</code> e rodar. O programa caiu, e os chamados do dia foram junto. Ficou uma pergunta: quando algo dá errado de madrugada, sem ninguém olhando a tela, como a equipe descobre <strong>o que</strong> aconteceu?</p>
+<p>Hoje, a resposta é “não descobre”. A mensagem aparece na tela, a janela fecha, e no dia seguinte alguém diz: “deu um erro lá”. Este capítulo troca essa frase por três coisas: a <strong>linha</strong>, a <strong>hora</strong> e o <strong>motivo</strong>.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Crie a pasta <code>pa5</code> no <code>helpdesk-modelagem</code> e copie os arquivos do capítulo. O trabalho principal é na pasta <code>registro</code>. Copie para a <code>registro/src</code> todas as classes do <a href="pa4.html">PA4</a>. O <code>rodar.sh</code> deste capítulo tem uma mudança pequena: dispensa um aviso do compilador sobre exceções próprias, que não interessa aqui. Use este também no <code>helpdesk-app</code>.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Leia a queda</h3><p> A <code>entrada_cortada.txt</code> abre dois chamados e acaba no meio do terceiro. Rode:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>registro
+bash<span class="w"> </span>rodar.sh<span class="w"> </span>&lt;<span class="w"> </span>entrada_cortada.txt
+</pre></div>
+<figure id="figura-pa5-1"><a aria-label="Ampliar a figura PA5.1" class="ampliar" href="figuras/figPA51.webp"><img alt="O texto de uma pilha de chamadas, com quatro partes marcadas. 1, o tipo da exceção: NullPointerException. 2, a mensagem: não dá para chamar strip, porque o readln devolveu null. 3, a primeira linha: at Leitura.lerTexto, linha 5, onde o erro nasceu. 4, as linhas de baixo: Principal.criar, linha 53, e Principal.main, linha 25, quem chamou quem.. A pilha de chamadas. De cima para baixo: onde nasceu, quem chamou, quem chamou quem chamou. As suas linhas podem ter outros números." height="560" loading="lazy" src="figuras/figPA51.webp" width="1600"/></a><figcaption><b>Figura PA5.1</b> A pilha de chamadas. De cima para baixo: onde nasceu, quem chamou, quem chamou quem chamou. As suas linhas podem ter outros números.</figcaption></figure>
+<p>Leia em voz alta, de baixo para cima: “o <code>main</code> chamou o <code>criar</code>, que chamou o <code>lerTexto</code>, que pediu uma linha e recebeu <code>null</code>”. O <code>IO.readln</code> devolve <code>null</code> quando a entrada acaba. Não é um defeito do Java: é um caso que o programa não previu.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">exceção e pilha de chamadas</span></div>
+<p>Uma <strong>exceção</strong> é um objeto que diz “não dá para continuar daqui”. Ela interrompe o método e <strong>sobe</strong> para quem o chamou, e para quem chamou este, até alguém tratar. Se ninguém trata, o programa cai e mostra a <strong>pilha de chamadas</strong>, em inglês <em>stack trace</em>: a lista de quem estava esperando quem. Quando as primeiras linhas são da biblioteca, com <code>java.</code>, desça até a primeira que é <strong>sua</strong>.</p>
+</div>
+<p>O conserto fica num lugar só. Crie a classe <code>EntradaEncerrada</code>:</p>
+<div class="code java"><div class="cbar"><span>EntradaEncerrada.java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// EntradaEncerrada.java</span>
+<span class="cm">/** A entrada acabou antes de a pessoa escolher sair. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">EntradaEncerrada</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">RuntimeException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">EntradaEncerrada</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">super</span><span class="p">(</span><span class="s">"a entrada acabou"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>Na <code>Leitura</code>, um método que todos os outros vão usar:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">lerLinha</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">pergunta</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">linha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IO</span><span class="p">.</span><span class="na">readln</span><span class="p">(</span><span class="n">pergunta</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">linha</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">EntradaEncerrada</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">linha</span><span class="p">.</span><span class="na">strip</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>Troque <strong>todos</strong> os <code>IO.readln</code> do projeto, menos este, por <code>lerLinha</code>. No <code>Principal</code>, são dois. O programa ainda cai, e agora diz por quê.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Um aplicativo de planetário caiu com esta pilha:</p>
+<div class="code plain"><pre tabindex="0">java.lang.ArithmeticException: / by zero
+	at Orbita.periodo(Orbita.java:31)
+	at Planeta.anosAte(Planeta.java:58)
+	at Tela.desenhar(Tela.java:112)
+	at Principal.main(Principal.java:9)
+</pre></div>
+<p>(a) Em que linha a conta falhou? (b) Quem pediu o período? (c) O valor zero pode ter vindo de outro lugar? <em>Confira:</em> a linha 31 é onde <strong>doeu</strong>. Diga em que ordem você abriria os arquivos para achar onde o zero nasceu.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Pare o programa e olhe dentro</h3><p> Nem todo defeito derruba o programa. O <code>Viagem.java</code>, da pasta <code>treino</code>, soma três trechos: 120, 80 e 45. Deveria dar 245:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">java<span class="w"> </span>treino/Viagem.java
+</pre></div>
+<div class="code plain"><pre tabindex="0">Total: 125 km
+</pre></div>
+<p>Nenhuma exceção, nenhuma pilha. Em vez de encher o código de <code>println</code>, use o <strong>depurador</strong> do VS Code:</p>
+<ol>
+<li>Abra o <code>Viagem.java</code> e clique à esquerda do número da linha do <code>total += trechos[i]</code>. Aparece uma bolinha vermelha: é o <strong>ponto de parada</strong>.</li>
+<li>Aperte <strong>F5</strong>. O programa roda até ali e congela, <strong>antes</strong> de executar a linha.</li>
+<li>No painel <strong>Variáveis</strong>, veja <code>i</code>, <code>total</code> e <code>trechos[i]</code>.</li>
+<li>Aperte <strong>F10</strong> para executar uma linha por vez, sem entrar nos métodos. <strong>F11</strong> entra no método da linha. <strong>F5</strong> segue até a próxima parada.</li>
+</ol>
+<p>Antes de cada F10, diga em voz alta quanto o <code>total</code> <strong>vai</strong> valer. Quando o painel discordar de você, achou o lugar. Na primeira parada, quanto vale o <code>i</code>? Conserte e rode de novo.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">uma suspeita de cada vez</span></div>
+<p>Depurar não é mexer até funcionar. É um experimento: (1) reproduza o erro com a menor entrada possível; (2) escreva uma suspeita; (3) olhe <strong>um</strong> lugar que a confirma ou derruba; (4) mude <strong>uma</strong> coisa; (5) rode de novo. Se mudou três coisas e funcionou, você não sabe qual delas era, nem se as outras duas estragaram algo.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Num jogo de damas, a peça some quando chega à última linha do tabuleiro. O código tem <code>lerJogada</code>, <code>mover</code>, <code>virarDama</code> e <code>desenhar</code>. Onde você põe o <strong>primeiro</strong> ponto de parada, e que variáveis quer ver? <em>Confira:</em> escreva a suspeita antes do lugar. Um ponto no <code>desenhar</code> mostra o quê, se o defeito está no <code>virarDama</code>?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Exceções que obrigam a pensar</h3><p> No <a href="pa4.html">PA4</a>, o menu perguntava <code>if (chamado == null)</code>. Basta alguém esquecer essa linha para o programa cair. Existe um tipo de exceção que o <strong>compilador</strong> não deixa esquecer. Crie o <code>ChamadoNaoEncontrado</code>:</p>
+<div class="code java"><div class="cbar"><span>ChamadoNaoEncontrado.java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// ChamadoNaoEncontrado.java</span>
+<span class="cm">/** Alguém pediu um chamado com um número que não existe. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ChamadoNaoEncontrado</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">ChamadoNaoEncontrado</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">numero</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">super</span><span class="p">(</span><span class="s">"não existe o chamado "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">numero</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>E no <code>HelpDesk</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Chamado</span><span class="w"> </span><span class="nf">pegar</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">numero</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">ChamadoNaoEncontrado</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buscar</span><span class="p">(</span><span class="n">numero</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">chamado</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ChamadoNaoEncontrado</span><span class="p">(</span><span class="n">numero</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">chamado</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>O <code>throws</code> avisa quem chama: “isto pode falhar assim”. Use o <code>pegar</code> no menu <strong>sem</strong> nenhum <code>try</code> e compile:</p>
+<div class="code plain"><pre tabindex="0">error: unreported exception ChamadoNaoEncontrado; must be caught or declared to be thrown
+</pre></div>
+<p>São as duas saídas: <strong>tratar</strong>, com <code>catch</code>, ou <strong>avisar que sobe</strong>, com <code>throws</code>. No menu, trate junto com a recusa do chamado:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">                    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">mudar</span><span class="p">(</span><span class="n">desk</span><span class="p">.</span><span class="na">pegar</span><span class="p">(</span><span class="n">Leitura</span><span class="p">.</span><span class="na">lerInteiro</span><span class="p">(</span><span class="s">"Número: "</span><span class="p">)),</span><span class="w"> </span><span class="n">opcao</span><span class="p">,</span><span class="w"> </span><span class="n">carla</span><span class="p">,</span><span class="w"> </span><span class="n">agora</span><span class="p">);</span>
+<span class="w">                    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">ChamadoNaoEncontrado</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">IllegalStateException</span><span class="w"> </span><span class="n">erro</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Não deu: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">erro</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<span class="w">                    </span><span class="p">}</span>
+</pre></div>
+<p>Aqui, o <code>mudar</code> é um método com o <code>assumir</code> e o <code>resolver</code>, sem <code>try</code> dentro. Confira:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">bash<span class="w"> </span>rodar.sh<span class="w"> </span>ConfereErros
+</pre></div>
+<p>São 6 casos.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">verificada ou não verificada</span></div>
+<p>Quem herda de <code>Exception</code> é <strong>verificada</strong>: o compilador obriga a tratar ou declarar. Serve para o que pode acontecer num programa <strong>certo</strong>: o arquivo sumiu, a rede caiu, o número não existe. Quem herda de <code>RuntimeException</code> é <strong>não verificada</strong>: serve para enganos de quem programa, como usar um <code>null</code>, e para o que quase ninguém no caminho saberia resolver, como a <code>EntradaEncerrada</code>, que só o <code>main</code> trata.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Num aplicativo de câmera, verificada ou não verificada? (a) o cartão de memória encheu; (b) o programador pediu a foto de posição -1; (c) a foto foi apagada por outro aplicativo; (d) o método recebeu <code>null</code> no lugar do filtro. <em>Confira:</em> são duas de cada. Em quais o usuário pode fazer alguma coisa?</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> O diário do programa</h3><p> Um <strong>registro</strong>, em inglês <em>log</em>, é um arquivo que só cresce: uma linha para cada acontecimento, com data e nível. Crie a classe <code>Registro</code>:</p>
+<div class="code java"><div class="cbar"><span>Registro.java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1">// Registro.java</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.Files</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.Path</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.StandardOpenOption</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.time.LocalDateTime</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.time.temporal.ChronoUnit</span><span class="p">;</span>
+
+<span class="cm">/** O diário do programa: uma linha por acontecimento, num arquivo que só cresce. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Registro</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Path</span><span class="w"> </span><span class="n">arquivo</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">Registro</span><span class="p">(</span><span class="n">Path</span><span class="w"> </span><span class="n">arquivo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">arquivo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">arquivo</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** Anota algo esperado, como a abertura de um chamado. */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">info</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">mensagem</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">escrever</span><span class="p">(</span><span class="s">"INFO"</span><span class="p">,</span><span class="w"> </span><span class="n">mensagem</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">escrever</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">nivel</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">mensagem</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">linha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="p">.</span><span class="na">now</span><span class="p">().</span><span class="na">truncatedTo</span><span class="p">(</span><span class="n">ChronoUnit</span><span class="p">.</span><span class="na">SECONDS</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nivel</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mensagem</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"\n"</span><span class="p">;</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Files</span><span class="p">.</span><span class="na">writeString</span><span class="p">(</span><span class="n">arquivo</span><span class="p">,</span><span class="w"> </span><span class="n">linha</span><span class="p">,</span><span class="w"> </span><span class="n">StandardOpenOption</span><span class="p">.</span><span class="na">CREATE</span><span class="p">,</span><span class="w"> </span><span class="n">StandardOpenOption</span><span class="p">.</span><span class="na">APPEND</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">IOException</span><span class="w"> </span><span class="n">falha</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">err</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Não consegui escrever no registro: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">falha</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p><code>CREATE</code> cria o arquivo se ele não existe, e <code>APPEND</code> escreve no <strong>fim</strong>, sem apagar. Repare no <code>catch</code>: se o registro falhar, ele avisa e <strong>segue</strong>. Um diário não pode derrubar o programa que ele acompanha.</p>
+<p>Falta o método <code>erro(String mensagem, Exception erro)</code>, que escreve no nível <code>ERRO</code> a mensagem, a exceção e o lugar, separados por <code>|</code>. A própria exceção, juntada a um texto, mostra o tipo e a mensagem. O lugar sai deste método, que pula as linhas da biblioteca, como você fez no Passo 1. Elas têm o nome de um <strong>módulo</strong>, como <code>java.base</code>, e as suas não têm:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="cm">/** A primeira linha da pilha que não é da biblioteca do Java. */</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">ondeNasceu</span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">erro</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">StackTraceElement</span><span class="w"> </span><span class="n">passo</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">erro</span><span class="p">.</span><span class="na">getStackTrace</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">passo</span><span class="p">.</span><span class="na">getModuleName</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">passo</span><span class="p">.</span><span class="na">toString</span><span class="p">();</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"lugar desconhecido"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>Agora o <a href="pa4.html">PA4</a> paga a promessa. O <code>HelpDesk</code> já avisa quem cumpre a interface <code>Avisador</code>. Escreva duas classes que a cumprem:</p>
+<ul>
+<li><code>AvisoNoRegistro</code> recebe um <code>Registro</code> no construtor e anota o número, o tipo e a mensagem, com <code>info</code>: <code>#1 (conta): recebido, prazo de 2 h</code>.</li>
+<li><code>AvisoDuplo</code> recebe <strong>dois</strong> avisadores e repassa cada aviso para os dois.</li>
+</ul>
+<p>No <code>HelpDesk</code>, você não muda <strong>nenhuma</strong> linha.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> A cópia de segurança</h3><p> O registro conta o que aconteceu, e não devolve os chamados. Enquanto o banco de dados não chega, no PA7, guarde uma cópia ao sair. Crie a classe <code>Copia</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">salvar</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Chamado</span><span class="o">&gt;</span><span class="w"> </span><span class="n">chamados</span><span class="p">,</span><span class="w"> </span><span class="n">Path</span><span class="w"> </span><span class="n">arquivo</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">BufferedWriter</span><span class="w"> </span><span class="n">saida</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Files</span><span class="p">.</span><span class="na">newBufferedWriter</span><span class="p">(</span><span class="n">arquivo</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">saida</span><span class="p">.</span><span class="na">write</span><span class="p">(</span><span class="s">"numero;sala;tipo;prioridade;situacao;problema\n"</span><span class="p">);</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">chamados</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">saida</span><span class="p">.</span><span class="na">write</span><span class="p">(</span><span class="n">chamado</span><span class="p">.</span><span class="na">getNumero</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">";"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">limpar</span><span class="p">(</span><span class="n">chamado</span><span class="p">.</span><span class="na">getSala</span><span class="p">())</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">";"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">tipo</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">";"</span>
+<span class="w">                        </span><span class="o">+</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">getPrioridade</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">";"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">getSituacao</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">";"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">limpar</span><span class="p">(</span><span class="n">chamado</span><span class="p">.</span><span class="na">getProblema</span><span class="p">())</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"\n"</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">chamados</span><span class="p">.</span><span class="na">size</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>O <code>try</code> com parênteses fecha o arquivo <strong>sempre</strong>, com erro ou sem erro. É o <code>with</code> do Python. O <code>limpar</code> é seu: troca <code>;</code> por <code>,</code>, porque o ponto e vírgula separa as colunas. Os <code>import</code> são quatro, e o VS Code sugere cada um.</p>
+<p>Este método não tem <code>catch</code>. Ele não sabe o que dizer à pessoa, e por isso <strong>avisa que sobe</strong>. Quem decide é o <code>Principal</code>.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">bash<span class="w"> </span>rodar.sh<span class="w"> </span>ConfereRegistro
+</pre></div>
+<p>São 12 casos. Uma linha de “Não consegui escrever no registro” no meio é esperada: um dos casos provoca a falha de propósito.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o que não vai para o registro</span></div>
+<p>O registro é lido por gente que não precisa saber da vida dos outros, e costuma ficar guardado por muito tempo. Nunca anote senha, documento, telefone ou o texto que a pessoa digitou. Por isso, o <code>AvisoNoRegistro</code> escreve o número do chamado, e não o problema: em “esqueci a senha, era…”, o problema <strong>é</strong> um segredo. A LGPD, do <a href="md3.html">MD3</a>, vale também para arquivos de log.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> O aplicativo de uma farmácia anotou estas linhas. Quais podem ficar? (a) <code>INFO pedido 812 enviado</code>; (b) <code>ERRO login recusado para maria@exemplo.com, senha digitada: gato77</code>; (c) <code>INFO cliente comprou remédio para pressão</code>; (d) <code>ERRO falha ao falar com o banco | java.net.ConnectException | Pagamento.java:77</code>. <em>Confira:</em> ficam duas. Reescreva as outras duas de um jeito que ainda ajude a equipe.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Quem segura a queda</h3><p> Cada camada trata o que <strong>sabe</strong> tratar, e o <code>main</code> segura o que sobrou:</p>
+<figure id="figura-pa5-2"><a aria-label="Ampliar a figura PA5.2" class="ampliar" href="figuras/figPA52.webp"><img alt="Quatro caixas empilhadas, do main até lerLinha. Uma seta sobe a partir de lerLinha, com EntradaEncerrada, passa por criar e por atender, que não tratam, e chega ao main, que encerra com cuidado. Outra seta sai de pegar, com ChamadoNaoEncontrado, e para em atender, que mostra Não deu e continua o menu. Embaixo, uma faixa: finally guarda a cópia nos dois casos.. O número errado para no menu, e o programa segue. A entrada encerrada sobe até o main, e o programa termina bem." height="650" loading="lazy" src="figuras/figPA52.webp" width="1600"/></a><figcaption><b>Figura PA5.2</b> O número errado para no menu, e o programa segue. A entrada encerrada sobe até o main, e o programa termina bem.</figcaption></figure>
+<p>Passe o menu inteiro para um método <code>atender(HelpDesk desk, Registro registro)</code> e deixe o <code>main</code> assim:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Registro</span><span class="w"> </span><span class="n">registro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Registro</span><span class="p">(</span><span class="n">Path</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"registro.log"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">HelpDesk</span><span class="w"> </span><span class="n">desk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HelpDesk</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">AvisoDuplo</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">AvisoNaTela</span><span class="p">(),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AvisoNoRegistro</span><span class="p">(</span><span class="n">registro</span><span class="p">)));</span>
+<span class="w">        </span><span class="n">registro</span><span class="p">.</span><span class="na">info</span><span class="p">(</span><span class="s">"programa aberto"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">atender</span><span class="p">(</span><span class="n">desk</span><span class="p">,</span><span class="w"> </span><span class="n">registro</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">EntradaEncerrada</span><span class="w"> </span><span class="n">erro</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">();</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"A entrada acabou. Encerrando com cuidado."</span><span class="p">);</span>
+<span class="w">            </span><span class="n">registro</span><span class="p">.</span><span class="na">info</span><span class="p">(</span><span class="s">"encerrado porque a entrada acabou"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">RuntimeException</span><span class="w"> </span><span class="n">erro</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Algo deu errado. Os detalhes estão no registro."</span><span class="p">);</span>
+<span class="w">            </span><span class="n">registro</span><span class="p">.</span><span class="na">erro</span><span class="p">(</span><span class="s">"falha no menu"</span><span class="p">,</span><span class="w"> </span><span class="n">erro</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">guardarCopia</span><span class="p">(</span><span class="n">desk</span><span class="p">,</span><span class="w"> </span><span class="n">registro</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>O <code>finally</code> roda <strong>sempre</strong>: na saída normal, na entrada encerrada e na falha. A <code>EntradaEncerrada</code> vem antes da <code>RuntimeException</code>, que é a mãe dela: o primeiro <code>catch</code> que serve é o que vale.</p>
+<p>Escreva o <code>guardarCopia</code>: chama o <code>Copia.salvar</code> com o arquivo <code>copia.csv</code>, anota no registro quantos chamados foram, e, se vier uma <code>IOException</code>, avisa a pessoa e registra o erro. Nos dois <code>catch</code> do menu, anote também a recusa, com <code>info</code>. Rode a entrada cortada:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">bash<span class="w"> </span>rodar.sh<span class="w"> </span>&lt;<span class="w"> </span>entrada_cortada.txt
+cat<span class="w"> </span>registro.log
+cat<span class="w"> </span>copia.csv
+</pre></div>
+<div class="code plain"><pre tabindex="0">2027-06-07T08:03:42 INFO programa aberto
+2027-06-07T08:03:42 INFO #1 (conta): recebido, prazo de 2 h
+2027-06-07T08:03:42 INFO #2 (comum): recebido, prazo de 24 h
+2027-06-07T08:03:42 INFO #2 (comum): passou do prazo
+2027-06-07T08:03:42 INFO encerrado porque a entrada acabou
+2027-06-07T08:03:42 INFO cópia com 2 chamados
+</pre></div>
+<p>Rode outra vez. O registro cresceu, e a cópia foi substituída. É isso que você quer de cada um?</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> A caça</h3><p> Na pasta <code>caca</code>, a classe <code>Karaoke</code> tem <strong>cinco</strong> defeitos. Um derruba o programa, três dão resultado errado, e um está <strong>escondido</strong> por um <code>catch</code> vazio. Leia os comentários da classe: eles dizem o que cada método promete.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>../caca
+javac<span class="w"> </span>-d<span class="w"> </span>bin<span class="w"> </span>*.java
+java<span class="w"> </span>-Dstdout.encoding<span class="o">=</span>UTF-8<span class="w"> </span>-cp<span class="w"> </span>bin<span class="w"> </span>ConfereKaraoke
+</pre></div>
+<p>Conserte um por vez, até aparecer 13 de 13. Para cada defeito, escreva no <code>lista.md</code>:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">O que pedir</th>
+<th scope="col">O que esperava</th>
+<th scope="col">O que veio</th>
+<th scope="col">Onde estava</th>
+<th scope="col">Como achei</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chamar()</code> com a fila vazia</td>
+<td><code>ninguém</code></td>
+<td><code>IndexOutOfBoundsException</code></td>
+<td></td>
+<td>A pilha: a primeira linha minha</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pelo menos um precisa ser achado com o depurador.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">relatar um defeito</span></div>
+<p>“Não funciona” obriga a outra pessoa a adivinhar. Um bom relato tem quatro partes, na ordem: <strong>o que fiz</strong>, passo a passo; <strong>o que esperava</strong>; <strong>o que aconteceu</strong>, com a mensagem copiada, e não contada; e <strong>onde</strong>, com a versão do programa. Se outra pessoa segue os passos e vê o mesmo erro, metade do conserto está feita.</p>
+</div>
+<h3 class="passo" id="passo-8"><span class="num">8</span> A documentação que sai do código</h3><p> Você já escreve <code>/** … */</code> acima das classes. Esse comentário tem nome: <strong>Javadoc</strong>. Com três marcas, ele vira um contrato completo:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * Entrega o chamado com esse número. Use quando ele precisa existir.</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param numero o número que a pessoa informou</span>
+<span class="cm">     * @return o chamado, que nunca é null</span>
+<span class="cm">     * @throws ChamadoNaoEncontrado se nenhum chamado tem esse número</span>
+<span class="cm">     */</span>
+</pre></div>
+<p>Documente assim o <code>pegar</code>, o <code>lerLinha</code>, o <code>Copia.salvar</code> e o <code>Registro.erro</code>. Depois gere as páginas:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>../registro
+javadoc<span class="w"> </span>-quiet<span class="w"> </span>-package<span class="w"> </span>-Xdoclint:all,-missing<span class="w"> </span>-encoding<span class="w"> </span>UTF-8<span class="w"> </span>-d<span class="w"> </span>doc<span class="w"> </span>src/*.java
+</pre></div>
+<p>Abra o <code>doc/index.html</code> no navegador e procure o <code>HelpDesk</code>. É o mesmo formato da documentação oficial do Java. Se você errar o nome de um <code>@param</code>, o comando acusa.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">comentário que ajuda e comentário que atrapalha</span></div>
+<p>O código já diz <strong>o que</strong> faz. O comentário diz o que ele não consegue dizer: <strong>por que</strong> é assim, o que pode dar errado e o que prometer a quem usa. <code>i++; // soma 1 ao i</code> só ocupa espaço. <code>// a lista é uma cópia: apagar daqui não apaga de lá</code> poupa uma tarde. E comentário mentiroso é pior que nenhum: quem muda o código muda o comentário no mesmo commit.</p>
+</div>
+<p>Por fim, a equipe. O registro, a cópia e a pasta <code>doc</code> são <strong>gerados</strong>, e não vão para o GitHub: confira o <code>.gitignore</code> do capítulo e atualize o do <code>helpdesk-app</code>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Ramo</th>
+<th scope="col">Leva</th>
+<th scope="col">Quem revisa confere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>erros</code></td>
+<td>As duas exceções, a <code>Leitura</code>, o <code>pegar</code> e o <code>ConfereErros</code></td>
+<td>6 de 6, e nenhum <code>IO.readln</code> fora do <code>lerLinha</code></td>
+</tr>
+<tr>
+<td><code>registro</code></td>
+<td><code>Registro</code>, <code>AvisoNoRegistro</code>, <code>AvisoDuplo</code>, <code>Copia</code> e o <code>ConfereRegistro</code></td>
+<td>12 de 12, e nenhum dado de pessoa no registro</td>
+</tr>
+<tr>
+<td><code>queda</code></td>
+<td><code>Principal</code>, <code>.gitignore</code> e <code>rodar.sh</code></td>
+<td>A entrada cortada termina bem e deixa os dois arquivos</td>
+</tr>
+<tr>
+<td><code>javadoc</code></td>
+<td>Os comentários</td>
+<td>O comando não acusa nada, e as frases ajudam quem nunca viu o código</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>pull
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>app-v0.5<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Registro, cópia de segurança e documentação"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>app-v0.5
+</pre></div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unreported exception ...; must be caught or declared to be thrown</code></td>
+<td>O método chamado declara uma exceção verificada</td>
+<td>Trate com <code>catch</code> ou acrescente <code>throws</code></td>
+</tr>
+<tr>
+<td><code>exception ... is never thrown in body of corresponding try statement</code></td>
+<td>Nada dentro do <code>try</code> lança essa exceção</td>
+<td>Tire o <code>catch</code>, ou ponha a linha certa dentro do <code>try</code></td>
+</tr>
+<tr>
+<td><code>exception ... has already been caught</code></td>
+<td>O <code>catch</code> da mãe veio antes do da filha</td>
+<td>Ponha a mais específica primeiro</td>
+</tr>
+<tr>
+<td><code>unreachable statement</code></td>
+<td>Há uma linha depois do <code>throw</code> ou do <code>return</code></td>
+<td>Ela nunca rodaria: mude de lugar</td>
+</tr>
+<tr>
+<td>O erro some, e o resultado sai errado</td>
+<td>Um <code>catch</code> vazio engoliu a exceção</td>
+<td>Trate, registre ou deixe subir</td>
+</tr>
+<tr>
+<td>O registro só tem a última linha</td>
+<td>Faltou o <code>APPEND</code></td>
+<td><code>StandardOpenOption.APPEND</code></td>
+</tr>
+<tr>
+<td>O ponto de parada não para</td>
+<td>O programa foi aberto sem depurar, ou a linha não é executada</td>
+<td>Use F5, e ponha o ponto numa linha que roda</td>
+</tr>
+<tr>
+<td><code>error: @param name not found</code></td>
+<td>O nome no Javadoc não é o do parâmetro</td>
+<td>Copie o nome exato</td>
+</tr>
+<tr>
+<td>O <code>registro.log</code> apareceu no GitHub</td>
+<td>Ele entrou num commit antes do <code>.gitignore</code></td>
+<td><code>git rm --cached registro.log</code> e novo commit</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Cole a pilha inteira numa IA, com o método onde ela nasceu, e pergunte: “o que esta pilha diz, linha por linha, e que valor pode ter causado isso?”. Peça a <strong>causa</strong>, e não o conserto. Tire antes qualquer dado de pessoa que tenha vindo na mensagem.</p>
+<p>Cuidado com um conserto muito comum: embrulhar tudo em <code>try { … } catch (Exception e) { }</code>. O erro some da tela e continua no programa. Se a sugestão for essa, pergunte: “como vou saber que isso falhou?”.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Leia a pilha de um erro seu, fotografada, e escreva a história dela em uma frase, de baixo para cima. É um treino de cinco minutos que funciona no ônibus, sem internet. Se estiver num compilador no navegador, provoque três exceções diferentes de propósito e anote a mensagem de cada uma.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exceção</td>
+<td>Exception</td>
+</tr>
+<tr>
+<td>Lançar, tratar</td>
+<td>To throw, to catch</td>
+</tr>
+<tr>
+<td>Pilha de chamadas</td>
+<td>Stack trace, call stack</td>
+</tr>
+<tr>
+<td>Exceção verificada</td>
+<td>Checked exception</td>
+</tr>
+<tr>
+<td>Depurar, depurador</td>
+<td>To debug, debugger</td>
+</tr>
+<tr>
+<td>Ponto de parada</td>
+<td>Breakpoint</td>
+</tr>
+<tr>
+<td>Executar uma linha por vez</td>
+<td>Step over</td>
+</tr>
+<tr>
+<td>Registro</td>
+<td>Log</td>
+</tr>
+<tr>
+<td>Reproduzir o erro</td>
+<td>To reproduce the error</td>
+</tr>
+<tr>
+<td>Cópia de segurança</td>
+<td>Backup</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A cópia nova apaga a antiga. Se o programa cair no meio da escrita, você perde as <strong>duas</strong>. Mude o <code>Copia.salvar</code>: escreva primeiro em <code>copia.csv.tmp</code> e, só depois de fechar, troque de nome com <code>Files.move(temporario, arquivo, StandardCopyOption.REPLACE_EXISTING)</code>. <em>Confira:</em> o <code>ConfereRegistro</code> continua 12 de 12. Lance uma exceção de propósito no meio do laço e mostre que a cópia antiga sobreviveu inteira.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Leia a pilha.</strong> <code>java.lang.NumberFormatException: For input string: "12,5"</code>, <code>at java.base/java.lang.Integer.parseInt(Integer.java:661)</code>, <code>at Balanca.pesar(Balanca.java:14)</code>, <code>at Caixa.somar(Caixa.java:40)</code>. (a) Que linha é sua e foi a primeira a falhar? (b) O que a pessoa digitou? (c) O <code>parseInt</code> tem defeito? <em>Confira:</em> são dois problemas no valor digitado, para quem espera um inteiro.</li>
+<li><strong>Compila?</strong> O método <code>abrir()</code> declara <code>throws IOException</code>. Quais versões de <code>static void ler()</code> compilam? (a) chama <code>abrir()</code> e mais nada; (b) chama dentro de um <code>try</code>, com <code>catch (IOException e)</code>; (c) chama, e o <code>ler</code> declara <code>throws IOException</code>; (d) chama dentro de um <code>try</code>, com <code>catch (RuntimeException e)</code>; (e) chama dentro de um <code>try</code>, com <code>catch (Exception e)</code>. <em>Confira:</em> são três. Qual das três você usaria por último?</li>
+<li><strong>Que letras saem?</strong> <code>print("A"); try { print("B"); Integer.parseInt(t); print("C"); } catch (NumberFormatException e) { print("D"); } finally { print("E"); } print("F");</code>. Escreva a saída para <code>t</code> igual a <code>"7"</code> e a <code>"x"</code>. <em>Confira:</em> quatro letras aparecem nas duas saídas.</li>
+<li><strong>Para quem é a mensagem?</strong> Diga se cada frase serve para a tela, para o registro ou para nenhum dos dois: (a) “Erro inesperado.”; (b) “Não consegui salvar. Confira se há espaço no disco e tente de novo.”; (c) “falha ao salvar | java.nio.file.AccessDeniedException | Copia.java:22”; (d) “Você digitou errado!”. <em>Confira:</em> uma para cada lugar, e duas para reescrever.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O contrato por escrito.</strong> Escreva o Javadoc completo do <code>HelpDesk.guardar</code> e do <code>Chamado.reabrir</code>, com <code>@param</code> e <code>@throws</code>. <em>Confira:</em> o comando do Passo 8 não acusa nada. Um colega que não olha o código consegue dizer quando cada um recusa?</li>
+<li><strong>O freezer das vacinas.</strong> Um posto anota a temperatura do freezer à mão. Crie a exceção verificada <code>MedidaInvalida</code> e a classe <code>Termometro</code>, com <code>static double ler(String digitado)</code>, que aceita vírgula ou ponto e espaços nas pontas. Recusa o que não é número e o que está fora de -50 a 60 graus. A mensagem mostra o que foi digitado entre <code>&lt;</code> e <code>&gt;</code>. <em>Confira:</em> na pasta <code>lista</code>, os 6 casos ficam certos:</li>
+</ol>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">javac<span class="w"> </span>-d<span class="w"> </span>bin<span class="w"> </span>ConfereVacina.java
+java<span class="w"> </span>-Dstdout.encoding<span class="o">=</span>UTF-8<span class="w"> </span>-cp<span class="w"> </span>bin<span class="w"> </span>ConfereVacina
+</pre></div>
+<ol start="7">
+<li><strong>O placar da gincana.</strong> Um arquivo tem linhas como <code>Azul;30</code>. Crie <code>Placar</code>, com <code>ler(Path arquivo)</code>, que soma os pontos por equipe e devolve quantas linhas aproveitou; <code>pontos(String equipe)</code>; e <code>getRuins()</code>. Linha em branco não conta, linha ruim é contada e <strong>não para</strong> a leitura, e arquivo que não existe sobe como <code>IOException</code>. <em>Confira:</em> o <code>ConferePlacar</code> mostra 5 de 5. Por que a linha ruim é tratada dentro do laço, e não fora?</li>
+<li><strong>Provoque a falha.</strong> Faça o <code>guardarCopia</code> falhar de verdade: apague o <code>copia.csv</code> e crie uma <strong>pasta</strong> com esse nome. Rode e saia. <em>Confira:</em> a pessoa recebe um aviso que entende, o registro tem uma linha <code>ERRO</code> com o lugar, e o programa termina sem pilha na tela. Depois apague a pasta.</li>
+<li><strong>O erro que ninguém previu.</strong> Ponha de propósito uma linha defeituosa no <code>mostrar</code>, como <code>desk.getChamados().get(99)</code>. Rode a opção 2 e leia só o <code>registro.log</code>. <em>Confira:</em> sem olhar o código, um colega diz a classe e a linha. Desfaça depois.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>O <code>catch</code> que mente.</strong> <code>try { salvar(); } catch (Exception e) { } System.out.println("Salvo!");</code>. Escreva três coisas que podem dar errado aqui e o que a pessoa vê em cada uma. Reescreva. <em>Confira:</em> “Salvo!” só aparece quando salvou.</li>
+<li><strong>A causa por trás.</strong> Quando o <code>Placar</code> troca uma <code>NumberFormatException</code> por uma exceção sua, o erro original se perde. Pesquise o construtor <code>Exception(String mensagem, Throwable causa)</code> e mude a <code>MedidaInvalida</code> do exercício 6 para guardar a causa. <em>Confira:</em> a pilha mostra uma parte com <code>Caused by:</code>. Para quem ela serve?</li>
+<li><strong>Quanto o diário cresce?</strong> Meça o tamanho do seu <code>registro.log</code> e o número de linhas. Uma rede de 40 escolas abre 200 chamados por dia em cada uma, com 4 linhas por chamado. <em>Confira:</em> calcule o tamanho em um ano e proponha uma regra: quando começar um arquivo novo e quando apagar os velhos.</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>O álbum de erros.</strong> Monte uma tabela com dez mensagens que você já recebeu desde o <a href="pa1.html">PA1</a>: a mensagem, o que ela quer dizer em português e o primeiro lugar em que você olha. <em>Confira:</em> pelo menos três são do compilador e três são de quando o programa roda.</li>
+<li><strong>Pare só quando importa.</strong> No VS Code, clique com o botão direito num ponto de parada e edite a <strong>condição</strong>. Faça um laço de 1 a 1000 que soma os múltiplos de 7 e pare só quando o <code>i</code> for 700. <em>Confira:</em> quanto vale a soma nessa parada, antes de somar o 700? Quantas vezes você apertaria F5 sem a condição?</li>
+<li><strong>Conserte o método.</strong> Ache os quatro problemas: <code>static int idade(String t) { try { int n = Integer.parseInt(t); } catch (Exception e) { return 0; } System.out.println("ok"); return n; }</code>. <em>Confira:</em> um impede a compilação. Os outros são sobre quem recebe o resultado: o que 0 quer dizer? E -5? E por que <code>Exception</code>?</li>
+<li><strong>Tentar de novo.</strong> A rede caiu, e às vezes basta tentar outra vez. Crie a interface <code>Acao</code>, com <code>void executar() throws IOException</code>, e a classe <code>Tentativas</code>, com <code>static int repetir(int maximo, Acao acao) throws IOException</code>, que devolve em qual tentativa deu certo. Se nenhuma der, lança o <strong>último</strong> erro. Uma <code>IllegalArgumentException</code> sobe na hora. <em>Confira:</em> o <code>ConfereTentativas</code> mostra 4 de 4. Por que não adianta repetir um endereço errado?</li>
+<li><strong>O leitor do diário.</strong> Crie a classe <code>Diario</code>, com <code>contar(List&lt;String&gt; linhas)</code>, que devolve um <code>Map</code> com quantas linhas há em cada nível, e <code>primeiraFalha(List&lt;String&gt; linhas)</code>, que devolve a data da primeira linha <code>ERRO</code>, ou <code>nenhuma</code>. <em>Confira:</em> o <code>ConfereDiario</code> mostra 4 de 4. Uma das linhas tem a palavra ERRO no meio da mensagem e é <code>INFO</code>.</li>
+<li><strong>O detetive (em trio, 20 minutos).</strong> Uma pessoa põe <strong>um</strong> defeito num programa que funciona, sem que ele deixe de compilar. A segunda usa o programa e escreve o relato em quatro partes, sem ver o código. A terceira conserta usando só o relato e o depurador. Troquem os papéis. <em>Confira:</em> contem as perguntas que a terceira pessoa precisou fazer. Quanto melhor o relato, menos perguntas.</li>
+<li><strong>Colecione mensagens (no celular)</strong> Durante dois dias, guarde capturas de três mensagens de erro de aplicativos ou sites, sem dados pessoais. <em>Confira:</em> dê uma nota de 0 a 2 para cada: diz o que houve? Diz o que fazer? Reescreva a pior.</li>
+<li><strong>O diário da casa.</strong> Escolha algo que falha às vezes, como a internet, o chuveiro ou o ônibus, e registre por três dias: data, hora, nível e o que aconteceu. <em>Confira:</em> o seu registro responde “quando costuma falhar?”. O que você deveria ter anotado e não anotou?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A balança da cooperativa.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Copie a pasta <code>oficina</code> para dentro da <code>pa5</code>.</p>
+<p>Uma cooperativa de reciclagem pesa o que cada pessoa traz. A balança gera um arquivo, e alguém completa à mão. O que se sabe:</p>
+<ol>
+<li>“Cada linha é a pessoa, o material e os quilos. Às vezes vem com vírgula.”</li>
+<li>“Recebemos papel, vidro, metal e plastico. O sistema da balança não tem acento.”</li>
+<li>“Quando uma linha vem torta, o programa antigo parava, e a gente perdia o dia inteiro.”</li>
+<li>“Preciso saber <strong>qual</strong> linha está torta e por quê, para corrigir no caderno.”</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Ler (10 min)</td>
+<td>Abra o <code>pesagens.txt</code> e marque as linhas que você recusaria, com o motivo</td>
+<td>São quatro recusadas e uma em branco</td>
+</tr>
+<tr>
+<td>2. Pesagem (30 min)</td>
+<td>Crie a pasta <code>src</code>, com a exceção verificada <code>LinhaInvalida</code> e a classe <code>Pesagem</code>: <code>static Pesagem ler(String linha)</code>, <code>getPessoa()</code>, <code>getMaterial()</code> e <code>getGramas()</code>, um <code>int</code></td>
+<td>Cada recusa tem uma mensagem diferente</td>
+</tr>
+<tr>
+<td>3. Importador (25 min)</td>
+<td>A classe <code>Importador</code>, com <code>importar(Path arquivo)</code>, <code>getAceitas()</code>, que devolve quantas, <code>getRecusadas()</code>, uma <code>List&lt;String&gt;</code> com textos como <code>linha 3: …</code>, e <code>gramasDe(String material)</code></td>
+<td><code>bash rodar.sh ConferePesagem</code> mostra 11 de 11</td>
+</tr>
+<tr>
+<td>4. Fechamento (15 min)</td>
+<td>Um <code>Principal</code> que mostra o total de cada material e as recusadas, e avisa bem se o arquivo não existe</td>
+<td>O papel dá 12500 g</td>
+</tr>
+<tr>
+<td>5. Registro (15 min)</td>
+<td>Traga o seu <code>Registro</code> e anote o começo, o fim e quantas linhas foram recusadas</td>
+<td>Nenhum nome de pessoa no arquivo</td>
+</tr>
+<tr>
+<td>6. Documentar (10 min)</td>
+<td>Javadoc nos métodos públicos do <code>Importador</code></td>
+<td>O comando não acusa nada</td>
+</tr>
+<tr>
+<td>7. Trocar (15 min)</td>
+<td>O colega escreve um <code>pesagens2.txt</code> tentando derrubar o seu programa</td>
+<td>Ele não consegue, ou você ganha um relato em quatro partes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>O registro de fábrica.</strong> O Java já traz o <code>java.util.logging</code>. Faça a sua classe <code>Registro</code> usar um <code>Logger</code> com um <code>FileHandler</code> por dentro, sem mudar os métodos públicos. O que ele faz que o seu não faz? Que níveis existem além de INFO e ERRO?</li>
+<li><strong>O depurador que não para.</strong> Um <strong>logpoint</strong> escreve uma mensagem sem parar o programa e sem mudar o código. Crie um no laço do <code>Viagem.java</code>, que mostre <code>i</code> e <code>total</code>. Quando ele é melhor que um ponto de parada?</li>
+<li><strong>De volta ao Python.</strong> Em Python não há exceção verificada. Releia o seu <code>helpdesk.py</code> do <a href="md5.html">MD5</a> e marque os lugares em que o Java obrigaria a tratar. Isso é proteção ou incômodo? Pesquise o que o Kotlin decidiu.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li><code>ConfereErros</code>, <code>ConfereRegistro</code> e os conferidores do <a href="pa4.html">PA4</a> mostram tudo certo</li>
+<li>A entrada cortada termina com aviso, registro e cópia, sem pilha na tela</li>
+<li>Não existe nenhum <code>catch</code> vazio</li>
+<li>O registro não tem senha, nome nem texto digitado por alguém</li>
+<li>O <code>Karaoke</code> passa nos 13 casos, e a tabela dos cinco defeitos está no <code>lista.md</code></li>
+<li>O <code>javadoc</code> não acusa nada</li>
+<li>A tag <code>app-v0.5</code> está no GitHub, sem <code>registro.log</code>, <code>copia.csv</code> nem <code>doc</code></li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que a primeira linha <code>at</code> da pilha diz? E a última?</li>
+<li>Quando o bloco <code>finally</code> roda?</li>
+<li>Que diferença há entre <code>throw</code> e <code>throws</code>?</li>
+<li>O que é um ponto de parada?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Um método declara <code>throws IOException</code>, e quem o chama também. Quem precisa tratar no fim?</li>
+<li>Por que o <code>catch (EntradaEncerrada erro)</code> vem antes do <code>catch (RuntimeException erro)</code>?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Coloquei <code>catch (Exception e)</code> em tudo, e o programa nunca mais caiu.” Isso é bom? O que se perdeu?</li>
+<li>O registro ajuda a consertar e pode expor pessoas. Escreva uma regra para a sua equipe que equilibre as duas coisas.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — A história de um defeito.</strong> Ache um defeito real num programa <strong>seu</strong>, de qualquer capítulo ou do ano passado. Entregue o relato em quatro partes, a pilha ou uma captura do depurador parado no lugar certo, a suspeita que estava <strong>errada</strong>, se houve uma, e o conserto. Se não achar nenhum, teste com entrada vazia, com um número enorme e com o arquivo que falta.</p>
+<p><strong>Tarefa 2 — O que pode falhar no seu software.</strong> Liste três falhas que podem acontecer com o programa do seu grupo <strong>mesmo com o código certo</strong>: rede, arquivo, sensor, permissão, pessoa. Para cada uma, escreva o que a pessoa vai ver na tela, o que vai para o registro e o que o programa faz depois: tenta de novo, segue sem aquilo ou encerra. Programe <strong>uma</strong> delas, na linguagem do projeto ou em Java, e provoque a falha para mostrar que funciona. O código entra no repositório por um pedido revisado.</p>
+<p><strong>Na correção, esteja pronto para:</strong> ver a sua falha provocada na hora e dizer, só pelo registro, o que aconteceu.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Falhas</td>
+<td>As três são reais, e cada uma tem uma decisão do que fazer depois</td>
+</tr>
+<tr>
+<td>Mensagem</td>
+<td>A tela diz o que houve e o próximo passo, sem termo técnico</td>
+</tr>
+<tr>
+<td>Registro</td>
+<td>Tem hora, nível e lugar, sem dado de pessoa</td>
+</tr>
+<tr>
+<td>Explicação</td>
+<td>Reconstrói o que aconteceu só pelo registro</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-pa5-1"><strong>Questão SAEP PA5.1 — Média.</strong> Um sistema de estacionamento rotativo parou com a mensagem abaixo.</p>
+<div class="code plain"><pre tabindex="0">java.lang.NullPointerException: Cannot invoke "Vaga.getSetor()" because "vaga" is null
+	at Tarifa.calcular(Tarifa.java:27)
+	at Caixa.cobrar(Caixa.java:63)
+	at Principal.main(Principal.java:18)
+</pre></div>
+<p>Por onde o técnico deve começar a investigação?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Pela linha 18 de <code>Principal</code>, porque é a última da pilha e foi a que falhou.</li>
+<li><strong>B)</strong> Pela linha 27 de <code>Tarifa</code>, onde a falha ocorreu, e depois pela linha 63 de <code>Caixa</code>, para ver de onde veio a vaga nula.</li>
+<li><strong>C)</strong> Pelo método <code>getSetor</code>, da classe <code>Vaga</code>, porque a mensagem mostra que ele devolveu nulo.</li>
+<li><strong>D)</strong> Pela instalação do Java, porque a exceção é de uma classe da própria linguagem.</li>
+</ul>
+<p class="questao" id="questao-saep-pa5-2"><strong>Questão SAEP PA5.2 — Difícil.</strong> Um laboratório relata que alguns resultados de exames não chegam ao arquivo do dia, sem nenhum aviso. O código tem <code>try { gravar(resultado); } catch (Exception e) { }</code>. A equipe precisa descobrir a causa e evitar que a perda continue em silêncio, sem expor os pacientes. Qual mudança atende às três necessidades?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Retirar o <code>try</code> e o <code>catch</code>, para que o sistema inteiro pare na primeira falha.</li>
+<li><strong>B)</strong> Mostrar na tela a pilha de chamadas completa, com o resultado do exame que não foi gravado.</li>
+<li><strong>C)</strong> Escrever no <code>catch</code> um comentário que explique que a gravação pode falhar.</li>
+<li><strong>D)</strong> Registrar no <code>catch</code> a hora, a exceção e o código do exame, sem dados do paciente, e avisar o operador de que a gravação falhou.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>MANZANO, J. A. N. G.; COSTA JÚNIOR, R. A.</strong> <em>Programação de computadores com Java</em>. São Paulo: Érica, 2014. O capítulo sobre tratamento de exceções.</li>
+<li><strong><a href="https://code.visualstudio.com/docs/java/java-debugging" rel="noopener">code.visualstudio.com/docs/java/java-debugging</a></strong>, em inglês: a página oficial sobre depuração de Java no VS Code, com pontos de parada condicionais e logpoints.</li>
+<li><strong>dev.java/learn</strong>, em inglês: procure <em>Exceptions</em>.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> Desde o <a href="pa1.html">PA1</a>, você roda programas <code>Confere…</code> que alguém escreveu para você. Eles acham o erro em segundos, e você já deve ter reparado que dizem só o que o autor lembrou de perguntar. No PA6, quem escreve os testes é <strong>você</strong>, com o JUnit, a ferramenta que as empresas usam. Prepare-se escolhendo uma regra do Help Desk que nenhum conferidor testou. Que caso ela erraria sem ninguém perceber?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">O lugar da falha e o lugar da causa</span></div>
+<p>Quando a questão traz uma pilha de chamadas, marque a primeira linha que é do programa: ali <strong>falhou</strong>. Depois desça uma linha e pergunte de onde veio o valor. Desconfie de alternativa que culpa a linguagem, que começa pelo <code>main</code> ou que esconde o erro com um <code>catch</code> vazio.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="pa4.html"><span>Anterior</span><b>PA4</b> Composição, herança e interfaces: cada tipo com a sua regra</a><a class="prox" href="anexo.html"><span>Próximo</span><b>Anexo</b> Instalar as linguagens sem administrador</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Leia a queda</a></li><li class="n3"><a href="#passo-2">2. Pare o programa e olhe dentro</a></li><li class="n3"><a href="#passo-3">3. Exceções que obrigam a pensar</a></li><li class="n3"><a href="#passo-4">4. O diário do programa</a></li><li class="n3"><a href="#passo-5">5. A cópia de segurança</a></li><li class="n3"><a href="#passo-6">6. Quem segura a queda</a></li><li class="n3"><a href="#passo-7">7. A caça</a></li><li class="n3"><a href="#passo-8">8. A documentação que sai do código</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="t-el capitulo"><a href="pa2.html"><b>PA2</b> Do Python ao Java: tipos, decisões, repetições, métodos e coleções</a></li><li class="t-el capitulo"><a href="pa3.html"><b>PA3</b> Classes e objetos: dados trancados e regras no lugar certo</a></li><li class="t-el capitulo"><a href="pa4.html"><b>PA4</b> Composição, herança e interfaces: cada tipo com a sua regra</a></li><li class="t-el capitulo"><a href="pa5.html" aria-current="page"><b>PA5</b> Quando dá errado: exceções, depuração, documentação e registro</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

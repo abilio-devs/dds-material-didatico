@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IC2 O ESP32 por dentro: C++, bits, registradores e interrupções | Específico I</title>
+<meta name="description" content="IC2, O ESP32 por dentro: C++, bits, registradores e interrupções. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">IC2</p>
+<h1>O ESP32 por dentro: C++, bits, registradores e interrupções</h1>
+<dl><div><dt>Tempo</dt><dd>12 aulas</dd></div><div><dt>Habilidades</dt><dd>H110, H111</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Quanto cabe em cada caixa</a></li><li class="n3"><a href="#passo-2">2. Oito chaves num byte</a></li><li class="n3"><a href="#passo-3">3. O que o digitalWrite esconde</a></li><li class="n3"><a href="#passo-4">4. A estação surda</a></li><li class="n3"><a href="#passo-5">5. A campainha</a></li><li class="n3"><a href="#passo-6">6. A estação 1.2</a></li><li class="n3"><a href="#passo-7">7. Meça antes de opinar</a></li><li class="n3"><a href="#passo-8">8. Ache o defeito</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capIC02">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>A estação <strong>1.2</strong>: mede a cada 5 segundos, pisca o alerta e atende um botão de silenciar, tudo ao mesmo tempo e sem nenhum <code>delay</code>. O estado inteiro dela cabe em <strong>um byte</strong>, e um programa confere cada bit.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ic2.zip" download>Baixar os arquivos do IC2</a></p><details><summary>Ver a lista (23 arquivos)</summary><ul><li><a href="codigo/ic2/bits/diagram.json">bits/diagram.json</a></li><li><a href="codigo/ic2/bits/sketch.ino">bits/sketch.ino</a></li><li><a href="codigo/ic2/conferir_estacao.py">conferir_estacao.py</a></li><li><a href="codigo/ic2/estacao/diagram.json">estacao/diagram.json</a></li><li><a href="codigo/ic2/estacao/libraries.txt">estacao/libraries.txt</a></li><li><a href="codigo/ic2/interrupcao/diagram.json">interrupcao/diagram.json</a></li><li><a href="codigo/ic2/interrupcao/sketch.ino">interrupcao/sketch.ino</a></li><li><a href="codigo/ic2/lista/diagram.json">lista/diagram.json</a></li><li><a href="codigo/ic2/lista/golfe/sketch.ino">lista/golfe/sketch.ino</a></li><li><a href="codigo/ic2/lista/letreiro/sketch.ino">lista/letreiro/sketch.ino</a></li><li><a href="codigo/ic2/lista/trator/sketch.ino">lista/trator/sketch.ino</a></li><li><a href="codigo/ic2/lista/vestiario/sketch.ino">lista/vestiario/sketch.ino</a></li><li><a href="codigo/ic2/oficina/PEDIDO.md">oficina/PEDIDO.md</a></li><li><a href="codigo/ic2/oficina/conferir_carrossel.py">oficina/conferir_carrossel.py</a></li><li><a href="codigo/ic2/oficina/diagram.json">oficina/diagram.json</a></li><li><a href="codigo/ic2/quebrada/diagram.json">quebrada/diagram.json</a></li><li><a href="codigo/ic2/quebrada/sketch.ino">quebrada/sketch.ino</a></li><li><a href="codigo/ic2/registrador/diagram.json">registrador/diagram.json</a></li><li><a href="codigo/ic2/registrador/sketch.ino">registrador/sketch.ino</a></li><li><a href="codigo/ic2/surda/diagram.json">surda/diagram.json</a></li><li><a href="codigo/ic2/surda/sketch.ino">surda/sketch.ino</a></li><li><a href="codigo/ic2/tipos/diagram.json">tipos/diagram.json</a></li><li><a href="codigo/ic2/tipos/sketch.ino">tipos/sketch.ino</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No fim do <a href="ic1.html">IC1</a>, o LED que piscava atrasou a leitura. O <code>delay</code> manda a placa esperar, e quem espera não faz mais nada.</p>
+<p>Ninguém cozinha arroz olhando para a panela por vinte minutos. Você liga o fogo, vê a hora, vai fazer outra coisa e volta de vez em quando para conferir. E se a campainha tocar, você atende na hora, sem precisar ir até a porta a cada minuto para ver se há alguém. Essas são as duas ideias do capítulo. A primeira se faz com o relógio. A segunda se chama <strong>interrupção</strong>.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>No <code>helpdesk-estacao</code>, crie a pasta <code>ic2</code> e copie os arquivos do capítulo. Cada subpasta é um projeto do simulador, como no <a href="ic1.html">IC1</a>: cole o <code>sketch.ino</code> e o <code>diagram.json</code>.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Quanto cabe em cada caixa</h3><p> Em Python, você escreve <code>x = 5</code> e não pensa em tamanho. Em C++, você escolhe o <strong>tipo</strong>, e cada tipo tem um tamanho fixo. Rode o projeto <code>tipos</code>:</p>
+<div class="code plain"><pre tabindex="0">bool 1, uint8_t 1, int16_t 2, int 4, float 4 (bytes)
+contador: 255
+contador: 0
+contador: 1
+segundos: -32768
+soma: 1.00000012, igual a 1? nao
+</pre></div>
+<p>São três surpresas, e nenhuma deu erro.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tipo</th>
+<th scope="col">Guarda</th>
+<th scope="col">Bom para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bool</code></td>
+<td><code>true</code> ou <code>false</code></td>
+<td>Ligado ou desligado</td>
+</tr>
+<tr>
+<td><code>uint8_t</code></td>
+<td>0 a 255</td>
+<td>Um byte: cor, estado, mensagem de rede</td>
+</tr>
+<tr>
+<td><code>int16_t</code></td>
+<td>−32.768 a 32.767</td>
+<td>Leitura de sensor</td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td>cerca de ±2 bilhões, no ESP32</td>
+<td>Contas do dia a dia</td>
+</tr>
+<tr>
+<td><code>unsigned long</code></td>
+<td>0 a cerca de 4 bilhões</td>
+<td>O tempo do <code>millis()</code></td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>Número com vírgula, cerca de 7 algarismos</td>
+<td>Temperatura</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">estouro</span></div>
+<p>Um byte tem 8 bits e guarda 256 valores. Somar 1 a 255 não cabe, e a conta recomeça do zero, como o hodômetro de um carro velho. Isso é o <strong>estouro</strong>, ou <em>overflow</em>. O programa não avisa. No Arduino Uno, o <code>int</code> tem só 16 bits: um código que funcionava no ESP32 pode estourar lá. Por isso os nomes com o tamanho escrito, como <code>int16_t</code>, são mais seguros.</p>
+</div>
+<p>E o <code>float</code>? Somar 0,1 dez vezes deu quase 1. Ele guarda uma aproximação. Nunca compare dois <code>float</code> com <code>==</code>: use <code>&gt;=</code>, ou veja se a diferença é pequena.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Escolha o menor tipo que serve: (a) o público de um estádio; (b) a idade de uma árvore de 400 anos; (c) o brilho de uma lâmpada, de 0 a 255; (d) a temperatura de um freezer, em graus inteiros. <em>Confira:</em> só um cabe em <code>uint8_t</code>. O que aconteceria com o freezer se alguém escolhesse <code>uint8_t</code>?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Oito chaves num byte</h3><p> A estação guarda quatro respostas de sim ou não. Dá para usar quatro variáveis. Dá também para usar <strong>quatro bits</strong> de um byte só, e é assim que chips e redes costumam conversar.</p>
+<figure id="figura-ic2-1"><a aria-label="Ampliar a figura IC2.1" class="ampliar" href="figuras/figIC21.webp"><img alt="Um byte desenhado como oito quadrados, da posição 7, à esquerda, à posição 0, à direita. Os valores das posições são 128, 64, 32, 16, 8, 4, 2 e 1. Os bits mostram 0 0 0 0 1 0 1 1. A posição 0 guarda o ventilador, a 1 o alerta, a 2 o alerta silenciado e a 3 a sala escura. As outras estão livres. Embaixo: 8 mais 2 mais 1 é 11, sala escura, alerta e ventilador ligado.. O byte de estado da estação. O número 11 conta quatro respostas de uma vez." height="460" loading="lazy" src="figuras/figIC21.webp" width="1600"/></a><figcaption><b>Figura IC2.1</b> O byte de estado da estação. O número 11 conta quatro respostas de uma vez.</figcaption></figure>
+<p>Em C++, um número que começa com <code>0b</code> está em binário, e com <code>0x</code>, em hexadecimal. Cada algarismo hexadecimal vale 4 bits, e por isso ele resume bem um byte: <code>0b00001011</code> é <code>0x0B</code>, que é 11.</p>
+<p>Para mexer num bit sem tocar nos vizinhos, usa-se uma <strong>máscara</strong>: um número com 1 só na posição que interessa.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Quero</th>
+<th scope="col">Escrevo</th>
+<th scope="col">Por quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uma máscara para a posição 3</td>
+<td><code>1 &lt;&lt; 3</code></td>
+<td>Empurra o 1 três casas para a esquerda: <code>0b1000</code></td>
+</tr>
+<tr>
+<td>Ligar</td>
+<td><code>b | (1 &lt;&lt; 3)</code></td>
+<td><strong>OU</strong>: fica 1 se um dos dois é 1</td>
+</tr>
+<tr>
+<td>Desligar</td>
+<td><code>b &amp; ~(1 &lt;&lt; 3)</code></td>
+<td><strong>E</strong> com a máscara invertida: só aquele bit zera</td>
+</tr>
+<tr>
+<td>Inverter</td>
+<td><code>b ^ (1 &lt;&lt; 3)</code></td>
+<td><strong>OU exclusivo</strong>: troca só onde a máscara tem 1</td>
+</tr>
+<tr>
+<td>Perguntar</td>
+<td><code>(b &gt;&gt; 3) &amp; 1</code></td>
+<td>Traz o bit para a direita e apaga os outros</td>
+</tr>
+</tbody>
+</table></div>
+<p>Complete as quatro funções do projeto <code>bits</code>. Começa com <strong>4 de 9</strong> e termina com 9 de 9.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">dê nome à posição</span></div>
+<p><code>estado &amp; 4</code> funciona, e daqui a um mês ninguém sabe o que é. Escreva <code>const int BIT_SILENCIADO = 2;</code> e use o nome. E documente o byte numa tabela, porque quem recebe a mensagem só vê um número. Quando não há motivo para economizar, quatro chaves com nome são mais fáceis de ler do que um byte esperto.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Uma pedaleira de guitarra tem 8 efeitos, um em cada bit. O estado é <code>0b00100101</code>. (a) Quais posições estão ligadas? (b) Que número decimal é esse? (c) O músico pisa no efeito 5. Qual é o novo valor? <em>Confira:</em> o decimal começa em 37 e fica em 5. Qual das operações a pisada faz?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O que o digitalWrite esconde</h3><p> Dentro do chip, ligar um pino é escrever um número num endereço de memória especial, o <strong>registrador</strong>. Cada bit dele está ligado a um pino de verdade. Rode o projeto <code>registrador</code>:</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">REG_WRITE</span><span class="p">(</span><span class="n">GPIO_OUT_W1TS_REG</span><span class="p">,</span><span class="w"> </span><span class="mi">1UL</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">19</span><span class="p">);</span><span class="w">   </span><span class="c1">// liga o pino 19</span>
+<span class="n">REG_WRITE</span><span class="p">(</span><span class="n">GPIO_OUT_W1TC_REG</span><span class="p">,</span><span class="w"> </span><span class="mi">1UL</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">19</span><span class="p">);</span><span class="w">   </span><span class="c1">// desliga o pino 19</span>
+</pre></div>
+<p>O nome conta o que faz: <em>write 1 to set</em> e <em>write 1 to clear</em>, “escreva 1 para ligar” e “escreva 1 para desligar”. O monitor mostra o registrador com o LED aceso: <code>0x00080000</code>. Conte os bits: é o 19.</p>
+<p>O programa também mede quanto tempo levam mil piscadas por cada caminho. Anote os dois números. Quantas vezes um é mais rápido?</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">linguagem de baixo nível</span></div>
+<p>Quanto mais perto do circuito, mais <strong>baixo</strong> é o nível da linguagem. No registrador, você fala com <strong>este</strong> chip: em outra placa, o endereço muda e o código não serve. O <code>digitalWrite</code> é de nível mais alto: é mais lento, funciona em dezenas de placas e qualquer colega entende. O C++ deixa usar os dois no mesmo programa. É por isso que ele domina os dispositivos pequenos.</p>
+</div>
+<p>Regra da casa: <code>digitalWrite</code> sempre, e registrador só quando você <strong>mediu</strong> e o tempo fez falta.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> A estação surda</h3><p> Rode o projeto <code>surda</code>. Ele pisca e conta os apertos do botão. Aperte dez vezes, rápido. Quantas ele contou?</p>
+<figure id="figura-ic2-2"><a aria-label="Ampliar a figura IC2.2" class="ampliar" href="figuras/figIC22.webp"><img alt="Duas linhas do tempo. Na de cima, Com delay, blocos curtos de trabalho se alternam com blocos longos escritos delay, parado. Dois apertos do botão caem dentro dos blocos parados, e ninguém vê. Na de baixo, Sem delay, dezenas de voltas curtas seguem uma atrás da outra. Um aperto é visto já na volta seguinte.. Com delay, a placa só olha o botão uma vez por ciclo. Sem ele, olha milhares de vezes por segundo." height="500" loading="lazy" src="figuras/figIC22.webp" width="1600"/></a><figcaption><b>Figura IC2.2</b> Com delay, a placa só olha o botão uma vez por ciclo. Sem ele, olha milhares de vezes por segundo.</figcaption></figure>
+<p>O conserto é a ideia do arroz. Em vez de esperar, <strong>anote a hora</strong> e pergunte a cada volta se já passou o tempo:</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kt">bool</span><span class="w"> </span><span class="nf">passou</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="o">&amp;</span><span class="w"> </span><span class="n">ultima</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">intervalo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">millis</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">ultima</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">intervalo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="n">ultima</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ultima</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">intervalo</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+<p>O <code>&amp;</code> depois do tipo é novidade: <code>ultima</code> é uma <strong>referência</strong>. A função mexe na variável de quem chamou, e não numa cópia. É assim que ela atualiza a hora guardada. O uso fica curto:</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">passou</span><span class="p">(</span><span class="n">ultimaTroca</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">aceso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="n">aceso</span><span class="p">;</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">PINO_LED</span><span class="p">,</span><span class="w"> </span><span class="n">aceso</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">HIGH</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<p>Reescreva a <code>surda</code> sem nenhum <code>delay</code>. Uma tarefa troca o LED a cada 1 segundo, outra escreve a linha a cada 2, e o botão é olhado em <strong>toda</strong> volta. Mostre também o número de voltas.</p>
+<p>Você vai notar que um aperto às vezes conta vários. Os contatos do botão batem e soltam algumas vezes antes de firmar, e isso se chama <strong>repique</strong>. O remédio é ignorar mudanças durante 50 milissegundos depois da primeira.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">por que subtrair</span></div>
+<p>O <code>millis()</code> conta milissegundos num número de 32 bits, que estoura depois de quase <strong>50 dias</strong> e recomeça do zero. Escrever <code>millis() &gt;= ultima + intervalo</code> falha nesse dia. Escrever <code>millis() - ultima &gt;= intervalo</code> continua certo, porque a subtração estoura junto e dá o tempo que passou de verdade. Um dispositivo de IoT fica ligado por meses: esse defeito aparece no cliente, e nunca na sua mesa.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Um posto de pedágio tem três tarefas: ler a câmera a cada 100 ms, atualizar o painel a cada 1 s e gravar o total a cada 60 s. (a) Quantas variáveis de “última vez” são precisas? (b) Em um minuto, quantas vezes cada tarefa roda? <em>Confira:</em> a câmera roda 600 vezes. Se gravar o total demorar 300 ms, o que a câmera perde?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> A campainha</h3><p> Olhar o botão a cada volta funciona enquanto nada demora. E se uma biblioteca de rede segurar o programa por dois segundos? Existe um caminho em que o <strong>botão</strong> chama o programa. Rode o projeto <code>interrupcao</code>, que tem um <code>delay(5000)</code> de propósito, e aperte várias vezes. Agora ele conta todos.</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">volatile</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">apertos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">IRAM_ATTR</span><span class="w"> </span><span class="nf">aoApertar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// roda no instante em que o pino cai</span>
+<span class="p">}</span>
+
+<span class="n">attachInterrupt</span><span class="p">(</span><span class="n">digitalPinToInterrupt</span><span class="p">(</span><span class="n">PINO_BOTAO</span><span class="p">),</span><span class="w"> </span><span class="n">aoApertar</span><span class="p">,</span><span class="w"> </span><span class="n">FALLING</span><span class="p">);</span>
+</pre></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">interrupção</span></div>
+<p>Uma <strong>interrupção</strong> faz o processador parar o que estava fazendo, rodar uma função curta e voltar exatamente para onde parou. Quem dispara é o circuito: um pino que mudou ou um relógio interno. <code>FALLING</code> é a queda de 3,3 V para 0 V, que acontece quando este botão é apertado. <code>IRAM_ATTR</code> põe a função na memória rápida, para ela estar sempre à mão. E <code>volatile</code> avisa o compilador: esta variável muda <strong>fora</strong> do caminho normal, então leia de novo toda vez.</p>
+</div>
+<p>A função de interrupção segue três regras:</p>
+<ol>
+<li><strong>Curta.</strong> Marque que aconteceu e saia. O trabalho fica para o <code>loop</code>.</li>
+<li><strong>Sem espera.</strong> Nada de <code>delay</code>, <code>Serial.print</code> ou sensor lá dentro.</li>
+<li><strong>Conversa por variável <code>volatile</code>.</strong> Ela levanta a bandeira, e o <code>loop</code> abaixa.</li>
+</ol>
+<p><strong>Treino rápido (3 minutos).</strong> Interrupção ou basta olhar a cada volta? (a) A água da chaleira chegou a 90 °C. (b) O cortador de papel precisa parar quando a tampa abre. (c) A pessoa virou a chave de verão para inverno. (d) Contar pulsos de um medidor que gira 200 vezes por segundo. <em>Confira:</em> são duas e duas. O que decide: a importância do evento ou o tempo que ele dura?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> A estação 1.2</h3><p> Junte tudo. Comece da sua versão 1.1, com o <code>diagram.json</code> da pasta <code>estacao</code>, que ganhou um botão no pino 18.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">O que faz</th>
+<th scope="col">Quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lê os sensores e escreve a linha</td>
+<td>A cada 5 segundos, sempre</td>
+</tr>
+<tr>
+<td>Pisca o LED vermelho, trocando a cada 250 ms</td>
+<td>Enquanto houver alerta não silenciado</td>
+</tr>
+<tr>
+<td>Silencia: apaga o LED por 20 segundos</td>
+<td>Ao apertar o botão, por interrupção</td>
+</tr>
+<tr>
+<td>Volta a piscar</td>
+<td>Se o silêncio acabou, e o alerta continua</td>
+</tr>
+</tbody>
+</table></div>
+<p>A leitura troca as chaves <code>ventilador</code> e <code>alerta</code> pelo byte <code>estado</code>, da <a href="ic2.html#figura-ic2-1">Figura IC2.1</a>, e ganha <code>voltas</code>: quantas vezes o <code>loop</code> rodou desde a leitura anterior. O aperto escreve a própria linha:</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span><span class="nt">"sala"</span><span class="p">:</span><span class="s2">"Lab 2"</span><span class="p">,</span><span class="nt">"t_s"</span><span class="p">:</span><span class="mi">10</span><span class="p">,</span><span class="nt">"temp_c"</span><span class="p">:</span><span class="mf">28.5</span><span class="p">,</span><span class="nt">"umid_pct"</span><span class="p">:</span><span class="mf">58.0</span><span class="p">,</span><span class="nt">"luz_pct"</span><span class="p">:</span><span class="mi">76</span><span class="p">,</span><span class="nt">"estado"</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span><span class="nt">"voltas"</span><span class="p">:</span><span class="mi">48210</span><span class="p">}</span>
+<span class="p">{</span><span class="nt">"evento"</span><span class="p">:</span><span class="s2">"silenciado"</span><span class="p">,</span><span class="nt">"t_s"</span><span class="p">:</span><span class="mi">17</span><span class="p">}</span>
+</pre></div>
+<p>Separe em funções: <code>lerSensores</code>, <code>atenderBotao</code> e <code>passou</code>. O <code>loop</code> deve caber em menos de quinze linhas e contar a história: conta a volta, atende, lê se for hora, pisca se for hora.</p>
+<p>Faça a estação passar por seis situações: ventilador ligado, alerta, alerta silenciado, alerta de volta, sala escura e fio cortado. Copie o monitor e confira:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir_estacao.py<span class="w"> </span>monitor.txt
+</pre></div>
+<p>O conferidor refaz o byte de cada linha e mostra a diferença em binário: <code>estado 0011, esperava 0111</code>. Conte as posições da direita e você já sabe qual bit errou.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o silêncio tem prazo</span></div>
+<p>Um botão que desliga o alerta <strong>para sempre</strong> é perigoso: alguém aperta numa segunda-feira, esquece, e a sala volta a ser aquela que não sabe pedir ajuda. Aqui são 20 segundos, para caber na aula. Num laboratório seriam uns 10 minutos. E o silêncio é da <strong>luz</strong>: a leitura continua dizendo que há alerta.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Meça antes de opinar</h3><p> Ponha um <code>delay(100)</code> no fim do <code>loop</code> e rode de novo. Anote:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col"></th>
+<th scope="col"><code>voltas</code> em 5 s</th>
+<th scope="col">O botão responde na hora?</th>
+<th scope="col">O pisca fica regular?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sem <code>delay</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Com <code>delay(100)</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Com <code>delay(1000)</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>O botão continua funcionando nas três, porque é interrupção. O que mudou, então? Tire o <code>delay</code> e escreva a conclusão no <code>lista.md</code>, em duas frases.</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Ache o defeito</h3><p> O projeto <code>quebrada</code> toca o sino de uma capela: acende por 1 segundo a cada 4, e o botão pausa e retoma. Ele compila e não funciona. São <strong>5</strong> defeitos, e todos são deste capítulo. Para cada um, anote o que você <strong>viu</strong>, a causa e a correção.</p>
+<p>Dica de método: conserte um por vez e rode. Dois defeitos podem se esconder um atrás do outro.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">documente o byte</span></div>
+<p>Quem recebe <code>"estado":11</code> não tem como adivinhar. No <code>README.md</code> do repositório, ponha a tabela de bits, com posição, nome e o que 1 quer dizer. Escreva também a <strong>versão</strong> em que mudou: a 1.1 mandava <code>ventilador</code> e <code>alerta</code>, e a 1.2 não manda mais. Quem lê as suas mensagens precisa saber antes, e não descobrir quando o programa dele quebrar.</p>
+</div>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Estação 1.2: sem delay, com botão e byte de estado"</span>
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>estacao-v1.2<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Mede, pisca e atende sem parar"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main<span class="w"> </span>estacao-v1.2
+</pre></div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O contador volta a zero sozinho</td>
+<td>O tipo é pequeno demais</td>
+<td><code>int</code> ou <code>unsigned long</code></td>
+</tr>
+<tr>
+<td><code>passou</code> nunca devolve <code>true</code>, ou devolve sempre</td>
+<td>Faltou o <code>&amp;</code>, e ela muda uma cópia</td>
+<td><code>unsigned long&amp; ultima</code></td>
+</tr>
+<tr>
+<td>Um aperto conta três</td>
+<td>Repique</td>
+<td>Ignore sinais colados, por 50 a 200 ms</td>
+</tr>
+<tr>
+<td>A placa reinicia ao apertar</td>
+<td><code>delay</code> ou <code>Serial</code> dentro da interrupção</td>
+<td>Só levante a bandeira</td>
+</tr>
+<tr>
+<td>O aperto é visto sem parar</td>
+<td>O <code>loop</code> não abaixou a bandeira</td>
+<td><code>apertou = false</code> ao atender</td>
+</tr>
+<tr>
+<td>O botão fica lendo ao acaso</td>
+<td>Falta o <code>INPUT_PULLUP</code></td>
+<td>Configure no <code>setup</code></td>
+</tr>
+<tr>
+<td>Ligar um bit apagou os outros</td>
+<td><code>=</code> no lugar de <code>|</code>, ou a máscara sozinha</td>
+<td><code>b = b | (1 &lt;&lt; n)</code></td>
+</tr>
+<tr>
+<td><code>estado</code> dá um número estranho</td>
+<td>O <code>&lt;&lt;</code> sem parênteses numa conta com <code>+</code></td>
+<td>Use <code>|</code> para juntar, e parênteses</td>
+</tr>
+<tr>
+<td>O pisca começa atrasado e dispara</td>
+<td><code>ultima</code> parou por muito tempo</td>
+<td>Chame <code>passou</code> em toda volta, mesmo sem alerta</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “código de ESP32 que pisca um LED e lê um botão”. Conte os <code>delay</code>. Depois peça de novo, com “sem <code>delay</code>, com interrupção no pino 18 e sem repique”. Confira na resposta as três regras do Passo 5. É comum aparecer um <code>Serial.println</code> dentro da interrupção.</p>
+<p>Pergunte também: “este código continua certo depois de 50 dias ligado?”. Leia a justificativa e compare com o que você aprendeu sobre subtrair. Se ela disser que sim sem explicar, peça a conta.</p>
+<h2 id="no-celular">No celular</h2>
+<p>O cronômetro do celular continua contando enquanto você responde uma mensagem. Ligue-o, abra outro aplicativo por um minuto e volte. Ele ficou contando ou só <strong>anotou a hora</strong> em que começou? Agora ponha uma música e receba uma ligação: o que parou, e o que voltou para onde estava? Escreva, com as palavras do capítulo, o que você viu.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estouro</td>
+<td>Overflow</td>
+</tr>
+<tr>
+<td>Bit, byte</td>
+<td>Bit, byte</td>
+</tr>
+<tr>
+<td>Máscara de bits</td>
+<td>Bit mask</td>
+</tr>
+<tr>
+<td>Deslocar para a esquerda</td>
+<td>Left shift</td>
+</tr>
+<tr>
+<td>Registrador</td>
+<td>Register</td>
+</tr>
+<tr>
+<td>Linguagem de baixo nível</td>
+<td>Low-level language</td>
+</tr>
+<tr>
+<td>Referência</td>
+<td>Reference</td>
+</tr>
+<tr>
+<td>Repique</td>
+<td>Bounce</td>
+</tr>
+<tr>
+<td>Interrupção</td>
+<td>Interrupt</td>
+</tr>
+<tr>
+<td>Rotina de interrupção</td>
+<td>Interrupt service routine (ISR)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Com um botão só, a estação pode ter dois comandos. Um aperto <strong>curto</strong> silencia. <strong>Segurar</strong> por 2 segundos cancela o silêncio, e o aviso sai já nos 2 segundos, sem esperar soltar. Faça sem nenhum <code>delay</code>. <em>Confira:</em> um aperto longo não pode silenciar quando a pessoa solta. Que transições você precisa notar: só a descida ou as duas? A interrupção ajuda ou atrapalha aqui?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>. Os programas usam o <code>diagram.json</code> da pasta <code>lista</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>De um lado para o outro.</strong> Converta para decimal: <code>0b00000110</code>, <code>0b10000000</code>, <code>0x0F</code>. Converta para binário: 9, 64 e 255. <em>Confira:</em> os três primeiros são 6, 128 e 15. Que número tem todos os oito bits ligados?</li>
+<li><strong>Preveja o estouro.</strong> <code>uint8_t a = 250; a = a + 10;</code> e <code>uint8_t b = 3; b = b - 5;</code>. <em>Confira:</em> dão 4 e 254. Explique o segundo com o hodômetro.</li>
+<li><strong>Leia o estado.</strong> Traduza os bytes da estação para português: 0, 3, 7, 8 e 9. <em>Confira:</em> um deles diz que está tudo em ordem. O 6 poderia aparecer? Em que situação?</li>
+<li><strong>Quanto tempo perde?</strong> Um <code>loop</code> tem <code>delay(200)</code>, uma leitura de 5 ms e um <code>delay(800)</code>. Um toque no botão dura 100 ms. Qual é a chance aproximada de o botão, lido uma vez por volta, ser visto? <em>Confira:</em> cerca de 1 em 10.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Duas luzes, dois ritmos.</strong> Faça o LED vermelho trocar a cada 300 ms e o azul a cada 700 ms, no desenho da estação. <em>Confira:</em> sem <code>delay</code>. Depois tente com <code>delay</code> e escreva por que ficou difícil.</li>
+<li><strong>O campo de golfe.</strong> O irrigador fica ligado por meses, e o relógio vira. Complete <code>lista/golfe</code>. <em>Confira:</em> <code>5 de 5 certos</code>. Troque a subtração por uma soma e veja quais casos falham.</li>
+<li><strong>O letreiro da sapataria.</strong> Uma cor de tela tem 24 bits. Junte vermelho, verde e azul num número só e depois separe o verde. Complete <code>lista/letreiro</code>. <em>Confira:</em> <code>5 de 5 certos</code>. Onde você já viu <code>E7490E</code>?</li>
+<li><strong>Três regras, três crimes.</strong> Reescreva: <code>void aoApertar() { delay(50); Serial.println("oi"); contador++; }</code>, com <code>int contador = 0;</code>. <em>Confira:</em> a função fica com uma ou duas linhas. O que foi para o <code>loop</code>?</li>
+<li><strong>O preço do byte.</strong> A estação 1.1 escrevia <code>"ventilador":1,"alerta":1</code>. A 1.2 escreve <code>"estado":3</code>. Conte os caracteres das duas e calcule a economia em um dia, com uma leitura a cada 5 segundos. <em>Confira:</em> perto de 250 mil caracteres. Vale a pena num cabo? E num rádio pago por mensagem?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>O cão de guarda.</strong> Se o <code>loop</code> travar, ninguém percebe. Acrescente ao JSON a chave <code>maior_volta_ms</code>, com a volta mais demorada desde a última leitura. <em>Confira:</em> a leitura do DHT22 aparece nesse número. O que um valor de 3.000 diria?</li>
+<li><strong>A estação que confessa.</strong> Guarde num segundo byte o que deu errado desde que ligou: bit 0, sensor falhou; bit 1, botão apertado mais de 5 vezes num minuto; bit 2, uma volta passou de 1 segundo. <em>Confira:</em> o bit continua ligado depois que o problema passa. Por que isso ajuda quem chega no dia seguinte?</li>
+<li><strong>Duas contas, um número.</strong> O <code>apertos</code> da interrupção é zerado pelo <code>loop</code>: <code>total = total + apertos; apertos = 0;</code>. O que acontece com um aperto que chega <strong>entre</strong> as duas instruções? <em>Confira:</em> ele some. Pesquise <code>noInterrupts()</code> e proteja o trecho. Por que ele deve ser curtíssimo?</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>Mensagem em binário.</strong> Escreva a sua inicial em ASCII, em binário, usando 8 fósforos ou 8 dedos. Troque com um colega e leia a dele. <em>Confira:</em> a letra <code>A</code> é 65. Que bit separa a maiúscula da minúscula?</li>
+<li><strong>A receita sem espera.</strong> Escreva a receita de um café da manhã com três coisas ao fogo, no formato “anote a hora, confira se já deu”. <em>Confira:</em> nenhuma linha pode dizer “espere”.</li>
+<li><strong>O detetive do tipo.</strong> Um elevador de carga pesa até 60.000 kg num <code>int16_t</code>. Um relógio conta milissegundos num <code>int</code>, no Uno. Um termômetro guarda −5 num <code>uint8_t</code>. <em>Confira:</em> diga o número que aparece em um dos três, e o que alguém concluiria ao lê-lo.</li>
+<li><strong>O vestiário.</strong> Cada bit de um número de 16 bits é um armário. Conte os ocupados. Complete <code>lista/vestiario</code>. <em>Confira:</em> <code>5 de 5 certos</code>.</li>
+<li><strong>O trator.</strong> O contador de voltas da roda tem 16 bits e recomeça. Quantas voltas foram dadas entre duas leituras? Complete <code>lista/trator</code>. <em>Confira:</em> <code>4 de 4 certos</code>. Se a roda der 70.000 voltas entre as leituras, o que a função responde?</li>
+<li><strong>O processador humano (em trio, 20 minutos, sem computador).</strong> Um é o <strong>processador</strong> e soma em voz alta uma lista de números. Outro é o <strong>botão</strong> e bate palmas quando quiser. O terceiro anota. Na primeira rodada, o processador só repara na palma ao terminar cada coluna. Na segunda, ele para na hora, faz um risco e <strong>continua de onde estava</strong>. <em>Confira:</em> comparem palmas dadas e riscos. O que o processador precisou guardar para conseguir voltar?</li>
+<li><strong>Quantos bits tem? (no celular).</strong> Ache na configuração do aparelho ou do roteador um número que seja potência de 2, ou uma a menos: 128, 255, 1024. <em>Confira:</em> anote três e diga o que cada um conta.</li>
+<li><strong>Ensine o hodômetro (em casa).</strong> Explique o estouro para alguém com quatro papeizinhos de 0 a 9. <em>Confira:</em> a pessoa prevê o que vem depois de 9999 e diz por que isso seria um problema num banco.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>O carrossel da praça.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. O pedido completo está em <code>oficina/PEDIDO.md</code>.</p>
+<p>O seu Dito cuida do carrossel e explicou assim:</p>
+<ol>
+<li>“É um botão só. Aperta, roda. Aperta de novo, para. Na hora.”</li>
+<li>“A volta é de trinta segundos. Se eu me distrair, ela acaba sozinha.”</li>
+<li>“As luzes piscam enquanto roda. Criança adora.”</li>
+<li>“Quando eu paro no meio, espero descerem. Já teve gente que apertou de novo com menino na escada.”</li>
+<li>“O botão é velho. Às vezes parece que eu apertei três vezes.”</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Desenhar (15 min)</td>
+<td>Os estados e o que leva de um ao outro, no papel</td>
+<td>A frase 4 é um estado, ou um tempo dentro de outro?</td>
+</tr>
+<tr>
+<td>2. Botão (15 min)</td>
+<td>A interrupção, sem repique, e a linha <code>comecou</code></td>
+<td>Dez apertos, dez linhas</td>
+</tr>
+<tr>
+<td>3. Tempo (15 min)</td>
+<td>A volta que termina sozinha</td>
+<td><code>terminou</code> aos 30 segundos</td>
+</tr>
+<tr>
+<td>4. Luz (10 min)</td>
+<td>O pisca, sem atrapalhar os outros</td>
+<td>Para na hora em que o carrossel para</td>
+</tr>
+<tr>
+<td>5. Proteger (15 min)</td>
+<td>O <code>recusado</code></td>
+<td>Aos 2 segundos recusa, aos 6 aceita</td>
+</tr>
+<tr>
+<td>6. Conferir (10 min)</td>
+<td><code>python oficina/conferir_carrossel.py monitor.txt</code></td>
+<td><code>OK</code>, com os quatro eventos</td>
+</tr>
+<tr>
+<td>7. Trocar (15 min)</td>
+<td>O colega aperta do pior jeito que conseguir</td>
+<td>O carrossel nunca começa com gente descendo</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Dois núcleos.</strong> O ESP32 tem dois processadores. Pesquise <code>xTaskCreatePinnedToCore</code>, do <strong>FreeRTOS</strong>, e faça um LED piscar numa tarefa separada. Que cuidado aparece quando as duas mexem na mesma variável?</li>
+<li><strong>Dormir para durar.</strong> Pesquise o <strong>deep sleep</strong> do ESP32. Uma estação a pilha que acorda, mede e dorme pode durar meses. O que acontece com as variáveis enquanto ela dorme?</li>
+<li><strong>O registrador de entrada.</strong> Ache no manual técnico do ESP32 o registrador que <strong>lê</strong> os pinos e use-o no lugar do <code>digitalRead</code>. O que ele permite fazer com vários botões de uma vez?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O projeto <code>bits</code> mostra 9 de 9</li>
+<li>A estação 1.2 não tem nenhum <code>delay</code></li>
+<li>A interrupção só levanta a bandeira</li>
+<li><code>python conferir_estacao.py monitor.txt</code> dá OK</li>
+<li>O silêncio acaba sozinho, e a leitura nunca para</li>
+<li>Os 5 defeitos do sino estão anotados: o que vi, a causa e a correção</li>
+<li>O README tem a tabela de bits, e a tag <code>estacao-v1.2</code> está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que acontece quando se soma 1 a um <code>uint8_t</code> que vale 255?</li>
+<li>O que a expressão <code>1 &lt;&lt; 4</code> produz?</li>
+<li>Por que o <code>delay</code> faz a placa perder um aperto?</li>
+<li>O que <code>volatile</code> diz ao compilador?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva a linha que desliga o bit 2 da variável <code>estado</code>, sem mexer nos outros.</li>
+<li>Escreva a condição, sem <code>delay</code>, para uma tarefa que roda a cada 15 minutos.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Interrupção é mais rápida, então vou pôr tudo nela.” Explique por que é má ideia.</li>
+<li>Por que um defeito que só aparece depois de 50 dias é pior do que um que aparece no primeiro minuto? Como você o testaria sem esperar 50 dias?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — O aparelho que não trava.</strong> Escolha um aparelho de casa que faz mais de uma coisa ao mesmo tempo: micro-ondas, máquina de lavar, roteador, brinquedo. Observe por alguns minutos, <strong>sem abrir</strong>, e escreva: as tarefas dele, de quanto em quanto tempo cada uma acontece, o que parece ser interrupção e o que deve ser conferido a cada volta. Escreva o <code>loop</code> dele em português, em até quinze linhas.</p>
+<p><strong>Tarefa 2 — Onde o seu software espera?</strong> Com o grupo, liste três momentos em que o programa de vocês faz a pessoa esperar: carregar, salvar, buscar. Para cada um: o que acontece se ela apertar outro botão nessa hora? Escolham o pior e descrevam como ele deveria se comportar. Se já houver código, consertem um e entreguem por um pedido revisado.</p>
+<p><strong>Na correção, esteja pronto para:</strong> mudar um dos intervalos da sua estação na hora, sem quebrar as outras tarefas, e dizer em que bit o alerta mora.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tarefas</td>
+<td>Separadas, cada uma com o seu intervalo</td>
+</tr>
+<tr>
+<td>Interrupção</td>
+<td>Usada onde o evento é curto, com função que só avisa</td>
+</tr>
+<tr>
+<td>Observação</td>
+<td>O que foi visto está separado do que foi suposto</td>
+</tr>
+<tr>
+<td>Explicação</td>
+<td>Muda um intervalo e acha um bit sem procurar muito</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ic2-1"><strong>Questão SAEP IC2.1 — Média.</strong> Um técnico programou a placa de um portão de fazenda. O <code>loop</code> acende um LED, executa <code>delay(3000)</code>, apaga o LED, executa <code>delay(3000)</code> e então lê o botão de abrir. Os funcionários reclamam que precisam segurar o botão por vários segundos. Qual mudança resolve, mantendo o ritmo do LED?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Controlar o LED pelo tempo decorrido, com <code>millis()</code>, e ler o botão em todas as voltas do <code>loop</code>.</li>
+<li><strong>B)</strong> Trocar o botão por um maior, com contato de melhor qualidade.</li>
+<li><strong>C)</strong> Usar uma placa com processador mais rápido e o mesmo programa.</li>
+<li><strong>D)</strong> Aumentar os dois <code>delay</code>, para que o funcionário tenha mais tempo.</li>
+</ul>
+<p class="questao" id="questao-saep-ic2-2"><strong>Questão SAEP IC2.2 — Difícil.</strong> Um medidor de vazão envia pulsos de menos de 1 milissegundo a uma placa que também se comunica pela rede, e essa comunicação às vezes ocupa o programa por 2 segundos. A equipe percebeu que o total de litros fica abaixo do real. Qual solução é a mais adequada?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Ler o pino do medidor antes e depois de cada comunicação com a rede.</li>
+<li><strong>B)</strong> Tratar os pulsos com uma interrupção que faz a leitura do pino, envia o total pela rede e volta.</li>
+<li><strong>C)</strong> Contar os pulsos numa interrupção curta, em variável <code>volatile</code>, e deixar que o <code>loop</code> calcule os litros e se comunique.</li>
+<li><strong>D)</strong> Multiplicar o total por um fator de correção, obtido da média dos erros anteriores.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong><a href="https://docs.espressif.com" rel="noopener">docs.espressif.com</a></strong>, em inglês: na documentação do <em>Arduino-ESP32</em>, procure <em>GPIO</em> e veja o exemplo oficial de interrupção.</li>
+<li><strong>docs.arduino.cc</strong>, em inglês: procure <em>Blink Without Delay</em>, o exemplo clássico do Passo 4.</li>
+<li><strong>ESP32 Technical Reference Manual</strong>, da Espressif, em inglês: o capítulo sobre GPIO lista os registradores do Passo 3.</li>
+<li><strong>Capítulo <a href="ic1.html">IC1</a> deste livro</strong>: a tabela que compara as duas placas.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> A estação já faz tudo na hora certa. Falta saber se o que ela mede é <strong>verdade</strong>. Dois sensores iguais, lado a lado, dão números diferentes. Um sensor de distância jura que há uma parede onde passou um mosquito. No IC3, você descobre quanto confiar em cada número, corrige o sensor contra uma referência e separa sinal de ruído. Prepare-se: ponha dois termômetros juntos, ou dois celulares com a previsão do tempo, e compare.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">O que segura o programa?</span></div>
+<p>Em questão de microcontrolador, procure primeiro quem está <strong>esperando</strong>. Se o evento é lento e o <code>loop</code> é livre, basta olhar em toda volta. Se o evento é curto ou o <code>loop</code> pode demorar, é interrupção, e ela só avisa. As alternativas erradas trocam a peça, aceleram a placa ou põem trabalho demais dentro da interrupção.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ic1.html"><span>Anterior</span><b>IC1</b> O que é Internet das Coisas: da estação ao laboratório conectado</a><a class="prox" href="anexo.html"><span>Próximo</span><b>Anexo</b> Instalar as linguagens sem administrador</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Quanto cabe em cada caixa</a></li><li class="n3"><a href="#passo-2">2. Oito chaves num byte</a></li><li class="n3"><a href="#passo-3">3. O que o digitalWrite esconde</a></li><li class="n3"><a href="#passo-4">4. A estação surda</a></li><li class="n3"><a href="#passo-5">5. A campainha</a></li><li class="n3"><a href="#passo-6">6. A estação 1.2</a></li><li class="n3"><a href="#passo-7">7. Meça antes de opinar</a></li><li class="n3"><a href="#passo-8">8. Ache o defeito</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="t-el capitulo"><a href="pa2.html"><b>PA2</b> Do Python ao Java: tipos, decisões, repetições, métodos e coleções</a></li><li class="t-el capitulo"><a href="pa3.html"><b>PA3</b> Classes e objetos: dados trancados e regras no lugar certo</a></li><li class="t-el capitulo"><a href="pa4.html"><b>PA4</b> Composição, herança e interfaces: cada tipo com a sua regra</a></li><li class="t-el capitulo"><a href="pa5.html"><b>PA5</b> Quando dá errado: exceções, depuração, documentação e registro</a></li><li class="t-el capitulo"><a href="pa6.html"><b>PA6</b> Testes que ficam: escreva o conferidor</a></li><li class="t-el capitulo"><a href="pa7.html"><b>PA7</b> O Java conversa com o banco</a></li><li class="t-el capitulo"><a href="pa8.html"><b>PA8</b> A primeira tela: HTML e CSS</a></li><li class="t-el capitulo"><a href="pa9.html"><b>PA9</b> A página que reage: JavaScript</a></li><li class="t-el capitulo"><a href="pa10.html"><b>PA10</b> A tela conversa com o Java</a></li><li class="t-el capitulo"><a href="pa11.html"><b>PA11</b> Help Desk 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Internet das Coisas</a></li><li class="t-bd capitulo"><a href="ic1.html"><b>IC1</b> O que é Internet das Coisas: da estação ao laboratório conectado</a></li><li class="t-bd capitulo"><a href="ic2.html" aria-current="page"><b>IC2</b> O ESP32 por dentro: C++, bits, registradores e interrupções</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

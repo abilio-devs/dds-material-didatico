@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PA10 A tela conversa com o Java | Específico I</title>
+<meta name="description" content="PA10, A tela conversa com o Java. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">PA10</p>
+<h1>A tela conversa com o Java</h1>
+<dl><div><dt>Tempo</dt><dd>12 aulas</dd></div><div><dt>Habilidades</dt><dd>H100, H101, H107</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Pergunta e resposta</a></li><li class="n3"><a href="#passo-2">2. O Java escreve JSON</a></li><li class="n3"><a href="#passo-3">3. O servidor do Help Desk</a></li><li class="n3"><a href="#passo-4">4. Ligar e pedir</a></li><li class="n3"><a href="#passo-5">5. Abrir de verdade</a></li><li class="n3"><a href="#passo-6">6. Mudar a situação</a></li><li class="n3"><a href="#passo-7">7. Provar sem navegador</a></li><li class="n3"><a href="#passo-8">8. Em equipe</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capPA10">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O Help Desk <strong>inteiro</strong>, de ponta a ponta: a página pede, o seu programa em Java responde, e os chamados ficam no banco. Abrir, assumir, resolver e confirmar funcionam pelo navegador. Quem tenta burlar a página encontra as mesmas regras do outro lado, e 15 testes provam isso sem abrir navegador nenhum.</p></div><div class="arquivos"><p><a class="botao" href="codigo/pa10.zip" download>Baixar os arquivos do PA10</a></p><details><summary>Ver a lista (21 arquivos)</summary><ul><li><a href="codigo/pa10/lista/ConfereBalsa.java">lista/ConfereBalsa.java</a></li><li><a href="codigo/pa10/lista/ConfereColmeia.java">lista/ConfereColmeia.java</a></li><li><a href="codigo/pa10/lista/ConfereSonda.java">lista/ConfereSonda.java</a></li><li><a href="codigo/pa10/lista/ConfereZoo.java">lista/ConfereZoo.java</a></li><li><a href="codigo/pa10/lista/conferir.sh">lista/conferir.sh</a></li><li><a href="codigo/pa10/oficina/ConfereCaronas.java">oficina/ConfereCaronas.java</a></li><li><a href="codigo/pa10/servidor/.github/workflows/testes.yml">servidor/.github/workflows/testes.yml</a></li><li><a href="codigo/pa10/servidor/.gitignore">servidor/.gitignore</a></li><li><a href="codigo/pa10/servidor/baixar.sh">servidor/baixar.sh</a></li><li><a href="codigo/pa10/servidor/banco.exemplo.properties">servidor/banco.exemplo.properties</a></li><li><a href="codigo/pa10/servidor/conferir_pagina.py">servidor/conferir_pagina.py</a></li><li><a href="codigo/pa10/servidor/rodar.sh">servidor/rodar.sh</a></li><li><a href="codigo/pa10/servidor/sql/01_criar.sql">servidor/sql/01_criar.sql</a></li><li><a href="codigo/pa10/servidor/src/.gitkeep">servidor/src/.gitkeep</a></li><li><a href="codigo/pa10/servidor/src/Arquivos.java">servidor/src/Arquivos.java</a></li><li><a href="codigo/pa10/servidor/testar.sh">servidor/testar.sh</a></li><li><a href="codigo/pa10/servidor/teste/ArquivosTest.java">servidor/teste/ArquivosTest.java</a></li><li><a href="codigo/pa10/servidor/teste/ContratoDosChamados.java">servidor/teste/ContratoDosChamados.java</a></li><li><a href="codigo/pa10/servidor/teste/JsonTest.java">servidor/teste/JsonTest.java</a></li><li><a href="codigo/pa10/servidor/teste/ServidorTest.java">servidor/teste/ServidorTest.java</a></li><li><a href="codigo/pa10/servidor/web/.gitkeep">servidor/web/.gitkeep</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No <a href="pa9.html">PA9</a>, o <code>memoria.js</code> tinha duas funções e guardava tudo num caderno que só aquele navegador via. A pergunta era: o que muda no resto se elas passarem a falar com um servidor? Quase nada. A <code>fila.js</code> continua pedindo a lista. Muda quem responde, e aparece uma novidade: a resposta <strong>demora</strong> e pode <strong>não vir</strong>.</p>
+<p>Você já tem as duas pontas. O <a href="pa7.html">PA7</a> entregou o <code>HelpDesk</code>, que sabe as regras e guarda no banco. O <a href="pa9.html">PA9</a> entregou as páginas. Falta o meio.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Crie a pasta <code>pa10</code> no <code>helpdesk-modelagem</code> e copie os arquivos do capítulo. A pasta <code>servidor</code> já traz os programas de sempre, os testes e o <code>Arquivos.java</code>. Para dentro dela, leve três coisas:</p>
+<ul>
+<li>em <code>src</code>, as suas classes do <a href="pa7.html">PA7</a>, e em <code>teste</code>, os seus testes;</li>
+<li>em <code>web</code>, as suas páginas do <a href="pa9.html">PA9</a>;</li>
+<li>na raiz, o seu <code>banco.properties</code>, que o Git ignora. Rode o <code>baixar.sh</code>.</li>
+</ul>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Pergunta e resposta</h3><p> Crie o <code>src/Ola.java</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kn">import</span><span class="w"> </span><span class="nn">com.sun.net.httpserver.HttpServer</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.net.InetSocketAddress</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.charset.StandardCharsets</span><span class="p">;</span>
+
+<span class="cm">/** O menor servidor possível: responde sempre a mesma coisa. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Ola</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">HttpServer</span><span class="w"> </span><span class="n">servidor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HttpServer</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">InetSocketAddress</span><span class="p">(</span><span class="s">"127.0.0.1"</span><span class="p">,</span><span class="w"> </span><span class="mi">8080</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">        </span><span class="n">servidor</span><span class="p">.</span><span class="na">createContext</span><span class="p">(</span><span class="s">"/"</span><span class="p">,</span><span class="w"> </span><span class="n">troca</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">troca</span><span class="p">.</span><span class="na">getRequestMethod</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">troca</span><span class="p">.</span><span class="na">getRequestURI</span><span class="p">());</span>
+<span class="w">            </span><span class="kt">byte</span><span class="o">[]</span><span class="w"> </span><span class="n">corpo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Olá do Java!"</span><span class="p">.</span><span class="na">getBytes</span><span class="p">(</span><span class="n">StandardCharsets</span><span class="p">.</span><span class="na">UTF_8</span><span class="p">);</span>
+<span class="w">            </span><span class="n">troca</span><span class="p">.</span><span class="na">getResponseHeaders</span><span class="p">().</span><span class="na">set</span><span class="p">(</span><span class="s">"Content-Type"</span><span class="p">,</span><span class="w"> </span><span class="s">"text/plain; charset=utf-8"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">troca</span><span class="p">.</span><span class="na">sendResponseHeaders</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="n">corpo</span><span class="p">.</span><span class="na">length</span><span class="p">);</span>
+<span class="w">            </span><span class="n">troca</span><span class="p">.</span><span class="na">getResponseBody</span><span class="p">().</span><span class="na">write</span><span class="p">(</span><span class="n">corpo</span><span class="p">);</span>
+<span class="w">            </span><span class="n">troca</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<span class="w">        </span><span class="p">});</span>
+<span class="w">        </span><span class="n">servidor</span><span class="p">.</span><span class="na">start</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Ligado em http://localhost:8080. Para desligar, Ctrl+C."</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>Rode com <code>bash rodar.sh Ola</code>, abra <code>http://localhost:8080</code> no navegador e olhe o terminal. Cada vez que você recarrega, chega um pedido. O programa não termina: ele <strong>espera</strong>, como a página do <a href="pa9.html">PA9</a>.</p>
+<p>Isso é o <strong>HTTP</strong>. Alguém pede, alguém responde, e a conversa acaba. Todo pedido tem um <strong>método</strong> e um <strong>endereço</strong>. Toda resposta tem um <strong>código</strong> e, quase sempre, um corpo.</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Método</th>
+<th scope="col">Quer dizer</th>
+<th scope="col"></th>
+<th scope="col">Código</th>
+<th scope="col">Quer dizer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td>Quero ler, não mude nada</td>
+<td></td>
+<td>200, 201</td>
+<td>Deu certo; deu certo e criei</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td>Tome estes dados e faça algo</td>
+<td></td>
+<td>400, 404, 409</td>
+<td>O problema está <strong>no pedido</strong></td>
+</tr>
+<tr>
+<td><code>PUT</code>, <code>DELETE</code></td>
+<td>Troque; apague</td>
+<td></td>
+<td>500, 503</td>
+<td>O problema está <strong>no servidor</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>O <code>127.0.0.1</code> é o seu próprio computador. O servidor só aceita pedidos dali. É de propósito, e o Passo 6 explica por quê.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Um museu de astronomia recebe pedidos no site. Que método e que código? (a) Ver a lista de exposições. (b) Reservar uma visita, e deu certo. (c) Abrir a exposição 900, que não existe. (d) Reservar sem dizer o dia. (e) O banco caiu. <em>Confira:</em> só dois são <code>POST</code> com certeza, e os cinco códigos são diferentes. Em qual deles vale a pena tentar de novo daqui a um minuto?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> O Java escreve JSON</h3><p> A página entende JSON, que você conheceu no <a href="pa9.html">PA9</a>. Crie o <code>src/Json.java</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** Escreve valores do Java como texto JSON. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Json</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/** Aceita null, número, verdadeiro ou falso, mapa e lista. O resto vira texto entre aspas. */</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">de</span><span class="p">(</span><span class="n">Object</span><span class="w"> </span><span class="n">valor</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">valor</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"null"</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">Number</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">numero</span><span class="p">.</span><span class="na">toString</span><span class="p">();</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">Boolean</span><span class="w"> </span><span class="n">logico</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">logico</span><span class="p">.</span><span class="na">toString</span><span class="p">();</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;?</span><span class="p">,</span><span class="w"> </span><span class="o">?&gt;</span><span class="w"> </span><span class="n">mapa</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">mapa</span><span class="p">.</span><span class="na">entrySet</span><span class="p">().</span><span class="na">stream</span><span class="p">()</span>
+<span class="w">                    </span><span class="p">.</span><span class="na">map</span><span class="p">(</span><span class="n">par</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">texto</span><span class="p">(</span><span class="n">par</span><span class="p">.</span><span class="na">getKey</span><span class="p">().</span><span class="na">toString</span><span class="p">())</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">":"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">de</span><span class="p">(</span><span class="n">par</span><span class="p">.</span><span class="na">getValue</span><span class="p">()))</span>
+<span class="w">                    </span><span class="p">.</span><span class="na">collect</span><span class="p">(</span><span class="n">Collectors</span><span class="p">.</span><span class="na">joining</span><span class="p">(</span><span class="s">","</span><span class="p">,</span><span class="w"> </span><span class="s">"{"</span><span class="p">,</span><span class="w"> </span><span class="s">"}"</span><span class="p">));</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;?&gt;</span><span class="w"> </span><span class="n">lista</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">lista</span><span class="p">.</span><span class="na">stream</span><span class="p">().</span><span class="na">map</span><span class="p">(</span><span class="n">Json</span><span class="p">::</span><span class="n">de</span><span class="p">).</span><span class="na">collect</span><span class="p">(</span><span class="n">Collectors</span><span class="p">.</span><span class="na">joining</span><span class="p">(</span><span class="s">","</span><span class="p">,</span><span class="w"> </span><span class="s">"["</span><span class="p">,</span><span class="w"> </span><span class="s">"]"</span><span class="p">));</span>
+<span class="w">            </span><span class="k">default</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">texto</span><span class="p">(</span><span class="n">valor</span><span class="p">.</span><span class="na">toString</span><span class="p">());</span>
+<span class="w">        </span><span class="p">};</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>Este <code>switch</code> escolhe pelo <strong>tipo</strong> do valor. O método chama a si mesmo para o que está dentro da lista ou do mapa. O <code>stream</code>, com <code>map</code>, é o <code>lista.map</code> do JavaScript, escrito em Java.</p>
+<p>Falta o <code>texto(String valor)</code>, e ele é seu: põe aspas em volta e protege o que está dentro. Se a pessoa escreveu <code>diz "erro"</code>, o JSON precisa de <code>"diz \"erro\""</code>. Trate aspas, barra invertida e quebra de linha. Os demais caracteres abaixo do espaço viram <code>String.format("\\u%04x", (int) letra)</code>.</p>
+<p><em>Confira:</em> <code>bash testar.sh JsonTest</code> mostra 4 testes certos. O <code>testar.sh</code> compila tudo o que está em <code>teste</code>, então deixe o <code>ServidorTest.java</code> fora da pasta até o Passo 3.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">em projeto de verdade, use uma biblioteca</span></div>
+<p>Escrever JSON à mão serve para entender o formato e o perigo das aspas, que é o mesmo da injeção de SQL e do XSS: texto de fora que quebra o formato. No trabalho, uma biblioteca como a <strong>Jackson</strong> já resolveu os casos que você ainda não imaginou.</p>
+</div>
+<p>Crie também o <code>ChamadoEmJson</code>, que <strong>escolhe</strong> o que a página pode saber:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Object</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">montar</span><span class="p">(</span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">agora</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">Object</span><span class="o">&gt;</span><span class="w"> </span><span class="n">campos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">LinkedHashMap</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="n">campos</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="s">"numero"</span><span class="p">,</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">getNumero</span><span class="p">());</span>
+<span class="w">        </span><span class="n">campos</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="s">"sala"</span><span class="p">,</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">getSala</span><span class="p">());</span>
+<span class="w">        </span><span class="n">campos</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="s">"venceEm"</span><span class="p">,</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">vencimento</span><span class="p">());</span>
+<span class="w">        </span><span class="n">campos</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="s">"atrasado"</span><span class="p">,</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">atrasado</span><span class="p">(</span><span class="n">agora</span><span class="p">));</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">campos</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>Complete com <code>problema</code>, <code>prioridade</code>, <code>situacao</code>, <code>tecnico</code> (o nome, ou <code>null</code>) e <code>abertoEm</code>, nesta ordem: <code>numero</code>, <code>sala</code>, <code>problema</code>, <code>prioridade</code>, <code>situacao</code>, <code>tecnico</code>, <code>abertoEm</code>, <code>venceEm</code>, <code>atrasado</code>. Faça também o <code>montarTodos</code>, para uma lista.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">a regra mora num lugar só</span></div>
+<p>No <a href="pa9.html">PA9</a>, o JavaScript calculava o prazo com uma tabela copiada do Java. Um chamado de instalação tem outro prazo, e a página não sabia. Agora o Java calcula e manda <strong>pronto</strong>: <code>venceEm</code> e <code>atrasado</code>. A página mostra. Quando a mesma regra está escrita em dois lugares, um dia só um deles é atualizado.</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O servidor do Help Desk</h3><p> Um pedido entra, e alguém decide o que fazer com ele. A lista de endereços é um contrato entre quem faz a página e quem faz o Java. Ela tem nome: <strong>API</strong>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Pedido</th>
+<th scope="col">Faz</th>
+<th scope="col">Responde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/chamados</code></td>
+<td>Lista</td>
+<td>200 e a lista</td>
+</tr>
+<tr>
+<td><code>POST /api/chamados</code></td>
+<td>Abre, com os dados do formulário</td>
+<td>201 e o chamado, ou 400 e os erros</td>
+</tr>
+<tr>
+<td><code>GET /api/chamados/41</code></td>
+<td>Mostra um</td>
+<td>200, ou 404</td>
+</tr>
+<tr>
+<td><code>POST /api/chamados/41/assumir</code></td>
+<td>Assume. Também <code>resolver</code> e <code>confirmar</code></td>
+<td>200, 404 ou 409</td>
+</tr>
+</tbody>
+</table></div>
+<figure id="figura-pa10-1"><a aria-label="Ampliar a figura PA10.1" class="ampliar" href="figuras/figPA101.webp"><img alt="Quatro colunas da esquerda para a direita. A página, com fila.js e api.js. O servidor, com Servidor e Json. As regras, com HelpDesk e Chamado. O banco, com a tabela chamado. Uma seta de ida diz POST barra api barra chamados barra 41 barra assumir. Entre o servidor e as regras, a seta diz assumir. Entre as regras e o banco, UPDATE. As setas de volta dizem: linha gravada, chamado, e 200 com JSON.. Um clique atravessa quatro partes e volta. Cada uma só conhece a vizinha." height="560" loading="lazy" src="figuras/figPA101.webp" width="1600"/></a><figcaption><b>Figura PA10.1</b> Um clique atravessa quatro partes e volta. Cada uma só conhece a vizinha.</figcaption></figure>
+<p>Crie o <code>src/Resposta.java</code>, com uma novidade do Java:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** O que o servidor vai responder: o código e o corpo. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">record</span> <span class="nc">Resposta</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">codigo</span><span class="p">,</span><span class="w"> </span><span class="n">Object</span><span class="w"> </span><span class="n">corpo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="n">Resposta</span><span class="w"> </span><span class="nf">erro</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">codigo</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">mensagem</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Resposta</span><span class="p">(</span><span class="n">codigo</span><span class="p">,</span><span class="w"> </span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"erro"</span><span class="p">,</span><span class="w"> </span><span class="n">mensagem</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>Um <strong><code>record</code></strong> é uma classe que só carrega dados: o construtor e os métodos <code>codigo()</code> e <code>corpo()</code> já vêm prontos, e nada muda depois de criado.</p>
+<p>Agora o <code>src/Servidor.java</code>. O construtor recebe tudo de que precisa, como no <a href="pa4.html">PA4</a>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">Servidor</span><span class="p">(</span><span class="n">HelpDesk</span><span class="w"> </span><span class="n">desk</span><span class="p">,</span><span class="w"> </span><span class="n">Tecnico</span><span class="w"> </span><span class="n">tecnico</span><span class="p">,</span><span class="w"> </span><span class="n">Registro</span><span class="w"> </span><span class="n">registro</span><span class="p">,</span><span class="w"> </span><span class="n">Supplier</span><span class="o">&lt;</span><span class="n">LocalDateTime</span><span class="o">&gt;</span><span class="w"> </span><span class="n">relogio</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">porta</span><span class="p">)</span>
+<span class="w">            </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">desk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">desk</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">tecnico</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tecnico</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">registro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">registro</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">relogio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">relogio</span><span class="p">;</span>
+<span class="w">        </span><span class="n">http</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HttpServer</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">InetSocketAddress</span><span class="p">(</span><span class="s">"127.0.0.1"</span><span class="p">,</span><span class="w"> </span><span class="n">porta</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">        </span><span class="n">http</span><span class="p">.</span><span class="na">createContext</span><span class="p">(</span><span class="s">"/api/"</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">::</span><span class="n">atender</span><span class="p">);</span>
+<span class="w">        </span><span class="n">http</span><span class="p">.</span><span class="na">createContext</span><span class="p">(</span><span class="s">"/"</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Arquivos</span><span class="p">(</span><span class="n">Path</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"web"</span><span class="p">)));</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>O <code>Supplier&lt;LocalDateTime&gt;</code> é “alguém que me dá a hora”. No programa, é o relógio do computador. No teste, uma hora parada. Escreva <code>ligar()</code>, com <code>http.start()</code>, <code>desligar()</code>, com <code>http.stop(0)</code>, e <code>getPorta()</code>, com <code>http.getAddress().getPort()</code>.</p>
+<p>O coração é a escolha:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Resposta</span><span class="w"> </span><span class="nf">decidir</span><span class="p">(</span><span class="n">HttpExchange</span><span class="w"> </span><span class="n">troca</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="p">,</span><span class="w"> </span><span class="n">DadosRecusados</span><span class="p">,</span><span class="w"> </span><span class="n">ChamadoNaoEncontrado</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">metodo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">troca</span><span class="p">.</span><span class="na">getRequestMethod</span><span class="p">();</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">caminho</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">troca</span><span class="p">.</span><span class="na">getRequestURI</span><span class="p">().</span><span class="na">getPath</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">caminho</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="s">"/api/chamados"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">metodo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="s">"GET"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Resposta</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="n">ChamadoEmJson</span><span class="p">.</span><span class="na">montarTodos</span><span class="p">(</span><span class="n">desk</span><span class="p">.</span><span class="na">getChamados</span><span class="p">(),</span><span class="w"> </span><span class="n">relogio</span><span class="p">.</span><span class="na">get</span><span class="p">()));</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="s">"POST"</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">abrir</span><span class="p">(</span><span class="n">Formulario</span><span class="p">.</span><span class="na">ler</span><span class="p">(</span><span class="n">lerCorpo</span><span class="p">(</span><span class="n">troca</span><span class="p">)));</span>
+<span class="w">                </span><span class="k">default</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Resposta</span><span class="p">.</span><span class="na">erro</span><span class="p">(</span><span class="mi">405</span><span class="p">,</span><span class="w"> </span><span class="s">"esse endereço aceita GET e POST"</span><span class="p">);</span>
+<span class="w">            </span><span class="p">};</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="c1">// /api/chamados/41 ou /api/chamados/41/assumir</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">caminho</span><span class="p">.</span><span class="na">matches</span><span class="p">(</span><span class="s">"/api/chamados/\\d{1,9}(/[a-z]+)?"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">partes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">caminho</span><span class="p">.</span><span class="na">split</span><span class="p">(</span><span class="s">"/"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">desk</span><span class="p">.</span><span class="na">pegar</span><span class="p">(</span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">partes</span><span class="o">[</span><span class="mi">3</span><span class="o">]</span><span class="p">));</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">partes</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">metodo</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="s">"GET"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Resposta</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="n">ChamadoEmJson</span><span class="p">.</span><span class="na">montar</span><span class="p">(</span><span class="n">chamado</span><span class="p">,</span><span class="w"> </span><span class="n">relogio</span><span class="p">.</span><span class="na">get</span><span class="p">()));</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">partes</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">metodo</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="s">"POST"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">mudar</span><span class="p">(</span><span class="n">chamado</span><span class="p">,</span><span class="w"> </span><span class="n">partes</span><span class="o">[</span><span class="mi">4</span><span class="o">]</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">Resposta</span><span class="p">.</span><span class="na">erro</span><span class="p">(</span><span class="mi">405</span><span class="p">,</span><span class="w"> </span><span class="s">"esse endereço não aceita "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">metodo</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Resposta</span><span class="p">.</span><span class="na">erro</span><span class="p">(</span><span class="mi">404</span><span class="p">,</span><span class="w"> </span><span class="s">"esse endereço não existe"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>E o <code>atender</code> transforma cada exceção do <a href="pa5.html">PA5</a> no código certo:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">atender</span><span class="p">(</span><span class="n">HttpExchange</span><span class="w"> </span><span class="n">troca</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Resposta</span><span class="w"> </span><span class="n">resposta</span><span class="p">;</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">resposta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">decidir</span><span class="p">(</span><span class="n">troca</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">DadosRecusados</span><span class="w"> </span><span class="n">erro</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">resposta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Resposta</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span><span class="w"> </span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"erro"</span><span class="p">,</span><span class="w"> </span><span class="n">erro</span><span class="p">.</span><span class="na">getMessage</span><span class="p">(),</span><span class="w"> </span><span class="s">"campos"</span><span class="p">,</span><span class="w"> </span><span class="n">erro</span><span class="p">.</span><span class="na">getCampos</span><span class="p">()));</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">ChamadoNaoEncontrado</span><span class="w"> </span><span class="n">erro</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">resposta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Resposta</span><span class="p">.</span><span class="na">erro</span><span class="p">(</span><span class="mi">404</span><span class="p">,</span><span class="w"> </span><span class="n">erro</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">IllegalStateException</span><span class="w"> </span><span class="n">erro</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">resposta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Resposta</span><span class="p">.</span><span class="na">erro</span><span class="p">(</span><span class="mi">409</span><span class="p">,</span><span class="w"> </span><span class="n">erro</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">BancoFalhou</span><span class="w"> </span><span class="n">erro</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">registro</span><span class="p">.</span><span class="na">erro</span><span class="p">(</span><span class="s">"falha no banco"</span><span class="p">,</span><span class="w"> </span><span class="n">erro</span><span class="p">);</span>
+<span class="w">            </span><span class="n">resposta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Resposta</span><span class="p">.</span><span class="na">erro</span><span class="p">(</span><span class="mi">503</span><span class="p">,</span><span class="w"> </span><span class="s">"Não consegui falar com o banco. Tente de novo em um minuto."</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">RuntimeException</span><span class="w"> </span><span class="n">erro</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">registro</span><span class="p">.</span><span class="na">erro</span><span class="p">(</span><span class="s">"falha no pedido"</span><span class="p">,</span><span class="w"> </span><span class="n">erro</span><span class="p">);</span>
+<span class="w">            </span><span class="n">resposta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Resposta</span><span class="p">.</span><span class="na">erro</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="s">"Algo deu errado aqui. Já ficou registrado."</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">enviar</span><span class="p">(</span><span class="n">troca</span><span class="p">,</span><span class="w"> </span><span class="n">resposta</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>O <code>lerCorpo</code> e o <code>enviar</code> são curtos:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">lerCorpo</span><span class="p">(</span><span class="n">HttpExchange</span><span class="w"> </span><span class="n">troca</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="n">troca</span><span class="p">.</span><span class="na">getRequestBody</span><span class="p">().</span><span class="na">readNBytes</span><span class="p">(</span><span class="n">LIMITE_DO_CORPO</span><span class="p">),</span><span class="w"> </span><span class="n">StandardCharsets</span><span class="p">.</span><span class="na">UTF_8</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">enviar</span><span class="p">(</span><span class="n">HttpExchange</span><span class="w"> </span><span class="n">troca</span><span class="p">,</span><span class="w"> </span><span class="n">Resposta</span><span class="w"> </span><span class="n">resposta</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">byte</span><span class="o">[]</span><span class="w"> </span><span class="n">corpo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Json</span><span class="p">.</span><span class="na">de</span><span class="p">(</span><span class="n">resposta</span><span class="p">.</span><span class="na">corpo</span><span class="p">()).</span><span class="na">getBytes</span><span class="p">(</span><span class="n">StandardCharsets</span><span class="p">.</span><span class="na">UTF_8</span><span class="p">);</span>
+<span class="w">        </span><span class="n">troca</span><span class="p">.</span><span class="na">getResponseHeaders</span><span class="p">().</span><span class="na">set</span><span class="p">(</span><span class="s">"Content-Type"</span><span class="p">,</span><span class="w"> </span><span class="s">"application/json; charset=utf-8"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">troca</span><span class="p">.</span><span class="na">getResponseHeaders</span><span class="p">().</span><span class="na">set</span><span class="p">(</span><span class="s">"Cache-Control"</span><span class="p">,</span><span class="w"> </span><span class="s">"no-store"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">troca</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">troca</span><span class="p">.</span><span class="na">sendResponseHeaders</span><span class="p">(</span><span class="n">resposta</span><span class="p">.</span><span class="na">codigo</span><span class="p">(),</span><span class="w"> </span><span class="n">corpo</span><span class="p">.</span><span class="na">length</span><span class="p">);</span>
+<span class="w">            </span><span class="n">troca</span><span class="p">.</span><span class="na">getResponseBody</span><span class="p">().</span><span class="na">write</span><span class="p">(</span><span class="n">corpo</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>O limite, de 10.000, impede que alguém mande um corpo sem fim. Por enquanto, faça o <code>abrir</code> e o <code>mudar</code> responderem <code>Resposta.erro(501, "ainda não sei")</code>, e crie as classes <code>Formulario</code> e <code>DadosRecusados</code> como estão no Passo 5.</p>
+<p>O <code>Arquivos</code>, que entrega as páginas, já veio pronto. Leia. Por que ele confere se o arquivo <strong>começa</strong> pela pasta <code>web</code>? Tente achar a resposta no <code>ArquivosTest</code>.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Um acervo de discos de vinil terá uma API. Escreva o método e o endereço para: (a) todos os discos; (b) o disco 12; (c) cadastrar um disco; (d) emprestar o disco 12; (e) emprestar o disco 12, que já está emprestado, e o código. <em>Confira:</em> nenhum endereço tem verbo no começo, como <code>/pegarDisco</code>. O verbo já é o método.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Ligar e pedir</h3><p> O <code>src/Ligar.java</code> junta as peças:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Registro</span><span class="w"> </span><span class="n">registro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Registro</span><span class="p">(</span><span class="n">Path</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"registro.log"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">HelpDesk</span><span class="w"> </span><span class="n">desk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HelpDesk</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">AvisoNoRegistro</span><span class="p">(</span><span class="n">registro</span><span class="p">),</span><span class="w"> </span><span class="n">escolherOndeGuardar</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Servidor</span><span class="w"> </span><span class="n">servidor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Servidor</span><span class="p">(</span><span class="n">desk</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Tecnico</span><span class="p">(</span><span class="s">"T03"</span><span class="p">,</span><span class="w"> </span><span class="s">"Carla"</span><span class="p">),</span><span class="w"> </span><span class="n">registro</span><span class="p">,</span>
+<span class="w">                </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="p">.</span><span class="na">now</span><span class="p">().</span><span class="na">truncatedTo</span><span class="p">(</span><span class="n">ChronoUnit</span><span class="p">.</span><span class="na">SECONDS</span><span class="p">),</span><span class="w"> </span><span class="mi">8080</span><span class="p">);</span>
+<span class="w">        </span><span class="n">servidor</span><span class="p">.</span><span class="na">ligar</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Ligado em http://localhost:"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">servidor</span><span class="p">.</span><span class="na">getPorta</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">". Para desligar, Ctrl+C."</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>Escreva o <code>escolherOndeGuardar()</code>: se existe o <code>banco.properties</code>, devolve <code>new ChamadosNoBanco(new Banco(segredo, "app"))</code>; se não, <code>new ChamadosNaMemoria()</code>, avisando na tela. É a interface <code>Chamados</code> do <a href="pa4.html">PA4</a> pagando o investimento: o servidor não sabe qual das duas recebeu.</p>
+<p>Rode <code>bash rodar.sh Ligar</code> e abra <code>http://localhost:8080/api/chamados</code>. Aquele texto cru é a sua lista.</p>
+<p>Agora a página. Apague o <code>memoria.js</code> e o <code>dados.js</code> e crie o <code>web/api.js</code>, o único arquivo que fala com o servidor:</p>
+<div class="code js"><div class="cbar"><span>JavaScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">pedir</span><span class="p">(</span><span class="nx">caminho</span><span class="p">,</span><span class="w"> </span><span class="nx">opcoes</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">resposta</span><span class="p">;</span>
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">resposta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="nx">caminho</span><span class="p">,</span><span class="w"> </span><span class="nx">opcoes</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s2">"Não consegui falar com o servidor. Confira se ele está ligado."</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">corpo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">resposta</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">resposta</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">erro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="nx">corpo</span><span class="p">.</span><span class="nx">erro</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">erro</span><span class="p">.</span><span class="nx">campos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">corpo</span><span class="p">.</span><span class="nx">campos</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="p">{};</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="nx">erro</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">corpo</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">lerChamados</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">pedir</span><span class="p">(</span><span class="s2">"/api/chamados"</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<p>O <code>fetch</code> faz um pedido HTTP. A resposta não chega na hora, e ele devolve uma <strong>promessa</strong>. O <code>await</code> quer dizer “espere a promessa e continue daqui”. Enquanto espera, a página não trava. Só pode haver <code>await</code> dentro de função marcada com <code>async</code>.</p>
+<p>No <code>fila.js</code>, a lista começa vazia e chega depois:</p>
+<div class="code js"><div class="cbar"><span>JavaScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">let</span><span class="w"> </span><span class="nx">chamados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">carregar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">resumo</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Carregando…"</span><span class="p">;</span>
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">chamados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">lerChamados</span><span class="p">();</span>
+<span class="w">    </span><span class="nx">desenhar</span><span class="p">();</span>
+<span class="w">    </span><span class="nx">desenharSalas</span><span class="p">();</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">erro</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">resumo</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">erro</span><span class="p">.</span><span class="nx">message</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nx">busca</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"input"</span><span class="p">,</span><span class="w"> </span><span class="nx">desenhar</span><span class="p">);</span>
+<span class="nx">carregar</span><span class="p">();</span>
+</pre></div>
+<p>No <code>regras.js</code>, apague <code>classificar</code>, <code>PRAZOS</code>, <code>vencimento</code> e <code>atrasado</code>. Onde a página usava essas funções, use <code>chamado.atrasado</code> e <code>new Date(chamado.venceEm)</code>. Troque <code>memoria.js</code> por <code>api.js</code> no <code>&lt;head&gt;</code> das três páginas e tire o <code>dados.js</code>.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">toda tela com servidor tem quatro estados</span></div>
+<p><strong>Carregando</strong>, <strong>com dados</strong>, <strong>vazia</strong> e <strong>com erro</strong>. Quem programa vê quase sempre só o segundo, porque o servidor está ali do lado. A pessoa com internet ruim vê os outros três. Abra a fila com o servidor desligado: a página diz o que houve e como resolver?</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Um aplicativo mostra a tábua de marés. (a) Escreva a frase de cada um dos quatro estados. (b) O que está errado em <code>const mares = lerMares(); mostrar(mares[0]);</code>? <em>Confira:</em> em (b) falta uma palavra, e sem ela <code>mares</code> é uma promessa, e não uma lista. O que o Console diria?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Abrir de verdade</h3><p> O navegador envia o formulário no formato que você viu no endereço, no <a href="pa8.html">PA8</a>: <code>sala=Lab+2&amp;impede=n</code>. O <code>src/Formulario.java</code> desmonta:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">ler</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">corpo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">dados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">LinkedHashMap</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">par</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">corpo</span><span class="p">.</span><span class="na">split</span><span class="p">(</span><span class="s">"&amp;"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">partes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">par</span><span class="p">.</span><span class="na">split</span><span class="p">(</span><span class="s">"="</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">partes</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">dados</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="n">decodificar</span><span class="p">(</span><span class="n">partes</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">),</span><span class="w"> </span><span class="n">decodificar</span><span class="p">(</span><span class="n">partes</span><span class="o">[</span><span class="mi">1</span><span class="o">]</span><span class="p">));</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">dados</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>O <code>decodificar</code> é <code>URLDecoder.decode(texto, StandardCharsets.UTF_8)</code>, que troca <code>+</code> por espaço e devolve os acentos.</p>
+<p>A exceção <code>DadosRecusados</code> guarda um mapa com a mensagem de cada campo e o devolve em <code>getCampos()</code>. Escreva também a classe <code>Conferencia</code>, com <code>conferir(Map&lt;String, String&gt; dados)</code>, que devolve o mapa de erros. São as mesmas regras do <code>conferirChamado</code> do <a href="pa9.html">PA9</a>, com os limites de tamanho: sala até 40 letras, problema de 5 a 300. Use <code>dados.getOrDefault("sala", "")</code>, porque o campo pode nem ter vindo.</p>
+<p>No <code>Servidor</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Resposta</span><span class="w"> </span><span class="nf">abrir</span><span class="p">(</span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">dados</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">DadosRecusados</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">erros</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Conferencia</span><span class="p">.</span><span class="na">conferir</span><span class="p">(</span><span class="n">dados</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">erros</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DadosRecusados</span><span class="p">(</span><span class="n">erros</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">prioridade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Regras</span><span class="p">.</span><span class="na">classificar</span><span class="p">(</span><span class="n">dados</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="s">"salaInteira"</span><span class="p">).</span><span class="na">equals</span><span class="p">(</span><span class="s">"s"</span><span class="p">),</span><span class="w"> </span><span class="n">dados</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="s">"impede"</span><span class="p">).</span><span class="na">equals</span><span class="p">(</span><span class="s">"s"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">agora</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">relogio</span><span class="p">.</span><span class="na">get</span><span class="p">();</span>
+<span class="w">        </span><span class="n">Chamado</span><span class="w"> </span><span class="n">novo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">desk</span><span class="p">.</span><span class="na">abrir</span><span class="p">(</span><span class="n">dados</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="s">"sala"</span><span class="p">).</span><span class="na">trim</span><span class="p">(),</span><span class="w"> </span><span class="n">dados</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="s">"problema"</span><span class="p">).</span><span class="na">trim</span><span class="p">(),</span><span class="w"> </span><span class="n">prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">agora</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Resposta</span><span class="p">(</span><span class="mi">201</span><span class="p">,</span><span class="w"> </span><span class="n">ChamadoEmJson</span><span class="p">.</span><span class="na">montar</span><span class="p">(</span><span class="n">novo</span><span class="p">,</span><span class="w"> </span><span class="n">agora</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>Na página, o <code>api.js</code> ganha:</p>
+<div class="code js"><div class="cbar"><span>JavaScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">function</span><span class="w"> </span><span class="nx">abrirChamado</span><span class="p">(</span><span class="nx">dados</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">pedir</span><span class="p">(</span><span class="s2">"/api/chamados"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"POST"</span><span class="p">,</span><span class="w"> </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">URLSearchParams</span><span class="p">(</span><span class="nx">dados</span><span class="p">)</span><span class="w"> </span><span class="p">});</span>
+<span class="p">}</span>
+</pre></div>
+<p>E o <code>novo.js</code> troca a função <code>abrir</code> por <code>enviar(dados)</code>, que desliga o botão, espera, e vai para a página do chamado. Se der erro, mostra a mensagem num <code>&lt;p id="aviso" role="status"&gt;</code> e os erros de cada campo. O botão volta no <code>finally</code>, dê certo ou não. O que a pessoa digitou não se perde.</p>
+<p>Agora faça o papel de quem quer burlar. Com o servidor ligado, noutro terminal:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">curl<span class="w"> </span>-i<span class="w"> </span>-d<span class="w"> </span><span class="s2">"sala=&amp;problema=oi"</span><span class="w"> </span>http://localhost:8080/api/chamados
+</pre></div>
+<div class="code plain"><pre tabindex="0">HTTP/1.1 400 Bad Request
+...
+{"erro":"confira os campos marcados","campos":{"sala":"Escreva a sala, como Lab 2 ou 105", ...}}
+</pre></div>
+<p>O <code>curl</code> nunca viu a sua página, nem o <code>required</code>, nem o <code>conferirChamado</code>. A regra valeu mesmo assim. É por isso que a conferência do servidor é a que <strong>vale</strong>, e a da página é gentileza.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Mudar a situação</h3><p> Escreva o <code>mudar(chamado, acao)</code> com um <code>switch</code>: <code>assumir</code>, <code>resolver</code> e <code>confirmar</code> chamam os métodos do <code>Chamado</code>. Ação desconhecida responde 404. Depois, <code>desk.salvar(chamado)</code> e 200.</p>
+<p>Na <code>chamado.html</code>, um botão com <code>id="acao"</code>. O <code>detalhe.js</code> escolhe o texto pela situação, conforme a tabela de estados do <a href="md5.html">MD5</a>:</p>
+<div class="code js"><div class="cbar"><span>JavaScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">const</span><span class="w"> </span><span class="nx">PROXIMO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">ABERTO</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">acao</span><span class="o">:</span><span class="w"> </span><span class="s2">"assumir"</span><span class="p">,</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">"Assumir"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">EM_ATENDIMENTO</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">acao</span><span class="o">:</span><span class="w"> </span><span class="s2">"resolver"</span><span class="p">,</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">"Marcar como resolvido"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">RESOLVIDO</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">acao</span><span class="o">:</span><span class="w"> </span><span class="s2">"confirmar"</span><span class="p">,</span><span class="w"> </span><span class="nx">texto</span><span class="o">:</span><span class="w"> </span><span class="s2">"Ficou bom"</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+</pre></div>
+<p>Complete: carregar o chamado pelo número do endereço, mostrar, e no clique chamar <code>mudarChamado(numero, acao)</code>. Teste o caso difícil: abra o <strong>mesmo</strong> chamado em duas abas, assuma numa e depois na outra. A segunda recebe <strong>409</strong>: “o chamado está EM_ATENDIMENTO, e não ABERTO”. A página avisa e carrega de novo. Ninguém fez nada errado. As duas pessoas só olharam na mesma hora.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o que este servidor ainda não tem</span></div>
+<p>Ele não sabe <strong>quem</strong> está pedindo. Qualquer um que o alcançasse poderia assumir um chamado como se fosse a Carla. Por isso ele só atende o próprio computador. Para sair daí, faltam três coisas: <strong>login</strong>, com senha guardada por uma biblioteca feita para isso, e nunca inventada por você; <strong>permissão</strong>, para cada um fazer só o que é seu; e <strong>HTTPS</strong>, para ninguém ler no caminho. Pôr na internet um sistema com nomes de pessoas e sem essas três coisas não é pressa. É irresponsabilidade, e a LGPD trata disso.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Qual código? Um site de ingressos: (a) duas pessoas compram a última cadeira no mesmo segundo; (b) a quantidade veio “muitos”; (c) o programa fez uma conta com <code>null</code>; (d) o show 80 não existe. <em>Confira:</em> em um deles, a culpa é de quem programou. O que a pessoa deve ler em cada um?</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Provar sem navegador</h3><p> Devolva o <code>ServidorTest.java</code> à pasta <code>teste</code>. Ele liga o <strong>seu</strong> servidor numa porta livre e faz pedidos de verdade:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="nd">@Test</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">oServidorConfereMesmoSemAPagina</span><span class="p">()</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">HttpResponse</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">resposta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pedir</span><span class="p">(</span><span class="s">"POST"</span><span class="p">,</span><span class="w"> </span><span class="s">"/api/chamados"</span><span class="p">,</span><span class="w"> </span><span class="s">"sala=+++&amp;problema=oi"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">assertEquals</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span><span class="w"> </span><span class="n">resposta</span><span class="p">.</span><span class="na">statusCode</span><span class="p">());</span>
+</pre></div>
+<p>Rode <code>bash testar.sh</code>. São <strong>15</strong> testes novos: 4 do <code>Json</code>, 3 do <code>Arquivos</code> e 8 do <code>Servidor</code>. Os do <a href="pa6.html">PA6</a> e do <a href="pa7.html">PA7</a> continuam lá, e continuam passando.</p>
+<p>Um deles troca o banco por um que sempre falha e confere duas coisas: a resposta é 503, e o texto <strong>não</strong> tem o código do erro nem o usuário do banco. O detalhe técnico vai para o <code>registro.log</code>. Quem está de fora não precisa saber o nome do seu usuário, e quem ataca adoraria.</p>
+<p>Escreva você o nono: reabrir a lista depois de confirmar um chamado, conferindo que ele continua lá, com <code>FECHADO</code>.</p>
+<p>Para ver a conversa inteira, abra o F12 na aba <strong>Rede</strong> e use o sistema. Cada linha é um pedido, com método, código, tempo e corpo.</p>
+<figure id="figura-pa10-2"><a aria-label="Ampliar a figura PA10.2" class="ampliar" href="figuras/figPA102.webp"><img alt="Um caminho com três caixas. A pessoa clica em Abrir chamado. A página desliga o botão e escreve Enviando. O servidor confere e grava. Dali saem três setas. Para 201: vai para a página do chamado novo. Para 400: as mensagens aparecem nos campos. E, tracejada, para Sem resposta: Confira se ele está ligado, e o que foi digitado continua lá.. Um clique tem três finais. Programar só o primeiro é entregar um terço do trabalho." height="660" loading="lazy" src="figuras/figPA102.webp" width="1600"/></a><figcaption><b>Figura PA10.2</b> Um clique tem três finais. Programar só o primeiro é entregar um terço do trabalho.</figcaption></figure>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Em equipe</h3><p> Escrevam primeiro a tabela da API, do Passo 3, num arquivo <code>API.md</code>, e aprovem juntos. Com o contrato combinado, quem faz a página e quem faz o Java trabalham ao mesmo tempo.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Ramo</th>
+<th scope="col">Leva</th>
+<th scope="col">Quem revisa confere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>api-json</code></td>
+<td><code>Json</code>, <code>ChamadoEmJson</code>, <code>Resposta</code> e os testes</td>
+<td>Nenhum campo a mais do que o <code>API.md</code> diz</td>
+</tr>
+<tr>
+<td><code>api-servidor</code></td>
+<td><code>Servidor</code>, <code>Arquivos</code>, <code>Formulario</code>, <code>Conferencia</code> e <code>Ligar</code></td>
+<td>Cada exceção vira um código, e nenhum detalhe técnico sai</td>
+</tr>
+<tr>
+<td><code>api-fila</code></td>
+<td><code>api.js</code>, <code>fila.js</code> e <code>regras.js</code></td>
+<td>Os quatro estados, com o servidor desligado também</td>
+</tr>
+<tr>
+<td><code>api-chamado</code></td>
+<td><code>novo.js</code> e <code>detalhe.js</code></td>
+<td>Duas abas no mesmo chamado</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">documentar uma API</span></div>
+<p>Para cada endereço: método, o que recebe, o que devolve quando dá certo e <strong>quando não dá</strong>, com um exemplo que se possa copiar no terminal. Quem usa a sua API não vai ler o seu código. Se precisar ler, a documentação falhou.</p>
+</div>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>pull
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>app-v0.10<span class="w"> </span>-m<span class="w"> </span><span class="s2">"A tela conversa com o Java"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>app-v0.10
+</pre></div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Address already in use</code></td>
+<td>O servidor antigo continua ligado</td>
+<td>Ctrl+C no outro terminal</td>
+</tr>
+<tr>
+<td>Mudei o Java e nada mudou</td>
+<td>O programa ligado ainda é o antigo</td>
+<td>Desligue e rode de novo</td>
+</tr>
+<tr>
+<td><code>chamados.filter is not a function</code></td>
+<td>Faltou o <code>await</code>: <code>chamados</code> é uma promessa</td>
+<td><code>chamados = await lerChamados()</code></td>
+</tr>
+<tr>
+<td><code>await is only valid in async functions</code></td>
+<td>A função não está marcada</td>
+<td><code>async function</code></td>
+</tr>
+<tr>
+<td><code>Unexpected token</code> no <code>resposta.json()</code></td>
+<td>O servidor mandou um texto que não é JSON</td>
+<td>F12, aba Rede: leia o corpo</td>
+</tr>
+<tr>
+<td>A página abre, e a lista nunca chega</td>
+<td>Você abriu o arquivo com dois cliques</td>
+<td>Entre por <code>http://localhost:8080</code></td>
+</tr>
+<tr>
+<td>O navegador fica esperando para sempre</td>
+<td>O servidor não fechou a troca</td>
+<td><code>try (troca)</code> ou <code>troca.close()</code></td>
+</tr>
+<tr>
+<td>Os acentos viraram símbolos</td>
+<td>Faltou o <code>charset=utf-8</code> ou o <code>getBytes(UTF_8)</code></td>
+<td>Os dois, sempre</td>
+</tr>
+<tr>
+<td><code>sendResponseHeaders</code> com tamanho errado</td>
+<td>Contou letras, e não bytes: “é” ocupa dois</td>
+<td><code>corpo.length</code> do vetor de bytes</td>
+</tr>
+<tr>
+<td>O chamado foi aberto duas vezes</td>
+<td>A pessoa clicou duas vezes</td>
+<td>Desligue o botão enquanto envia</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “faça um servidor em Java com <code>HttpServer</code> que recebe um formulário e grava num banco”. Confira cinco pontos: o SQL usa <code>?</code>? O corpo tem limite de tamanho? O erro do banco vai para a pessoa? O servidor escuta em <code>127.0.0.1</code> ou em todos os endereços? O que acontece com um campo que não veio?</p>
+<p>O uso que ajuda: dê a sua tabela da API e peça “liste pedidos estranhos que alguém poderia fazer a esta API”. Escolha três e transforme em testes. Não cole o <code>banco.properties</code> nem o endereço do seu banco.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Ponha o aparelho no modo avião e abra três aplicativos. Qual mostra a última informação que tinha? Qual mostra uma tela branca? Qual diz como resolver? Volte a conexão e veja quais se atualizam sozinhos. Anote o melhor dos três e o que ele escreveu.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pedido e resposta</td>
+<td>Request and response</td>
+</tr>
+<tr>
+<td>Código da resposta</td>
+<td>Status code</td>
+</tr>
+<tr>
+<td>Contrato entre programas</td>
+<td>API (<em>Application Programming Interface</em>)</td>
+</tr>
+<tr>
+<td>Caminho, rota</td>
+<td>Path, route</td>
+</tr>
+<tr>
+<td>Promessa</td>
+<td>Promise</td>
+</tr>
+<tr>
+<td>Esperar sem travar</td>
+<td>Asynchronous (<code>async</code>, <code>await</code>)</td>
+</tr>
+<tr>
+<td>Conflito</td>
+<td>Conflict (409)</td>
+</tr>
+<tr>
+<td>Porta</td>
+<td>Port</td>
+</tr>
+<tr>
+<td>Quem é você</td>
+<td>Authentication</td>
+</tr>
+<tr>
+<td>O que você pode fazer</td>
+<td>Authorization</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Duas pessoas olham a fila em computadores diferentes. Uma assume o 42, e a outra só descobre se recarregar. Faça a fila <strong>se atualizar sozinha</strong> a cada 15 segundos, sem apagar o que a pessoa digitou na busca. Se o servidor cair, a última lista continua na tela, com um aviso de que está velha. Com a aba escondida, não peça nada. <em>Dica:</em> pesquise <code>setInterval</code> e <code>document.hidden</code>. <em>Confira:</em> desligue o servidor, espere e ligue de novo, sem tocar na página.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>De quem é a culpa?</strong> 200, 201, 400, 404, 405, 409, 500, 503. Separe em “deu certo”, “problema no pedido” e “problema no servidor”. <em>Confira:</em> são 2, 4 e 2. O que o primeiro algarismo diz?</li>
+<li><strong>JSON ou não?</strong> (a) <code>{"sala": "Lab 2"}</code>; (b) <code>{sala: "Lab 2"}</code>; (c) <code>["a", "b",]</code>; (d) <code>{"obs": "disse "oi""}</code>; (e) <code>null</code>. <em>Confira:</em> cole cada um em <code>JSON.parse('…')</code>, no Console. Só dois passam.</li>
+<li><strong>Leia o pedido.</strong> Na aba Rede, abra um chamado novo e anote: quantos pedidos saíram, o método, o código e o tamanho de cada um. <em>Confira:</em> o navegador pediu também o CSS e os scripts. Quem os entregou?</li>
+<li><strong>Promessa ou valor?</strong> Diga o que há em <code>a</code>, <code>b</code> e <code>c</code>: <code>const a = lerChamados();</code>, <code>const b = await lerChamados();</code>, <code>const c = (await lerChamados()).length;</code>. <em>Confira:</em> no Console da sua fila. Só um deles é um número.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Conversa pelo terminal.</strong> Com o <code>curl</code>, abra um chamado, assuma, resolva e confirme. <em>Confira:</em> cole os quatro comandos no <code>lista.md</code>, com o código de cada resposta. Repita o último. Que código vem?</li>
+<li><strong>O zoológico.</strong> Crie o <code>lista/Zoo.java</code>, com <code>codigo(String metodo, String caminho)</code>, que devolve o código da resposta. São 40 animais, em <code>/animais</code> e <code>/animais/3</code>. <em>Confira:</em> <code>bash lista/conferir.sh Zoo</code> mostra 7 de 7.</li>
+<li><strong>As colmeias.</strong> Crie o <code>lista/Colmeia.java</code>, com <code>json(String nome, double quilos, boolean florada)</code>, sem usar o seu <code>Json</code>. <em>Confira:</em> 4 de 4, com uma colmeia chamada <code>A "Brava"</code>. O que a página receberia se você esquecesse as barras?</li>
+<li><strong>Quem demora.</strong> Ponha <code>Thread.sleep(3000)</code> no começo do <code>atender</code> e use o sistema. <em>Confira:</em> a página avisa que está carregando? Dá para clicar duas vezes? Abra duas abas: a segunda espera a primeira. Por quê? Tire o atraso no fim.</li>
+<li><strong>O campo que ninguém pediu.</strong> Envie pelo <code>curl</code> um chamado certo com <code>&amp;prioridade=alta&amp;numero=1</code> no fim. <em>Confira:</em> o servidor ignora os dois. Em que linha isso está garantido? O que aconteceria se o programa copiasse para o chamado tudo o que chega?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Palavras de gente.</strong> “O chamado está EM_ATENDIMENTO, e não ABERTO” é linguagem de programa. Faça o servidor responder o 409 com uma frase para a pessoa, com o nome de quem assumiu. <em>Confira:</em> crie um teste, e os outros continuam passando. O <code>Chamado</code> precisou saber que existe uma página?</li>
+<li><strong>O histórico.</strong> Crie <code>POST /api/chamados/41/comentar</code> e mostre os comentários na página do chamado. <em>Confira:</em> comentário vazio responde 400, e um comentário com <code>&lt;b&gt;</code> aparece com os sinais. Atualize o <code>API.md</code>.</li>
+<li><strong>Não ficou bom.</strong> Um chamado resolvido pode ser <strong>recusado</strong>, com o motivo. Faça o caminho inteiro: endereço, botão, campo e teste. <em>Confira:</em> sem motivo, 400. Num chamado aberto, 409. Depois de recusar, ele volta para o mesmo técnico.</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>Dez códigos.</strong> Pesquise dez códigos HTTP e escreva uma situação do dia a dia para cada um, fora de computador. <em>Confira:</em> um deles é o 418. Ele é sério?</li>
+<li><strong>O caminho do clique.</strong> Escolha “Marcar como resolvido” e anote, em ordem, cada arquivo e método por onde passa, da página ao banco e de volta. <em>Confira:</em> são pelo menos oito paradas. Compare com a <a href="pa10.html#figura-pa10-1">Figura PA10.1</a>.</li>
+<li><strong>A API do outro.</strong> Troque o <code>API.md</code> com outro grupo. Sem olhar o código, escreva os <code>curl</code> para três operações. <em>Confira:</em> rodaram de primeira? Se não, o que faltou no documento?</li>
+<li><strong>A balsa.</strong> Crie o <code>lista/Balsa.java</code>, com <code>ler(String consulta)</code>, que transforma <code>saida=7h&amp;veiculo=moto</code> num mapa. <em>Confira:</em> 6 de 6, com acento, valor vazio e um <code>=</code> no meio. Não copie o <code>Formulario</code>: escreva de novo e compare.</li>
+<li><strong>A sonda espacial.</strong> Uma sonda manda fotos e, quando falha, tenta de novo. Crie o <code>lista/Sonda.java</code>, com <code>espera(int tentativa)</code>: 1, 2, 4, 8 segundos, até no máximo 30; e <code>valeTentar(int codigo, int tentativa)</code>, no máximo cinco vezes. <em>Confira:</em> 7 de 7. Por que não tentar sem parar, a cada segundo?</li>
+<li><strong>Teatro do HTTP (em trio, 20 minutos).</strong> Uma pessoa é a página, outra é o servidor, e a terceira é o banco. Só se fala por bilhetes, com método, endereço, código e corpo. Façam: listar, abrir, assumir duas vezes ao mesmo tempo, e o banco “cai” no meio. <em>Confira:</em> a página nunca falou direto com o banco. O que o servidor escreveu quando o banco não respondeu?</li>
+<li><strong>Os quatro estados (no celular).</strong> Escolha um aplicativo e consiga ver os quatro estados de uma mesma tela. <em>Confira:</em> descreva como provocou cada um. Qual foi o mais difícil?</li>
+<li><strong>O balcão.</strong> Observe um atendimento, como o de uma padaria ou de um posto de saúde, e traduza para HTTP: quem pede, o método, os códigos possíveis e o que é um 409 ali. <em>Confira:</em> há pelo menos um 404 e um 503 na sua lista. Não anote nomes.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>As caronas da escola.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. A pasta <code>oficina</code> já está na <code>pa10</code>.</p>
+<p>A direção de uma escola quer juntar funcionários que moram perto. A diretora explicou assim:</p>
+<ol>
+<li>“Quem tem carro oferece: o bairro, a hora da saída e quantas vagas, de 1 a 4.”</li>
+<li>“Quem precisa reserva uma vaga. Encheu, acabou.”</li>
+<li>“Já aconteceu de duas pessoas pegarem a última vaga. Uma ficou na calçada.”</li>
+<li>“Não quero nome nem telefone nessa tela. Eu combino com cada um.”</li>
+<li>“Tem que dizer o que está errado. ‘Erro’ não me ajuda.”</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Contrato (10 min)</td>
+<td>O <code>API.md</code>, com <code>GET</code> e <code>POST</code> em <code>/api/caronas</code> e a reserva em <code>/api/caronas/1/reservar</code></td>
+<td>Os cinco pedidos possíveis têm código de sucesso e de erro</td>
+</tr>
+<tr>
+<td>2. Servidor (40 min)</td>
+<td><code>Caronas.java</code>, na porta 8090, usando o seu <code>Json</code>, o <code>Formulario</code>, a <code>Resposta</code> e o <code>Arquivos</code>. Guarde numa lista</td>
+<td><code>java ConfereCaronas.java</code> mostra 10 de 10, com o servidor recém-ligado</td>
+</tr>
+<tr>
+<td>3. Página (30 min)</td>
+<td>A lista, o formulário e um botão por carona</td>
+<td>Os quatro estados aparecem</td>
+</tr>
+<tr>
+<td>4. A última vaga (5 min)</td>
+<td>Duas abas, uma vaga</td>
+<td>A segunda aba explica o que houve</td>
+</tr>
+<tr>
+<td>5. Trocar (15 min)</td>
+<td>O colega usa só o <code>API.md</code> e o <code>curl</code></td>
+<td>Conseguiu oferecer e reservar sem perguntar nada</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>O que os profissionais usam.</strong> Pesquise o <strong>Spring Boot</strong> e ache, num exemplo, o que faz o papel do seu <code>decidir</code>. O que ele resolve que você fez à mão? O que ficou escondido?</li>
+<li><strong>O mesmo servidor em outra linguagem.</strong> Escreva o <code>GET /api/chamados</code>, com uma lista fixa, em Python com <code>http.server</code> ou em Node.js. A página mudou? Quem percebeu a troca?</li>
+<li><strong>Dois ao mesmo tempo.</strong> O <code>HttpServer</code>, do jeito que está, atende um por vez. Pesquise <code>setExecutor</code>. Que parte do <code>ChamadosNaMemoria</code> quebraria com dois pedidos no mesmo instante, e por que o banco aguenta?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>As três páginas funcionam em <code>http://localhost:8080</code>, com os dados no banco</li>
+<li>Os 15 testes do capítulo passam, junto com os do <a href="pa6.html">PA6</a> e do <a href="pa7.html">PA7</a></li>
+<li>O <code>curl</code> com dados errados recebe 400, e nada é gravado</li>
+<li>Com o servidor desligado, cada página diz o que houve</li>
+<li>Duas abas no mesmo chamado terminam num aviso, e não num erro</li>
+<li>Nenhuma resposta mostra detalhe do banco, e o <code>banco.properties</code> não foi para o Git</li>
+<li>O <code>API.md</code> está no repositório, e a tag <code>app-v0.10</code> está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que todo pedido HTTP tem, e o que toda resposta tem?</li>
+<li>Qual é a diferença entre um código 4xx e um 5xx?</li>
+<li>O que o <code>await</code> faz?</li>
+<li>Por que o <code>ChamadoEmJson</code> escolhe os campos, em vez de mandar o objeto inteiro?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva o pedido, com método e endereço, que marca o chamado 7 como resolvido, e dois códigos que ele pode receber.</li>
+<li>O servidor respondeu 200 com <code>{"erro": "sala vazia"}</code>. O que está errado, e que problema isso causa na página?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Um colega quer que a página fale direto com o banco, “para tirar o servidor do meio”. Dê dois motivos para não fazer isso.</li>
+<li>Alguém propõe abrir o servidor para a rede da escola amanhã. O que precisa existir antes? Ponha em ordem.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — A API de um lugar.</strong> Escolha um lugar que você conhece e escreva o <code>API.md</code> de um sistema para ele, com cinco endereços. Para cada um: método, o que recebe, o que devolve quando dá certo e dois jeitos de dar errado, com os códigos. Mostre a alguém da área e anote o que essa pessoa disse que faltou.</p>
+<p><strong>Tarefa 2 — O seu software, de ponta a ponta.</strong> Ligue uma tela do programa do grupo aos dados de verdade, num caminho completo: a tela pede, o programa confere as regras, o banco guarda e a tela confirma. Se o projeto não for web, faça o mesmo caminho com a tela que ele tem. Entra por pedido revisado, com um teste do caminho certo e um do errado, e com a lista do que falta para que outras pessoas possam usar com segurança.</p>
+<p><strong>Na correção, esteja pronto para:</strong> desligar o banco no meio de uma operação e explicar o que cada parte viu.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ponta a ponta</td>
+<td>O dado sai da tela, passa pela regra, chega ao banco e volta</td>
+</tr>
+<tr>
+<td>Erros</td>
+<td>Cada problema tem o código certo e uma mensagem que ajuda</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td>O servidor confere tudo, e nenhum detalhe técnico sai</td>
+</tr>
+<tr>
+<td>Explicação</td>
+<td>Diz o que cada parte sabe e o que não sabe</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-pa10-1"><strong>Questão SAEP PA10.1 — Média.</strong> Uma clínica tem uma página de agendamento. A página confere se o horário está livre e envia o pedido. O programa que recebe grava direto, “porque a página já conferiu”. Um dia, dois pacientes aparecem no mesmo horário. O que a equipe deve fazer?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Conferir o horário no servidor, na hora de gravar, e responder com um código de conflito quando já estiver ocupado.</li>
+<li><strong>B)</strong> Fazer a página conferir duas vezes antes de enviar.</li>
+<li><strong>C)</strong> Esconder os horários ocupados com CSS.</li>
+<li><strong>D)</strong> Pedir que os pacientes não marquem ao mesmo tempo.</li>
+</ul>
+<p class="questao" id="questao-saep-pa10-2"><strong>Questão SAEP PA10.2 — Difícil.</strong> Ao testar o sistema de uma escola, um técnico desligou o banco e viu na tela: “Erro 28P01: password authentication failed for user admin_escola at 10.0.4.12”. O sistema registra tudo num arquivo que só a equipe lê. Qual mudança atende melhor a pessoa que usa e a segurança?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Deixar como está, porque a mensagem ajuda a equipe a consertar mais rápido.</li>
+<li><strong>B)</strong> Não mostrar nada e deixar a tela em branco, para não revelar informação.</li>
+<li><strong>C)</strong> Responder com código 200 e uma lista vazia, para que a página não quebre.</li>
+<li><strong>D)</strong> Responder com um código de falha do servidor e uma frase simples, e guardar o detalhe só no registro.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong><a href="https://developer.mozilla.org" rel="noopener">developer.mozilla.org</a></strong>, com boa parte em português: <em>Visão geral do HTTP</em> e <em>Usando Fetch</em>.</li>
+<li><strong><a href="https://docs.oracle.com" rel="noopener">docs.oracle.com</a></strong>, em inglês: a documentação do pacote <code>com.sun.net.httpserver</code>, que já vem com o Java.</li>
+<li><strong>MANZANO, J. A. N. G.; COSTA JÚNIOR, R. A.</strong> <em>Programação de computadores com Java</em>. São Paulo: Érica, 2014.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> O Help Desk funciona no <strong>seu</strong> computador, com você sabendo onde clicar. Falta o que separa um exercício de um produto: juntar tudo, testar com quem nunca viu, consertar o que aparecer, escrever o manual e entregar. O PA11 é a versão <strong>1.0</strong>. Prepare-se escolhendo uma pessoa de fora da turma que possa usar o sistema por dez minutos.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Quem confere, quem guarda, quem mostra</span></div>
+<p>Em questão com várias partes, escreva ao lado de cada uma o que ela faz: a página <strong>mostra</strong>, o servidor <strong>decide</strong>, o banco <strong>guarda</strong>. Depois procure a alternativa que põe cada tarefa no lugar certo. Desconfie das que confiam na página para proteger algo, e das que escondem o problema em vez de responder.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="pa9.html"><span>Anterior</span><b>PA9</b> A página que reage: JavaScript</a><a class="prox" href="anexo.html"><span>Próximo</span><b>Anexo</b> Instalar as linguagens sem administrador</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Pergunta e resposta</a></li><li class="n3"><a href="#passo-2">2. O Java escreve JSON</a></li><li class="n3"><a href="#passo-3">3. O servidor do Help Desk</a></li><li class="n3"><a href="#passo-4">4. Ligar e pedir</a></li><li class="n3"><a href="#passo-5">5. Abrir de verdade</a></li><li class="n3"><a href="#passo-6">6. Mudar a situação</a></li><li class="n3"><a href="#passo-7">7. Provar sem navegador</a></li><li class="n3"><a href="#passo-8">8. Em equipe</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="t-el capitulo"><a href="pa2.html"><b>PA2</b> Do Python ao Java: tipos, decisões, repetições, métodos e coleções</a></li><li class="t-el capitulo"><a href="pa3.html"><b>PA3</b> Classes e objetos: dados trancados e regras no lugar certo</a></li><li class="t-el capitulo"><a href="pa4.html"><b>PA4</b> Composição, herança e interfaces: cada tipo com a sua regra</a></li><li class="t-el capitulo"><a href="pa5.html"><b>PA5</b> Quando dá errado: exceções, depuração, documentação e registro</a></li><li class="t-el capitulo"><a href="pa6.html"><b>PA6</b> Testes que ficam: escreva o conferidor</a></li><li class="t-el capitulo"><a href="pa7.html"><b>PA7</b> O Java conversa com o banco</a></li><li class="t-el capitulo"><a href="pa8.html"><b>PA8</b> A primeira tela: HTML e CSS</a></li><li class="t-el capitulo"><a href="pa9.html"><b>PA9</b> A página que reage: JavaScript</a></li><li class="t-el capitulo"><a href="pa10.html" aria-current="page"><b>PA10</b> A tela conversa com o Java</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

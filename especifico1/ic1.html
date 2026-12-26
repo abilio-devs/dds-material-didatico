@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IC1 O que é Internet das Coisas: da estação ao laboratório conectado | Específico I</title>
+<meta name="description" content="IC1, O que é Internet das Coisas: da estação ao laboratório conectado. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">IC1</p>
+<h1>O que é Internet das Coisas: da estação ao laboratório conectado</h1>
+<dl><div><dt>Tempo</dt><dd>9 aulas</dd></div><div><dt>Habilidades</dt><dd>H110</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Isso é Internet das Coisas?</a></li><li class="n3"><a href="#passo-2">2. Conheça a placa nova</a></li><li class="n3"><a href="#passo-3">3. Ligue uma placa que você não tem</a></li><li class="n3"><a href="#passo-4">4. Ponha a estação no ar</a></li><li class="n3"><a href="#passo-5">5. A peça mudou, e a conta ficou errada</a></li><li class="n3"><a href="#passo-6">6. Desenhe as camadas</a></li><li class="n3"><a href="#passo-7">7. A primeira conversa com a internet</a></li><li class="n3"><a href="#passo-8">8. O que mais poderia avisar?</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capIC01">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O repositório <strong><code>helpdesk-estacao</code></strong>, com uma estação que mede temperatura, umidade e luz num ESP32 simulado. Junto vão a cópia do monitor serial, conferida por um programa, o mapa das <strong>camadas</strong> da estação e cinco ideias de coisas que a sua escola poderia conectar.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ic1.zip" download>Baixar os arquivos do IC1</a></p><details><summary>Ver a lista (16 arquivos)</summary><ul><li><a href="codigo/ic1/conectada/diagram.json">conectada/diagram.json</a></li><li><a href="codigo/ic1/conectada/libraries.txt">conectada/libraries.txt</a></li><li><a href="codigo/ic1/conectada/sketch.ino">conectada/sketch.ino</a></li><li><a href="codigo/ic1/conferir_monitor.py">conferir_monitor.py</a></li><li><a href="codigo/ic1/estacao/diagram.json">estacao/diagram.json</a></li><li><a href="codigo/ic1/estacao/libraries.txt">estacao/libraries.txt</a></li><li><a href="codigo/ic1/estacao/sketch.ino">estacao/sketch.ino</a></li><li><a href="codigo/ic1/lista/caixa/sketch.ino">lista/caixa/sketch.ino</a></li><li><a href="codigo/ic1/lista/diagram.json">lista/diagram.json</a></li><li><a href="codigo/ic1/lista/represa/sketch.ino">lista/represa/sketch.ino</a></li><li><a href="codigo/ic1/lista/silo/sketch.ino">lista/silo/sketch.ino</a></li><li><a href="codigo/ic1/lista/terrario/sketch.ino">lista/terrario/sketch.ino</a></li><li><a href="codigo/ic1/oficina/PEDIDO.md">oficina/PEDIDO.md</a></li><li><a href="codigo/ic1/oficina/conferir_queijo.py">oficina/conferir_queijo.py</a></li><li><a href="codigo/ic1/primeiro/diagram.json">primeiro/diagram.json</a></li><li><a href="codigo/ic1/primeiro/sketch.ino">primeiro/sketch.ino</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No ano passado você fez um LED piscar com uma placa. Provavelmente era um <strong>Arduino</strong>: <code>setup</code>, <code>loop</code>, <code>digitalWrite</code>. Tudo isso continua valendo, linha por linha.</p>
+<p>Agora pense no que aquele projeto <strong>não</strong> fazia. Se o LED acendesse de madrugada, quem ficaria sabendo? Uma placa sozinha resolve o que está na frente dela. O que falta para ela avisar alguém do outro lado da cidade?</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Crie o repositório <code>helpdesk-estacao</code> no GitHub, clone e abra no VS Code. Copie para dentro dele os arquivos do capítulo. Os escritos do capítulo vão na mesma pasta.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Isso é Internet das Coisas?</h3><p> Uma lâmpada com controle remoto é uma “coisa conectada”? E um celular? Antes de programar, é preciso saber separar.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">Internet das Coisas</span></div>
+<p>A <strong>Internet das Coisas</strong>, ou <strong>IoT</strong>, de <em>Internet of Things</em>, é a ligação de objetos do mundo físico a uma rede, para que eles informem o que acontece ou obedeçam a um comando. Um dispositivo de IoT faz três coisas: <strong>sente ou age</strong> no mundo, com um sensor ou um atuador; <strong>processa</strong>, com um pequeno computador; e <strong>se comunica</strong> por uma rede. Falta uma delas, falta IoT. E falta a mais importante se ninguém usa o dado para nada.</p>
+</div>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Objeto</th>
+<th scope="col">Sente ou age</th>
+<th scope="col">Processa</th>
+<th scope="col">Comunica</th>
+<th scope="col">É IoT?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Termômetro de mercúrio</td>
+<td>Sente</td>
+<td>Não</td>
+<td>Não</td>
+<td>Não</td>
+</tr>
+<tr>
+<td>Ar-condicionado comum</td>
+<td>Os dois</td>
+<td>Sim</td>
+<td>Não: o controle remoto só fala com ele, sem rede</td>
+<td>Não</td>
+</tr>
+<tr>
+<td>Medidor que manda o consumo de gás à empresa</td>
+<td>Sente</td>
+<td>Sim</td>
+<td>Sim</td>
+<td>Sim</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Treino rápido (3 minutos).</strong> É IoT? (a) A coleira que mostra no mapa onde a vaca está. (b) Um relógio de parede com temperatura no visor. (c) O irrigador que consulta a previsão do tempo antes de molhar. (d) A campainha sem fio que toca dentro de casa. <em>Confira:</em> são dois. Nos outros, diga qual das três partes falta.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Conheça a placa nova</h3><p> O nosso projeto usa o <strong>ESP32</strong>. Ele se programa como o Arduino, na mesma linguagem, e já vem com Wi-Fi e Bluetooth. Compare:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col"></th>
+<th scope="col">Arduino Uno</th>
+<th scope="col">ESP32 (DevKitC)</th>
+<th scope="col">O que muda para você</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tensão dos pinos</td>
+<td>5 V</td>
+<td><strong>3,3 V</strong></td>
+<td>5 V num pino pode queimar o ESP32</td>
+</tr>
+<tr>
+<td>Leitura analógica</td>
+<td>0 a 1023</td>
+<td><strong>0 a 4095</strong></td>
+<td>As contas antigas dão errado</td>
+</tr>
+<tr>
+<td>Memória de trabalho</td>
+<td>2 KB</td>
+<td>520 KB</td>
+<td>Cabe a rede e o texto das mensagens</td>
+</tr>
+<tr>
+<td>Velocidade</td>
+<td>16 MHz, um núcleo</td>
+<td>até 240 MHz, dois núcleos</td>
+<td>Sobra tempo para conversar</td>
+</tr>
+<tr>
+<td>Wi-Fi e Bluetooth</td>
+<td>Não tem</td>
+<td>Já vem</td>
+<td>É por isso que ele está aqui</td>
+</tr>
+<tr>
+<td>Nome dos pinos</td>
+<td><code>13</code>, <code>A0</code></td>
+<td><code>19</code>, <code>34</code>: o número do GPIO</td>
+<td>O número está escrito na placa</td>
+</tr>
+</tbody>
+</table></div>
+<p>Três avisos para guardar:</p>
+<ul>
+<li>Os pinos <strong>34, 35, 36 e 39</strong> só servem de <strong>entrada</strong>. Um LED neles nunca acende.</li>
+<li>Os pinos <strong>6 a 11</strong> pertencem à memória da placa. Não ligue nada.</li>
+<li>Alimente a placa por <strong>um</strong> caminho só: o cabo USB <strong>ou</strong> o pino 5V <strong>ou</strong> o 3V3.</li>
+</ul>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">leia a ficha antes do código</span></div>
+<p>Quem troca de placa troca de limites. Tensão, faixa de leitura e pinos proibidos ficam na documentação do <strong>fabricante</strong>, e cinco minutos nela custam menos do que uma placa. Site de tutorial ajuda, mas quem responde pelo número é o fabricante.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Este trecho rodava num Arduino Uno, na adega de um restaurante, com um sensor ligado em 5 V: <code>int leitura = analogRead(A0); float volts = leitura * 5.0 / 1023;</code>. O que muda ao passar para o ESP32? <em>Confira:</em> são quatro mudanças, e uma delas é no <strong>fio</strong>, e não no código.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Ligue uma placa que você não tem</h3><p> O <strong>Wokwi</strong> é um simulador que roda no navegador, sem instalar nada, e imita até a rede Wi-Fi. Abra <code>wokwi.com</code>, crie um projeto novo com <strong>ESP32</strong> e a linguagem Arduino. Aparecem duas abas de arquivo:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Arquivo</th>
+<th scope="col">O que guarda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sketch.ino</code></td>
+<td>O programa</td>
+</tr>
+<tr>
+<td><code>diagram.json</code></td>
+<td>As peças e os fios</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cole nelas o conteúdo dos dois arquivos da pasta <code>primeiro</code> e aperte o botão verde.</p>
+<div class="code plain"><pre tabindex="0">ESP32 pronto
+volta 1
+volta 2
+</pre></div>
+<p>O programa tem <code>setup</code> e <code>loop</code>, como sempre. Uma diferença: a velocidade do <strong>monitor serial</strong> é <code>115200</code>, e não <code>9600</code>. A placa e o monitor precisam usar o mesmo número, senão a tela mostra símbolos sem sentido.</p>
+<p>Agora mexa: faça o LED ficar aceso 2 segundos e apagado meio. Depois mude o fio do LED do pino 19 para o 34, no código e no desenho. O que acontece? Volte ao 19.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">projeto de simulador é público</span></div>
+<p>No plano gratuito do Wokwi, quem tem o endereço vê o seu projeto. Não escreva nele nome completo, telefone nem senha. O original fica no <strong>seu</strong> repositório: copie de volta os arquivos toda vez que mudar algo no navegador.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Ponha a estação no ar</h3><p> A pasta <code>estacao</code> tem um projeto pronto, com a versão 1.0. Crie outro projeto no simulador e cole os arquivos. O <code>libraries.txt</code> diz que biblioteca baixar. Se essa aba não existir, abra <strong>Library Manager</strong> e acrescente <strong>DHT sensor library for ESPx</strong>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Peça</th>
+<th scope="col">Pino</th>
+<th scope="col">Para quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DHT22</td>
+<td>4</td>
+<td>Temperatura e umidade</td>
+</tr>
+<tr>
+<td>Sensor de luz</td>
+<td>34</td>
+<td>Claridade</td>
+</tr>
+<tr>
+<td>LED vermelho</td>
+<td>19</td>
+<td>Alerta</td>
+</tr>
+<tr>
+<td>LED azul</td>
+<td>23</td>
+<td>Faz o papel do ventilador. O motor de verdade chega no IC4</td>
+</tr>
+<tr>
+<td>Chave</td>
+<td>no fio do DHT22</td>
+<td>Corta o fio, para você ver uma falha acontecer</td>
+</tr>
+</tbody>
+</table></div>
+<p>Antes de ligar, leia o <code>loop</code> e <strong>preveja</strong>. A temperatura vai passar por estes valores, nesta ordem:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Temperatura</th>
+<th scope="col">25</th>
+<th scope="col">27</th>
+<th scope="col">28,5</th>
+<th scope="col">27</th>
+<th scope="col">26</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ventilador: sua previsão</td>
+<td>____</td>
+<td>____</td>
+<td>____</td>
+<td>____</td>
+<td>____</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ligue. Clique no DHT22: aparece um controle de temperatura. Repita a sequência, esperando uma leitura em cada valor. Acertou os dois 27?</p>
+<figure id="figura-ic1-1"><a aria-label="Ampliar a figura IC1.1" class="ampliar" href="figuras/figIC11.webp"><img alt="Gráfico da temperatura ao longo do tempo, com duas linhas tracejadas, uma em 28 graus e outra em 26. A temperatura sobe, passa por 27 com o ventilador desligado e cruza os 28, onde ele liga. Depois desce, passa por 27 de novo, agora com o ventilador ligado, e só cruza os 26 mais tarde, onde ele desliga. A faixa entre os dois pontos está pintada de verde: ventilador ligado.. Os mesmos 27 °C, com duas respostas. O que decide é de onde a temperatura veio." height="470" loading="lazy" src="figuras/figIC11.webp" width="1600"/></a><figcaption><b>Figura IC1.1</b> Os mesmos 27 °C, com duas respostas. O que decide é de onde a temperatura veio.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">histerese</span></div>
+<p>Com um limite só, em 28 °C, a temperatura que oscila entre 27,9 e 28,1 liga e desliga o ventilador sem parar, e isso gasta a peça. Com <strong>dois</strong> limites, um para ligar e outro para desligar, a faixa do meio mantém o que estava. Isso se chama <strong>histerese</strong>. Para funcionar, o programa precisa <strong>lembrar</strong> o estado. Por isso <code>ventiladorLigado</code> fica fora do <code>loop</code>.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> O expositor de uma chocolateria liga a refrigeração em 20 °C e desliga em 17 °C. A temperatura passou por: 18, 19, 20, 19, 18, 17, 18. Em quais leituras a refrigeração está ligada? <em>Confira:</em> são três seguidas. O que aconteceria com o chocolate, e com o compressor, se os dois limites fossem 20?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> A peça mudou, e a conta ficou errada</h3><p> Clique no sensor de luz e leve a claridade até o mínimo, como uma sala de noite. O que o <code>luz_pct</code> mostra? E no máximo?</p>
+<p>Está ao contrário. A estação foi escrita para outro sensor. Neste, a tensão <strong>sobe</strong> quando <strong>escurece</strong>. O programa roda, não dá erro nenhum e mente. Ninguém descobre isso lendo o código: só comparando o número com o mundo.</p>
+<p>Faça a versão <strong>1.1</strong>:</p>
+<ol>
+<li>Conserte o <code>luz_pct</code>: 0 é escuro, e 100 é claro.</li>
+<li>Acrescente a chave <code>sala</code>, com <code>"Lab 2"</code>, no começo de cada leitura. Um número sem o lugar não serve para quem tem dez salas.</li>
+<li>Mude a versão na mensagem de início.</li>
+</ol>
+<p>Cada leitura fica assim:</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span><span class="nt">"sala"</span><span class="p">:</span><span class="s2">"Lab 2"</span><span class="p">,</span><span class="nt">"t_s"</span><span class="p">:</span><span class="mi">5</span><span class="p">,</span><span class="nt">"temp_c"</span><span class="p">:</span><span class="mf">25.0</span><span class="p">,</span><span class="nt">"umid_pct"</span><span class="p">:</span><span class="mf">58.0</span><span class="p">,</span><span class="nt">"luz_pct"</span><span class="p">:</span><span class="mi">76</span><span class="p">,</span><span class="nt">"ventilador"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="nt">"alerta"</span><span class="p">:</span><span class="mi">0</span><span class="p">}</span>
+</pre></div>
+<p>Você reconhece o <strong>JSON</strong>: nomes e valores, num texto que qualquer linguagem lê. As aspas de dentro aparecem no código como <code>\"</code>, para o C++ não achar que o texto acabou.</p>
+<p>Agora corte o fio com a <strong>chave</strong> e espere uma leitura:</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span><span class="nt">"erro"</span><span class="p">:</span><span class="s2">"dht"</span><span class="p">}</span>
+</pre></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">sem dado não é zero</span></div>
+<p>Quando o sensor não responde, a biblioteca devolve <strong>NaN</strong>, de <em>not a number</em>: “não é um número”. O programa confere com <code>isnan</code>. Se ele mandasse <code>0</code>, alguém leria que o laboratório congelou, e a média do dia ficaria errada. Se não mandasse nada, pareceria que está tudo bem. A estação diz a verdade: <strong>tentei e não consegui</strong>. E continua tentando.</p>
+</div>
+<p>Falta provar. Faça a estação passar por tudo, na mesma rodada: quente, frio, o meio pelos dois lados, úmido, escuro, claro e fio cortado. Copie o texto do monitor para o <code>monitor.txt</code> e rode:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir_monitor.py<span class="w"> </span>monitor.txt
+</pre></div>
+<p>Ele refaz a conta de cada linha e diz o que faltou mostrar. Uma coisa ele não tem como saber: se estava mesmo escuro quando o <code>luz_pct</code> deu 4. Só você viu.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Desenhe as camadas</h3><p> A estação mede e age. Para chegar à coordenação, a leitura ainda precisa atravessar três lugares.</p>
+<figure id="figura-ic1-2"><a aria-label="Ampliar a figura IC1.2" class="ampliar" href="figuras/figIC12.webp"><img alt="Quatro caixas em sequência, ligadas por setas. Dispositivo: sente, decide o urgente e age; é o ESP32, o DHT22, o sensor de luz e os LEDs. Rede: leva a mensagem de um lado a outro; é o Wi-Fi, o roteador e a internet. Serviço: recebe, confere, guarda e avisa; é o servidor e o banco. Aplicação: mostra para a pessoa resolver; é a tela da coordenação. Uma seta tracejada volta da aplicação ao dispositivo: um comando também desce até ele.. As quatro camadas. Cada uma faz um trabalho e pode falhar sem que as outras percebam." height="480" loading="lazy" src="figuras/figIC12.webp" width="1600"/></a><figcaption><b>Figura IC1.2</b> As quatro camadas. Cada uma faz um trabalho e pode falhar sem que as outras percebam.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">por que em camadas</span></div>
+<p>Dividir em <strong>camadas</strong> permite trocar uma sem refazer as outras: o Wi-Fi vira cabo, e a tela nem fica sabendo. Também ajuda a achar o defeito, porque você pergunta a cada uma: “chegou até aqui?”. A União Internacional de Telecomunicações descreve a IoT com quatro camadas parecidas com estas, na recomendação Y.2060. Outros autores usam três ou cinco. O número importa menos do que saber quem faz o quê.</p>
+</div>
+<p>No <code>camadas.md</code>, preencha com a <strong>sua</strong> estação:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Camada</th>
+<th scope="col">O que existe hoje</th>
+<th scope="col">O que falta</th>
+<th scope="col">Se falhar, quem percebe?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dispositivo</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Rede</td>
+<td>Um cabo USB, até o monitor</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Serviço</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Aplicação</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Por último, uma decisão de projeto: <strong>onde</strong> mora a regra dos 28 °C? Se ela ficar só no servidor, o ventilador para de obedecer quando a internet cai.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">decidir na borda</span></div>
+<p>A <strong>borda</strong> é o lugar onde o dado nasce: a própria placa. O que é urgente ou precisa funcionar sem rede fica nela. A <strong>nuvem</strong>, ou o servidor, faz o que exige memória e visão do todo: comparar salas, guardar o histórico e avisar pessoas. Quase todo bom projeto usa as duas.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Uma lixeira de praça mede o quanto está cheia e avisa a equipe de limpeza. Diga a camada de cada item: (a) o sensor na tampa; (b) o mapa no celular do motorista; (c) o programa que calcula a rota do caminhão; (d) a antena da operadora. <em>Confira:</em> cada camada aparece uma vez. A lixeira trava a tampa quando enche: essa decisão fica na borda ou no servidor?</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> A primeira conversa com a internet</h3><p> A placa não sabe que horas são. O <code>t_s</code> conta os segundos desde que ela ligou, e zera a cada queda de luz. A internet sabe.</p>
+<p>Abra um projeto novo com os arquivos da pasta <code>conectada</code> e ligue:</p>
+<div class="code plain"><pre tabindex="0">Na rede, com o endereco 10.10.0.2
+{"medido_em":"2027-02-03T14:00:06-03:00","temp_c":25.0}
+</pre></div>
+<p>A placa entrou na rede, ganhou um <strong>endereço</strong> e perguntou a hora a um servidor. A sua hora será outra, e o endereço pode mudar. Compare com o relógio do computador.</p>
+<p>Agora troque o nome da rede por um que não existe e ligue de novo. Ela tenta por 10 segundos, avisa e <strong>continua medindo</strong>, com <code>"medido_em":null</code>. É o que você quer de um dispositivo: a rede cai, e o trabalho não para.</p>
+<p>Não se preocupe em entender cada linha. O Wi-Fi volta no IC5, as redes no IC6 e as mensagens no IC7. Hoje basta apontar no código: onde ela tenta, por quanto tempo e o que faz se não der.</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> O que mais poderia avisar?</h3><p> Ande pela escola por dez minutos, em dupla, com o celular guardado. Escreva no <code>ideias.md</code> <strong>cinco</strong> coisas que poderiam avisar sozinhas. Para cada uma:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Pergunta</th>
+<th scope="col">Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Que problema acontece quando ninguém vê?</td>
+<td>A porta do depósito dorme aberta</td>
+</tr>
+<tr>
+<td>O que medir?</td>
+<td>Porta aberta ou fechada, depois das 22h</td>
+</tr>
+<tr>
+<td>Quem recebe, e o que essa pessoa faz?</td>
+<td>O vigia fecha</td>
+</tr>
+<tr>
+<td>O que decide a borda, e o que decide o servidor?</td>
+<td>A borda percebe. O servidor sabe a hora e quem está de plantão</td>
+</tr>
+<tr>
+<td>Que dado de pessoa aparece sem querer?</td>
+<td>Quem costuma sair por último</td>
+</tr>
+</tbody>
+</table></div>
+<p>Risque as que não têm resposta na terceira linha. Medir o que ninguém vai usar é enfeite.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">venda o aviso, e não o sensor</span></div>
+<p>“Vamos instalar um ESP32 com DHT22” não diz nada à coordenação. “Se o laboratório passar de 28 °C, o técnico recebe um aviso em um minuto” diz. Comece pelo que muda para a pessoa. A peça vem depois, para quem perguntar.</p>
+</div>
+<p>Guarde o trabalho e marque a versão:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Estação 1.1 no simulador, com o mapa das camadas"</span>
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>estacao-v1.1<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Estação conferida, com sala e luz corrigida"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main<span class="w"> </span>estacao-v1.1
+</pre></div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O monitor mostra símbolos sem sentido</td>
+<td>Velocidades diferentes</td>
+<td><code>Serial.begin(115200)</code> e o mesmo número no monitor</td>
+</tr>
+<tr>
+<td><code>DHTesp.h: No such file or directory</code></td>
+<td>Falta a biblioteca</td>
+<td><code>libraries.txt</code>, ou a aba Library Manager</td>
+</tr>
+<tr>
+<td>Só aparece <code>{"erro":"dht"}</code></td>
+<td>A chave cortou o fio, ou o pino do código é outro</td>
+<td>Volte a chave e confira o 4 nos dois lugares</td>
+</tr>
+<tr>
+<td>O LED não acende, e o código está certo</td>
+<td>Pino só de entrada, ou LED ao contrário</td>
+<td>Tire do 34 a 39; confira o lado do resistor</td>
+</tr>
+<tr>
+<td>O ventilador liga e desliga sem parar</td>
+<td>Um limite só, ou o estado declarado <strong>dentro</strong> do <code>loop</code></td>
+<td>Dois limites, e a variável fora do <code>loop</code></td>
+</tr>
+<tr>
+<td>O número da luz passa de 100</td>
+<td>A conta ainda divide por 1023</td>
+<td>Divida por 4095</td>
+</tr>
+<tr>
+<td>O simulador demora para começar</td>
+<td>Ele compila num servidor compartilhado</td>
+<td>Espere, e mude várias coisas antes de ligar de novo</td>
+</tr>
+<tr>
+<td>O conferidor diz “não é JSON”</td>
+<td>A cópia pegou metade de uma linha</td>
+<td>Copie a linha inteira</td>
+</tr>
+<tr>
+<td><code>git push</code> não levou a tag</td>
+<td>A tag não vai junto sozinha</td>
+<td>Escreva o nome dela no <code>push</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “escreva um código de Arduino que lê um sensor de luz e mostra a porcentagem”. Não diga qual é a placa. Depois confira: por quanto ela dividiu? Que pino usou? O zero dela é claro ou escuro?</p>
+<p>Refaça o pedido com a placa, o pino, a faixa e o sentido do sensor. A segunda resposta deve melhorar. A primeira não estava “errada”: faltava o que só você sabe, que é o que está ligado na mesa. Teste o resultado no simulador antes de acreditar.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Abra as configurações do aparelho e ache a lista de permissões de <strong>localização</strong>, <strong>microfone</strong> e <strong>câmera</strong>. Seu celular é cheio de sensores e está sempre em rede. Escolha três aplicativos e responda: ele precisa mesmo desse sensor para o que faz? Tire a permissão de um que não precisa.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internet das Coisas</td>
+<td>Internet of Things (IoT)</td>
+</tr>
+<tr>
+<td>Dispositivo</td>
+<td>Device</td>
+</tr>
+<tr>
+<td>Sensor, atuador</td>
+<td>Sensor, actuator</td>
+</tr>
+<tr>
+<td>Placa com microcontrolador</td>
+<td>Development board</td>
+</tr>
+<tr>
+<td>Monitor serial</td>
+<td>Serial monitor</td>
+</tr>
+<tr>
+<td>Histerese</td>
+<td>Hysteresis</td>
+</tr>
+<tr>
+<td>Não é um número</td>
+<td>Not a number (NaN)</td>
+</tr>
+<tr>
+<td>Camada</td>
+<td>Layer</td>
+</tr>
+<tr>
+<td>Borda</td>
+<td>Edge</td>
+</tr>
+<tr>
+<td>Nuvem</td>
+<td>Cloud</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Uma leitura a cada 5 segundos são 17.280 por dia, quase todas iguais. Numa bateria, cada envio custa caro. Faça a estação <strong>medir</strong> a cada 5 segundos e só <strong>escrever</strong> quando a temperatura mudar 0,5 °C ou mais desde a última linha escrita, ou quando passar <strong>1 minuto</strong> em silêncio. Acrescente a chave <code>motivo</code>, com <code>mudou</code> ou <code>estou aqui</code>. <em>Confira:</em> com a temperatura parada, sai uma linha por minuto. Por que a linha do “estou aqui” é necessária, se nada mudou?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>. Os programas são colados no simulador, com o <code>diagram.json</code> da pasta <code>lista</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Sensor, atuador ou nenhum?</strong> (a) O botão do interfone; (b) a sirene da fábrica; (c) o visor do forno; (d) o motor da persiana; (e) o termostato da geladeira; (f) a tomada. <em>Confira:</em> são dois sensores e três atuadores. O que o visor muda no mundo físico?</li>
+<li><strong>Contas de 12 bits.</strong> No ESP32, com 3,3 V de referência, que tensão corresponde a: 0, 1365, 2048 e 4095? <em>Confira:</em> <code>0</code>, <code>1,1</code>, <code>1,65</code> e <code>3,3</code>. Quantos degraus a mais ele tem, comparado com o Uno?</li>
+<li><strong>Ache o pino errado.</strong> Um colega ligou: LED no 35, botão no 34, sensor de luz no 32, LED no 8 e um sensor de 5 V direto no 33. <em>Confira:</em> são três problemas. Um deles queima.</li>
+<li><strong>Ache o defeito.</strong> <code>void loop() { bool ligado = false; if (temp &gt;= 28) ligado = true; if (temp &lt;= 26) ligado = false; … }</code>. O ventilador desliga em 27 °C, na descida. <em>Confira:</em> a correção é mudar uma linha de lugar.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Leia o monitor dos outros.</strong> Sem rodar nada, ache três problemas: <code>{"t_s":5,"temp_c":27.0,"ventilador":0}</code>, <code>{"t_s":10,"temp_c":28.5,"ventilador":0}</code>, <code>{"t_s":15,"temp_c":0.0,"ventilador":0}</code>, <code>{"t_s":35,"temp_c":27.0,"ventilador":1}</code>. <em>Confira:</em> um é de regra, um é de sensor, e um é de tempo.</li>
+<li><strong>O terrário.</strong> O aquecedor do terrário de um lagarto liga com 26 °C ou menos e desliga com 30 °C ou mais. Complete <code>lista/terrario</code>. <em>Confira:</em> <code>6 de 6 certos</code>. Por que os limites estão invertidos, comparados com o ventilador?</li>
+<li><strong>A caixa-d'água.</strong> Vazia, o sensor lê 600; cheia, 3000. Complete <code>lista/caixa</code> para devolver a porcentagem, sem passar de 0 nem de 100. <em>Confira:</em> <code>6 de 6 certos</code>. O que uma leitura de 480 pode querer dizer?</li>
+<li><strong>Três decisões, dois lugares.</strong> Borda ou servidor? (a) Parar a esteira se a mão chegar perto; (b) comparar o consumo de energia de cinco lojas; (c) apagar a luz da sala vazia; (d) avisar que o aluguel do equipamento venceu. <em>Confira:</em> são duas em cada. Qual delas <strong>nunca</strong> pode depender da internet?</li>
+<li><strong>A ficha da peça.</strong> Procure a ficha técnica (<em>datasheet</em>) do DHT22, também chamado AM2302. Anote a faixa de temperatura, a precisão e o intervalo mínimo entre leituras. <em>Confira:</em> a estação lê a cada 5 segundos. Está dentro? O que muda se a precisão é de meio grau, e o limite, de 28,0?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Três estados.</strong> Acrescente ao JSON a chave <code>nivel</code>: <code>normal</code>, <code>atencao</code> (de 26 a menos de 28) ou <code>critico</code>. O LED vermelho pisca em <code>atencao</code> e fica aceso em <code>critico</code>. <em>Confira:</em> piscar com <code>delay</code> atrasa a leitura? Meça pelo <code>t_s</code> e escreva o que descobriu. O IC2 começa daí.</li>
+<li><strong>O alerta que não grita à toa.</strong> Uma leitura estranha acende o alerta. Mude para acender só depois de <strong>duas</strong> seguidas acima do limite e apagar com uma boa. <em>Confira:</em> com 28,5 numa leitura e 27 na seguinte, o LED não acende. Quanto tempo a mais leva o aviso de verdade?</li>
+<li><strong>Quem ligou por último?</strong> Faça a estação contar quantas vezes o ventilador <strong>passou</strong> de desligado para ligado, na chave <code>partidas</code>. <em>Confira:</em> cinco leituras quentes seguidas contam <strong>uma</strong> partida. Para que serve esse número a quem faz manutenção?</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>Traduza a conversa.</strong> Reescreva para a direção de um asilo, sem nenhuma sigla: “O ESP32 publica as leituras do DHT22 no broker, e o back-end dispara a notificação”. <em>Confira:</em> uma pessoa de fora da turma diz, com as palavras dela, o que o sistema faz.</li>
+<li><strong>O mapa de um produto.</strong> Escolha um produto conectado que exista numa loja, como uma fechadura ou uma balança. Preencha a tabela de camadas do Passo 6 para ele. <em>Confira:</em> o que ele ainda faz se a empresa fechar as portas e desligar o servidor?</li>
+<li><strong>Ordem dos fatos.</strong> Ponha em ordem: o técnico lê o aviso; o ar para; o servidor grava; o sensor mede 29 °C; a placa envia; o técnico vai à sala; o servidor avisa. <em>Confira:</em> são sete. Em qual passagem a demora costuma ser maior?</li>
+<li><strong>A represa.</strong> O vigia quer saber se o nível subiu 30 centímetros por hora ou mais, com medidas em intervalos que variam. Complete <code>lista/represa</code>. <em>Confira:</em> <code>6 de 6 certos</code>. O que a sua função faz se o intervalo for zero?</li>
+<li><strong>O silo de milho.</strong> Calcule a média das leituras boas, sem contar as que falharam. Complete <code>lista/silo</code>. <em>Confira:</em> <code>5 de 5 certos</code>. Se todas falharam, por que devolver 0 seria perigoso?</li>
+<li><strong>IoT de papel (em trio, 20 minutos, sem computador).</strong> Um é a <strong>placa</strong>, um é a <strong>rede</strong>, um é o <strong>servidor</strong>. A placa tira uma carta com a temperatura e escreve num bilhete. A rede leva, e a cada três bilhetes some com um. O servidor anota e avisa se passar de 28. <em>Confira:</em> ao fim de dez cartas, compare as anotações com as cartas. O que os bilhetes precisavam ter para o servidor <strong>perceber</strong> que faltou um?</li>
+<li><strong>Um dia de sensores (no celular).</strong> Anote de manhã até a noite todo aparelho que sentiu você: porta automática, catraca, torneira, elevador. <em>Confira:</em> marque os que estavam em rede. Qual deles guardou o seu nome?</li>
+<li><strong>O manual da placa (em casa).</strong> Explique para alguém da família, em dois minutos, a diferença entre um termômetro e a sua estação. Peça que a pessoa explique de volta. <em>Confira:</em> escreva a palavra que precisou trocar.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A cura dos queijos.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. O pedido completo está em <code>oficina/PEDIDO.md</code>.</p>
+<p>A Dona Célia faz queijo artesanal e explicou assim:</p>
+<ol>
+<li>“O quarto tem que ficar de 10 a 14 graus, com umidade de 80 a 90.”</li>
+<li>“Quando eu abro a porta, muda tudo por um instante. Isso não é problema.”</li>
+<li>“Problema é quando fica ruim e continua ruim. Aí eu perco o lote.”</li>
+<li>“Se o aparelho não souber, que diga que não sabe. Não me invente número.”</li>
+<li>“De noite eu durmo. O quarto precisa se virar sozinho.”</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Entender (10 min)</td>
+<td>Ligue cada frase a uma regra do <code>PEDIDO.md</code></td>
+<td>A frase 2 explica por que são três leituras</td>
+</tr>
+<tr>
+<td>2. Montar (10 min)</td>
+<td>Projeto novo, com as peças da <code>estacao</code></td>
+<td>Um LED não vai ser usado: tire</td>
+</tr>
+<tr>
+<td>3. Medir (15 min)</td>
+<td>Só a leitura e a linha em JSON, sem decidir nada</td>
+<td>A linha tem as três primeiras chaves</td>
+</tr>
+<tr>
+<td>4. Decidir (25 min)</td>
+<td>O <code>estado</code>, com a contagem de leituras fora</td>
+<td>Uma boa zera a contagem</td>
+</tr>
+<tr>
+<td>5. Falhar (10 min)</td>
+<td>Corte o fio <strong>no meio</strong> de uma contagem e religue</td>
+<td>A falha não zera nem aumenta</td>
+</tr>
+<tr>
+<td>6. Conferir (10 min)</td>
+<td><code>python oficina/conferir_queijo.py monitor.txt</code></td>
+<td><code>OK</code>, com os três estados e a falha</td>
+</tr>
+<tr>
+<td>7. Trocar (15 min)</td>
+<td>O colega tenta enganar a sua estação, só pelos controles</td>
+<td>Anote o que ele conseguiu</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Na placa de verdade.</strong> Se a escola tiver um ESP32, rode nela o <code>primeiro</code> com o <strong>Arduino IDE</strong> e o pacote <strong>esp32</strong>, da Espressif. O que a documentação manda fazer se o envio não começar? Use 3V3 no sensor, e nunca 5 V no pino de dados.</li>
+<li><strong>A mesma placa em Python.</strong> O ESP32 também aceita <strong>MicroPython</strong>. Refaça o <code>primeiro</code> no simulador com essa linguagem. O que ficou mais curto? O que o C++ faz melhor numa placa pequena?</li>
+<li><strong>Gráfico sem programar.</strong> O simulador tem um modo de gráfico no monitor serial (<code>plotter</code>, na seção <code>serialMonitor</code> do <code>diagram.json</code>). Faça uma versão que imprime só o número e veja a histerese desenhada.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>A estação 1.1 mostra a sala, e <code>luz_pct</code> sobe quando clareia</li>
+<li>Com o fio cortado, ela escreve o erro e continua</li>
+<li><code>python conferir_monitor.py monitor.txt</code> dá OK</li>
+<li>O <code>camadas.md</code> diz o que existe hoje e o que falta em cada camada</li>
+<li>O <code>ideias.md</code> tem cinco ideias, e cada uma diz quem age com o aviso</li>
+<li>Os três arquivos do simulador estão no repositório, iguais aos do navegador</li>
+<li>A tag <code>estacao-v1.1</code> está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Quais são as três coisas que um dispositivo de IoT faz?</li>
+<li>Por que 5 V num pino é problema no ESP32 e não era no Uno?</li>
+<li>O que são as quatro camadas, em uma frase cada?</li>
+<li>O que quer dizer NaN?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Um freezer liga em −15 °C e desliga em −18 °C. Ele está em −16 °C, ligado. Está subindo ou descendo? O que acontece a seguir?</li>
+<li>A leitura analógica deu 3071 no ESP32. Qual é a tensão, aproximadamente?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Vamos mandar tudo para a nuvem, e ela decide.” Dê uma situação em que isso é bom e uma em que é perigoso.</li>
+<li>Um sensor de presença na sala dos professores economiza luz. Que outra informação ele produz, e quem deveria ser perguntado antes?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Uma coisa conectada, por dentro.</strong> Escolha um dispositivo de IoT que você já viu funcionando: num ônibus, num prédio, numa loja, em casa. Em uma página, desenhe as quatro camadas dele e responda: o que ele sente ou faz, o que decide na borda, o que acontece sem internet e que dado de pessoa ele recolhe. Diga o que você <strong>viu</strong> e o que está <strong>supondo</strong>.</p>
+<p><strong>Tarefa 2 — O seu software sente alguma coisa?</strong> Com o grupo, faça o mapa de camadas do software de vocês. Há algum dado que hoje alguém <strong>digita</strong> e que um sensor poderia informar? Se houver, descrevam em cinco linhas o que mediria, quem usaria o aviso e o que fazer quando falhar. Se não houver, expliquem por quê: um sensor sem utilidade não entra só porque é interessante.</p>
+<p><strong>Na correção, esteja pronto para:</strong> responder o que acontece com o seu desenho quando uma camada, sorteada na hora, para de funcionar.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camadas</td>
+<td>Cada parte está no lugar certo, e a volta do comando aparece</td>
+</tr>
+<tr>
+<td>Decisão</td>
+<td>Diz o que fica na borda e o que fica no servidor, com motivo</td>
+</tr>
+<tr>
+<td>Falha</td>
+<td>Diz o que a pessoa vê quando algo para</td>
+</tr>
+<tr>
+<td>Honestidade</td>
+<td>Separa o que viu do que supôs, e aponta o dado de pessoa</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ic1-1"><strong>Questão SAEP IC1.1 — Média.</strong> Uma floricultura instalou, na câmara fria, um termômetro digital com visor, sensor e um pequeno processador. A dona quer receber um aviso no celular quando a temperatura subir durante a noite. O que falta ao equipamento para ser um dispositivo de Internet das Coisas que atenda ao pedido?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Um sensor de temperatura mais preciso.</li>
+<li><strong>B)</strong> Um visor maior, que possa ser lido de longe.</li>
+<li><strong>C)</strong> Um atuador que ligue a refrigeração reserva.</li>
+<li><strong>D)</strong> Um meio de se comunicar pela rede com um serviço que envie o aviso.</li>
+</ul>
+<p class="questao" id="questao-saep-ic1-2"><strong>Questão SAEP IC1.2 — Difícil.</strong> Numa granja, a ventilação deve ligar em poucos segundos quando a temperatura passa do limite, ou as aves morrem. A internet da região cai várias vezes por semana. A gerência também quer comparar, uma vez por mês, o consumo das três unidades. Como a equipe deve distribuir as decisões?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Deixar as duas no servidor, que tem mais capacidade, e contratar uma segunda operadora de internet.</li>
+<li><strong>B)</strong> Deixar a ventilação na placa de cada galpão e a comparação mensal no servidor, com as leituras guardadas até a rede voltar.</li>
+<li><strong>C)</strong> Deixar as duas na placa, e eliminar o servidor e a dependência da rede.</li>
+<li><strong>D)</strong> Deixar a ventilação no servidor e mandar um aviso ao funcionário quando a rede cair, para que ligue à mão.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong><a href="https://docs.wokwi.com" rel="noopener">docs.wokwi.com</a></strong>, em inglês: o que o simulador imita e o que não imita. Procure <em>ESP32 Simulation</em>.</li>
+<li><strong><a href="https://docs.espressif.com" rel="noopener">docs.espressif.com</a></strong>, em inglês: a documentação do fabricante. Procure <em>ESP32-DevKitC V4</em> e veja o desenho dos pinos.</li>
+<li><strong>Recomendação ITU-T Y.2060</strong>, em inglês: a descrição da IoT pela União Internacional de Telecomunicações.</li>
+<li><strong>Internet das Coisas</strong>, de S. L. S. Junior (Érica, 2018): livro indicado para a unidade.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> No exercício 10, o LED que pisca atrasou a leitura. O culpado é o <code>delay</code>: enquanto espera, a placa não faz mais <strong>nada</strong>. Se alguém apertar um botão nesse meio segundo, ela não vê. No IC2, você abre o ESP32 por dentro e aprende a esperar sem parar. Prepare-se pensando: como você faz para cozinhar o arroz e, ao mesmo tempo, atender a porta?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Em que camada está o problema?</span></div>
+<p>Em questão de IoT, siga o caminho do dado: o dispositivo mediu? a rede levou? o serviço guardou e decidiu? a aplicação mostrou? A alternativa certa mexe na camada que falhou. As erradas costumam trocar uma peça que já funcionava, como pôr um sensor melhor quando o que falta é a comunicação.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="parte3.html"><span>Anterior</span><b>Parte III</b> Internet das Coisas</a><a class="prox" href="anexo.html"><span>Próximo</span><b>Anexo</b> Instalar as linguagens sem administrador</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Isso é Internet das Coisas?</a></li><li class="n3"><a href="#passo-2">2. Conheça a placa nova</a></li><li class="n3"><a href="#passo-3">3. Ligue uma placa que você não tem</a></li><li class="n3"><a href="#passo-4">4. Ponha a estação no ar</a></li><li class="n3"><a href="#passo-5">5. A peça mudou, e a conta ficou errada</a></li><li class="n3"><a href="#passo-6">6. Desenhe as camadas</a></li><li class="n3"><a href="#passo-7">7. A primeira conversa com a internet</a></li><li class="n3"><a href="#passo-8">8. O que mais poderia avisar?</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="t-el capitulo"><a href="pa2.html"><b>PA2</b> Do Python ao Java: tipos, decisões, repetições, métodos e coleções</a></li><li class="t-el capitulo"><a href="pa3.html"><b>PA3</b> Classes e objetos: dados trancados e regras no lugar certo</a></li><li class="t-el capitulo"><a href="pa4.html"><b>PA4</b> Composição, herança e interfaces: cada tipo com a sua regra</a></li><li class="t-el capitulo"><a href="pa5.html"><b>PA5</b> Quando dá errado: exceções, depuração, documentação e registro</a></li><li class="t-el capitulo"><a href="pa6.html"><b>PA6</b> Testes que ficam: escreva o conferidor</a></li><li class="t-el capitulo"><a href="pa7.html"><b>PA7</b> O Java conversa com o banco</a></li><li class="t-el capitulo"><a href="pa8.html"><b>PA8</b> A primeira tela: HTML e CSS</a></li><li class="t-el capitulo"><a href="pa9.html"><b>PA9</b> A página que reage: JavaScript</a></li><li class="t-el capitulo"><a href="pa10.html"><b>PA10</b> A tela conversa com o Java</a></li><li class="t-el capitulo"><a href="pa11.html"><b>PA11</b> Help Desk 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Internet das Coisas</a></li><li class="t-bd capitulo"><a href="ic1.html" aria-current="page"><b>IC1</b> O que é Internet das Coisas: da estação ao laboratório conectado</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

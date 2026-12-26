@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IC7 MQTT: dispositivos que publicam e assinam | Específico I</title>
+<meta name="description" content="IC7, MQTT: dispositivos que publicam e assinam. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">IC7</p>
+<h1>MQTT: dispositivos que publicam e assinam</h1>
+<dl><div><dt>Tempo</dt><dd>13 aulas</dd></div><div><dt>Habilidades</dt><dd>H111, H112</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O endereço do assunto</a></li><li class="n3"><a href="#passo-2">2. Um broker de papel</a></li><li class="n3"><a href="#passo-3">3. Um broker de verdade</a></li><li class="n3"><a href="#passo-4">4. Cada um ouve o que precisa</a></li><li class="n3"><a href="#passo-5">5. E se a mensagem se perder?</a></li><li class="n3"><a href="#passo-6">6. O programa que não confia</a></li><li class="n3"><a href="#passo-7">7. O simulador na conversa</a></li><li class="n3"><a href="#passo-8">8. A estação 1.7</a></li><li class="n3"><a href="#passo-9">9. Ache o defeito</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capIC07">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>A estação <strong>1.7</strong>, que fala <strong>uma</strong> vez e é ouvida por quantos quiserem: um painel, um técnico e um programa que guarda tudo no banco. E que conta que sumiu, mesmo sem poder contar.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ic7.zip" download>Baixar os arquivos do IC7</a></p><details><summary>Ver a lista (32 arquivos)</summary><ul><li><a href="codigo/ic7/broker.py">broker.py</a></li><li><a href="codigo/ic7/conexao.py">conexao.py</a></li><li><a href="codigo/ic7/conferir_mensagens.py">conferir_mensagens.py</a></li><li><a href="codigo/ic7/conferir_topicos.py">conferir_topicos.py</a></li><li><a href="codigo/ic7/correio.py">correio.py</a></li><li><a href="codigo/ic7/escutar.py">escutar.py</a></li><li><a href="codigo/ic7/estacao/diagram.json">estacao/diagram.json</a></li><li><a href="codigo/ic7/estacao/libraries.txt">estacao/libraries.txt</a></li><li><a href="codigo/ic7/estacao/segredos_exemplo.h">estacao/segredos_exemplo.h</a></li><li><a href="codigo/ic7/estacao_falsa.py">estacao_falsa.py</a></li><li><a href="codigo/ic7/lista/fila.py">lista/fila.py</a></li><li><a href="codigo/ic7/lista/lances.py">lista/lances.py</a></li><li><a href="codigo/ic7/lista/resumo.py">lista/resumo.py</a></li><li><a href="codigo/ic7/lista/test_lista.py">lista/test_lista.py</a></li><li><a href="codigo/ic7/lista/validade.py">lista/validade.py</a></li><li><a href="codigo/ic7/mqtt/diagram.json">mqtt/diagram.json</a></li><li><a href="codigo/ic7/mqtt/libraries.txt">mqtt/libraries.txt</a></li><li><a href="codigo/ic7/mqtt/sketch.ino">mqtt/sketch.ino</a></li><li><a href="codigo/ic7/oficina/PEDIDO.md">oficina/PEDIDO.md</a></li><li><a href="codigo/ic7/oficina/casos.csv">oficina/casos.csv</a></li><li><a href="codigo/ic7/oficina/filtros.csv">oficina/filtros.csv</a></li><li><a href="codigo/ic7/publicar.py">publicar.py</a></li><li><a href="codigo/ic7/quebrada/diagram.json">quebrada/diagram.json</a></li><li><a href="codigo/ic7/quebrada/libraries.txt">quebrada/libraries.txt</a></li><li><a href="codigo/ic7/quebrada/sketch.ino">quebrada/sketch.ino</a></li><li><a href="codigo/ic7/receptor.py">receptor.py</a></li><li><a href="codigo/ic7/test_correio.py">test_correio.py</a></li><li><a href="codigo/ic7/test_receptor.py">test_receptor.py</a></li><li><a href="codigo/ic7/test_topicos.py">test_topicos.py</a></li><li><a href="codigo/ic7/topicos/casos.csv">topicos/casos.csv</a></li><li><a href="codigo/ic7/topicos/filtros.csv">topicos/filtros.csv</a></li><li><a href="codigo/ic7/topicos.py">topicos.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Um canal de vídeos publica. Quem se interessa assina. O canal não sabe o nome de cada inscrito, e o inscrito não liga para o canal todo dia perguntando “tem novidade?”. No meio, há uma plataforma que recebe e entrega.</p>
+<p>O <strong>MQTT</strong> faz isso com máquinas. Nasceu em 1999, para vigiar oleodutos por satélite, onde cada byte custava caro. A plataforma do meio se chama <strong>broker</strong>.</p>
+<figure id="figura-ic7-1"><a aria-label="Ampliar a figura IC7.1" class="ampliar" href="figuras/figIC71.webp"><img alt="À esquerda, as estações do lab 2 e do lab 3 publicam em lab2/leitura e lab3/leitura. No meio, o broker compara o tópico com cada filtro. À direita, três assinantes: o painel, com o filtro +/leitura, recebe das duas salas; o técnico do lab 2, com lab2/#, só o que é dele; o registro, com +/leitura, guarda no banco.. Quem publica não conhece quem ouve. Um painel novo entra sem mexer na estação." height="600" loading="lazy" src="figuras/figIC71.webp" width="1600"/></a><figcaption><b>Figura IC7.1</b> Quem publica não conhece quem ouve. Um painel novo entra sem mexer na estação.</figcaption></figure>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>No <code>helpdesk-estacao</code>, crie a pasta <code>ic7</code> e copie os arquivos do capítulo. As duas bibliotecas de Python não pedem administrador:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>paho-mqtt<span class="w"> </span>amqtt<span class="w"> </span>pytest
+</pre></div>
+<h3 class="passo" id="passo-1"><span class="num">1</span> O endereço do assunto</h3><p> Cada mensagem vai para um <strong>tópico</strong>, um caminho com barras, do geral ao particular: <code>escola/lab2/leitura</code>. Quem assina usa um <strong>filtro</strong>, que pode ter curingas:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Filtro</th>
+<th scope="col">Recebe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>escola/lab2/leitura</code></td>
+<td>Só esse</td>
+</tr>
+<tr>
+<td><code>escola/+/leitura</code></td>
+<td>A leitura de qualquer sala. O <code>+</code> vale <strong>um</strong> nível</td>
+</tr>
+<tr>
+<td><code>escola/lab2/#</code></td>
+<td>Tudo do lab 2. O <code>#</code> vale todos os que faltam, e só pode vir no fim</td>
+</tr>
+</tbody>
+</table></div>
+<p>Maiúscula conta: <code>Escola</code> e <code>escola</code> são dois assuntos, e ninguém avisa do engano. Complete <code>serve</code> no <code>topicos.py</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_topicos.py
+</pre></div>
+<p><strong>Treino rápido (4 minutos).</strong> Uma fábrica de pianos publica em <code>fabrica/cordas/umidade</code>, <code>fabrica/pintura/umidade</code> e <code>fabrica/pintura/alerta</code>. Escreva o filtro (a) da umidade de todos os setores; (b) de tudo da pintura; (c) só do alerta da pintura. <em>Confira:</em> passe cada um no seu <code>serve</code>. Por que <code>fabrica/#/umidade</code> não existe?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Um broker de papel</h3><p> Antes de usar um broker, faça um. Complete <code>assinar</code> e <code>publicar</code> no <code>correio.py</code>. São poucas linhas, com três ideias:</p>
+<ol>
+<li>A mensagem comum vai para quem está assinando <strong>agora</strong>. Quem chega depois não a vê.</li>
+<li>A mensagem <strong>guardada</strong> (<em>retained</em>) fica com o broker. Quem chega recebe a última, na hora.</li>
+<li>O <strong>testamento</strong> (<em>last will</em>) é entregue ao broker na chegada. Se o aparelho some sem se despedir, o broker o publica.</li>
+</ol>
+<figure id="figura-ic7-2"><a aria-label="Ampliar a figura IC7.2" class="ampliar" href="figuras/figIC72.webp"><img alt="Linha do tempo com três faixas. A estação entrega ao broker o testamento offline e publica online, guardada. Depois, a tomada é puxada. O broker percebe o silêncio, em até 23 segundos, e publica o testamento. O painel abre bem depois e recebe, na hora, offline.. A estação avisa antes o que deve ser dito se ela sumir. O painel, que chegou depois, também fica sabendo." height="520" loading="lazy" src="figuras/figIC72.webp" width="1600"/></a><figcaption><b>Figura IC7.2</b> A estação avisa antes o que deve ser dito se ela sumir. O painel, que chegou depois, também fica sabendo.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o silêncio também é notícia</span></div>
+<p>A estação caída não consegue dizer que caiu. Por isso, manda sinais de vida ao broker, de 15 em 15 segundos no nosso caso. Se passa uma vez e meia esse tempo sem nada, o broker a dá por morta. Repare no preço: por uns 23 segundos, o painel mostra “online” sobre um aparelho morto.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Uma escola de surfe publica a altura da onda a cada 10 segundos, e “mar fechado”, quando é o caso. (a) Qual das duas deve ficar guardada? (b) O dia acabou, e o mar abriu. O que acontece com quem chega, se ninguém publicar mais nada? <em>Confira:</em> uma guardada velha engana. Como se apaga?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Um broker de verdade</h3><p> Abra três terminais na pasta. No primeiro, o broker. No segundo, quem ouve. No terceiro, quem fala.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>broker.py
+python<span class="w"> </span>escutar.py
+python<span class="w"> </span>publicar.py<span class="w"> </span>escola/equipe-teste/lab2/leitura<span class="w"> </span><span class="m">29</span>.2
+</pre></div>
+<p>Agora pare o <code>escutar.py</code>, publique duas vezes, uma delas com <code>guardar</code> no fim, e abra-o de novo. O que chegou? O seu broker de papel previa isso?</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">combine os tópicos por escrito</span></div>
+<p>Tópico não tem dono nem cadastro: basta publicar. Sem combinado, em um mês há <code>Lab2/temp</code>, <code>lab-2/temperatura</code> e <code>teste123</code>. Faça o <code>topicos.md</code>: o tópico, quem publica, o que leva, com qual unidade, e se fica guardado. Só minúsculas, sem acento nem espaço.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Cada um ouve o que precisa</h3><p> No <code>topicos/filtros.csv</code>, todos assinaram <code>#</code>, “assim não perde nada”. Confira:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir_topicos.py<span class="w"> </span>topicos
+</pre></div>
+<p>O painel recebe até o caixa da cantina. Conserte até dar OK, com um motivo por linha. É a regra do mínimo necessário do <a href="ic6.html">IC6</a>, agora nos assuntos. Num broker de produção, o próprio servidor limita quem pode publicar e assinar cada tópico.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> E se a mensagem se perder?</h3><p> O MQTT oferece três combinados de entrega, o <strong>QoS</strong>:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">QoS</th>
+<th scope="col">Promessa</th>
+<th scope="col">Bom para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>No máximo uma vez. Pode se perder</td>
+<td>Leitura que se repete em segundos</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Pelo menos uma vez. Pode <strong>repetir</strong></td>
+<td>Evento e alerta</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Exatamente uma, com mais idas e vindas</td>
+<td>Raro, e nem toda biblioteca tem</td>
+</tr>
+</tbody>
+</table></div>
+<p>O QoS vale em cada trecho: da estação ao broker, e do broker a quem ouve. Vale o <strong>menor</strong> dos dois. E ninguém garante a mensagem que nem saiu da estação.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Uma plataforma de mergulho publica a profundidade a cada segundo, “mergulhador pediu ajuda” e o total de horas do mês. (a) Que QoS você daria a cada uma? (b) O pedido de ajuda chegou duas vezes. Isso é um problema? (c) E se fosse “cobrar 50 reais”? <em>Confira:</em> quando repetir faz mal, quem precisa se defender?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O programa que não confia</h3><p> O <code>receptor.py</code> guarda as leituras num banco <strong>SQLite</strong>, um arquivo só, que já vem com o Python. Como está, a primeira mensagem estragada o derruba, e a primeira repetida também. Complete:</p>
+<ul>
+<li><code>tratar</code> devolve <code>guardada</code>, <code>repetida</code> ou <code>estragada</code>, e <strong>nunca</strong> para o programa. Quem percebe a repetida é o próprio banco, com o <code>UNIQUE</code>.</li>
+<li><code>faltaram</code> conta os buracos na <code>seq</code>. Se chegaram 3, 4 e 7, faltaram duas.</li>
+</ul>
+<p>E a chave ganhou uma parte, a <code>partida</code>: um número que a estação sorteia ao ligar. Sem ele, ela reinicia, a <code>seq</code> volta a 1, e o banco acha que tudo é repetido.</p>
+<p>Com os testes passando, junte tudo. Broker num terminal, <code>receptor.py</code> em outro, e no terceiro:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>estacao_falsa.py
+python<span class="w"> </span>estacao_falsa.py<span class="w"> </span>cair
+</pre></div>
+<p>A estação falsa repete a 2, pula a 4 e a 5 e termina com meia mensagem. O receptor precisa sobreviver às três coisas. Com o <code>escutar.py</code> aberto, veja também a queda: quanto tempo o broker levou para publicar o testamento?</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">receber duas vezes sem estragar</span></div>
+<p>Uma operação que pode ser repetida sem mudar o resultado é <strong>idempotente</strong>. “Guarde a leitura 7” é, se a chave é única. “Some 1 ao total” não é. Em sistemas que conversam por rede, prefira sempre a primeira forma: a dúvida “será que chegou?” se resolve mandando de novo.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O simulador na conversa</h3><p> O simulador não alcança o seu computador. Os dois vão se encontrar num broker <strong>público</strong>, feito para testes. Sorteie o nome da equipe <strong>uma</strong> vez e use o mesmo em todo lugar:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conexao.py
+<span class="nb">export</span><span class="w"> </span><span class="nv">BROKER</span><span class="o">=</span>broker.hivemq.com
+<span class="nb">export</span><span class="w"> </span><span class="nv">EQUIPE</span><span class="o">=</span>equipe-7f3a9b21
+python<span class="w"> </span>escutar.py
+</pre></div>
+<p>Rode o projeto <code>mqtt</code> no simulador, com o nome da equipe no começo do código. Os números aparecem no seu terminal? De outro terminal, publique em <code>escola/SUA-EQUIPE/teste/ordem</code>. O LED muda.</p>
+<blockquote>
+<p><strong>Antes de seguir.</strong> Num broker público, qualquer pessoa no mundo pode ler e publicar nos seus tópicos. O nome sorteado só evita esbarrões: <strong>não é senha</strong>. Nada de nome de pessoa, crachá ou foto. E nada de ordem que mova alguma coisa. Se a rede da escola fechar a porta 1883, tente <code>export PORTA=8000 CAMINHO=websockets</code>.</p>
+</blockquote>
+<p><strong>Treino rápido (3 minutos).</strong> Numa mina de sal, dois medidores foram programados com o mesmo nome de cliente, <code>sensor</code>. Cada um funciona sozinho. Juntos, os dois caem e voltam o dia todo. (a) O que o broker faz quando chega um nome que já está conectado? (b) Como evitar isso em 50 aparelhos? <em>Confira:</em> olhe como o <code>conexao.py</code> monta o nome.</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> A estação 1.7</h3><p> Comece da 1.6 e acrescente a biblioteca <code>PubSubClient</code>. O que muda:</p>
+<ul>
+<li><strong>Uma função só para contar.</strong> <code>contar(topico, formato, ...)</code> escreve no monitor <strong>e</strong> publica. Sem rede, o monitor continua. O que não saiu soma em <code>nao_enviadas</code>.</li>
+<li><strong>Quatro tópicos</strong> em <code>escola/EQUIPE/lab2/</code>: <code>leitura</code>, <code>evento</code>, <code>estado</code> e <code>comando</code>.</li>
+<li><strong>O testamento.</strong> Ao entrar, ela deixa <code>offline</code>, guardado, e publica <code>online</code>, também guardado.</li>
+<li><strong>Uma ordem só.</strong> Quem publica <code>silenciar</code> em <code>comando</code> faz o que o botão faz. Qualquer outra é recusada, e a recusa vira um evento.</li>
+<li><strong>Nunca espera.</strong> Sem broker, tenta de novo a cada 5 segundos, e o ventilador continua decidindo sozinho.</li>
+</ul>
+<p>Duas armadilhas dessa biblioteca, que não dão erro nenhum:</p>
+<ol>
+<li>O pacote tem limite de <strong>256 bytes</strong>. A leitura com o tópico passa disso por pouco, e o <code>publish</code> devolve <code>false</code> em silêncio. Use <code>setBufferSize(512)</code>, e sempre olhe o que ele devolve.</li>
+<li>O texto que chega <strong>não tem fim marcado</strong>. Compare com o tamanho que veio junto, com <code>memcmp</code>.</li>
+</ol>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">a biblioteca que perdeu o dono</span></div>
+<p>O autor da <code>PubSubClient</code> avisa, na página dela, que não a mantém mais e sugere procurar outra. Ela ainda está em milhares de projetos. Aqui serve para aprender. Num produto, você escreveria a decisão: por que esta, qual o risco e por qual trocar. Ajuda muito deixar todo o MQTT em três funções, como fizemos: trocar a biblioteca vira trabalho de uma tarde.</p>
+</div>
+<p>Para conferir, siga a ordem: apague o <code>mensagens.txt</code>, abra o <code>escutar.py</code> e só então rode o simulador. Mande uma ordem que existe e uma que não existe. <strong>Pare</strong> o simulador e espere uns 25 segundos. Feche o <code>escutar.py</code>, abra de novo e feche. Os comandos:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>publicar.py<span class="w"> </span>escola/<span class="nv">$EQUIPE</span>/lab2/comando<span class="w"> </span>silenciar
+python<span class="w"> </span>publicar.py<span class="w"> </span>escola/<span class="nv">$EQUIPE</span>/lab2/comando<span class="w"> </span>dancar
+python<span class="w"> </span>conferir_mensagens.py<span class="w"> </span>estacao
+</pre></div>
+<h3 class="passo" id="passo-9"><span class="num">9</span> Ache o defeito</h3><p> A pasta <code>quebrada</code> tem o moinho de vento de um museu: mede o vento, manda um laudo e solta o freio quando mandam. Tem <strong>5</strong> defeitos, e o monitor dele diz que está tudo bem. Troque a equipe no código e siga a mesma ordem do Passo 8, com estes comandos:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>escutar.py<span class="w"> </span><span class="s2">"museu/</span><span class="nv">$EQUIPE</span><span class="s2">/#"</span>
+python<span class="w"> </span>publicar.py<span class="w"> </span>museu/<span class="nv">$EQUIPE</span>/moinho/freio<span class="w"> </span>soltar
+python<span class="w"> </span>conferir_mensagens.py<span class="w"> </span>moinho
+</pre></div>
+<p>Para cada defeito, anote o que você <strong>viu</strong>, a causa e a correção.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">echo</span><span class="w"> </span><span class="s2">"leituras.db"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>.gitignore
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"mensagens.txt"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>.gitignore
+git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Estação 1.7: publica por MQTT, com testamento e uma ordem só"</span>
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>estacao-v1.7<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Fala uma vez, e todos ouvem"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main<span class="w"> </span>estacao-v1.7
+</pre></div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Publica, e ninguém recebe</td>
+<td>O tópico e o filtro diferem numa letra ou maiúscula</td>
+<td>Assine com <code>#</code> no fim, um nível acima, e compare</td>
+</tr>
+<tr>
+<td>A leitura curta chega, e a longa, não</td>
+<td>Passou do tamanho do pacote</td>
+<td><code>setBufferSize</code>, e confira o retorno do <code>publish</code></td>
+</tr>
+<tr>
+<td>A ordem chega e não é reconhecida</td>
+<td>O texto veio sem fim marcado</td>
+<td>Compare com o tamanho</td>
+</tr>
+<tr>
+<td>Cai e volta o tempo todo</td>
+<td>Dois clientes com o mesmo nome, ou um <code>delay</code> longo</td>
+<td>Nome único; <code>loop()</code> a toda volta</td>
+</tr>
+<tr>
+<td>O painel mostra “online” num aparelho morto</td>
+<td>O testamento não ficou guardado</td>
+<td><code>online</code> e <code>offline</code>, os dois guardados</td>
+</tr>
+<tr>
+<td>O alarme se cala toda vez que a estação liga</td>
+<td>Uma ordem ficou <strong>guardada</strong></td>
+<td>Nunca guarde ordem. Publique vazio, com <code>guardar</code>, para apagar</td>
+</tr>
+<tr>
+<td>Reconectou e parou de receber</td>
+<td>A assinatura foi feita uma vez só</td>
+<td>Assine de novo a cada conexão</td>
+</tr>
+<tr>
+<td><code>ConnectionRefusedError</code> no Python</td>
+<td>O <code>broker.py</code> não está rodando, ou a variável <code>BROKER</code> sumiu com o terminal</td>
+<td>Refaça o <code>export</code> em cada terminal</td>
+</tr>
+<tr>
+<td>Tudo vira <code>repetida</code> depois de reiniciar</td>
+<td>A chave não tem a <code>partida</code></td>
+<td><code>UNIQUE (id, partida, seq)</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA “um ESP32 que publica a temperatura por MQTT”. Procure no código: o nome do cliente é fixo? Há <code>while</code> esperando a conexão, com o resto parado? O retorno do <code>publish</code> é conferido? Quase sempre faltam dois dos três.</p>
+<p>Depois pergunte o que acontece se o broker ficar uma hora fora do ar. Compare a resposta com o que o código dela faz de verdade.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Existem aplicativos gratuitos de cliente MQTT. Com um deles, ou com o de um colega, assine <code>escola/SUA-EQUIPE/#</code> no broker público e veja a sua estação no celular. Leia antes as permissões que o aplicativo pede. Um cliente MQTT precisa dos seus contatos?</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Publicar e assinar</td>
+<td>Publish and subscribe</td>
+</tr>
+<tr>
+<td>Intermediário</td>
+<td>Broker</td>
+</tr>
+<tr>
+<td>Tópico, assunto</td>
+<td>Topic</td>
+</tr>
+<tr>
+<td>Curinga</td>
+<td>Wildcard</td>
+</tr>
+<tr>
+<td>Mensagem guardada</td>
+<td>Retained message</td>
+</tr>
+<tr>
+<td>Testamento</td>
+<td>Last will and testament</td>
+</tr>
+<tr>
+<td>Qualidade de entrega</td>
+<td>Quality of service (QoS)</td>
+</tr>
+<tr>
+<td>Sinal de vida</td>
+<td>Keep alive</td>
+</tr>
+<tr>
+<td>Que pode repetir sem estragar</td>
+<td>Idempotent</td>
+</tr>
+<tr>
+<td>Conteúdo da mensagem</td>
+<td>Payload</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Faça o <code>painel.py</code>: um quadro no terminal, com uma linha por aparelho, que mostra se está no ar, a última temperatura, há quantos segundos chegou e quantas leituras faltaram. Ele não guarda nada em arquivo. <em>Confira:</em> rode a estação falsa com <code>cair</code> e veja a linha mudar. Feche o painel, abra de novo: o que ele já sabe antes da primeira leitura, e o que não sabe?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>. Os programas estão na pasta <code>lista</code>, todos em Python, com os testes no <code>test_lista.py</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Serve ou não serve?</strong> Para o tópico <code>casa/sala/luz/estado</code>: <code>casa/#</code>, <code>casa/+/estado</code>, <code>casa/+/+/estado</code>, <code>+/sala/#</code> e <code>casa/sala</code>. <em>Confira:</em> três servem. Passe todos no seu <code>serve</code>.</li>
+<li><strong>Pergunta ou assinatura?</strong> Classifique: abrir um site, receber notificação, consultar o saldo, acompanhar um placar ao vivo e ligar para saber se a pizza saiu. <em>Confira:</em> em qual delas quem recebe precisa insistir?</li>
+<li><strong>Guardar?</strong> Diga sim ou não: última temperatura, “botão apertado”, versão do programa, “abrir o portão” e “no ar”. <em>Confira:</em> imagine cada uma chegando de novo amanhã, a quem acabou de ligar.</li>
+<li><strong>Leia o buraco.</strong> Chegaram as <code>seq</code> 12, 13, 15, 15, 16 e 20. Quantas faltaram e quantas se repetiram? <em>Confira:</em> faltaram quatro. O <code>faltaram</code> concorda?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>A árvore do prédio.</strong> Desenhe os tópicos de um prédio com dois blocos, três andares e, em cada andar, luz e porta. <em>Confira:</em> com <strong>um</strong> filtro cada, peça todas as portas, o bloco A inteiro e o segundo andar dos dois blocos.</li>
+<li><strong>O quebra-gelo.</strong> No meio do gelo, não há sinal por horas. Complete <code>lista/fila.py</code>, que guarda as mensagens e manda depois. <em>Confira:</em> os dois testes da fila passam. Por que jogar fora a mais velha, e não a mais nova? Quando seria o contrário?</li>
+<li><strong>O leilão de gado.</strong> Os lances chegam com QoS 1, e às vezes em dobro. Complete <code>lista/lances.py</code>. <em>Confira:</em> o teste dos lances passa. Por que comparar pessoa e valor, em vez do código, seria injusto?</li>
+<li><strong>Conte as conversas.</strong> Dez estações e quatro interessados. Quantas ligações existem se cada um fala direto com cada um? E com broker? <em>Confira:</em> 40 e 14. O que acontece com os quatro se o broker cai?</li>
+<li><strong>O tamanho do pacote.</strong> Conte os caracteres de uma leitura da sua estação e some o tópico. Quantos dados por dia, a cada 5 segundos? <em>Confira:</em> com 260 bytes, são cerca de 4,5 MB. E se só mandasse quando mudasse?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Só quando muda.</strong> Faça a estação publicar a leitura se a temperatura mudou 0,5 °C <strong>ou</strong> se passou um minuto. <em>Confira:</em> para que serve o “ou”? Sem ele, como distinguir “igual” de “morta”?</li>
+<li><strong>A leitura assinada.</strong> Junte o <code>assinatura.py</code> do <a href="ic6.html">IC6</a>: a estação falsa assina, e o receptor recusa o que não confere. <em>Confira:</em> publique uma leitura falsa pelo <code>publicar.py</code>. O que o broker público ainda enxerga?</li>
+<li><strong>Broker cheio.</strong> Faça a estação falsa mandar 2.000 leituras sem pausa. <em>Confira:</em> quantas o receptor guardou por segundo? Onde está a demora: na rede, no JSON ou no <code>commit</code>? Meça antes de responder.</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>Um tópico, três erros.</strong> Conserte: <code>/Escola/Laboratório 2/Temp(°C)</code>. <em>Confira:</em> a barra no começo cria um nível vazio. Onde vai a unidade?</li>
+<li><strong>O testamento de cada um.</strong> Escreva o testamento de três aparelhos: a tranca de um cofre, um bebedouro e um marcador de batimentos. <em>Confira:</em> quem precisa ler cada um, e em quanto tempo?</li>
+<li><strong>Traduza o noticiário.</strong> Explique em cinco linhas, para alguém de casa, por que uma lâmpada “inteligente” para de obedecer quando a internet cai. <em>Confira:</em> onde está o broker dela?</li>
+<li><strong>O pomar de maçãs.</strong> São 86.400 leituras por dia, e o painel quer uma por minuto, sem perder os extremos. Complete <code>lista/resumo.py</code>. <em>Confira:</em> o teste do resumo passa. Por que só a média esconderia uma geada de 20 segundos?</li>
+<li><strong>A comporta do canal.</strong> Uma ordem de abrir ficou presa na rede e chegou uma hora depois. Complete <code>lista/validade.py</code>. <em>Confira:</em> o teste da validade passa. O que mais precisa estar certo, nos dois lados, para isso funcionar?</li>
+<li><strong>Broker humano (em trio, 20 minutos, sem computador).</strong> Um é o <strong>broker</strong> e só entrega bilhetes. Os outros assinam dois filtros cada um, por escrito, e publicam cinco bilhetes. Um bilhete é guardado, e um dos dois sai da sala por um minuto. <em>Confira:</em> na volta, o que a pessoa recebe? O broker errou alguma entrega? Troquem os papéis.</li>
+<li><strong>Escute a sua estação (no celular).</strong> Deixe a estação no simulador e saia da sala com o celular nos dados móveis. <em>Confira:</em> a leitura chega? Por onde ela passou até a sua mão?</li>
+<li><strong>Quem assina o quê? (em casa).</strong> Liste dez notificações que o seu celular recebeu hoje. <em>Confira:</em> quais você assinou de propósito? Cancele uma e conte por quê.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>O clube de balões do seu Anselmo.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. O pedido completo está em <code>oficina/PEDIDO.md</code>.</p>
+<p>O seu Anselmo manda gente para o céu em cestos de vime e explicou assim:</p>
+<ol>
+<li>“O piloto quer saber o vento dos dois campos. O resto é conversa.”</li>
+<li>“Quando eu digo ‘voo liberado’, ou ‘hoje não’, todo piloto tem que saber. Até o que chega atrasado.”</li>
+<li>“Rajada forte toca a sirene. Mas só a do campo dela, senão ninguém acredita mais.”</li>
+<li>“A oficina cuida das baterias e de poste que parou.”</li>
+<li>“Eu quero ver tudo do clube. Da pousada do vizinho, nada.”</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Perguntar (10 min)</td>
+<td>Três perguntas que você faria antes de começar</td>
+<td>O que o piloto faz se o vento parar de chegar?</td>
+</tr>
+<tr>
+<td>2. Assinar (15 min)</td>
+<td>O <code>filtros.csv</code>, com o motivo</td>
+<td><code>python conferir_topicos.py oficina</code> dá <code>OK</code></td>
+</tr>
+<tr>
+<td>3. Decidir (20 min)</td>
+<td>O <code>decisoes.md</code>: guardada ou não, e o QoS</td>
+<td>A rajada guardada tocaria a sirene de quem liga hoje?</td>
+</tr>
+<tr>
+<td>4. Provar (25 min)</td>
+<td>Um <code>poste_falso.py</code>, com testamento, a partir da estação falsa</td>
+<td>O piloto que chega depois vê o aviso e o vento</td>
+</tr>
+<tr>
+<td>5. Entregar (10 min)</td>
+<td>Uma página para o clube: quem recebe o quê e o que fazer sem sinal</td>
+<td>O seu Anselmo entenderia?</td>
+</tr>
+<tr>
+<td>6. Trocar (10 min)</td>
+<td>O colega puxa a tomada do seu poste</td>
+<td>Em quantos segundos a oficina soube?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Um painel no navegador.</strong> O MQTT também passa por <em>WebSocket</em>. Pesquise a biblioteca <strong>MQTT.js</strong> e mostre a temperatura da estação numa página, sem servidor nenhum seu.</li>
+<li><strong>Um banco na nuvem.</strong> Troque o SQLite por uma conta gratuita no <strong>MongoDB Atlas</strong>. O que muda no <code>tratar</code>? Quem agora guarda a senha, e onde?</li>
+<li><strong>A versão 5.</strong> O MQTT 5 traz prazo de validade na própria mensagem. Pesquise o <em>message expiry</em> e refaça a comporta do exercício 17 com ele.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li><code>test_topicos.py</code>, <code>test_correio.py</code> e <code>test_receptor.py</code> passam</li>
+<li><code>python conferir_topicos.py topicos</code> dá OK</li>
+<li>O receptor sobrevive à estação falsa, e o <code>faltaram</code> acha 2</li>
+<li><code>python conferir_mensagens.py estacao</code> dá OK</li>
+<li>Os 5 defeitos do moinho estão anotados: o que vi, a causa e a correção</li>
+<li>O <code>topicos.md</code> diz quem publica, o que leva e se fica guardado</li>
+<li>Nenhum dado de pessoa passou pelo broker público</li>
+<li>A tag <code>estacao-v1.7</code> está no GitHub, sem o <code>segredos.h</code></li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que o broker faz?</li>
+<li>Qual é a diferença entre <code>+</code> e <code>#</code>?</li>
+<li>Quem recebe uma mensagem guardada?</li>
+<li>Quando o broker publica o testamento?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>O filtro <code>loja/+/caixa</code> serve para <code>loja/centro/caixa/2</code>?</li>
+<li>Chegaram as <code>seq</code> 5, 6, 9 e 10, da mesma partida. Quantas faltaram?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Usei QoS 1, então nenhuma leitura se perde.” Dê dois casos em que se perde.</li>
+<li>Por que uma ordem guardada é perigosa?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — O mapa dos assuntos.</strong> Escolha um lugar que você conhece, como uma padaria, um ponto de ônibus ou a sua casa. Desenhe cinco tópicos, com quem publica e quem assina. Para cada um: fica guardado? Qual QoS? Escreva o testamento de um dos aparelhos e o que a pessoa faz quando o lê. Traga também um tópico que <strong>não</strong> deveria existir nesse lugar, porque vigiaria alguém.</p>
+<p><strong>Tarefa 2 — O que o seu software precisa avisar.</strong> Com o grupo, achem no programa de vocês um ponto em que alguém fica perguntando “já mudou?”: uma tela que se atualiza de tempos em tempos, uma pessoa que recarrega a página. Desenhem como seria com publicar e assinar. Depois, achem uma operação que faria estrago se chegasse <strong>duas</strong> vezes, como um clique dobrado em “salvar”, e tornem-na idempotente, com um teste, por um pedido revisado.</p>
+<p><strong>Na correção, esteja pronto para:</strong> dizer quem recebe um tópico que eu inventar e repetir a operação na minha frente, para mostrar que nada dobra.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tópicos</td>
+<td>Do geral ao particular, sem acento, com quem publica e quem assina</td>
+</tr>
+<tr>
+<td>Decisões</td>
+<td>Guardada e QoS com motivo, e o testamento diz o que fazer</td>
+</tr>
+<tr>
+<td>Repetição</td>
+<td>A operação roda duas vezes, e o teste prova que o resultado é um só</td>
+</tr>
+<tr>
+<td>Explicação</td>
+<td>Prevê quem recebe e o que se perde</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ic7-1"><strong>Questão SAEP IC7.1 — Média.</strong> Num galpão, dez medidores publicam em <code>galpao/NUMERO/temperatura</code> e <code>galpao/NUMERO/bateria</code>. Um programa precisa receber a temperatura de todos os medidores, e nada mais, inclusive dos que forem instalados no futuro. Qual assinatura atende ao pedido?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> <code>galpao/#</code></li>
+<li><strong>B)</strong> <code>galpao/temperatura</code></li>
+<li><strong>C)</strong> Dez assinaturas, de <code>galpao/1/temperatura</code> a <code>galpao/10/temperatura</code></li>
+<li><strong>D)</strong> <code>galpao/+/temperatura</code></li>
+</ul>
+<p class="questao" id="questao-saep-ic7-2"><strong>Questão SAEP IC7.2 — Difícil.</strong> Um sistema soma o consumo de água a cada mensagem “consumiu 10 litros”, recebida com QoS 1. No fim do mês, alguns totais estão maiores do que o real, e o registro mostra mensagens iguais, com o mesmo número de sequência, chegando com segundos de diferença. Qual é a melhor correção?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Mudar para QoS 0, porque assim nenhuma mensagem se repete.</li>
+<li><strong>B)</strong> Identificar cada mensagem pelo aparelho, pela partida e pela sequência, e ignorar as que já foram registradas.</li>
+<li><strong>C)</strong> Marcar as mensagens como guardadas, para o broker ficar só com a última.</li>
+<li><strong>D)</strong> Descartar toda mensagem que chegue menos de um minuto depois da anterior.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong><a href="https://mqtt.org" rel="noopener">mqtt.org</a></strong>: a página do padrão, com a história e as especificações 3.1.1 e 5.0, em inglês.</li>
+<li><strong><a href="https://eclipse.dev/paho" rel="noopener">eclipse.dev/paho</a></strong>: a biblioteca de Python deste capítulo.</li>
+<li><strong><a href="https://pubsubclient.knolleary.net" rel="noopener">pubsubclient.knolleary.net</a></strong>: os comandos da biblioteca da placa, o limite do pacote e o aviso do autor.</li>
+<li><strong><a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a></strong>: o módulo <code>sqlite3</code>, com um tutorial.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> A sua leitura diz <code>temp_c</code>, e você sabe o que é. Numa fábrica, há máquinas de vinte marcas, com trinta anos de idade, e cada uma chama a temperatura de um jeito. Quem chega precisa perguntar à própria máquina: o que você mede, em que unidade, e o que aceita fazer? No IC8, você conversa com uma máquina que <strong>se descreve</strong>, pelo OPC UA, e coleta os dados dela sem digitar nada. Prepare-se: ache em casa a placa de identificação de um aparelho. O que ela conta?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Um nível, todos os níveis</span></div>
+<p>Em questão de tópico, separe pelas barras e compare nível por nível: o <code>+</code> ocupa exatamente um, e o <code>#</code>, todos os que faltam. Em questão de entrega, procure quem lida com a <strong>repetição</strong>. As erradas trocam repetir por perder, confiam no relógio ou jogam fora mensagens boas.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ic6.html"><span>Anterior</span><b>IC6</b> Redes para dispositivos: endereço, roteador e segurança</a><a class="prox" href="anexo.html"><span>Próximo</span><b>Anexo</b> Instalar as linguagens sem administrador</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O endereço do assunto</a></li><li class="n3"><a href="#passo-2">2. Um broker de papel</a></li><li class="n3"><a href="#passo-3">3. Um broker de verdade</a></li><li class="n3"><a href="#passo-4">4. Cada um ouve o que precisa</a></li><li class="n3"><a href="#passo-5">5. E se a mensagem se perder?</a></li><li class="n3"><a href="#passo-6">6. O programa que não confia</a></li><li class="n3"><a href="#passo-7">7. O simulador na conversa</a></li><li class="n3"><a href="#passo-8">8. A estação 1.7</a></li><li class="n3"><a href="#passo-9">9. Ache o defeito</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="t-el capitulo"><a href="pa2.html"><b>PA2</b> Do Python ao Java: tipos, decisões, repetições, métodos e coleções</a></li><li class="t-el capitulo"><a href="pa3.html"><b>PA3</b> Classes e objetos: dados trancados e regras no lugar certo</a></li><li class="t-el capitulo"><a href="pa4.html"><b>PA4</b> Composição, herança e interfaces: cada tipo com a sua regra</a></li><li class="t-el capitulo"><a href="pa5.html"><b>PA5</b> Quando dá errado: exceções, depuração, documentação e registro</a></li><li class="t-el capitulo"><a href="pa6.html"><b>PA6</b> Testes que ficam: escreva o conferidor</a></li><li class="t-el capitulo"><a href="pa7.html"><b>PA7</b> O Java conversa com o banco</a></li><li class="t-el capitulo"><a href="pa8.html"><b>PA8</b> A primeira tela: HTML e CSS</a></li><li class="t-el capitulo"><a href="pa9.html"><b>PA9</b> A página que reage: JavaScript</a></li><li class="t-el capitulo"><a href="pa10.html"><b>PA10</b> A tela conversa com o Java</a></li><li class="t-el capitulo"><a href="pa11.html"><b>PA11</b> Help Desk 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Internet das Coisas</a></li><li class="t-bd capitulo"><a href="ic1.html"><b>IC1</b> O que é Internet das Coisas: da estação ao laboratório conectado</a></li><li class="t-bd capitulo"><a href="ic2.html"><b>IC2</b> O ESP32 por dentro: C++, bits, registradores e interrupções</a></li><li class="t-bd capitulo"><a href="ic3.html"><b>IC3</b> Sensores: presença, distância, calibração e filtro</a></li><li class="t-bd capitulo"><a href="ic4.html"><b>IC4</b> Atuadores: servo, motor e relé</a></li><li class="t-bd capitulo"><a href="ic5.html"><b>IC5</b> Por onde a informação anda: Wi-Fi, Bluetooth, RFID, rádio e satélite</a></li><li class="t-bd capitulo"><a href="ic6.html"><b>IC6</b> Redes para dispositivos: endereço, roteador e segurança</a></li><li class="t-bd capitulo"><a href="ic7.html" aria-current="page"><b>IC7</b> MQTT: dispositivos que publicam e assinam</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

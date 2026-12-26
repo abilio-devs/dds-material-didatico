@@ -396,8 +396,13 @@ git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </
 <li><strong>O campo de golfe.</strong> O irrigador fica ligado por meses, e o relógio vira. Complete <code>lista/golfe</code>. <em>Confira:</em> <code>5 de 5 certos</code>. Troque a subtração por uma soma e veja quais casos falham.</li>
 <li><strong>O letreiro da sapataria.</strong> Uma cor de tela tem 24 bits. Junte vermelho, verde e azul num número só e depois separe o verde. Complete <code>lista/letreiro</code>. <em>Confira:</em> <code>5 de 5 certos</code>. Onde você já viu <code>E7490E</code>?</li>
 <li><strong>Três regras, três crimes.</strong> Reescreva: <code>void aoApertar() { delay(50); Serial.println("oi"); contador++; }</code>, com <code>int contador = 0;</code>. <em>Confira:</em> a função fica com uma ou duas linhas. O que foi para o <code>loop</code>?</li>
-<li><strong>O preço do byte.</strong> A estação 1.1 escrevia <code>"ventilador":1,"alerta":1</code>. A 1.2 escreve <code>"estado":3</code>. Conte os caracteres das duas e calcule a economia em um dia, com uma leitura a cada 5 segundos. <em>Confira:</em> perto de 250 mil caracteres. Vale a pena num cabo? E num rádio pago por mensagem?</li>
+<li><strong>Em inglês: função curta.</strong> O guia do fabricante do ESP32 explica por que a função da interrupção tem de ser curta (<a href="https://docs.espressif.com" rel="noopener">docs.espressif.com</a>). <em>Interrupt handler</em> é essa função:</li>
 </ol>
+<div class="code plain"><pre tabindex="0">Interrupt handlers should also perform the minimum possible amount
+of computation. Users can consider deferring any computation to a
+task by having the ISR push data to a task using queues.
+</pre></div>
+<p><em>To defer</em> é deixar para depois. Diga em português os dois conselhos. <em>Confira:</em> o seu <code>aoApertar</code> segue o primeiro? No seu programa, quem faz o papel da <em>task</em>, que trabalha com calma?</p>
 <h3 class="nivel" id="desafiando">Desafiando</h3>
 <ol start="10">
 <li><strong>O cão de guarda.</strong> Se o <code>loop</code> travar, ninguém percebe. Acrescente ao JSON a chave <code>maior_volta_ms</code>, com a volta mais demorada desde a última leitura. <em>Confira:</em> a leitura do DHT22 aparece nesse número. O que um valor de 3.000 diria?</li>

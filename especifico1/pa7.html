@@ -562,7 +562,15 @@ git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </
 </ol>
 <h3 class="nivel" id="desafiando">Desafiando</h3>
 <ol start="10">
-<li><strong>O que o erro entrega.</strong> Num esquema de treino, insira um chamado com a prioridade <code>urgente</code> e leia a mensagem <strong>completa</strong> do PostgreSQL. <em>Confira:</em> que dado da pessoa apareceu ali? Por que o <code>BancoFalhou</code> só mostra o código?</li>
+<li><strong>O que o erro entrega.</strong> Num esquema de treino, insira um chamado com a prioridade <code>urgente</code> e leia a mensagem <strong>completa</strong> do PostgreSQL. Ela se parece com esta:</li>
+</ol>
+<div class="code plain"><pre tabindex="0">ERROR:  new row for relation "chamado" violates check constraint
+        "chamado_prioridade_check"
+DETAIL:  Failing row contains (90, Lab 2, A Denise esqueceu a
+         senha, urgente, aberto).
+</pre></div>
+<p><em>Relation</em> é o nome antigo de tabela, e <em>row</em>, de linha. <em>Confira:</em> diga em português que regra foi violada. Que dado da pessoa apareceu no <code>DETAIL</code>? Por que o <code>BancoFalhou</code> só mostra o código?</p>
+<ol start="11">
 <li><strong>Quem pode apagar?</strong> O seu programa entra no banco como <strong>dono</strong>, e o dono pode tudo. Escreva os comandos que criam um usuário que só lê, insere e atualiza no esquema <code>app</code>. <em>Confira:</em> com ele, um <code>DROP TABLE</code> é recusado. O que muda para quem conseguir uma injeção?</li>
 <li><strong>Conte as viagens.</strong> Quantas consultas o <code>listar</code> manda ao banco quando há 200 chamados? Siga o <code>montar</code> com o dedo. <em>Confira:</em> o número é 201. Como trazer todos os comentários com só mais <strong>uma</strong> consulta?</li>
 </ol>

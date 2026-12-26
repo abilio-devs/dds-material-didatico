@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IC3 Sensores: presença, distância, calibração e filtro | Específico I</title>
+<meta name="description" content="IC3, Sensores: presença, distância, calibração e filtro. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">IC3</p>
+<h1>Sensores: presença, distância, calibração e filtro</h1>
+<dl><div><dt>Tempo</dt><dd>12 aulas</dd></div><div><dt>Habilidades</dt><dd>H111, H113</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Dois sensores e uma verdade</a></li><li class="n3"><a href="#passo-2">2. A ficha de calibração</a></li><li class="n3"><a href="#passo-3">3. Quanto medir antes de confiar</a></li><li class="n3"><a href="#passo-4">4. Medir com o som</a></li><li class="n3"><a href="#passo-5">5. O mosquito e a porta</a></li><li class="n3"><a href="#passo-6">6. Tem alguém aí?</a></li><li class="n3"><a href="#passo-7">7. A estação 1.3</a></li><li class="n3"><a href="#passo-8">8. Ache o defeito</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capIC03">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>A estação <strong>1.3</strong>: temperatura corrigida por uma <strong>ficha de calibração</strong> feita por você, um sensor que diz se a porta está aberta e outro que diz se há gente na sala. Um eco errado não engana mais a estação, e, quando ela não sabe, ela diz que não sabe.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ic3.zip" download>Baixar os arquivos do IC3</a></p><details><summary>Ver a lista (19 arquivos)</summary><ul><li><a href="codigo/ic3/calibrar.py">calibrar.py</a></li><li><a href="codigo/ic3/conferir_estacao.py">conferir_estacao.py</a></li><li><a href="codigo/ic3/distancia/diagram.json">distancia/diagram.json</a></li><li><a href="codigo/ic3/distancia/sketch.ino">distancia/sketch.ino</a></li><li><a href="codigo/ic3/estacao/diagram.json">estacao/diagram.json</a></li><li><a href="codigo/ic3/estacao/libraries.txt">estacao/libraries.txt</a></li><li><a href="codigo/ic3/filtro/diagram.json">filtro/diagram.json</a></li><li><a href="codigo/ic3/filtro/sketch.ino">filtro/sketch.ino</a></li><li><a href="codigo/ic3/lista/diagram.json">lista/diagram.json</a></li><li><a href="codigo/ic3/lista/kombucha/sketch.ino">lista/kombucha/sketch.ino</a></li><li><a href="codigo/ic3/lista/pluviometro/sketch.ino">lista/pluviometro/sketch.ino</a></li><li><a href="codigo/ic3/lista/poco/sketch.ino">lista/poco/sketch.ino</a></li><li><a href="codigo/ic3/lista/sismografo/sketch.ino">lista/sismografo/sketch.ino</a></li><li><a href="codigo/ic3/medidas.csv">medidas.csv</a></li><li><a href="codigo/ic3/oficina/PEDIDO.md">oficina/PEDIDO.md</a></li><li><a href="codigo/ic3/oficina/conferir_ninho.py">oficina/conferir_ninho.py</a></li><li><a href="codigo/ic3/oficina/diagram.json">oficina/diagram.json</a></li><li><a href="codigo/ic3/quebrada/sketch.ino">quebrada/sketch.ino</a></li><li><a href="codigo/ic3/test_calibrar.py">test_calibrar.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Pergunte a hora a três colegas ao mesmo tempo. Dificilmente os três relógios concordam. Qual está certo? Você só descobre comparando com um em que confia mais, como o do observatório. E, se um deles está sempre 4 minutos adiantado, ele ainda serve: basta descontar.</p>
+<p>Com sensores é igual. Todo sensor erra. O profissional sabe <strong>quanto</strong> erra, corrige o que dá e joga fora o que não faz sentido.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>No <code>helpdesk-estacao</code>, crie a pasta <code>ic3</code> e copie os arquivos do capítulo. Os três primeiros passos são em Python, no VS Code. Os outros voltam ao simulador.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Dois sensores e uma verdade</h3><p> Uma equipe pôs dois sensores de temperatura ao lado de um termômetro de referência, em três ambientes: frio, médio e quente. Fez cinco leituras em cada um. Abra o <code>medidas.csv</code> e olhe <strong>antes</strong> de programar. Em qual dos dois você confiaria?</p>
+<p>No <code>calibrar.py</code>, complete duas funções:</p>
+<ul>
+<li><code>erro_medio</code>: a média do que o sensor mostrou menos a média da referência. Positivo quer dizer que ele mostra <strong>a mais</strong>.</li>
+<li><code>espalhamento</code>: a maior leitura menos a menor, no mesmo ambiente.</li>
+</ul>
+<div class="code plain"><pre tabindex="0">sensor_a frio    erro +1.00  espalhamento 0.20
+sensor_a medio   erro +1.50  espalhamento 0.20
+sensor_a quente  erro +2.00  espalhamento 0.20
+sensor_b frio    erro +0.00  espalhamento 2.90
+sensor_b medio   erro +0.00  espalhamento 3.20
+sensor_b quente  erro +0.00  espalhamento 2.70
+</pre></div>
+<figure id="figura-ic3-1"><a aria-label="Ampliar a figura IC3.1" class="ampliar" href="figuras/figIC31.webp"><img alt="Três alvos. No Sensor A, cinco marcas juntas, longe do centro: repete, mas erra sempre para o mesmo lado, e corrige-se com a calibração. No Sensor B, cinco marcas espalhadas em volta do centro: acerta na média, e cada leitura pula; melhora com muitas leituras. No Sensor A calibrado, cinco marcas juntas no centro: pronto para usar.. Repetir não é acertar, e acertar na média não é repetir." height="600" loading="lazy" src="figuras/figIC31.webp" width="1600"/></a><figcaption><b>Figura IC3.1</b> Repetir não é acertar, e acertar na média não é repetir.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">exatidão e precisão</span></div>
+<p><strong>Exatidão</strong> é ficar perto do valor verdadeiro. <strong>Precisão</strong> é repetir o mesmo valor quando nada mudou. O sensor A é preciso e inexato. O B é exato na média e impreciso. O erro do A é <strong>sistemático</strong>, sempre para o mesmo lado, e uma conta corrige. O do B é <strong>aleatório</strong>, e nenhuma conta sabe para que lado foi a leitura de agora. Há ainda a <strong>resolução</strong>, o menor passo que o sensor mostra: ver <code>27.35</code> na tela não torna o 5 verdadeiro.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Um arqueiro acerta cinco flechas no mesmo palmo, à esquerda do alvo. Outro espalha as cinco em volta do centro. (a) Qual é preciso? (b) Qual melhora só mexendo na mira? (c) O que o outro precisa fazer? <em>Confira:</em> mexer na mira resolve só um dos dois. Qual deles é o sensor B?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> A ficha de calibração</h3><p> O erro do sensor A cresce com o calor: 1 grau no frio, 2 no quente. Descontar sempre o mesmo número não basta. A correção é uma reta que passa por <strong>dois pontos</strong> conhecidos:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Ambiente</th>
+<th scope="col">Lido</th>
+<th scope="col">Certo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frio</td>
+<td>16,0</td>
+<td>15,0</td>
+</tr>
+<tr>
+<td>Quente</td>
+<td>36,0</td>
+<td>34,0</td>
+</tr>
+</tbody>
+</table></div>
+<p>O sensor andou 20 graus enquanto a verdade andou 19. Então cada grau lido vale 19 ÷ 20, que é <strong>0,95</strong>. Falta acertar o começo: 0,95 × 16 dá 15,2, e o certo é 15,0. Desconta-se <strong>0,2</strong>. A ficha fica assim:</p>
+<div class="code plain"><pre tabindex="0">certo = 0.950 * lido + -0.200
+</pre></div>
+<p>Complete <code>calibrar</code>, que recebe os dois pontos e devolve os dois números, <code>a</code> e <code>b</code>. Confira com os testes:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_calibrar.py
+</pre></div>
+<p>Agora a prova de verdade: o ambiente <strong>médio</strong> ficou fora da conta. O programa corrige os 26,0 graus e compara com a referência, 24,5. Bateu?</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">guarde um ponto para a prova</span></div>
+<p>Uma reta por dois pontos sempre passa por eles, até quando está errada. Só um terceiro ponto, que não entrou na conta, mostra se ela presta. E a ficha vale <strong>dentro</strong> da faixa medida: ninguém sabe como este sensor se comporta a 60 graus.</p>
+</div>
+<p>A ficha de verdade tem mais do que dois números. Escreva a sua no <code>ficha.md</code>: qual sensor, qual referência, a data, quem mediu, a tabela de pontos, <code>a</code>, <code>b</code> e quando repetir. Sensor envelhece.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Uma bomba de encher pneu marca 10 quando o certo é 8, e 50 quando o certo é 48. (a) Quanto valem <code>a</code> e <code>b</code>? (b) Ela marca 30: quanto é? (c) E se marcar 90? <em>Confira:</em> o <code>a</code> é 1. A resposta de (c) é um número ou um aviso?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Quanto medir antes de confiar</h3><p> O sensor B não tem reta que o salve. Mas a média das cinco leituras dele acertou. Junte mais leituras e o acaso se cancela, ao preço do tempo.</p>
+<p>No <code>lista.md</code>, responda com os números do arquivo: se você usasse só a <strong>primeira</strong> leitura do B em cada ambiente, quanto erraria? E qual sensor escolheria para uma estação que mede a cada 5 segundos? Justifique em duas frases.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Medir com o som</h3><p> Abra o projeto <code>distancia</code> no simulador. O sensor <strong>HC-SR04</strong> solta um grito que ninguém ouve, agudo demais, e espera o eco. Quanto mais longe a parede, mais o eco demora.</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">digitalWrite</span><span class="p">(</span><span class="n">PINO_TRIG</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span><span class="w">     </span><span class="c1">// o "grito" dura 10 microssegundos</span>
+<span class="n">delayMicroseconds</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+<span class="n">digitalWrite</span><span class="p">(</span><span class="n">PINO_TRIG</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span>
+<span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">tempo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pulseIn</span><span class="p">(</span><span class="n">PINO_ECHO</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">,</span><span class="w"> </span><span class="mi">30000</span><span class="p">);</span><span class="w">   </span><span class="c1">// desiste em 30 ms</span>
+<span class="k">return</span><span class="w"> </span><span class="n">tempo</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">58.0</span><span class="p">;</span>
+</pre></div>
+<p>De onde vem o 58? O som anda perto de 343 metros por segundo, e leva uns 29 microssegundos para andar 1 centímetro. O eco <strong>vai e volta</strong>: 58.</p>
+<p>Clique no sensor, mexa na distância e veja o monitor. Depois deslize a chave do fio, que corta o eco. O monitor diz <code>0.0 cm</code>: a parede está encostada? Não. Ninguém respondeu, e o programa inventou uma medida.</p>
+<p>Conserte: quando o <code>tempo</code> é 0, devolva <code>NAN</code>, e o <code>loop</code> escreve <code>sem eco</code>.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">não sei é uma resposta</span></div>
+<p><code>NAN</code> quer dizer <em>not a number</em>, “não é um número”. Ele se espalha: qualquer conta com <code>NAN</code> dá <code>NAN</code>. E toda comparação com ele é falsa, até <code>x == x</code>. Por isso se pergunta com <code>isnan(x)</code>. No JSON não existe <code>NAN</code>: a estação vai escrever <code>null</code>. Zero é uma medida. Vazio é a falta dela. Quem mistura os dois toma decisão com número inventado.</p>
+</div>
+<p>Na placa de verdade, o HC-SR04 responde com 5 volts, e o pino do ESP32 só aguenta 3,3. É preciso um <strong>divisor de tensão</strong>, dois resistores que baixam o sinal, ou um modelo que trabalhe em 3,3 V. No simulador isso não aparece, e é justamente por isso que você precisa saber.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Uma pessoa grita num cânion e ouve o eco 2 segundos depois. (a) Quantos metros o som andou? (b) A que distância está o paredão? (c) Ela espera 10 segundos e não ouve nada. A distância é zero? <em>Confira:</em> a (b) é a metade da (a), perto de 343 metros.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O mosquito e a porta</h3><p> Um eco pode bater numa quina e voltar errado. Uma leitura diz 400 e a seguinte volta a 80. Veja o que acontece com dois jeitos de resumir as cinco últimas:</p>
+<figure id="figura-ic3-2"><a aria-label="Ampliar a figura IC3.2" class="ampliar" href="figuras/figIC32.webp"><img alt="Gráfico da distância, uma leitura a cada 200 milissegundos. As leituras ficam em 80 centímetros, com uma única em 400, marcada como um eco errado. A média de 5, tracejada, sobe para 144 e fica alta por cinco leituras. A mediana de 5 continua em 80. Depois a porta abre, e as leituras passam a 150. A mediana muda na terceira leitura, e a média sobe aos poucos, até a quinta.. O pico puxa a média e não mexe na mediana. Quando a porta abre de verdade, a mediana acompanha." height="530" loading="lazy" src="figuras/figIC32.webp" width="1600"/></a><figcaption><b>Figura IC3.2</b> O pico puxa a média e não mexe na mediana. Quando a porta abre de verdade, a mediana acompanha.</figcaption></figure>
+<p>A <strong>mediana</strong> é o valor do meio, depois de pôr em ordem. Um valor absurdo vai para a ponta da fila, e o meio nem percebe. Complete a função do projeto <code>filtro</code>. Começa com <strong>5 de 7</strong> e termina com 7 de 7.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">todo filtro cobra em atraso</span></div>
+<p>Com cinco leituras, a mediana só acredita na mudança depois da terceira. A cada 200 ms, são mais ou menos meio segundo de atraso. Janela maior é mais calma e mais lenta. Para uma porta, tanto faz. Para o freio de um robô, meio segundo é uma batida. Escolha a janela pelo que acontece se a resposta demorar.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> O velocímetro de uma bicicleta leu 18, 19, 2, 18 e 20 km/h. (a) Qual é a média? (b) E a mediana? (c) E se as leituras fossem 18, 19, 2, 2 e 2? <em>Confira:</em> a média do começo é 15,4. Em (c), a mediana mudou porque falhou ou porque a bicicleta parou?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Tem alguém aí?</h3><p> O sensor de <strong>presença</strong>, o PIR, percebe calor que se <strong>mexe</strong>. Ele não mede: diz só sim ou não. No simulador, clique nele e em <em>Simulate Motion</em>. O pino sobe por uns 5 segundos.</p>
+<p>Há uma armadilha. Quem está sentado, lendo, não se mexe o bastante. Se a estação disser “vazia” assim que o pino cair, a luz apaga em cima de quem trabalha. A regra da casa: a sala fica <strong>ocupada</strong> até passarem 30 segundos sem movimento. Num laboratório de verdade seriam uns 15 minutos.</p>
+<p>Escreva as frases no <code>lista.md</code>: o que o PIR realmente percebe, e o que nós <strong>deduzimos</strong> dele?</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> A estação 1.3</h3><p> Comece da sua 1.2, com o <code>diagram.json</code> da pasta <code>estacao</code>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Novidade</th>
+<th scope="col">Como</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temperatura corrigida</td>
+<td><code>CAL_A</code> e <code>CAL_B</code> da ficha. Todas as decisões usam a corrigida</td>
+</tr>
+<tr>
+<td>Distância da porta</td>
+<td>Mede a cada 200 ms e guarda as 5 últimas. Mostra a mediana</td>
+</tr>
+<tr>
+<td>Sem medida</td>
+<td>Menos de 3 leituras boas entre as 5: <code>"porta_cm":null</code></td>
+</tr>
+<tr>
+<td>Presença</td>
+<td>Bit 4 ligado até 30 segundos sem movimento</td>
+</tr>
+<tr>
+<td>Porta aberta</td>
+<td>Bit 5 ligado se a mediana passar de 100 cm</td>
+</tr>
+</tbody>
+</table></div>
+<p>No simulador, o sensor de temperatura não erra. Faça de conta que o da sua estação é o sensor A.</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span><span class="nt">"evento"</span><span class="p">:</span><span class="s2">"movimento"</span><span class="p">,</span><span class="nt">"t_s"</span><span class="p">:</span><span class="mi">6</span><span class="p">}</span>
+<span class="p">{</span><span class="nt">"sala"</span><span class="p">:</span><span class="s2">"Lab 2"</span><span class="p">,</span><span class="nt">"t_s"</span><span class="p">:</span><span class="mi">20</span><span class="p">,</span><span class="nt">"temp_bruta"</span><span class="p">:</span><span class="mf">31.0</span><span class="p">,</span><span class="nt">"temp_c"</span><span class="p">:</span><span class="mf">29.2</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"umid_pct"</span><span class="p">:</span><span class="mf">58.0</span><span class="p">,</span><span class="nt">"luz_pct"</span><span class="p">:</span><span class="mi">76</span><span class="p">,</span><span class="nt">"porta_cm"</span><span class="p">:</span><span class="mi">150</span><span class="p">,</span><span class="nt">"estado"</span><span class="p">:</span><span class="mi">51</span><span class="p">,</span><span class="nt">"voltas"</span><span class="p">:</span><span class="mi">48228</span><span class="p">}</span>
+</pre></div>
+<p>A leitura está em duas linhas só para caber na página. No monitor, ela sai <strong>numa linha só</strong>.</p>
+<p>A mensagem leva a temperatura <strong>bruta</strong> e a corrigida. Se um dia a ficha estiver errada, dá para refazer a conta. Sem a bruta, a história está perdida.</p>
+<p>Para guardar as últimas cinco leituras sem empurrar todas a cada vez, use a janela em círculo:</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">janela</span><span class="p">[</span><span class="n">proxima</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">medirDistancia</span><span class="p">();</span>
+<span class="n">proxima</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">proxima</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">JANELA</span><span class="p">;</span><span class="w">          </span><span class="c1">// depois da última, volta à primeira</span>
+</pre></div>
+<p>Faça a estação passar por oito situações: ventilador ligado, alerta, sala escura, sala ocupada, sala vazia de novo, porta aberta, porta fechada e fio do eco cortado. Copie o monitor e confira:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir_estacao.py<span class="w"> </span>monitor.txt
+</pre></div>
+<p>O conferidor usa os números do sensor A. Se a sua ficha for outra, mude <code>CAL_A</code> e <code>CAL_B</code> no começo dele.</p>
+<p>E o <code>loop</code> sem espera do <a href="ic2.html">IC2</a>? O <code>pulseIn</code> segura a placa por até 30 ms quando não há eco. É pouco, e é um preço. Compare <code>voltas</code> com o fio ligado e cortado.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">diga o quanto você não sabe</span></div>
+<p>“A sala está a 27,43 °C” parece exato e não é. Escreva “27,4 °C, sensor calibrado em 26/12/2026 contra o termômetro X, com erro de até 0,3 °C”. Quem lê decide melhor quando sabe a margem. Ponha a ficha de calibração no <code>README.md</code>, ao lado da tabela de bits, que ganhou duas linhas.</p>
+</div>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Ache o defeito</h3><p> O projeto <code>quebrada</code> conta os visitantes de um mirante: cada pessoa passa na frente do sensor de distância. Ele compila e conta tudo errado. São <strong>5</strong> defeitos. Para cada um, anote o que você <strong>viu</strong>, a causa e a correção.</p>
+<p>Dica de método: escreva no monitor o que o sensor leu, antes do filtro. Primeiro acerte a medida, depois a janela e só então a contagem.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Estação 1.3: calibração, distância filtrada e presença"</span>
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>estacao-v1.3<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Mede, corrige e diz quando não sabe"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main<span class="w"> </span>estacao-v1.3
+</pre></div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A distância dá o dobro</td>
+<td>O eco vai e volta, e a conta usou 29</td>
+<td>Divida por 58</td>
+</tr>
+<tr>
+<td>Tudo longe vira <code>0.0 cm</code></td>
+<td>Sem eco, o <code>pulseIn</code> devolve 0</td>
+<td><code>NAN</code> quando o tempo é 0</td>
+</tr>
+<tr>
+<td><code>if (x == NAN)</code> nunca acontece</td>
+<td><code>NAN</code> não é igual a nada</td>
+<td><code>isnan(x)</code></td>
+</tr>
+<tr>
+<td>A correção piora a temperatura</td>
+<td>Lido e certo trocados na conta</td>
+<td><code>a</code> é o certo dividido pelo lido</td>
+</tr>
+<tr>
+<td><code>a</code> dá 0 ou 1 cravado</td>
+<td>Divisão entre inteiros, em C++</td>
+<td>Escreva <code>19.0 / 20</code></td>
+</tr>
+<tr>
+<td>A mediana fica presa num valor velho</td>
+<td>A função ordenou a janela original</td>
+<td>Ordene uma cópia</td>
+</tr>
+<tr>
+<td>A placa reinicia depois de um segundo</td>
+<td>O índice saiu da janela</td>
+<td><code>% JANELA</code></td>
+</tr>
+<tr>
+<td>A sala fica vazia com gente dentro</td>
+<td>Usou o pino do PIR direto</td>
+<td>Conte o tempo desde o último movimento</td>
+</tr>
+<tr>
+<td>A média deu <code>nan</code></td>
+<td>Uma leitura falhou e contaminou a soma</td>
+<td>Separe as boas antes da conta</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “função para ESP32 que lê o HC-SR04 e devolve a distância”. Procure na resposta três coisas: o tempo limite do <code>pulseIn</code>, o que ela devolve quando não há eco e o aviso sobre os 5 volts. Anote o que faltou.</p>
+<p>Depois dê a ela o <code>medidas.csv</code> sem os cabeçalhos dos sensores e peça “calibre o sensor”. Ela percebeu que há dois, e que um deles não tem conserto com uma reta? Não ponha numa placa um <code>a</code> e um <code>b</code> que você não conferiu com o ponto do meio.</p>
+<h2 id="no-celular">No celular</h2>
+<p>A bússola do celular às vezes pede que você desenhe um 8 no ar. Isso é uma calibração. Abra-a, anote o norte, chegue perto de algo de metal e veja o que muda. O celular também tem um sensor de <strong>proximidade</strong>, que apaga a tela na ligação. Ele mede ou só diz sim e não? Descubra com a mão, durante uma chamada para a caixa postal.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exatidão</td>
+<td>Accuracy</td>
+</tr>
+<tr>
+<td>Precisão</td>
+<td>Precision</td>
+</tr>
+<tr>
+<td>Resolução</td>
+<td>Resolution</td>
+</tr>
+<tr>
+<td>Erro sistemático</td>
+<td>Systematic error, bias</td>
+</tr>
+<tr>
+<td>Ruído</td>
+<td>Noise</td>
+</tr>
+<tr>
+<td>Calibração</td>
+<td>Calibration</td>
+</tr>
+<tr>
+<td>Mediana</td>
+<td>Median</td>
+</tr>
+<tr>
+<td>Média móvel</td>
+<td>Moving average</td>
+</tr>
+<tr>
+<td>Sensor de presença</td>
+<td>Motion sensor (PIR)</td>
+</tr>
+<tr>
+<td>Sensor ultrassônico</td>
+<td>Ultrasonic sensor</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A mediana guarda cinco leituras. Existe um filtro que guarda <strong>uma</strong> só: a cada leitura, o valor filtrado anda um pedaço do caminho até ela. Com peso 0,2, ele anda um quinto. Chama-se <strong>média móvel exponencial</strong>. Escreva a função <code>filtrar(leitura)</code>, que ignora as leituras <code>NAN</code>. <em>Confira:</em> com peso 0,2, partindo de 20, uma leitura de 30 leva a 22. Quantas leituras de 30 seguidas são precisas para passar de 28? Ela aguenta um pico tão bem quanto a mediana?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>. Os programas usam o <code>diagram.json</code> da pasta <code>lista</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Preciso ou exato?</strong> Classifique: (a) um relógio sempre 7 minutos adiantado; (b) uma régua que começa no 1; (c) um palpite de peso que varia 5 kg para cada lado e acerta na média. <em>Confira:</em> dois têm conserto com uma conta. Qual conta?</li>
+<li><strong>Tempo vira distância.</strong> Quantos centímetros são 580, 2.900 e 11.600 microssegundos? <em>Confira:</em> o do meio dá 50. O sensor vai até uns 400 cm. Que tempo é esse?</li>
+<li><strong>Ponha em ordem.</strong> Calcule a média e a mediana de 12, 13, 95, 12, 13. <em>Confira:</em> a média é 29. Qual das duas conta a verdade sobre a sala?</li>
+<li><strong>Leia o estado.</strong> Traduza os estados 16, 32, 51 e 40 da estação 1.3. <em>Confira:</em> a soma dos bits do 51 é 32 + 16 + 2 + 1. Qual deles pede que alguém vá até lá?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>A trena do pescador.</strong> Uma trena velha marca 21 cm quando o certo é 20, e 63 quando o certo é 60. Faça a ficha com o seu <code>calibrar</code>. <em>Confira:</em> o <code>b</code> dá zero. O que isso conta sobre o defeito dela? Um peixe marcou 42: quanto tem?</li>
+<li><strong>O pluviômetro.</strong> Uma caçamba balança a cada 0,2 mm de chuva. Complete <code>lista/pluviometro</code>. <em>Confira:</em> <code>6 de 6 certos</code>. O que a função responde quando o tempo é zero, e por quê?</li>
+<li><strong>O poço.</strong> O sensor fica na tampa e olha para baixo. Quanto há de água? Complete <code>lista/poco</code>. <em>Confira:</em> <code>5 de 5 certos</code>. Por que um eco mais longe do que o fundo não vira “água negativa”?</li>
+<li><strong>A janela certa.</strong> Escolha a janela, 3, 5 ou 15 leituras de 200 ms, para: a porta do laboratório, o nível de um tanque que enche em horas e um carrinho que desvia de paredes. <em>Confira:</em> são três respostas diferentes, cada uma com o atraso em segundos.</li>
+<li><strong>O teste que faltava.</strong> Escreva mais dois testes no <code>test_calibrar.py</code>: o ponto do meio do sensor A e o que deve acontecer quando os dois pontos lidos são <strong>iguais</strong>. <em>Confira:</em> o segundo quebra com <code>ZeroDivisionError</code>. Que mensagem ajudaria mais quem usa?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Desconfie do impossível.</strong> A temperatura de uma sala não sobe 10 graus em 5 segundos. Faça a estação recusar um salto desses e escrever um evento. <em>Confira:</em> e se o salto continuar por três leituras? Em que momento o impossível vira verdade?</li>
+<li><strong>Dois sensores, uma sala.</strong> O PIR diz que não há ninguém, e a porta abriu e fechou há 10 segundos. Escreva a regra que junta os dois para decidir “ocupada”. <em>Confira:</em> faça a tabela com as quatro combinações. Qual delas continua sem resposta certa?</li>
+<li><strong>O sensor que envelhece.</strong> O sensor A foi calibrado hoje. Daqui a um ano, o erro dele cresceu meio grau. Como a estação, sozinha, poderia desconfiar? <em>Confira:</em> proponha uma conferência que não dependa de alguém lembrar. O que ela precisa ter guardado?</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>A régua de palmo.</strong> Meça a mesa cinco vezes com o palmo e uma com a régua. <em>Confira:</em> calcule o erro médio e o espalhamento, em centímetros. O seu palmo é o sensor A ou o B?</li>
+<li><strong>Vazio ou zero?</strong> Para cada caso, diga se a resposta certa é 0 ou “não sei”: o caixa do dia em que a loja não abriu; a febre de quem não mediu; os gols de um jogo que não começou. <em>Confira:</em> explique em que caso trocar um pelo outro faria mal a alguém.</li>
+<li><strong>Conte o atraso.</strong> Uma janela de 9 leituras, uma a cada 2 segundos. Depois de quantas leituras a mediana acredita numa mudança? <em>Confira:</em> são 5 leituras, cerca de 10 segundos. Dê um uso em que isso é ótimo e outro em que é péssimo.</li>
+<li><strong>O sismógrafo.</strong> A força de um tremor é a distância entre a maior e a menor leitura, sem contar as que falharam. Complete <code>lista/sismografo</code>. <em>Confira:</em> <code>4 de 4 certos</code>.</li>
+<li><strong>A kombucha.</strong> O sensor de pH é calibrado com dois líquidos conhecidos, de pH 4 e 7. O número bruto <strong>desce</strong> quando o pH sobe. Complete <code>lista/kombucha</code>. <em>Confira:</em> <code>4 de 4 certos</code>. Qual das respostas está fora da faixa calibrada?</li>
+<li><strong>O sensor de olhos fechados (em trio, 20 minutos, sem computador).</strong> Um fecha os olhos e é o <strong>sensor</strong>: estima, em passos, a distância até quem bate palmas. Outro é a <strong>referência</strong> e mede. O terceiro anota cinco rodadas, em distâncias diferentes. <em>Confira:</em> calculem o erro médio e o espalhamento. Deem a ficha ao sensor e façam mais três rodadas. Melhorou?</li>
+<li><strong>O GPS parado (no celular).</strong> Abra o mapa e deixe o aparelho parado por 2 minutos, dentro de casa e depois na rua. <em>Confira:</em> descreva como o ponto passeia e o tamanho do círculo em volta dele. O que o círculo quer dizer?</li>
+<li><strong>Ensine a mediana (em casa).</strong> Peça a cinco pessoas que chutem quantos grãos de feijão há num copo. Conte os grãos. <em>Confira:</em> mostre a elas a média e a mediana dos chutes. Alguém chutou um absurdo? Qual das duas ele estragou?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>O ninho da coruja.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. O pedido completo está em <code>oficina/PEDIDO.md</code>.</p>
+<p>A bióloga Iara acompanha uma família de corujas e explicou assim:</p>
+<ol>
+<li>“Câmera, não. Luz e barulho incomodam. Um sensor no teto do ninho, olhando para baixo.”</li>
+<li>“Vazio, dá uns 50 centímetros. Com ela lá dentro, uns 20.”</li>
+<li>“Quero saber quantas vezes ela chegou. Se ela se ajeita no ninho, não é outra chegada.”</li>
+<li>“Folha entra voando toda hora. Folha não é coruja.”</li>
+<li>“Se o sensor não souber, que diga. Já publiquei dado errado uma vez e não quero de novo.”</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Desenhar (15 min)</td>
+<td>Os dois estados e os dois limites, no papel</td>
+<td>Por que chegar é 25, e sair é 35?</td>
+</tr>
+<tr>
+<td>2. Medir (10 min)</td>
+<td>A distância, com <code>null</code> sem eco</td>
+<td>Corte o fio e veja o monitor</td>
+</tr>
+<tr>
+<td>3. Filtrar (15 min)</td>
+<td>A janela em círculo e a mediana só das boas</td>
+<td>Com 2 boas, <code>null</code></td>
+</tr>
+<tr>
+<td>4. Decidir (15 min)</td>
+<td><code>no_ninho</code> e <code>chegadas</code></td>
+<td>Mexer entre 25 e 35 não conta nada</td>
+</tr>
+<tr>
+<td>5. Folha (10 min)</td>
+<td>Provoque uma leitura curta, por 1 segundo</td>
+<td>A contagem não muda</td>
+</tr>
+<tr>
+<td>6. Conferir (10 min)</td>
+<td><code>python oficina/conferir_ninho.py monitor.txt</code></td>
+<td><code>OK</code>, com as quatro situações</td>
+</tr>
+<tr>
+<td>7. Trocar (15 min)</td>
+<td>O colega tenta criar uma coruja falsa</td>
+<td>Quanto tempo ele precisa insistir?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>O som e o calor.</strong> O som anda mais rápido no ar quente. Pesquise a fórmula e use a temperatura da estação para corrigir o 58. Entre 10 e 35 graus, quanto muda numa parede a 3 metros?</li>
+<li><strong>A reta que melhor passa.</strong> Com muitos pontos, nenhuma reta passa por todos. Pesquise <code>statistics.linear_regression</code>, do Python, e use-a com as 15 medidas do sensor A. Deu perto da sua ficha?</li>
+<li><strong>Outros olhos.</strong> Pesquise o <strong>LiDAR</strong> e o <strong>sensor de proximidade indutivo</strong>, comum em máquinas e robôs. O que cada um percebe, e o que passa despercebido na frente dele?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li><code>python -m pytest test_calibrar.py</code> passa, com 6 testes</li>
+<li>O <code>ficha.md</code> tem sensor, referência, data, pontos e a prova no meio</li>
+<li>O projeto <code>filtro</code> mostra 7 de 7</li>
+<li>Sem eco, a estação escreve <code>null</code>, e nunca 0</li>
+<li><code>python conferir_estacao.py monitor.txt</code> dá OK</li>
+<li>Os 5 defeitos do mirante estão anotados: o que vi, a causa e a correção</li>
+<li>O README tem os bits 4 e 5, e a tag <code>estacao-v1.3</code> está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre exatidão e precisão?</li>
+<li>Por que se divide o tempo do eco por 58, e não por 29?</li>
+<li>O que o sensor de presença percebe?</li>
+<li>Como se pergunta, em C++, se um valor é <code>NAN</code>?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Um sensor lê 5 quando o certo é 0, e 105 quando o certo é 100. Escreva a correção.</li>
+<li>Escreva a linha que avança o índice de uma janela de 8 posições e volta ao começo.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Vou usar uma janela de 100 leituras, porque fica mais certo.” Quando isso é má ideia?</li>
+<li>Por que guardar também a leitura bruta, se a corrigida é melhor?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Calibre algo de casa.</strong> Escolha um medidor de casa: balança de cozinha, relógio, régua, termômetro de ambiente. Ache uma referência melhor, como um pacote fechado de 1 kg ou a hora oficial. Meça cinco vezes em pelo menos <strong>dois</strong> pontos. Entregue a ficha: a tabela, o erro médio, o espalhamento, a correção e a sua conclusão. Não use termômetro de mercúrio nem nada ligado à tomada aberto.</p>
+<p><strong>Tarefa 2 — O número em que o seu software confia.</strong> Com o grupo, escolham três dados que entram no programa de vocês: digitados, importados ou calculados. Para cada um: qual é a faixa possível, o que seria impossível e o que o programa faz quando o dado <strong>falta</strong>. Achem um lugar em que “não informado” hoje vira zero ou texto vazio e consertem, por um pedido revisado. Se ainda não houver código, escrevam a regra na documentação.</p>
+<p><strong>Na correção, esteja pronto para:</strong> calcular uma correção com dois pontos novos, no papel, e dizer quanto a sua mediana atrasa.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Medidas</td>
+<td>Cinco por ponto, em dois pontos, com a referência identificada</td>
+</tr>
+<tr>
+<td>Contas</td>
+<td>Erro médio, espalhamento e correção certos</td>
+</tr>
+<tr>
+<td>Dado que falta</td>
+<td>“Não sei” está separado de zero, na regra ou no código</td>
+</tr>
+<tr>
+<td>Explicação</td>
+<td>Refaz a correção com outros números</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ic3-1"><strong>Questão SAEP IC3.1 — Média.</strong> Um técnico compara um sensor de temperatura com um termômetro de referência. Em cinco leituras a 20 °C, o sensor mostra sempre valores entre 22,9 e 23,1. Em cinco leituras a 40 °C, mostra sempre entre 42,9 e 43,1. Qual é a conclusão correta?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> O sensor é exato e impreciso, e deve ser trocado.</li>
+<li><strong>B)</strong> O sensor é impreciso, e a média de muitas leituras elimina o erro.</li>
+<li><strong>C)</strong> O sensor está com defeito, porque nenhuma leitura coincide com a referência.</li>
+<li><strong>D)</strong> O sensor é preciso e tem erro sistemático, que se corrige subtraindo 3 °C na faixa medida.</li>
+</ul>
+<p class="questao" id="questao-saep-ic3-2"><strong>Questão SAEP IC3.2 — Difícil.</strong> Um robô de armazém usa um sensor ultrassônico para parar antes de obstáculos. Às vezes, um eco errado mostra 5 cm, e o robô freia sem motivo. Outras vezes, o eco não volta, e o programa registra 0. A equipe mede a cada 20 ms, e o robô precisa reagir em até 100 ms. Qual solução é a mais adequada?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Usar a média das últimas 50 leituras, tratando a falta de eco como 0.</li>
+<li><strong>B)</strong> Usar a mediana de 5 leituras, descartar as que não tiveram eco e parar com segurança se faltarem leituras boas.</li>
+<li><strong>C)</strong> Ignorar toda leitura menor do que 10 cm, porque ela só pode ser erro.</li>
+<li><strong>D)</strong> Usar cada leitura assim que chega e, na falta de eco, repetir a última distância conhecida sem limite de tempo.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong><a href="https://docs.wokwi.com" rel="noopener">docs.wokwi.com</a></strong>, em inglês: as páginas do <em>HC-SR04</em> e do <em>PIR Motion Sensor</em>, com os pinos e os tempos.</li>
+<li><strong><a href="https://gov.br/inmetro" rel="noopener">gov.br/inmetro</a></strong>: procure o <em>Vocabulário Internacional de Metrologia</em>, com as definições oficiais de exatidão, precisão e calibração.</li>
+<li><strong><a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a></strong>: o módulo <code>statistics</code>, com <code>mean</code>, <code>median</code> e <code>linear_regression</code>.</li>
+<li><strong>Capítulo <a href="ic2.html">IC2</a> deste livro</strong>: a função <code>passou</code> e o byte de estado.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> A estação agora sente a temperatura, a luz, a porta e as pessoas. Mas ela só avisa. No IC4, ela <strong>age</strong>: gira um motor, abre uma trava e liga um ventilador de verdade. Um pino do ESP32 não tem força para isso, e ligar errado queima a placa. Você conhece o servo, o motor e o relé, e a pergunta que vem antes de qualquer um deles: o que acontece se ele se mexer na hora errada? Repare em casa: o que se move sozinho, e o que impede que machuque alguém?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Que tipo de erro é esse?</span></div>
+<p>Em questão de sensor, olhe as leituras repetidas antes das alternativas. Se elas <strong>concordam entre si</strong> e fogem da referência, é calibração. Se <strong>discordam entre si</strong>, é filtro. Se <strong>não vieram</strong>, não são zero. Depois confira o tempo: um filtro bom que responde tarde demais é uma resposta errada.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ic2.html"><span>Anterior</span><b>IC2</b> O ESP32 por dentro: C++, bits, registradores e interrupções</a><a class="prox" href="anexo.html"><span>Próximo</span><b>Anexo</b> Instalar as linguagens sem administrador</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Dois sensores e uma verdade</a></li><li class="n3"><a href="#passo-2">2. A ficha de calibração</a></li><li class="n3"><a href="#passo-3">3. Quanto medir antes de confiar</a></li><li class="n3"><a href="#passo-4">4. Medir com o som</a></li><li class="n3"><a href="#passo-5">5. O mosquito e a porta</a></li><li class="n3"><a href="#passo-6">6. Tem alguém aí?</a></li><li class="n3"><a href="#passo-7">7. A estação 1.3</a></li><li class="n3"><a href="#passo-8">8. Ache o defeito</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="t-el capitulo"><a href="pa2.html"><b>PA2</b> Do Python ao Java: tipos, decisões, repetições, métodos e coleções</a></li><li class="t-el capitulo"><a href="pa3.html"><b>PA3</b> Classes e objetos: dados trancados e regras no lugar certo</a></li><li class="t-el capitulo"><a href="pa4.html"><b>PA4</b> Composição, herança e interfaces: cada tipo com a sua regra</a></li><li class="t-el capitulo"><a href="pa5.html"><b>PA5</b> Quando dá errado: exceções, depuração, documentação e registro</a></li><li class="t-el capitulo"><a href="pa6.html"><b>PA6</b> Testes que ficam: escreva o conferidor</a></li><li class="t-el capitulo"><a href="pa7.html"><b>PA7</b> O Java conversa com o banco</a></li><li class="t-el capitulo"><a href="pa8.html"><b>PA8</b> A primeira tela: HTML e CSS</a></li><li class="t-el capitulo"><a href="pa9.html"><b>PA9</b> A página que reage: JavaScript</a></li><li class="t-el capitulo"><a href="pa10.html"><b>PA10</b> A tela conversa com o Java</a></li><li class="t-el capitulo"><a href="pa11.html"><b>PA11</b> Help Desk 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Internet das Coisas</a></li><li class="t-bd capitulo"><a href="ic1.html"><b>IC1</b> O que é Internet das Coisas: da estação ao laboratório conectado</a></li><li class="t-bd capitulo"><a href="ic2.html"><b>IC2</b> O ESP32 por dentro: C++, bits, registradores e interrupções</a></li><li class="t-bd capitulo"><a href="ic3.html" aria-current="page"><b>IC3</b> Sensores: presença, distância, calibração e filtro</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

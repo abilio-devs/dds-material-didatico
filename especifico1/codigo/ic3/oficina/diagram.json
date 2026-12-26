@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "author": "abilio_devs",
+  "editor": "wokwi",
+  "parts": [
+    {"type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {}},
+    {"type": "wokwi-hc-sr04", "id": "porta", "top": -130, "left": 180, "attrs": {"distance": "80"}},
+    {"type": "wokwi-photoresistor-sensor", "id": "luz", "top": 150, "left": -220, "attrs": {}},
+    {"type": "wokwi-slide-switch", "id": "fio_eco", "top": -20, "left": 300, "attrs": {"value": "0"}}
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+    ["porta:VCC", "esp:5V", "red", []],
+    ["porta:TRIG", "esp:25", "purple", []],
+    ["porta:GND", "esp:GND.2", "black", []],
+    ["luz:VCC", "esp:3V3", "red", []],
+    ["luz:GND", "esp:GND.1", "black", []],
+    ["luz:AO", "esp:34", "gold", []],
+    ["porta:ECHO", "fio_eco:1", "gray", []],
+    ["fio_eco:2", "esp:26", "gray", []],
+    ["fio_eco:3", "esp:GND.2", "black", []]
+  ]
+}

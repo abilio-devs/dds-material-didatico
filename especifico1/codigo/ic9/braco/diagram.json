@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "author": "abilio_devs",
+  "editor": "wokwi",
+  "parts": [
+    {"type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {}},
+    {"type": "wokwi-servo", "id": "base", "top": 300, "left": -160, "attrs": {}},
+    {"type": "wokwi-servo", "id": "cotovelo", "top": 300, "left": 160, "attrs": {}},
+    {"type": "wokwi-slide-switch", "id": "emergencia", "top": 60, "left": -160, "attrs": {}},
+    {"type": "wokwi-pushbutton", "id": "rearme", "top": 140, "left": 220, "attrs": {"color": "blue"}},
+    {"type": "wokwi-pir-motion-sensor", "id": "area", "top": -120, "left": -160, "attrs": {}},
+    {"type": "wokwi-led", "id": "verde", "top": -40, "left": 220, "attrs": {"color": "green"}},
+    {"type": "wokwi-led", "id": "vermelho", "top": -40, "left": 270, "attrs": {"color": "red"}},
+    {"type": "wokwi-resistor", "id": "r1", "top": 30, "left": 200, "attrs": {"value": "220"}},
+    {"type": "wokwi-resistor", "id": "r2", "top": 60, "left": 200, "attrs": {"value": "220"}}
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+    ["base:PWM", "esp:13", "orange", []],
+    ["base:V+", "esp:5V", "red", []],
+    ["base:GND", "esp:GND.1", "black", []],
+    ["cotovelo:PWM", "esp:25", "orange", []],
+    ["cotovelo:V+", "esp:5V", "red", []],
+    ["cotovelo:GND", "esp:GND.1", "black", []],
+    ["emergencia:2", "esp:32", "yellow", []],
+    ["emergencia:1", "esp:GND.1", "black", []],
+    ["rearme:1.l", "esp:18", "blue", []],
+    ["rearme:2.l", "esp:GND.2", "black", []],
+    ["area:OUT", "esp:27", "purple", []],
+    ["area:VCC", "esp:5V", "red", []],
+    ["area:GND", "esp:GND.1", "black", []],
+    ["esp:19", "r1:1", "green", []],
+    ["r1:2", "verde:A", "green", []],
+    ["verde:C", "esp:GND.2", "black", []],
+    ["esp:23", "r2:1", "red", []],
+    ["r2:2", "vermelho:A", "red", []],
+    ["vermelho:C", "esp:GND.2", "black", []]
+  ]
+}

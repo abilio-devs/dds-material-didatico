@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>O movimento do robô</title>
+<style>
+  body { font: 16px system-ui, sans-serif; margin: 1rem auto; max-width: 760px; color: #1E2533; }
+  canvas { width: 100%; border: 1px solid #C9D0DC; border-radius: 12px; }
+  .aviso { color: #B93607; font-weight: 600; }
+  button { font: inherit; padding: .4rem 1rem; }
+  input { width: 60%; vertical-align: middle; }
+</style>
+<h1>O movimento do robô</h1>
+<p id="avisos" role="status"></p>
+<canvas id="tela" width="1200" height="1200" aria-label="Célula do robô vista de cima"></canvas>
+<p><button id="botao" type="button">Pausar</button> <input id="tempo" type="range" min="0" value="0" aria-label="Momento"> <span id="rotulo"></span></p>
+<p>Visto de cima. O risco laranja é o caminho da ponta. Zona cinza: não entrar abaixo da altura escrita nela.</p>
+<script>
+const D = /*DADOS*/null;
+const tela = document.getElementById("tela"), c = tela.getContext("2d"), barra = document.getElementById("tempo");
+const X = x => 600 + x, Y = y => 600 - y;
+let andando = true, i = 0;
+barra.max = D.fotos.length - 1;
+const avisos = document.getElementById("avisos");
+avisos.textContent = D.avisos.length ? D.avisos.join(" · ") : "Tudo no lugar.";
+avisos.className = D.avisos.length ? "aviso" : "";
+function bola(x, y, r, cor) { c.beginPath(); c.arc(X(x), Y(y), r, 0, 7); c.fillStyle = cor; c.fill(); }
+function desenhar() {
+  const [t, x, y, z, a1, a2, levando, pecas] = D.fotos[i];
+  c.clearRect(0, 0, 1200, 1200);
+  c.beginPath(); c.arc(600, 600, D.l1 + D.l2, 0, 7); c.fillStyle = "#F4F7FC"; c.fill();
+  c.font = "22px system-ui";
+  for (const zona of D.ficha.zonas) {
+    c.fillStyle = "#D5DAE3"; c.fillRect(X(zona.x[0]), Y(zona.y[1]), zona.x[1] - zona.x[0], zona.y[1] - zona.y[0]);
+    c.fillStyle = "#1E2533"; c.fillText(`${zona.nome}, ${zona.ate >= 999 ? "não entrar" : zona.ate + " mm"}`, X(zona.x[0]) + 8, Y(zona.y[1]) + 28);
+  }
+  for (const p of D.ficha.pecas) { c.strokeStyle = "#1F8A4C"; c.lineWidth = 3; c.strokeRect(X(p.para[0]) - 24, Y(p.para[1]) - 24, 48, 48); }
+  c.beginPath(); D.fotos.slice(0, i + 1).forEach((f, k) => k ? c.lineTo(X(f[1]), Y(f[2])) : c.moveTo(X(f[1]), Y(f[2])));
+  c.strokeStyle = "#E7490E"; c.lineWidth = 4; c.stroke();
+  for (const [nome, p] of Object.entries(pecas)) { c.fillStyle = nome === levando ? "#B93607" : "#1F8A4C"; c.fillRect(X(p[0]) - 17, Y(p[1]) - 17, 34, 34); }
+  const r = a1 * Math.PI / 180, cx = D.l1 * Math.cos(r), cy = D.l1 * Math.sin(r);
+  c.beginPath(); c.moveTo(600, 600); c.lineTo(X(cx), Y(cy)); c.lineTo(X(x), Y(y)); c.strokeStyle = "#154193"; c.lineWidth = 22; c.lineCap = "round"; c.globalAlpha = .8; c.stroke(); c.globalAlpha = 1;
+  bola(0, 0, 20, "#1E2533"); bola(cx, cy, 15, "#1E2533"); bola(x, y, 10, "#fff");
+  barra.value = i;
+  document.getElementById("rotulo").textContent = `${t.toFixed(1)} s, altura ${Math.round(z)} mm`;
+}
+function passo() { if (andando) { i = (i + 1) % D.fotos.length; desenhar(); } }
+document.getElementById("botao").addEventListener("click", e => { andando = !andando; e.target.textContent = andando ? "Pausar" : "Continuar"; });
+barra.addEventListener("input", () => { andando = false; document.getElementById("botao").textContent = "Continuar"; i = Number(barra.value); desenhar(); });
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) { document.getElementById("botao").click(); }
+desenhar();
+setInterval(passo, 20);
+</script>
+</html>

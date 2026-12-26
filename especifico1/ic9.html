@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IC9 Robótica: parâmetros, movimentos e limites de segurança | Específico I</title>
+<meta name="description" content="IC9, Robótica: parâmetros, movimentos e limites de segurança. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">IC9</p>
+<h1>Robótica: parâmetros, movimentos e limites de segurança</h1>
+<dl><div><dt>Tempo</dt><dd>12 aulas</dd></div><div><dt>Habilidades</dt><dd>H113, H114</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Leia a ficha</a></li><li class="n3"><a href="#passo-2">2. Dos ângulos à ponta</a></li><li class="n3"><a href="#passo-3">3. Da ponta aos ângulos</a></li><li class="n3"><a href="#passo-4">4. O caminho também importa</a></li><li class="n3"><a href="#passo-5">5. O programa da célula</a></li><li class="n3"><a href="#passo-6">6. O que faz parar</a></li><li class="n3"><a href="#passo-7">7. O braço de dois motores</a></li><li class="n3"><a href="#passo-8">8. Ache o defeito</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capIC09">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>Um <strong>programa de robô</strong> que tira duas placas de uma bandeja, passa por cima de um scanner e as põe na caixa, sem bater em nada e no tempo pedido. E um braço de verdade no simulador, com dois motores, que para na hora certa e <strong>só volta quando alguém manda</strong>.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ic9.zip" download>Baixar os arquivos do IC9</a></p><details><summary>Ver a lista (26 arquivos)</summary><ul><li><a href="codigo/ic9/braco/diagram.json">braco/diagram.json</a></li><li><a href="codigo/ic9/braco/libraries.txt">braco/libraries.txt</a></li><li><a href="codigo/ic9/braco/movimento.h">braco/movimento.h</a></li><li><a href="codigo/ic9/braco/sketch.ino">braco/sketch.ino</a></li><li><a href="codigo/ic9/braco.py">braco.py</a></li><li><a href="codigo/ic9/celula/celula.json">celula/celula.json</a></li><li><a href="codigo/ic9/celula/programa.txt">celula/programa.txt</a></li><li><a href="codigo/ic9/conferir_braco.py">conferir_braco.py</a></li><li><a href="codigo/ic9/desenho_modelo.html">desenho_modelo.html</a></li><li><a href="codigo/ic9/escolher.py">escolher.py</a></li><li><a href="codigo/ic9/lista/carga.py">lista/carga.py</a></li><li><a href="codigo/ic9/lista/ciclo.py">lista/ciclo.py</a></li><li><a href="codigo/ic9/lista/palete.py">lista/palete.py</a></li><li><a href="codigo/ic9/lista/repete.py">lista/repete.py</a></li><li><a href="codigo/ic9/lista/test_lista.py">lista/test_lista.py</a></li><li><a href="codigo/ic9/oficina/PEDIDO.md">oficina/PEDIDO.md</a></li><li><a href="codigo/ic9/oficina/celula.json">oficina/celula.json</a></li><li><a href="codigo/ic9/oficina/programa.txt">oficina/programa.txt</a></li><li><a href="codigo/ic9/quebrada/celula.json">quebrada/celula.json</a></li><li><a href="codigo/ic9/quebrada/programa.txt">quebrada/programa.txt</a></li><li><a href="codigo/ic9/robo.py">robo.py</a></li><li><a href="codigo/ic9/robos.csv">robos.csv</a></li><li><a href="codigo/ic9/seguranca.py">seguranca.py</a></li><li><a href="codigo/ic9/tarefas.csv">tarefas.csv</a></li><li><a href="codigo/ic9/test_braco.py">test_braco.py</a></li><li><a href="codigo/ic9/test_seguranca.py">test_seguranca.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Feche os olhos e toque o próprio nariz. O seu braço tem três juntas grandes, e nenhuma sabe onde está o nariz. O corpo sabe os <strong>ângulos</strong> e chega ao <strong>lugar</strong>.</p>
+<p>Um robô faz a mesma coisa, com duas diferenças. Ele repete o gesto dez mil vezes, com erro menor do que um fio de cabelo. E não percebe quem está na frente, a não ser que alguém tenha pensado nisso antes.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>No <code>helpdesk-estacao</code>, crie a pasta <code>ic9</code> e copie os arquivos do capítulo. Só é preciso Python e um navegador.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Leia a ficha</h3><p> Todo robô industrial vem com uma folha de especificações. Quatro números decidem quase tudo:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Número</th>
+<th scope="col">O que responde</th>
+<th scope="col">Pegadinha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alcance</strong></td>
+<td>Até onde a ponta chega?</td>
+<td>Mede-se a partir da base, e não da mesa</td>
+</tr>
+<tr>
+<td><strong>Carga</strong></td>
+<td>Quanto ele levanta?</td>
+<td>A <strong>garra</strong> também pesa</td>
+</tr>
+<tr>
+<td><strong>Repetibilidade</strong></td>
+<td>Voltando ao mesmo ponto, quanto ele erra?</td>
+<td>É a precisão do <a href="ic3.html">IC3</a>. Não diz se o ponto está certo</td>
+</tr>
+<tr>
+<td><strong>Ciclo</strong></td>
+<td>Quanto tempo leva o gesto de teste?</td>
+<td>O seu gesto não é o de teste</td>
+</tr>
+</tbody>
+</table></div>
+<p>Complete <code>problemas</code> no <code>escolher.py</code>. A carga precisa de 20% de folga, contando a peça <strong>e</strong> a garra. Depois rode:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>escolher.py
+</pre></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">cada tipo, um serviço</span></div>
+<p>O <strong>SCARA</strong> tem dois braços que giram deitados e uma ponta que sobe e desce: é rápido para pegar e largar. O de <strong>seis juntas</strong> chega em qualquer posição, como um braço humano. O <strong>colaborativo</strong> é mais lento, sente contato e pode trabalhar perto de gente, <strong>depois</strong> de uma análise de risco. O nosso é um SCARA inventado, visto de cima.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Uma fábrica quer um robô que pinte guitarras de 3 kg. A pistola de tinta pesa 1,2 kg e é o robô que a segura; a guitarra fica pendurada. (a) Qual carga interessa? (b) O alcance conta a partir de onde? (c) Repetir com erro de 0,02 mm vale o preço? <em>Confira:</em> o que a tinta faz com um erro de 1 mm?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Dos ângulos à ponta</h3><p> O braço tem 300 mm até o cotovelo e mais 200 mm até a ponta. Com a junta 1 no ângulo <code>a</code> e a junta 2 dobrando mais <code>b</code>:</p>
+<div class="code plain"><pre tabindex="0">x = 300 · cos(a) + 200 · cos(a + b)
+y = 300 · sen(a) + 200 · sen(a + b)
+</pre></div>
+<p>É a soma de dois passos: até o cotovelo e, dele, até a ponta. Repare no <code>a + b</code>: a segunda parte <strong>gira junto</strong> com a primeira. Complete <code>onde</code>, no <code>braco.py</code>. O Python trabalha em radianos.</p>
+<figure id="figura-ic9-1"><a aria-label="Ampliar a figura IC9.1" class="ampliar" href="figuras/figIC91.webp"><img alt="Dois braços de robô vistos de cima. No primeiro, a junta 1 está a 20 graus e a junta 2 dobra mais 50 graus, e a ponta fica num lugar. Direta: dos ângulos à ponta, uma resposta só. No segundo, a mesma ponta é alcançada de dois jeitos, com o cotovelo para um lado ou para o outro. Inversa: da ponta aos ângulos, duas respostas, ou nenhuma.. A conta de ida é fácil. A de volta pode ter duas respostas, e às vezes não tem nenhuma." height="560" loading="lazy" src="figuras/figIC91.webp" width="1600"/></a><figcaption><b>Figura IC9.1</b> A conta de ida é fácil. A de volta pode ter duas respostas, e às vezes não tem nenhuma.</figcaption></figure>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Da ponta aos ângulos</h3><p> Quem programa pensa em lugares: “pegue ali”. O robô precisa de ângulos. A conta de volta já está em <code>angulos</code>, menos o começo: e se o ponto está longe demais, ou perto demais? Devolva <code>None</code>.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_braco.py
+</pre></div>
+<p>O teste mais bonito é o segundo: ele vai aos ângulos e volta ao ponto. Uma conta desfaz a outra, e uma prova a outra.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Um guindaste de contêineres tem uma haste de 40 m que gira e um carrinho que corre por ela, de 5 a 38 m. (a) Quais são os dois “ângulos” dele? (b) Que lugares ele não alcança, mesmo perto da base? (c) Aqui a conta de volta tem duas respostas? <em>Confira:</em> desenhe a área que ele alcança. É um círculo cheio?</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> O caminho também importa</h3><p> Entre dois pontos, há dois jeitos de ir:</p>
+<ul>
+<li><strong>Por juntas:</strong> as duas giram e chegam <strong>juntas</strong>. É o mais rápido, e a ponta faz uma curva.</li>
+<li><strong>Em linha reta:</strong> a ponta vai reto, e as juntas se viram. É o certo para entrar e sair de um lugar apertado.</li>
+</ul>
+<p>Complete <code>no_caminho</code> e <code>duracao</code>. Para chegarem juntas, manda a junta mais <strong>demorada</strong>, e a outra anda mais devagar.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">a reta impossível</span></div>
+<p>Perto do limite do braço, andar um pouquinho em linha reta exige que uma junta gire muito depressa. Esses lugares são as <strong>singularidades</strong>. O nosso simulador avisa, e o robô de verdade trava ou dá um tranco. A saída quase sempre é mudar o lugar da peça ou da base, e não o programa.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O programa da célula</h3><p> A pasta <code>celula</code> tem a ficha do trabalho, no <code>celula.json</code>: as placas, a caixa, o scanner no meio do caminho e a área do operador. O programa é um texto, com poucas palavras:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Comando</th>
+<th scope="col">O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PONTO nome x y z</code></td>
+<td>Dá nome a um lugar. O <code>z</code> é a altura</td>
+</tr>
+<tr>
+<td><code>VEL 50</code></td>
+<td>Velocidade, de 1 a 100%</td>
+</tr>
+<tr>
+<td><code>JUNTA nome</code> e <code>RETA nome</code></td>
+<td>Vai até o ponto, de um jeito ou do outro</td>
+</tr>
+<tr>
+<td><code>GARRA fechar</code> e <code>GARRA abrir</code></td>
+<td>Pega e larga</td>
+</tr>
+<tr>
+<td><code>ESPERA 0.3</code></td>
+<td>Espera, em segundos. A garra precisa disso</td>
+</tr>
+</tbody>
+</table></div>
+<p>O <code>programa.txt</code> já pega a primeira placa. Termine e rode a cada linha nova:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>robo.py<span class="w"> </span>celula
+</pre></div>
+<p>Ele diz o que deu errado, em que linha, e grava o <code>desenho.html</code>. Abra no navegador e veja o braço se mexer. As regras: descer e subir <strong>retos</strong>, pelo menos 40 mm; no máximo <code>VEL 60</code> com peça; terminar em casa; e em até 9 segundos.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o ponto de cima</span></div>
+<p>Para cada lugar, crie dois pontos: o da peça e o de cima dela. Vai-se por juntas até o de cima, e de reta até a peça. Quem escreve assim lê o programa meses depois, e muda a altura de um lugar só.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Um robô corta vidro para vitrais. (a) Para ir de uma peça a outra, no alto, juntas ou reta? (b) E para cortar? (c) O programa funciona a 20%. A 100%, o vidro escorrega da ventosa. O que mudou, se o caminho é o mesmo? <em>Confira:</em> o que um copo cheio faz quando você anda depressa?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O que faz parar</h3><p> Um braço de 20 kg a 1 metro por segundo não perdoa. Complete o <code>seguranca.py</code>:</p>
+<ol>
+<li><code>velocidade</code>: com alguém a menos de 0,5 m, para. Até 1,5 m, lento. Sem medida, <strong>para</strong>.</li>
+<li>A <code>Trava</code>: qualquer problema para na hora. Para voltar, tudo precisa estar em ordem <strong>e</strong> alguém precisa pedir.</li>
+</ol>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_seguranca.py
+</pre></div>
+<figure id="figura-ic9-2"><a aria-label="Ampliar a figura IC9.2" class="ampliar" href="figuras/figIC92.webp"><img alt="Dois estados. Andando, com tudo em ordem, vai para Parado na hora, sozinho, se há emergência, pessoa na área ou sensor sem resposta. Parado, que guarda o motivo, só volta para Andando com tudo em ordem e alguém apertando o rearme, de fora; nunca sozinho. Ao ligar, o robô começa em Parado.. Parar é automático. Voltar é decisão de uma pessoa, que está vendo a área." height="560" loading="lazy" src="figuras/figIC92.webp" width="1600"/></a><figcaption><b>Figura IC9.2</b> Parar é automático. Voltar é decisão de uma pessoa, que está vendo a área.</figcaption></figure>
+<blockquote>
+<p><strong>Antes de seguir.</strong> O nosso programa é para aprender a lógica. Numa fábrica, quem segura a vida é um <strong>circuito de segurança</strong> próprio, com relés e controladores certificados, que corta a força sem passar pelo seu código. No Brasil, a <strong>NR-12</strong> exige que a parada de emergência só seja rearmada à mão, depois de corrigido o que a causou, e reconhece as normas de robôs da série <strong>ISO 10218</strong>, revista em 2025. Botão de emergência não serve para desligar no fim do dia, nem substitui a grade de proteção.</p>
+</blockquote>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O braço de dois motores</h3><p> Abra no simulador a pasta <code>braco</code>. O <code>sketch.ino</code> está pronto e chama três funções suas, no <code>movimento.h</code>: <code>passo</code>, <code>olhar</code> e <code>rearmar</code>. São as mesmas ideias, agora em C++. Repare na emergência: a chave <strong>fechada</strong> quer dizer “tudo bem”. Se o fio soltar, o pino sobe, e o braço para. É o contato NC do <a href="ic4.html">IC4</a>.</p>
+<p>Rode, copie o monitor para <code>monitor.txt</code> e mostre nele: um rearme para começar; uma parada por pessoa na área; um rearme <strong>recusado</strong>; uma parada de emergência; e a volta.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir_braco.py<span class="w"> </span>monitor.txt
+</pre></div>
+<p><strong>Treino rápido (3 minutos).</strong> Uma máquina de ordenha com braço para quando a vaca se mexe. O produtor pede: “quando ela sossegar, volte sozinho, senão eu passo a noite apertando botão”. (a) O que pode dar errado? (b) O que muda, se quem se mexeu foi uma pessoa? (c) Que pergunta você faz antes de responder? <em>Confira:</em> “voltar sozinho” é sempre proibido, ou depende do risco? Quem assina essa análise?</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">a ficha da célula</span></div>
+<p>Uma página, colada ao lado da máquina: o que o robô faz, a que velocidade, o que o faz parar, <strong>quem</strong> pode rearmar e de <strong>onde</strong>. Embaixo, como se limpa: desligado, bloqueado, e a chave no bolso de quem limpa. Escreva para a pessoa que chegou ontem.</p>
+</div>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Ache o defeito</h3><p> Na pasta <code>quebrada</code>, um robô tira pratos da esteira de um forno e faz uma pilha. O programa tem <strong>5</strong> defeitos. O simulador para no primeiro que encontra, como na vida: conserte um e apareça o próximo.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>robo.py<span class="w"> </span>quebrada
+</pre></div>
+<p>Para cada um, anote o que você <strong>viu</strong>, a causa e a correção.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">echo</span><span class="w"> </span><span class="s2">"desenho.html"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>.gitignore
+git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Robô: célula de triagem, trava com rearme e braço de dois motores"</span>
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>robo-v1.0<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Pega, larga e respeita quem está perto"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main<span class="w"> </span>robo-v1.0
+</pre></div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A ponta vai a um lugar sem sentido</td>
+<td>Ângulo em graus onde o Python quer radianos</td>
+<td><code>radians()</code> na entrada</td>
+</tr>
+<tr>
+<td>Com o cotovelo dobrado, erra; esticado, acerta</td>
+<td>Usou só <code>b</code>, e não <code>a + b</code></td>
+<td>A segunda parte gira com a primeira</td>
+</tr>
+<tr>
+<td><code>math domain error</code></td>
+<td>O ponto está fora do alcance, e a conta não existe</td>
+<td>Teste a distância <strong>antes</strong></td>
+</tr>
+<tr>
+<td>“bateu em…” no meio do caminho</td>
+<td>A curva das juntas passou baixo</td>
+<td>Suba mais antes de atravessar</td>
+</tr>
+<tr>
+<td>A peça cai no caminho</td>
+<td>Saiu antes de a garra fechar, ou depressa demais</td>
+<td><code>ESPERA</code>, e <code>VEL</code> menor com peça</td>
+</tr>
+<tr>
+<td>“a junta 2 teria de girar a…”</td>
+<td>Reta perto do limite do braço</td>
+<td>Vá por juntas, ou mude o lugar</td>
+</tr>
+<tr>
+<td>O braço volta sozinho</td>
+<td>A trava olha só o problema de agora</td>
+<td>O estado parado precisa ser guardado</td>
+</tr>
+<tr>
+<td>Segurar o botão rearma sem parar</td>
+<td>Leu o botão, e não o <strong>apertar</strong></td>
+<td>Compare com a leitura anterior</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA um programa para esta célula, na linguagem do capítulo. Cole a tabela de comandos e o <code>celula.json</code>. Rode sem consertar nada. Quantas linhas até o primeiro aviso?</p>
+<p>Agora pense: num robô de verdade, o primeiro aviso seria um barulho. Programa novo, venha de quem vier, roda primeiro no simulador, depois devagar, com a mão no botão de emergência e ninguém dentro da área.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Filme, em câmera lenta, uma pessoa pegando um copo e pondo em outro lugar. Marque os momentos: aproximar, descer, fechar a mão, esperar, subir, atravessar. Quanto tempo a mão ficou parada, fechando? Peça licença a quem você filmar e apague depois.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Junta</td>
+<td>Joint</td>
+</tr>
+<tr>
+<td>Alcance</td>
+<td>Reach</td>
+</tr>
+<tr>
+<td>Carga útil</td>
+<td>Payload</td>
+</tr>
+<tr>
+<td>Repetibilidade</td>
+<td>Repeatability</td>
+</tr>
+<tr>
+<td>Ferramenta da ponta, garra</td>
+<td>End effector, gripper</td>
+</tr>
+<tr>
+<td>Cinemática direta e inversa</td>
+<td>Forward and inverse kinematics</td>
+</tr>
+<tr>
+<td>Movimento por juntas e linear</td>
+<td>Joint move, linear move</td>
+</tr>
+<tr>
+<td>Célula robotizada</td>
+<td>Robot cell</td>
+</tr>
+<tr>
+<td>Parada de emergência</td>
+<td>Emergency stop</td>
+</tr>
+<tr>
+<td>Rearme manual</td>
+<td>Manual reset</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Faça o seu <code>programa.txt</code> da célula baixar de 5,5 segundos, sem quebrar nenhuma regra. Meça onde o tempo está antes de mudar: nas esperas, nas descidas ou nas travessias? <em>Confira:</em> a altura de 120 mm é necessária em todo lugar? Conte também o que você <strong>perdeu</strong>: que folga de segurança foi embora com os segundos?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>. Os programas estão na pasta <code>lista</code>, todos em Python, com os testes no <code>test_lista.py</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Onde está a ponta?</strong> Sem computador, com o braço de 300 e 200: juntas em 0° e 0°; 90° e 0°; 0° e 90°; 0° e 180°. <em>Confira:</em> no último, a ponta fica em (100, 0). Desenhe os quatro.</li>
+<li><strong>Alcança?</strong> Diga sim ou não: (400, 300), (300, 300), (0, −450) e (60, 40). <em>Confira:</em> três sim. Use a distância até a base.</li>
+<li><strong>Leia o programa.</strong> Conte, em português, o que faz: <code>JUNTA sobre_a</code>, <code>RETA a</code>, <code>GARRA fechar</code>, <code>ESPERA 0.3</code>, <code>RETA sobre_a</code>. <em>Confira:</em> o que aconteceria sem a quarta linha?</li>
+<li><strong>Exato ou repetível?</strong> Um robô fura sempre 2 mm à esquerda, com erro de 0,01 mm entre um furo e outro. <em>Confira:</em> ele é repetível. O que se corrige: o robô ou o ponto?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>A folga da garra.</strong> Uma peça de 2,1 kg e uma garra de 0,7 kg, com 20% de folga. Que carga pedir? E se a peça for pega longe do centro? <em>Confira:</em> a conta dá 3,36 kg.</li>
+<li><strong>Os relógios de parede.</strong> Quanto mais o braço estica, menos ele aguenta. Complete <code>lista/carga.py</code>. <em>Confira:</em> o teste da carga passa. Faça com o seu próprio braço e um caderno pesado. O que você sentiu?</li>
+<li><strong>As caixas de quebra-cabeça.</strong> Quantas por hora? Complete <code>lista/ciclo.py</code>. <em>Confira:</em> os dois testes do ciclo passam. Se a etapa mais demorada cair pela metade, quantas caixas a mais?</li>
+<li><strong>Junta ou reta.</strong> No seu programa da célula, troque um <code>JUNTA</code> por <code>RETA</code> na travessia. <em>Confira:</em> compare o desenho e o tempo. Por onde a ponta passou agora?</li>
+<li><strong>Quem entra na área.</strong> Liste as cinco pessoas que podem entrar numa célula: operador, limpeza, manutenção, visita e o chefe com pressa. <em>Confira:</em> para cada uma, por que entra e o que a protege.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Lista de pontos.</strong> Gere, com um programa em Python, o <code>programa.txt</code> que leva seis placas para uma grade de 3 por 2. <em>Confira:</em> o texto gerado roda no <code>robo.py</code>, com um <code>celula.json</code> seu.</li>
+<li><strong>O robô no painel.</strong> Junte com o <a href="ic8.html">IC8</a>: publique o estado da célula como um servidor OPC UA, com as juntas, a peça na garra, o motivo da parada e o contador de ciclos. <em>Confira:</em> o rearme deve ser um método que o escritório pode chamar? Justifique o não.</li>
+<li><strong>A distância de parada.</strong> O braço anda a 1 m/s, o sensor leva 0,1 s para avisar, e o freio, 0,3 s para parar. A pessoa anda a 1,6 m/s. <em>Confira:</em> em 0,4 s, a pessoa anda 0,64 m. O limite de 0,5 m do capítulo basta? O que mudar?</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>Quantas juntas?</strong> Conte as juntas que se mexem ao abrir uma porta, girar uma chave e coçar as costas. <em>Confira:</em> por que os robôs que fazem de tudo costumam ter seis ou sete?</li>
+<li><strong>Robô ou gente?</strong> Para cada tarefa, escolha e justifique: soldar 800 pontos iguais, arrumar flores, carregar sacos de 50 kg, provar café e atender uma pessoa brava. <em>Confira:</em> em qual delas o melhor é os dois juntos?</li>
+<li><strong>O emprego do colega.</strong> O robô da célula faz o serviço de uma pessoa. Escreva meia página com três finais diferentes para ela, um deles bom. <em>Confira:</em> do que depende o final bom, e quem decide?</li>
+<li><strong>O dominó.</strong> O robô foi dez vezes ao mesmo furo. Complete <code>lista/repete.py</code>. <em>Confira:</em> o teste da repetibilidade passa. Por que usar a maior distância, e não a média?</li>
+<li><strong>As caixas de morango.</strong> Elas vão em linhas, colunas e camadas. Complete <code>lista/palete.py</code>. <em>Confira:</em> o teste do palete passa. Por que a segunda camada costuma ir girada?</li>
+<li><strong>Robô humano (em trio, 20 minutos, sem computador).</strong> Um é o <strong>robô</strong>, de olhos fechados, e só obedece a: gire o ombro, gire o cotovelo, desça, feche, abra, espere. Um <strong>programa</strong>, por escrito, antes de começar. O terceiro é a <strong>segurança</strong> e pode dizer “pare”. <em>Confira:</em> o copo de plástico chegou? Depois de um “pare”, quem disse “pode voltar”?</li>
+<li><strong>Parado na rua (no celular).</strong> Fotografe três coisas que param quando percebem alguém: porta de elevador, portão, escada rolante. <em>Confira:</em> depois de parar, cada uma volta sozinha? Por que nesse caso pode, ou não pode?</li>
+<li><strong>A receita como programa (em casa).</strong> Escreva o preparo de um lanche na linguagem do capítulo, com pontos, garra e espera. <em>Confira:</em> peça a alguém que siga ao pé da letra. Onde faltou um ponto de cima?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>Os sabonetes da dona Tereza.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. O pedido completo está em <code>oficina/PEDIDO.md</code>.</p>
+<p>A dona Tereza faz sabonete com ervas do quintal e explicou assim:</p>
+<ol>
+<li>“A barra sai quente e mole. Se apertar e puxar logo, amassa.”</li>
+<li>“A prensa fica bem no meio. Já entortei uma colher de pau ali.”</li>
+<li>“No canto da embalagem fica a minha neta. Ali, máquina não entra.”</li>
+<li>“São três por vez, uma de cada cheiro, cada uma no seu lugar.”</li>
+<li>“Quem vai ligar isso depois que parar? Eu tenho medo de ligar com alguém perto.”</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Perguntar (10 min)</td>
+<td>Três perguntas que você faria antes de começar</td>
+<td>O que acontece se a barra cair no chão?</td>
+</tr>
+<tr>
+<td>2. Desenhar (10 min)</td>
+<td>A célula vista de cima, com os pontos</td>
+<td>O cotovelo dobra para que lado?</td>
+</tr>
+<tr>
+<td>3. Programar (35 min)</td>
+<td>O <code>programa.txt</code></td>
+<td><code>python robo.py oficina</code> dá <code>OK</code></td>
+</tr>
+<tr>
+<td>4. Proteger (10 min)</td>
+<td>O que para, e quem rearma, de onde</td>
+<td>Responde à frase 5 com um lugar e um nome de função</td>
+</tr>
+<tr>
+<td>5. Entregar (10 min)</td>
+<td>O <code>ficha.md</code>, de uma página</td>
+<td>A neta entenderia onde não pisar?</td>
+</tr>
+<tr>
+<td>6. Trocar (15 min)</td>
+<td>O colega muda uma peça de lugar</td>
+<td>Quantas linhas você mudou?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Partida macia.</strong> O nosso braço sai do zero à velocidade máxima num instante. Pesquise o perfil <strong>trapezoidal</strong> e faça <code>no_caminho</code> acelerar e frear. O que melhora para a peça?</li>
+<li><strong>A linguagem dos outros.</strong> Cada fabricante tem a sua: RAPID, KRL, TP. Procure um exemplo curto de cada e ache os três comandos que você já conhece.</li>
+<li><strong>Um robô de código aberto.</strong> Pesquise o que é o <strong>ROS 2</strong> e o que ele resolve que o nosso <code>programa.txt</code> não resolve.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li><code>test_braco.py</code> e <code>test_seguranca.py</code> passam</li>
+<li>O <code>escolher.py</code> diz por que cada robô não serve</li>
+<li><code>python robo.py celula</code> dá OK, em até 9 segundos</li>
+<li><code>python conferir_braco.py monitor.txt</code> dá OK</li>
+<li>Os 5 defeitos dos pratos estão anotados: o que vi, a causa e a correção</li>
+<li>A ficha da célula diz quem rearma e de onde</li>
+<li>A tag <code>robo-v1.0</code> está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que entra na conta da carga, além da peça?</li>
+<li>Qual é a diferença entre a conta direta e a inversa?</li>
+<li>Quando usar o movimento em linha reta?</li>
+<li>Quem pode tirar o robô do estado parado?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>A junta 1 gira 90° a 180°/s, e a junta 2, 40° a 400°/s. Quanto tempo leva o movimento, a 100%? E a 50%?</li>
+<li>O braço de 300 e 200 mm alcança o ponto (350, 350)?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“O robô é colaborativo, então não precisa de análise de risco.” Responda com um exemplo: o que ele tem na garra?</li>
+<li>Por que a chave de emergência fica <strong>fechada</strong> quando está tudo bem?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Uma célula para alguém.</strong> Escolha uma tarefa repetitiva e pesada que você já viu alguém fazer. Desenhe a célula de cima: onde a peça chega, onde sai, onde ficam as pessoas. Escreva a carga, o alcance e o ciclo que pediria. Liste três coisas que fazem o robô parar e diga quem rearma. Termine com a pergunta que faria a quem hoje faz esse serviço.</p>
+<p><strong>Tarefa 2 — O botão de voltar do seu software.</strong> Com o grupo, achem no programa de vocês uma ação difícil de desfazer: apagar, enviar, fechar um chamado. O que a impede, quando algo está errado? Depois de uma falha, o programa <strong>tenta de novo sozinho</strong>, ou espera alguém? Escolham uma ação, decidam qual dos dois é o certo e mudem o código, com um teste para o caso recusado, por um pedido revisado.</p>
+<p><strong>Na correção, esteja pronto para:</strong> dizer se o braço alcança um ponto que eu der, com a conta, e defender a sua escolha entre tentar de novo e esperar alguém.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Célula</td>
+<td>Tem entrada, saída e pessoas, com carga, alcance e ciclo</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td>Três motivos de parada, e o rearme de fora, por alguém</td>
+</tr>
+<tr>
+<td>Software</td>
+<td>A ação perigosa é recusada quando deve, com teste</td>
+</tr>
+<tr>
+<td>Explicação</td>
+<td>Faz a conta do alcance e defende a escolha</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ic9-1"><strong>Questão SAEP IC9.1 — Média.</strong> Uma empresa vai usar um robô para mover peças de 4 kg. A garra pesa 1,5 kg, e o projeto pede 20% de folga na carga. A distância da base ao ponto mais longe é de 780 mm. Qual robô atende, sem exagero?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Carga de 5 kg e alcance de 900 mm.</li>
+<li><strong>B)</strong> Carga de 7 kg e alcance de 900 mm.</li>
+<li><strong>C)</strong> Carga de 7 kg e alcance de 700 mm.</li>
+<li><strong>D)</strong> Carga de 4 kg e alcance de 1.300 mm.</li>
+</ul>
+<p class="questao" id="questao-saep-ic9-2"><strong>Questão SAEP IC9.2 — Difícil.</strong> Numa célula robotizada, um sensor para o robô quando alguém entra. Para não perder produção, um programador fez o robô voltar sozinho assim que o sensor deixa de ver a pessoa. Um dia, uma técnica se abaixou atrás de uma mesa, dentro da área, e o robô voltou a andar. Qual é a correção adequada?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Aumentar o tempo de espera, de 2 para 10 segundos, antes de voltar sozinho.</li>
+<li><strong>B)</strong> Tocar uma sirene quando o robô voltar a andar.</li>
+<li><strong>C)</strong> Pedir às pessoas que não se abaixem dentro da área.</li>
+<li><strong>D)</strong> Manter o robô parado até que alguém, de fora e com visão de toda a área, confira e aperte o rearme.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong><a href="https://gov.br" rel="noopener">gov.br</a></strong>, na página do Ministério do Trabalho e Emprego: a <strong>NR-12</strong>, com os itens sobre parada de emergência e rearme.</li>
+<li><strong><a href="https://iso.org" rel="noopener">iso.org</a></strong>: o resumo da ISO 10218, partes 1 e 2, de 2025, em inglês.</li>
+<li><strong><a href="https://docs.ros.org" rel="noopener">docs.ros.org</a></strong>, em inglês: os tutoriais do ROS 2.</li>
+<li><strong>ALMEIDA, P. S. D. Indústria 4.0.</strong> Érica, 2019. A parte sobre robôs na indústria.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> O seu braço para quando algo dá errado. A sua estação, não: se o broker some, as leituras daquela hora se perdem; se o programa trava, ela fica muda até alguém puxar a tomada. Um aparelho pendurado no teto, sem ninguém por perto, precisa se levantar sozinho. No IC10, você <strong>quebra a própria estação de propósito</strong>, de oito jeitos, e a ensina a se recuperar de cada um. Prepare-se: qual foi a última vez que você resolveu algo desligando e ligando de novo? Por que funcionou?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Some a garra e desconfie do “sozinho”</span></div>
+<p>Em questão de robô, some tudo o que a ponta carrega, aplique a folga e só então olhe o alcance. Em questão de segurança, a resposta certa tira a decisão da máquina e a entrega a alguém que <strong>está vendo</strong>. As erradas esperam mais um pouco, fazem barulho ou pedem cuidado às pessoas.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ic8.html"><span>Anterior</span><b>IC8</b> Na fábrica: OPC UA e coleta automática</a><a class="prox" href="anexo.html"><span>Próximo</span><b>Anexo</b> Instalar as linguagens sem administrador</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Leia a ficha</a></li><li class="n3"><a href="#passo-2">2. Dos ângulos à ponta</a></li><li class="n3"><a href="#passo-3">3. Da ponta aos ângulos</a></li><li class="n3"><a href="#passo-4">4. O caminho também importa</a></li><li class="n3"><a href="#passo-5">5. O programa da célula</a></li><li class="n3"><a href="#passo-6">6. O que faz parar</a></li><li class="n3"><a href="#passo-7">7. O braço de dois motores</a></li><li class="n3"><a href="#passo-8">8. Ache o defeito</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="t-el capitulo"><a href="pa2.html"><b>PA2</b> Do Python ao Java: tipos, decisões, repetições, métodos e coleções</a></li><li class="t-el capitulo"><a href="pa3.html"><b>PA3</b> Classes e objetos: dados trancados e regras no lugar certo</a></li><li class="t-el capitulo"><a href="pa4.html"><b>PA4</b> Composição, herança e interfaces: cada tipo com a sua regra</a></li><li class="t-el capitulo"><a href="pa5.html"><b>PA5</b> Quando dá errado: exceções, depuração, documentação e registro</a></li><li class="t-el capitulo"><a href="pa6.html"><b>PA6</b> Testes que ficam: escreva o conferidor</a></li><li class="t-el capitulo"><a href="pa7.html"><b>PA7</b> O Java conversa com o banco</a></li><li class="t-el capitulo"><a href="pa8.html"><b>PA8</b> A primeira tela: HTML e CSS</a></li><li class="t-el capitulo"><a href="pa9.html"><b>PA9</b> A página que reage: JavaScript</a></li><li class="t-el capitulo"><a href="pa10.html"><b>PA10</b> A tela conversa com o Java</a></li><li class="t-el capitulo"><a href="pa11.html"><b>PA11</b> Help Desk 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Internet das Coisas</a></li><li class="t-bd capitulo"><a href="ic1.html"><b>IC1</b> O que é Internet das Coisas: da estação ao laboratório conectado</a></li><li class="t-bd capitulo"><a href="ic2.html"><b>IC2</b> O ESP32 por dentro: C++, bits, registradores e interrupções</a></li><li class="t-bd capitulo"><a href="ic3.html"><b>IC3</b> Sensores: presença, distância, calibração e filtro</a></li><li class="t-bd capitulo"><a href="ic4.html"><b>IC4</b> Atuadores: servo, motor e relé</a></li><li class="t-bd capitulo"><a href="ic5.html"><b>IC5</b> Por onde a informação anda: Wi-Fi, Bluetooth, RFID, rádio e satélite</a></li><li class="t-bd capitulo"><a href="ic6.html"><b>IC6</b> Redes para dispositivos: endereço, roteador e segurança</a></li><li class="t-bd capitulo"><a href="ic7.html"><b>IC7</b> MQTT: dispositivos que publicam e assinam</a></li><li class="t-bd capitulo"><a href="ic8.html"><b>IC8</b> Na fábrica: OPC UA e coleta automática</a></li><li class="t-bd capitulo"><a href="ic9.html" aria-current="page"><b>IC9</b> Robótica: parâmetros, movimentos e limites de segurança</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "author": "abilio_devs",
+  "editor": "wokwi",
+  "parts": [
+    {"type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {}},
+    {"type": "wokwi-led", "id": "alerta", "top": 0, "left": 190, "attrs": {"color": "red"}},
+    {"type": "wokwi-resistor", "id": "r_alerta", "top": 60, "left": 160, "attrs": {"value": "220"}},
+    {"type": "wokwi-pushbutton", "id": "botao", "top": 250, "left": 180, "attrs": {"color": "green", "label": "silenciar"}},
+    {"type": "wokwi-hc-sr04", "id": "porta", "top": -130, "left": 180, "attrs": {"distance": "80"}},
+    {"type": "wokwi-slide-switch", "id": "fio_eco", "top": -20, "left": 300, "attrs": {"value": "0"}},
+    {"type": "wokwi-servo", "id": "grade", "top": 330, "left": 190, "attrs": {}}
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+    ["esp:19", "r_alerta:1", "orange", []],
+    ["r_alerta:2", "alerta:A", "orange", []],
+    ["alerta:C", "esp:GND.2", "black", []],
+    ["botao:1.l", "esp:18", "blue", []],
+    ["botao:2.l", "esp:GND.3", "black", []],
+    ["porta:VCC", "esp:5V", "red", []],
+    ["porta:TRIG", "esp:25", "purple", []],
+    ["porta:GND", "esp:GND.2", "black", []],
+    ["porta:ECHO", "fio_eco:1", "gray", []],
+    ["fio_eco:2", "esp:26", "gray", []],
+    ["fio_eco:3", "esp:GND.2", "black", []],
+    ["grade:PWM", "esp:13", "orange", []],
+    ["grade:V+", "esp:5V", "red", []],
+    ["grade:GND", "esp:GND.2", "black", []]
+  ]
+}

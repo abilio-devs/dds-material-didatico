@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IC4 Atuadores: servo, motor e relé | Específico I</title>
+<meta name="description" content="IC4, Atuadores: servo, motor e relé. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">IC4</p>
+<h1>Atuadores: servo, motor e relé</h1>
+<dl><div><dt>Tempo</dt><dd>12 aulas</dd></div><div><dt>Habilidades</dt><dd>H113, H114</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O pino não empurra</a></li><li class="n3"><a href="#passo-2">2. O relé, e a pergunta que vem antes</a></li><li class="n3"><a href="#passo-3">3. Mais ou menos força</a></li><li class="n3"><a href="#passo-4">4. O servo vai aonde você manda</a></li><li class="n3"><a href="#passo-5">5. O motor que conta passos</a></li><li class="n3"><a href="#passo-6">6. O estado seguro</a></li><li class="n3"><a href="#passo-7">7. A estação 1.4</a></li><li class="n3"><a href="#passo-8">8. Ache o defeito</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capIC04">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>A estação <strong>1.4</strong>, que age: no calor, ela abre uma grade de ar com um servo e só <strong>depois</strong> liga o ventilador por um relé. Uma chave de manutenção para tudo na hora. E, se o sensor morrer, ela vai para o estado mais seguro em vez de adivinhar.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ic4.zip" download>Baixar os arquivos do IC4</a></p><details><summary>Ver a lista (24 arquivos)</summary><ul><li><a href="codigo/ic4/conferir_estacao.py">conferir_estacao.py</a></li><li><a href="codigo/ic4/estacao/diagram.json">estacao/diagram.json</a></li><li><a href="codigo/ic4/estacao/libraries.txt">estacao/libraries.txt</a></li><li><a href="codigo/ic4/forca/diagram.json">forca/diagram.json</a></li><li><a href="codigo/ic4/forca/sketch.ino">forca/sketch.ino</a></li><li><a href="codigo/ic4/lista/diagram.json">lista/diagram.json</a></li><li><a href="codigo/ic4/lista/esteira/sketch.ino">lista/esteira/sketch.ino</a></li><li><a href="codigo/ic4/lista/misturador/sketch.ino">lista/misturador/sketch.ino</a></li><li><a href="codigo/ic4/lista/persiana/sketch.ino">lista/persiana/sketch.ino</a></li><li><a href="codigo/ic4/lista/torre/sketch.ino">lista/torre/sketch.ino</a></li><li><a href="codigo/ic4/oficina/PEDIDO.md">oficina/PEDIDO.md</a></li><li><a href="codigo/ic4/oficina/conferir_ponte.py">oficina/conferir_ponte.py</a></li><li><a href="codigo/ic4/oficina/diagram.json">oficina/diagram.json</a></li><li><a href="codigo/ic4/oficina/libraries.txt">oficina/libraries.txt</a></li><li><a href="codigo/ic4/passo/diagram.json">passo/diagram.json</a></li><li><a href="codigo/ic4/passo/sketch.ino">passo/sketch.ino</a></li><li><a href="codigo/ic4/quebrada/diagram.json">quebrada/diagram.json</a></li><li><a href="codigo/ic4/quebrada/libraries.txt">quebrada/libraries.txt</a></li><li><a href="codigo/ic4/quebrada/sketch.ino">quebrada/sketch.ino</a></li><li><a href="codigo/ic4/rele/diagram.json">rele/diagram.json</a></li><li><a href="codigo/ic4/rele/sketch.ino">rele/sketch.ino</a></li><li><a href="codigo/ic4/servo/diagram.json">servo/diagram.json</a></li><li><a href="codigo/ic4/servo/libraries.txt">servo/libraries.txt</a></li><li><a href="codigo/ic4/servo/sketch.ino">servo/sketch.ino</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Quem dirige um caminhão não empurra o caminhão. A mão gira o volante com pouca força, e o motor faz o trabalho pesado. No <a href="ic1.html">IC1</a>, o seu ventilador era um LED azul, porque um pino acende um LED. Um ventilador de verdade pede centenas de vezes mais energia. Hoje você aprende a ser o motorista: decidir com pouca força e deixar outro circuito empurrar.</p>
+<p>E há uma diferença maior. Um sensor errado mostra um número errado. Um <strong>atuador</strong> errado prende um dedo.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>No <code>helpdesk-estacao</code>, crie a pasta <code>ic4</code> e copie os arquivos do capítulo. Os projetos <code>servo</code>, <code>quebrada</code>, <code>oficina</code> e <code>estacao</code> têm um <code>libraries.txt</code>: copie-o também.</p>
+<blockquote>
+<p><strong>Antes de tudo.</strong> Aqui você usa o simulador e, se houver peças, só baixa tensão, com fonte de 5 volts. Ninguém liga relé na tomada nesta disciplina. A rede elétrica mata, e o trabalho com ela é de quem tem formação e autorização para isso.</p>
+</blockquote>
+<h3 class="passo" id="passo-1"><span class="num">1</span> O pino não empurra</h3><p> Um pino do ESP32 entrega 3,3 volts e deve trabalhar com até uns <strong>20 miliampères</strong>. Compare:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Peça</th>
+<th scope="col">Pede, mais ou menos</th>
+<th scope="col">O pino aguenta?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LED com resistor</td>
+<td>5 a 10 mA</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Bobina de um relé</td>
+<td>70 mA</td>
+<td>Não</td>
+</tr>
+<tr>
+<td>Servo pequeno, fazendo força</td>
+<td>500 mA</td>
+<td>Não</td>
+</tr>
+<tr>
+<td>Motor de um ventilador pequeno</td>
+<td>200 a 1.000 mA</td>
+<td>Não</td>
+</tr>
+</tbody>
+</table></div>
+<figure id="figura-ic4-1"><a aria-label="Ampliar a figura IC4.1" class="ampliar" href="figuras/figIC41.webp"><img alt="Quatro caixas. O ESP32 decide, com 3,3 volts e até 20 miliampères, e manda um sinal ao driver, que pode ser relé, transistor ou placa de motor. O driver entrega força ao atuador: motor, bomba ou lâmpada. Uma fonte própria, com a tensão e a força que ele pede, liga-se ao driver. Um aviso diz que a energia do motor nunca passa pelo ESP32.. O ESP32 manda o sinal, e o driver solta a energia, que vem de outra fonte." height="480" loading="lazy" src="figuras/figIC41.webp" width="1600"/></a><figcaption><b>Figura IC4.1</b> O ESP32 manda o sinal, e o driver solta a energia, que vem de outra fonte.</figcaption></figure>
+<p>A peça do meio é o <strong>driver</strong>. As duas fontes têm o terra, o GND, ligado em comum. Sem isso, o sinal não tem em relação a que ser medido.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">potência</span></div>
+<p>Potência é tensão vezes corrente: <strong>P = V × I</strong>, em watts. Um motor de 5 V que puxa 0,4 A gasta 2 W. O pino entrega 3,3 × 0,02, que é 0,066 W: trinta vezes menos. Na partida, um motor pede várias vezes a corrente normal. E, quando é desligado, a bobina devolve um tranco de tensão. O <strong>diodo</strong> em paralelo com ela existe para engolir esse tranco. Módulos prontos já trazem o seu.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Um secador de cabelo de 1.270 W, numa tomada de 127 V. (a) Que corrente ele puxa? (b) O relé do módulo diz 10 A. Serve? (c) Quantos pinos de 20 mA seriam precisos para dar essa corrente? <em>Confira:</em> a (a) dá 10 A. Por que “serve no limite” é uma resposta ruim?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> O relé, e a pergunta que vem antes</h3><p> O <strong>relé</strong> é um interruptor apertado por um eletroímã. São três contatos:</p>
+<ul>
+<li><strong>COM</strong>: o comum, por onde a energia entra.</li>
+<li><strong>NO</strong>, <em>normally open</em>: aberto em repouso. Só passa energia quando o relé é acionado.</li>
+<li><strong>NC</strong>, <em>normally closed</em>: fechado em repouso. Passa energia quando <strong>ninguém</strong> manda nada.</li>
+</ul>
+<p>Alguns módulos acionam com <code>HIGH</code>, e outros, com <code>LOW</code>. Não adivinhe. Rode o projeto <code>rele</code> e anote qual LED acende com o pino solto, em <code>HIGH</code> e em <code>LOW</code>. O azul está no NO, e o amarelo, no NC.</p>
+<p>Com a resposta, escreva duas constantes e nunca mais pense nisso:</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">RELE_LIGA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HIGH</span><span class="p">,</span><span class="w"> </span><span class="n">RELE_DESLIGA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LOW</span><span class="p">;</span><span class="w">   </span><span class="c1">// troque, se o seu for ao contrário</span>
+</pre></div>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">quem escolhe NO ou NC é o defeito</span></div>
+<p>Pergunte: “se a placa morrer agora, como eu quero que isto fique?”. A luz de emergência fica no NC: sem comando, acende. A furadeira fica no NO: sem comando, para. A ligação do fio é uma decisão de segurança, tomada antes do código.</p>
+</div>
+<p>O relé é mecânico. Cada troca gasta o contato, e motores e compressores sofrem quando ligam e desligam em seguida. Por isso ele tem <strong>descanso</strong>: um tempo mínimo entre duas trocas.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Mais ou menos força</h3><p> O relé só sabe tudo ou nada. Para meia força, liga-se e desliga-se muito rápido: é o <strong>PWM</strong>. Com o pino ligado metade do tempo, o motor sente metade da energia.</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">analogWrite</span><span class="p">(</span><span class="n">PINO_MOTOR</span><span class="p">,</span><span class="w"> </span><span class="mi">128</span><span class="p">);</span><span class="w">   </span><span class="c1">// de 0 a 255: ligado cerca de metade do tempo</span>
+</pre></div>
+<p>O simulador não tem motor comum, então o LED azul faz o papel dele. Abra o projeto <code>forca</code> e complete duas funções. Começa com <strong>4 de 10</strong>.</p>
+<ul>
+<li><code>forca(porcento)</code>: um motor de verdade tem um mínimo para vencer o próprio peso. O deste capítulo só gira a partir de 100, em 255. De 1 a 100%, espalhe entre 100 e 255.</li>
+<li><code>rampa(atual, alvo, passo)</code>: anda um pedaço em direção ao alvo, <strong>sem passar dele</strong>.</li>
+</ul>
+<p>Quando as dez conferirem, o LED sobe e desce devagar.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">rampa</span></div>
+<p>Sair de 0 para tudo de uma vez puxa muita corrente, dá tranco e pode reiniciar a placa se a fonte for fraca. A <strong>rampa</strong> muda aos poucos. A conta tem uma armadilha: somar 10 a 195 dá 205, e o alvo era 200. Na volta seguinte, desce, passa de novo, e o motor treme para sempre.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Um ventilador de mesa tem três velocidades. O mínimo que gira é 90, e o máximo, 255. (a) Dê um valor de PWM para cada velocidade. (b) Com passo 5 a cada 20 ms, quanto tempo leva de 90 a 255? (c) Por que a velocidade 1 não pode ser 30? <em>Confira:</em> a (b) dá 33 passos, cerca de 0,7 segundo.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> O servo vai aonde você manda</h3><p> O <strong>servomotor</strong> recebe um ângulo, vai até lá e <strong>segura</strong>. Dentro dele há um motor, engrenagens e um sensor de posição que corrige o erro sozinho. O ângulo viaja na <strong>duração</strong> de um pulso, repetido 50 vezes por segundo.</p>
+<p>No projeto <code>servo</code>, complete <code>pulso(angulo)</code>: 0 grau são 500 microssegundos, 180 são 2.400. É a reta por dois pontos do <a href="ic3.html">IC3</a>. Traga também a sua <code>rampa</code>.</p>
+<p>E repare no caso <code>alem do fim</code>. Quem pede 250 graus faz a engrenagem forçar contra o batente até esquentar. A função <strong>limita</strong> o pedido:</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">angulo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">constrain</span><span class="p">(</span><span class="n">angulo</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">180</span><span class="p">);</span>
+</pre></div>
+<p>Cada marca de servo tem os seus extremos. Na peça de verdade, comece pelo meio e chegue devagar às pontas.</p>
+<p><strong>Treino rápido (3 minutos).</strong> O braço de uma garra de fliperama usa este servo. (a) Que pulso pede 45 graus? (b) O pulso é de 1.925. Que ângulo é? (c) O programa manda de 0 a 135 numa linha só. O que o prêmio faz? <em>Confira:</em> a (a) dá 975, e a (b), 135.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O motor que conta passos</h3><p> O <strong>motor de passo</strong> anda em degraus iguais, de 1,8 grau. São 200 por volta. Ele é forte parado e exato no movimento, e está em impressoras 3D e em máquinas de corte. O driver recebe um pulso por passo e um pino de direção.</p>
+<p>No projeto <code>passo</code>, complete a função que transforma graus em passos. A flecha do motor deve andar um quarto de volta de cada vez.</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col"></th>
+<th scope="col">Relé com motor</th>
+<th scope="col">Servo</th>
+<th scope="col">Motor de passo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Você manda</td>
+<td>Liga ou desliga</td>
+<td>Um ângulo</td>
+<td>Tantos passos</td>
+</tr>
+<tr>
+<td>Ele sabe onde está?</td>
+<td>Não</td>
+<td>Sim, por dentro</td>
+<td><strong>Não</strong>: quem conta é você</td>
+</tr>
+<tr>
+<td>Bom para</td>
+<td>Ventilador, bomba</td>
+<td>Grade, trava, garra</td>
+<td>Impressora, esteira exata</td>
+</tr>
+<tr>
+<td>Falha típica</td>
+<td>Contato colado</td>
+<td>Força contra o batente</td>
+<td>Perde passo e ninguém percebe</td>
+</tr>
+</tbody>
+</table></div>
+<p>A última linha importa. Se alguém segura o motor de passo, o programa continua contando, e a conta fica errada. Por isso a impressora 3D, ao ligar, anda até bater numa chavinha: é a <strong>posição de origem</strong>.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O estado seguro</h3><p> Antes de programar a estação, preencha no <code>lista.md</code>:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">O que falhou</th>
+<th scope="col">Como o ventilador deve ficar?</th>
+<th scope="col">E a grade?</th>
+<th scope="col">Por quê?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A placa acabou de ligar</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>O sensor não responde há 15 segundos</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Alguém está com a mão na grade</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">estado seguro</span></div>
+<p>É a posição em que o equipamento faz <strong>menos mal</strong> quando não sabe o que fazer. Ele não é sempre “desligado”. Um forno às cegas deve desligar. Um laboratório quente, com servidores e sem sensor, fica melhor ventilado. A bomba que esvazia um porão, ligada. Quem decide é a pergunta “qual dos dois erros é pior?”, e a resposta fica escrita.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Diga o estado seguro quando o sensor falha: (a) o aquecedor de uma chocadeira; (b) o exaustor de uma cozinha; (c) a trava de uma saída de emergência; (d) um guindaste com carga suspensa. <em>Confira:</em> o (d) não é nem “solta” nem “continua”. Em qual deles você chamaria uma pessoa?</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> A estação 1.4</h3><p> Comece da sua 1.3, com o <code>diagram.json</code> da pasta <code>estacao</code>. O relé entrou no lugar do LED, no pino 23. O servo da grade está no 13, e a chave de manutenção, no 32.</p>
+<figure id="figura-ic4-2"><a aria-label="Ampliar a figura IC4.2" class="ampliar" href="figuras/figIC42.webp"><img alt="Linha do tempo com quatro faixas: calor, grade, ventilador e manutenção. O calor começa, a grade abre e, no ponto 1, o ventilador liga, só com a grade aberta. No ponto 2, a chave de manutenção desliga o ventilador na hora, e a grade fica parada, aberta. A chave volta, e no ponto 3 o ventilador liga de novo, depois do descanso do relé. O calor acaba e, no ponto 4, o ventilador desliga e só então a grade fecha.. Quatro movimentos em ordem. Uma ordem trocada, e o ventilador sopra contra a grade fechada." height="570" loading="lazy" src="figuras/figIC42.webp" width="1600"/></a><figcaption><b>Figura IC4.2</b> Quatro movimentos em ordem. Uma ordem trocada, e o ventilador sopra contra a grade fechada.</figcaption></figure>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Regra</th>
+<th scope="col">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quer ventilar</td>
+<td>De 28 °C para cima, até cair a 26, como antes</td>
+</tr>
+<tr>
+<td>A grade</td>
+<td>0 fechada, 90 aberta. Anda 2 graus a cada 20 ms</td>
+</tr>
+<tr>
+<td>Ligar</td>
+<td>Só com a grade em 90</td>
+</tr>
+<tr>
+<td>Fechar a grade</td>
+<td>Só com o ventilador desligado</td>
+</tr>
+<tr>
+<td>Descanso do relé</td>
+<td>10 segundos entre duas trocas, contando também a partida da placa</td>
+</tr>
+<tr>
+<td>Sensor mudo</td>
+<td>3 falhas seguidas: quer ventilar</td>
+</tr>
+<tr>
+<td>Manutenção</td>
+<td>Desliga <strong>na hora</strong>, sem esperar o descanso. A grade para onde está</td>
+</tr>
+</tbody>
+</table></div>
+<p>A condição “só liga se a grade está aberta” chama-se <strong>intertravamento</strong>. Repare que são duas coisas diferentes: o que a estação <strong>quer</strong> e o que o ventilador <strong>está fazendo</strong>. Use duas variáveis, <code>querVentilar</code> e <code>ventilador</code>. O bit 0 do estado conta a segunda.</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span><span class="nt">"evento"</span><span class="p">:</span><span class="s2">"grade"</span><span class="p">,</span><span class="nt">"graus"</span><span class="p">:</span><span class="mi">90</span><span class="p">,</span><span class="nt">"t_ms"</span><span class="p">:</span><span class="mi">15900</span><span class="p">}</span>
+<span class="p">{</span><span class="nt">"evento"</span><span class="p">:</span><span class="s2">"ventilador"</span><span class="p">,</span><span class="nt">"ligado"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"t_ms"</span><span class="p">:</span><span class="mi">15900</span><span class="p">}</span>
+<span class="p">{</span><span class="nt">"evento"</span><span class="p">:</span><span class="s2">"manutencao"</span><span class="p">,</span><span class="nt">"ativa"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"t_ms"</span><span class="p">:</span><span class="mi">62000</span><span class="p">}</span>
+<span class="p">{</span><span class="nt">"erro"</span><span class="p">:</span><span class="s2">"dht"</span><span class="p">,</span><span class="nt">"seguidas"</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span><span class="nt">"t_ms"</span><span class="p">:</span><span class="mi">115000</span><span class="p">}</span>
+</pre></div>
+<p>A leitura ganha <code>grade_graus</code>, e a manutenção é o bit 6. No <code>setup</code>, a ordem das linhas também é segurança:</p>
+<div class="code cpp"><div class="cbar"><span>Arduino (C++)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">digitalWrite</span><span class="p">(</span><span class="n">PINO_RELE</span><span class="p">,</span><span class="w"> </span><span class="n">RELE_DESLIGA</span><span class="p">);</span><span class="w">   </span><span class="c1">// primeiro o valor, depois a saída</span>
+<span class="n">pinMode</span><span class="p">(</span><span class="n">PINO_RELE</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+</pre></div>
+<p>Ao contrário, o relé pode dar um estalo a cada vez que a placa liga. E o motor, um tranco.</p>
+<p>Provoque, nesta ordem: calor, frio, calor, manutenção com o ventilador ligado, volta da manutenção, frio e o fio do sensor cortado. Espere entre uma e outra. Copie o monitor e confira:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir_estacao.py<span class="w"> </span>monitor.txt
+</pre></div>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">a placa de aviso</span></div>
+<p>Máquina que liga sozinha tem aviso: “Este equipamento parte sem aviso. Desligue a chave de manutenção <strong>e</strong> a energia antes de tocar”. Escreva a da sua estação no <code>README.md</code>, com frases curtas e verbos no imperativo. Diga também o que a chave <strong>não</strong> faz: ela é um pedido ao programa, e programa trava. Para pôr a mão, corta-se a energia.</p>
+</div>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Ache o defeito</h3><p> O projeto <code>quebrada</code> cuida do toldo de uma feira: com calor, abre o toldo e depois borrifa água no ar. Ele compila e molha todo mundo. São <strong>5</strong> defeitos. Para cada um, anote o que você <strong>viu</strong>, a causa e a correção.</p>
+<p>Dica de método: olhe os três momentos em separado. Ao ligar, ao mudar e quando o sensor falha.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Estação 1.4: grade, relé, intertravamento e manutenção"</span>
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>estacao-v1.4<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Age na ordem certa e sabe parar"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main<span class="w"> </span>estacao-v1.4
+</pre></div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O relé faz tudo ao contrário</td>
+<td>O módulo aciona com o outro nível</td>
+<td>Troque as duas constantes</td>
+</tr>
+<tr>
+<td>O relé estala ao ligar a placa</td>
+<td><code>pinMode</code> antes do valor</td>
+<td><code>digitalWrite</code> primeiro</td>
+</tr>
+<tr>
+<td>A placa reinicia quando o motor parte</td>
+<td>A fonte é a mesma e não dá conta</td>
+<td>Fonte própria, com o GND em comum</td>
+</tr>
+<tr>
+<td>O servo treme no fim</td>
+<td>A rampa passa do alvo</td>
+<td><code>min</code> ao subir, <code>max</code> ao descer</td>
+</tr>
+<tr>
+<td>O servo esquenta e zumbe</td>
+<td>Força contra o batente</td>
+<td><code>constrain</code>, e ache os extremos</td>
+</tr>
+<tr>
+<td>O relé bate sem parar perto dos 28 °C</td>
+<td>Falta a histerese ou o descanso</td>
+<td>Dois limites e um tempo mínimo</td>
+</tr>
+<tr>
+<td>O ventilador liga com a grade fechada</td>
+<td>Usou o alvo, e não o ângulo atual</td>
+<td>Compare <code>angulo == ABERTA</code></td>
+</tr>
+<tr>
+<td>A manutenção demora a desligar</td>
+<td>Ela passou pelo descanso</td>
+<td>Trate antes, e saia da função</td>
+</tr>
+<tr>
+<td>O motor de passo só zumbe</td>
+<td>Pulsos rápidos demais</td>
+<td>Comece devagar e acelere</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “código de ESP32 que liga um ventilador por relé acima de 28 graus”. Procure o que falta: o descanso, a ordem no <code>setup</code>, o que acontece se o sensor falhar e se ela perguntou com que nível o seu módulo aciona.</p>
+<p>Depois mostre a sua função de intertravamento e peça: “descreva três sequências de eventos em que isto falha”. Teste <strong>você</strong> cada uma no simulador. Uma IA não sente cheiro de queimado: quem responde pela máquina é quem a liga.</p>
+<h2 id="no-celular">No celular</h2>
+<p>O celular tem um atuador: o motor de vibração. Ponha-o para vibrar em cima da mesa, na mão e no bolso. Depois procure, nas configurações, se dá para mudar a <strong>força</strong> da vibração. Escreva: ele parece usar relé ou PWM? Qual é o estado seguro dele quando a bateria está em 1%?</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atuador</td>
+<td>Actuator</td>
+</tr>
+<tr>
+<td>Relé</td>
+<td>Relay</td>
+</tr>
+<tr>
+<td>Normalmente aberto, fechado</td>
+<td>Normally open (NO), normally closed (NC)</td>
+</tr>
+<tr>
+<td>Modulação por largura de pulso</td>
+<td>Pulse width modulation (PWM)</td>
+</tr>
+<tr>
+<td>Rampa</td>
+<td>Ramp</td>
+</tr>
+<tr>
+<td>Servomotor</td>
+<td>Servo motor</td>
+</tr>
+<tr>
+<td>Motor de passo</td>
+<td>Stepper motor</td>
+</tr>
+<tr>
+<td>Posição de origem</td>
+<td>Home position</td>
+</tr>
+<tr>
+<td>Intertravamento</td>
+<td>Interlock</td>
+</tr>
+<tr>
+<td>Estado seguro</td>
+<td>Fail-safe state</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A sua rampa é reta: parte na velocidade cheia e para de repente. Um elevador bom <strong>acelera e freia</strong>. Escreva <code>suave(de, para, parte, partes)</code>, que devolve o ângulo em cada pedaço do caminho, com passos pequenos no começo e no fim. <em>Confira:</em> de 0 a 90, em 10 partes, o meio é 45, e o primeiro passo é bem menor do que o do meio. Ponha na grade. Dá para notar a diferença a olho?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>. Os programas usam o <code>diagram.json</code> da pasta <code>lista</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Quem empurra?</strong> Escolha relé, PWM, servo ou motor de passo: (a) a cancela de um brinquedo; (b) a bomba de um aquário; (c) a mesa de uma impressora; (d) a velocidade de um exaustor. <em>Confira:</em> um de cada.</li>
+<li><strong>Faça a conta.</strong> Uma bomba de 12 V gasta 18 W. Que corrente ela puxa? E uma fonte de 1 A, dá conta? <em>Confira:</em> 1,5 A. Que fonte você compraria, e por que não a de 1,5?</li>
+<li><strong>NO ou NC?</strong> Diga o contato para: a luz de emergência, a serra, o ventilador de um servidor e a trava de um cofre. <em>Confira:</em> são dois e dois. Diga a frase “se a placa morrer...” em cada um.</li>
+<li><strong>Siga a rampa.</strong> De 0 a 20, com passo 6. Escreva todos os valores. <em>Confira:</em> são quatro passos, e o último é menor. O que a rampa ingênua faria depois do 18?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O semáforo da garagem.</strong> No projeto <code>rele</code>, troque o nível de <code>RELE_LIGA</code> e faça o LED azul acender 2 segundos a cada 10, <strong>sem</strong> <code>delay</code>. <em>Confira:</em> mudar uma constante basta para inverter o módulo.</li>
+<li><strong>A esteira de sushi.</strong> Uma volta do motor de passo anda 16 cm. Quantos passos até o prato, e quanto tempo? Complete <code>lista/esteira</code>. <em>Confira:</em> <code>5 de 5 certos</code>. Por que arredondar o tempo para cima?</li>
+<li><strong>A persiana.</strong> Quanto mais sol, mais fechada, com duas pontas em que ela não se mexe. Complete <code>lista/persiana</code>. <em>Confira:</em> <code>5 de 5 certos</code>. O que aconteceria com luz 100 sem o limite?</li>
+<li><strong>A tabela da verdade.</strong> Faça a tabela com todas as combinações de: quer ventilar, grade aberta, descansou e manutenção. Em quantas o ventilador pode <strong>ligar</strong>? <em>Confira:</em> são 16 linhas e uma resposta só. Ache-a no seu código.</li>
+<li><strong>A conta do contato.</strong> O relé aguenta 100 mil trocas. Sem histerese, ele troca a cada 5 segundos. Quanto dura? E com 6 trocas por hora? <em>Confira:</em> a primeira dá menos de uma semana, e a segunda, quase dois anos.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>A mão na grade.</strong> Use o sensor de distância da estação para parar a grade se algo chegar a menos de 10 cm enquanto ela se mexe. <em>Confira:</em> e se o sensor não souber? Escreva a regra antes do código.</li>
+<li><strong>O relé colado.</strong> Um contato gasto pode colar: você manda desligar e o ventilador continua. Como a estação perceberia, só com os sensores que tem? <em>Confira:</em> proponha um sinal e o tempo de espera até desconfiar. O que ela faria em seguida?</li>
+<li><strong>Dois mandões.</strong> O programa quer desligar, e uma pessoa aperta “ligar agora” no aplicativo. Quem ganha, e por quanto tempo? <em>Confira:</em> escreva a regra para calor, frio e manutenção. Em qual das três a pessoa <strong>nunca</strong> ganha?</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>PWM com a mão.</strong> Num cômodo escuro, abra e feche a mão na frente de uma lanterna, devagar e depois o mais rápido que conseguir. <em>Confira:</em> desenhe a linha do ligado e do desligado para 25%, 50% e 75%.</li>
+<li><strong>O batente.</strong> Ache em casa três coisas que têm fim de curso: gaveta, torneira, porta. <em>Confira:</em> para cada uma, o que quebra primeiro se alguém insistir?</li>
+<li><strong>Ache a ordem.</strong> Ponha em ordem segura: abrir a tampa, ligar a lâmina, encaixar o copo, desligar a lâmina, fechar a tampa. É um liquidificador. <em>Confira:</em> escreva um intertravamento em uma frase com “só se”.</li>
+<li><strong>O misturador de tintas.</strong> Depois de parar, o motor descansa 30 segundos. Quanto falta? Complete <code>lista/misturador</code>. <em>Confira:</em> <code>4 de 4 certos</code>.</li>
+<li><strong>O relógio da torre.</strong> O ponteiro anda pelo lado mais curto, mesmo passando pelo zero. Complete <code>lista/torre</code>. <em>Confira:</em> <code>5 de 5 certos</code>. E quando os dois lados empatam?</li>
+<li><strong>O robô vendado (em trio, 20 minutos, sem computador).</strong> Um é o <strong>motor de passo</strong>: olhos fechados, anda em passos iguais e só obedece. Outro é o <strong>programa</strong> e dita quantos passos. O terceiro, uma vez por rodada, segura o motor de leve por um passo, com o combinado de todos, e longe de degraus e móveis. <em>Confira:</em> marque no chão onde o programa <strong>acha</strong> que ele está e onde ele está. Repitam com uma parede como posição de origem.</li>
+<li><strong>Ouça o motor (no celular).</strong> Grave o som de um ventilador ou de um liquidificador, com um adulto por perto, ao ligar e ao desligar. <em>Confira:</em> no desenho do som, quanto dura a rampa? Ela é igual nos dois lados?</li>
+<li><strong>Ensine o NC (em casa).</strong> Explique a alguém a diferença entre NO e NC com um botão de campainha e a luz da geladeira. <em>Confira:</em> a pessoa diz qual dos dois é a luz da geladeira e por quê.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A ponte levadiça do parque.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. O pedido completo está em <code>oficina/PEDIDO.md</code>.</p>
+<p>O seu Abel cuida do lago e explicou assim:</p>
+<ol>
+<li>“Um botão. Aperta, sobe para os pedalinhos. Aperta de novo, desce.”</li>
+<li>“Antes de mexer, a luz pisca. Três segundos, para dar tempo de sair.”</li>
+<li>“Devagar! Tem carrinho de bebê.”</li>
+<li>“Se tiver gente perto, para. Do jeito que estiver. E continua depois, sozinha.”</li>
+<li>“Criança adora botão. Aperta dez vezes.”</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Desenhar (15 min)</td>
+<td>As fases: parada, avisando, movendo</td>
+<td>O que cada fase faz com um aperto?</td>
+</tr>
+<tr>
+<td>2. Aviso (10 min)</td>
+<td>O botão, a luz e os 3 segundos</td>
+<td>Nada se mexe antes</td>
+</tr>
+<tr>
+<td>3. Mover (15 min)</td>
+<td>1 grau a cada 30 ms, até o alvo</td>
+<td>Leva cerca de 2,4 segundos</td>
+</tr>
+<tr>
+<td>4. Olhar (15 min)</td>
+<td>A mediana da distância segura o movimento</td>
+<td>Com gente, os graus não mudam</td>
+</tr>
+<tr>
+<td>5. Não saber (10 min)</td>
+<td>O fio do eco cortado</td>
+<td>Para, como se houvesse gente</td>
+</tr>
+<tr>
+<td>6. Conferir (10 min)</td>
+<td><code>python oficina/conferir_ponte.py monitor.txt</code></td>
+<td><code>OK</code>, com as quatro situações</td>
+</tr>
+<tr>
+<td>7. Trocar (15 min)</td>
+<td>O colega faz o papel da criança</td>
+<td>Dez apertos valem um</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>A ponte H.</strong> Para um motor girar para os dois lados, a corrente precisa inverter. Pesquise o que é uma <strong>ponte H</strong> e desenhe as quatro chaves. Que combinação delas põe a fonte em curto?</li>
+<li><strong>Sem estalo.</strong> Pesquise o <strong>relé de estado sólido</strong> e o <strong>MOSFET</strong>. O que se ganha e o que se perde em relação ao relé comum?</li>
+<li><strong>Quem vigia o programa.</strong> Pesquise o <strong>watchdog</strong> do ESP32: um relógio que reinicia a placa se o <code>loop</code> parar. Em que estado o seu ventilador fica durante o reinício?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>Anotei com que nível o meu módulo de relé aciona</li>
+<li><code>forca</code> 10 de 10, <code>servo</code> 7 de 7 e <code>passo</code> 5 de 5</li>
+<li>A tabela do estado seguro está preenchida, com os porquês</li>
+<li><code>python conferir_estacao.py monitor.txt</code> dá OK</li>
+<li>A chave de manutenção desliga na hora</li>
+<li>Os 5 defeitos do toldo estão anotados: o que vi, a causa e a correção</li>
+<li>O README tem o aviso de segurança, e a tag <code>estacao-v1.4</code> está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Por que não se liga um motor direto no pino do ESP32?</li>
+<li>O que acontece com o contato NC quando ninguém manda nada?</li>
+<li>O que o PWM varia para mudar a força?</li>
+<li>Qual atuador sabe sozinho em que posição está: o servo ou o motor de passo?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Um motor de 6 V puxa 0,5 A. Qual é a potência?</li>
+<li>Escreva a condição que só deixa ligar com a tampa fechada e fora da manutenção.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“O estado seguro é sempre desligar tudo.” Dê um caso em que isso machuca alguém.</li>
+<li>Por que o programa precisa separar o que ele <strong>quer</strong> do que o motor <strong>está fazendo</strong>?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — A máquina que se mexe sozinha.</strong> Observe uma máquina com movimento automático: portão, elevador, porta de loja, máquina de lavar. Só observe, <strong>sem testar com o corpo</strong>. Entregue: o que ela move, o tipo de atuador que você supõe, o que a impede de machucar alguém, a ordem dos movimentos e o que ela faz se faltar energia no meio.</p>
+<p><strong>Tarefa 2 — O botão sem volta do seu software.</strong> Software também age: apaga, envia, cobra, publica. Com o grupo, listem três ações do programa de vocês que não dá para desfazer. Para cada uma: o que precisa estar certo <strong>antes</strong>, como a pessoa é avisada e qual é o estado seguro se a operação falhar no meio. Escolham a pior e façam o intertravamento, por um pedido revisado. Se ainda não houver código, escrevam a regra na documentação.</p>
+<p><strong>Na correção, esteja pronto para:</strong> dizer o que a sua estação faz se eu virar a chave de manutenção com a grade no meio do caminho, e mostrar a linha que decide isso.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Movimento</td>
+<td>Descreve a ordem, e não só o resultado</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td>Diz o que impede o acidente, e o que sobra sem ele</td>
+</tr>
+<tr>
+<td>Estado seguro</td>
+<td>Escolhido com motivo, para cada falha</td>
+</tr>
+<tr>
+<td>Explicação</td>
+<td>Prevê o comportamento antes de testar</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ic4-1"><strong>Questão SAEP IC4.1 — Média.</strong> Um técnico precisa que o exaustor de uma sala de baterias <strong>continue ligado</strong> se o microcontrolador travar com a saída sem comando. O exaustor é acionado por um módulo de relé com contatos COM, NO e NC. Como o exaustor deve ser ligado?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Entre COM e NO, acionando o relé durante todo o tempo.</li>
+<li><strong>B)</strong> Entre NO e NC, deixando o COM livre.</li>
+<li><strong>C)</strong> Entre COM e NC, acionando o relé apenas para desligar o exaustor.</li>
+<li><strong>D)</strong> Direto no pino do microcontrolador, para eliminar o relé do circuito.</li>
+</ul>
+<p class="questao" id="questao-saep-ic4-2"><strong>Questão SAEP IC4.2 — Difícil.</strong> Numa máquina de embalar, um braço só pode descer com a porta de proteção fechada. O programa verifica o sensor da porta uma vez, no começo de cada ciclo de 4 segundos. Um operador abriu a porta no meio do ciclo, e o braço continuou descendo. Qual correção trata a causa, considerando que o programa também pode falhar?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Verificar a porta durante todo o movimento, parar o braço ao abrir e usar também uma chave que corte a energia do braço sem depender do programa.</li>
+<li><strong>B)</strong> Diminuir o ciclo para 2 segundos, reduzindo pela metade o tempo de exposição.</li>
+<li><strong>C)</strong> Instalar uma luz de aviso que pisca enquanto o braço desce e treinar os operadores.</li>
+<li><strong>D)</strong> Verificar a porta duas vezes no começo do ciclo, para evitar uma leitura errada do sensor.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong><a href="https://docs.wokwi.com" rel="noopener">docs.wokwi.com</a></strong>, em inglês: as páginas <em>Servo</em>, <em>Relay Module</em> e <em>A4988</em>.</li>
+<li><strong><a href="https://docs.espressif.com" rel="noopener">docs.espressif.com</a></strong>, em inglês: na documentação do <em>Arduino-ESP32</em>, procure <em>LED Control</em>, o PWM do ESP32.</li>
+<li><strong><a href="https://gov.br/trabalho-e-emprego" rel="noopener">gov.br/trabalho-e-emprego</a></strong>: a <strong>NR-12</strong>, norma brasileira de segurança em máquinas. Leia o que ela diz sobre proteções e parada de emergência.</li>
+<li><strong>Capítulo <a href="ic3.html">IC3</a> deste livro</strong>: a reta por dois pontos, que virou o pulso do servo.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> A estação sente, decide e age, sempre sozinha, ligada por um cabo. Como ela conta isso a alguém do outro lado da rua? E do outro lado do estado, numa fazenda sem Wi-Fi? No IC5, você compara os caminhos: Wi-Fi, Bluetooth, RFID, rádio e satélite. Nenhum é o melhor. Cada um troca alcance, velocidade, energia e preço. Prepare-se: conte quantas coisas da sua casa falam sem fio, e com quem.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Se tudo parar agora, o que acontece?</span></div>
+<p>Em questão de atuador, imagine a placa morta e o sensor mudo antes de ler as alternativas. A certa diz em que posição a máquina <strong>fica</strong> e não depende de uma só barreira. As erradas avisam em vez de impedir, conferem uma vez em vez de sempre ou põem a força passando pelo pino.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ic3.html"><span>Anterior</span><b>IC3</b> Sensores: presença, distância, calibração e filtro</a><a class="prox" href="anexo.html"><span>Próximo</span><b>Anexo</b> Instalar as linguagens sem administrador</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O pino não empurra</a></li><li class="n3"><a href="#passo-2">2. O relé, e a pergunta que vem antes</a></li><li class="n3"><a href="#passo-3">3. Mais ou menos força</a></li><li class="n3"><a href="#passo-4">4. O servo vai aonde você manda</a></li><li class="n3"><a href="#passo-5">5. O motor que conta passos</a></li><li class="n3"><a href="#passo-6">6. O estado seguro</a></li><li class="n3"><a href="#passo-7">7. A estação 1.4</a></li><li class="n3"><a href="#passo-8">8. Ache o defeito</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="t-el capitulo"><a href="pa2.html"><b>PA2</b> Do Python ao Java: tipos, decisões, repetições, métodos e coleções</a></li><li class="t-el capitulo"><a href="pa3.html"><b>PA3</b> Classes e objetos: dados trancados e regras no lugar certo</a></li><li class="t-el capitulo"><a href="pa4.html"><b>PA4</b> Composição, herança e interfaces: cada tipo com a sua regra</a></li><li class="t-el capitulo"><a href="pa5.html"><b>PA5</b> Quando dá errado: exceções, depuração, documentação e registro</a></li><li class="t-el capitulo"><a href="pa6.html"><b>PA6</b> Testes que ficam: escreva o conferidor</a></li><li class="t-el capitulo"><a href="pa7.html"><b>PA7</b> O Java conversa com o banco</a></li><li class="t-el capitulo"><a href="pa8.html"><b>PA8</b> A primeira tela: HTML e CSS</a></li><li class="t-el capitulo"><a href="pa9.html"><b>PA9</b> A página que reage: JavaScript</a></li><li class="t-el capitulo"><a href="pa10.html"><b>PA10</b> A tela conversa com o Java</a></li><li class="t-el capitulo"><a href="pa11.html"><b>PA11</b> Help Desk 1.0</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Internet das Coisas</a></li><li class="t-bd capitulo"><a href="ic1.html"><b>IC1</b> O que é Internet das Coisas: da estação ao laboratório conectado</a></li><li class="t-bd capitulo"><a href="ic2.html"><b>IC2</b> O ESP32 por dentro: C++, bits, registradores e interrupções</a></li><li class="t-bd capitulo"><a href="ic3.html"><b>IC3</b> Sensores: presença, distância, calibração e filtro</a></li><li class="t-bd capitulo"><a href="ic4.html" aria-current="page"><b>IC4</b> Atuadores: servo, motor e relé</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -11,7 +11,8 @@
 
 **Três coisas que eu fiz e sei explicar:**
 **Uma que eu ainda quero aprender:**
-**O que vou fazer nos próximos 30 dias:**
+**A pergunta de entrevista que preciso treinar:**
+**O que vou fazer nos próximos 30 dias, com data:**
 
 ## Para a próxima turma
 

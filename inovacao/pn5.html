@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PN5 Testar com quem vai usar | Inovação e TCC</title>
+<meta name="description" content="PN5, Testar com quem vai usar. Livro Inovação e TCC: Guia para fazer o projeto, do problema à entrega.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="inovacao">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Inovação e TCC</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">PN5</p>
+<h1>Testar com quem vai usar</h1>
+<dl><div><dt>Tempo</dt><dd>4 aulas</dd></div><div><dt>Habilidades</dt><dd>H296, H297</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Três perguntas, três testes</a></li><li class="n3"><a href="#passo-2">2. Faz o que promete?</a></li><li class="n3"><a href="#passo-3">3. No lugar de verdade</a></li><li class="n3"><a href="#passo-4">4. Escrever o defeito direito</a></li><li class="n3"><a href="#passo-5">5. O que entra antes do congelamento</a></li><li class="n3"><a href="#passo-6">6. O problema diminuiu?</a></li><li class="n3"><a href="#passo-7">7. Fechar o plano</a></li><li class="n2"><a href="#no-seu-tcc">No seu TCC</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capPN05">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar</h2><p>O <strong>plano de testes</strong> preenchido, com três respostas: o sistema faz o que promete? A pessoa consegue usar no lugar de verdade? O problema começou a diminuir? Junto, a <strong>lista de correções</strong> que entram antes do congelamento.</p></div><div class="arquivos"><p><a class="botao" href="codigo/pn5.zip" download>Baixar os arquivos do PN5</a></p><details><summary>Ver a lista (1 arquivo)</summary><ul><li><a href="codigo/pn5/plano-de-testes.md">plano-de-testes.md</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Um remédio passa por perguntas em ordem. É o remédio certo no frasco? A pessoa consegue tomar? E ela melhorou?</p>
+<p>Cada pergunta depende da anterior, e <strong>nenhuma responde pela outra</strong>. Um comprimido perfeito que ninguém engole não cura. Com software é igual: “funciona” é só a primeira pergunta.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Três perguntas, três testes</h3><p> A <a href="pn5.html#figura-pn5-1">Figura PN5.1</a> mostra a ordem.</p>
+<figure id="figura-pn5-1"><a aria-label="Ampliar a figura PN5.1" class="ampliar" href="figuras/figPN51.webp"><img alt="Três degraus. Primeiro degrau, função: faz o que promete? Quem testa é o grupo. Segundo degrau, uso: a pessoa consegue, no lugar dela? Quem testa é quem usa. Terceiro degrau, efeito: o problema diminuiu? Quem mostra são os números do lugar.. Não pulem degrau. Cada um responde a uma pergunta diferente." height="729" loading="lazy" src="figuras/figPN51.webp" width="1800"/></a><figcaption><b>Figura PN5.1</b> Não pulem degrau. Cada um responde a uma pergunta diferente.</figcaption></figure>
+<p class="ptcc"><strong>Para o TCC:</strong> copiem o modelo <code>plano-de-testes.md</code>. A parte 8, Resultados, sai quase inteira daqui.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Faz o que promete?</h3><p> Abram a proposta. Cada função vira pelo menos <strong>três</strong> testes: o normal, o errado e o esquisito. Se vocês usaram requisitos com critério de aceite, no livro de Modelagem de Sistemas, os testes já estão quase escritos.</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Nº</th>
+<th scope="col">Promessa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Deve acontecer</th>
+<th scope="col">Passou?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Registrar pedido</td>
+<td>Tocar em camisa duas vezes e em calça uma</td>
+<td>“2 camisas, 1 calça”</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Registrar pedido</td>
+<td>Guardar sem nenhuma peça</td>
+<td>Aviso, e nada é guardado</td>
+<td><strong>Não</strong>: guardou vazio</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Conferir</td>
+<td>Entraram 2 camisas, sai 1</td>
+<td>“Falta 1 camisa”</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Conferir</td>
+<td>Entraram 2, saem 3</td>
+<td>“Sobra 1 camisa”</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Conferir</td>
+<td>Desligar a internet no meio</td>
+<td>Aviso, e o registro não se perde</td>
+<td><strong>Não</strong>: perdeu</td>
+</tr>
+</tbody>
+</table></div>
+<p>A lavanderia fez 12 testes, e 10 passaram. <strong>Quem testa não é quem programou aquela parte.</strong> A mão de quem fez já sabe desviar do buraco.</p>
+<p>Testem também o que não aparece na tela: usar só o teclado, letra aumentada, celular antigo, e dois aparelhos ao mesmo tempo.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">teste de funcionalidade</span></div>
+<p>Compara o que o sistema <strong>faz</strong> com o que foi <strong>combinado</strong>. Por isso, o resultado esperado é escrito <strong>antes</strong>. Se vocês rodam e só depois decidem que “é assim mesmo”, não testaram: assistiram.</p>
+</div>
+<p class="ptcc"><strong>Para o TCC:</strong> escrevam de <strong>10 a 15</strong> testes e rodem todos na versão que está no ar.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> No lugar de verdade</h3><p> No <a href="pn2.html">PN2</a>, a pessoa estava sentada e com tempo. Agora, não. Preparem a visita:</p>
+<ul>
+<li>autorização por escrito, dia fora do pior movimento e <strong>uma</strong> hora combinada para acabar;</li>
+<li>uma regra <strong>anterior</strong> ao teste;</li>
+<li>um jeito de a pessoa voltar ao modo antigo <strong>na mesma hora</strong>, se algo travar;</li>
+<li>só os dados mínimos. Nada de nome completo, telefone ou foto de cliente.</li>
+</ul>
+<p>A regra da lavanderia foi “até 20 segundos por pedido, na mediana, com fila”. O número saiu da simulação do <a href="pn3.html">PN3</a>, em que a espera quase não muda até ali. Em 20 pedidos, a E3 fez a mediana de <strong>17 segundos</strong>. Passou.</p>
+<p>E apareceu algo que nenhum teste da escola mostrou: com a mão molhada, a tela não respondia. A solução custou zero. Um pano ao lado do celular entrou na lista de instalação.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o modo antigo continua ligado</span></div>
+<p>Durante o teste, a loja também guarda o papel grampeado. Se o sistema cair, ninguém fica sem a roupa. Vocês são visita no trabalho de alguém.</p>
+</div>
+<p class="ptcc"><strong>Para o TCC:</strong> anotem o tempo, onde a pessoa parou e as falas. Valem as mesmas regras do <a href="cr3.html">CR3</a>.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Escrever o defeito direito</h3><p> “Não está funcionando” não ajuda a consertar. Um bom registro tem três linhas:</p>
+<blockquote>
+<p><strong>Como repetir:</strong> registrar três peças, desligar a internet e tocar em “Guardar pedido”.
+<strong>Esperado:</strong> avisar que está sem internet e manter as peças na tela.
+<strong>Aconteceu:</strong> a tela ficou branca, e as peças sumiram.</p>
+</blockquote>
+<p>Se outra pessoa consegue repetir, metade do conserto está feita. Cada defeito vira uma Issue, com a gravidade do <a href="pn2.html">PN2</a>.</p>
+<p class="ptcc"><strong>Para o TCC:</strong> registrem <strong>todos</strong> os defeitos, até os que não vão consertar.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O que entra antes do congelamento</h3><p> O <strong>congelamento</strong> é o fim da semana marcada no cronograma. Depois dele, <strong>nenhuma função nova</strong> entra. Só correção. Usem a <a href="pn5.html#figura-pn5-2">Figura PN5.2</a>.</p>
+<figure id="figura-pn5-2"><a aria-label="Ampliar a figura PN5.2" class="ampliar" href="figuras/figPN52.webp"><img alt="Caminho de decisão. Impede a tarefa, perde dado ou expõe alguém? Se sim, corrigir agora. Se não: conserta em até duas horas, sem mexer no caminho principal? Se sim, corrigir se sobrar tempo antes do congelamento. Se não, anotar como limitação conhecida e contar no trabalho.. Nem todo defeito precisa de conserto. Todo defeito precisa de decisão." height="909" loading="lazy" src="figuras/figPN52.webp" width="1800"/></a><figcaption><b>Figura PN5.2</b> Nem todo defeito precisa de conserto. Todo defeito precisa de decisão.</figcaption></figure>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Defeito</th>
+<th scope="col">Gravidade</th>
+<th scope="col">Decisão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sem internet, perde o registro</td>
+<td>3</td>
+<td>Corrigir agora: manter as peças na tela e avisar</td>
+</tr>
+<tr>
+<td>Guarda pedido vazio</td>
+<td>2</td>
+<td>Corrigir agora: leva meia hora</td>
+</tr>
+<tr>
+<td>O total de peças não aparece na lista da dona</td>
+<td>1</td>
+<td>Limitação conhecida</td>
+</tr>
+</tbody>
+</table></div>
+<p>Consertou? <strong>Rodem todos os testes de novo</strong>, e não só o que falhou. Conserto também quebra coisa.</p>
+<p class="ptcc"><strong>Para o TCC:</strong> registrem as decisões. A coluna “limitação conhecida” vai para o trabalho final, com honestidade e sem vergonha.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O problema diminuiu?</h3><p> Esta é a pergunta do ano. Abram a proposta e procurem o objetivo. Medir direito é comparar <strong>igual com igual</strong>:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col"></th>
+<th scope="col">Antes (março)</th>
+<th scope="col">Depois (a partir do teste)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Onde e quando</td>
+<td>Boa Água, três sábados</td>
+<td>Boa Água, três sábados</td>
+</tr>
+<tr>
+<td>Quem contou e como</td>
+<td>O grupo, no balcão, com a mesma folha</td>
+<td>O grupo, no balcão, com a mesma folha</td>
+</tr>
+<tr>
+<td>Pedidos entregues</td>
+<td>120</td>
+<td>A contar</td>
+</tr>
+<tr>
+<td>Trocas</td>
+<td>7</td>
+<td>A contar</td>
+</tr>
+</tbody>
+</table></div>
+<p>Anotem o <strong>total de pedidos</strong> também. Se houver menos trocas só porque houve menos clientes, o sistema não fez nada.</p>
+<p>Comecem a contar <strong>assim que</strong> o conserto dos defeitos graves estiver no ar. A lavanderia começou no sábado, 25 de setembro, e terminou em 9 de outubro. O resultado entra no trabalho no <a href="im3.html">IM3</a>.</p>
+<p>E escrevam o que <strong>mais</strong> mudou nesse período. A loja contratou alguém? Houve feriado? Isso não estraga o resultado. Esconder, sim.</p>
+<p><strong>Não dá para medir o efeito a tempo?</strong> Meçam o degrau mais perto dele e digam isso com clareza:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Projeto em que o efeito demora</th>
+<th scope="col">Medida que dá para ter em três semanas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Economizar água durante o ano</td>
+<td>Quantas vezes o aviso levou alguém a fechar a torneira</td>
+</tr>
+<tr>
+<td>Reduzir faltas em consultas</td>
+<td>Quantas pessoas confirmaram ou desmarcaram pelo sistema</td>
+</tr>
+<tr>
+<td>Ajudar a estudar</td>
+<td>Quantas voltaram na segunda semana sem ninguém pedir</td>
+</tr>
+</tbody>
+</table></div>
+<p class="ptcc"><strong>Para o TCC:</strong> preencham a coluna “antes” com os números do <a href="cr4.html">CR4</a> e combinem quem conta em cada dia.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Fechar o plano</h3><p> Escrevam três frases, uma para cada degrau, com número: “Dos 12 testes de função, 10 passaram na primeira rodada e 12 na segunda.” “Em 20 pedidos com fila, a mediana foi de 17 segundos.” “O efeito está em medição até 9 de outubro.”</p>
+<p class="ptcc"><strong>Para o TCC:</strong> as três frases são o esqueleto da parte 8. Façam commit com a mensagem “Testes com quem vai usar” e push.</p>
+<h2 id="no-seu-tcc">No seu TCC</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Pergunta</th>
+<th scope="col">Neste capítulo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O que fica pronto?</td>
+<td>O plano de testes e a lista de correções</td>
+</tr>
+<tr>
+<td>O que começa?</td>
+<td>A parte 8, Resultados, e a contagem do “depois”</td>
+</tr>
+<tr>
+<td>Onde isso aparece no trabalho final?</td>
+<td>O “antes e depois” é a frase mais importante da apresentação</td>
+</tr>
+<tr>
+<td>Como saber se está bom?</td>
+<td>Os três degraus têm número, e o “depois” foi contado como o “antes”</td>
+</tr>
+<tr>
+<td>O que ainda <strong>não</strong> é hora de fazer?</td>
+<td>Anunciar que o problema acabou. E, depois do congelamento, pôr função nova</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Todos os testes passaram de primeira</td>
+<td>Só testaram o caso normal</td>
+<td>Provoquem: vazio, repetido, enorme, sem internet</td>
+</tr>
+<tr>
+<td>“Passou de sete para duas trocas!”, em um sábado só</td>
+<td>Compararam três dias com um</td>
+<td>Mesmo número de dias, ou proporção por pedidos</td>
+</tr>
+<tr>
+<td>O conserto quebrou outra parte</td>
+<td>Só rodaram o teste que falhava</td>
+<td>Rodem a lista inteira depois de cada conserto</td>
+</tr>
+<tr>
+<td>A dona parou o teste no meio</td>
+<td>Faltou o plano para voltar ao modo antigo</td>
+<td>Peçam desculpa, combinem outro dia e levem o plano por escrito</td>
+</tr>
+<tr>
+<td>“Só uma funçãozinha” depois do congelamento</td>
+<td>Empolgação</td>
+<td>Lista do ano que vem. Congelado é congelado</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Cole a descrição de uma função e peça <strong>dez jeitos de quebrá-la</strong>. Ela é ótima nisso. Escolham os que podem acontecer no lugar de verdade.</p>
+<p>Nunca peça para ela <strong>completar</strong> números que faltam. Um resultado inventado é fraude, e é fácil de descobrir: basta alguém pedir para ver as anotações.</p>
+<h2 id="no-celular">No celular</h2>
+<p>No lugar do teste, usem a contagem mais simples possível: uma folha com risquinhos ou um contador no celular. Fotografem a folha no fim do dia, sem nomes.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plano de testes</td>
+<td>Test plan</td>
+</tr>
+<tr>
+<td>Caso de teste</td>
+<td>Test case</td>
+</tr>
+<tr>
+<td>Resultado esperado</td>
+<td>Expected result</td>
+</tr>
+<tr>
+<td>Defeito</td>
+<td>Bug, defect</td>
+</tr>
+<tr>
+<td>Teste de aceitação</td>
+<td>Acceptance test</td>
+</tr>
+<tr>
+<td>Rodar tudo de novo</td>
+<td>Regression test</td>
+</tr>
+<tr>
+<td>Congelamento de funções</td>
+<td>Feature freeze</td>
+</tr>
+<tr>
+<td>Limitação conhecida</td>
+<td>Known issue</td>
+</tr>
+<tr>
+<td>Antes e depois</td>
+<td>Before and after</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>De 10 a 15 testes de função, com resultado esperado escrito antes</li>
+<li>Quem testou não foi quem programou aquela parte</li>
+<li>O teste no lugar teve autorização, regra anterior e jeito de voltar ao modo antigo</li>
+<li>Todo defeito tem como repetir, gravidade e decisão</li>
+<li>Depois dos consertos, a lista inteira foi rodada de novo</li>
+<li>O “antes” está copiado do <a href="cr4.html">CR4</a>, e o “depois” é contado do mesmo jeito</li>
+<li>Está anotado o que mais mudou no período</li>
+<li>Nenhum dado de cliente saiu do lugar</li>
+</ul>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Entre um encontro e outro.</strong> Façam a visita do Passo 3 e consertem os defeitos de gravidade 3.</p>
+<p><strong>Tarefa 2 — Nas três semanas seguintes.</strong> Contem o “depois”, na escala combinada. Quem conta passa os números para o <code>plano-de-testes.md</code> no mesmo dia.</p>
+<p><strong>Na correção, esteja pronto para:</strong> dizer qual número do seu resultado é o mais fraco e por quê.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Função</td>
+<td>De 10 a 15 testes, com normais, errados e esquisitos, rodados de novo após os consertos</td>
+</tr>
+<tr>
+<td>Uso</td>
+<td>No lugar de verdade, com regra anterior, medida e falas</td>
+</tr>
+<tr>
+<td>Defeitos</td>
+<td>Dá para repetir cada um, com gravidade e decisão antes do congelamento</td>
+</tr>
+<tr>
+<td>Efeito</td>
+<td>Antes e depois comparáveis, com total de casos e o que mais mudou</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-pn5-1"><strong>Questão SAEP PN5.1 — Fácil.</strong> Um testador vai registrar um defeito em um sistema de biblioteca. Qual registro é o mais útil para quem vai corrigir?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> “O empréstimo não funciona. Urgente!”</li>
+<li><strong>B)</strong> “Acho que o problema é no banco de dados.”</li>
+<li><strong>C)</strong> “O sistema precisa melhorar muito na parte de empréstimos.”</li>
+<li><strong>D)</strong> “Emprestar o mesmo livro duas vezes seguidas. Esperado: aviso de livro indisponível. Aconteceu: o segundo empréstimo foi aceito.”</li>
+</ul>
+<p class="questao" id="questao-saep-pn5-2"><strong>Questão SAEP PN5.2 — Média.</strong> Antes do sistema, uma clínica teve 12 faltas em 100 consultas, em quatro semanas. Depois, teve 6 faltas em 40 consultas, em duas semanas. A equipe quer escrever que “as faltas caíram pela metade”. Qual é a análise correta?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> A frase está certa, porque 6 é metade de 12.</li>
+<li><strong>B)</strong> A frase está certa, desde que se retire a informação sobre as semanas.</li>
+<li><strong>C)</strong> A frase está errada: as faltas passaram de 12% para 15% das consultas, e os períodos são diferentes.</li>
+<li><strong>D)</strong> A frase está errada, porque sistemas não influenciam faltas.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>O livro de Teste de Sistemas, do Específico II</strong>, quando chegar a essa unidade: mais tipos de teste e como automatizar.</li>
+<li><strong>O seu <code>problema.md</code>, do <a href="cr4.html">CR4</a>:</strong> releiam como vocês contaram em março. É assim que precisam contar agora.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> O sistema está na loja, e vocês estão na escola. Se ele travar em um sábado, quem resolve? E em janeiro, quando cada um estiver em um lugar? No <a href="pn6.html">PN6</a>, o projeto aprende a viver sem o grupo. A prova é simples: outra turma instala tudo, só com o que está escrito.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Compare proporções</span></div>
+<p>Quando o enunciado traz totais diferentes, <strong>divida</strong> antes de comparar. E confira o período. Se os dias ou os totais não são iguais, a contagem simples engana. Essa é uma das pegadinhas favoritas em questões de resultado.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="pn4.html"><span>Anterior</span><b>PN4</b> Construir em ciclos de uma semana</a><a class="prox" href="pn6.html"><span>Próximo</span><b>PN6</b> Documentar e reavaliar</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Três perguntas, três testes</a></li><li class="n3"><a href="#passo-2">2. Faz o que promete?</a></li><li class="n3"><a href="#passo-3">3. No lugar de verdade</a></li><li class="n3"><a href="#passo-4">4. Escrever o defeito direito</a></li><li class="n3"><a href="#passo-5">5. O que entra antes do congelamento</a></li><li class="n3"><a href="#passo-6">6. O problema diminuiu?</a></li><li class="n3"><a href="#passo-7">7. Fechar o plano</a></li><li class="n2"><a href="#no-seu-tcc">No seu TCC</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-bd parte"><a href="parte1.html"><b>Parte I</b> Criatividade e Ideação</a></li><li class="t-bd capitulo"><a href="cr1.html"><b>CR1</b> O que é inovar: o que mudou na área e o que vem aí</a></li><li class="t-bd capitulo"><a href="cr2.html"><b>CR2</b> Caçar problemas: olhar em volta, ler e ver o que já existe</a></li><li class="t-bd capitulo"><a href="cr3.html"><b>CR3</b> Ouvir gente: entrevista, questionário e observação</a></li><li class="t-bd capitulo"><a href="cr4.html"><b>CR4</b> O problema é real? Definir e recortar</a></li><li class="t-bd capitulo"><a href="cr5.html"><b>CR5</b> Ter muitas ideias e escolher uma</a></li><li class="t-bd capitulo"><a href="cr6.html"><b>CR6</b> A proposta: escopo, prazos, riscos e normas</a></li><li class="t-lp parte"><a href="parte2.html"><b>Parte II</b> Modelagem de Projetos de Inovação</a></li><li class="t-lp capitulo"><a href="mi1.html"><b>MI1</b> Proposta de valor: quem ganha o quê</a></li><li class="t-lp capitulo"><a href="mi2.html"><b>MI2</b> Modelo de negócio e concorrentes</a></li><li class="t-lp capitulo"><a href="mi3.html"><b>MI3</b> Dá para fazer? Testar a parte mais difícil</a></li><li class="t-lp capitulo"><a href="mi4.html"><b>MI4</b> Quanto custa e quem pode apoiar</a></li><li class="t-lp capitulo"><a href="mi5.html"><b>MI5</b> Resumo executivo e decisão: seguir, ajustar ou trocar</a></li><li class="t-el parte"><a href="parte3.html"><b>Parte III</b> Prototipagem de Negócios Inovadores</a></li><li class="t-el capitulo"><a href="pn1.html"><b>PN1</b> Protótipo rápido: papel e tela clicável</a></li><li class="t-el capitulo"><a href="pn2.html"><b>PN2</b> Testar cedo e decidir</a></li><li class="t-el capitulo"><a href="pn3.html"><b>PN3</b> Planejar a primeira versão</a></li><li class="t-el capitulo"><a href="pn4.html"><b>PN4</b> Construir em ciclos de uma semana</a></li><li class="t-el capitulo"><a href="pn5.html" aria-current="page"><b>PN5</b> Testar com quem vai usar</a></li><li class="t-el capitulo"><a href="pn6.html"><b>PN6</b> Documentar e reavaliar</a></li><li class="t-geral parte"><a href="parte4.html"><b>Parte IV</b> Implementação de Negócios Inovadores</a></li><li class="t-geral capitulo"><a href="im1.html"><b>IM1</b> Público, venda e divulgação em uma página</a></li><li class="t-geral capitulo"><a href="im2.html"><b>IM2</b> Plano de implementação: etapas, dinheiro, pessoas e riscos</a></li><li class="t-geral capitulo"><a href="im3.html"><b>IM3</b> Contar o projeto: relatório, vídeo e pitch</a></li><li class="t-geral capitulo"><a href="im4.html"><b>IM4</b> Aprofundar vendas e marketing</a></li><li class="t-geral capitulo"><a href="im5.html"><b>IM5</b> Indicadores e desperdício</a></li><li class="t-geral capitulo"><a href="im6.html"><b>IM6</b> Apresentar ao público e seguir em frente</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: entrevista, tendência, diário"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

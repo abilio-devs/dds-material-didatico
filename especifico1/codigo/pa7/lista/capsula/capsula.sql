@@ -1,0 +1,3 @@
+CREATE SCHEMA capsula;
+SET search_path TO capsula;
+CREATE TABLE carta (id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY, texto TEXT NOT NULL, autor TEXT, abre_em DATE NOT NULL);

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PA8 A primeira tela: HTML e CSS | Específico I</title>
+<meta name="description" content="PA8, A primeira tela: HTML e CSS. Livro Específico I: Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="especifico1">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico I</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">PA8</p>
+<h1>A primeira tela: HTML e CSS</h1>
+<dl><div><dt>Tempo</dt><dd>12 aulas</dd></div><div><dt>Habilidades</dt><dd>H99, H101</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O esqueleto</a></li><li class="n3"><a href="#passo-2">2. Diga o que é</a></li><li class="n3"><a href="#passo-3">3. O formulário</a></li><li class="n3"><a href="#passo-4">4. O CSS</a></li><li class="n3"><a href="#passo-5">5. Lado a lado</a></li><li class="n3"><a href="#passo-6">6. Celular primeiro</a></li><li class="n3"><a href="#passo-7">7. Para todo mundo, medido</a></li><li class="n3"><a href="#passo-8">8. Em equipe</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capPA08">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>Três <strong>páginas</strong> do Help Desk, escritas à mão: a fila, o formulário de um chamado novo e o detalhe de um chamado. Elas cabem no celular e no computador, funcionam sem mouse e passam num conferidor. Ainda não falam com o Java. Os dados são de mentira, e a tela é de verdade.</p></div><div class="arquivos"><p><a class="botao" href="codigo/pa8.zip" download>Baixar os arquivos do PA8</a></p><details><summary>Ver a lista (16 arquivos)</summary><ul><li><a href="codigo/pa8/conferir_pagina.py">conferir_pagina.py</a></li><li><a href="codigo/pa8/lista/brinquedos/figuras/boneca.svg">lista/brinquedos/figuras/boneca.svg</a></li><li><a href="codigo/pa8/lista/brinquedos/figuras/carrinho.svg">lista/brinquedos/figuras/carrinho.svg</a></li><li><a href="codigo/pa8/lista/brinquedos/figuras/ioio.svg">lista/brinquedos/figuras/ioio.svg</a></li><li><a href="codigo/pa8/lista/brinquedos/figuras/peteca.svg">lista/brinquedos/figuras/peteca.svg</a></li><li><a href="codigo/pa8/lista/brinquedos/figuras/piao.svg">lista/brinquedos/figuras/piao.svg</a></li><li><a href="codigo/pa8/lista/brinquedos/figuras/pipa.svg">lista/brinquedos/figuras/pipa.svg</a></li><li><a href="codigo/pa8/lista/brinquedos/pedido.json">lista/brinquedos/pedido.json</a></li><li><a href="codigo/pa8/lista/desfile/pedido.json">lista/desfile/pedido.json</a></li><li><a href="codigo/pa8/lista/sangue/pedido.json">lista/sangue/pedido.json</a></li><li><a href="codigo/pa8/lista/xadrez/pedido.json">lista/xadrez/pedido.json</a></li><li><a href="codigo/pa8/oficina/pedido.json">oficina/pedido.json</a></li><li><a href="codigo/pa8/quebrada/concurso.css">quebrada/concurso.css</a></li><li><a href="codigo/pa8/quebrada/concurso.html">quebrada/concurso.html</a></li><li><a href="codigo/pa8/quebrada/foto.svg">quebrada/foto.svg</a></li><li><a href="codigo/pa8/web/.gitkeep">web/.gitkeep</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>O <a href="pa7.html">PA7</a> pediu para você olhar o protótipo do <a href="md6.html">MD6</a> e separar o que é título, o que é formulário e o que é lista. Guarde essa separação, porque ela <strong>é</strong> o HTML. Antes de pensar em cor e tamanho, você diz ao navegador <strong>o que cada coisa é</strong>.</p>
+<p>O protótipo foi gerado por um programa e era para jogar fora. As decisões dele ficam: as telas, a ordem, as palavras e as mensagens que cinco pessoas testaram. Deixe-o aberto ao lado enquanto trabalha.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Crie a pasta <code>pa8</code> no <code>helpdesk-modelagem</code> e copie os arquivos do capítulo. As páginas vão na pasta <code>web</code>. Para ver uma página, abra o arquivo com dois cliques: ela abre no navegador, e basta recarregar com <strong>F5</strong> a cada mudança.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> O esqueleto</h3><p> Crie o <code>web/fila.html</code>:</p>
+<div class="code html"><div class="cbar"><span>HTML</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">"pt-BR"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">"utf-8"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">"viewport"</span> <span class="na">content</span><span class="o">=</span><span class="s">"width=device-width, initial-scale=1"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Fila de chamados | Help Desk<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">main</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Fila de chamados<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>3 abertos, 1 atrasado.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">main</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</pre></div>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Você escreveu</th>
+<th scope="col">Para que serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;!DOCTYPE html&gt;</code></td>
+<td>Avisa que a página segue o padrão atual</td>
+</tr>
+<tr>
+<td><code>lang="pt-BR"</code></td>
+<td>O leitor de tela lê com pronúncia de português, e o navegador não oferece tradução</td>
+</tr>
+<tr>
+<td><code>&lt;head&gt;</code></td>
+<td>Informações <strong>sobre</strong> a página, que não aparecem nela</td>
+</tr>
+<tr>
+<td><code>charset="utf-8"</code></td>
+<td>Os acentos saem certos</td>
+</tr>
+<tr>
+<td><code>viewport</code></td>
+<td>O celular usa a largura dele, e não a de um computador encolhido</td>
+</tr>
+<tr>
+<td><code>&lt;title&gt;</code></td>
+<td>O nome na aba e no histórico</td>
+</tr>
+<tr>
+<td><code>&lt;body&gt;</code></td>
+<td>O que a pessoa vê</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>&lt;h1&gt;</code> é uma <strong>etiqueta</strong> (em inglês, <em>tag</em>). Quase toda etiqueta abre e fecha, e o que está no meio é o conteúdo. <code>lang</code> e <code>charset</code> são <strong>atributos</strong>: detalhes escritos dentro da etiqueta que abre. O que abriu por último fecha primeiro, como as chaves em Java.</p>
+<p>Aperte <strong>F12</strong>, abra a aba <strong>Elementos</strong> e passe o mouse pelas linhas. O navegador transformou o seu texto numa árvore. Quando algo parecer estranho, é ali que se olha primeiro.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">HTML não é linguagem de programação</span></div>
+<p>Ele não tem <code>if</code> nem laço. É uma linguagem de <strong>marcação</strong>: diz o que cada pedaço é. O navegador também não reclama de erro: tenta adivinhar o que você quis dizer e segue. Por isso um engano pode passar meses sem ninguém ver, e por isso existe o conferidor deste capítulo.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> O cartaz de um concurso de fotografia tem o nome do concurso, uma frase, três passos <strong>em ordem</strong> e uma foto. (a) Que etiqueta cada parte pede? (b) Quais têm fechamento? <em>Confira:</em> passos em ordem pedem <code>&lt;ol&gt;</code>, e não <code>&lt;ul&gt;</code>. A foto usa <code>&lt;img&gt;</code>, que não fecha. O que o atributo <code>alt</code> dela deveria dizer?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Diga o que é</h3><p> Complete a página. Dentro do <code>&lt;body&gt;</code>, <strong>antes</strong> do <code>&lt;main&gt;</code>, vai o cabeçalho com o menu:</p>
+<div class="code html"><div class="cbar"><span>HTML</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">  <span class="p">&lt;</span><span class="nt">header</span> <span class="na">class</span><span class="o">=</span><span class="s">"topo"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"marca"</span><span class="p">&gt;</span>Help Desk<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">nav</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Principal"</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">class</span><span class="o">=</span><span class="s">"menu"</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"fila.html"</span> <span class="na">aria-current</span><span class="o">=</span><span class="s">"page"</span><span class="p">&gt;</span>Fila<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"novo.html"</span><span class="p">&gt;</span>Novo chamado<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+      <span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
+</pre></div>
+<p>E dentro do <code>&lt;main&gt;</code>, depois do parágrafo, a fila:</p>
+<div class="code html"><div class="cbar"><span>HTML</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">    <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">class</span><span class="o">=</span><span class="s">"fila"</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">li</span> <span class="na">class</span><span class="o">=</span><span class="s">"cartao atrasado"</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"chamado.html"</span><span class="p">&gt;</span>#41 Sem internet<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Lab 2 · prioridade alta<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"situacao"</span><span class="p">&gt;</span>Atrasado: venceu às 10h<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+      <span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+</pre></div>
+<p>Acrescente mais dois chamados, sem a palavra <code>atrasado</code> na classe. Abaixo da fila, ponha uma <strong>tabela</strong> com os chamados por sala, que é o que o <code>contarPorSala</code> mostra:</p>
+<div class="code html"><div class="cbar"><span>HTML</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">    <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Chamados por sala<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">table</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">caption</span><span class="p">&gt;</span>Março de 2027<span class="p">&lt;/</span><span class="nt">caption</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">thead</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span> <span class="na">scope</span><span class="o">=</span><span class="s">"col"</span><span class="p">&gt;</span>Sala<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span> <span class="na">scope</span><span class="o">=</span><span class="s">"col"</span><span class="p">&gt;</span>Chamados<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+      <span class="p">&lt;/</span><span class="nt">thead</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span> <span class="na">scope</span><span class="o">=</span><span class="s">"row"</span><span class="p">&gt;</span>Lab 2<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;</span>7<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+      <span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+</pre></div>
+<p>Complete com duas salas e feche a página com um <code>&lt;footer&gt;</code> que avisa que os dados são inventados.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">HTML semântico</span></div>
+<p><code>&lt;div&gt;</code> é uma caixa sem significado. <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;header&gt;</code> e <code>&lt;h2&gt;</code> dizem <strong>o que</strong> a caixa é. Quem enxerga não nota diferença. Quem usa leitor de tela pula direto para o <code>&lt;main&gt;</code> ou anda de título em título, e um buscador entende do que a página trata. Use a etiqueta com significado sempre que existir, e a <code>&lt;div&gt;</code> só para arrumar.</p>
+</div>
+<p>Regra dos títulos: um <code>&lt;h1&gt;</code> por página, e sem pular nível. O tamanho da letra quem decide é o CSS. Nunca escolha um <code>&lt;h4&gt;</code> porque “ficou do tamanho certo”.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Uma página de astronomia mostra: (a) as quatro fases da Lua, com o desenho e a data; (b) a distância de cada planeta, comparada com o diâmetro; (c) links para “Hoje no céu” e “Calendário”; (d) o aviso “dados aproximados”, no fim. Que etiqueta principal cada parte pede? <em>Confira:</em> só uma é tabela. O que nela justifica ter linhas <strong>e</strong> colunas?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O formulário</h3><p> Crie o <code>novo.html</code>, com o mesmo cabeçalho. O <code>aria-current</code> muda de link. No <code>&lt;main&gt;</code>:</p>
+<div class="code html"><div class="cbar"><span>HTML</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">    <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Novo chamado<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">form</span> <span class="na">action</span><span class="o">=</span><span class="s">"chamado.html"</span> <span class="na">method</span><span class="o">=</span><span class="s">"get"</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"campo"</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"sala"</span><span class="p">&gt;</span>Sala<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"ajuda"</span> <span class="na">id</span><span class="o">=</span><span class="s">"ajuda-sala"</span><span class="p">&gt;</span>Como Lab 2 ou 105<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"sala"</span> <span class="na">name</span><span class="o">=</span><span class="s">"sala"</span> <span class="na">type</span><span class="o">=</span><span class="s">"text"</span> <span class="na">required</span> <span class="na">maxlength</span><span class="o">=</span><span class="s">"40"</span> <span class="na">aria-describedby</span><span class="o">=</span><span class="s">"ajuda-sala"</span><span class="p">&gt;</span>
+      <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">fieldset</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">legend</span><span class="p">&gt;</span>Afeta a sala inteira?<span class="p">&lt;/</span><span class="nt">legend</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"sala-sim"</span> <span class="na">name</span><span class="o">=</span><span class="s">"salaInteira"</span> <span class="na">type</span><span class="o">=</span><span class="s">"radio"</span> <span class="na">value</span><span class="o">=</span><span class="s">"s"</span> <span class="na">required</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"sala-sim"</span><span class="p">&gt;</span>Sim<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"sala-nao"</span> <span class="na">name</span><span class="o">=</span><span class="s">"salaInteira"</span> <span class="na">type</span><span class="o">=</span><span class="s">"radio"</span> <span class="na">value</span><span class="o">=</span><span class="s">"n"</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"sala-nao"</span><span class="p">&gt;</span>Não<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+      <span class="p">&lt;/</span><span class="nt">fieldset</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"submit"</span><span class="p">&gt;</span>Abrir chamado<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">"voltar"</span> <span class="na">href</span><span class="o">=</span><span class="s">"fila.html"</span><span class="p">&gt;</span>Voltar sem abrir<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+</pre></div>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Peça</th>
+<th scope="col">O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>for</code> e <code>id</code> iguais</td>
+<td>Ligam o rótulo ao campo. Tocar no texto escolhe o campo</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>O nome com que o valor é <strong>enviado</strong>. Sem ele, o campo não vai</td>
+</tr>
+<tr>
+<td><code>required</code>, <code>maxlength</code></td>
+<td>O navegador não deixa enviar vazio nem comprido demais</td>
+</tr>
+<tr>
+<td><code>radio</code> com o mesmo <code>name</code></td>
+<td>Só uma opção do grupo fica marcada</td>
+</tr>
+<tr>
+<td><code>fieldset</code> e <code>legend</code></td>
+<td>A pergunta que vale para o grupo inteiro</td>
+</tr>
+</tbody>
+</table></div>
+<p>Faltam dois campos: “O que aconteceu?”, com <code>&lt;textarea&gt;</code>, e “Impede alguém de trabalhar?”. Faça.</p>
+<p>Crie também o <code>chamado.html</code>, com o título do chamado, a situação, os dados numa lista de definições (<code>&lt;dl&gt;</code>, com <code>&lt;dt&gt;</code> para o nome e <code>&lt;dd&gt;</code> para o valor) e o histórico em ordem. A situação de exemplo é “Resolvido pela Carla: confira se ficou bom”.</p>
+<p>Agora preencha o formulário e envie. Olhe o endereço:</p>
+<div class="code plain"><pre tabindex="0">chamado.html?sala=Lab+2&amp;problema=Sem+internet&amp;salaInteira=s&amp;impede=n
+</pre></div>
+<p>São os <code>name</code> e os valores. A página de destino ainda não faz nada com eles. No PA10, quem recebe é o seu programa em Java.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o navegador ajuda, e não protege</span></div>
+<p>O <code>required</code> é uma gentileza: avisa antes de a pessoa esperar. Quem abrir o F12 apaga o atributo em dois segundos e envia vazio. As regras continuam no Java e no banco, que ninguém alcança pelo navegador. Os três conferem, por motivos diferentes.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Uma campanha de doação de brinquedos tem um formulário com: quantos brinquedos, o dia da entrega, um telefone e “aceito receber lembrete”. (a) Que <code>type</code> cada campo usa? (b) Qual não deve ter <code>required</code>, e por quê? <em>Confira:</em> há um <code>number</code>, um <code>date</code>, um <code>tel</code> e um <code>checkbox</code>. No celular, o que muda no teclado quando o <code>type</code> está certo?</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> O CSS</h3><p> A página diz o que cada coisa é. O <strong>CSS</strong> diz como cada coisa aparece. Crie o <code>web/estilo.css</code> e ligue nas três páginas, dentro do <code>&lt;head&gt;</code>:</p>
+<div class="code html"><div class="cbar"><span>HTML</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">  <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"estilo.css"</span><span class="p">&gt;</span>
+</pre></div>
+<div class="code css"><div class="cbar"><span>CSS</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c">/* Cores e medidas num lugar só */</span>
+<span class="p">:</span><span class="nd">root</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nv">--azul</span><span class="p">:</span><span class="w"> </span><span class="mh">#154193</span><span class="p">;</span>
+<span class="w">  </span><span class="nv">--texto</span><span class="p">:</span><span class="w"> </span><span class="mh">#1e2533</span><span class="p">;</span>
+<span class="w">  </span><span class="nv">--texto-fraco</span><span class="p">:</span><span class="w"> </span><span class="mh">#566074</span><span class="p">;</span>
+<span class="w">  </span><span class="nv">--fundo</span><span class="p">:</span><span class="w"> </span><span class="mh">#f5f7fb</span><span class="p">;</span>
+<span class="w">  </span><span class="nv">--papel</span><span class="p">:</span><span class="w"> </span><span class="mh">#ffffff</span><span class="p">;</span>
+<span class="w">  </span><span class="nv">--linha</span><span class="p">:</span><span class="w"> </span><span class="mh">#c5cddb</span><span class="p">;</span>
+<span class="w">  </span><span class="nv">--alerta</span><span class="p">:</span><span class="w"> </span><span class="mh">#b93607</span><span class="p">;</span>
+<span class="w">  </span><span class="nv">--espaco</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">rem</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="o">*</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">box-sizing</span><span class="p">:</span><span class="w"> </span><span class="kc">border-box</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nt">body</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--fundo</span><span class="p">);</span>
+<span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--texto</span><span class="p">);</span>
+<span class="w">  </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="n">system-ui</span><span class="p">,</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span>
+<span class="w">  </span><span class="k">line-height</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+<p>Cada bloco é uma <strong>regra</strong>: o <strong>seletor</strong> diz quem, e as <strong>propriedades</strong> dizem o quê.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Seletor</th>
+<th scope="col">Pega</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>h1</code></td>
+<td>Todo <code>&lt;h1&gt;</code></td>
+</tr>
+<tr>
+<td><code>.cartao</code></td>
+<td>Tudo o que tem <code>class="cartao"</code></td>
+</tr>
+<tr>
+<td><code>.cartao h2</code></td>
+<td>Os <code>&lt;h2&gt;</code> que estão dentro de um <code>.cartao</code></td>
+</tr>
+<tr>
+<td><code>input[type="text"]</code></td>
+<td>Os campos com esse atributo</td>
+</tr>
+<tr>
+<td><code>:root</code></td>
+<td>A página inteira. É o lugar das <strong>variáveis</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>As variáveis começam com <code>--</code> e são usadas com <code>var(…)</code>. Mudar o azul vira trocar <strong>uma</strong> linha. É a mesma ideia da constante em Java.</p>
+<p>Agora o cartão:</p>
+<div class="code css"><div class="cbar"><span>CSS</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">.</span><span class="nc">cartao</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--espaco</span><span class="p">);</span>
+<span class="w">  </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--papel</span><span class="p">);</span>
+<span class="w">  </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--linha</span><span class="p">);</span>
+<span class="w">  </span><span class="k">border-left</span><span class="p">:</span><span class="w"> </span><span class="mf">0.4</span><span class="kt">rem</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--azul</span><span class="p">);</span>
+<span class="w">  </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="kt">rem</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="p">.</span><span class="nc">atrasado</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">border-left-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--alerta</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<figure id="figura-pa8-1"><a aria-label="Ampliar a figura PA8.1" class="ampliar" href="figuras/figPA81.webp"><img alt="Caixas uma dentro da outra. No centro, o conteúdo, com o texto #41 Sem internet. Em volta, o padding, espaço de dentro, na cor do fundo do cartão. Depois a border, a linha. Por fora, a margin, espaço até o vizinho. Ao lado, uma nota: com border-box, a largura inclui o padding e a border.. Toda etiqueta é uma caixa. Para afastar o texto da borda, use padding. Para afastar um cartão do outro, margin ou gap." height="560" loading="lazy" src="figuras/figPA81.webp" width="1600"/></a><figcaption><b>Figura PA8.1</b> Toda etiqueta é uma caixa. Para afastar o texto da borda, use padding. Para afastar um cartão do outro, margin ou gap.</figcaption></figure>
+<p>O <code>1rem</code> é o tamanho de letra que a pessoa escolheu no navegador, quase sempre 16 pixels. Quem aumenta a letra aumenta também o espaço, e nada fica cortado. Por isso prefira <code>rem</code> a <code>px</code>.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">quem ganha na cascata</span></div>
+<p>Duas regras podem falar da mesma propriedade. Ganha a <strong>mais específica</strong>: <code>.cartao</code> vence <code>li</code>, e <code>.cartao h2</code> vence <code>h2</code>. Se empatar, ganha a <strong>última</strong> do arquivo. Por isso <code>.atrasado</code> vem depois de <code>.cartao</code>. No F12, a regra vencida aparece riscada. Não use <code>!important</code> para ganhar no grito: a próxima pessoa também vai usar.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Lado a lado</h3><p> Sem ajuda, as caixas empilham. Duas ferramentas arrumam: o <strong>flex</strong>, para uma fila de coisas numa direção, e o <strong>grid</strong>, para uma grade.</p>
+<div class="code css"><div class="cbar"><span>CSS</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">.</span><span class="nc">topo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">  </span><span class="k">flex-wrap</span><span class="p">:</span><span class="w"> </span><span class="kc">wrap</span><span class="p">;</span>
+<span class="w">  </span><span class="k">justify-content</span><span class="p">:</span><span class="w"> </span><span class="kc">space-between</span><span class="p">;</span>
+<span class="w">  </span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">  </span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--espaco</span><span class="p">);</span>
+<span class="w">  </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="kt">rem</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--espaco</span><span class="p">);</span>
+<span class="w">  </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--azul</span><span class="p">);</span>
+<span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--papel</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="p">.</span><span class="nc">fila</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span>
+<span class="w">  </span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--espaco</span><span class="p">);</span>
+<span class="w">  </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="k">list-style</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+<p>Escreva você as regras que faltam:</p>
+<ul>
+<li><code>.menu</code> em flex, sem marcador de lista, e os links brancos sobre o azul;</li>
+<li><code>main</code> com largura máxima de <code>60rem</code>, no centro (<code>margin: 0 auto</code>);</li>
+<li>os campos com <code>width: 100%</code> e <code>font: inherit</code>, para usar a mesma letra da página;</li>
+<li>o botão com fundo azul, texto branco e <code>padding</code> de pelo menos <code>0.8rem</code>;</li>
+<li>a tabela com <code>border-collapse: collapse</code> e uma linha embaixo de cada fileira;</li>
+<li><code>.dados</code>, a lista do detalhe, em duas colunas: <code>grid-template-columns: auto 1fr</code>.</li>
+</ul>
+<p><strong>Treino rápido (3 minutos).</strong> Flex ou grid? (a) Os botões de um tocador de música. (b) Um calendário do mês. (c) O logotipo de um lado e o “Entrar” do outro. (d) Uma galeria de fotos que ocupa a página. <em>Confira:</em> são dois de cada. Qual pergunta separa os dois: “quantas direções importam?”.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Celular primeiro</h3><p> Tudo o que você escreveu vale para a tela <strong>pequena</strong>. Agora diga o que muda quando há espaço:</p>
+<div class="code css"><div class="cbar"><span>CSS</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">@</span><span class="k">media</span><span class="w"> </span><span class="o">(</span><span class="nt">min-width</span><span class="o">:</span><span class="w"> </span><span class="nt">45rem</span><span class="o">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">fila</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="nf">repeat</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="nt">form</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="mi">32</span><span class="kt">rem</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="nt">button</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>Isso é uma <strong>media query</strong>: as regras de dentro só valem com 45rem de largura ou mais. O <code>1fr</code> é uma parte do espaço livre, e <code>repeat(3, 1fr)</code> são três partes iguais.</p>
+<p>No F12, aperte o ícone de celular e escolha 360 pixels de largura. Depois arraste a borda devagar, de 320 até 1.200. Em nenhum ponto a página pode rolar para o <strong>lado</strong>. Se rolar, algo tem largura fixa: ache e troque por <code>max-width</code>.</p>
+<figure id="figura-pa8-2"><a aria-label="Ampliar a figura PA8.2" class="ampliar" href="figuras/figPA82.webp"><img alt="Duas fotos da tela da fila. À esquerda, num celular, os três cartões aparecem um embaixo do outro. À direita, num computador, os três cartões aparecem lado a lado, com a tabela de chamados por sala embaixo. Nos dois, o cartão atrasado tem a borda laranja e a frase Atrasado: venceu às 10h.. O mesmo HTML e o mesmo CSS. O que muda é o espaço." height="780" loading="lazy" src="figuras/figPA82.webp" width="1600"/></a><figcaption><b>Figura PA8.2</b> O mesmo HTML e o mesmo CSS. O que muda é o espaço.</figcaption></figure>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">por que começar pelo pequeno</span></div>
+<p>A tela pequena obriga a escolher o que importa. Aumentar é fácil: sobra espaço, e você distribui. Quem começa pela tela grande termina espremendo, escondendo e desistindo. E o celular é onde a maioria vai abrir.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Para todo mundo, medido</h3><p> Sem mouse, a pessoa anda com <strong>Tab</strong> e precisa ver onde está:</p>
+<div class="code css"><div class="cbar"><span>CSS</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">:</span><span class="nd">focus-visible</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">outline</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--alerta</span><span class="p">);</span>
+<span class="w">  </span><span class="k">outline-offset</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+<p>Volte à pasta <code>pa8</code> e rode o conferidor:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir_pagina.py<span class="w"> </span>web
+</pre></div>
+<div class="code plain"><pre tabindex="0">chamado.html: ok
+fila.html: ok
+novo.html: ok
+estilo.css: ok
+OK: passou no que dá para medir
+</pre></div>
+<p>Ele confere etiqueta que não fechou, campo sem rótulo, título que pulou nível, link quebrado, classe com nome errado e contraste abaixo de 4,5. Se faltar algo, ele diz a linha.</p>
+<p>Agora treine o olho numa página dos outros. A pasta <code>quebrada</code> tem o site de um concurso de fotografia, que <strong>parece</strong> funcionar. Abra no navegador e anote o que você acha de errado. Só depois rode <code>python conferir_pagina.py quebrada</code>. São <strong>15</strong> avisos. Conserte até zerar. Alguns têm a mesma causa: um conserto pode resolver dois.</p>
+<p>O resto só gente confere. Faça os três testes do <a href="md6.html">MD6</a> nas suas páginas: só com o teclado, com a letra em 200% e sem cor.</p>
+<p><strong>Treino rápido (3 minutos).</strong> O que o conferidor <strong>não</strong> consegue saber? Para cada um, diga quem descobre: (a) o <code>alt</code> da foto diz “imagem”; (b) o rótulo é “Dado 1”; (c) a ordem dos campos confunde; (d) um campo está sem rótulo. <em>Confira:</em> só um deles o programa acusa. O que isso diz sobre “passou no conferidor, está pronto”?</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Em equipe</h3><p> No <code>helpdesk-app</code>, crie a pasta <code>web</code>. Três páginas com o mesmo cabeçalho e um CSS só pedem combinação <strong>antes</strong> de dividir.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Ramo</th>
+<th scope="col">Leva</th>
+<th scope="col">Quem revisa confere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>web-base</code></td>
+<td>O <code>estilo.css</code> com as variáveis, o cabeçalho e o rodapé</td>
+<td>Nenhuma cor escrita fora do <code>:root</code></td>
+</tr>
+<tr>
+<td><code>web-fila</code></td>
+<td><code>fila.html</code> e o CSS dos cartões e da tabela</td>
+<td>360 e 1.100 pixels, sem rolar para o lado</td>
+</tr>
+<tr>
+<td><code>web-novo</code></td>
+<td><code>novo.html</code> e o CSS do formulário</td>
+<td>Tab do começo ao fim, na ordem certa</td>
+</tr>
+<tr>
+<td><code>web-detalhe</code></td>
+<td><code>chamado.html</code> e o conferidor na raiz do projeto</td>
+<td>As mensagens são as do protótipo testado</td>
+</tr>
+</tbody>
+</table></div>
+<p>O <code>web-base</code> entra primeiro. Quem revisa abre a página no próprio computador: revisar tela lendo só o código não funciona.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o pedido com foto</span></div>
+<p>Num pedido que muda a tela, ponha duas imagens na descrição, uma de celular e uma de computador, e escreva o que olhar: “o cartão atrasado agora tem a palavra, além da cor”. Quem revisa entende em segundos, e daqui a seis meses alguém descobre quando a tela mudou.</p>
+</div>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>pull
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>app-v0.8<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Primeiras páginas do help desk"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>app-v0.8
+</pre></div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que aconteceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O CSS não faz efeito nenhum</td>
+<td>O <code>href</code> do <code>&lt;link&gt;</code> está errado, ou o arquivo não foi salvo</td>
+<td>F12, aba <strong>Rede</strong>: o <code>estilo.css</code> aparece em vermelho?</td>
+</tr>
+<tr>
+<td>Só uma regra não faz efeito</td>
+<td>Outra mais específica ganhou, ou o nome da classe está diferente</td>
+<td>F12, aba <strong>Elementos</strong>: veja a linha riscada</td>
+</tr>
+<tr>
+<td>A partir de um ponto, tudo para de funcionar</td>
+<td>Faltou um <code>}</code></td>
+<td>O conferidor conta as chaves</td>
+</tr>
+<tr>
+<td>O texto depois do título virou todo título</td>
+<td>O <code>&lt;h2&gt;</code> não fechou</td>
+<td>Feche e recarregue</td>
+</tr>
+<tr>
+<td>No celular, a letra fica minúscula</td>
+<td>Falta o <code>meta viewport</code></td>
+<td>Copie do Passo 1</td>
+</tr>
+<tr>
+<td>A página rola para o lado</td>
+<td>Largura fixa em pixels</td>
+<td><code>max-width</code> e <code>width: 100%</code></td>
+</tr>
+<tr>
+<td>Tocar em “Sim” não marca nada</td>
+<td>O <code>for</code> não é igual ao <code>id</code></td>
+<td>Os dois idênticos</td>
+</tr>
+<tr>
+<td>Dá para marcar “Sim” e “Não”</td>
+<td>Os dois <code>radio</code> têm <code>name</code> diferente</td>
+<td>O mesmo <code>name</code> no grupo</td>
+</tr>
+<tr>
+<td>O campo não aparece no endereço ao enviar</td>
+<td>Falta o <code>name</code></td>
+<td><code>name="sala"</code></td>
+</tr>
+<tr>
+<td>Os acentos viraram símbolos</td>
+<td>Falta o <code>charset</code>, ou o arquivo não está em UTF-8</td>
+<td><code>meta charset</code> e salve em UTF-8 no VS Code</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “crie a página da fila de um help desk, com HTML e CSS”. Salve em <code>ia/fila.html</code> e rode o conferidor. Depois conte: quantas <code>&lt;div&gt;</code> há, e quantas podiam ser <code>&lt;nav&gt;</code>, <code>&lt;ul&gt;</code> ou <code>&lt;main&gt;</code>? Quantas regras de CSS você não sabe explicar?</p>
+<p>O uso que ajuda é o contrário: mostre a <strong>sua</strong> página e peça “aponte três problemas de acessibilidade e diga em que linha”. Confira cada um no navegador antes de mudar. Código que você não sabe explicar não entra no projeto, venha de onde vier.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Abra um site que você usa muito e vire o aparelho de lado. O que mudou de lugar? Depois, nas configurações, aumente o tamanho da letra do sistema e volte ao site. Algum texto ficou cortado ou por cima de outro? Anote o que a equipe daquele site esqueceu e volte a letra ao normal.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Etiqueta</td>
+<td>Tag</td>
+</tr>
+<tr>
+<td>Elemento, atributo</td>
+<td>Element, attribute</td>
+</tr>
+<tr>
+<td>Folha de estilo</td>
+<td>Style sheet</td>
+</tr>
+<tr>
+<td>Seletor, propriedade</td>
+<td>Selector, property</td>
+</tr>
+<tr>
+<td>Espaço interno, borda, espaço externo</td>
+<td>Padding, border, margin</td>
+</tr>
+<tr>
+<td>Cascata</td>
+<td>Cascade</td>
+</tr>
+<tr>
+<td>Página que se adapta</td>
+<td>Responsive page</td>
+</tr>
+<tr>
+<td>Celular primeiro</td>
+<td>Mobile first</td>
+</tr>
+<tr>
+<td>Foco do teclado</td>
+<td>Keyboard focus</td>
+</tr>
+<tr>
+<td>Texto alternativo</td>
+<td>Alternative text</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Muita gente usa o celular no <strong>modo escuro</strong>. Faça o Help Desk respeitar essa escolha, sem mexer no HTML e sem repetir nenhuma regra: só as <strong>variáveis</strong> mudam, dentro de <code>@media (prefers-color-scheme: dark)</code>. <em>Dica:</em> no F12, dá para simular o modo escuro. <em>Confira:</em> todo texto continua com contraste de 4,5 ou mais. Que variável deu mais trabalho, e por quê? O azul que servia de fundo para o branco ainda serve de cor para os links?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Feche na ordem.</strong> Corrija: <code>&lt;p&gt;Leia o &lt;strong&gt;aviso&lt;/p&gt;&lt;/strong&gt;</code>, <code>&lt;ul&gt;&lt;li&gt;Um&lt;li&gt;Dois&lt;/ul&gt;</code> e <code>&lt;h1&gt;Título&lt;h1&gt;</code>. <em>Confira:</em> o navegador mostra os três sem reclamar. Por que isso é um problema?</li>
+<li><strong>Qual etiqueta?</strong> (a) Os três primeiros colocados de uma corrida; (b) os ingredientes de um suco; (c) o menu do site; (d) o preço de cinco produtos em três lojas; (e) a palavra e o significado. <em>Confira:</em> são cinco etiquetas diferentes. Uma delas é a <code>&lt;dl&gt;</code>.</li>
+<li><strong>Quem ganha?</strong> O HTML tem <code>&lt;p class="aviso"&gt;</code>. O CSS tem, nesta ordem: <code>.aviso { color: red; }</code> e <code>p { color: blue; }</code>. De que cor fica? E se a segunda fosse <code>.aviso { color: blue; }</code>? <em>Confira:</em> numa delas a ordem decide, e na outra não.</li>
+<li><strong>Conta de caixa.</strong> Um cartão tem <code>width: 200px</code>, <code>padding: 20px</code> e <code>border: 5px</code>. Que largura ele ocupa <strong>sem</strong> o <code>box-sizing: border-box</code>? E com ele? <em>Confira:</em> a diferença é de 50 pixels.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O caminho do Tab.</strong> No <code>novo.html</code>, anote a ordem em que o foco passa, do endereço até o botão. <em>Confira:</em> é a mesma ordem em que se lê. Troque dois campos de lugar <strong>só</strong> com CSS (<code>order</code>, num flex) e repita. O que se quebrou?</li>
+<li><strong>O clube de xadrez.</strong> Na pasta <code>lista/xadrez</code>, crie a página da rodada, com o que o <code>pedido.json</code> descreve. <em>Confira:</em> <code>python conferir_pagina.py lista/xadrez</code> dá OK. Em 360 pixels, a tabela cabe?</li>
+<li><strong>A doação de sangue.</strong> Na pasta <code>lista/sangue</code>, faça o formulário de agendamento. <em>Confira:</em> o conferidor dá OK, e o navegador recusa um dia antes da campanha. Que dado de saúde alguém ia querer perguntar aqui, e por que <strong>não</strong> deve ir num formulário destes?</li>
+<li><strong>Uma linha, outra cara.</strong> Troque só as variáveis e faça o Help Desk com as cores de um time ou de uma marca de que você gosta. <em>Confira:</em> o conferidor continua dando OK. Quantas linhas mudaram?</li>
+<li><strong>Ache no F12.</strong> Num site conhecido, descubra: a cor do botão principal, a letra usada, o <code>padding</code> do cabeçalho e se há <code>&lt;main&gt;</code>. <em>Confira:</em> mude a cor do botão pelo F12 e recarregue. Por que a mudança sumiu, e quem mais a viu?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>O cartão que não quebra.</strong> Troque o título de um cartão por <code>#44 Computador-do-professor-não-liga-desde-ontem-de-manhã-cedo</code>, sem espaços. <em>Confira:</em> em 360 pixels ele não pode sair da caixa. Pesquise <code>overflow-wrap</code>.</li>
+<li><strong>Quantas colunas?</strong> Troque o <code>repeat(3, 1fr)</code> por <code>repeat(auto-fill, minmax(16rem, 1fr))</code> e tire essa regra de dentro da media query. <em>Confira:</em> arraste a largura. Quem decide o número de colunas agora?</li>
+<li><strong>Só no papel.</strong> Alguém vai <strong>imprimir</strong> a fila. Escreva um <code>@media print</code> que tira o menu e o fundo e não parte um cartão entre duas folhas. <em>Confira:</em> use a visualização de impressão do navegador, sem gastar papel.</li>
+</ol>
+<p><strong>Mais treino</strong></p>
+<p>Para casa, para quem termina antes ou para rever o capítulo. Escolha por onde começar: um não depende do outro.</p>
+<ol start="13">
+<li><strong>O cartão das etiquetas.</strong> Faça uma tabela com doze etiquetas deste capítulo, o que cada uma diz e um exemplo seu. <em>Confira:</em> nenhuma explicação fala de aparência, como “letra grande”.</li>
+<li><strong>De trás para a frente.</strong> Escolha uma página simples, como um aviso da biblioteca, e desenhe no papel a <strong>árvore</strong> dela, com <code>body</code> em cima. <em>Confira:</em> cada caixa tem um pai só. Quantos níveis há?</li>
+<li><strong>Tire as <code>div</code>.</strong> Reescreva com etiquetas de significado: <code>&lt;div class="menu"&gt;&lt;div&gt;Início&lt;/div&gt;&lt;div&gt;Fotos&lt;/div&gt;&lt;/div&gt;&lt;div class="titulo"&gt;Álbum&lt;/div&gt;&lt;div class="texto"&gt;Verão&lt;/div&gt;</code>. <em>Confira:</em> sobraram zero <code>div</code>, e o menu tem links.</li>
+<li><strong>O museu do brinquedo.</strong> Na pasta <code>lista/brinquedos</code>, faça o acervo com seis cartões, usando os desenhos da pasta <code>figuras</code>. <em>Confira:</em> o conferidor dá OK, e o número de colunas muda sozinho com a largura.</li>
+<li><strong>A ordem do desfile.</strong> Na pasta <code>lista/desfile</code>, faça a página da escola de samba, com um menu que pula para cada seção. <em>Confira:</em> o conferidor dá OK, e o menu continua visível quando a página rola. Pesquise <code>position: sticky</code>.</li>
+<li><strong>Dita e desenha (em trio, 20 minutos).</strong> Uma pessoa vê uma página e descreve <strong>só a estrutura</strong>: “há um cabeçalho, com uma lista de três links…”. A segunda escreve o HTML no papel. A terceira só observa e anota onde a descrição falou de cor ou de tamanho. Troquem duas vezes. <em>Confira:</em> o HTML do papel serviria para a página de verdade?</li>
+<li><strong>A página lida em voz alta (no celular)</strong> Ligue o leitor de tela e ande pelos <strong>títulos</strong> de um site de notícias. <em>Confira:</em> só com os títulos, dá para saber do que a página trata? Desligue o leitor no fim.</li>
+<li><strong>O bilhete da geladeira.</strong> Escreva um bilhete com um título, uma lista e um pedido. Depois marque a lápis a etiqueta HTML de cada parte. <em>Confira:</em> alguém da casa entende o bilhete em cinco segundos? O que você mudaria na ordem?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>As trilhas do parque.</strong> Aqui não há passo a passo. Você refaz o caminho do capítulo sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. A pasta <code>oficina</code> já está na <code>pa8</code>.</p>
+<p>Um parque estadual quer um site pequeno. A guarda-parque explicou assim:</p>
+<ol>
+<li>“São três trilhas: a do Riacho, 1 km; a da Figueira, 3 km; a do Mirante, 6 km. Cada uma com o tempo e a dificuldade.”</li>
+<li>“Quando chove, fecho a do Mirante. Tem gente que não vê o aviso e vai mesmo assim.”</li>
+<li>“A pessoa abre no celular, no sol, já na entrada do parque.”</li>
+<li>“Para o passeio com guia, preciso do dia, de quantas pessoas, no máximo seis, e se alguém precisa de trilha sem degraus.”</li>
+<li>“Não quero saber o motivo de ninguém. Só se precisa ou não.”</li>
+</ol>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Rascunho (10 min)</td>
+<td>Duas telas no papel, de celular: <code>index.html</code> e <code>passeio.html</code></td>
+<td>“Fechada” aparece antes de qualquer enfeite</td>
+</tr>
+<tr>
+<td>2. Estrutura (25 min)</td>
+<td>O HTML das duas, sem nenhum CSS</td>
+<td>Dá para entender tudo só com o preto no branco</td>
+</tr>
+<tr>
+<td>3. Aparência (25 min)</td>
+<td>O <code>estilo.css</code>, com variáveis</td>
+<td>Contraste bom <strong>no sol</strong></td>
+</tr>
+<tr>
+<td>4. Largura (10 min)</td>
+<td>De 320 a 1.200 pixels</td>
+<td>Nada rola para o lado</td>
+</tr>
+<tr>
+<td>5. Conferir (10 min)</td>
+<td><code>python conferir_pagina.py oficina</code></td>
+<td>OK, com o pedido do cliente</td>
+</tr>
+<tr>
+<td>6. Teclado (5 min)</td>
+<td>Marque um passeio sem mouse</td>
+<td>O foco aparece em cada parada</td>
+</tr>
+<tr>
+<td>7. Trocar (10 min)</td>
+<td>O colega tem 5 segundos olhando a tela e responde: qual trilha está fechada?</td>
+<td>Respondeu certo na primeira vez</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>No ar de verdade.</strong> Pesquise o <strong>GitHub Pages</strong> e publique a página do concurso de fotografia, já consertada, num repositório público de treino. Que cuidados você teria antes de publicar o Help Desk?</li>
+<li><strong>Menos CSS à mão.</strong> Refaça o <code>novo.html</code> com uma biblioteca pronta, como o <strong>Bootstrap</strong>. O que ficou mais rápido? O que ficou mais difícil de mudar?</li>
+<li><strong>Movimento com cuidado.</strong> Faça o cartão reagir com suavidade ao passar o mouse, com <code>transition</code>. Desligue para quem pediu menos movimento, com <code>prefers-reduced-motion</code>. Quem essa opção protege?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>As três páginas têm <code>lang</code>, <code>title</code>, <code>viewport</code>, um <code>&lt;h1&gt;</code> e um <code>&lt;main&gt;</code></li>
+<li>Todo campo tem rótulo ligado, e todo botão diz o que faz</li>
+<li>As cores estão só no <code>:root</code></li>
+<li>Nada rola para o lado, de 320 a 1.200 pixels</li>
+<li>Dá para abrir um chamado só com o teclado, vendo onde está o foco</li>
+<li>O conferidor dá OK na <code>web</code> e na <code>quebrada</code></li>
+<li>Os pedidos têm duas imagens, e a tag <code>app-v0.8</code> está no GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre o que o HTML diz e o que o CSS diz?</li>
+<li>Para que servem o <code>for</code> do rótulo e o <code>name</code> do campo?</li>
+<li>O que muda entre <code>padding</code> e <code>margin</code>?</li>
+<li>O que faz uma media query?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva uma regra que deixe com fundo cinza-claro só os links que estão dentro do <code>&lt;nav&gt;</code>.</li>
+<li>Um colega usou <code>&lt;h4&gt;</code> logo depois do <code>&lt;h1&gt;</code>, porque gostou do tamanho. O que você sugere?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“O formulário tem <code>required</code>, então o servidor não precisa conferir.” Responda, com um exemplo.</li>
+<li>Por que uma página sem CSS nenhum ainda deveria fazer sentido? Cite duas situações em que alguém a vê assim.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — A página de alguém.</strong> Faça uma página única para uma pessoa ou grupo de verdade: a costureira da rua, o time do bairro, a banda da prima. Pergunte o que quem visita precisa saber <strong>primeiro</strong> e ponha isso no alto. Só publique com o acordo da pessoa e sem telefone ou endereço particular. Entregue os arquivos, a saída do conferidor e duas imagens, de celular e de computador.</p>
+<p><strong>Tarefa 2 — A cara do seu software.</strong> Faça as duas telas principais do programa do seu grupo, em HTML e CSS, com dados inventados: uma que <strong>mostra</strong> e uma que <strong>recebe</strong>. As duas usam o mesmo arquivo de estilo, com as cores em variáveis. Teste com duas pessoas de fora do grupo, em celular, e anote o que elas não acharam. O código entra no repositório por um pedido revisado, com as imagens.</p>
+<p><strong>Na correção, esteja pronto para:</strong> apagar o <code>&lt;link&gt;</code> do CSS na frente da turma e explicar a página pela estrutura, e mudar uma cor do sistema inteiro numa linha.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estrutura</td>
+<td>As etiquetas dizem o que cada parte é, e a página se entende sem CSS</td>
+</tr>
+<tr>
+<td>Formulário</td>
+<td>Todo campo com rótulo, tipo certo e limite, e um botão que diz o que faz</td>
+</tr>
+<tr>
+<td>Adaptação</td>
+<td>De 320 a 1.200 pixels sem rolar para o lado, e só com o teclado</td>
+</tr>
+<tr>
+<td>Explicação</td>
+<td>Muda a cor numa linha e diz por que uma regra venceu a outra</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-pa8-1"><strong>Questão SAEP PA8.1 — Média.</strong> Uma equipe recebeu a reclamação de que, num formulário de matrícula, tocar no texto “Aceito o regulamento” não marca a caixa ao lado, e o leitor de tela diz só “caixa de seleção”. O código é <code>&lt;input type="checkbox" name="aceite"&gt; &lt;span&gt;Aceito o regulamento&lt;/span&gt;</code>. O que corrige os dois problemas?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Aumentar o tamanho da caixa com CSS.</li>
+<li><strong>B)</strong> Trocar o <code>name</code> por um nome mais claro, como <code>aceitoRegulamento</code>.</li>
+<li><strong>C)</strong> Dar um <code>id</code> à caixa e trocar o <code>&lt;span&gt;</code> por um <code>&lt;label&gt;</code> com o mesmo valor no <code>for</code>.</li>
+<li><strong>D)</strong> Pôr o texto num <code>&lt;h2&gt;</code>, para que o leitor de tela o encontre.</li>
+</ul>
+<p class="questao" id="questao-saep-pa8-2"><strong>Questão SAEP PA8.2 — Difícil.</strong> O site de um festival mostra a programação em três colunas de 400 pixels cada. No celular, é preciso rolar para o lado para ler tudo, e os visitantes desistem. A equipe quer uma solução que sirva também para aparelhos que ainda não existem. O que ela deve fazer?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Escrever o estilo para uma coluna e usar uma media query para passar a três colunas quando houver largura, com medidas relativas.</li>
+<li><strong>B)</strong> Criar um segundo site só para celular e pedir ao visitante que escolha.</li>
+<li><strong>C)</strong> Diminuir a letra até que as três colunas caibam em 360 pixels.</li>
+<li><strong>D)</strong> Pôr um aviso que pede para virar o celular de lado.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong><a href="https://developer.mozilla.org" rel="noopener">developer.mozilla.org</a></strong>, com boa parte em português: a referência de HTML e CSS que os profissionais consultam. Procure <em>Aprendendo a Web</em>.</li>
+<li><strong><a href="https://validator.w3.org" rel="noopener">validator.w3.org</a></strong>, em inglês: o validador oficial de HTML. Ele acha erros que o conferidor do capítulo não procura.</li>
+<li><strong>Capítulo <a href="md6.html">MD6</a> deste livro</strong>: contraste, teclado e o teste com cinco pessoas.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> A fila está bonita e <strong>parada</strong>. Os três chamados estão escritos no HTML, a busca não busca, e a mensagem de erro é a do navegador, e não a sua. No PA9, a página passa a reagir, com <strong>JavaScript</strong>: filtrar, conferir e montar os cartões a partir de uma lista. Prepare-se olhando a sua fila: o que nela se repete em cada cartão, e o que muda?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Estrutura, aparência ou comportamento?</span></div>
+<p>Em questão de tela, descubra primeiro de quem é o problema. O leitor de tela não entende, o campo não é enviado: é <strong>HTML</strong>. Está cortado, fora do lugar, sem contraste: é <strong>CSS</strong>. Não reage: é código. As alternativas erradas costumam tentar resolver um com o outro, como aumentar a letra de um campo que não tem rótulo.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="pa7.html"><span>Anterior</span><b>PA7</b> O Java conversa com o banco</a><a class="prox" href="anexo.html"><span>Próximo</span><b>Anexo</b> Instalar as linguagens sem administrador</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O esqueleto</a></li><li class="n3"><a href="#passo-2">2. Diga o que é</a></li><li class="n3"><a href="#passo-3">3. O formulário</a></li><li class="n3"><a href="#passo-4">4. O CSS</a></li><li class="n3"><a href="#passo-5">5. Lado a lado</a></li><li class="n3"><a href="#passo-6">6. Celular primeiro</a></li><li class="n3"><a href="#passo-7">7. Para todo mundo, medido</a></li><li class="n3"><a href="#passo-8">8. Em equipe</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Modelagem de Sistemas</a></li><li class="t-lp capitulo"><a href="md1.html"><b>MD1</b> Do problema ao sistema: entrevista, envolvidos e regras de negócio</a></li><li class="t-lp capitulo"><a href="md2.html"><b>MD2</b> Requisitos funcionais e não funcionais</a></li><li class="t-lp capitulo"><a href="md3.html"><b>MD3</b> Casos de uso e documento de requisitos</a></li><li class="t-lp capitulo"><a href="md4.html"><b>MD4</b> Diagrama de classes: do modelo do banco ao modelo do programa</a></li><li class="t-lp capitulo"><a href="md5.html"><b>MD5</b> O sistema em movimento: atividades, sequência e estados</a></li><li class="t-lp capitulo"><a href="md6.html"><b>MD6</b> UX: pesquisa, protótipo, acessibilidade e teste com usuário</a></li><li class="t-lp capitulo"><a href="md7.html"><b>MD7</b> Escolher a tecnologia, integrar e proteger</a></li><li class="t-lp capitulo"><a href="md8.html"><b>MD8</b> Projeto: o dossiê do aplicativo</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Programação de Aplicativos</a></li><li class="t-el capitulo"><a href="pa1.html"><b>PA1</b> O ambiente Java e o projeto de equipe</a></li><li class="t-el capitulo"><a href="pa2.html"><b>PA2</b> Do Python ao Java: tipos, decisões, repetições, métodos e coleções</a></li><li class="t-el capitulo"><a href="pa3.html"><b>PA3</b> Classes e objetos: dados trancados e regras no lugar certo</a></li><li class="t-el capitulo"><a href="pa4.html"><b>PA4</b> Composição, herança e interfaces: cada tipo com a sua regra</a></li><li class="t-el capitulo"><a href="pa5.html"><b>PA5</b> Quando dá errado: exceções, depuração, documentação e registro</a></li><li class="t-el capitulo"><a href="pa6.html"><b>PA6</b> Testes que ficam: escreva o conferidor</a></li><li class="t-el capitulo"><a href="pa7.html"><b>PA7</b> O Java conversa com o banco</a></li><li class="t-el capitulo"><a href="pa8.html" aria-current="page"><b>PA8</b> A primeira tela: HTML e CSS</a></li><li class="extra"><a href="anexo.html"><b>Anexo</b> Instalar as linguagens sem administrador</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: caso de uso, requisito, javac"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

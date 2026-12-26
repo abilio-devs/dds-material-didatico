@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "author": "abilio_devs",
+  "editor": "wokwi",
+  "parts": [
+    {"type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {}},
+    {"type": "wokwi-led", "id": "motor", "top": 60, "left": 190, "attrs": {"color": "blue"}},
+    {"type": "wokwi-resistor", "id": "r_motor", "top": 120, "left": 160, "attrs": {"value": "220"}}
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+    ["esp:23", "r_motor:1", "orange", []],
+    ["r_motor:2", "motor:A", "orange", []],
+    ["motor:C", "esp:GND.2", "black", []]
+  ]
+}

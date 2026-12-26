@@ -1,0 +1,9 @@
+conferir("abre: o segredo é um número e a pessoa digita texto", () => abre("4071", 4071), true);
+conferir("abre: espaço sobrando", () => abre(" 4071 ", 4071), true);
+conferir("abre: errado", () => abre("4070", 4071), false);
+conferir("abre: vazio não abre o cofre 0", () => abre("", 0), false);
+conferir("noLugar: conta os certos no lugar certo", () => noLugar("4170", "4071"), 2);
+conferir("noLugar: tentativa curta", () => noLugar("40", "4071"), 2);
+conferir("restam: 60 minutos menos os usados", () => restam(47), "Restam 13 minutos");
+conferir("restam: um só", () => restam(59), "Resta 1 minuto");
+conferir("restam: acabou", () => restam(75), "O tempo acabou");

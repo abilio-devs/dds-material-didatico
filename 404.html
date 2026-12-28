@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<style>body{font:1.1rem/1.6 system-ui,sans-serif;max-width:36rem;margin:15vh auto;padding:0 20px}</style>
+<script>
+var antigo = location.pathname.match(/^(\/dds-material-didatico)?\/((?:introdutorio|especifico1|inovacao|ponto-de-partida)(?:\/.*)?)$/);
+if (antigo) location.replace((antigo[1] || '') + '/dds/' + antigo[2] + location.search + location.hash);
+</script>
+</head>
+<body>
+<h1>Página não encontrada</h1>
+<p>O endereço pode ter mudado ou ter sido digitado com um erro. <a id="inicio" href="index.html">Ir para a página inicial</a></p>
+<script>document.getElementById('inicio').href = /^\/dds-material-didatico\//.test(location.pathname) ? '/dds-material-didatico/' : '/';</script>
+</body>
+</html>

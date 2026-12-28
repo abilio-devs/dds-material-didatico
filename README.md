@@ -1,11 +1,16 @@
-# Livros do curso Técnico em Desenvolvimento de Sistemas
+# Material de aula de Leandro Abilio Silva
 
-- [Introdutório](introdutorio/) (versão 0.19): Lógica de Programação, Eletroeletrônica e Banco de Dados
-- [Específico I](especifico1/) (versão 0.31): Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas
-- [Inovação e TCC](inovacao/) (versão 0.4): Guia para fazer o projeto, do problema à entrega
-- [Ponto de partida](ponto-de-partida/): O que você precisa saber antes dos livros do 3º ano
+Cada curso tem uma pasta.
+
+## Técnico em Desenvolvimento de Sistemas (`dds/`)
+
+- [Introdutório](dds/introdutorio/) (versão 0.19): Lógica de Programação, Eletroeletrônica e Banco de Dados
+- [Específico I](dds/especifico1/) (versão 0.31): Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas
+- [Inovação e TCC](dds/inovacao/) (versão 0.4): Guia para fazer o projeto, do problema à entrega
+- [Ponto de partida](dds/ponto-de-partida/): O que você precisa saber antes dos livros do 3º ano
 
 Cada livro tem uma pasta, com uma página por capítulo, os arquivos de apoio em `codigo/` e, quando o livro fecha, o PDF em `pdf/`.
+As pastas de livro que aparecem na raiz só levam os endereços antigos aos novos.
 
 ## Licença
 

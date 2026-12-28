@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parte 2 As funções e as tabelas | Ponto de partida</title>
+<meta name="description" content="Parte 2, As funções e as tabelas. Caderno Ponto de partida: O que você precisa saber antes dos livros do 3º ano.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-geral" data-livro="ponto-de-partida">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Ponto de partida</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod">Parte 2</p>
+<h1>As funções e as tabelas</h1>
+<dl><div><dt>Tempo</dt><dd>duas tarefas de casa, de cerca de 40 minutos cada</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#tarefa-a-ler-e-escrever-funcoes">Tarefa A — Ler e escrever funções</a></li><li class="n3"><a href="#passo-1">1. Uma lista de dicionários</a></li><li class="n3"><a href="#passo-2">2. Contar com .get</a></li><li class="n3"><a href="#passo-3">3. Juntar condições</a></li><li class="n3"><a href="#passo-4">4. A sua função</a></li><li class="n2"><a href="#tarefa-b-ler-as-tabelas-do-help-desk">Tarefa B — Ler as tabelas do help desk</a></li><li class="n3"><a href="#passo-5">5. Quatro tabelas</a></li><li class="n3"><a href="#passo-6">6. Quantos de cada lado</a></li><li class="n3"><a href="#passo-7">7. O banco também recusa</a></li><li class="n3"><a href="#passo-8">8. Responda no tabelas.md</a></li><li class="n2"><a href="#se-der-errado">Se der errado</a></li><li class="n2"><a href="#so-com-o-celular">Só com o celular</a></li><li class="n2"><a href="#na-correcao">Na correção</a></li><li class="n2"><a href="#antes-do-pa2-e-do-md4">Antes do PA2 e do MD4</a></li></ol></nav>
+<article data-pagina="capPT02">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar</h2><p>No repositório <code>ponto-de-partida</code>, a função <code>mais_antigo</code> com os testes passando (Tarefa A) e o arquivo <code>tabelas.md</code> com as respostas (Tarefa B).</p></div><div class="arquivos"><p><a class="botao" href="codigo/kit-parte2.zip" download>Baixar o kit-parte2</a></p><details><summary>Ver a lista (4 arquivos)</summary><ul><li><a href="codigo/kit-parte2/banco.py">banco.py</a></li><li><a href="codigo/kit-parte2/fila.py">fila.py</a></li><li><a href="codigo/kit-parte2/tabelas.sql">tabelas.sql</a></li><li><a href="codigo/kit-parte2/test_fila.py">test_fila.py</a></li></ul></details></div></section>
+
+
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tarefa</th>
+<th scope="col">Entregue antes de</th>
+<th scope="col">Porque lá você vai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Ler e escrever funções</strong></td>
+<td>Começar o <a href="../especifico1/pa2.html">PA2</a></td>
+<td>Traduzir um programa de Python para Java</td>
+</tr>
+<tr>
+<td><strong>B. Ler as tabelas do help desk</strong></td>
+<td>Começar o <a href="../especifico1/md4.html">MD4</a></td>
+<td>Transformar tabelas em classes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Antes de começar, traga a sua pasta e copie para dentro dela os quatro arquivos do <code>kit-parte2</code>. Em casa, ou numa máquina que ainda não tem a pasta, use <code>git clone</code> no lugar do <code>git pull</code> e refaça os dois <code>git config</code> da Parte 1.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>ponto-de-partida
+git<span class="w"> </span>pull
+</pre></div>
+<p>Se você não tem computador em casa, veja “Só com o celular”, no fim.</p>
+<h2 id="tarefa-a-ler-e-escrever-funcoes">Tarefa A — Ler e escrever funções</h2>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Uma lista de dicionários</h3>
+<p>Abra o <code>fila.py</code>. A fila é uma <strong>lista</strong>, e cada chamado dentro dela é um <strong>dicionário</strong>:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">CHAMADOS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"Lab 2"</span><span class="p">,</span> <span class="s2">"problema"</span><span class="p">:</span> <span class="s2">"Sem internet"</span><span class="p">,</span> <span class="s2">"horas"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"fechado"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"sala"</span><span class="p">:</span> <span class="s2">"204"</span><span class="p">,</span> <span class="s2">"problema"</span><span class="p">:</span> <span class="s2">"Mouse falhando"</span><span class="p">,</span> <span class="s2">"horas"</span><span class="p">:</span> <span class="mi">130</span><span class="p">,</span> <span class="s2">"fechado"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+    <span class="o">...</span>
+<span class="p">]</span>
+</pre></div>
+<p>Use a posição para escolher o chamado e o nome para escolher a informação. <code>CHAMADOS[0]["sala"]</code> é <code>"Lab 2"</code>, porque a primeira posição é a <strong>zero</strong>.</p>
+<p><strong>Treino rápido (2 minutos).</strong> O que dá cada um? (a) <code>CHAMADOS[1]["horas"]</code>; (b) <code>CHAMADOS[0]["fechado"]</code>; (c) <code>len(CHAMADOS)</code>, com os quatro chamados do arquivo. <em>Confira:</em> um número maior que 100, um <code>False</code> e um 4.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Contar com .get</h3>
+<p>Esta função conta quantos chamados cada sala tem:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">contar_por_sala</span><span class="p">(</span><span class="n">chamados</span><span class="p">):</span>
+    <span class="n">contagem</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="n">chamados</span><span class="p">:</span>
+        <span class="n">sala</span> <span class="o">=</span> <span class="n">chamado</span><span class="p">[</span><span class="s2">"sala"</span><span class="p">]</span>
+        <span class="n">contagem</span><span class="p">[</span><span class="n">sala</span><span class="p">]</span> <span class="o">=</span> <span class="n">contagem</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">sala</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">contagem</span>
+</pre></div>
+<p>A novidade é o <code>contagem.get(sala, 0)</code>. Ele pergunta: “quanto já contei desta sala?”. Se a sala ainda não está no dicionário, a resposta é o <code>0</code>, em vez de um erro.</p>
+<p>Faça o <strong>teste de mesa</strong> no papel, uma linha para cada volta do laço. Duas já estão prontas:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Volta</th>
+<th scope="col"><code>sala</code></th>
+<th scope="col"><code>contagem.get(sala, 0)</code></th>
+<th scope="col"><code>contagem</code> depois</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lab 2</td>
+<td>0</td>
+<td><code>{"Lab 2": 1}</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>204</td>
+<td>0</td>
+<td><code>{"Lab 2": 1, "204": 1}</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Confira:</em> rode <code>python fila.py</code>. A primeira linha da saída é a última linha da sua tabela.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Juntar condições</h3>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Portugol</th>
+<th scope="col">Python</th>
+<th scope="col">É verdadeiro quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>e</code></td>
+<td><code>and</code></td>
+<td>as <strong>duas</strong> partes são verdadeiras</td>
+</tr>
+<tr>
+<td><code>ou</code></td>
+<td><code>or</code></td>
+<td><strong>pelo menos uma</strong> é verdadeira</td>
+</tr>
+<tr>
+<td><code>nao</code></td>
+<td><code>not</code></td>
+<td>a parte seguinte é falsa</td>
+</tr>
+</tbody>
+</table></div>
+<p>O técnico passa na sala quando o chamado está aberto <strong>e</strong> tem mais de 24 horas:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">return</span> <span class="ow">not</span> <span class="n">chamado</span><span class="p">[</span><span class="s2">"fechado"</span><span class="p">]</span> <span class="ow">and</span> <span class="n">chamado</span><span class="p">[</span><span class="s2">"horas"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">24</span>
+</pre></div>
+<p><strong>Treino rápido (3 minutos).</strong> O técnico visita ou não? (a) aberto, 26 horas; (b) fechado, 130 horas; (c) aberto, 24 horas. E se alguém trocar o <code>and</code> por <code>or</code>, quais das três respostas mudam? <em>Confira:</em> só uma recebe visita hoje. Com <code>or</code>, todas receberiam, então duas mudam.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> A sua função</h3>
+<p>O técnico quer saber qual chamado <strong>aberto</strong> espera há mais tempo. A função <code>mais_antigo</code> devolve esse chamado, e <code>None</code> se não houver nenhum aberto. <code>None</code> é o jeito do Python de dizer “nada”.</p>
+<p>Antes de programar, descreva no papel como <strong>você</strong> acharia a resposta olhando a lista de cima para baixo. Quase todo mundo faz isto:</p>
+<ol>
+<li>Começo sem nenhum escolhido.</li>
+<li>Olho um chamado por vez. Se está fechado, pulo.</li>
+<li>Se ainda não escolhi nenhum, ou se este tem mais horas que o escolhido, troco.</li>
+<li>No fim, devolvo o escolhido.</li>
+</ol>
+<p>Agora escreva no <code>fila.py</code> e rode:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_fila.py
+</pre></div>
+<p>Antes da sua função, o resultado é <code>2 failed, 3 passed</code>. No fim, <code>5 passed</code>. <em>Dica:</em> para perguntar se ainda não há escolhido, use <code>escolhido is None</code>.</p>
+<p>Guarde e envie:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Encontra o chamado aberto mais antigo"</span>
+git<span class="w"> </span>push
+</pre></div>
+<h2 id="tarefa-b-ler-as-tabelas-do-help-desk">Tarefa B — Ler as tabelas do help desk</h2>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Quatro tabelas</h3>
+<p>O <code>tabelas.sql</code> tem quatro das tabelas do help desk, resumidas. Leia com esta lista do lado:</p>
+<ul>
+<li><strong>Tabela:</strong> guarda coisas de um tipo só, como os chamados.</li>
+<li><strong>Coluna:</strong> uma informação que todas têm, como a sala.</li>
+<li><strong>Linha:</strong> uma coisa, como o chamado 41.</li>
+<li><strong>Chave primária</strong> (<code>PRIMARY KEY</code>): o que identifica cada linha e não se repete.</li>
+<li><strong>Chave estrangeira</strong> (<code>REFERENCES</code>): guarda a chave de uma linha <strong>de outra tabela</strong>.</li>
+</ul>
+<p>No chamado 41, a coluna <code>id_usuario</code> vale 2. Vá à tabela <code>usuario</code>, ache a linha 2, e está lá: quem abriu foi o Bruno. O chamado não guarda o nome dele, só o caminho até ele.</p>
+<p>Para juntar as duas numa consulta, existe o <code>JOIN</code>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="n">chamado</span><span class="mf">.</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">usuario</span><span class="mf">.</span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="n">usuario</span><span class="mf">.</span><span class="n">setor</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">chamado</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">usuario</span><span class="mf">.</span><span class="n">id_usuario</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chamado</span><span class="mf">.</span><span class="n">id_usuario</span>
+</pre></div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Quantos de cada lado</h3>
+<p>Quando duas tabelas se ligam, pergunte <strong>nos dois sentidos</strong>:</p>
+<ul>
+<li>Um chamado é aberto por quantos usuários? <strong>Um.</strong></li>
+<li>Um usuário abre quantos chamados? <strong>Nenhum, um ou vários.</strong></li>
+</ul>
+<p>Isso é a <strong>cardinalidade</strong>, aqui de um para muitos. A chave estrangeira fica sempre do lado do “muitos”, por isso ela está em <code>chamado</code>.</p>
+<p>A tabela <code>andamento</code> guarda o que foi feito em cada chamado. Ela é uma <strong>tabela fraca</strong>: um andamento não existe sozinho. O número 1 não diz nada até você saber de <strong>qual</strong> chamado é o andamento 1. Por isso, a chave dela são duas colunas juntas.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O banco também recusa</h3>
+<p>O programa abaixo monta essas tabelas na memória do computador e tenta fazer três mudanças. Não precisa de internet nem de instalar nada:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>banco.py
+</pre></div>
+<p>No fim, aparece isto:</p>
+<div class="code plain"><pre tabindex="0">UPDATE chamado SET status = 'fechado' WHERE numero = 42
+   aceito
+UPDATE chamado SET status = 'fechadoo' WHERE numero = 41
+   RECUSADO: CHECK constraint failed: status IN ('aberto', 'em atendimento', 'fechado')
+UPDATE chamado SET id_usuario = 9 WHERE numero = 41
+   RECUSADO: FOREIGN KEY constraint failed
+</pre></div>
+<p>O <code>CHECK</code> só aceita os valores da lista. A chave estrangeira só aceita um usuário que existe. O banco cuida do que é <strong>guardado</strong>. Mas ele não sabe <strong>fazer</strong> nada: não calcula se o chamado está atrasado. No <a href="../especifico1/md4.html">MD4</a>, você cria algo que guarda e faz.</p>
+<blockquote>
+<p><strong>Um banco diferente, de propósito.</strong> O <code>banco.py</code> usa o <strong>SQLite</strong>, que já vem com o Python e cabe num arquivo. O banco do help desk é o <strong>PostgreSQL</strong>, que fica num servidor e atende muita gente ao mesmo tempo. Você volta a ele na Parte 3. O SQL desta página funciona nos dois.</p>
+</blockquote>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Responda no tabelas.md</h3>
+<ol>
+<li>Quem abriu o chamado 42, e de que setor é? Diga por quais colunas você passou.</li>
+<li>Um chamado tem quantos andamentos? E um andamento é de quantos chamados?</li>
+<li>Alguém tentou gravar um segundo usuário com <code>id_usuario</code> igual a 1. O banco aceita? Por quê?</li>
+<li>A Carla vai atender vários chamados, e um chamado difícil pode ter dois técnicos. Dá para resolver com <strong>uma</strong> coluna <code>matricula</code> na tabela <code>chamado</code>? Explique o que falta.</li>
+<li>Escreva uma regra do help desk que essas tabelas <strong>não</strong> conseguem garantir.</li>
+</ol>
+<p>Guarde com <code>git add .</code>, <code>git commit -m "Responde sobre as tabelas do help desk"</code> e <code>git push</code>. Na escola, não esqueça a rotina de saída da Parte 1.</p>
+<h2 id="se-der-errado">Se der errado</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">O que apareceu</th>
+<th scope="col">Por quê</th>
+<th scope="col">Como resolver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TypeError: 'NoneType' object is not subscriptable</code></td>
+<td>A função devolveu <code>None</code>, e o teste esperava um chamado</td>
+<td>Confira se há <code>return escolhido</code>, depois do laço</td>
+</tr>
+<tr>
+<td>A função sempre devolve o primeiro chamado</td>
+<td>O <code>return</code> está dentro do <code>for</code></td>
+<td>Alinhe o <code>return</code> com o <code>for</code></td>
+</tr>
+<tr>
+<td>O teste dos fechados falha</td>
+<td>A função não olha o campo <code>fechado</code></td>
+<td>Pule os fechados antes de comparar as horas</td>
+</tr>
+<tr>
+<td><code>KeyError: 'fechados'</code></td>
+<td>O nome da chave está errado</td>
+<td>A chave é <code>fechado</code>, no singular</td>
+</tr>
+<tr>
+<td><code>FileNotFoundError</code> com <code>tabelas.sql</code></td>
+<td>O arquivo não foi copiado</td>
+<td>O <code>tabelas.sql</code> fica na mesma pasta do <code>banco.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="so-com-o-celular">Só com o celular</h2>
+<p>Os Passos 1, 2, 3, 5, 6 e 8 funcionam no papel, com os arquivos abertos no GitHub ou no canal da turma. Para o Passo 4, use o Pydroid 3 (Android) ou o a-Shell (iPhone) e confira rodando <code>print(mais_antigo(CHAMADOS))</code> no fim do arquivo: tem de aparecer o <code>Computador 5 trava</code>. O Passo 7 já traz a saída escrita. Entregue a foto do papel e o código pelo canal da turma, e ponha no GitHub na aula seguinte.</p>
+<h2 id="na-correcao">Na correção</h2>
+<p><strong>Esteja pronto para:</strong> explicar uma linha da sua <code>mais_antigo</code> escolhida na hora, e dizer onde está a chave estrangeira entre duas tabelas.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teste de mesa</td>
+<td>As quatro voltas estão certas e você explica o <code>.get</code></td>
+</tr>
+<tr>
+<td><code>mais_antigo</code></td>
+<td>Os 5 testes passam e você explica quando o escolhido troca</td>
+</tr>
+<tr>
+<td>Ligação entre tabelas</td>
+<td>Vai do chamado ao setor de quem abriu e diz por quais colunas passou</td>
+</tr>
+<tr>
+<td>Cardinalidade</td>
+<td>Responde nos dois sentidos e percebe o que falta na pergunta 4</td>
+</tr>
+</tbody>
+</table></div>
+<p class="questao" id="questao-saep-p2-1"><strong>Questão SAEP P2.1 — Média.</strong> Uma técnica escreveu esta função para somar as horas dos chamados abertos:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">def</span><span class="w"> </span><span class="nf">somar_abertos</span><span class="p">(</span><span class="n">chamados</span><span class="p">):</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">chamado</span> <span class="ow">in</span> <span class="n">chamados</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">chamado</span><span class="p">[</span><span class="s2">"fechado"</span><span class="p">]:</span>
+            <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">chamado</span><span class="p">[</span><span class="s2">"horas"</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">total</span>
+</pre></div>
+<p>Com três chamados abertos, de 5, 10 e 20 horas, nessa ordem, a função devolve 5. Por quê?</p>
+<ul class="alternativas">
+<li>A) O <code>total = 0</code> deveria estar dentro do laço.</li>
+<li>B) O <code>not</code> inverte a condição e deixa passar só os fechados.</li>
+<li>C) O <code>for</code> só percorre a lista inteira quando se usa <code>range</code>.</li>
+<li>D) O <code>return</code> está dentro do laço e encerra a função na primeira volta.</li>
+</ul>
+<p class="questao" id="questao-saep-p2-2"><strong>Questão SAEP P2.2 — Média.</strong> Numa biblioteca, um leitor pode ter vários empréstimos, e cada empréstimo é de um leitor só. Onde fica a chave estrangeira que liga as duas tabelas?</p>
+<ul class="alternativas">
+<li>A) Na tabela <code>emprestimo</code>, guardando o código do leitor.</li>
+<li>B) Na tabela <code>leitor</code>, guardando o código do empréstimo.</li>
+<li>C) Nas duas tabelas, uma apontando para a outra.</li>
+<li>D) Em nenhuma: basta repetir o nome do leitor em cada empréstimo.</li>
+</ul>
+<h2 id="antes-do-pa2-e-do-md4">Antes do PA2 e do MD4</h2>
+<ul class="checks">
+<li><code>python -m pytest test_fila.py</code> mostra <code>5 passed</code>, e o código está no GitHub</li>
+<li>Você consegue fazer o teste de mesa de um laço sem rodar o programa</li>
+<li>O <code>tabelas.md</code> está no GitHub, com as cinco respostas</li>
+<li>Você sabe achar, a partir de um chamado, o nome de quem o abriu</li>
+</ul>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="parte1.html"><span>Anterior</span><b>Parte 1</b> O help desk, o Git e o Python</a><a class="prox" href="parte3.html"><span>Próximo</span><b>Parte 3</b> A mensagem e o banco na nuvem</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#tarefa-a-ler-e-escrever-funcoes">Tarefa A — Ler e escrever funções</a></li><li class="n3"><a href="#passo-1">1. Uma lista de dicionários</a></li><li class="n3"><a href="#passo-2">2. Contar com .get</a></li><li class="n3"><a href="#passo-3">3. Juntar condições</a></li><li class="n3"><a href="#passo-4">4. A sua função</a></li><li class="n2"><a href="#tarefa-b-ler-as-tabelas-do-help-desk">Tarefa B — Ler as tabelas do help desk</a></li><li class="n3"><a href="#passo-5">5. Quatro tabelas</a></li><li class="n3"><a href="#passo-6">6. Quantos de cada lado</a></li><li class="n3"><a href="#passo-7">7. O banco também recusa</a></li><li class="n3"><a href="#passo-8">8. Responda no tabelas.md</a></li><li class="n2"><a href="#se-der-errado">Se der errado</a></li><li class="n2"><a href="#so-com-o-celular">Só com o celular</a></li><li class="n2"><a href="#na-correcao">Na correção</a></li><li class="n2"><a href="#antes-do-pa2-e-do-md4">Antes do PA2 e do MD4</a></li></ol><h3><a href="index.html">Página do caderno</a></h3><ol class="capitulos"><li class="t-geral capitulo"><a href="parte1.html"><b>Parte 1</b> O help desk, o Git e o Python</a></li><li class="t-geral capitulo"><a href="parte2.html" aria-current="page"><b>Parte 2</b> As funções e as tabelas</a></li><li class="t-geral capitulo"><a href="parte3.html"><b>Parte 3</b> A mensagem e o banco na nuvem</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no caderno</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: git push, JOIN, .env"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p>abilio_devs</p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

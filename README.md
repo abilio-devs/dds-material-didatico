@@ -17,4 +17,4 @@ As pastas de livro que aparecem na raiz só levam os endereços antigos aos novo
 © 2026 Leandro Abilio Silva. Texto, figuras e PDFs: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br).
 Código: [MIT](LICENSE-codigo.txt). Veja [LICENSE](LICENSE).
 
-abilio_devs
+[Leandro Abilio](https://abilio.dev.br/)

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TS6 O robô usa a tela: testes com Playwright | Específico II</title>
+<meta name="description" content="TS6, O robô usa a tela: testes com Playwright. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>TS6</span></p>
+<h1>O robô usa a tela: testes com Playwright</h1>
+<dl><div><dt>Tempo</dt><dd>11 aulas</dd></div><div><dt>Habilidades</dt><dd>H125, H127</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O que merece a tela</a></li><li class="n3"><a href="#passo-2">2. O primeiro teste</a></li><li class="n3"><a href="#passo-3">3. Qual botão?</a></li><li class="n3"><a href="#passo-4">4. Esperar sem dormir</a></li><li class="n3"><a href="#passo-5">5. A história da aluna</a></li><li class="n3"><a href="#passo-6">6. Duas pessoas, dois navegadores</a></li><li class="n3"><a href="#passo-7">7. O que a tela promete</a></li><li class="n3"><a href="#passo-8">8. Roupa nova e defeito novo</a></li><li class="n3"><a href="#passo-9">9. No 2.0 de vocês</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capTS06">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O <strong>caminho principal testado no navegador, sozinho</strong>. Um programa abre o Edge, entra como Ana, preenche o formulário e abre um chamado. Depois entra como Carla, assume e resolve. No fim, volta à tela da Ana e confere se ela ficou sabendo. Leva poucos segundos, e ninguém encosta no mouse.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ts6.zip" download>Baixar os arquivos do TS6</a></p><details><summary>Ver a lista (20 arquivos)</summary><ul><li><a href="codigo/ts6/lista/achar.spec.ts">lista/achar.spec.ts</a></li><li><a href="codigo/ts6/lista/frageis.spec.ts">lista/frageis.spec.ts</a></li><li><a href="codigo/ts6/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ts6/oficina/ferramentas.html">oficina/ferramentas.html</a></li><li><a href="codigo/ts6/robo/.gitignore">robo/.gitignore</a></li><li><a href="codigo/ts6/robo/package-lock.json">robo/package-lock.json</a></li><li><a href="codigo/ts6/robo/package.json">robo/package.json</a></li><li><a href="codigo/ts6/robo/playwright.config.ts">robo/playwright.config.ts</a></li><li><a href="codigo/ts6/robo/testes/pessoas.ts">robo/testes/pessoas.ts</a></li><li><a href="codigo/ts6/robo/testes/primeiro.spec.ts">robo/testes/primeiro.spec.ts</a></li><li><a href="codigo/ts6/treino4/bonita/assets/index-DPQwGfqO.css">treino4/bonita/assets/index-DPQwGfqO.css</a></li><li><a href="codigo/ts6/treino4/bonita/assets/index-DnqJyKCl.js">treino4/bonita/assets/index-DnqJyKCl.js</a></li><li><a href="codigo/ts6/treino4/bonita/index.html">treino4/bonita/index.html</a></li><li><a href="codigo/ts6/treino4/certa/assets/index-BYyLtyoW.css">treino4/certa/assets/index-BYyLtyoW.css</a></li><li><a href="codigo/ts6/treino4/certa/assets/index-C6N4eYKz.js">treino4/certa/assets/index-C6N4eYKz.js</a></li><li><a href="codigo/ts6/treino4/certa/index.html">treino4/certa/index.html</a></li><li><a href="codigo/ts6/treino4/ligar.mjs">treino4/ligar.mjs</a></li><li><a href="codigo/ts6/treino4/nova/assets/index-BYyLtyoW.css">treino4/nova/assets/index-BYyLtyoW.css</a></li><li><a href="codigo/ts6/treino4/nova/assets/index-CJxXFQpT.js">treino4/nova/assets/index-CJxXFQpT.js</a></li><li><a href="codigo/ts6/treino4/nova/index.html">treino4/nova/index.html</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Numa fábrica de cadeiras, uma máquina senta em cada modelo novo milhares de vezes. Ela não mede a madeira nem lê o projeto. Ela <strong>senta</strong>, porque é isso que as pessoas fazem com cadeiras.</p>
+<p>O robô do <a href="ts5.html">TS5</a> mediu a madeira: a API estava perfeita. Mesmo assim, uma aluna escreveu: “cliquei em Abrir chamado e nada aconteceu”. O robô de hoje senta na cadeira.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copie a pasta <code>codigo-TS6</code> do material para o seu computador, com o nome <code>ts6</code>. Ela tem quatro partes: <code>robo</code>, <code>treino4</code>, <code>lista</code> e <code>oficina</code>. O <code>robo</code> precisa ficar <strong>ao lado</strong> do <code>treino4</code>.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> O que merece a tela</h3><p> Um teste de tela é o que mais se parece com a vida real. É também o mais lento e o que mais quebra. Na pirâmide do <a href="ts5.html">TS5</a>, ele fica perto do topo: são <strong>poucos</strong>.</p>
+<p>Façam uma lista de tudo o que uma pessoa faz no Help Desk 2.0. Depois, passem cada item por três perguntas:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Pergunta</th>
+<th scope="col">Se a resposta é sim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Se isso parar, a escola para de usar o sistema?</td>
+<td>Merece a tela</td>
+</tr>
+<tr>
+<td>O defeito pode morar só na tela, como um botão que não chama ninguém?</td>
+<td>Merece a tela</td>
+</tr>
+<tr>
+<td>Um teste da API ou de unidade já prova isso, mais rápido?</td>
+<td>Fica lá embaixo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os oito limites do problema, por exemplo, já estão no robô da API. Na tela, basta <strong>um</strong> erro, para provar que a mensagem aparece.</p>
+<p><em>Confira:</em> sobraram menos de dez itens? Qual deles vocês escolheriam se só pudessem ter um?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> O primeiro teste</h3><p> O <strong>Playwright</strong> é uma biblioteca que dirige um navegador. Aqui, ele usa o Edge que já está no computador. Entrem na pasta <code>robo</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>ts6/robo
+npm<span class="w"> </span>install
+npm<span class="w"> </span>run<span class="w"> </span>robo
+</pre></div>
+<p>Um teste passou, e vocês não viram nada: o navegador trabalhou escondido. Agora assistam, e depois rodem passo a passo:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">npm<span class="w"> </span>run<span class="w"> </span>ver
+npm<span class="w"> </span>run<span class="w"> </span>passo
+</pre></div>
+<p>O <code>passo</code> abre uma janela com a lista de testes. Cada linha do teste ganha uma fotografia da tela naquele instante. Abram o <code>primeiro.spec.ts</code>:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nx">test</span><span class="p">(</span><span class="s2">"a página pede para entrar"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">page</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="kr">goto</span><span class="p">(</span><span class="s2">"/"</span><span class="p">);</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">expect</span><span class="p">(</span><span class="nx">page</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s2">"heading"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"Entrar"</span><span class="w"> </span><span class="p">})).</span><span class="nx">toBeVisible</span><span class="p">();</span>
+<span class="p">});</span>
+</pre></div>
+<p>O <code>page</code> é uma aba nova, sem memória das outras. O <code>await</code> aparece em quase toda linha, porque o navegador demora, e o teste precisa esperar por ele.</p>
+<p>Quem ligou o sistema? O próprio robô. Leiam o <code>playwright.config.ts</code>: a parte <code>webServer</code> liga o <code>treino4</code>, que é a tela do 2.0 com uma API de mentira. Quando o teste acaba, ela desliga.</p>
+<p><em>Confira:</em> troquem <code>Entrar</code> por <code>Sair</code> e rodem. Quanto tempo o robô insistiu antes de desistir? Na pasta <code>test-results</code> há uma foto do momento da falha. Desfaçam.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o que o teste de tela prova</span></div>
+<p>Ele atravessa <strong>tudo</strong>: o botão, o formulário, o pedido, a API, a resposta e o desenho da resposta. Verde quer dizer que as peças se entendem. Vermelho não diz qual delas errou. Por isso ele não substitui os testes de baixo: um acusa o problema, os outros apontam o lugar.</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Qual botão?</h3><p> Para clicar, o robô precisa <strong>achar</strong>. É a parte mais difícil do capítulo. Há várias formas de apontar o mesmo botão, e elas não envelhecem do mesmo jeito:</p>
+<figure id="figura-ts6-1"><a aria-label="Ampliar a figura TS6.1" class="ampliar" href="figuras/figTS61.webp"><img alt="Escada de cinco degraus, do mais firme ao mais frágil. 1, papel e nome: o botão chamado Entrar. 2, rótulo: o campo Senha. 3, texto: o aviso Com Carla. 4, data-testid: uma etiqueta combinada com quem programa. 5, CSS: o terceiro item da caixa azul. Embaixo: os três primeiros a pessoa também usa. O último só o código vê.. Desçam a escada só quando o degrau de cima não servir." height="644" loading="lazy" src="figuras/figTS61.webp" width="1600"/></a><figcaption><b>Figura TS6.1</b> Desçam a escada só quando o degrau de cima não servir.</figcaption></figure>
+<p>Ninguém diz “clique no terceiro elemento da segunda caixa”. A gente diz “clique em Entrar”. O robô deve falar igual:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nx">page</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s2">"button"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"Entrar"</span><span class="w"> </span><span class="p">})</span>
+<span class="nx">page</span><span class="p">.</span><span class="nx">getByLabel</span><span class="p">(</span><span class="s2">"Senha"</span><span class="p">)</span>
+<span class="nx">page</span><span class="p">.</span><span class="nx">getByText</span><span class="p">(</span><span class="s2">"Com Carla"</span><span class="p">)</span>
+</pre></div>
+<blockquote>
+<p><em>“To make tests resilient, we recommend prioritizing user-facing attributes and explicit contracts.”</em></p>
+<p><em>Best Practices</em>, documentação do Playwright, em inglês. Licença Apache 2.0.</p>
+</blockquote>
+<p><em>Palavras para ajudar:</em> <em>resilient</em>, que aguenta mudança; <em>prioritizing</em>, dar preferência a; <em>user-facing</em>, voltado para quem usa; <em>explicit contracts</em>, combinados escritos. <em>Pergunta:</em> que degrau da figura é o “combinado escrito”?</p>
+<p>Criem o <code>entrar.spec.ts</code> com o primeiro teste: ir para <code>/</code>, preencher Usuário e Senha com <code>.fill("…")</code>, clicar em Entrar com <code>.click()</code> e conferir o título “Meus chamados”. A conta é <code>ana</code>, e a senha inventada está no <code>pessoas.ts</code>.</p>
+<p><em>Confira:</em> passou? Agora tentem achar o campo Senha pelo rótulo “senha”, em minúsculas. Também funciona? O Playwright procura um <strong>pedaço</strong> do nome, e não liga para maiúsculas. Guardem isso: vai custar caro no Passo 5.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">se o robô não acha, talvez ninguém ache</span></div>
+<p><code>getByLabel</code> e <code>getByRole</code> leem o mesmo que um leitor de tela lê para uma pessoa cega. Um campo que só pode ser achado por CSS é um campo mudo. Antes de descer a escada, considere consertar a <strong>tela</strong>.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Abra um site qualquer e escolha três coisas clicáveis. Escreva como o robô acharia cada uma, pelo degrau mais alto possível. <em>Confira:</em> alguma é só um desenho, sem nome? Como uma pessoa cega saberia o que ela faz?</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Esperar sem dormir</h3><p> Quando a tela demora, a saída preguiçosa é uma pausa:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">waitForTimeout</span><span class="p">(</span><span class="mf">3000</span><span class="p">);</span><span class="w">   </span><span class="c1">// não faça isto</span>
+</pre></div>
+<p>Três segundos são demais quando a máquina está rápida, e de menos quando está lenta. O robô fica devagar <strong>e</strong> falha. No Playwright, quem confere já espera:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">await</span><span class="w"> </span><span class="nx">expect</span><span class="p">(</span><span class="nx">page</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s2">"heading"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"Meus chamados"</span><span class="w"> </span><span class="p">})).</span><span class="nx">toBeVisible</span><span class="p">();</span>
+</pre></div>
+<p>Essa linha pergunta de novo, várias vezes, até dar certo ou até passar o limite de três segundos. Se der certo em um décimo, segue em um décimo. O <code>click</code> e o <code>fill</code> também esperam o elemento aparecer e ficar pronto.</p>
+<p>O <code>await</code> é o que faz isso valer. Sem ele, o teste passa por cima da conferência.</p>
+<p>Quase todo teste começa entrando. Passem esses passos para o <code>entrarComo</code>, no <code>pessoas.ts</code>. Ele termina <strong>conferindo</strong> que entrou:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">await</span><span class="w"> </span><span class="nx">expect</span><span class="p">(</span><span class="nx">page</span><span class="p">.</span><span class="nx">getByText</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">pessoa</span><span class="si">}</span><span class="sb">,`</span><span class="p">)).</span><span class="nx">toBeVisible</span><span class="p">();</span>
+</pre></div>
+<p>Escrevam mais dois testes no <code>entrar.spec.ts</code>: a senha errada mostra o aviso e não entra; quem sai precisa entrar de novo.</p>
+<p><em>Confira:</em> o aviso é um <code>alert</code>, e o robô o acha com <code>page.getByRole("alert")</code>. No teste da saída, o título “Meus chamados” sumiu mesmo? A conferência de que algo <strong>não</strong> está na tela é <code>toBeHidden()</code>.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Diga o que esperar, no lugar da pausa: (a) depois de pagar com Pix; (b) depois de mandar uma foto; (c) depois de apagar um item da lista. <em>Confira:</em> em (c), você espera algo aparecer ou sumir?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> A história da aluna</h3><p> Escrevam o <code>abrirChamado</code>, no <code>pessoas.ts</code>. Ele clica no link “Novo chamado”, preenche a sala e o problema, responde às duas perguntas e clica no botão. As respostas são botões de rádio dentro de um grupo:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s2">"link"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"Novo chamado"</span><span class="w"> </span><span class="p">}).</span><span class="nx">click</span><span class="p">();</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">getByLabel</span><span class="p">(</span><span class="s2">"Sala"</span><span class="p">).</span><span class="nx">fill</span><span class="p">(</span><span class="s2">"Lab 2"</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">getByLabel</span><span class="p">(</span><span class="s2">"O que aconteceu?"</span><span class="p">).</span><span class="nx">fill</span><span class="p">(</span><span class="nx">problema</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s2">"group"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"Afeta a sala inteira?"</span><span class="w"> </span><span class="p">}).</span><span class="nx">getByLabel</span><span class="p">(</span><span class="s2">"Sim"</span><span class="p">).</span><span class="nx">check</span><span class="p">();</span>
+</pre></div>
+<p>Terminem a função e criem o <code>caminho.spec.ts</code>. Ana entra, abre um chamado com o texto <code>unico("Sem internet")</code> e chega à página dele:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">await</span><span class="w"> </span><span class="nx">expect</span><span class="p">(</span><span class="nx">page</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s2">"heading"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="sr">/^Chamado \d+$/</span><span class="w"> </span><span class="p">})).</span><span class="nx">toBeVisible</span><span class="p">();</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">expect</span><span class="p">(</span><span class="nx">page</span><span class="p">.</span><span class="nx">getByText</span><span class="p">(</span><span class="nx">problema</span><span class="p">)).</span><span class="nx">toBeVisible</span><span class="p">();</span>
+</pre></div>
+<p>O que está entre barras é uma expressão regular: “Chamado”, um espaço e só números até o fim. O número muda a cada rodada, e o teste não pode depender dele.</p>
+<p>Passou? Desconfiem. Rodem o mesmo teste vinte vezes:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">npm<span class="w"> </span>run<span class="w"> </span>robo<span class="w"> </span>--<span class="w"> </span>caminho<span class="w"> </span>--repeat-each<span class="o">=</span><span class="m">20</span>
+</pre></div>
+<p>Em muitos computadores, alguns ficam vermelhos. No nosso, foram 9 em 30. Abram uma falha com <code>npm run relatorio</code> e olhem a foto: onde o robô escreveu “Lab 2”?</p>
+<p>No campo de <strong>busca</strong> da fila. O rótulo dele é “Buscar por <strong>sala</strong> ou problema”, e o Playwright aceita um pedaço do nome. O robô clicou no link e, antes de a página trocar, achou um campo com “sala” no nome. Peçam o nome exato:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">getByLabel</span><span class="p">(</span><span class="s2">"Sala"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">exact</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">}).</span><span class="nx">fill</span><span class="p">(</span><span class="s2">"Lab 2"</span><span class="p">);</span>
+</pre></div>
+<p><em>Confira:</em> rodem as vinte de novo. Todas verdes? Se nunca falhou aí, a linha estava certa ou vocês tiveram sorte?</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o teste que às vezes falha tem uma causa</span></div>
+<p>Rodar de novo até passar esconde a causa. Repetir de propósito a <strong>mostra</strong>. As duas mais comuns na tela são as deste capítulo: um localizador que serve para duas coisas e uma pausa que aposta corrida com a página.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Duas pessoas, dois navegadores</h3><p> Um chamado só termina quando duas pessoas usam o sistema. Se a Carla entrar na mesma aba, a Ana sai. O robô abre dois <strong>contextos</strong>, que não dividem a sessão, como dois computadores:</p>
+<figure id="figura-ts6-2"><a aria-label="Ampliar a figura TS6.2" class="ampliar" href="figuras/figTS62.webp"><img alt="Duas janelas lado a lado, uma da Ana e uma da Carla, com quatro momentos numerados. 1, Ana abre o chamado. 2, Carla acha na fila e assume. 3, Carla marca como resolvido. 4, Ana recarrega e lê: Resolvido, confira se ficou bom. Embaixo: o caminho só termina quando a Ana fica sabendo.. O caminho principal inteiro, em um teste só." height="687" loading="lazy" src="figuras/figTS62.webp" width="1600"/></a><figcaption><b>Figura TS6.2</b> O caminho principal inteiro, em um teste só.</figcaption></figure>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nx">test</span><span class="p">(</span><span class="s2">"do pedido ao conserto: Ana abre, Carla resolve e Ana fica sabendo"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">browser</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">ana</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">browser</span><span class="p">.</span><span class="nx">newContext</span><span class="p">()).</span><span class="nx">newPage</span><span class="p">();</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">carla</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">browser</span><span class="p">.</span><span class="nx">newContext</span><span class="p">()).</span><span class="nx">newPage</span><span class="p">();</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">problema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">unico</span><span class="p">(</span><span class="s2">"Sem internet"</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">test</span><span class="p">.</span><span class="nx">step</span><span class="p">(</span><span class="s2">"Ana abre o chamado"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">entrarComo</span><span class="p">(</span><span class="nx">ana</span><span class="p">,</span><span class="w"> </span><span class="s2">"Ana"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">abrirChamado</span><span class="p">(</span><span class="nx">ana</span><span class="p">,</span><span class="w"> </span><span class="nx">problema</span><span class="p">);</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">expect</span><span class="p">(</span><span class="nx">ana</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s2">"heading"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="sr">/^Chamado \d+$/</span><span class="w"> </span><span class="p">})).</span><span class="nx">toBeVisible</span><span class="p">();</span>
+<span class="w">  </span><span class="p">});</span>
+</pre></div>
+<p>Escrevam os outros dois passos. A Carla acha o link com aquele problema, clica em “Assumir”, vê “Com Carla” e clica em “Marcar como resolvido”. A Ana recarrega, com <code>ana.reload()</code>, e lê “Resolvido: confira se ficou bom”.</p>
+<p>O <code>test.step</code> dá nome a cada parte. Se a segunda falhar, o relatório diz qual foi.</p>
+<p><em>Confira:</em> rodem com <code>npm run ver</code>. Aparecem duas janelas? Por que o problema precisa de um texto que ninguém mais usou?</p>
+<p><strong>Treino rápido (4 minutos).</strong> Pense num aplicativo de entrega de comida. Escreva o caminho principal com <strong>três</strong> pessoas: quem pede, a cozinha e quem entrega. <em>Confira:</em> qual é a última coisa que se confere, e na tela de quem?</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O que a tela promete</h3><p> O caminho feliz está de pé. Faltam as promessas que só a tela faz. Dividam entre a dupla, em dois arquivos:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Arquivo</th>
+<th scope="col">Teste</th>
+<th scope="col">Dica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fila.spec.ts</code></td>
+<td>A busca por <code>BIBLIOTECA</code> acha “Biblioteca”</td>
+<td>O que devia sumir sumiu?</td>
+</tr>
+<tr>
+<td><code>fila.spec.ts</code></td>
+<td>Ana não vê o botão “Assumir”</td>
+<td>Confira antes que a página abriu</td>
+</tr>
+<tr>
+<td><code>fila.spec.ts</code></td>
+<td>Sem servidor, a fila avisa e deixa tentar de novo</td>
+<td>O código está logo abaixo</td>
+</tr>
+<tr>
+<td><code>formulario.spec.ts</code></td>
+<td>Vazio, o formulário diz o que falta</td>
+<td>Ele continua na mesma página?</td>
+</tr>
+<tr>
+<td><code>formulario.spec.ts</code></td>
+<td>Dá para abrir um chamado só com o teclado</td>
+<td><code>page.keyboard.press("Tab")</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A dica da segunda linha vale ouro. Numa página em branco, nenhum botão aparece, e o teste “não vê o Assumir” passa. Antes de conferir uma <strong>ausência</strong>, confiram uma presença.</p>
+<p>Para o terceiro, ninguém precisa puxar o cabo. O robô corta só aquele pedido:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">route</span><span class="p">(</span><span class="s2">"**/api/chamados"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">pedido</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">pedido</span><span class="p">.</span><span class="nx">abort</span><span class="p">());</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s2">"button"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"Atualizar"</span><span class="w"> </span><span class="p">}).</span><span class="nx">click</span><span class="p">();</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">expect</span><span class="p">(</span><span class="nx">page</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s2">"alert"</span><span class="p">)).</span><span class="nx">toContainText</span><span class="p">(</span><span class="s2">"Não consegui falar com o servidor"</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">unroute</span><span class="p">(</span><span class="s2">"**/api/chamados"</span><span class="p">);</span>
+</pre></div>
+<p><em>Confira:</em> a referência tem nove testes, além do primeiro. Quantos vocês têm, e quanto tempo levam juntos?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Um teste confere que a mensagem “Saldo insuficiente” <strong>não</strong> aparece. Escreva três situações em que ele passa com o sistema quebrado. <em>Confira:</em> que presença você conferiria antes?</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Roupa nova e defeito novo</h3><p> O <code>treino4</code> tem três versões. A <strong>bonita</strong> faz tudo igual, com outra aparência: mudaram as cores, a ordem do menu, as classes e os <code>id</code>. Rodem sem mexer nos testes:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nv">VERSAO</span><span class="o">=</span>bonita<span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>robo
+</pre></div>
+<p>Ficou algum vermelho? Então aquele localizador estava embaixo na escada. Consertem o <strong>teste</strong>, porque a tela não tem culpa.</p>
+<p>Agora chegou a <strong>nova</strong>, com “só uns ajustes”:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nv">VERSAO</span><span class="o">=</span>nova<span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>robo
+npm<span class="w"> </span>run<span class="w"> </span>relatorio
+</pre></div>
+<p>São <strong>seis</strong> defeitos. Cada falha do relatório traz uma foto e um rastro, o <em>trace</em>, que mostra a tela antes e depois de cada linha. Um aviso: um defeito pode esconder outro. Se o robô para no campo Sala, ele nunca chega ao botão. Troquem aquela linha por <code>page.locator("#sala")</code>, <strong>só para investigar</strong>, e vejam o que aparece depois. Em seguida, desfaçam.</p>
+<p>Registrem uma Issue para cada um, como no <a href="ts4.html">TS4</a>: título, passos, esperado, obtido e a foto.</p>
+<p><em>Confira:</em> acharam os seis? Qual deles é a história da aluna? Qual atinge primeiro quem usa um leitor de tela?</p>
+<h3 class="passo" id="passo-9"><span class="num">9</span> No 2.0 de vocês</h3><p> Liguem o Help Desk 2.0 da equipe no ambiente de teste, com a API, o banco e a tela. Apontem o robô para ele:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nv">ALVO</span><span class="o">=</span>http://127.0.0.1:5173<span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>robo
+</pre></div>
+<p>As contas do <code>pessoas.ts</code> precisam existir <strong>só</strong> nesse ambiente. Se a equipe usa outras, troquem ali. Se a senha não for inventada, ela não entra no arquivo.</p>
+<p>Cada vermelho tem um dos quatro donos do <a href="ts5.html">TS5</a>: o sistema, o teste, o ambiente ou o esperado. Escrevam o dono antes de consertar.</p>
+<p>Fechem com um <code>README.md</code> na pasta do robô: o que ligar, que comando rodar, quanto demora, o que ele cobre e o que <strong>não</strong> olha. Combinem quando rodar. Os testes de unidade e de API rodam a toda hora. Os de tela rodam antes de juntar no ramo principal e antes de liberar uma versão.</p>
+<p><em>Confira:</em> outra equipe consegue rodar o robô de vocês, seguindo só o <code>README.md</code>?</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">mande a foto, e não o susto</span></div>
+<p>“O teste quebrou aqui” não ajuda ninguém. Mande quatro coisas: o nome do teste, o passo em que parou, a foto e o que mudou desde a última vez que passou. Quem recebe começa pelo lugar certo.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Chromium distribution 'msedge' is not found</code></td>
+<td>O Edge não está neste computador</td>
+<td>Avise o professor. Não instale outro por conta própria</td>
+</tr>
+<tr>
+<td><code>strict mode violation</code></td>
+<td>O localizador achou dois ou mais</td>
+<td>Use um nome mais completo, ou procure dentro de um grupo</td>
+</tr>
+<tr>
+<td><code>Test timeout of 15000ms exceeded … waiting for getByLabel(…)</code></td>
+<td>O campo não existe, ou não tem rótulo</td>
+<td>Olhe a foto. Pode ser um defeito da tela</td>
+</tr>
+<tr>
+<td>Passa com <code>ver</code> e falha escondido</td>
+<td>Alguma linha aposta corrida com a página</td>
+<td>Procure pausa fixa e <code>await</code> esquecido</td>
+</tr>
+<tr>
+<td>Verde mesmo com a tela errada</td>
+<td>Faltou o <code>await</code> antes do <code>expect</code></td>
+<td>Ponha, e quebre a tela de propósito para conferir</td>
+</tr>
+<tr>
+<td>Falha uma vez em cada dez</td>
+<td>Localizador que serve para duas coisas</td>
+<td><code>--repeat-each=20</code> e a foto da falha</td>
+</tr>
+<tr>
+<td><code>8094 is already used</code></td>
+<td>O treino ficou ligado em outra janela</td>
+<td>Feche a outra janela</td>
+</tr>
+<tr>
+<td><code>Cannot find module … ligar.mjs</code></td>
+<td>O <code>robo</code> não está ao lado do <code>treino4</code></td>
+<td>Copie as duas pastas juntas</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Cole numa IA só o texto “escreva um teste Playwright para abrir um chamado”. Conte as pausas fixas, os seletores de CSS e as conferências. Ela não viu a tela, então inventa nomes de classe.</p>
+<p>Agora descreva a tela em palavras, com os rótulos e os botões, e peça só <code>getByRole</code> e <code>getByLabel</code>. Melhora muito. Rode vinte vezes antes de acreditar. E um cuidado: quando o teste falha, é comum ela propor um tempo de espera maior. Isso não explica nada. Pergunte <strong>o que</strong> o robô estava vendo naquele momento, e responda com a foto.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Abra um aplicativo que você usa todo dia e ligue o leitor de tela: TalkBack no Android, VoiceOver no iPhone. Procure antes como desligar. Toque em cinco botões. O que ele lê em cada um? “Botão, sem rótulo” é o que o robô e uma pessoa cega encontram. Escreva qual botão você consertaria primeiro, e com que nome.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teste de ponta a ponta</td>
+<td>End-to-end test (E2E)</td>
+</tr>
+<tr>
+<td>Localizador</td>
+<td>Locator</td>
+</tr>
+<tr>
+<td>Papel e nome</td>
+<td>Role and name</td>
+</tr>
+<tr>
+<td>Rótulo</td>
+<td>Label</td>
+</tr>
+<tr>
+<td>Espera automática</td>
+<td>Auto-waiting</td>
+</tr>
+<tr>
+<td>Navegador escondido</td>
+<td>Headless browser</td>
+</tr>
+<tr>
+<td>Contexto do navegador</td>
+<td>Browser context</td>
+</tr>
+<tr>
+<td>Rastro</td>
+<td>Trace</td>
+</tr>
+<tr>
+<td>Teste instável</td>
+<td>Flaky test</td>
+</tr>
+<tr>
+<td>Caminho principal</td>
+<td>Critical path, happy path</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Entrar pela tela em todo teste custa tempo. O Playwright pode entrar <strong>uma</strong> vez, guardar a sessão num arquivo e começar os outros testes já dentro. Procurem por <code>storageState</code> na documentação e façam isso para a Ana e para a Carla. <em>Confira:</em> quanto tempo o conjunto ganhou? O arquivo da sessão está no <code>.gitignore</code>? Por que ele vale tanto quanto uma senha?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ts6</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Que andar?</strong> Diga se é teste de unidade, de API ou de tela: (a) a conta do prazo; (b) o 409 de quem assume duas vezes; (c) o botão “Abrir chamado” leva à página nova. <em>Confira:</em> há um de cada.</li>
+<li><strong>O degrau.</strong> Escreva o localizador: (a) o botão Sair; (b) o campo Usuário; (c) o aviso “Nenhum chamado para mostrar.”. <em>Confira:</em> nenhum usa classe nem <code>id</code>.</li>
+<li><strong>O que falta?</strong> <code>expect(page.getByText("Salvo")).toBeVisible();</code> <em>Confira:</em> é uma palavra só. O que acontece sem ela?</li>
+<li><strong>Traduza.</strong> <code>expect(locator).toBeVisible() failed</code>, com <code>Timeout: 3000ms</code> logo abaixo. Diga em português o que o robô fez nesses três segundos. <em>Confira:</em> a frase tem a palavra “várias”?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Voltar.</strong> Escreva um teste que abre um chamado da fila e volta com <code>page.goBack()</code>. <em>Confira:</em> a busca que estava escrita continua lá?</li>
+<li><strong>O endereço errado.</strong> Vá para <code>/chamados/999999</code>, já dentro do sistema. <em>Confira:</em> a página avisa? O teste confere o aviso ou só que nada quebrou?</li>
+<li><strong>No bolso.</strong> Ponha <code>await page.setViewportSize({ width: 360, height: 740 })</code> no começo do teste do formulário vazio. <em>Confira:</em> passa? O que o robô <strong>não</strong> percebe sobre essa tela apertada?</li>
+<li><strong>O gravador.</strong> Com o treino ligado em outra janela, rode <code>npx playwright codegen --channel=msedge http://127.0.0.1:8094</code> e abra um chamado. <em>Confira:</em> que linhas do código gravado você apagaria? Alguma conferência foi escrita?</li>
+<li><strong>O clique duplo.</strong> Troque o clique em “Abrir chamado” por <code>dblclick()</code>. <em>Confira:</em> quantos chamados apareceram na fila? Que capítulo cuidou disso?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>A demora.</strong> Com o <code>page.route</code>, faça a API esperar dois segundos antes de responder. <em>Confira:</em> a tela mostra “Buscando os chamados…”? O teste confere essa mensagem <strong>e</strong> que ela some?</li>
+<li><strong>O rascunho que ficou.</strong> Simule a falha de rede na hora de abrir o chamado. <em>Confira:</em> o texto escrito continua no formulário depois do erro?</li>
+<li><strong>Quanto vale o verde?</strong> Quebrem uma coisa na tela de vocês, sem contar à outra dupla. Ela roda o robô e tenta descobrir só pelo relatório. <em>Confira:</em> em quantos minutos? Se o robô ficou verde, que teste faltava?</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>O caminho da cantina.</strong> Escreva, em português, o caminho principal de um aplicativo de fichas para a cantina. <em>Confira:</em> tem no máximo oito passos e termina em algo que se vê?</li>
+<li><strong>Presença antes da ausência.</strong> Reescreva: “conferir que não aparece erro”. <em>Confira:</em> a frase nova falharia numa página em branco?</li>
+<li><strong>O dono do vermelho.</strong> (a) O botão mudou de “Enviar” para “Mandar”, porque o cliente pediu. (b) A API do ambiente de teste está desligada. (c) O botão Salvar não salva. (d) O teste procura o terceiro botão, e agora há quatro. <em>Confira:</em> só um é defeito do sistema.</li>
+<li><strong>Os frágeis.</strong> Copie o <code>lista/frageis.spec.ts</code> para <code>robo/testes</code>. Os 5 testes passam na versão certa e falham na bonita. Conserte cada um. <em>Confira:</em> verdes nas duas versões, sem <code>waitForTimeout</code> e sem <code>locator</code>.</li>
+<li><strong>O conselheiro.</strong> Crie o <code>achar.ts</code>, com <code>comoAchar(elemento)</code>, que devolve o melhor localizador para um elemento descrito por papel, nome, rótulo, texto, <code>testid</code> e CSS. <em>Confira:</em> os 6 testes de <code>lista/achar.spec.ts</code> passam. O que a função faz quando só há CSS, e por quê?</li>
+<li><strong>O robô humano, em grupo e sem tela.</strong> Uma pessoa desenha uma tela no papel e a esconde. Outra dá ordens, como “aperte o azul”. A terceira obedece ao pé da letra. Depois, a primeira redesenha a tela com as mesmas palavras em outros lugares. <em>Confira:</em> que ordens continuaram valendo?</li>
+<li><strong>Sem as mãos (no celular).</strong> Peça ao assistente de voz para abrir um aplicativo e apertar um botão pelo nome. <em>Confira:</em> funcionou com qual e falhou com qual? O que faltava no que falhou?</li>
+<li><strong>Troca de robôs.</strong> Rode o robô de outra dupla contra a versão nova. <em>Confira:</em> ele achou algum defeito que o de vocês não achou? Que linha fez a diferença?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>As ferramentas do bairro.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>As regras estão no <code>oficina/RECADOS.md</code>. A página é a <code>oficina/ferramentas.html</code>. <strong>Não abra o código antes da etapa 6.</strong></p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Escolher (10 min)</td>
+<td>Leia o recado do Seu Osvaldo. Que caminho é o principal?</td>
+<td>Uma frase, com começo e fim</td>
+</tr>
+<tr>
+<td>2. Abrir (10 min)</td>
+<td>Um <code>ferramentas.spec.ts</code>, na pasta <code>robo/testes</code>, que abre a página</td>
+<td>O endereço está logo abaixo</td>
+</tr>
+<tr>
+<td>3. O caminho (15 min)</td>
+<td>Pegar uma ferramenta e conferir quem está com ela</td>
+<td>Como achar o botão <strong>daquela</strong> ferramenta?</td>
+</tr>
+<tr>
+<td>4. As recusas (20 min)</td>
+<td>Dias, nome e o limite de duas</td>
+<td>Toda recusa confere o motivo <strong>e</strong> que nada foi emprestado</td>
+</tr>
+<tr>
+<td>5. A escada da Marlene (10 min)</td>
+<td>Um teste que conta a história do recado</td>
+<td>Ele fica vermelho</td>
+</tr>
+<tr>
+<td>6. Abrir o código (20 min)</td>
+<td>Conserte um defeito por commit</td>
+<td>São cinco</td>
+</tr>
+<tr>
+<td>7. A surpresa (10 min)</td>
+<td>“Agora a página é azul, e os cartões viraram uma tabela”</td>
+<td>Que linhas do seu robô mudam?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para abrir a página: <code>await page.goto(new URL("../../oficina/ferramentas.html", import.meta.url).href)</code>. Para achar um cartão: <code>page.getByRole("listitem").filter({ hasText: "Escada" })</code>.</p>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>A foto que compara.</strong> O Playwright guarda uma foto da tela e acusa qualquer diferença, com <code>toHaveScreenshot</code>. Que defeitos isso acha, que os seus testes não acham? E quantos alarmes falsos daria na versão bonita?</li>
+<li><strong>Três navegadores.</strong> O Playwright também dirige o Firefox e o motor do Safari. Quando vale a pena testar em todos? Que dado sobre quem usa o sistema ajudaria a decidir?</li>
+<li><strong>Os vizinhos.</strong> Procure por <strong>Selenium</strong> e <strong>Cypress</strong>. Veja um exemplo de cada um e compare como eles esperam e como acham um botão. Qual aparece mais nas vagas da sua região?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O caminho principal roda sozinho, com duas pessoas em dois contextos</li>
+<li>Nenhum teste usa pausa fixa nem depende de classe, <code>id</code> ou posição</li>
+<li>Vinte repetições seguidas, todas verdes</li>
+<li>Toda conferência de ausência vem depois de uma presença</li>
+<li>Verde nas versões certa e bonita, e os seis defeitos da nova têm Issue, com foto</li>
+<li>O robô rodou contra o 2.0 da equipe, e cada vermelho tem um dono</li>
+<li>O <code>README.md</code> diz o que ligar, o comando, o tempo e o que o robô <strong>não</strong> olha</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Por que há poucos testes de tela e muitos de unidade?</li>
+<li>Por que achar um botão pelo nome é melhor que pela posição?</li>
+<li>O que o <code>expect</code> do Playwright faz enquanto a condição não é verdadeira?</li>
+<li>Para que servem dois contextos no mesmo teste?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Reescreva sem pausa: clicar em “Salvar”, esperar cinco segundos, conferir se existe “Salvo”.</li>
+<li>Um teste confere que o botão “Excluir” não aparece para visitantes. Ele passou, e a página estava em branco. O que mudar?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“O teste falha às vezes, então pusemos três tentativas automáticas.” O que essa equipe ganhou e o que ela deixou de saber?</li>
+<li>Uma mudança só de aparência derrubou 40 testes. O que isso conta sobre os testes, e o que conta sobre a tela?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — O caminho de alguém.</strong> Observe uma pessoa da sua família usar um aplicativo para uma tarefa inteira, com a permissão dela e sem anotar dados pessoais. Escreva o caminho em até dez passos, com o nome do que ela apertou. Marque onde ela hesitou.</p>
+<p><strong>Tarefa 2 — O caminho principal do grupo.</strong> No projeto de inovação, automatizem <strong>um</strong> caminho do começo ao fim, na tela. Se o projeto não tem página na web, escolham a ferramenta que serve à tela de vocês e escrevam por quê. Rodem com um comando e levem ao ateliê do TCC.</p>
+<p><strong>Na correção, esteja pronto para:</strong> trocar a cor e a ordem dos botões na frente da turma e rodar o robô de novo.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Caminho</td>
+<td>Começa onde a pessoa começa e termina no que ela queria</td>
+</tr>
+<tr>
+<td>Localizadores</td>
+<td>Usam o que a pessoa lê na tela</td>
+</tr>
+<tr>
+<td>Espera</td>
+<td>Nenhuma pausa fixa, e vinte rodadas verdes</td>
+</tr>
+<tr>
+<td>Resultado</td>
+<td>Confere o que ficou, e não só que o clique aconteceu</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ts6-1"><strong>Questão SAEP TS6.1 — Média.</strong> Um teste de tela clica em “Gerar relatório”, espera cinco segundos e procura o título “Relatório pronto”. No computador do técnico, ele passa. No servidor, mais lento, falha em algumas execuções. Qual é a melhor correção?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Aumentar a pausa para trinta segundos em todas as máquinas.</li>
+<li><strong>B)</strong> Trocar a pausa por uma espera que termina quando o título aparece, com um tempo limite.</li>
+<li><strong>C)</strong> Executar o teste somente no computador do técnico.</li>
+<li><strong>D)</strong> Retirar a conferência do título e manter só o clique.</li>
+</ul>
+<p class="questao" id="questao-saep-ts6-2"><strong>Questão SAEP TS6.2 — Difícil.</strong> O teste de uma agenda preenche um compromisso, clica em “Salvar” e confere se o botão “Salvar” está visível. Ele passa em todas as execuções. Os usuários reclamam que os compromissos somem. Que mudança faria o teste revelar esse defeito?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Recarregar a agenda depois de salvar e conferir se o compromisso continua lá.</li>
+<li><strong>B)</strong> Conferir também se o botão tem a cor definida no projeto.</li>
+<li><strong>C)</strong> Localizar o botão pela posição, e não pelo nome.</li>
+<li><strong>D)</strong> Repetir o clique em “Salvar” até o teste falhar.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Playwright</strong>, em <a href="https://playwright.dev" rel="noopener">playwright.dev</a>, em inglês: as páginas <em>Locators</em> e <em>Best Practices</em>, de onde saiu o trecho do Passo 3.</li>
+<li><strong>Testing Library</strong>, em <a href="https://testing-library.com" rel="noopener">testing-library.com</a>, em inglês: a ordem de prioridade para achar elementos, a mesma ideia da escada, que vocês usaram nos testes de componentes do <a href="ds4.html">DS4</a>.</li>
+<li><strong>Capítulo <a href="ts5.html">TS5</a></strong>: os quatro donos do vermelho e o teste instável.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> O caminho principal está verde, com uma Ana e uma Carla. Na segunda-feira, às sete e dez, trezentas pessoas entram juntas. Uma delas não enxerga. Outra está curiosa para saber o que acontece se escrever código no campo Problema. No próximo capítulo, três perguntas e uma decisão que alguém precisa assinar: o sistema aguenta, protege e serve para todos? Então, libera ou não libera?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">O teste viu o resultado?</span></div>
+<p>Quando a questão mostra um teste de tela, procure duas coisas. Primeiro, <strong>como ele espera</strong>: pausa fixa é quase sempre a causa da falha que vai e volta. Segundo, <strong>o que ele confere</strong>: ver o botão não prova que ele funcionou. A resposta certa confere o que a pessoa queria, de preferência depois de recarregar.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ts5.html"><span>Anterior</span><b>TS5</b> O robô testa a API</a><a class="prox" href="index.html"><span>Por enquanto, é isso</span>Página do livro</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O que merece a tela</a></li><li class="n3"><a href="#passo-2">2. O primeiro teste</a></li><li class="n3"><a href="#passo-3">3. Qual botão?</a></li><li class="n3"><a href="#passo-4">4. Esperar sem dormir</a></li><li class="n3"><a href="#passo-5">5. A história da aluna</a></li><li class="n3"><a href="#passo-6">6. Duas pessoas, dois navegadores</a></li><li class="n3"><a href="#passo-7">7. O que a tela promete</a></li><li class="n3"><a href="#passo-8">8. Roupa nova e defeito novo</a></li><li class="n3"><a href="#passo-9">9. No 2.0 de vocês</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li><li class="t-lp capitulo"><a href="ds8.html"><b>DS8</b> TypeScript a fundo e React com várias telas</a></li><li class="t-lp capitulo"><a href="ds9.html"><b>DS9</b> O que cada um pode: perfis, permissões e dados pessoais</a></li><li class="t-lp capitulo"><a href="ds10.html"><b>DS10</b> Código que outros entendem: padrões de projeto e revisão</a></li><li class="t-lp capitulo"><a href="ds11.html"><b>DS11</b> O help desk no celular: aplicativo web instalável</a></li><li class="t-lp capitulo"><a href="ds12.html"><b>DS12</b> Sistemas que conversam: contrato, documentação da API e o sensor</a></li><li class="t-lp capitulo"><a href="ds13.html"><b>DS13</b> Da mudança ao ar sem susto: esteira automática e nuvem</a></li><li class="t-lp capitulo"><a href="ds14.html"><b>DS14</b> Projeto final: Help Desk 2.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Teste de Sistemas</a></li><li class="t-el capitulo"><a href="ts1.html"><b>TS1</b> O que é testar: níveis, tipos, normas e ferramentas</a></li><li class="t-el capitulo"><a href="ts2.html"><b>TS2</b> O plano de teste: do documento ao ambiente pronto</a></li><li class="t-el capitulo"><a href="ts3.html"><b>TS3</b> Casos que acham defeito: grupos, limites, decisões e estados</a></li><li class="t-el capitulo"><a href="ts4.html"><b>TS4</b> Executar, registrar e classificar: a vida de um defeito</a></li><li class="t-el capitulo"><a href="ts5.html"><b>TS5</b> O robô testa a API</a></li><li class="t-el capitulo"><a href="ts6.html" aria-current="page"><b>TS6</b> O robô usa a tela: testes com Playwright</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

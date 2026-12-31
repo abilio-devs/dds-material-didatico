@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TS5 O robô testa a API | Específico II</title>
+<meta name="description" content="TS5, O robô testa a API. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>TS5</span></p>
+<h1>O robô testa a API</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Habilidades</dt><dd>H125, H127</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O que dar ao robô</a></li><li class="n3"><a href="#passo-2">2. O primeiro pedido</a></li><li class="n3"><a href="#passo-3">3. Olhar a resposta inteira</a></li><li class="n3"><a href="#passo-4">4. Cada teste traz o seu lanche</a></li><li class="n3"><a href="#passo-5">5. Uma tabela, muitos testes</a></li><li class="n3"><a href="#passo-6">6. As doze combinações</a></li><li class="n3"><a href="#passo-7">7. Chegou a versão de terça</a></li><li class="n3"><a href="#passo-8">8. A 1.0 de verdade</a></li><li class="n3"><a href="#passo-9">9. Verde não é promessa</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capTS05">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>Um <strong>conjunto de testes da API que roda com um comando</strong>. Em segundos, ele faz mais de trinta pedidos, compara cada resposta com o que a regra manda e diz o que quebrou. Vocês o apontam para uma versão nova, para uma versão com defeito e para o Help Desk 1.0 da equipe.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ts5.zip" download>Baixar os arquivos do TS5</a></p><details><summary>Ver a lista (30 arquivos)</summary><ul><li><a href="codigo/ts5/lista/EsperarTest.java">lista/EsperarTest.java</a></li><li><a href="codigo/ts5/lista/MentirososTest.java">lista/MentirososTest.java</a></li><li><a href="codigo/ts5/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ts5/oficina/horta.py">oficina/horta.py</a></li><li><a href="codigo/ts5/robo/.gitattributes">robo/.gitattributes</a></li><li><a href="codigo/ts5/robo/.gitignore">robo/.gitignore</a></li><li><a href="codigo/ts5/robo/.mvn/wrapper/maven-wrapper.properties">robo/.mvn/wrapper/maven-wrapper.properties</a></li><li><a href="codigo/ts5/robo/mvnw">robo/mvnw</a></li><li><a href="codigo/ts5/robo/mvnw.cmd">robo/mvnw.cmd</a></li><li><a href="codigo/ts5/robo/pom.xml">robo/pom.xml</a></li><li><a href="codigo/ts5/robo/relatorio.py">robo/relatorio.py</a></li><li><a href="codigo/ts5/robo/src/test/java/robo/Api.java">robo/src/test/java/robo/Api.java</a></li><li><a href="codigo/ts5/robo/src/test/java/robo/CadastroTest.java">robo/src/test/java/robo/CadastroTest.java</a></li><li><a href="codigo/ts5/robo/src/test/java/robo/PrimeiroTest.java">robo/src/test/java/robo/PrimeiroTest.java</a></li><li><a href="codigo/ts5/robo/src/test/resources/cadastro.csv">robo/src/test/resources/cadastro.csv</a></li><li><a href="codigo/ts5/robo/src/test/resources/prioridade.csv">robo/src/test/resources/prioridade.csv</a></li><li><a href="codigo/ts5/treino3/helpdesk-treino-3.jar">treino3/helpdesk-treino-3.jar</a></li><li><a href="codigo/ts5/treino3/ligar-segunda.bat">treino3/ligar-segunda.bat</a></li><li><a href="codigo/ts5/treino3/ligar-segunda.sh">treino3/ligar-segunda.sh</a></li><li><a href="codigo/ts5/treino3/ligar-terca.bat">treino3/ligar-terca.bat</a></li><li><a href="codigo/ts5/treino3/ligar-terca.sh">treino3/ligar-terca.sh</a></li><li><a href="codigo/ts5/treino3/web/api.js">treino3/web/api.js</a></li><li><a href="codigo/ts5/treino3/web/chamado.html">treino3/web/chamado.html</a></li><li><a href="codigo/ts5/treino3/web/detalhe.js">treino3/web/detalhe.js</a></li><li><a href="codigo/ts5/treino3/web/estilo.css">treino3/web/estilo.css</a></li><li><a href="codigo/ts5/treino3/web/fila.html">treino3/web/fila.html</a></li><li><a href="codigo/ts5/treino3/web/fila.js">treino3/web/fila.js</a></li><li><a href="codigo/ts5/treino3/web/novo.html">treino3/web/novo.html</a></li><li><a href="codigo/ts5/treino3/web/novo.js">treino3/web/novo.js</a></li><li><a href="codigo/ts5/treino3/web/regras.js">treino3/web/regras.js</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Uma padaria confere a balança todo dia, às seis da manhã, com um peso de um quilo. Leva dez segundos. Ninguém escolhe um peso diferente por criatividade, e ninguém pula a segunda-feira porque está com sono.</p>
+<p>No <a href="ts4.html">TS4</a>, vocês consertaram <strong>um</strong> defeito e repetiram o roteiro inteiro. Quanto tempo levou? Se a equipe consertar dez, alguém vai pular casos. Este capítulo dá o peso de um quilo para um programa.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copie a pasta <code>codigo-TS5</code> do material para o seu computador, com o nome <code>ts5</code>. Ela tem quatro partes: <code>robo</code>, <code>treino3</code>, <code>lista</code> e <code>oficina</code>.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> O que dar ao robô</h3><p> Um robô de teste repete bem e estranha mal. Ele faz o caso 12 na milésima vez com a mesma atenção da primeira. E passa ao lado de uma tela horrível sem dizer nada, porque ninguém pediu.</p>
+<p>Abram o <code>casos.csv</code> do <a href="ts3.html">TS3</a> e marquem cada caso:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Pergunta</th>
+<th scope="col">Se a resposta é sim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vai ser repetido a cada versão?</td>
+<td>Robô</td>
+</tr>
+<tr>
+<td>O esperado é um valor exato, que um programa compara?</td>
+<td>Robô</td>
+</tr>
+<tr>
+<td>Depende de achar bonito, claro ou fácil?</td>
+<td>Pessoa</td>
+</tr>
+<tr>
+<td>É a primeira vez que alguém olha isso?</td>
+<td>Pessoa, com uma carta de exploração</td>
+</tr>
+</tbody>
+</table></div>
+<p>O robô deste capítulo não abre o navegador. Ele fala direto com a <strong>API</strong>, como o <code>curl</code>:</p>
+<figure id="figura-ts5-1"><a aria-label="Ampliar a figura TS5.1" class="ampliar" href="figuras/figTS51.webp"><img alt="Pirâmide de quatro andares. Na base, a maior: unidade, uma classe por vez, centenas, em milissegundos. No meio: API, o sistema ligado, sem tela, dezenas, em segundos. Acima: tela, o navegador inteiro, poucos, em minutos. No topo: pessoa, explorar e estranhar, o que ninguém previu. Embaixo: quanto mais alto, mais parecido com o uso real, e mais caro de repetir.. Onde o robô da API mora. Ninguém vive em um andar só." height="596" loading="lazy" src="figuras/figTS51.webp" width="1600"/></a><figcaption><b>Figura TS5.1</b> Onde o robô da API mora. Ninguém vive em um andar só.</figcaption></figure>
+<p><em>Confira:</em> quantos casos do roteiro de vocês o robô pode assumir? Sobrou algum que só uma pessoa faz?</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">por que a API</span></div>
+<p>O defeito de regra mora no servidor, e não no botão. Testar por ali é rápido e não quebra quando alguém muda a cor da página. Os testes do <a href="ds7.html">DS7</a> olham a API <strong>por dentro</strong>, com dublês. Este olha <strong>por fora</strong>: o programa ligado, com o banco de verdade, como a tela o vê.</p>
+</div>
+<h3 class="passo" id="passo-2"><span class="num">2</span> O primeiro pedido</h3><p> A pasta <code>treino3</code> traz o help desk em duas versões: a de <strong>segunda</strong>, que está certa, e a de <strong>terça</strong>, que veio depois. Liguem a de segunda numa janela e deixem ligada:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>ts5/treino3
+java<span class="w"> </span>-jar<span class="w"> </span>helpdesk-treino-3.jar<span class="w"> </span>segunda
+</pre></div>
+<p>Em outra janela, rodem o robô:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>ts5/robo
+./mvnw<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-Dtest<span class="o">=</span>PrimeiroTest
+</pre></div>
+<p>Na primeira vez, o Maven baixa as bibliotecas. Depois, <code>./mvnw -o test</code> roda sem internet. O teste usa o <strong>REST Assured</strong>, uma biblioteca de Java feita para testar APIs. Abram o <code>PrimeiroTest.java</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">given</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">baseUri</span><span class="p">(</span><span class="n">Api</span><span class="p">.</span><span class="na">ENDERECO</span><span class="p">)</span>
+<span class="p">.</span><span class="na">when</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="s">"/api/chamados/1"</span><span class="p">)</span>
+<span class="p">.</span><span class="na">then</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">statusCode</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">body</span><span class="p">(</span><span class="s">"sala"</span><span class="p">,</span><span class="w"> </span><span class="n">equalTo</span><span class="p">(</span><span class="s">"Biblioteca"</span><span class="p">));</span>
+</pre></div>
+<p>É um caso de teste do <a href="ts3.html">TS3</a>, com outra roupa. <code>given</code> é a preparação, <code>when</code> é o passo e <code>then</code> é o esperado.</p>
+<blockquote>
+<p><em>“Since APIs lack a GUI, API testing is performed at the message layer.”</em></p>
+<p><em>API testing</em>, Wikipedia, em inglês. Licença CC BY-SA 4.0.</p>
+</blockquote>
+<p><em>Palavras para ajudar:</em> <em>since</em>, aqui, é já que; <em>lack</em>, não têm; <em>GUI</em>, tela com botões; <em>is performed</em>, é feito; <em>message layer</em>, camada das mensagens. <em>Pergunta:</em> no nosso caso, que mensagens são essas? Onde vocês já as viram, no navegador?</p>
+<p><em>Confira:</em> troquem <code>Biblioteca</code> por outra palavra e rodem. A mensagem diz o que era esperado e o que veio? Desfaçam. Agora desliguem o servidor e rodem de novo. É falhou ou é <strong>bloqueado</strong>?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Olhar a resposta inteira</h3><p> No <code>CadastroTest</code>, há um teste que só confere o código 201. É o teste mais comum do mundo, e o mais fraco. Uma resposta tem quatro lugares para olhar:</p>
+<figure id="figura-ts5-2"><a aria-label="Ampliar a figura TS5.2" class="ampliar" href="figuras/figTS52.webp"><img alt="Quatro cartões numerados. 1, o código: 201, criado. 2, o cabeçalho: application/json. 3, o corpo: sala Lab 2, situação ABERTO, atrasado false. 4, o depois: pedir o chamado de novo e ver se ficou guardado. Embaixo: quem só olha o código aceita uma recusa que mudou tudo.. Os três primeiros vêm na resposta. O quarto exige outro pedido." height="467" loading="lazy" src="figuras/figTS52.webp" width="1600"/></a><figcaption><b>Figura TS5.2</b> Os três primeiros vêm na resposta. O quarto exige outro pedido.</figcaption></figure>
+<p>Completem o teste:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">Api</span><span class="p">.</span><span class="na">abrir</span><span class="p">(</span><span class="s">"Lab 2"</span><span class="p">,</span><span class="w"> </span><span class="s">"A caixa d'água &lt;pingou&gt;"</span><span class="p">,</span><span class="w"> </span><span class="s">"n"</span><span class="p">,</span><span class="w"> </span><span class="s">"n"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">statusCode</span><span class="p">(</span><span class="mi">201</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">header</span><span class="p">(</span><span class="s">"Content-Type"</span><span class="p">,</span><span class="w"> </span><span class="n">containsString</span><span class="p">(</span><span class="s">"application/json"</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">body</span><span class="p">(</span><span class="s">"sala"</span><span class="p">,</span><span class="w"> </span><span class="n">equalTo</span><span class="p">(</span><span class="s">"Lab 2"</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">body</span><span class="p">(</span><span class="s">"problema"</span><span class="p">,</span><span class="w"> </span><span class="n">equalTo</span><span class="p">(</span><span class="s">"A caixa d'água &lt;pingou&gt;"</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">body</span><span class="p">(</span><span class="s">"situacao"</span><span class="p">,</span><span class="w"> </span><span class="n">equalTo</span><span class="p">(</span><span class="s">"ABERTO"</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">body</span><span class="p">(</span><span class="s">"atrasado"</span><span class="p">,</span><span class="w"> </span><span class="n">equalTo</span><span class="p">(</span><span class="kc">false</span><span class="p">));</span>
+</pre></div>
+<p>As palavras <code>equalTo</code> e <code>containsString</code> vêm da <code>org.hamcrest.Matchers</code>. Repare no <code>false</code>, sem aspas: o texto <code>"false"</code> <strong>não</strong> é igual a ele, e a tela sente a diferença.</p>
+<p>Agora o quarto lugar. Escrevam o <code>oQueFoiAbertoFicaGuardado</code>: abram um chamado com um problema <strong>comprido</strong>, peguem o número com <code>.extract().path("numero")</code>, peçam esse chamado com <code>Api.ver(numero)</code> e comparem o problema.</p>
+<p><em>Confira:</em> os dois passam na versão de segunda? Por que comprido, e não “O mouse sumiu”?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Uma API de biblioteca responde 200 para <code>POST /emprestimos</code>. Escreva três coisas que podem estar erradas, mesmo com o 200. <em>Confira:</em> alguma delas exige um segundo pedido?</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Cada teste traz o seu lanche</h3><p> O <code>PrimeiroTest</code> conta com um chamado 1, da Biblioteca, que já estava lá. E se alguém ligar um banco vazio? E se outro teste fechar esse chamado?</p>
+<p>Um bom teste <strong>cria</strong> o que vai usar, com um número só dele. Assim, ele roda sozinho, em qualquer ordem, duas vezes seguidas.</p>
+<p>Onde a API mora também não pode estar espalhado. O <code>Api.java</code> guarda o endereço num lugar só, e o comando troca:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">./mvnw<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-Dapi<span class="o">=</span>http://localhost:8091
+</pre></div>
+<p><em>Confira:</em> rodem o conjunto duas vezes sem desligar o servidor. Continua verde? Leiam o <code>preparar()</code> do <code>Api.java</code>. O que ele recusa, e que desastre isso evita?</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o robô não brinca no sistema de verdade</span></div>
+<p>Ele abre dezenas de chamados com nome inventado. Num sistema em uso, a equipe correria para salas que não têm problema nenhum. Teste automático tem ambiente próprio, dados inventados e uma trava que impede o endereço errado.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Uma tabela, muitos testes</h3><p> Os quatro limites do problema e os da sala fazem o mesmo caminho, com valores diferentes. Escrever oito testes quase iguais é pedir para esquecer um. O JUnit lê uma tabela e roda o teste uma vez por linha:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nd">@ParameterizedTest</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"{0}: sala com {1} e problema com {2} dá {3}"</span><span class="p">)</span>
+<span class="nd">@CsvFileSource</span><span class="p">(</span><span class="n">resources</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"/cadastro.csv"</span><span class="p">,</span><span class="w"> </span><span class="n">delimiter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">';'</span><span class="p">,</span><span class="w"> </span><span class="n">numLinesToSkip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">limites</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">daSala</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">doProblema</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">codigo</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">campo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">resposta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Api</span><span class="p">.</span><span class="na">abrir</span><span class="p">(</span><span class="s">"a"</span><span class="p">.</span><span class="na">repeat</span><span class="p">(</span><span class="n">daSala</span><span class="p">),</span><span class="w"> </span><span class="s">"b"</span><span class="p">.</span><span class="na">repeat</span><span class="p">(</span><span class="n">doProblema</span><span class="p">),</span><span class="w"> </span><span class="s">"n"</span><span class="p">,</span><span class="w"> </span><span class="s">"n"</span><span class="p">).</span><span class="na">statusCode</span><span class="p">(</span><span class="n">codigo</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">campo</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">resposta</span><span class="p">.</span><span class="na">body</span><span class="p">(</span><span class="s">"campos"</span><span class="p">,</span><span class="w"> </span><span class="n">hasKey</span><span class="p">(</span><span class="n">campo</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>O <code>cadastro.csv</code> já tem duas linhas. Completem até ter <strong>oito</strong>: os limites da sala, os do problema e, nos recusados, o nome do campo que a tela precisa pintar. Façam o mesmo com o <code>prioridade.csv</code>, que é a tabela de decisão do <a href="ts3.html">TS3</a>, e o teste <code>prioridades</code>. Nele, confiram também o <strong>prazo</strong>: a diferença entre <code>abertoEm</code> e <code>venceEm</code>, em horas.</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">JsonPath</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Api</span><span class="p">.</span><span class="na">abrir</span><span class="p">(</span><span class="s">"Lab 2"</span><span class="p">,</span><span class="w"> </span><span class="s">"Sem internet"</span><span class="p">,</span><span class="w"> </span><span class="n">salaInteira</span><span class="p">,</span><span class="w"> </span><span class="n">impede</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">statusCode</span><span class="p">(</span><span class="mi">201</span><span class="p">).</span><span class="na">body</span><span class="p">(</span><span class="s">"prioridade"</span><span class="p">,</span><span class="w"> </span><span class="n">equalTo</span><span class="p">(</span><span class="n">prioridade</span><span class="p">)).</span><span class="na">extract</span><span class="p">().</span><span class="na">jsonPath</span><span class="p">();</span>
+<span class="n">LocalDateTime</span><span class="w"> </span><span class="n">abertoEm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="n">chamado</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">"abertoEm"</span><span class="p">));</span>
+</pre></div>
+<p><em>Confira:</em> são 8 testes de limite e 4 de prioridade. Quem não programa consegue acrescentar um caso à tabela?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Um cinema cobra meia para menores de 12 e para maiores de 60. Escreva as linhas da tabela, com idade e preço. <em>Confira:</em> são pelo menos quatro linhas. Alguma idade ficou sem dono na regra?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> As doze combinações</h3><p> Falta a tabela de situações. Primeiro, a preparação. Completem o <code>novoEm</code>, no <code>Api.java</code>. Ele abre um chamado e dá os passos até a situação pedida: para <code>RESOLVIDO</code>, são <code>assumir</code> e <code>resolver</code>.</p>
+<p>Depois, o <code>AtendimentoTest</code>. Só três combinações andam. O programa gera as doze:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ANDA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"ABERTO assumir"</span><span class="p">,</span><span class="w"> </span><span class="s">"EM_ATENDIMENTO"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"EM_ATENDIMENTO resolver"</span><span class="p">,</span><span class="w"> </span><span class="s">"RESOLVIDO"</span><span class="p">,</span><span class="w"> </span><span class="s">"RESOLVIDO confirmar"</span><span class="p">,</span><span class="w"> </span><span class="s">"FECHADO"</span><span class="p">);</span>
+
+<span class="kd">static</span><span class="w"> </span><span class="n">Stream</span><span class="o">&lt;</span><span class="n">Arguments</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">combinacoes</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">SITUACOES</span><span class="p">.</span><span class="na">stream</span><span class="p">().</span><span class="na">flatMap</span><span class="p">(</span><span class="n">situacao</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">ACOES</span><span class="p">.</span><span class="na">stream</span><span class="p">().</span><span class="na">map</span><span class="p">(</span><span class="n">acao</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="n">Arguments</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="n">situacao</span><span class="p">,</span><span class="w"> </span><span class="n">acao</span><span class="p">,</span><span class="w"> </span><span class="n">ANDA</span><span class="p">.</span><span class="na">getOrDefault</span><span class="p">(</span><span class="n">situacao</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">acao</span><span class="p">,</span><span class="w"> </span><span class="s">"recusar"</span><span class="p">))));</span>
+<span class="p">}</span>
+
+<span class="nd">@ParameterizedTest</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"{0} com {1}: {2}"</span><span class="p">)</span>
+<span class="nd">@MethodSource</span><span class="p">(</span><span class="s">"combinacoes"</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">situacoes</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">situacao</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">acao</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">esperado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Api</span><span class="p">.</span><span class="na">novoEm</span><span class="p">(</span><span class="n">situacao</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">boolean</span><span class="w"> </span><span class="n">recusa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">esperado</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="s">"recusar"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Api</span><span class="p">.</span><span class="na">agir</span><span class="p">(</span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">acao</span><span class="p">).</span><span class="na">statusCode</span><span class="p">(</span><span class="n">recusa</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">409</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Api</span><span class="p">.</span><span class="na">ver</span><span class="p">(</span><span class="n">numero</span><span class="p">).</span><span class="na">body</span><span class="p">(</span><span class="s">"situacao"</span><span class="p">,</span><span class="w"> </span><span class="n">equalTo</span><span class="p">(</span><span class="n">recusa</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">situacao</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">esperado</span><span class="p">));</span>
+<span class="p">}</span>
+</pre></div>
+<p>A última linha é a que mais vale. Depois de uma recusa, o chamado tem de continuar <strong>como estava</strong>.</p>
+<p>Fechem com três testes: quem assume aparece em <code>tecnico</code>; o chamado 999999 dá 404; a lista traz o chamado novo.</p>
+<p><em>Confira:</em> com tudo pronto, a referência tem <strong>31</strong> testes verdes. Vocês podem ter outro número. Quantos segundos levou?</p>
+<p><strong>Treino rápido (4 minutos).</strong> Um pedido de lanche passa por feito, preparando e entregue. Escreva a tabela <code>ANDA</code> dele, com as ações preparar, entregar e cancelar. <em>Confira:</em> até quando dá para cancelar? Alguém decidiu, ou vocês inventaram?</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Chegou a versão de terça</h3><p> O colega jura que “só mudou uma coisinha”. Desliguem a de segunda, liguem a de terça e rodem o robô, sem mudar nada nele:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">java<span class="w"> </span>-jar<span class="w"> </span>helpdesk-treino-3.jar<span class="w"> </span>terca
+</pre></div>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">./mvnw<span class="w"> </span>-o<span class="w"> </span><span class="nb">test</span>
+python<span class="w"> </span>relatorio.py
+</pre></div>
+<p>O <code>relatorio.py</code> lê o que o Maven gravou em <code>target/surefire-reports</code> e mostra cada falha com o nome do caso. São <strong>seis</strong> defeitos, e o número de testes vermelhos é outro. Um defeito pode derrubar três testes, e um teste vermelho pode esconder o seguinte.</p>
+<p>Para cada defeito, façam o caminho do <a href="ts4.html">TS4</a>: repetir com o <code>curl</code>, isolar e registrar uma Issue. O caso da tabela vai no campo <strong>Caso de teste</strong>.</p>
+<p><em>Confira:</em> acharam os seis? Se faltou algum, leiam os seus testes: qual dos quatro lugares da <a href="ts5.html#figura-ts5-2">Figura TS5.2</a> ninguém olhou? Agora rodem contra o <code>treino2</code> do <a href="ts3.html">TS3</a>, na porta 8091. O robô acha, sozinho, os oito defeitos que vocês caçaram em 50 minutos?</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> A 1.0 de verdade</h3><p> Liguem o Help Desk 1.0 no ambiente do <a href="ts2.html">TS2</a>, com o banco <code>helpdesk_teste</code>, confiram com o <code>conferir_ambiente.py</code> e rodem:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">./mvnw<span class="w"> </span>-o<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-Dapi<span class="o">=</span>http://localhost:8080
+</pre></div>
+<p>O <code>PrimeiroTest</code> provavelmente fica vermelho, e a 1.0 não tem culpa. Ele espera a Biblioteca no chamado 1. Consertem o teste, com o que aprenderam no Passo 4.</p>
+<p>Um vermelho aqui tem quatro donos possíveis, os mesmos do <a href="ts4.html">TS4</a>: o <strong>sistema</strong>, o <strong>teste</strong>, o <strong>ambiente</strong> ou o <strong>esperado</strong>. Só o primeiro vira defeito do produto.</p>
+<p>O robô deixou o banco cheio de chamados inventados. Preparem de novo com os passos do <a href="ts2.html">TS2</a>, para o próximo.</p>
+<p><em>Confira:</em> todos verdes? Façam o commit do <code>robo</code> na pasta <code>testes-1.0</code>, com um <code>README.md</code> de cinco linhas: o que ligar, que comando rodar, o que esperar.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o nome do teste é um relatório</span></div>
+<p><code>teste3 falhou</code> obriga alguém a abrir o código. <code>naoResolveOQueNinguemAssumiu</code> já conta a história. Escreva o nome como uma frase sobre a <strong>regra</strong>, e não sobre o código. Quem lê às onze da noite, com o sistema parado, agradece.</p>
+</div>
+<h3 class="passo" id="passo-9"><span class="num">9</span> Verde não é promessa</h3><p> O robô será ouvido enquanto disser a verdade. Três coisas acabam com isso:</p>
+<ul>
+<li>o teste que <strong>às vezes</strong> falha. A equipe aprende a rodar de novo e a não ligar. Achem a causa: hora do relógio, ordem dos testes, dado de outro, espera fixa. Enquanto não acharem, ele tem uma Issue, com dono;</li>
+<li>o teste que <strong>nunca</strong> falha. De vez em quando, quebrem a regra de propósito e vejam se ele percebe;</li>
+<li>o conjunto <strong>lento</strong>. Se demora meia hora, ninguém roda antes do almoço.</li>
+</ul>
+<p>Combinem <strong>quando</strong> rodar: antes de todo pedido de revisão e depois de toda junção no ramo principal. No <a href="ds13.html">DS13</a>, o GitHub passa a rodar sozinho.</p>
+<p><em>Confira:</em> escrevam no <code>README.md</code> o que o robô <strong>não</strong> olha. Pelo menos três coisas.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Diga o dono do vermelho: (a) o teste passa sozinho e falha com os outros; (b) <code>Connection refused</code> em todos; (c) a regra mudou para 50 letras na reunião de ontem; (d) o 41 é aceito. <em>Confira:</em> só um deles é defeito do sistema.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Connection refused</code> em todos</td>
+<td>A API não está ligada, ou a porta é outra</td>
+<td>Ligue e confira o <code>-Dapi</code></td>
+</tr>
+<tr>
+<td><code>O robô só testa neste computador</code></td>
+<td>O endereço não é <code>localhost</code></td>
+<td>É a trava. Confira para onde ia apontar</td>
+</tr>
+<tr>
+<td>Verde com o sistema quebrado</td>
+<td>O teste só olha o código</td>
+<td>Olhe os quatro lugares</td>
+</tr>
+<tr>
+<td><code>Expected: &lt;false&gt; Actual: false</code></td>
+<td>A API mandou texto, e não verdadeiro ou falso</td>
+<td>É um defeito de tipo. Registre</td>
+</tr>
+<tr>
+<td>Passa sozinho, falha com os outros</td>
+<td>Usa dado que outro teste mudou</td>
+<td>Crie o seu, com o <code>novoEm</code></td>
+</tr>
+<tr>
+<td><code>escreva o novoEm, no Passo 6</code></td>
+<td>A função ainda está vazia</td>
+<td>Complete o <code>Api.java</code></td>
+</tr>
+<tr>
+<td><code>limites(...)[5]</code> e nenhum nome</td>
+<td>O Maven mostra só a posição da linha</td>
+<td>É a 5ª linha da tabela. O <code>relatorio.py</code> mostra o nome</td>
+</tr>
+<tr>
+<td><code>cannot find symbol: hasKey</code></td>
+<td>Faltou o <code>import static</code></td>
+<td><code>org.hamcrest.Matchers.hasKey</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA os testes de <code>POST /api/chamados</code>, colando só a tabela do <code>API.md</code>. Conte quantos conferem <strong>só</strong> o código. Depois rode os testes dela contra a versão de terça: quantos dos seis defeitos ela acha?</p>
+<p>Agora diga a regra e os quatro lugares da <a href="ts5.html#figura-ts5-2">Figura TS5.2</a>, e peça de novo. Melhora bastante. Um cuidado: quando um teste fica vermelho, ela às vezes “conserta” trocando o <strong>esperado</strong> pelo que apareceu. O teste volta a ficar verde, e o defeito ganhou um advogado. Esperado só muda quando a regra muda.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Muitos aplicativos conversam com uma API. Ponha o telefone em modo avião e use três deles por um minuto cada. O que aparece no lugar da resposta que não veio? Quem avisa bem, quem fica girando para sempre e quem finge que deu certo? Escreva um caso de teste para o pior.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teste automático</td>
+<td>Automated test</td>
+</tr>
+<tr>
+<td>Conjunto de testes</td>
+<td>Test suite</td>
+</tr>
+<tr>
+<td>Dado, quando, então</td>
+<td>Given, when, then</td>
+</tr>
+<tr>
+<td>Conferência, afirmação</td>
+<td>Assertion</td>
+</tr>
+<tr>
+<td>Teste com parâmetros, por tabela</td>
+<td>Parameterized test, data-driven test</td>
+</tr>
+<tr>
+<td>Preparação</td>
+<td>Setup, fixture</td>
+</tr>
+<tr>
+<td>Teste instável</td>
+<td>Flaky test</td>
+</tr>
+<tr>
+<td>Pirâmide de testes</td>
+<td>Test pyramid</td>
+</tr>
+<tr>
+<td>Contrato da API</td>
+<td>API contract</td>
+</tr>
+<tr>
+<td>Relatório de testes</td>
+<td>Test report</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>O Help Desk 2.0 pede entrada: sem conta, a API responde 401. Façam o robô entrar com uma conta <strong>inventada</strong>, só do ambiente de teste, e guardar o que a API devolve para os próximos pedidos. <em>Confira:</em> a senha vem de uma variável de ambiente, e não do código. Há um teste que prova que, <strong>sem</strong> entrar, nada funciona? O solicitante consegue assumir um chamado?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ts5</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Robô ou pessoa?</strong> (a) O prazo de cada prioridade. (b) A mensagem de erro é gentil. (c) O 404 do chamado que não existe. (d) O primeiro dia de uma tela nova. <em>Confira:</em> são dois de cada.</li>
+<li><strong>As três partes.</strong> Marque <code>given</code>, <code>when</code> e <code>then</code> no caso C01 do <a href="ts3.html">TS3</a>. <em>Confira:</em> a preparação do caso virou qual linha?</li>
+<li><strong>Leia o vermelho.</strong> <code>Expected status code &lt;409&gt; but was &lt;200&gt;</code>. Diga em português o que aconteceu, sem usar números. <em>Confira:</em> a frase serve de título para uma Issue?</li>
+<li><strong>Que linha é?</strong> O Maven diz <code>limites(...)[3]</code>. Que caso é? <em>Confira:</em> a linha do cabeçalho conta?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Mais três linhas.</strong> Acrescente ao <code>cadastro.csv</code> três casos que fazem sentido. <em>Confira:</em> algum repete um grupo que já estava coberto?</li>
+<li><strong>O campo que falta.</strong> Escreva um teste para um pedido sem <code>impede</code>. <em>Confira:</em> a resposta diz qual campo? O <code>abrir</code> do <code>Api.java</code> serve, ou é preciso outro pedido?</li>
+<li><strong>O endereço errado.</strong> O que a API responde a <code>GET /api/chamado</code>, no singular? E a <code>DELETE /api/chamados/1</code>? Escreva os dois testes. <em>Confira:</em> os códigos são 404 e 405.</li>
+<li><strong>Quebre de propósito.</strong> Troque o 409 por 200 na situação <code>FECHADO com assumir</code>. <em>Confira:</em> o teste fica vermelho? Desfaça.</li>
+<li><strong>O nome.</strong> Dê um nome melhor a <code>teste1</code>, <code>testeSalaOk</code> e <code>verificaErro400</code>. <em>Confira:</em> dá para saber a regra sem abrir o teste?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>A ordem.</strong> A fila devia trazer primeiro o que vence antes. A lista da API garante isso? Teste e descubra quem ordena. <em>Confira:</em> leia o <code>API.md</code>. A ordem foi prometida?</li>
+<li><strong>Dois ao mesmo tempo.</strong> Escreva um teste que assume o mesmo chamado duas vezes, sem esperar a primeira resposta. <em>Confira:</em> uma responde 200 e a outra, 409? Rode dez vezes.</li>
+<li><strong>Quanto custa?</strong> Meça o tempo do conjunto e o tempo de fazer os mesmos casos à mão. Some as horas que vocês gastaram escrevendo o robô. <em>Confira:</em> em quantas rodadas ele se paga?</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>O robô de casa.</strong> Descreva uma conferência que você faz todo dia sem pensar, como trancar a porta. Escreva em dado, quando, então. <em>Confira:</em> o que ela não percebe?</li>
+<li><strong>O contrato.</strong> Escreva, em uma tabela, os pedidos, os códigos e os erros de uma API para a cantina da escola. <em>Confira:</em> cada recusa tem um código e um motivo?</li>
+<li><strong>O instável.</strong> Um teste compara a hora de abertura com “agora” e falha uma vez em cada cinquenta. Por quê? Proponha dois consertos. <em>Confira:</em> “rodar de novo” não vale.</li>
+<li><strong>Os mentirosos.</strong> Copie o <code>lista/MentirososTest.java</code> para junto dos seus. Os 5 testes passam até na versão de terça. Conserte cada um. <em>Confira:</em> verdes na de segunda, e os cinco vermelhos na de terça.</li>
+<li><strong>Esperar sem dormir.</strong> Crie o <code>Esperar.java</code>, com <code>ate(pronto, limite)</code>, que pergunta de novo a cada instante até dar certo ou o tempo acabar. <em>Confira:</em> os 4 testes de <code>lista/EsperarTest.java</code> passam. Por que é melhor que uma pausa fixa de cinco segundos?</li>
+<li><strong>A API humana, em grupo e sem tela.</strong> Uma pessoa é a API e recebe uma regra secreta num papel. Outra é o robô e só pode mandar pedidos escritos. Uma terceira anota as respostas. <em>Confira:</em> em dez pedidos, o robô descobriu a regra? Faltou testar que recusa?</li>
+<li><strong>O aviso (no celular).</strong> Procure, num aplicativo seu, uma ação que o sistema recusa. Escreva o caso como o robô faria. <em>Confira:</em> que código você imagina por trás? Depois da recusa, algo mudou?</li>
+<li><strong>Leia um teste alheio.</strong> Troque o <code>AtendimentoTest</code> com outra dupla. <em>Confira:</em> que regra o teste deles prova e o de vocês não?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A horta comunitária.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>As regras e os pedidos estão no <code>oficina/RECADOS.md</code>. A API liga com <code>python horta.py</code>. <strong>Não abra o código antes da etapa 6.</strong></p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Escolher (10 min)</td>
+<td>Que regras o robô confere? Com que técnica do <a href="ts3.html">TS3</a>?</td>
+<td>Limites, situações e a regra dos dois canteiros</td>
+</tr>
+<tr>
+<td>2. Preparar (10 min)</td>
+<td>Um <code>HortaTest</code>, que zera tudo antes de <strong>cada</strong> teste</td>
+<td>O <code>@BeforeEach</code> do JUnit ajuda</td>
+</tr>
+<tr>
+<td>3. Limites (15 min)</td>
+<td>O número do canteiro e o tamanho do nome, em tabela</td>
+<td>São oito linhas</td>
+</tr>
+<tr>
+<td>4. Situações (20 min)</td>
+<td>Livre e ocupado, com as três ações</td>
+<td>6 combinações. Depois de um 409, algo mudou?</td>
+</tr>
+<tr>
+<td>5. O medo da Dona Neusa (15 min)</td>
+<td>Um teste que conta a história da Josefa</td>
+<td>Ele fica vermelho</td>
+</tr>
+<tr>
+<td>6. Abrir o código (15 min)</td>
+<td>Conserte um defeito por commit</td>
+<td>São cinco, e o robô diz quando acabou</td>
+</tr>
+<tr>
+<td>7. A surpresa (10 min)</td>
+<td>“Agora são 30 canteiros, e cada pessoa cuida de 3”</td>
+<td>Que linhas do robô mudam, e quem muda primeiro?</td>
+</tr>
+</tbody>
+</table></div>
+<p>O corpo é JSON: <code>.contentType(ContentType.JSON).body("{\"nome\": \"Neusa\"}")</code>.</p>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Quem testa o teste?</strong> Procure por <em>mutation testing</em>. Um programa muda o código de propósito e vê se algum teste reclama. O <strong>PIT</strong> faz isso no Java. O que quer dizer um mutante que sobreviveu?</li>
+<li><strong>A mesma coisa sem programar.</strong> Ferramentas como <strong>Bruno</strong> e <strong>Postman</strong> guardam pedidos e conferências em arquivos. Compare com o REST Assured: quem usaria cada um? O que vai para o Git?</li>
+<li><strong>O contrato como arquivo.</strong> Procure por <strong>OpenAPI</strong>. Se a API publica o próprio contrato, o que o robô poderia conferir sozinho?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O robô roda com um comando, e o endereço está num lugar só</li>
+<li>Os limites e as prioridades vêm de tabelas, com 8 e 4 linhas</li>
+<li>As 12 combinações são testadas, e a recusa confere que nada mudou</li>
+<li>Nenhum teste depende do que outro deixou</li>
+<li>Verde na versão de segunda, e os seis defeitos da de terça têm Issue</li>
+<li>O conjunto rodou contra a 1.0, e cada vermelho tem um dono</li>
+<li>O <code>README.md</code> diz o que ligar, o comando e o que o robô <strong>não</strong> olha</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que <code>given</code>, <code>when</code> e <code>then</code> representam num caso de teste?</li>
+<li>Por que conferir só o código da resposta é pouco?</li>
+<li>O que é um teste instável, e por que ele faz mal à equipe?</li>
+<li>Por que cada teste cria os próprios dados?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Uma API de estacionamento recebe a placa, com 7 letras ou números, e responde 201 ou 400. Escreva a tabela de casos, com o campo do erro.</li>
+<li>Uma API responde 409 a um cancelamento, e o pedido some da lista. Que teste acharia isso? Escreva em dado, quando, então.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Temos 400 testes verdes, então não precisamos de testador.” Responda, com dois exemplos.</li>
+<li>O robô leva 40 segundos na API e levaria 9 minutos na tela. Por que, mesmo assim, vale ter alguns na tela?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — O roteiro do robô.</strong> Escolha um aparelho com botões, como um micro-ondas ou um portão. Escreva seis casos em dado, quando, então, sendo dois de recusa. Marque o que um robô conferiria e o que só uma pessoa percebe.</p>
+<p><strong>Tarefa 2 — O robô do grupo.</strong> No projeto de inovação, automatizem <strong>três</strong> casos do requisito mais importante, na ferramenta da linguagem de vocês. Um deles é uma recusa que confere o depois. Rodem com um comando, escrito no <code>README.md</code>. Levem ao ateliê do TCC.</p>
+<p><strong>Na correção, esteja pronto para:</strong> quebrar uma regra do seu sistema na frente da turma e mostrar que o robô percebe.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escolha</td>
+<td>Os casos se repetem e têm resposta exata</td>
+</tr>
+<tr>
+<td>Resposta</td>
+<td>Confere o código, o corpo e o depois</td>
+</tr>
+<tr>
+<td>Independência</td>
+<td>Roda duas vezes seguidas, em qualquer ordem</td>
+</tr>
+<tr>
+<td>Nome</td>
+<td>Conta a regra, sem abrir o código</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ts5-1"><strong>Questão SAEP TS5.1 — Média.</strong> Uma equipe automatizou 60 testes de API. Eles passam quando rodam na ordem em que foram escritos. Quando um técnico executa só um deles, ele falha, porque procura um cliente que outro teste cadastrou. Qual é a melhor correção?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Anotar a ordem certa num documento e pedir que todos a sigam.</li>
+<li><strong>B)</strong> Executar sempre os 60 testes, mesmo para conferir um só.</li>
+<li><strong>C)</strong> Aumentar o tempo de espera antes de procurar o cliente.</li>
+<li><strong>D)</strong> Fazer cada teste cadastrar o cliente de que precisa.</li>
+</ul>
+<p class="questao" id="questao-saep-ts5-2"><strong>Questão SAEP TS5.2 — Difícil.</strong> O teste de uma API bancária tenta sacar mais do que o saldo e confere se a resposta é 409. Ele passa. Em uso, descobre-se que a API responde 409 e, mesmo assim, desconta o valor da conta. O que faltou ao teste?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Repetir o saque várias vezes, para confirmar o código 409.</li>
+<li><strong>B)</strong> Trocar o código esperado de 409 para 200.</li>
+<li><strong>C)</strong> Consultar o saldo depois da recusa e verificar que ele não mudou.</li>
+<li><strong>D)</strong> Medir o tempo de resposta da API durante o saque.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>REST Assured</strong>, em <a href="https://rest-assured.io" rel="noopener">rest-assured.io</a>, em inglês: a página de uso traz exemplos para cada parte do pedido.</li>
+<li><strong>JUnit</strong>, em <a href="https://docs.junit.org" rel="noopener">docs.junit.org</a>, em inglês: a seção de testes com parâmetros.</li>
+<li><strong>API testing</strong>, na Wikipedia em inglês: a origem do trecho do Passo 2.</li>
+<li><strong>Capítulo <a href="ds7.html">DS7</a></strong>: os testes por dentro da API. É o outro lado da mesma parede.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> O robô deu tudo verde, e uma aluna escreve: “cliquei em Abrir chamado e nada aconteceu”. A API está perfeita. O botão é que não chama ninguém. O robô deste capítulo nunca viu um botão. No próximo, ele ganha olhos e mãos: abre o navegador, digita, clica e espera a página responder. E a parte mais difícil vai ser explicar a ele <strong>qual</strong> botão.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Pergunte o que ninguém olhou</span></div>
+<p>Quando o enunciado diz que o teste <strong>passou</strong> e o sistema está errado, a resposta não é repetir nem esperar mais. É conferir algo que o teste não conferia, quase sempre o <strong>estado depois</strong> da ação. Se os testes dependem da ordem, procure a alternativa em que cada um <strong>prepara os próprios dados</strong>.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ts4.html"><span>Anterior</span><b>TS4</b> Executar, registrar e classificar: a vida de um defeito</a><a class="prox" href="index.html"><span>Por enquanto, é isso</span>Página do livro</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O que dar ao robô</a></li><li class="n3"><a href="#passo-2">2. O primeiro pedido</a></li><li class="n3"><a href="#passo-3">3. Olhar a resposta inteira</a></li><li class="n3"><a href="#passo-4">4. Cada teste traz o seu lanche</a></li><li class="n3"><a href="#passo-5">5. Uma tabela, muitos testes</a></li><li class="n3"><a href="#passo-6">6. As doze combinações</a></li><li class="n3"><a href="#passo-7">7. Chegou a versão de terça</a></li><li class="n3"><a href="#passo-8">8. A 1.0 de verdade</a></li><li class="n3"><a href="#passo-9">9. Verde não é promessa</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li><li class="t-lp capitulo"><a href="ds8.html"><b>DS8</b> TypeScript a fundo e React com várias telas</a></li><li class="t-lp capitulo"><a href="ds9.html"><b>DS9</b> O que cada um pode: perfis, permissões e dados pessoais</a></li><li class="t-lp capitulo"><a href="ds10.html"><b>DS10</b> Código que outros entendem: padrões de projeto e revisão</a></li><li class="t-lp capitulo"><a href="ds11.html"><b>DS11</b> O help desk no celular: aplicativo web instalável</a></li><li class="t-lp capitulo"><a href="ds12.html"><b>DS12</b> Sistemas que conversam: contrato, documentação da API e o sensor</a></li><li class="t-lp capitulo"><a href="ds13.html"><b>DS13</b> Da mudança ao ar sem susto: esteira automática e nuvem</a></li><li class="t-lp capitulo"><a href="ds14.html"><b>DS14</b> Projeto final: Help Desk 2.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Teste de Sistemas</a></li><li class="t-el capitulo"><a href="ts1.html"><b>TS1</b> O que é testar: níveis, tipos, normas e ferramentas</a></li><li class="t-el capitulo"><a href="ts2.html"><b>TS2</b> O plano de teste: do documento ao ambiente pronto</a></li><li class="t-el capitulo"><a href="ts3.html"><b>TS3</b> Casos que acham defeito: grupos, limites, decisões e estados</a></li><li class="t-el capitulo"><a href="ts4.html"><b>TS4</b> Executar, registrar e classificar: a vida de um defeito</a></li><li class="t-el capitulo"><a href="ts5.html" aria-current="page"><b>TS5</b> O robô testa a API</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

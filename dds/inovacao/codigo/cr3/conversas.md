@@ -7,7 +7,7 @@ Sem nome, telefone, endereço ou descrição que identifique a pessoa. Copie um 
 - **Candidato:** P
 - **Papel da pessoa:**
 - **Data:**
-- **Autorização entregue à professora ou ao professor:** sim / não
+- **Autorização entregue ao(à) professor(a):** sim / não
 - **A última vez que aconteceu:**
 - **Frases dela, entre aspas:**
 - **Como se vira hoje:**

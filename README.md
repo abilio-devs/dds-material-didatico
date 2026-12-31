@@ -4,10 +4,10 @@ Cada curso tem uma pasta.
 
 ## Técnico em Desenvolvimento de Sistemas (`dds/`)
 
-- [Introdutório](dds/introdutorio/) (versão 0.21): Lógica de Programação, Eletroeletrônica e Banco de Dados
-- [Específico I](dds/especifico1/) (versão 0.32): Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas
-- [Específico II](dds/especifico2/) (versão 0.34): Desenvolvimento, Teste, Implantação e Manutenção de Sistemas
-- [Inovação e TCC](dds/inovacao/) (versão 0.5): Guia para fazer o projeto, do problema à entrega
+- [Introdutório](dds/introdutorio/) (versão 0.22): Lógica de Programação, Eletroeletrônica e Banco de Dados
+- [Específico I](dds/especifico1/) (versão 0.33): Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas
+- [Específico II](dds/especifico2/) (versão 0.35): Desenvolvimento, Teste, Implantação e Manutenção de Sistemas
+- [Inovação e TCC](dds/inovacao/) (versão 0.6): Guia para fazer o projeto, do problema à entrega
 - [Ponto de partida](dds/ponto-de-partida/): O que você precisa saber antes dos livros do 3º ano
 
 Cada livro tem uma pasta, com uma página por capítulo, os arquivos de apoio em `codigo/` e, quando o livro fecha, o PDF em `pdf/`.

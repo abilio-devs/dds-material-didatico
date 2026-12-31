@@ -2,6 +2,11 @@
 {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  // quem chega por um endereço antigo, com index.html no fim, passa a ver o endereço da pasta
+  if (/\/index\.html$/.test(location.pathname) && location.protocol !== 'file:') {
+    history.replaceState(null, '', location.pathname.slice(0, -10) + location.search + location.hash);
+  }
+
   const livro = document.body.dataset.livro || '';
   const artigo = $('article[data-pagina]');
   const pagina = artigo ? artigo.dataset.pagina : '';

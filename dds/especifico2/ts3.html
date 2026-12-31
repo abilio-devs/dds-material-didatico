@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TS3 Casos que acham defeito: grupos, limites, decisões e estados | Específico II</title>
+<meta name="description" content="TS3, Casos que acham defeito: grupos, limites, decisões e estados. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>TS3</span></p>
+<h1>Casos que acham defeito: grupos, limites, decisões e estados</h1>
+<dl><div><dt>Tempo</dt><dd>11 aulas</dd></div><div><dt>Habilidades</dt><dd>H123, H126</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Grupos</a></li><li class="n3"><a href="#passo-2">2. Limites</a></li><li class="n3"><a href="#passo-3">3. Decisões</a></li><li class="n3"><a href="#passo-4">4. Estados</a></li><li class="n3"><a href="#passo-5">5. A técnica vira programa</a></li><li class="n3"><a href="#passo-6">6. O placar</a></li><li class="n3"><a href="#passo-7">7. O caso que outro executa</a></li><li class="n3"><a href="#passo-8">8. O roteiro da 1.0</a></li><li class="n3"><a href="#passo-9">9. Sem perguntar nada</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capTS03">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O <strong>roteiro de teste do Help Desk 1.0</strong>: casos escolhidos por técnica, e não por palpite, escritos de um jeito que outra pessoa executa <strong>sem perguntar nada</strong>. No caminho, vocês medem quanto cada técnica acha numa versão de treino nova.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ts3.zip" download>Baixar os arquivos do TS3</a></p><details><summary>Ver a lista (23 arquivos)</summary><ul><li><a href="codigo/ts3/casos/casos.csv">casos/casos.csv</a></li><li><a href="codigo/ts3/casos/roteiro.py">casos/roteiro.py</a></li><li><a href="codigo/ts3/casos/tecnicas.py">casos/tecnicas.py</a></li><li><a href="codigo/ts3/casos/test_roteiro.py">casos/test_roteiro.py</a></li><li><a href="codigo/ts3/casos/test_tecnicas.py">casos/test_tecnicas.py</a></li><li><a href="codigo/ts3/lista/cinema.py">lista/cinema.py</a></li><li><a href="codigo/ts3/lista/test_caminho.py">lista/test_caminho.py</a></li><li><a href="codigo/ts3/lista/test_cinema.py">lista/test_cinema.py</a></li><li><a href="codigo/ts3/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ts3/oficina/armario.py">oficina/armario.py</a></li><li><a href="codigo/ts3/treino2/REGRAS.md">treino2/REGRAS.md</a></li><li><a href="codigo/ts3/treino2/helpdesk-treino-2.jar">treino2/helpdesk-treino-2.jar</a></li><li><a href="codigo/ts3/treino2/ligar.bat">treino2/ligar.bat</a></li><li><a href="codigo/ts3/treino2/ligar.sh">treino2/ligar.sh</a></li><li><a href="codigo/ts3/treino2/web/api.js">treino2/web/api.js</a></li><li><a href="codigo/ts3/treino2/web/chamado.html">treino2/web/chamado.html</a></li><li><a href="codigo/ts3/treino2/web/detalhe.js">treino2/web/detalhe.js</a></li><li><a href="codigo/ts3/treino2/web/estilo.css">treino2/web/estilo.css</a></li><li><a href="codigo/ts3/treino2/web/fila.html">treino2/web/fila.html</a></li><li><a href="codigo/ts3/treino2/web/fila.js">treino2/web/fila.js</a></li><li><a href="codigo/ts3/treino2/web/novo.html">treino2/web/novo.html</a></li><li><a href="codigo/ts3/treino2/web/novo.js">treino2/web/novo.js</a></li><li><a href="codigo/ts3/treino2/web/regras.js">treino2/web/regras.js</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Um jogo rápido. Alguém pensa numa regra: “entra no brinquedo quem tem de 10 a 60 anos”. Você pode perguntar por <strong>quatro</strong> idades para descobrir se o porteiro entendeu a regra. Quais?</p>
+<p>Se você disse 25, 30, 40 e 50, gastou quatro perguntas para ouvir a mesma resposta. Guarde as suas quatro. No Passo 2, você vai trocar pelo menos duas.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copie a pasta <code>codigo-TS3</code> do material para o seu computador, com o nome <code>ts3</code>. Ela tem quatro partes: <code>treino2</code>, <code>casos</code>, <code>lista</code> e <code>oficina</code>.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Grupos</h3><p> Para o help desk, um problema com 20 letras e um com 57 são a mesma coisa: os dois passam pelo mesmo caminho. Se um funciona, o outro também deve funcionar. Eles formam um <strong>grupo</strong>.</p>
+<p>A técnica é dividir <strong>tudo</strong> o que alguém pode digitar em grupos e testar <strong>um valor de cada</strong>. Para o campo do problema:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Grupo</th>
+<th scope="col">Um valor</th>
+<th scope="col">O que esperar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tamanho certo, de 5 a 300 letras</td>
+<td><code>O mouse sumiu</code></td>
+<td>Aceita</td>
+</tr>
+<tr>
+<td>Curto demais</td>
+<td><code>Oi</code></td>
+<td>Recusa e diz por quê</td>
+</tr>
+<tr>
+<td>Longo demais</td>
+<td>400 letras</td>
+<td>Recusa e diz por quê</td>
+</tr>
+<tr>
+<td>Vazio</td>
+<td>nada</td>
+<td>Recusa</td>
+</tr>
+<tr>
+<td>Só espaços</td>
+<td>cinco espaços</td>
+<td>Recusa. Cinco espaços não contam nada</td>
+</tr>
+<tr>
+<td>Com acento, símbolo e aspas</td>
+<td><code>A caixa d'água &lt;pingou&gt;</code></td>
+<td>Aceita, e mostra igual</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os três primeiros saem da regra. Os outros saem da <strong>experiência</strong>: são grupos que o programa talvez trate diferente. É o nome técnico da ideia: <strong>partição de equivalência</strong>.</p>
+<p>Uma recomendação vale ouro: teste <strong>um valor errado por vez</strong>. Com a sala vazia <strong>e</strong> o problema curto, o programa pode reclamar só do primeiro, e você nunca saberá se o segundo é conferido.</p>
+<p><em>Confira:</em> faça a tabela da <strong>sala</strong> (até 40 letras). Há pelo menos cinco grupos? Em qual deles <code>Lab 2</code> com um espaço no fim entra?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Um campo de nota aceita de 0 a 10, com uma casa decimal. Que grupos existem? Dê um valor para cada. <em>Confira:</em> há um grupo com vírgula, um com ponto e um que nem número é?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Limites</h3><p> Os grupos dizem onde olhar. O <strong>limite</strong> é onde um grupo vira outro:</p>
+<figure id="figura-ts3-1"><a aria-label="Ampliar a figura TS3.1" class="ampliar" href="figuras/figTS31.webp"><img alt="Uma faixa com três grupos: curto demais, aceito de 5 a 300 letras e longo demais. Embaixo, quatro valores cercam os limites: 4 e 301 recusados, 5 e 300 aceitos. Embaixo: o defeito mora na borda, menor, menor ou igual, maior, maior ou igual.. Três grupos e os quatro valores que valem mais que cem." height="444" loading="lazy" src="figuras/figTS31.webp" width="1600"/></a><figcaption><b>Figura TS3.1</b> Três grupos e os quatro valores que valem mais que cem.</figcaption></figure>
+<p>Por que ali? Porque é ali que alguém escreveu <code>&lt;</code> querendo escrever <code>&lt;=</code>:</p>
+<blockquote>
+<p><em>“Since these boundaries are common locations for errors that result in software faults, they are frequently exercised in test cases.”</em></p>
+<p><em>Boundary-value analysis</em>, Wikipedia, em inglês. Licença CC BY-SA 4.0.</p>
+</blockquote>
+<p><em>Palavras para ajudar:</em> <em>boundary</em> é limite, fronteira; <em>common locations</em>, lugares comuns; <em>result in</em>, causam; <em>fault</em>, defeito; <em>exercised</em>, usados, postos à prova. <em>Pergunta:</em> o defeito do <code>Vidro</code>, no <a href="ts1.html">TS1</a>, teria sido achado por um teste com 20 letras?</p>
+<p>A receita: para cada limite, o último valor de um lado e o primeiro do outro. Num intervalo de 5 a 300, são quatro: 4, 5, 300 e 301. O nome técnico é <strong>análise do valor limite</strong>.</p>
+<p>Limite não é só tamanho de texto. O prazo de 2 horas tem um. As 72 horas para fechar têm outro. A virada do mês, a última página de uma lista e a última cadeira do cinema também.</p>
+<p><em>Confira:</em> volte às quatro idades da Ponte. Quais são as quatro que cercam a regra “de 10 a 60”?</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o limite pertence a alguém</span></div>
+<p>“Até 40” inclui o 40? “Menos de 40” inclui? “Depois de 72 horas” começa às 72 em ponto? Antes de testar, descubra de que lado o valor fica. Se a regra não diz, você achou uma <strong>pergunta</strong>, e ela vai para o plano do <a href="ts2.html">TS2</a>.</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Decisões</h3><p> Grupos e limites olham um campo por vez. Muita regra depende de <strong>duas coisas juntas</strong>. A prioridade é assim. Para não esquecer nenhum caso, use uma <strong>tabela de decisão</strong>. Em cima ficam as condições. Embaixo, o que o sistema deve fazer. Cada coluna é um caso:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col"></th>
+<th scope="col">1</th>
+<th scope="col">2</th>
+<th scope="col">3</th>
+<th scope="col">4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Afeta a sala inteira?</td>
+<td>sim</td>
+<td>sim</td>
+<td>não</td>
+<td>não</td>
+</tr>
+<tr>
+<td>Impede alguém de trabalhar?</td>
+<td>sim</td>
+<td>não</td>
+<td>sim</td>
+<td>não</td>
+</tr>
+<tr>
+<td><strong>Prioridade</strong></td>
+<td>alta</td>
+<td>alta</td>
+<td>média</td>
+<td>baixa</td>
+</tr>
+<tr>
+<td><strong>Prazo</strong></td>
+<td>2 h</td>
+<td>2 h</td>
+<td>24 h</td>
+<td>120 h</td>
+</tr>
+</tbody>
+</table></div>
+<p>Com duas perguntas, são 4 colunas. Com três, 8. Com dez, 1.024. Quando a tabela cresce demais, olhe para o resultado: as colunas 1 e 2 dão o mesmo, então a segunda pergunta não importa quando a sala inteira parou. Dá para juntar as duas numa só, com um traço no lugar da resposta.</p>
+<p>Juntar economiza um teste e tem preço. <em>Confira:</em> se alguém programou errado <strong>só</strong> o caso sim e sim, a tabela juntada acharia?</p>
+<p><strong>Treino rápido (4 minutos).</strong> Uma biblioteca renova o empréstimo se o livro não estiver reservado <strong>e</strong> a pessoa não tiver multa. Professores renovam mesmo com multa. Faça a tabela com três condições. <em>Confira:</em> são 8 colunas. Quantas dizem “renova”?</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Estados</h3><p> Um chamado muda de situação, e o que vale numa não vale na outra. Não dá para resolver o que ninguém assumiu. Essa memória não aparece num campo da tela, e é onde os testes por palpite mais falham.</p>
+<p>A técnica cruza <strong>toda</strong> situação com <strong>toda</strong> ação:</p>
+<figure id="figura-ts3-2"><a aria-label="Ampliar a figura TS3.2" class="ampliar" href="figuras/figTS32.webp"><img alt="Tabela com quatro situações e três ações. Aberto com assumir vai para em atendimento. Em atendimento com resolver vai para resolvido. Resolvido com confirmar vai para fechado. As outras nove combinações dizem recusar. Embaixo: 12 casos, 3 que andam e 9 que precisam ser recusados.. Quem testa só o caminho feliz faz 3 dos 12 casos." height="573" loading="lazy" src="figuras/figTS32.webp" width="1600"/></a><figcaption><b>Figura TS3.2</b> Quem testa só o caminho feliz faz 3 dos 12 casos.</figcaption></figure>
+<p>O nome técnico é <strong>teste de transição de estados</strong>. Os três casos azuis mostram que o sistema anda. Os nove outros mostram que ele <strong>não anda quando não deve</strong>.</p>
+<p>Como provocar uma recusa, se a tela só mostra o botão certo? De dois jeitos:</p>
+<ol>
+<li><strong>Duas janelas.</strong> Abra o mesmo chamado em duas. Assuma na primeira. A segunda ainda mostra o botão velho. Clique nele.</li>
+<li><strong>Direto na API</strong>, com o <code>curl</code>. Ela não tem botão para esconder.</li>
+</ol>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">curl<span class="w"> </span>-i<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8091/api/chamados/5/resolver
+</pre></div>
+<p><em>Confira:</em> o tempo também é uma ação. Que situação muda sozinha quando passam 72 horas? Ela está na figura?</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o caminho triste</span></div>
+<p>Num time iniciante, quase todos os testes são do caminho em que tudo dá certo. Quem usa não segue esse caminho. Clica duas vezes, volta, espera, desiste no meio. Regra de bolso: para cada caso que deve funcionar, escreva pelo menos um que deve ser <strong>recusado</strong>.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> A técnica vira programa</h3><p> As três últimas técnicas são tão regulares que cabem em poucas linhas. Abram o <code>casos/tecnicas.py</code> e escrevam <code>limites</code>, <code>regras</code> e <code>transicoes</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>ts3/casos
+python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_tecnicas.py
+python<span class="w"> </span>tecnicas.py
+</pre></div>
+<p>Uma pista para <code>regras</code>: a função <code>product</code>, do módulo <code>itertools</code>, faz todas as combinações de uma vez.</p>
+<p><em>Confira:</em> o programa disse <strong>quais</strong> casos testar. Disse o que <strong>esperar</strong> de cada um? De onde vem essa parte?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O placar</h3><p> A pasta <code>treino2</code> traz outra versão de treino. As regras são as mesmas do <code>REGRAS.md</code>. Os defeitos são outros, e desta vez contamos: são <strong>oito</strong>.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>ts3/treino2
+java<span class="w"> </span>-jar<span class="w"> </span>helpdesk-treino-2.jar
+</pre></div>
+<p>Ela abre em <code>http://localhost:8091</code>, com seis chamados. Desligar e ligar volta ao começo.</p>
+<p>Primeira rodada, 10 minutos: explorem como no <a href="ts1.html">TS1</a>, só pela tela. Anotem quantos acharam. Segunda rodada, 40 minutos: usem as técnicas, na ordem dos passos. Dividam entre as duplas.</p>
+<p>A tela não deixa digitar 301 letras, porque o campo para em 300. Mas a tela não é a única porta. No Git Bash:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">curl<span class="w"> </span>-i<span class="w"> </span>-d<span class="w"> </span><span class="s2">"sala=105&amp;problema=</span><span class="k">$(</span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"print('a'*301)"</span><span class="k">)</span><span class="s2">&amp;salaInteira=n&amp;impede=n"</span><span class="w"> </span>http://localhost:8091/api/chamados
+</pre></div>
+<p>Preencham o placar no quadro:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Técnica</th>
+<th scope="col">Casos feitos</th>
+<th scope="col">Defeitos achados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exploração, 10 min</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Grupos</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Limites</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Decisões</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Estados</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Confira:</em> que técnica achou mais? Alguma achou algo que a exploração <strong>nunca</strong> acharia pela tela? E o contrário: que defeitos do <a href="ts1.html">TS1</a> nenhuma destas quatro pegaria?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Que técnica usar primeiro? (a) O frete muda conforme o peso e a cidade. (b) Um pedido pode ser pago, enviado, entregue ou cancelado. (c) A senha tem de 8 a 64 letras. (d) O campo aceita CPF ou CNPJ. <em>Confira:</em> são quatro técnicas diferentes.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O caso que outro executa</h3><p> Saber o que testar é metade. A outra metade é escrever de um jeito que não dependa de você. Um <strong>caso de teste</strong> tem sete partes:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Parte</th>
+<th scope="col">Fraco</th>
+<th scope="col">Bom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>(vazio)</td>
+<td>C04</td>
+</tr>
+<tr>
+<td><code>requisito</code></td>
+<td>cadastro</td>
+<td>RF01</td>
+</tr>
+<tr>
+<td><code>tecnica</code></td>
+<td>testei</td>
+<td>limite</td>
+</tr>
+<tr>
+<td><code>preparacao</code></td>
+<td>(vazio)</td>
+<td>Página Novo chamado aberta</td>
+</tr>
+<tr>
+<td><code>passos</code></td>
+<td>Cadastrar</td>
+<td>Preencher e escolher Abrir chamado</td>
+</tr>
+<tr>
+<td><code>dados</code></td>
+<td>5 letras</td>
+<td>Sala 105. Problema: <code>Vidro</code>. Não e Não</td>
+</tr>
+<tr>
+<td><code>esperado</code></td>
+<td>Funciona corretamente</td>
+<td>Abre a página do chamado, com o problema <code>Vidro</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A última linha é a mais difícil. “Funciona” não é resultado. É opinião de quem já sabe a resposta. Escreva <strong>o que os olhos veem</strong>: a frase, o número, o botão que some.</p>
+<p>O resultado esperado se escreve <strong>antes</strong> de executar. Depois, a gente tende a achar certo o que apareceu.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">escreva para quem não é você</span></div>
+<p>Quem vai executar talvez não conheça o sistema. Um passo, uma ação. O nome do botão, igual ao da tela. Nada de “como de costume” nem de “etc.”. E sem segredo: se o caso depende de outro, isso vai na preparação.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Reescreva o esperado: (a) “Dá erro.” (b) “A busca traz os resultados certos.” (c) “O botão se comporta como esperado.” <em>Confira:</em> duas pessoas olhando a mesma tela dariam a mesma resposta?</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> O roteiro da 1.0</h3><p> Agora, o de verdade: o Help Desk 1.0 da equipe, no ambiente do <a href="ts2.html">TS2</a>, com o banco <code>helpdesk_teste</code>.</p>
+<p>Escrevam os casos no <code>casos/casos.csv</code>. Os dois que já estão lá são um exemplo bom e um ruim. O <strong>plano</strong> diz por onde começar: os requisitos de risco 6 e 9 ganham mais casos, e com mais de uma técnica. Mirem entre 15 e 20.</p>
+<p>Os dados do <a href="ts2.html">TS2</a> servem aqui. O chamado resolvido há 73 horas e o resolvido há 71 cercam um limite. Já repararam?</p>
+<p>O <code>roteiro.py</code> confere os casos e monta o documento. Faltam duas funções, <code>vazios</code> e <code>vagos</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_roteiro.py
+python<span class="w"> </span>roteiro.py
+</pre></div>
+<p>Quando ele disser <code>OK</code>, abram o <code>ROTEIRO.md</code>. Cada caso tem três quadrinhos: <strong>passou</strong>, <strong>falhou</strong> e <strong>bloqueado</strong>. Bloqueado quer dizer “não consegui nem tentar”, porque outra coisa quebrou antes. Não é o mesmo que falhar.</p>
+<p><em>Confira:</em> olhem a contagem por requisito. Algum item do plano ficou sem caso? Algum de risco baixo ganhou mais casos que o RF02?</p>
+<h3 class="passo" id="passo-9"><span class="num">9</span> Sem perguntar nada</h3><p> Troquem o roteiro com outra equipe. Ela prepara o ambiente de vocês e executa, caso a caso. Quem escreveu fica atrás, <strong>em silêncio</strong>, com um papel e três colunas: caso, o que a pessoa fez, o que devia ter feito.</p>
+<p>No fim, separem o que aconteceu:</p>
+<ul>
+<li>a pessoa fez o que estava escrito, e o sistema errou: é um <strong>defeito do sistema</strong>;</li>
+<li>a pessoa fez outra coisa: é um <strong>defeito do roteiro</strong>;</li>
+<li>o sistema fez o certo, e o esperado estava errado: é um <strong>defeito do caso</strong>.</li>
+</ul>
+<p>Consertem o roteiro. Os defeitos do sistema vão para o <code>achados.csv</code>, com o <code>id</code> do caso. O TS4 começa por eles.</p>
+<p><em>Confira:</em> façam o commit do <code>casos.csv</code> e do <code>ROTEIRO.md</code> na pasta <code>testes-1.0</code>. Um roteiro bom vale para sempre? Lembrem o princípio 5 do <a href="ts1.html">TS1</a>: o que precisa mudar nele de tempos em tempos?</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vinte casos, todos do mesmo grupo</td>
+<td>O palpite gosta do que já conhece</td>
+<td>Escreva os grupos antes dos valores</td>
+</tr>
+<tr>
+<td>Testou 1, 5 e 50 e não achou o defeito do 40</td>
+<td>Valores longe da borda</td>
+<td>Os quatro valores do limite</td>
+</tr>
+<tr>
+<td>Dois campos errados no mesmo caso</td>
+<td>Pareceu economia</td>
+<td>Um valor errado por caso</td>
+</tr>
+<tr>
+<td>“A tela não deixa, então está testado”</td>
+<td>A tela esconde a API</td>
+<td>Repita pelo <code>curl</code></td>
+</tr>
+<tr>
+<td>O caso passou ontem e falhou hoje</td>
+<td>Depende do que outro caso deixou</td>
+<td>Ponha a preparação, ou prepare de novo</td>
+</tr>
+<tr>
+<td>O esperado é igual ao que apareceu, sempre</td>
+<td>Foi escrito depois</td>
+<td>Escreva antes, com a regra aberta</td>
+</tr>
+<tr>
+<td><code>syntax error near unexpected token</code> no <code>curl</code></td>
+<td>O comando foi colado no PowerShell ou quebrou em duas linhas</td>
+<td>Use o Git Bash, numa linha só</td>
+</tr>
+<tr>
+<td>O CSV mistura colunas</td>
+<td>Um texto com <code>;</code></td>
+<td>Troque por ponto ou vírgula</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Dê a uma IA a regra R3 e peça casos de teste, com a técnica de cada um. Depois, dê a tabela de decisão pronta e peça os casos escritos. Compare.</p>
+<p>Na segunda vez, o resultado costuma ser bem melhor, porque a parte de pensar foi sua. Ela é boa para escrever vinte casos no mesmo formato. É fraca para saber que o 40 está incluído. Antes de aceitar, confira três coisas: os limites, o resultado esperado e se há casos que <strong>recusam</strong>. E lembre: um caso que ninguém entende não fica melhor por ter sido escrito depressa.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Pegue o despertador do seu telefone e faça a tabela de situações: desligado, ligado, tocando, em soneca. As ações: ligar, desligar, adiar, esperar a hora. Teste três combinações que devem ser recusadas ou que ninguém pensou. O que acontece com a soneca se você mudar a hora do alarme?</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Técnica de teste</td>
+<td>Test technique</td>
+</tr>
+<tr>
+<td>Partição de equivalência, grupos</td>
+<td>Equivalence partitioning</td>
+</tr>
+<tr>
+<td>Valor limite</td>
+<td>Boundary value</td>
+</tr>
+<tr>
+<td>Tabela de decisão</td>
+<td>Decision table</td>
+</tr>
+<tr>
+<td>Transição de estados</td>
+<td>State transition</td>
+</tr>
+<tr>
+<td>Caso de teste</td>
+<td>Test case</td>
+</tr>
+<tr>
+<td>Roteiro de teste</td>
+<td>Test script, test procedure</td>
+</tr>
+<tr>
+<td>Precondição, preparação</td>
+<td>Precondition</td>
+</tr>
+<tr>
+<td>Resultado esperado, resultado obtido</td>
+<td>Expected result, actual result</td>
+</tr>
+<tr>
+<td>Bloqueado</td>
+<td>Blocked</td>
+</tr>
+<tr>
+<td>Caminho feliz</td>
+<td>Happy path</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A <a href="ts3.html#figura-ts3-2">Figura TS3.2</a> testa <strong>um</strong> passo por vez. Alguns defeitos só aparecem numa sequência: assumir, resolver, recusar, resolver, esperar 72 horas. Escrevam uma função que liste todos os caminhos de até quatro ações, a partir de ABERTO, sem parar nas recusas. <em>Confira:</em> quantos são? Se fossem dez ações, daria para testar todos? O que vocês escolheriam?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ts3</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Quantos grupos?</strong> Um elevador aceita até 8 pessoas. Que grupos existem? <em>Confira:</em> o zero é um deles?</li>
+<li><strong>Cerque.</strong> Escreva os quatro valores: uma turma de 15 a 32 alunos; uma nota de 0 a 10; um desconto acima de R$ 100. <em>Confira:</em> no último só há um limite, então são dois valores. Com centavos, quais?</li>
+<li><strong>A tabela do cinema.</strong> Meia entrada para estudante ou para quem tem 60 anos ou mais. Faça as colunas. <em>Confira:</em> são 4, e 3 delas pagam meia.</li>
+<li><strong>O que não pode?</strong> Uma porta pode estar aberta, fechada ou trancada. Cruze com abrir, fechar, trancar e destrancar. <em>Confira:</em> 12 casos. Quantos devem ser recusados?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O caso ruim.</strong> Reescreva: “C09; cadastro; Testar com nome grande; Funciona.” <em>Confira:</em> o <code>roteiro.py</code> aceita a sua versão?</li>
+<li><strong>Um errado por vez.</strong> Um cadastro pede nome, idade (de 14 a 25) e e-mail. Escreva seis casos: um certo e cinco com um erro só. <em>Confira:</em> cada caso reprova por um motivo diferente.</li>
+<li><strong>O limite do tempo.</strong> O chamado de prioridade média vence em 24 horas. Que horas você poria na planilha do <a href="ts2.html">TS2</a> para cercar esse limite? <em>Confira:</em> por que é difícil testar <strong>exatamente</strong> 24 horas?</li>
+<li><strong>Junte colunas.</strong> Volte à tabela da biblioteca, do Passo 3. Que colunas podem virar uma? <em>Confira:</em> o livro reservado decide sozinho?</li>
+<li><strong>A técnica escondida.</strong> Leia os achados da sua equipe no <a href="ts1.html">TS1</a>. Que técnica teria levado a cada um? <em>Confira:</em> alguns não têm nenhuma. Que tipo de achado é esse?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>A regra que muda.</strong> Se o prazo da sala inteira passar de 2 para 4 horas, que casos do seu roteiro mudam? <em>Confira:</em> procure pelo requisito, e não pelo número.</li>
+<li><strong>Cinco condições.</strong> Um desconto depende de cinco perguntas de sim ou não. Dá para fazer só 32 casos ou menos? Proponha oito e diga o risco. <em>Confira:</em> cada pergunta aparece com sim e com não?</li>
+<li><strong>O limite que ninguém escreveu.</strong> Quantos chamados a fila aguenta? Quantas vezes dá para reabrir? Ache três limites que os requisitos não citam. <em>Confira:</em> cada um vira uma pergunta, e não um caso.</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>O sinal de pedestres.</strong> Desenhe as situações de um semáforo com botão. Que ação precisa ser recusada, ou ignorada? <em>Confira:</em> e se apertarem o botão vinte vezes?</li>
+<li><strong>O cardápio.</strong> Uma lanchonete vende combos com regra. Faça a tabela de decisão de um combo real. <em>Confira:</em> há uma combinação que o cardápio não responde?</li>
+<li><strong>A catraca.</strong> O ônibus aceita cartão com saldo, cartão sem saldo, estudante e gratuidade. Escolha uma técnica e escreva cinco casos. <em>Confira:</em> por que essa técnica, e não outra?</li>
+<li><strong>O ingresso.</strong> Na pasta <code>lista</code>, o <code>cinema.py</code> calcula o preço, e 3 dos 9 testes falham. Conserte com um commit por defeito. <em>Confira:</em> dois são de limite. E o terceiro, é de quê?</li>
+<li><strong>Como chegar lá?</strong> Crie o <code>caminho.py</code>, com <code>caminho(permitidas, inicio, fim)</code>, que devolve a menor lista de ações. <em>Confira:</em> os 4 testes de <code>test_caminho.py</code> passam. <em>Dica:</em> guarde numa fila as situações por visitar e quais já foram vistas.</li>
+<li><strong>O porteiro secreto, em grupo e sem tela.</strong> Uma pessoa escreve uma regra com dois limites, como “de 13 a 27”. As outras têm <strong>seis</strong> perguntas de número para descobri-la. <em>Confira:</em> que estratégia gastou menos perguntas?</li>
+<li><strong>O formulário (no celular).</strong> Ache um formulário num aplicativo seu e escreva os grupos de um campo. Teste sem enviar nada. <em>Confira:</em> a mensagem de erro diz como corrigir?</li>
+<li><strong>Leia uma tabela.</strong> Procure as regras de bagagem de uma companhia aérea e transforme um pedaço em tabela de decisão. <em>Confira:</em> há um caso em que duas regras se contradizem?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>O armário de encomendas.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>As cinco regras estão no <code>oficina/RECADOS.md</code>. O simulador roda com <code>python armario.py</code>. <strong>Não abra o código antes da etapa 6.</strong></p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Ler (10 min)</td>
+<td>Que regra pede qual técnica?</td>
+<td>As quatro aparecem</td>
+</tr>
+<tr>
+<td>2. Limites (15 min)</td>
+<td>Os valores do apartamento, da senha errada e das 48 horas</td>
+<td>São pelo menos nove</td>
+</tr>
+<tr>
+<td>3. Decisão (10 min)</td>
+<td>A tabela da taxa: tempo e idade</td>
+<td>4 colunas</td>
+</tr>
+<tr>
+<td>4. Estados (15 min)</td>
+<td>Três situações com <code>guardar</code>, <code>abrir</code> certo, <code>abrir</code> errado e <code>desbloquear</code></td>
+<td>12 casos, e o medo da Rosa é um deles</td>
+</tr>
+<tr>
+<td>5. Executar (25 min)</td>
+<td>O esperado escrito antes; use <code>zerar</code> entre os casos</td>
+<td>Achou os dois que mais assustam a Rosa?</td>
+</tr>
+<tr>
+<td>6. Abrir o código (10 min)</td>
+<td>Que casos os seus testes não cobriram?</td>
+<td>Há cinco defeitos</td>
+</tr>
+<tr>
+<td>7. A surpresa (10 min)</td>
+<td>O limite passa a 72 horas, e a 3ª senha errada passa a ser a 5ª</td>
+<td>Quantos casos mudam? Quantos nascem?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Pares.</strong> Quando há combinações demais, uma técnica testa só todos os <strong>pares</strong> de valores. Pesquise <em>pairwise testing</em>. Para três campos com três valores cada, seriam 27 casos. Com pares, quantos bastam?</li>
+<li><strong>O computador inventa.</strong> A biblioteca <strong>Hypothesis</strong>, do Python, gera centenas de valores e procura o que quebra. Leia a primeira página da documentação. O que ela pede que você escreva, no lugar do resultado esperado?</li>
+<li><strong>Três valores.</strong> Alguns times testam três valores por limite, e não dois: 4, 5 e 6. Ache um defeito que os dois valores não pegam e os três pegam. <em>Dica:</em> pense em quem escreveu <code>==</code>.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>A tabela de grupos da sala tem pelo menos cinco linhas</li>
+<li>Os 4 testes do <code>tecnicas.py</code> e os 4 do <code>roteiro.py</code> passam</li>
+<li>O placar do treino 2 está preenchido, técnica por técnica</li>
+<li>O <code>casos.csv</code> tem de 15 a 20 casos, e o <code>roteiro.py</code> diz <code>OK</code></li>
+<li>As quatro técnicas aparecem, e há casos que devem ser recusados</li>
+<li>Os requisitos de risco 6 ou mais têm casos</li>
+<li>Outra equipe executou o roteiro sem perguntar, e ele foi consertado</li>
+<li>Os achados novos têm o <code>id</code> do caso</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Por que basta testar um valor de cada grupo?</li>
+<li>Que valores cercam a regra “de 18 a 65 anos”?</li>
+<li>Quando a tabela de decisão ajuda mais que os limites?</li>
+<li>Qual é a diferença entre falhou e bloqueado?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Um cupom dá 10% a partir de R$ 50 e 20% a partir de R$ 200. Escreva os casos de limite, com o resultado esperado em reais.</li>
+<li>Uma encomenda pode estar postada, em viagem, entregue ou devolvida. Escreva três transições que devem ser recusadas e diga o estrago se não forem.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Uma equipe cobriu todos os limites e todas as decisões, e o sistema é ruim de usar. As técnicas falharam?</li>
+<li>“Com um bom roteiro, a exploração é perda de tempo.” Responda com o placar do Passo 6 e um exemplo do <a href="ts1.html">TS1</a>.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — A regra da casa.</strong> Escolha uma regra da sua casa ou do seu bairro que dependa de duas ou três coisas, como quem lava a louça ou quem pode usar a quadra. Faça a tabela de decisão completa. Mostre a quem criou a regra as colunas que ela não responde.</p>
+<p><strong>Tarefa 2 — Casos do seu projeto.</strong> Escolha um requisito do projeto de inovação do grupo e escreva cinco casos completos, com duas técnicas. Pelo menos dois devem ser recusados pelo sistema. Leve ao ateliê do TCC.</p>
+<p><strong>Na correção, esteja pronto para:</strong> executar o caso de um colega, lendo só o que está escrito.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tabela</td>
+<td>Tem todas as colunas, e as sem resposta estão marcadas</td>
+</tr>
+<tr>
+<td>Técnica</td>
+<td>O nome combina com o que foi feito</td>
+</tr>
+<tr>
+<td>Caso</td>
+<td>Outra pessoa executa sem perguntar</td>
+</tr>
+<tr>
+<td>Recusa</td>
+<td>Pelo menos dois casos dizem o que <strong>não</strong> pode acontecer</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ts3-1"><strong>Questão SAEP TS3.1 — Média.</strong> Um sistema de matrícula aceita candidatos de 14 a 24 anos, incluindo as duas idades. A técnica precisa verificar se a regra foi programada corretamente, com a menor quantidade de testes e a maior chance de achar defeito. Quais idades ela deve testar?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> 15, 18, 20 e 23.</li>
+<li><strong>B)</strong> 13, 14, 24 e 25.</li>
+<li><strong>C)</strong> 14, 19 e 24.</li>
+<li><strong>D)</strong> 0, 50 e 100.</li>
+</ul>
+<p class="questao" id="questao-saep-ts3-2"><strong>Questão SAEP TS3.2 — Difícil.</strong> Numa oficina, uma ordem de serviço passa por aberta, em conserto, pronta e entregue. Os testes confirmaram o caminho completo, nessa ordem. Em uso, um cliente recebeu a cobrança de um conserto que não terminou, porque alguém marcou como entregue uma ordem ainda em conserto. Que casos faltaram ao roteiro?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Os de valor limite, com o maior e o menor preço de um conserto.</li>
+<li><strong>B)</strong> Os de desempenho, com muitas ordens abertas ao mesmo tempo.</li>
+<li><strong>C)</strong> Os de transição inválida, que tentam ações fora da ordem e esperam a recusa.</li>
+<li><strong>D)</strong> Mais repetições do caminho completo, com outros clientes e veículos.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Syllabus CTFL</strong>, do ISTQB, em <a href="https://istqb.org" rel="noopener">istqb.org</a>, e a tradução no site do BSTQB: o capítulo 4 trata das técnicas.</li>
+<li><strong>Hypothesis</strong>, em <a href="https://hypothesis.readthedocs.io" rel="noopener">hypothesis.readthedocs.io</a>, em inglês: testes com valores gerados.</li>
+<li><strong>itertools</strong>, em <a href="https://docs.python.org/pt-br/3/" rel="noopener">docs.python.org</a>/pt-br: a função <code>product</code> e as vizinhas dela.</li>
+<li><strong>Boundary-value analysis</strong>, na Wikipedia em inglês: a origem do trecho do Passo 2.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> O roteiro rodou, e a lista de falhas cresceu. Agora a equipe de desenvolvimento abre a lista e pergunta: qual delas eu conserto primeiro? Alguma já foi consertada? Esta aqui é repetida? Achar um defeito leva minutos. Fazer com que ele seja <strong>consertado</strong> é outra arte. No próximo capítulo, cada defeito ganha um registro, uma gravidade e uma vida inteira, do achado ao fechado.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Ache a borda e a ordem</span></div>
+<p>Se o enunciado traz “de … a …”, “até” ou “a partir de”, procure a alternativa com os valores <strong>dos dois lados</strong> da borda. Se traz etapas que se seguem, procure a que testa a etapa <strong>fora de ordem</strong>. Alternativa cheia de valores do meio parece completa e testa uma coisa só.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ts2.html"><span>Anterior</span><b>TS2</b> O plano de teste: do documento ao ambiente pronto</a><a class="prox" href="index.html"><span>Por enquanto, é isso</span>Página do livro</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Grupos</a></li><li class="n3"><a href="#passo-2">2. Limites</a></li><li class="n3"><a href="#passo-3">3. Decisões</a></li><li class="n3"><a href="#passo-4">4. Estados</a></li><li class="n3"><a href="#passo-5">5. A técnica vira programa</a></li><li class="n3"><a href="#passo-6">6. O placar</a></li><li class="n3"><a href="#passo-7">7. O caso que outro executa</a></li><li class="n3"><a href="#passo-8">8. O roteiro da 1.0</a></li><li class="n3"><a href="#passo-9">9. Sem perguntar nada</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li><li class="t-lp capitulo"><a href="ds8.html"><b>DS8</b> TypeScript a fundo e React com várias telas</a></li><li class="t-lp capitulo"><a href="ds9.html"><b>DS9</b> O que cada um pode: perfis, permissões e dados pessoais</a></li><li class="t-lp capitulo"><a href="ds10.html"><b>DS10</b> Código que outros entendem: padrões de projeto e revisão</a></li><li class="t-lp capitulo"><a href="ds11.html"><b>DS11</b> O help desk no celular: aplicativo web instalável</a></li><li class="t-lp capitulo"><a href="ds12.html"><b>DS12</b> Sistemas que conversam: contrato, documentação da API e o sensor</a></li><li class="t-lp capitulo"><a href="ds13.html"><b>DS13</b> Da mudança ao ar sem susto: esteira automática e nuvem</a></li><li class="t-lp capitulo"><a href="ds14.html"><b>DS14</b> Projeto final: Help Desk 2.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Teste de Sistemas</a></li><li class="t-el capitulo"><a href="ts1.html"><b>TS1</b> O que é testar: níveis, tipos, normas e ferramentas</a></li><li class="t-el capitulo"><a href="ts2.html"><b>TS2</b> O plano de teste: do documento ao ambiente pronto</a></li><li class="t-el capitulo"><a href="ts3.html" aria-current="page"><b>TS3</b> Casos que acham defeito: grupos, limites, decisões e estados</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

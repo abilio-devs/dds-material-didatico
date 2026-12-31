@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP1 Planejar a chegada: métodos, infraestrutura e cronograma | Específico II</title>
+<meta name="description" content="IP1, Planejar a chegada: métodos, infraestrutura e cronograma. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>IP1</span></p>
+<h1>Planejar a chegada: métodos, infraestrutura e cronograma</h1>
+<dl><div><dt>Tempo</dt><dd>5 aulas</dd></div><div><dt>Habilidades</dt><dd>H142, H143, H145, H148</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Desligar a luz</a></li><li class="n3"><a href="#passo-2">2. O que uma casa precisa ter</a></li><li class="n3"><a href="#passo-3">3. O que prende a 1.0 em casa</a></li><li class="n3"><a href="#passo-4">4. Três casas possíveis</a></li><li class="n3"><a href="#passo-5">5. Quatro jeitos de trocar</a></li><li class="n3"><a href="#passo-6">6. Quem precisa aprender o quê</a></li><li class="n3"><a href="#passo-7">7. O que espera o quê</a></li><li class="n3"><a href="#passo-8">8. O caminho de volta</a></li><li class="n3"><a href="#passo-9">9. Uma página, e a assinatura</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capIP01">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O <strong>plano de implantação de uma página</strong> do Help Desk 1.0: onde ele vai morar, como a escola troca o papel pelo sistema, em que dias, quem aprende o quê e o que faz a equipe voltar atrás. A coordenação lê em dois minutos e assina.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ip1.zip" download>Baixar os arquivos do IP1</a></p><details><summary>Ver a lista (12 arquivos)</summary><ul><li><a href="codigo/ip1/PLANO-modelo.md">PLANO-modelo.md</a></li><li><a href="codigo/ip1/casa/medir.py">casa/medir.py</a></li><li><a href="codigo/ip1/lista/cabe.py">lista/cabe.py</a></li><li><a href="codigo/ip1/lista/test_cabe.py">lista/test_cabe.py</a></li><li><a href="codigo/ip1/lista/test_janela.py">lista/test_janela.py</a></li><li><a href="codigo/ip1/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ip1/oficina/banda.json">oficina/banda.json</a></li><li><a href="codigo/ip1/plano/calendario.py">plano/calendario.py</a></li><li><a href="codigo/ip1/plano/conferir.py">plano/conferir.py</a></li><li><a href="codigo/ip1/plano/cronograma.py">plano/cronograma.py</a></li><li><a href="codigo/ip1/plano/plano.json">plano/plano.json</a></li><li><a href="codigo/ip1/plano/test_cronograma.py">plano/test_cronograma.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Quem já mudou de casa conhece a cena. O caminhão está na porta, e ninguém sabe onde está a chave nova. A geladeira não passa na escada. A luz da casa nova só liga na quinta-feira. A mudança em si leva uma manhã. O que dá errado quase sempre é o que ninguém combinou antes.</p>
+<p>O Help Desk 1.0 está pronto, com manual e pacote. Só que ele mora num computador só: o da equipe. Quem está longe dali ainda pede ajuda pela ficha de papel. E, se alguém desligar a máquina para ir para casa, ninguém mais abre nada. <strong>Implantar</strong> é tirar um sistema da casa de quem fez e pôr na vida de quem usa.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copie a pasta <code>codigo-IP1</code> do material para o seu computador, com o nome <code>ip1</code>. Ela tem quatro partes, <code>casa</code>, <code>plano</code>, <code>lista</code> e <code>oficina</code>, e um modelo, o <code>PLANO-modelo.md</code>. Trabalhem em equipe. Tenham à mão o <code>helpdesk-1.0.0.zip</code>, da página de versões, e o projeto da 1.0.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Desligar a luz</h3><p> Extraiam o pacote da 1.0 e liguem com o <code>ligar.bat</code>, sem criar o <code>banco.properties</code>. Abram um chamado inventado. Agora façam três maldades, uma por vez, e anotem o que a <strong>pessoa que usa</strong> vê:</p>
+<ol>
+<li>Fechem a janela preta do programa e recarreguem a página.</li>
+<li>Liguem de novo e procurem o chamado.</li>
+<li>Em <strong>outro</strong> computador, sem a 1.0 ligada nele, abram <code>http://localhost:8080</code>.</li>
+</ol>
+<p>Na primeira, o navegador diz que não conseguiu se conectar. Na segunda, o chamado sumiu: sem o banco, ele só existia na memória. Na terceira, nada abre. A palavra <code>localhost</code> quer dizer “este computador aqui”, e aquele computador não tem Help Desk nenhum.</p>
+<p><em>Confira:</em> o programa tem algum defeito? Se não tem, por que ele ainda não serve para a escola?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> O que uma casa precisa ter</h3><p> O programa não funciona sozinho. Ele precisa de uma máquina ligada, de memória, do Java certo, de um banco, de rede e de alguém que cuide de tudo. Isso é a <strong>infraestrutura</strong>. Vejam o que há na máquina de vocês. Aparece algo assim:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>ip1/casa
+python<span class="w"> </span>medir.py
+</pre></div>
+<div class="code plain"><pre tabindex="0">Sistema:        Windows 11, AMD64
+Processadores:  4
+Memória total:  7.8 GB
+Disco livre:    91 GB de 237 GB
+Java:           openjdk version "25.0.5" 2026-10-20
+Porta 8080:     livre
+</pre></div>
+<p>Os seus números são outros. Agora, o outro lado: quanto o Help Desk <strong>gasta</strong>? Liguem a 1.0, abram o Gerenciador de Tarefas e achem o programa Java. Na nossa medida, ele começou com perto de 60 MB e chegou a 80 MB depois de 400 pedidos. O pacote ocupa pouco mais de 1 MB, e o Java, uns 330 MB.</p>
+<p>Montem uma tabela com três colunas: <strong>precisa</strong>, <strong>temos aqui</strong> e <strong>quem cuida</strong>. As duas primeiras são de máquina. A terceira é de gente, e costuma ser a esquecida.</p>
+<p><em>Confira:</em> com 40 pessoas usando, qual das linhas acaba primeiro? Como vocês descobririam, sem chutar?</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">requisito mínimo não é folga</span></div>
+<p>O <strong>mínimo</strong> é o que o programa precisa para ligar. O <strong>recomendado</strong> é o que ele precisa num dia cheio, com alguma sobra. Quem compra pelo mínimo liga hoje e reclama em março. E compare sempre na mesma unidade: 512 MB é <strong>metade</strong> de 1 GB, embora 512 pareça maior que 1.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Uma sorveteria vai instalar um caixa com tela. Diga o que ela precisa ter em cada item: (a) energia; (b) rede; (c) lugar; (d) gente. <em>Confira:</em> em qual dos quatro você pensou por último? O que acontece no primeiro domingo de sol se ele falhar?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O que prende a 1.0 em casa</h3><p> Antes de escolher a casa nova, procurem no código o que só funciona na antiga. No projeto da 1.0, com o Git Bash:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"127.0.0.1\|8080\|banco.properties"</span><span class="w"> </span>src/*.java
+</pre></div>
+<p>Aparecem três correntes:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">No código</th>
+<th scope="col">Por que prende</th>
+<th scope="col">O que terá de mudar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"127.0.0.1"</code></td>
+<td>O programa só atende quem está na mesma máquina</td>
+<td>Atender quem vem da rede</td>
+</tr>
+<tr>
+<td><code>8080</code></td>
+<td>A porta está escrita, e a casa nova pode mandar usar outra</td>
+<td>Ler a porta de fora do código</td>
+</tr>
+<tr>
+<td><code>banco.properties</code></td>
+<td>A senha mora num arquivo, que alguém precisaria copiar à mão</td>
+<td>Ler a senha de um cofre da hospedagem</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Não mudem nada hoje.</strong> O conserto é o começo do próximo capítulo. Hoje, cada corrente vira uma linha do plano, com dono e prazo.</p>
+<p><em>Confira:</em> o <code>127.0.0.1</code> foi um erro de quem fez? Leiam o aviso do README da 1.0 sobre o login e respondam de novo.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o plano nasce olhando o sistema</span></div>
+<p>Um plano feito só de reunião diz “instalar o sistema: um dia”. Quem abriu o código sabe que há três coisas a soltar antes. Dez minutos de <code>grep</code> valem mais do que uma hora de otimismo.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Três casas possíveis</h3><p> Preencham a tabela no quadro. Algumas respostas já estão aí.</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Pergunta</th>
+<th scope="col">O seu notebook</th>
+<th scope="col">Um computador da escola</th>
+<th scope="col">Hospedagem na internet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fica ligado à noite?</td>
+<td>Não</td>
+<td>Só se alguém combinar</td>
+<td>Sim, ou acorda quando chamam</td>
+</tr>
+<tr>
+<td>Abre de outra sala?</td>
+<td>Não</td>
+<td>Com autorização de quem cuida da rede</td>
+<td>Sim, com internet</td>
+</tr>
+<tr>
+<td>Abre de casa?</td>
+<td>Não</td>
+<td>Não: a escola não abre portas</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Quem conserta se queimar?</td>
+<td>?</td>
+<td>?</td>
+<td>A empresa que hospeda</td>
+</tr>
+<tr>
+<td>Quem guarda a senha?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Quanto custa?</td>
+<td>?</td>
+<td>?</td>
+<td>Há plano gratuito, com limites</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hospedar</strong> é alugar um lugar em computadores que ficam sempre ligados. Neste livro, vamos usar o <strong>Render</strong> para o programa e o <strong>Neon</strong> para o banco, os dois no plano gratuito. Consultamos os limites em dezembro de 2026. O Render dá 512 MB de memória, e o programa <strong>dorme</strong> depois de 15 minutos sem visita. Quem chega depois espera perto de um minuto. O próprio Render avisa que esse plano serve para estudo, e não para um serviço de verdade. Limites mudam: confiram na página oficial no dia.</p>
+<p>Isso decide uma coisa importante. A 1.0 não tem login, e qualquer pessoa com o endereço veria tudo. Então, lá só entram <strong>chamados inventados</strong> e nomes inventados. O piloto deste capítulo é um ensaio, com a turma no papel da escola.</p>
+<p><em>Confira:</em> escrevam a casa escolhida e a melhor razão <strong>contra</strong> ela. O que vocês dirão à coordenação sobre o minuto de espera?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Diga onde você poria cada um: (a) o placar do campeonato, que o ginásio inteiro vê, num lugar sem internet; (b) o cardápio de um restaurante, aberto do celular do cliente; (c) as fichas de saúde de uma clínica. <em>Confira:</em> em qual deles “é gratuito” não pode ser a razão principal?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Quatro jeitos de trocar</h3><p> Hoje, quase toda a escola ainda pede ajuda pela ficha de papel. Um dia, todos pedirão pelo sistema. O que acontece no meio?</p>
+<figure id="figura-ip1-1"><a aria-label="Ampliar a figura IP1.1" class="ampliar" href="figuras/figIP11.webp"><img alt="Quatro linhas do tempo. Direta: o antigo para, e o novo começa no mesmo dia. Paralela: os dois funcionam juntos por um tempo. Piloto: o novo começa num grupo pequeno e depois vale para todos. Por etapas: o novo entra em partes, uma de cada vez. Embaixo: quanto menos tempo juntos, mais barato e mais arriscado.. O antigo em cinza, o novo em azul." height="746" loading="lazy" src="figuras/figIP11.webp" width="1600"/></a><figcaption><b>Figura IP1.1</b> O antigo em cinza, o novo em azul.</figcaption></figure>
+<ul>
+<li><strong>Direta:</strong> desliga um, liga o outro. É rápida e barata, e não há para onde correr.</li>
+<li><strong>Paralela:</strong> os dois valem juntos. Um confere o outro, e todo mundo trabalha dobrado.</li>
+<li><strong>Piloto:</strong> um grupo pequeno começa. Se der errado, só ele sente.</li>
+<li><strong>Por etapas:</strong> o sistema entra em pedaços. Primeiro, só abrir chamados. Depois, a fila da equipe técnica.</li>
+</ul>
+<blockquote>
+<p><em>“Parallel adoption is a method for transferring between a previous (IT) system to a target (IT) system in an organization.”</em></p>
+<p><em>Parallel adoption</em>, Wikipedia, sob a licença CC BY-SA 4.0.</p>
+</blockquote>
+<p><em>Palavras para ajudar:</em> <em>adoption</em>, adoção, começar a usar; <em>previous</em>, anterior; <em>target</em>, alvo, aquele a que se quer chegar. <em>Pergunta:</em> por que o texto fala de uma organização, e não de um computador?</p>
+<p>Para escolher, duas perguntas resolvem quase tudo. <strong>Se der errado, quanto dói?</strong> E: <strong>dá para manter os dois por um tempo?</strong> Os métodos também se misturam: um piloto em duas salas, com o papel valendo junto, é comum.</p>
+<p><em>Confira:</em> escrevam o método no plano, com um “porque” que fale do Help Desk. Se a frase serviria para qualquer sistema, ela ainda não diz nada.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Escolha o método: (a) a nova fechadura da porta da escola; (b) o sistema que calcula o salário de 200 pessoas; (c) um aplicativo novo de caronas, em cinco bairros; (d) um site com loja, blog e fórum, tudo novo. <em>Confira:</em> em qual deles manter os dois ao mesmo tempo é impossível? E em qual é quase obrigatório?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Quem precisa aprender o quê</h3><p> “Treinar todo mundo” cansa todo mundo. Comecem pelo que muda no dia de cada pessoa:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Quem</th>
+<th scope="col">O que muda no dia</th>
+<th scope="col">O que precisa aprender</th>
+<th scope="col">Como</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Solicitantes</td>
+<td>Escreve no celular, e não na ficha</td>
+<td>Abrir e acompanhar um chamado</td>
+<td>Cartaz e três minutos na sala</td>
+</tr>
+<tr>
+<td>Equipe técnica</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Quem cuida do servidor</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+</tbody>
+</table></div>
+<p>O <strong>ambiente</strong> também decide. Há computador na sala dos professores? A pessoa da secretaria usa leitor de tela? Quem trabalha à noite vai ao treino da manhã? Uma aula excelente num horário impossível não treina ninguém.</p>
+<p><em>Confira:</em> escolham uma linha. O que essa pessoa faz se esquecer tudo no dia seguinte? A resposta costuma ser um papel ao lado do computador.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O que espera o quê</h3><p> Escrevam cada tarefa num papel, com o número de dias. São nove, no <code>plano/plano.json</code>. Na mesa, liguem com setas: <strong>o que precisa estar pronto antes?</strong> Não dá para treinar num sistema que ainda não está no ar, mas dá para escrever o manual enquanto isso.</p>
+<p>Dois números saem do desenho. O <strong>começo</strong> de uma tarefa é o fim da <strong>última</strong> que ela espera. E a <strong>folga</strong> diz quanto ela pode atrasar sem empurrar o plano inteiro. As tarefas sem folga formam o <strong>caminho crítico</strong>: um dia perdido ali é um dia perdido no fim.</p>
+<p>Façam a conta no papel. Depois, levem as setas para o <code>depois_de</code> de cada tarefa e escrevam as duas funções do <code>cronograma.py</code>. O coração da primeira é este:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">inicio</span><span class="p">[</span><span class="n">t</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">((</span><span class="n">inicio</span><span class="p">[</span><span class="n">o</span><span class="p">]</span> <span class="o">+</span> <span class="n">duracao</span><span class="p">[</span><span class="n">o</span><span class="p">]</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">t</span><span class="p">[</span><span class="s2">"depois_de"</span><span class="p">]),</span> <span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+<p>Só dá para calcular uma tarefa quando todas as que ela espera já foram calculadas. Então, repitam: separem as prontas, calculem, tirem da lista. E se sobrar gente e ninguém estiver pronto? Aí há um <strong>círculo</strong>, e o plano nunca começaria.</p>
+<p>Para a folga, façam o caminho de volta. Comecem do fim e perguntem até que dia cada tarefa pode começar sem atrapalhar a <strong>seguinte</strong>. Os testes explicam o resto:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>ip1/plano
+python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_cronograma.py
+python<span class="w"> </span>cronograma.py
+</pre></div>
+<p>Com as setas da nossa equipe, saiu assim:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">A  #..........  12/04 a 12/04  folga de 1   Criar o banco na internet
+B  ##.........  12/04 a 13/04  sem folga    Soltar a 1.0: endereço, porta e senha
+E  ##.........  12/04 a 13/04  folga de 2   Refazer o manual de uma página
+F  #..........  12/04 a 12/04  folga de 3   Combinar sala e horário do treinamento
+C  ..#........  14/04 a 14/04  sem folga    Instalar na hospedagem
+D  ...#.......  15/04 a 15/04  sem folga    Validar o que está no ar
+G  ....#......  16/04 a 16/04  sem folga    Treinar a equipe técnica
+H  .....#####.  19/04 a 27/04  sem folga    Piloto em duas salas
+I  ..........#  28/04 a 28/04  sem folga    Decidir e abrir para todos
+
+11 dias de trabalho, de 12/04 a 28/04: 17 dias no calendário
+</pre></div>
+<figure id="figura-ip1-2"><a aria-label="Ampliar a figura IP1.2" class="ampliar" href="figuras/figIP12.webp"><img alt="Cronograma de nove tarefas entre 12 e 28 de abril. Seis, em laranja, não têm folga: soltar a 1.0, instalar, validar, treinar, piloto e decidir. Três, em azul, têm folga marcada em tracejado: banco, manual e sala. Colunas cinza marcam os fins de semana, o feriado do dia 21 e o dia 23, sem aula. Embaixo: o laranja não pode atrasar.. O piloto tem cinco dias de trabalho e ocupa nove no calendário." height="804" loading="lazy" src="figuras/figIP12.webp" width="1600"/></a><figcaption><b>Figura IP1.2</b> O piloto tem cinco dias de trabalho e ocupa nove no calendário.</figcaption></figure>
+<p><em>Confira:</em> se a pessoa do manual ficar doente por dois dias, o plano atrasa? E se for a pessoa que instala? Troquem o <code>inicio</code> e o <code>sem_aula</code> pelos dias de verdade da sua escola.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Para o almoço: arroz, 30 minutos; feijão já pronto, esquentar em 10; salada, 15; pôr a mesa, 5, depois de tudo. Há gente para fazer tudo ao mesmo tempo. <em>Confira:</em> em quantos minutos se come? Quanto a salada pode atrasar?</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> O caminho de volta</h3><p> Um plano sem volta é uma aposta. Combinem agora, com calma, o que no dia ninguém decidirá bem. São três respostas:</p>
+<ul>
+<li><strong>O gatilho:</strong> o que nos faz voltar, com número. “Se ficar ruim” não serve. “30 minutos sem conseguir abrir chamado” serve.</li>
+<li><strong>Quem decide:</strong> uma pessoa, com nome ou cargo, e quem a avisa.</li>
+<li><strong>Como se volta:</strong> a ficha de papel continua na secretaria até o fim do piloto? Quem passa para o sistema o que foi escrito nela?</li>
+</ul>
+<p><em>Confira:</em> depois que o papel for para o lixo, dá para voltar? Então, em que dia do cronograma o caminho de volta se fecha?</p>
+<h3 class="passo" id="passo-9"><span class="num">9</span> Uma página, e a assinatura</h3><p> Completem o <code>plano.json</code> e rodem o conferidor:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir.py
+</pre></div>
+<p>Cada <code>BURACO</code> é uma pergunta que alguém fará no pior momento. Quando ele disser <code>OK</code>, passem tudo para uma página, com o <code>PLANO-modelo.md</code>. O conferidor só vê se há resposta. Se ela é <strong>boa</strong>, quem diz é gente.</p>
+<p>Façam a reunião, de cinco minutos por equipe. Uma pessoa apresenta. Outra equipe faz três papéis: a coordenação, uma professora sem tempo e quem cuida da rede. Cada papel faz <strong>uma</strong> pergunta. O que ficar sem resposta entra no último item do plano, com nome e prazo. Guardem o <code>PLANO.md</code> no repositório da 1.0, na pasta <code>docs</code>.</p>
+<p><em>Confira:</em> a professora sem tempo achou, sozinha, o que muda para ela e em que dia?</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">diga a data de quem usa</span></div>
+<p>“A fase 3 encerra na sprint 4” é língua da equipe. “A partir de quarta-feira, dia 28, o pedido de ajuda é pelo celular. A ficha de papel acaba nesse dia” é a língua de quem usa. A pessoa quer saber três coisas: o que muda <strong>para mim</strong>, quando e a quem eu pergunto.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>escreva no Passo 7</code></td>
+<td>A função ainda está vazia</td>
+<td>Complete o <code>cronograma.py</code></td>
+</tr>
+<tr>
+<td><code>há um círculo entre estas</code></td>
+<td>Duas tarefas se esperam</td>
+<td>Pergunte qual delas começa sem a outra</td>
+</tr>
+<tr>
+<td><code>ValueError</code> que fala de <code>max()</code> e de <code>empty</code></td>
+<td>A tarefa não espera ninguém</td>
+<td>Falta o <code>default=0</code></td>
+</tr>
+<tr>
+<td>O plano acaba no dia do piloto</td>
+<td>O <code>depois_de</code> está vazio em todas</td>
+<td>Leve as setas da mesa para o arquivo</td>
+</tr>
+<tr>
+<td><code>JSONDecodeError</code></td>
+<td>Sobrou ou faltou uma vírgula</td>
+<td>Olhe a linha que a mensagem indica</td>
+</tr>
+<tr>
+<td><code>medir.py</code> diz que a porta está ocupada</td>
+<td>Há um programa nela, talvez a própria 1.0</td>
+<td>Desligue e meça de novo</td>
+</tr>
+<tr>
+<td><code>Java: não encontrado</code></td>
+<td>O Java não está no caminho do terminal</td>
+<td>Use o mesmo terminal em que a 1.0 liga</td>
+</tr>
+<tr>
+<td>Todas as datas caem um dia depois</td>
+<td>O <code>inicio</code> é feriado ou sábado</td>
+<td>O programa pulou para o próximo dia útil: está certo</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA um cronograma para implantar “um sistema de chamados numa escola”. Virá uma tabela bonita, com fases, semanas e porcentagens. Agora marque nela três coisas: uma tarefa que não existe no seu caso, uma que falta e uma data que cai num feriado.</p>
+<p>Depois, faça o contrário. Cole o seu plano, sem nomes nem endereços, e peça: “faça as cinco perguntas mais incômodas que uma diretora faria”. Ela pergunta melhor do que planeja, porque não conhece a escada por onde a geladeira precisa passar.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Abra um aplicativo que você usa e procure o histórico de versões, na loja. Algum texto diz que a novidade chega “aos poucos”? Que método do Passo 5 é esse? Escreva por que uma empresa com milhões de pessoas quase nunca escolhe a troca direta.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Implantação</td>
+<td>Deployment, rollout</td>
+</tr>
+<tr>
+<td>Troca de sistema</td>
+<td>Changeover, cutover</td>
+</tr>
+<tr>
+<td>Troca direta</td>
+<td>Direct changeover, big bang</td>
+</tr>
+<tr>
+<td>Uso em paralelo</td>
+<td>Parallel adoption</td>
+</tr>
+<tr>
+<td>Piloto</td>
+<td>Pilot</td>
+</tr>
+<tr>
+<td>Por etapas</td>
+<td>Phased rollout</td>
+</tr>
+<tr>
+<td>Hospedagem</td>
+<td>Hosting</td>
+</tr>
+<tr>
+<td>Requisito mínimo</td>
+<td>Minimum requirement</td>
+</tr>
+<tr>
+<td>Dependência entre tarefas</td>
+<td>Dependency</td>
+</tr>
+<tr>
+<td>Folga</td>
+<td>Slack, float</td>
+</tr>
+<tr>
+<td>Caminho crítico</td>
+<td>Critical path</td>
+</tr>
+<tr>
+<td>Plano de volta</td>
+<td>Rollback plan</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>O cronograma imagina que há gente para tudo ao mesmo tempo. Acrescentem ao <code>cronograma.py</code> uma função <code>conflitos</code>, que devolve os pares de tarefas do <strong>mesmo dono</strong> que caem no mesmo dia. <em>Confira:</em> o plano de vocês tem algum? Uma tarefa com folga pode resolver o conflito sem mexer na data final?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ip1</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Que método é?</strong> (a) A partir de hoje, só o crachá novo abre a catraca; (b) por um mês, o ponto é batido no relógio e no aplicativo; (c) a loja do centro testa o caixa novo antes das outras dez. <em>Confira:</em> são três métodos diferentes. Qual ficou de fora?</li>
+<li><strong>Máquina ou gente?</strong> Separe: 8 GB de memória; quem troca a senha; Java 25; o número para ligar no domingo. <em>Confira:</em> o que acontece quando só metade da lista está pronta?</li>
+<li><strong>Na mesma unidade.</strong> Ponha em ordem: 2 GB, 512 MB, 1.500 MB e 0,25 GB. <em>Confira:</em> o menor é 256 MB?</li>
+<li><strong>De trás para a frente.</strong> O sistema precisa estar no ar no dia 30. Validar leva 2 dias, instalar leva 1 e preparar leva 3, um depois do outro. <em>Confira:</em> sem fim de semana no meio, o preparo começa no dia 25?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>A corrente escondida.</strong> Procure no projeto da 1.0 outra coisa que só funciona no seu computador. <em>Confira:</em> olhe o <code>ligar.bat</code>. O que ele supõe que existe na máquina?</li>
+<li><strong>O feriado.</strong> Ponha mais um dia em <code>sem_aula</code>, no meio do piloto. <em>Confira:</em> o total de dias de trabalho muda? E a data final?</li>
+<li><strong>A tarefa que ninguém lembrou.</strong> Acrescente ao plano “avisar as famílias”, com dias e setas. <em>Confira:</em> ela tem folga? O <code>conferir.py</code> continua <code>OK</code>?</li>
+<li><strong>O público escondido.</strong> Quem usa o Help Desk e não está em nenhuma linha do Passo 6? <em>Confira:</em> pense em quem limpa, em quem substitui e em quem chega em agosto.</li>
+<li><strong>O gatilho.</strong> Reescreva com número: “voltamos se o sistema ficar lento”. <em>Confira:</em> duas pessoas, olhando a mesma tela, decidiriam igual?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Cortar três dias.</strong> A coordenação quer o sistema três dias antes. Que tarefa você encurta, e o que se perde? <em>Confira:</em> adiantou mexer numa tarefa com folga?</li>
+<li><strong>O caminho que muda.</strong> Aumente o manual de 2 para 5 dias. <em>Confira:</em> o caminho crítico ainda é o mesmo? Que tarefa ganhou folga?</li>
+<li><strong>Dois métodos.</strong> Defenda, em cinco linhas, a troca direta para o Help Desk. Depois, ataque a sua própria defesa. <em>Confira:</em> o que precisaria ser verdade para ela ser a melhor escolha?</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>A festa.</strong> Monte o plano de uma festa surpresa com sete tarefas, dias e setas. <em>Confira:</em> qual é o caminho crítico? O que faz a festa voltar atrás?</li>
+<li><strong>O preço do paralelo.</strong> Dez pessoas gastam 6 minutos a mais por dia anotando em dois lugares, por 15 dias. <em>Confira:</em> são quantas horas? O que se compra com elas?</li>
+<li><strong>Traduza.</strong> Reescreva para uma família: “Realizaremos o deploy da nova release em ambiente produtivo com janela de indisponibilidade”. <em>Confira:</em> sobrou alguma palavra que a sua avó perguntaria?</li>
+<li><strong>A máquina serve?</strong> O <code>lista/cabe.py</code> decide se um computador aguenta o programa, com quatro erros. Conserte até os 5 testes de <code>test_cabe.py</code> passarem. <em>Confira:</em> por que o Java 9 passava por mais novo do que o 25?</li>
+<li><strong>A melhor hora.</strong> Crie o <code>janela.py</code>, que acha as horas seguidas com menos gente usando. <em>Confira:</em> os 6 testes de <code>lista/test_janela.py</code> passam. A melhor hora para o sistema é boa para quem vai trabalhar nela?</li>
+<li><strong>O cronograma de gente, em grupo e sem tela.</strong> Cada pessoa é uma tarefa, com um papel no peito e a mão no ombro de quem ela espera. Alguém conta os dias em voz alta, e cada um senta quando termina. <em>Confira:</em> quem ficou em pé por último? O que acontece quando se sorteia um atraso?</li>
+<li><strong>A sala do treino (no celular).</strong> Fotografe, sem pessoas, o lugar onde você treinaria a equipe técnica. Anote tomadas, tela, barulho e acesso para cadeira de rodas. <em>Confira:</em> o que você precisaria pedir, e a quem?</li>
+<li><strong>O plano do vizinho.</strong> Leia o plano de outra equipe e procure uma promessa sem dono. <em>Confira:</em> escreva a pergunta de um jeito que ajude, e não que acuse.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A banda municipal.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>Os pedidos estão no <code>oficina/RECADOS.md</code>, e as tarefas, no <code>oficina/banda.json</code>. O desfile é no dia 7 de setembro, e essa data não muda.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Ouvir (10 min)</td>
+<td>Para cada pessoa: o que ela quer e o que ela teme</td>
+<td>O medo do Seu Nivaldo é justo?</td>
+</tr>
+<tr>
+<td>2. A casa (15 min)</td>
+<td>Compare a sede, o notebook do Téo e a hospedagem</td>
+<td>Qual delas o vigia desliga?</td>
+</tr>
+<tr>
+<td>3. O método (10 min)</td>
+<td>Escolha e justifique com o recado de alguém</td>
+<td>O caderno sai de cena em que dia?</td>
+</tr>
+<tr>
+<td>4. O nó (20 min)</td>
+<td>O <code>cronograma.py</code> reclama do <code>banda.json</code>. Ache o círculo</td>
+<td>Só uma seta precisa sair</td>
+</tr>
+<tr>
+<td>5. Quem aprende (15 min)</td>
+<td>Seu Nivaldo, as famílias e quem cuida do servidor</td>
+<td>Alguém não precisa aprender nada?</td>
+</tr>
+<tr>
+<td>6. A página (20 min)</td>
+<td>Feche os buracos e escreva o plano</td>
+<td>O prazo é cumprido? Com quantos dias de sobra?</td>
+</tr>
+<tr>
+<td>7. A surpresa (10 min)</td>
+<td>“O Téo passou num emprego e só pode ajudar até o dia 13”</td>
+<td>O que muda de dono, e o que não dá mais tempo?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>O desenho que já existe.</strong> Procure por <strong>diagrama de Gantt</strong>. Compare com a saída do seu <code>cronograma.py</code>. O que o desenho mostra melhor? E o que ele esconde sobre as setas?</li>
+<li><strong>O azar na conta.</strong> Procure por <strong>PERT</strong> e pela estimativa de três pontos: o melhor caso, o mais provável e o pior. Refaça três durações do seu plano. Em quantos dias ele cresce?</li>
+<li><strong>Duas casas iguais.</strong> Procure por <em>blue-green deployment</em>. Que método do Passo 5 ele melhora? Quanto custa ter duas casas?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>A lista do que a casa precisa ter diz quem cuida de cada item</li>
+<li>As três correntes da 1.0 estão no plano, com dono</li>
+<li>A casa foi escolhida, com a melhor razão contra ela</li>
+<li>O método tem um motivo que fala do Help Desk</li>
+<li>Os 8 testes do <code>cronograma.py</code> passam, e as datas são do calendário da escola</li>
+<li>Cada grupo de pessoas sabe o que aprende e como</li>
+<li>A volta tem gatilho com número, quem decide e como</li>
+<li>O plano cabe em uma página e está assinado</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que é implantar um sistema?</li>
+<li>Por que o <code>localhost</code> de um colega não abre o seu Help Desk?</li>
+<li>Qual é a diferença entre o método paralelo e o piloto?</li>
+<li>O que acontece com o plano quando atrasa uma tarefa sem folga?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Um programa pede 512 MB de memória, e a máquina tem 1 GB, com 700 MB em uso. Serve? Mostre a conta.</li>
+<li>Tarefa A, 3 dias. Tarefa B, 1 dia. Tarefa C, 2 dias, depois de A e de B. Dê o total e a folga de B.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Já temos o servidor, então a infraestrutura está pronta.” Responda, com dois exemplos do que falta.</li>
+<li>A equipe quer cortar o piloto para cumprir a data. Escreva o que você diria, com o risco e uma alternativa.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — A troca que deu trabalho.</strong> Converse com um adulto que viveu a troca de um sistema no trabalho: um caixa, um ponto, um prontuário. Pergunte como foi a troca, o que faltou no treino e o que fizeram no primeiro dia. Conte em dez linhas, sem o nome da pessoa nem da empresa, e diga que método foi usado.</p>
+<p><strong>Tarefa 2 — O plano do grupo.</strong> No projeto de inovação, escrevam a primeira versão do plano de uma página, com a casa, o método, as pessoas e a volta. Usem o <code>cronograma.py</code> com as tarefas de vocês. Levem ao ateliê do TCC.</p>
+<p><strong>Na correção, esteja pronto para:</strong> dizer qual tarefa do seu plano, se atrasar um dia, atrasa tudo. E provar.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Infraestrutura</td>
+<td>Diz o que precisa, onde está e quem cuida</td>
+</tr>
+<tr>
+<td>Método</td>
+<td>O motivo fala do caso, e não de qualquer sistema</td>
+</tr>
+<tr>
+<td>Cronograma</td>
+<td>As dependências fazem sentido, e as datas existem</td>
+</tr>
+<tr>
+<td>Volta</td>
+<td>Tem gatilho com número e quem decide</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ip1-1"><strong>Questão SAEP IP1.1 — Média.</strong> Uma cooperativa vai trocar o sistema que calcula o pagamento de 300 famílias. Um erro de cálculo prejudicaria muita gente, e o sistema antigo pode continuar funcionando por dois meses. Qual método de implantação é o mais indicado?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Paralelo, porque os resultados dos dois sistemas podem ser comparados antes de desligar o antigo.</li>
+<li><strong>B)</strong> Direto, porque manter dois sistemas aumenta o trabalho da equipe.</li>
+<li><strong>C)</strong> Direto, porque o sistema novo já foi testado por quem o programou.</li>
+<li><strong>D)</strong> Por etapas, porque começar só pelo cadastro dispensa conferir os pagamentos.</li>
+</ul>
+<p class="questao" id="questao-saep-ip1-2"><strong>Questão SAEP IP1.2 — Difícil.</strong> Num plano de implantação, configurar o servidor leva 2 dias, e escrever o manual, 3 dias. As duas tarefas começam juntas. Instalar leva 2 dias e depende só do servidor. Treinar leva 1 dia e depende da instalação e do manual. O manual atrasou um dia. O que acontece com a data final?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Atrasa um dia, porque o treinamento depende do manual.</li>
+<li><strong>B)</strong> Atrasa um dia, porque o manual é a tarefa mais longa do plano.</li>
+<li><strong>C)</strong> Adianta um dia, porque a instalação pode começar antes.</li>
+<li><strong>D)</strong> Não muda, porque o manual tinha um dia de folga em relação à instalação.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Render Docs</strong>, em <a href="https://render.com/docs" rel="noopener">render.com/docs</a>, em inglês: <em>Deploy for Free</em>, com os limites do plano gratuito, que mudam de tempos em tempos.</li>
+<li><strong>Neon Docs</strong>, em <a href="https://neon.com/docs" rel="noopener">neon.com/docs</a>, em inglês: <em>Plans</em>, com o que o banco gratuito oferece.</li>
+<li><strong>Wikipedia</strong>, em <a href="https://en.wikipedia.org" rel="noopener">en.wikipedia.org</a>: <em>Big bang adoption</em>, <em>Phased adoption</em> e <em>Parallel adoption</em>, com vantagens e riscos de cada método.</li>
+<li><strong>Capítulo <a href="ts2.html">TS2</a></strong>: o plano de teste. Compare o conferidor de lá com o daqui: os dois procuram a mesma coisa, que é pergunta sem resposta.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> O plano está assinado, e a primeira tarefa sem folga começa amanhã: soltar a 1.0. O endereço, a porta e a senha ainda estão presos ao seu computador. No próximo capítulo, você corta as três correntes, põe o Help Desk na internet e vê a página abrir no celular, fora da escola. Vá pensando: se a senha não pode ficar no código nem num arquivo do projeto, onde ela fica?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Desenhe antes de responder</span></div>
+<p>Em questões de cronograma, risque as tarefas e as setas no canto da prova e some <strong>cada</strong> caminho. O mais longo decide a data, e só ele. Em questões de método, procure no texto o tamanho do estrago e se o sistema antigo pode continuar. Desconfie da alternativa que escolhe pelo mais barato sem falar do risco.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="parte3.html"><span>Anterior</span><b>Parte III</b> Implantação de Sistemas</a><a class="prox" href="index.html"><span>Por enquanto, é isso</span>Página do livro</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Desligar a luz</a></li><li class="n3"><a href="#passo-2">2. O que uma casa precisa ter</a></li><li class="n3"><a href="#passo-3">3. O que prende a 1.0 em casa</a></li><li class="n3"><a href="#passo-4">4. Três casas possíveis</a></li><li class="n3"><a href="#passo-5">5. Quatro jeitos de trocar</a></li><li class="n3"><a href="#passo-6">6. Quem precisa aprender o quê</a></li><li class="n3"><a href="#passo-7">7. O que espera o quê</a></li><li class="n3"><a href="#passo-8">8. O caminho de volta</a></li><li class="n3"><a href="#passo-9">9. Uma página, e a assinatura</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li><li class="t-lp capitulo"><a href="ds8.html"><b>DS8</b> TypeScript a fundo e React com várias telas</a></li><li class="t-lp capitulo"><a href="ds9.html"><b>DS9</b> O que cada um pode: perfis, permissões e dados pessoais</a></li><li class="t-lp capitulo"><a href="ds10.html"><b>DS10</b> Código que outros entendem: padrões de projeto e revisão</a></li><li class="t-lp capitulo"><a href="ds11.html"><b>DS11</b> O help desk no celular: aplicativo web instalável</a></li><li class="t-lp capitulo"><a href="ds12.html"><b>DS12</b> Sistemas que conversam: contrato, documentação da API e o sensor</a></li><li class="t-lp capitulo"><a href="ds13.html"><b>DS13</b> Da mudança ao ar sem susto: esteira automática e nuvem</a></li><li class="t-lp capitulo"><a href="ds14.html"><b>DS14</b> Projeto final: Help Desk 2.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Teste de Sistemas</a></li><li class="t-el capitulo"><a href="ts1.html"><b>TS1</b> O que é testar: níveis, tipos, normas e ferramentas</a></li><li class="t-el capitulo"><a href="ts2.html"><b>TS2</b> O plano de teste: do documento ao ambiente pronto</a></li><li class="t-el capitulo"><a href="ts3.html"><b>TS3</b> Casos que acham defeito: grupos, limites, decisões e estados</a></li><li class="t-el capitulo"><a href="ts4.html"><b>TS4</b> Executar, registrar e classificar: a vida de um defeito</a></li><li class="t-el capitulo"><a href="ts5.html"><b>TS5</b> O robô testa a API</a></li><li class="t-el capitulo"><a href="ts6.html"><b>TS6</b> O robô usa a tela: testes com Playwright</a></li><li class="t-el capitulo"><a href="ts7.html"><b>TS7</b> Aguenta, protege e serve para todos? Desempenho, segurança e acessibilidade</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Implantação de Sistemas</a></li><li class="t-bd capitulo"><a href="ip1.html" aria-current="page"><b>IP1</b> Planejar a chegada: métodos, infraestrutura e cronograma</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

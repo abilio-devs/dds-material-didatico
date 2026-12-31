@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP5 Ensinar quem vai usar: manual e treinamento | Específico II</title>
+<meta name="description" content="IP5, Ensinar quem vai usar: manual e treinamento. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>IP5</span></p>
+<h1>Ensinar quem vai usar: manual e treinamento</h1>
+<dl><div><dt>Tempo</dt><dd>6 aulas</dd></div><div><dt>Habilidades</dt><dd>H148, H150</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Quem precisa de quê</a></li><li class="n3"><a href="#passo-2">2. Tarefas, e não telas</a></li><li class="n3"><a href="#passo-3">3. A anatomia de uma página</a></li><li class="n3"><a href="#passo-4">4. A régua</a></li><li class="n3"><a href="#passo-5">5. A imagem que ajuda</a></li><li class="n3"><a href="#passo-6">6. O teste do silêncio</a></li><li class="n3"><a href="#passo-7">7. Quinze minutos que ensinam</a></li><li class="n3"><a href="#passo-8">8. Dar o treinamento</a></li><li class="n3"><a href="#passo-9">9. O papel que não envelhece</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capIP05">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>Um <strong>manual de uma página, testado com alguém de fora</strong>, e um <strong>treinamento de quinze minutos, dado de verdade</strong>, com a medida de antes e de depois. Quem usa a 2.0 sai sabendo fazer. Vocês saem sabendo onde ela ainda confunde.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ip5.zip" download>Baixar os arquivos do IP5</a></p><details><summary>Ver a lista (12 arquivos)</summary><ul><li><a href="codigo/ip5/lista/placar.py">lista/placar.py</a></li><li><a href="codigo/ip5/lista/test_imagens.py">lista/test_imagens.py</a></li><li><a href="codigo/ip5/lista/test_placar.py">lista/test_placar.py</a></li><li><a href="codigo/ip5/manual/MANUAL-modelo.md">manual/MANUAL-modelo.md</a></li><li><a href="codigo/ip5/manual/leitura.py">manual/leitura.py</a></li><li><a href="codigo/ip5/manual/ruim.md">manual/ruim.md</a></li><li><a href="codigo/ip5/manual/test_leitura.py">manual/test_leitura.py</a></li><li><a href="codigo/ip5/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ip5/oficina/banca.html">oficina/banca.html</a></li><li><a href="codigo/ip5/treino/ROTEIRO-modelo.md">treino/ROTEIRO-modelo.md</a></li><li><a href="codigo/ip5/treino/medir.py">treino/medir.py</a></li><li><a href="codigo/ip5/treino/observacao.csv">treino/observacao.csv</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Alguém da sua casa pediu ajuda com o celular. Você pegou o aparelho, fez em quatro segundos e devolveu: “viu? É fácil”. No dia seguinte, a pessoa pediu de novo. Quem aprendeu alguma coisa ali?</p>
+<p>Na tarefa do capítulo passado, você ficou de mãos paradas enquanto alguém tentava sozinho. Onde a pessoa parou? Quase nunca é onde a gente imagina. Quem fez o sistema sabe demais para perceber. É por isso que um manual se testa, como se testa um programa.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copiem a pasta <code>codigo-IP5</code> para <code>ip5</code>, no repositório de exercícios. O sistema é a <strong>2.0</strong> de vocês, ligada no laboratório, com contas e dados inventados.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Quem precisa de quê</h3><p> “Treinar todo mundo em tudo” cansa e não ensina. No <a href="ip1.html">IP1</a>, vocês listaram quem muda de rotina. Agora, conversem com duas dessas pessoas, cinco minutos cada uma. Três perguntas bastam:</p>
+<ul>
+<li>Me mostra como você pede um conserto hoje?</li>
+<li>O que mais atrapalha?</li>
+<li>Quando você não sabe, a quem pergunta?</li>
+</ul>
+<p>A primeira é a melhor. As pessoas <strong>mostram</strong> o que esquecem de contar. Depois, preencham:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Quem</th>
+<th scope="col">O que faz no sistema</th>
+<th scope="col">O que muda da 1.0 para a 2.0</th>
+<th scope="col">Do que precisa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quem usa as salas 3 e 7</td>
+<td>Pede conserto, umas duas vezes por mês</td>
+<td>Agora tem usuário e senha próprios</td>
+<td>Um cartaz e 15 minutos</td>
+</tr>
+<tr>
+<td>Técnico</td>
+<td>Atende, todo dia</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Coordenação</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Existem três doses. Um <strong>aviso</strong> serve quando quase nada muda. Um <strong>papel</strong> serve para o que se faz de vez em quando. O <strong>treinamento</strong> é para o que se faz sempre, ou para o que assusta.</p>
+<p><em>Confira:</em> alguém da lista não precisa de nada? Quem ficou de fora e vai ligar para vocês na segunda-feira?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Tarefas, e não telas</h3><p> Abram o <code>manual/ruim.md</code> e leiam em voz alta, uma frase por pessoa. Quem se perdeu? Ele foi escrito do ponto de vista do programa. Ninguém acorda pensando “hoje vou usar o Módulo Chamados”.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Do ponto de vista do programa</th>
+<th scope="col">Do ponto de vista de quem usa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Módulo Chamados: inclusão</td>
+<td><strong>Quero pedir um conserto</strong></td>
+</tr>
+<tr>
+<td>Listagem com filtros</td>
+<td><strong>Quero saber se já arrumaram</strong></td>
+</tr>
+<tr>
+<td>Recuperação de credenciais</td>
+<td><strong>Esqueci a minha senha</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Escrevam os títulos do manual de vocês, começando por “Quero” ou pelo problema. Escolham os <strong>três</strong> mais usados. Os outros esperam.</p>
+<p><em>Confira:</em> mostrem só os títulos a outra equipe. Ela sabe o que vai encontrar em cada um?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Transforme em título de quem usa: (a) “Módulo de renovação de empréstimos”, da biblioteca; (b) “Parâmetros de notificação”, de um celular; (c) “Estorno”, de uma loja. <em>Confira:</em> a sua avó entenderia os três?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> A anatomia de uma página</h3><p> Usem o <code>MANUAL-modelo.md</code>. Uma tarefa bem escrita tem cinco partes:</p>
+<figure id="figura-ip5-1"><a aria-label="Ampliar a figura IP5.1" class="ampliar" href="figuras/figIP51.webp"><img alt="Uma página de manual com cinco partes numeradas: um, o título diz o que a pessoa quer; dois, o que ela precisa ter em mãos; três, passos numerados, uma ação em cada um; quatro, como saber que acabou; cinco, o que fazer se algo der errado e com quem falar.. As cinco partes de uma página. A quarta é a mais esquecida." height="809" loading="lazy" src="figuras/figIP51.webp" width="1600"/></a><figcaption><b>Figura IP5.1</b> As cinco partes de uma página. A quarta é a mais esquecida.</figcaption></figure>
+<p>As regras dos passos são poucas:</p>
+<ul>
+<li><strong>Uma ação por passo</strong>, com o verbo na frente: “Escreva a sala”.</li>
+<li>O nome do botão é <strong>igual ao da tela</strong>, letra por letra, em negrito.</li>
+<li>“O botão azul” não serve para quem não vê o azul. Diga o nome.</li>
+<li>Depois do passo que assusta, diga o que aparece.</li>
+</ul>
+<p><em>Confira:</em> a quarta parte existe? Sem ela, a pessoa fica olhando para a tela, com medo de ter feito errado, e pede de novo.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o manual e o rótulo</span></div>
+<p>Quando um passo precisa de três linhas para explicar um botão, o problema não é o manual. É o botão. Escrever para quem usa é um dos melhores jeitos de achar defeito na tela. Anotem cada um como Issue. Uma palavra trocada no botão economiza um parágrafo para sempre.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> A régua</h3><p> Um programa consegue medir parte do que torna um texto difícil. Completem o <code>leitura.py</code>: separar as <strong>frases</strong>, achar as <strong>longas</strong> e achar as <strong>palavras difíceis</strong>, que só a equipe entende. Para separar sem quebrar um endereço como <code>help.exemplo.br</code>, o ponto precisa ter um espaço depois:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(?&lt;=[.!?])\s+"</span><span class="p">,</span> <span class="n">linha</span><span class="p">)</span>
+</pre></div>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>ip5/manual
+python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_leitura.py
+python<span class="w"> </span>leitura.py<span class="w"> </span>ruim.md
+</pre></div>
+<p>São nove testes. Depois, passem o manual de vocês. Por que o limite de vinte palavras? Um órgão do governo britânico cita uma pesquisa: com frases de 14 palavras, em média…</p>
+<blockquote>
+<p><em>“… readers understand more than 90% of what they’re reading.”</em></p>
+<p><em>Sentence length: why 25 words is our limit</em>, blog Inside GOV.UK, 2014. Open Government Licence v3.0.</p>
+</blockquote>
+<p>Com frases de 43 palavras, conta o mesmo texto, a compreensão cai para menos de 10%.</p>
+<p><em>Palavras para ajudar:</em> <em>readers</em>, leitores; <em>more than</em>, mais de; <em>what they're reading</em>, o que estão lendo. <em>Pergunta:</em> por que uma frase curta ajuda até quem lê muito bem?</p>
+<p><em>Confira:</em> um texto pode ter nota perfeita na régua e ser inútil. Escrevam um exemplo de duas linhas.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Reescreva em passos, com uma ação em cada um: “Para sacar, insira o cartão, digite a senha após selecionar a opção saque e o valor, e retire o dinheiro sem esquecer o cartão.” <em>Confira:</em> em que ordem o caixa eletrônico devolve as duas coisas? Por quê?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> A imagem que ajuda</h3><p> Uma imagem serve quando a palavra não basta. Três imagens boas valem mais do que vinte. No Windows, <code>Win + Shift + S</code> recorta só um pedaço da tela.</p>
+<ul>
+<li><strong>Recorte.</strong> Mostre o botão e um pouco em volta, e não a tela inteira.</li>
+<li><strong>Aponte com número</strong>, e não só com cor. O número é o do passo.</li>
+<li><strong>Só dados inventados.</strong> Um manual vai para a parede, para o grupo e para a internet.</li>
+<li><strong>Descreva</strong> entre os colchetes: <code>![O botão Abrir chamado, no fim da página](abrir.png)</code>. Quem usa leitor de tela ouve isso.</li>
+</ul>
+<p><em>Confira:</em> se amanhã o botão mudar de lugar, quantas imagens vocês terão de refazer? É um bom motivo para ter poucas.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O teste do silêncio</h3><p> Procurem alguém que <strong>não</strong> conhece o sistema. Entreguem o manual, um computador com a 2.0 aberta e um pedido: “a lâmpada da sala 7 queimou”. E digam a frase mais importante do capítulo:</p>
+<blockquote>
+<p><strong>“Quem está sendo testado é o papel, e não você. Se travar, a culpa é nossa.”</strong></p>
+</blockquote>
+<p>Uma pessoa conduz e fica calada. Outra anota, na <code>treino/observacao.csv</code>: o passo, os minutos e quantas ajudas. A pessoa recebe um código, como <code>P1</code>. O nome dela não se escreve, e ninguém filma.</p>
+<p>O impulso de ajudar vai ser enorme. Contem até trinta antes. Cada vez que a pessoa hesita, é o manual falando.</p>
+<p>Consertem <strong>só</strong> o que travou e testem com uma <strong>segunda</strong> pessoa. A primeira já aprendeu, e o acerto dela não prova mais nada.</p>
+<p><em>Confira:</em> qual passo vocês juravam que estava claro?</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">cinco pessoas acham quase tudo</span></div>
+<p>Testar com cinco pessoas, uma de cada vez, e consertar no meio do caminho mostra mais do que perguntar a cinquenta se elas gostaram. Opinião educada não conserta manual. Mãos paradas em cima do teclado, sim.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Durante o teste, a pessoa diz três coisas. O que você faz em cada uma? (a) “É aqui que aperta?”; (b) “Eu sou burra mesmo para isso.”; (c) “Gostei, ficou lindo.” <em>Confira:</em> em qual delas falar é obrigatório?</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Quinze minutos que ensinam</h3><p> Adulto não aprende vendo você clicar. Aprende <strong>fazendo</strong>. Usem o <code>treino/ROTEIRO-modelo.md</code> e comecem pelo fim: o que a pessoa fará <strong>sozinha</strong> quando acabar? “Conhecer o sistema” não dá para observar. “Abrir um chamado e achar o número dele, sem ajuda” dá.</p>
+<figure id="figura-ip5-2"><a aria-label="Ampliar a figura IP5.2" class="ampliar" href="figuras/figIP52.webp"><img alt="Uma barra de quinze minutos dividida em quatro partes: dois minutos para dizer por que mudou, dois para mostrar uma vez, oito para a pessoa fazer, errar e refazer, e três para fazer sozinha, com alguém anotando. A parte de fazer é a maior. Embaixo: as mãos de quem ensina ficam longe do mouse.. A maior parte do tempo é de quem aprende." height="406" loading="lazy" src="figuras/figIP52.webp" width="1600"/></a><figcaption><b>Figura IP5.2</b> A maior parte do tempo é de quem aprende.</figcaption></figure>
+<p>Prevejam o que dá errado: a internet cai, alguém esquece a senha, alguém não quer mudar. Para a última, não discutam. Perguntem o que a pessoa faz hoje e mostrem <strong>uma</strong> coisa que fica melhor para ela.</p>
+<p><em>Confira:</em> o erro está no roteiro? Peçam a todos que esqueçam a sala, de propósito. Quem já viu o aviso vermelho com vocês por perto não se assusta quando estiver só.</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Dar o treinamento</h3><p> Deem para gente de verdade: quem usa as salas 3 e 7, uma turma vizinha ou outra equipe no papel de recepção. Uma pessoa conduz, uma circula, uma anota. Quatro cuidados:</p>
+<ol>
+<li>As mãos de quem ensina ficam <strong>longe</strong> do mouse. Apontem com palavras.</li>
+<li>Quem usa só o teclado, lê devagar ou enxerga pouco aprende na mesma sala, com o que precisar.</li>
+<li>Pergunta que ninguém sabe responder se anota: “não sei, respondo até amanhã”.</li>
+<li>No fim, a tarefa de novo, com <strong>outro</strong> caso, sem ajuda.</li>
+</ol>
+<p>Resumam a folha:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>ip5/treino
+python<span class="w"> </span>medir.py<span class="w"> </span>observacao.csv
+</pre></div>
+<p>O arquivo já vem com um exemplo de cinco pessoas. A primeira tarefa foi de 0 para 4 que conseguem sozinhas. A segunda ficou em 1. <em>Confira:</em> a segunda tarefa pede mais treino, um manual melhor ou uma tela melhor? O que vocês fariam para descobrir?</p>
+<p><strong>Treino rápido (4 minutos).</strong> Uma loja treinou 12 pessoas. Todas disseram “entendi tudo”. No dia seguinte, 7 erraram a mesma coisa. (a) O que faltou no treinamento? (b) O que o número 7 sugere? (c) Escreva a frase que você diria no lugar de “alguma dúvida?”. <em>Confira:</em> a sua frase pede para a pessoa <strong>fazer</strong> algo?</p>
+<h3 class="passo" id="passo-9"><span class="num">9</span> O papel que não envelhece</h3><p> Manual errado é pior do que nenhum: a pessoa segue, dá errado, e ela nunca mais confia. Combinem:</p>
+<ul>
+<li><strong>Onde mora:</strong> o original em <code>docs/manual.md</code>, no projeto; a cópia impressa, ao lado de quem usa.</li>
+<li><strong>Versão e data</strong> no alto, com um responsável.</li>
+<li><strong>Regra da equipe:</strong> mudou o texto de um botão? O mesmo pedido de mudança mexe no manual.</li>
+</ul>
+<p>Ponham no menu da 2.0 um link <strong>Ajuda</strong>. Ele abre o <code>manual.html</code>, uma página simples na pasta <code>public</code> da tela. Quem travou não vai procurar um PDF no e-mail de março.</p>
+<p><em>Confira:</em> peçam a alguém de outra equipe que ache o manual, começando pela tela inicial. Quantos cliques?</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">responder sem humilhar</span></div>
+<p>“Está no manual” encerra a conversa e afasta a pessoa. “Boa pergunta. É no <strong>Novo chamado</strong>, no alto. Fiquei na dúvida se o cartaz explica isso bem: onde você procurou primeiro?” resolve e ainda melhora o papel. Quem pergunta está testando o seu sistema de graça.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>escreva no Passo 4</code></td>
+<td>Uma das três funções está vazia</td>
+<td>Complete o <code>leitura.py</code></td>
+</tr>
+<tr>
+<td><code>FileNotFoundError: ruim.md</code></td>
+<td>O terminal está em outra pasta</td>
+<td><code>cd ip5/manual</code></td>
+</tr>
+<tr>
+<td>O endereço virou duas frases</td>
+<td>O texto foi separado em todo ponto</td>
+<td>O ponto precisa de um espaço depois</td>
+</tr>
+<tr>
+<td><code>registradora</code> foi acusada de difícil</td>
+<td>A busca aceita pedaço de palavra</td>
+<td>Compare palavras inteiras</td>
+</tr>
+<tr>
+<td>A pessoa do teste desiste</td>
+<td>Ela achou que era uma prova</td>
+<td>Diga a frase do Passo 6 <strong>antes</strong></td>
+</tr>
+<tr>
+<td>O teste não achou nada</td>
+<td>Alguém ajudou com os olhos ou com o dedo</td>
+<td>Fique atrás da pessoa, em silêncio</td>
+</tr>
+<tr>
+<td>O treino passou do tempo</td>
+<td>Quiseram ensinar tudo</td>
+<td>Uma tarefa por treinamento</td>
+</tr>
+<tr>
+<td>O manual não bate com a tela</td>
+<td>A tela mudou depois</td>
+<td>A regra do Passo 9</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Uma IA simplifica texto muito bem. Cole o manual e peça frases curtas e palavras comuns. Depois, <strong>siga o resultado na tela</strong>, passo a passo. Ela costuma inventar um botão que combina com o texto e não existe.</p>
+<p>Ela também não substitui a pessoa do Passo 6. Se você pedir “aja como alguém que nunca usou”, a resposta sai pronta, organizada e educada. Gente de verdade clica no logotipo, fecha a janela sem querer e fica com vergonha de perguntar. É isso que você precisa ver.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Escolha uma tarefa que você faz sem pensar, como bloquear um contato. Escreva os passos num bloco de notas, sem olhar. Agora, siga ao pé da letra o que escreveu. Quantos passos faltaram?</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manual do usuário</td>
+<td>User guide, user manual</td>
+</tr>
+<tr>
+<td>Passo a passo</td>
+<td>Step-by-step instructions</td>
+</tr>
+<tr>
+<td>Linguagem simples</td>
+<td>Plain language</td>
+</tr>
+<tr>
+<td>Treinamento</td>
+<td>Training</td>
+</tr>
+<tr>
+<td>Necessidade de treinamento</td>
+<td>Training needs</td>
+</tr>
+<tr>
+<td>Teste com pessoas</td>
+<td>Usability test</td>
+</tr>
+<tr>
+<td>Quem está começando</td>
+<td>Beginner</td>
+</tr>
+<tr>
+<td>Texto alternativo</td>
+<td>Alt text</td>
+</tr>
+<tr>
+<td>Recorte de tela</td>
+<td>Screenshot</td>
+</tr>
+<tr>
+<td>Dúvidas frequentes</td>
+<td>Frequently asked questions, FAQ</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A <strong>ajuda no lugar certo</strong>. Escolham o campo em que mais gente parou e ponham, na própria tela, uma frase de até oito palavras que evite a parada. Testem com uma terceira pessoa, <strong>sem</strong> o manual. <em>Confira:</em> o que dá mais resultado, a frase na tela ou a página impressa? Ligaram a frase ao campo, com <code>aria-describedby</code>, para o leitor de tela?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ip5</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Qual dose?</strong> Aviso, papel ou treinamento: (a) o endereço do site mudou; (b) o caixa trocou de sistema; (c) o relatório anual, feito uma vez por ano. <em>Confira:</em> são três respostas diferentes.</li>
+<li><strong>O verbo.</strong> Reescreva: “A sala deverá ser informada pelo usuário.” <em>Confira:</em> em até quatro palavras.</li>
+<li><strong>Pronto quando.</strong> Escreva como a pessoa sabe que terminou: (a) enviar um e-mail; (b) carregar um cartão de ônibus. <em>Confira:</em> ela <strong>vê</strong> isso?</li>
+<li><strong>Dá para observar?</strong> (a) “Entender a fila”; (b) “achar um chamado pelo número em um minuto”. <em>Confira:</em> como você marcaria cada um numa folha?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>A palavra da equipe.</strong> Acrescente ao <code>JARGAO</code> cinco palavras do sistema de vocês, com a troca. <em>Confira:</em> rode de novo. O manual ainda passa?</li>
+<li><strong>Se algo der errado.</strong> Provoque na 2.0 dois avisos de erro e escreva o que fazer em cada um. <em>Confira:</em> o texto do aviso está igual ao da tela?</li>
+<li><strong>Só com o ouvido.</strong> Leia um trecho do manual para um colega de olhos fechados. <em>Confira:</em> ele sabe o que fazer sem a imagem?</li>
+<li><strong>O técnico.</strong> Escreva a página “Quero assumir um chamado”. <em>Confira:</em> ela tem as cinco partes?</li>
+<li><strong>Letra grande.</strong> Imprima ou mostre a sua página e leia a dois metros. <em>Confira:</em> o que precisou sair para caber o que ficou?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>O manual que ninguém lê.</strong> Uma empresa tem um manual de 80 páginas, e todos ligam para o suporte. <em>Confira:</em> proponha três mudanças, da mais barata para a mais cara.</li>
+<li><strong>Quem treina quem.</strong> São 60 pessoas, e vocês são quatro. <em>Confira:</em> faça a conta com turmas de cinco. Que outra saída existe?</li>
+<li><strong>A resistência.</strong> “No papel era melhor.” Escreva a resposta. <em>Confira:</em> em que ponto a pessoa tem razão?</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>O miojo.</strong> Escreva como fazer um macarrão instantâneo para alguém que nunca entrou numa cozinha. <em>Confira:</em> você disse para ligar o fogo?</li>
+<li><strong>O cartaz.</strong> Faça um cartaz para a sala 7, com até trinta palavras, dizendo como pedir conserto. <em>Confira:</em> há um caminho para quem não tem celular?</li>
+<li><strong>A carta de mudança.</strong> Avise que a 1.0 será trocada pela 2.0: o que muda, quando e onde aprender. <em>Confira:</em> a primeira frase fala da pessoa ou do sistema?</li>
+<li><strong>O placar.</strong> O <code>lista/placar.py</code> resume um treinamento, com quatro erros. Conserte até os 6 testes de <code>test_placar.py</code> passarem. <em>Confira:</em> por que concluir com ajuda não conta?</li>
+<li><strong>As imagens.</strong> Crie o <code>imagens.py</code>, que acha imagem sem descrição, arquivo que não existe e arquivo que ninguém usa. <em>Confira:</em> os 6 testes de <code>lista/test_imagens.py</code> passam.</li>
+<li><strong>O desenho ditado, em grupo e sem tela.</strong> De costas um para o outro, um dita um desenho simples, e o outro desenha sem perguntar. Depois, troquem, e agora pode perguntar. <em>Confira:</em> o que mudou? Qual dos dois parece um manual, e qual parece um treinamento?</li>
+<li><strong>O vídeo curto (no celular).</strong> Assista a um tutorial de até dois minutos, sem som. <em>Confira:</em> deu para fazer? O que o som trazia que devia estar escrito?</li>
+<li><strong>A pergunta repetida.</strong> Escreva cinco perguntas que as pessoas fazem sobre o Help Desk e a resposta de cada uma, em duas linhas. <em>Confira:</em> qual delas sumiria se a tela mudasse?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A banca da praça.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>A Dona Nair guarda revistas para os fregueses e ganhou um programa do neto. Os pedidos estão no <code>oficina/RECADOS.md</code>. O programa é o <code>banca.html</code>, que abre com dois cliques.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Fuçar (15 min)</td>
+<td>Use cada botão e cada campo, até o que assusta</td>
+<td>O que o <strong>Fechar o dia</strong> faz, de verdade?</td>
+</tr>
+<tr>
+<td>2. Escolher (10 min)</td>
+<td>As duas tarefas mais importantes para ela</td>
+<td>O Jorge precisa das mesmas?</td>
+</tr>
+<tr>
+<td>3. Escrever (25 min)</td>
+<td>Uma página, com letra grande</td>
+<td>Ela tem as cinco partes? O perigo está <strong>antes</strong> do passo perigoso?</td>
+</tr>
+<tr>
+<td>4. O Jorge (10 min)</td>
+<td>Como ensinar quem quase não lê</td>
+<td>O que entra no lugar do texto?</td>
+</tr>
+<tr>
+<td>5. O silêncio (20 min)</td>
+<td>Um colega faz só o que está escrito</td>
+<td>Onde ele parou?</td>
+</tr>
+<tr>
+<td>6. Ao neto (10 min)</td>
+<td>Três mudanças no programa que encolheriam o manual</td>
+<td>Uma delas é sobre <code>ivone</code>, com letra minúscula</td>
+</tr>
+<tr>
+<td>7. A surpresa (10 min)</td>
+<td>“O computador vai ser formatado amanhã”</td>
+<td>Onde estão as revistas guardadas? O que você diz a ela hoje?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Quatro tipos de texto.</strong> Procure o <em>Diátaxis</em>, um jeito de organizar documentação. Quais são os quatro tipos? Em qual deles o seu manual se encaixa?</li>
+<li><strong>A lei da linguagem.</strong> A Lei 15.263, de novembro de 2025, criou a Política Nacional de Linguagem Simples. Leia no site do Planalto. O que ela pede aos órgãos públicos? Que itens valeriam para o seu manual?</li>
+<li><strong>O manual em voz alta.</strong> Ligue o leitor de tela do celular ou do computador, o TalkBack ou o Narrador, e ouça o seu manual. O que ficou estranho?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>A tabela de quem precisa de quê veio de conversa, e não de palpite</li>
+<li>O manual cabe em uma página e tem as cinco partes em cada tarefa</li>
+<li>Os 9 testes do <code>leitura.py</code> passam, e o manual não tem nada a apontar</li>
+<li>Os nomes dos botões são iguais aos da tela</li>
+<li>Duas pessoas de fora testaram, em silêncio, e o que travou foi consertado</li>
+<li>O treinamento foi dado, com medida no fim</li>
+<li>A folha de observação não tem nomes</li>
+<li>A 2.0 tem um link de ajuda, e o manual tem versão, data e responsável</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Quais são as cinco partes de uma tarefa no manual?</li>
+<li>Por que o título deve ser o que a pessoa quer fazer?</li>
+<li>Para que serve a folha de observação?</li>
+<li>O que fazer quando alguém trava durante o teste do manual?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Um laboratório de análises trocou o sistema de senhas. Diga quem precisa de aviso, de papel e de treinamento: a recepção, os pacientes e quem recolhe o lixo da sala.</li>
+<li>Reescreva em passos: “O cancelamento da consulta pode ser efetuado mediante acesso ao menu Agenda, seleção do item e confirmação na janela que será exibida.”</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Depois do treino, todos fazem a tarefa em um minuto. Um mês depois, ninguém lembra. O que explica isso, e o que você mudaria?</li>
+<li>A direção quer gravar o treinamento para mostrar aos próximos. Escreva o que combinar antes com quem aparece e uma alternativa sem rosto nenhum.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Uma página para alguém.</strong> Escolha uma tarefa que uma pessoa conhecida sempre pede para você fazer. Escreva a página, com as cinco partes, e teste com ela, em silêncio. Entregue as duas versões, a de antes e a de depois do teste.</p>
+<p><strong>Tarefa 2 — O manual do grupo.</strong> No projeto de inovação, escrevam a página da tarefa principal e testem com alguém da banca de mentira, de outro grupo. Ela entra nos anexos do TCC.</p>
+<p><strong>Na correção, esteja pronto para:</strong> ver um colega seguir a sua página, ali, sem você dizer nada.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Título e passos</td>
+<td>Falam do que a pessoa quer, com uma ação por passo</td>
+</tr>
+<tr>
+<td>Fim e erro</td>
+<td>Ela sabe quando acabou e o que fazer se falhar</td>
+</tr>
+<tr>
+<td>Teste</td>
+<td>Há duas versões, e dá para ver o que o teste mudou</td>
+</tr>
+<tr>
+<td>Cuidado</td>
+<td>Só há dados inventados, e as imagens têm descrição</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ip5-1"><strong>Questão SAEP IP5.1 — Média.</strong> Uma clínica vai trocar o sistema de agendamento. A recepção usará o sistema o dia inteiro. Os médicos vão apenas consultar a agenda, numa tela quase igual à atual. Qual é o plano de treinamento mais adequado?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Treino prático para a recepção, com a agenda de mentira, e uma folha curta para os médicos.</li>
+<li><strong>B)</strong> Uma palestra de quatro horas para todos, com a mesma apresentação.</li>
+<li><strong>C)</strong> Um manual completo, enviado por e-mail, sem treinamento para ninguém.</li>
+<li><strong>D)</strong> Treino prático para os médicos, porque eles têm menos tempo de aprender.</li>
+</ul>
+<p class="questao" id="questao-saep-ip5-2"><strong>Questão SAEP IP5.2 — Difícil.</strong> Um técnico testou o manual com seis pessoas. Cinco pararam no passo 4, que diz: “Efetue a parametrização do turno”. Na tela, o botão se chama <strong>Escolher horário</strong>. O que ele deve fazer primeiro?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Repetir o treinamento com as cinco pessoas, com mais calma.</li>
+<li><strong>B)</strong> Acrescentar uma introdução que explique a palavra “parametrização”.</li>
+<li><strong>C)</strong> Trocar as cinco pessoas por outras com mais experiência.</li>
+<li><strong>D)</strong> Reescrever o passo com o nome que está na tela e testar com outra pessoa.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Linguagem Simples</strong>, no portal <a href="https://gov.br" rel="noopener">gov.br</a>: cursos e guias do governo brasileiro para escrever para todos.</li>
+<li><strong>Inside GOV.UK</strong>, em insidegovuk.blog.gov.uk, em inglês: o texto sobre o tamanho das frases, que você citou.</li>
+<li><strong>Nielsen Norman Group</strong>, em <a href="https://nngroup.com" rel="noopener">nngroup.com</a>, em inglês: artigos sobre testes com cinco pessoas.</li>
+<li><strong>Capítulo <a href="ts2.html">TS2</a></strong>: planejar o teste. Um teste de manual também tem resultado esperado.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> O plano existe, os dados sabem o caminho, e as pessoas aprenderam. Falta o dia. Numa sexta-feira, às 17h30, a 1.0 vai se despedir. Quem desliga? Quem confere? E se, às 18h40, a contagem não fechar, quem tem coragem de dizer “voltamos”? No IP6, vocês ensaiam a virada com o relógio na mão e fazem de verdade. Antes da aula, some os tempos que já mediram: a mudança dos dados, a validação e a subida da casa.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Quem usa, com que frequência, fazendo o quê</span></div>
+<p>Em questões de treinamento, procure a alternativa que separa os <strong>grupos</strong> e põe as pessoas para <strong>fazer</strong>. Em questões de manual, prefira a que usa as palavras da tela e testa com gente de fora. Desconfie da que culpa quem não entendeu e da que resolve tudo com um texto maior.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ip4.html"><span>Anterior</span><b>IP4</b> Mudar de casa sem perder nada: migração, cópia e volta atrás</a><a class="prox" href="index.html"><span>Por enquanto, é isso</span>Página do livro</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Quem precisa de quê</a></li><li class="n3"><a href="#passo-2">2. Tarefas, e não telas</a></li><li class="n3"><a href="#passo-3">3. A anatomia de uma página</a></li><li class="n3"><a href="#passo-4">4. A régua</a></li><li class="n3"><a href="#passo-5">5. A imagem que ajuda</a></li><li class="n3"><a href="#passo-6">6. O teste do silêncio</a></li><li class="n3"><a href="#passo-7">7. Quinze minutos que ensinam</a></li><li class="n3"><a href="#passo-8">8. Dar o treinamento</a></li><li class="n3"><a href="#passo-9">9. O papel que não envelhece</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li><li class="t-lp capitulo"><a href="ds8.html"><b>DS8</b> TypeScript a fundo e React com várias telas</a></li><li class="t-lp capitulo"><a href="ds9.html"><b>DS9</b> O que cada um pode: perfis, permissões e dados pessoais</a></li><li class="t-lp capitulo"><a href="ds10.html"><b>DS10</b> Código que outros entendem: padrões de projeto e revisão</a></li><li class="t-lp capitulo"><a href="ds11.html"><b>DS11</b> O help desk no celular: aplicativo web instalável</a></li><li class="t-lp capitulo"><a href="ds12.html"><b>DS12</b> Sistemas que conversam: contrato, documentação da API e o sensor</a></li><li class="t-lp capitulo"><a href="ds13.html"><b>DS13</b> Da mudança ao ar sem susto: esteira automática e nuvem</a></li><li class="t-lp capitulo"><a href="ds14.html"><b>DS14</b> Projeto final: Help Desk 2.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Teste de Sistemas</a></li><li class="t-el capitulo"><a href="ts1.html"><b>TS1</b> O que é testar: níveis, tipos, normas e ferramentas</a></li><li class="t-el capitulo"><a href="ts2.html"><b>TS2</b> O plano de teste: do documento ao ambiente pronto</a></li><li class="t-el capitulo"><a href="ts3.html"><b>TS3</b> Casos que acham defeito: grupos, limites, decisões e estados</a></li><li class="t-el capitulo"><a href="ts4.html"><b>TS4</b> Executar, registrar e classificar: a vida de um defeito</a></li><li class="t-el capitulo"><a href="ts5.html"><b>TS5</b> O robô testa a API</a></li><li class="t-el capitulo"><a href="ts6.html"><b>TS6</b> O robô usa a tela: testes com Playwright</a></li><li class="t-el capitulo"><a href="ts7.html"><b>TS7</b> Aguenta, protege e serve para todos? Desempenho, segurança e acessibilidade</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Implantação de Sistemas</a></li><li class="t-bd capitulo"><a href="ip1.html"><b>IP1</b> Planejar a chegada: métodos, infraestrutura e cronograma</a></li><li class="t-bd capitulo"><a href="ip2.html"><b>IP2</b> No ar: instalar, configurar e proteger</a></li><li class="t-bd capitulo"><a href="ip3.html"><b>IP3</b> Está mesmo funcionando? Validar e registrar</a></li><li class="t-bd capitulo"><a href="ip4.html"><b>IP4</b> Mudar de casa sem perder nada: migração, cópia e volta atrás</a></li><li class="t-bd capitulo"><a href="ip5.html" aria-current="page"><b>IP5</b> Ensinar quem vai usar: manual e treinamento</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

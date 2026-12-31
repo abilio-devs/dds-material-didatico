@@ -52,4 +52,4 @@ Uma frase, o que o software faz e o que muda fora dele.
 
 ## Combinado
 
-O grupo e a professora ou o professor concordam com esta versão. Mudança no objetivo ou no que entra gera uma versão nova, com o motivo no Diário.
+O grupo e o(a) professor(a) concordam com esta versão. Mudança no objetivo ou no que entra gera uma versão nova, com o motivo no Diário.

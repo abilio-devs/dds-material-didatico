@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feira de artesanato</title>
+</head>
+<body>
+  <h1>Feira de artesanato</h1>
+  <h2>Próximas datas</h2>
+  <ul id="datas"></ul>
+  <h2>Barracas</h2>
+  <ol id="barracas"></ol>
+  <script type="module">
+    const feira = await (await fetch("feira.json")).json();
+    const item = (texto) => Object.assign(document.createElement("li"), { textContent: texto });
+    document.querySelector("#datas").append(...feira.datas.map((data) => item(data.split("-").reverse().join("/"))));
+    document.querySelector("#barracas").append(...feira.barracas.map((b) => item(`${b.o_que}, de ${b.de_quem}`)));
+  </script>
+</body>
+</html>

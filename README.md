@@ -4,7 +4,7 @@ Cada curso tem uma pasta.
 
 ## Técnico em Desenvolvimento de Sistemas (`dds/`)
 
-- [Introdutório](dds/introdutorio/) (versão 0.19): Lógica de Programação, Eletroeletrônica e Banco de Dados
+- [Introdutório](dds/introdutorio/) (versão 0.20): Lógica de Programação, Eletroeletrônica e Banco de Dados
 - [Específico I](dds/especifico1/) (versão 0.32): Modelagem de Sistemas, Programação de Aplicativos e Internet das Coisas
 - [Específico II](dds/especifico2/) (versão 0.19): Desenvolvimento, Teste, Implantação e Manutenção de Sistemas
 - [Inovação e TCC](dds/inovacao/) (versão 0.5): Guia para fazer o projeto, do problema à entrega

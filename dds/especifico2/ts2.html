@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TS2 O plano de teste: do documento ao ambiente pronto | Específico II</title>
+<meta name="description" content="TS2, O plano de teste: do documento ao ambiente pronto. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>TS2</span></p>
+<h1>O plano de teste: do documento ao ambiente pronto</h1>
+<dl><div><dt>Tempo</dt><dd>11 aulas</dd></div><div><dt>Habilidades</dt><dd>H121, H124, H125, H126</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Testar sem ligar nada</a></li><li class="n3"><a href="#passo-2">2. Escolher pelo risco</a></li><li class="n3"><a href="#passo-3">3. Repartir, com a conta feita</a></li><li class="n3"><a href="#passo-4">4. Quando começa e quando para</a></li><li class="n3"><a href="#passo-5">5. Um lugar só para testar</a></li><li class="n3"><a href="#passo-6">6. Gente que não existe</a></li><li class="n3"><a href="#passo-7">7. PRONTO, ou ainda não</a></li><li class="n3"><a href="#passo-8">8. A página que se lê</a></li><li class="n3"><a href="#passo-9">9. Segunda-feira</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capTS02">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O <strong>plano de teste do Help Desk 1.0</strong>, em uma página que a coordenação consegue ler, e um <strong>ambiente de teste</strong> que qualquer equipe deixa igual em dois minutos. O plano nasce dos documentos, e o ambiente só tem gente e salas inventadas.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ts2.zip" download>Baixar os arquivos do TS2</a></p><details><summary>Ver a lista (17 arquivos)</summary><ul><li><a href="codigo/ts2/ambiente/conferir_ambiente.py">ambiente/conferir_ambiente.py</a></li><li><a href="codigo/ts2/ambiente/dados.csv">ambiente/dados.csv</a></li><li><a href="codigo/ts2/ambiente/gerar_dados.py">ambiente/gerar_dados.py</a></li><li><a href="codigo/ts2/ambiente/test_gerar.py">ambiente/test_gerar.py</a></li><li><a href="codigo/ts2/documentos/MANUAL.md">documentos/MANUAL.md</a></li><li><a href="codigo/ts2/documentos/RECADO.md">documentos/RECADO.md</a></li><li><a href="codigo/ts2/documentos/REQUISITOS.md">documentos/REQUISITOS.md</a></li><li><a href="codigo/ts2/lista/estimativa.py">lista/estimativa.py</a></li><li><a href="codigo/ts2/lista/test_dividir.py">lista/test_dividir.py</a></li><li><a href="codigo/ts2/lista/test_estimativa.py">lista/test_estimativa.py</a></li><li><a href="codigo/ts2/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ts2/oficina/requisitos.json">oficina/requisitos.json</a></li><li><a href="codigo/ts2/plano/PLANO.md">plano/PLANO.md</a></li><li><a href="codigo/ts2/plano/conferir_plano.py">plano/conferir_plano.py</a></li><li><a href="codigo/ts2/plano/plano.json">plano/plano.json</a></li><li><a href="codigo/ts2/plano/requisitos.json">plano/requisitos.json</a></li><li><a href="codigo/ts2/plano/test_plano.py">plano/test_plano.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Três amigos combinam um churrasco. No sábado, há três sacos de carvão, nenhuma faca e um convidado que não come carne. Todos se esforçaram. Faltou um papel com meia dúzia de linhas.</p>
+<p>No capítulo passado, cada dupla escolheu a sua missão na hora. Peguem o mapa do <a href="ts1.html">TS1</a> e respondam: quantas duplas olharam o mesmo lugar? Que lugar ninguém olhou? Se três equipes testassem em três dias, sem conversar, esse mapa ficaria melhor ou pior?</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copie a pasta <code>codigo-TS2</code> do material para o seu computador, com o nome <code>ts2</code>. O trabalho é da equipe, e a ordem é esta:</p>
+<figure id="figura-ts2-1"><a aria-label="Ampliar a figura TS2.1" class="ampliar" href="figuras/figTS21.webp"><img alt="Cinco quadros em sequência. Ler os documentos, com caneta, sai com perguntas. Escolher o que entra e o que fica fora, sai com escopo e riscos. Repartir quem, quando e quanto tempo, sai com missões por dia. Preparar versão, banco e dados, sai com ambiente pronto. Combinar quando começa e quando para, sai com critérios. Embaixo: só então o teste começa, e o plano muda quando se aprende algo novo.. O que acontece antes do primeiro teste." height="406" loading="lazy" src="figuras/figTS21.webp" width="1600"/></a><figcaption><b>Figura TS2.1</b> O que acontece antes do primeiro teste.</figcaption></figure>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Testar sem ligar nada</h3><p> Comecem pelo <code>documentos/RECADO.md</code>. Ele é da coordenação e responde às três perguntas de todo plano: para que serve este teste, quem decide e até quando. Sublinhem as respostas.</p>
+<p>Depois, abram o <code>REQUISITOS.md</code> e o <code>MANUAL.md</code> lado a lado. Leiam como quem procura defeito, com quatro perguntas:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Pergunta</th>
+<th scope="col">Exemplo de problema, noutro sistema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dois lugares dizem coisas diferentes?</td>
+<td>O cartaz diz 18 h, e o site diz 19 h</td>
+</tr>
+<tr>
+<td>Dá para medir?</td>
+<td>“O atendimento deve ser bom”</td>
+</tr>
+<tr>
+<td>Falta dizer algo?</td>
+<td>“O sócio paga meia”, e ninguém diz o que o prova</td>
+</tr>
+<tr>
+<td>Existe na versão que vamos testar?</td>
+<td>O folheto anuncia o que ainda não foi feito</td>
+</tr>
+</tbody>
+</table></div>
+<p>Há pelo menos seis problemas nos dois documentos. Cada um vira uma linha em <strong>Perguntas em aberto</strong>, no fim do <code>plano/PLANO.md</code>. A última coluna é a mais importante: o que vocês vão <strong>supor</strong> enquanto a resposta não chega.</p>
+<p><em>Confira:</em> uma das contradições envolve um número de horas. Se vocês testassem sem notar, registrariam um defeito que talvez não exista. Em qual documento está o erro? Dá para saber sozinho?</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">teste estático</span></div>
+<p>Ler um documento ou um código à procura de defeito, sem executar nada, já é testar. Chama-se <strong>teste estático</strong>. Quando o sistema roda, o teste é <strong>dinâmico</strong>. O estático acha cedo o que sairia caro depois. Uma pergunta sobre o “48” custa um minuto hoje, e uma tarde na semana que vem.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Que problema tem cada requisito, e que pergunta você faria? (a) “O sistema deve aguentar muita gente.” (b) “O aluno devolve o livro em 7 dias.” Noutra página: “A multa começa no 10º dia.” (c) “O gerente aprova o desconto.” <em>Confira:</em> a (c) parece completa. E se o gerente estiver de férias?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Escolher pelo risco</h3><p> Vocês têm três dias de 40 minutos. Não cabe tudo, e agora isso é uma decisão, não um acidente.</p>
+<p>Abram o <code>plano/plano.json</code>. Cada um dos 14 requisitos vai para <strong>um</strong> destes lugares:</p>
+<ul>
+<li><code>itens</code>: vamos testar. Leva a probabilidade de falhar, o impacto se falhar e o porquê;</li>
+<li><code>fora</code>: não vamos testar agora. Leva o motivo.</li>
+</ul>
+<p>Probabilidade e impacto vão de 1 a 3. O <strong>risco</strong> é um vezes o outro:</p>
+<figure id="figura-ts2-2"><a aria-label="Ampliar a figura TS2.2" class="ampliar" href="figuras/figTS22.webp"><img alt="Quadro de três por três, com a probabilidade de falhar na vertical e o impacto na horizontal. No 9, provável e alguém fica sem ajuda, está o RF02, prioridade. No 6, pode ser e alguém fica sem ajuda, estão RNF04, celular, e RF01, abrir. No 4 estão RF05, fechar, RF03, assumir, e RNF03, teclado. No 2 estão RF04, resolver, e RNF01, dois segundos. Embaixo: comece pelo canto de cima, à direita; 6 e 9 não ficam para depois.. O quadro de risco de uma equipe. O de vocês pode ser outro, se o porquê for bom." height="703" loading="lazy" src="figuras/figTS22.webp" width="1600"/></a><figcaption><b>Figura TS2.2</b> O quadro de risco de uma equipe. O de vocês pode ser outro, se o porquê for bom.</figcaption></figure>
+<p>De onde vêm os números? A probabilidade vem de indícios: o que falhou no <a href="ts1.html">TS1</a>, o que mudou há pouco, o que ninguém testou. O impacto vem do <strong>recado</strong>: o que tira o sono da coordenação? Votem como nas cartas do <a href="ds1.html">DS1</a>. Se um disse 1 e outro disse 3, os dois explicam.</p>
+<p><em>Confira:</em> o <code>RF08</code> já está em <code>fora</code>, com um bom motivo. Quantos outros nem existem na 1.0? O <code>MANUAL.md</code> responde.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o que fica de fora se escreve</span></div>
+<p>“Não testamos o leitor de tela” não é vergonha. É informação. O perigo é a coordenação supor que alguém testou. Um plano honesto tem a lista do que <strong>não</strong> será feito, com o motivo e com quem concordou.</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Repartir, com a conta feita</h3><p> Agora as missões. São as cartas do <a href="ts1.html">TS1</a>, com três coisas a mais: a equipe do dia, os minutos e os requisitos que cobrem.</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"M1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"equipe"</span><span class="p">:</span><span class="w"> </span><span class="s2">"segunda"</span><span class="p">,</span><span class="w"> </span><span class="nt">"minutos"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="nt">"requisitos"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"RF02"</span><span class="p">],</span>
+<span class="w"> </span><span class="nt">"missao"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Explorar o cálculo da prioridade, com as quatro combinações, para descobrir se algo urgente vai para o fim da fila"</span><span class="p">}</span>
+</pre></div>
+<p>A previsão nunca bate. No <a href="ds1.html">DS1</a>, vocês mediram isso: o real dividido pelo previsto é o <strong>fator</strong> da equipe. O arquivo traz 1,25. Troquem pelo de vocês.</p>
+<p>Quem confere é o <code>conferir_plano.py</code>, e quatro funções dele estão por escrever: <code>risco</code>, <code>esquecidos</code>, <code>sem_missao</code> e <code>estouradas</code>. Os testes explicam cada uma:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>ts2/plano
+python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_plano.py
+python<span class="w"> </span>conferir_plano.py
+</pre></div>
+<p>Cada <code>BURACO</code> é uma pergunta que a coordenação faria. Mudem o plano, e não o programa, até ele dizer <code>OK</code>.</p>
+<p><em>Confira:</em> as missões de risco 6 e 9 estão nos primeiros dias? Se a sexta-feira for feriado, o que se perde?</p>
+<p><strong>Treino rápido (3 minutos).</strong> O fator é 1,5, e a equipe tem 60 minutos. As missões previstas têm 20, 15 e 10 minutos. (a) Cabe? (b) Qual sai? (c) Alguém propõe “fazer mais rápido”. O que se perde? <em>Confira:</em> na (b), a resposta não está nos minutos. O que falta saber?</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Quando começa e quando para</h3><p> Sem combinar, um teste começa com o sistema quebrado e termina quando todos se cansam. Dois combinados resolvem:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col"></th>
+<th scope="col">Pergunta</th>
+<th scope="col">Exemplo bom</th>
+<th scope="col">Exemplo fraco</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Critério de entrada</strong></td>
+<td>O que precisa ser verdade para começar?</td>
+<td>A versão no ar é a 1.0.0, e o conferidor diz PRONTO</td>
+<td>Estar tudo certo</td>
+</tr>
+<tr>
+<td><strong>Critério de saída</strong></td>
+<td>O que precisa ser verdade para terminar?</td>
+<td>100% das missões de risco 6 ou mais foram feitas</td>
+<td>Testar bastante</td>
+</tr>
+</tbody>
+</table></div>
+<p>Falta um terceiro, que quase todos esquecem: o que faz vocês <strong>pararem no meio</strong>. Se o sistema não abre, as outras missões não valem o tempo. Registrem, avisem e parem.</p>
+<p><em>Confira:</em> leiam cada critério e perguntem “sim ou não?”. Se a resposta puder ser “mais ou menos”, falta um número.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">critério é acordo</span></div>
+<p>O critério de saída não é da equipe de teste. É de quem decide. Leiam em voz alta para quem faz o papel da coordenação: “paramos quando isto acontecer; serve para a sua decisão?”. É melhor discutir na segunda-feira do que na véspera.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Um lugar só para testar</h3><p> O <strong>ambiente de teste</strong> é tudo o que precisa estar no lugar para o resultado valer: a versão do programa, o banco, os dados, o navegador, o aparelho. Se ele muda, o resultado muda, e ninguém sabe por quê.</p>
+<p>Duas regras:</p>
+<ol>
+<li><strong>Testa-se o que foi entregue.</strong> Baixem o <code>helpdesk-1.0.0.zip</code> da página de versões do projeto de vocês e extraiam em <code>ts2/hd-teste</code>. Não rodem o código da pasta de trabalho, que já tem mudanças da 2.0.</li>
+<li><strong>O banco é outro.</strong> Teste apaga, estraga e repete. No banco de verdade, nunca.</li>
+</ol>
+<p>No painel do Neon, no mesmo projeto do help desk, abram <strong>Databases</strong> e, em <strong>Add database</strong>, criem um chamado <code>helpdesk_teste</code>. No <strong>SQL Editor</strong>, escolham esse banco, confirmem com <code>SELECT current_database();</code> e rodem o <code>sql/01_criar.sql</code>, uma vez, como está.</p>
+<p>Em <code>ts2/hd-teste</code>, copiem o <code>banco.exemplo.properties</code> com o nome <code>banco.properties</code>. A <code>url</code> termina no banco novo:</p>
+<div class="code prop"><div class="cbar"><span>Configuração</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="na">url</span><span class="o">=</span><span class="s">jdbc:postgresql://ep-exemplo-123456.sa-east-1.aws.neon.tech/helpdesk_teste?sslmode=require</span>
+</pre></div>
+<p>Como sempre, esse arquivo não vai para o GitHub. Liguem o sistema pelo <code>ligar.bat</code> ou pelo <code>ligar.sh</code>.</p>
+<p><em>Confira:</em> a fila abre <strong>vazia</strong>? Se apareceram os chamados antigos da equipe, desliguem agora: vocês estão no banco errado.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Gente que não existe</h3><p> Dá vontade de copiar os chamados de verdade. Uma regra do Ministério da Justiça do Reino Unido, para os sistemas dele, corta a conversa:</p>
+<blockquote>
+<p><em>“By default: Data used for testing must not contain any live data.”</em></p>
+<p><em>Using LIVE data for testing purposes</em>, Ministry of Justice (Reino Unido), Security Guidance. Citação curta, com crédito.</p>
+</blockquote>
+<p><em>Palavras para ajudar:</em> <em>by default</em> é como regra, se ninguém decidir o contrário; <em>live data</em>, dados reais, em uso; <em>must not</em>, não pode; <em>contain</em>, conter. <em>Pergunta:</em> um chamado de verdade diz “sala 203, terça, 10 h, a professora passou mal”. Trocar o nome da professora resolve?</p>
+<p>A LGPD vai na mesma direção: um dado pessoal recolhido para uma finalidade não vira, sem mais, dado de teste. E há um motivo prático. Dado real não tem o caso raro que você precisa. O inventado tem, porque você o põe lá.</p>
+<p>Abram o <code>ambiente/dados.csv</code>. Cada linha existe por um motivo, na coluna <code>para_que</code>. Repare que ninguém escreveu datas: a planilha diz <strong>há quantas horas</strong> o chamado foi aberto. Assim, os dados não envelhecem.</p>
+<p>O <code>gerar_dados.py</code> transforma a planilha em SQL. Faltam duas funções pequenas: <code>texto</code> e <code>instante</code>. Os 5 testes do <code>test_gerar.py</code> dizem como. Um deles traz “A caixa d'água vazou”. O que a aspa faz com um comando SQL?</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>ts2/ambiente
+python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_gerar.py
+python<span class="w"> </span>gerar_dados.py
+</pre></div>
+<p>Ele escreve o <code>preparar.sql</code>. Antes de rodar, leiam as dez primeiras linhas. O que acontece se alguém colar esse arquivo no banco errado?</p>
+<p>Agora criem as linhas que o <strong>plano</strong> pede. No mínimo: um chamado resolvido há 73 horas, uma sala com 40 letras, um chamado atrasado por uma hora só e um texto com aspa. <em>Confira:</em> cada missão do plano tem o dado de que precisa? E cada linha da planilha serve a alguma missão?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Serve como dado de teste? (a) O CPF de um colega, que deixou. (b) <code>111.111.111-11</code>. (c) O e-mail <code>ana@example.com</code>. (d) A lista de alunos do ano retrasado. <em>Confira:</em> o domínio <code>example.com</code> foi reservado para exemplos, e ninguém recebe nada lá. Um e-mail inventado de qualquer jeito, como <code>joao123@</code> num serviço comum, pode ser de alguém.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> PRONTO, ou ainda não</h3><p> No SQL Editor, rodem <code>SELECT current_database();</code>. Deu <code>helpdesk_teste</code>? Então colem o <code>preparar.sql</code> e rodem. Com o help desk ligado:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir_ambiente.py
+</pre></div>
+<p>Ele compara o que está no ar com a planilha e diz <code>PRONTO</code> ou <code>NÃO</code>, com o que falta. É o critério de entrada, sem “acho que sim”.</p>
+<p>Abram um chamado qualquer pela tela e rodem o conferidor outra vez. Ele acusa o que está sobrando. Rodem o <code>preparar.sql</code> de novo: <code>PRONTO</code>. Quem testar na quarta vai encontrar o mesmo que quem testou na segunda.</p>
+<p><em>Confira:</em> olhem no banco a situação do chamado resolvido há 73 horas, <strong>antes</strong> e <strong>depois</strong> de abrir a fila: <code>SELECT numero, situacao FROM app.chamado ORDER BY numero;</code>. Ninguém clicou nele. O que mudou, e quando?</p>
+<blockquote>
+<p><strong>Conferir já é usar.</strong> Na 1.0, quem fecha os chamados vencidos é a própria fila, na hora em que alguém a abre. Por isso, olhar muda o que está guardado. Para um testador, é uma descoberta e tanto: se ninguém abrir a fila no feriado, quando o chamado fecha?</p>
+</blockquote>
+<h3 class="passo" id="passo-8"><span class="num">8</span> A página que se lê</h3><p> Juntem tudo no <code>PLANO.md</code>. São oito partes curtas, e a página toda se lê em três minutos. As grandes empresas e a norma ISO/IEC/IEEE 29119 pedem as mesmas informações, com mais detalhe: o contexto, os riscos, a estratégia, o ambiente, os critérios, as pessoas e o calendário.</p>
+<p>A parte 7 costuma ficar vazia. São os riscos <strong>do próprio teste</strong>: o Neon fora do ar, uma pessoa que falta, a rede do laboratório. Para cada um, escrevam o que farão.</p>
+<p>Depois, a prova. Troquem o plano com outra equipe. Ela prepara o ambiente de vocês <strong>só com o que está escrito</strong>, numa pasta nova e com o banco dela. Vocês ficam por perto, em silêncio, e anotam onde ela parou.</p>
+<p><em>Confira:</em> onde a outra equipe parou é onde o plano muda. Escrevam “versão 2” no alto e digam o que mudou.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Plano, ambiente ou nenhum dos dois? (a) “O navegador é o Edge, na versão que está no laboratório.” (b) “O RF10 fica de fora porque não existe.” (c) “O botão devia ser maior.” (d) “Se a rede cair, usamos o banco local.” <em>Confira:</em> uma delas cabe nos dois lugares.</p>
+<h3 class="passo" id="passo-9"><span class="num">9</span> Segunda-feira</h3><p> Começou. A equipe executa a <strong>primeira</strong> missão do plano, no ambiente pronto, pelo tempo combinado. Os achados vão para o <code>achados.csv</code>, no formato do <a href="ts1.html">TS1</a>, na pasta <code>testes-1.0</code> do projeto.</p>
+<p>No fim, três perguntas de cinco minutos:</p>
+<ol>
+<li>Quanto tempo levou de verdade? O fator mudou?</li>
+<li>O que aprendemos muda o risco de alguma outra coisa?</li>
+<li>O plano de quarta-feira ainda serve?</li>
+</ol>
+<p>Um plano bom não é o que foi seguido até o fim. É o que mudou <strong>por escrito</strong> quando a equipe aprendeu algo. Façam o commit do plano, da planilha e dos achados num ramo.</p>
+<p><em>Confira:</em> se a equipe de quarta faltar, outra consegue assumir a missão dela?</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>este é o banco neondb, e não o de teste</code></td>
+<td>O SQL Editor estava no banco de verdade</td>
+<td>A proteção funcionou: nada mudou. Troque o banco no editor</td>
+</tr>
+<tr>
+<td><code>relation "comentario" does not exist</code></td>
+<td>O <code>01_criar.sql</code> não rodou no banco novo</td>
+<td>Rode uma vez, no <code>helpdesk_teste</code></td>
+</tr>
+<tr>
+<td><code>violates check constraint "chamado_prioridade_check"</code></td>
+<td>A planilha diz <code>media</code>, sem acento</td>
+<td>Escreva como o sistema escreve: <code>média</code></td>
+</tr>
+<tr>
+<td>Chamados com 3 horas a mais ou a menos</td>
+<td>O relógio do servidor é outro</td>
+<td>Use o <code>AGORA</code> do programa, com o fuso de São Paulo</td>
+</tr>
+<tr>
+<td><code>syntax error at or near "água"</code></td>
+<td>A aspa de “d'água” fechou o texto</td>
+<td>A função <code>texto</code> dobra a aspa</td>
+</tr>
+<tr>
+<td>Tudo tem risco 9</td>
+<td>Ninguém quis dizer que algo importa menos</td>
+<td>“Se só um pudesse ser testado, qual seria?”</td>
+</tr>
+<tr>
+<td>O plano tem doze páginas</td>
+<td>Copiaram um modelo pronto</td>
+<td>Corte o que não muda nenhuma decisão</td>
+</tr>
+<tr>
+<td>Dois testando no mesmo banco</td>
+<td>O chamado de um aparece para o outro</td>
+<td>Um banco por equipe, ou horários combinados</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Dê a uma IA o <code>REQUISITOS.md</code> e o <code>MANUAL.md</code> e peça as contradições e o que não se pode medir. Compare com a lista da equipe. Ela costuma achar o “48 e 72” na hora. Costuma também apontar vinte coisas que ninguém precisa resolver agora. Quem conhece o recado da coordenação é que sabe separar.</p>
+<p>Ela também inventa bons dados de teste: peça nomes de salas, problemas engraçados, textos com acento e símbolos. O caminho contrário não vale. <strong>Nunca cole dados reais</strong> para ela “trocar os nomes”: no momento em que você colou, eles já saíram.</p>
+<h2 id="no-celular">No celular</h2>
+<p>O RNF04 fala de celular, e o help desk da equipe só abre no computador em que está ligado. Planeje: o que dá para testar no modo de dispositivo do navegador e o que só um telefone de verdade mostra? Pegue o seu, abra um site qualquer com formulário e liste três coisas que o computador não imitaria. Uma delas costuma ser o teclado cobrindo o botão.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plano de teste</td>
+<td>Test plan</td>
+</tr>
+<tr>
+<td>Teste estático, teste dinâmico</td>
+<td>Static testing, dynamic testing</td>
+</tr>
+<tr>
+<td>Revisão</td>
+<td>Review</td>
+</tr>
+<tr>
+<td>Escopo</td>
+<td>Scope</td>
+</tr>
+<tr>
+<td>Risco, probabilidade, impacto</td>
+<td>Risk, likelihood, impact</td>
+</tr>
+<tr>
+<td>Critério de entrada</td>
+<td>Entry criteria</td>
+</tr>
+<tr>
+<td>Critério de saída</td>
+<td>Exit criteria</td>
+</tr>
+<tr>
+<td>Ambiente de teste</td>
+<td>Test environment</td>
+</tr>
+<tr>
+<td>Dados de teste</td>
+<td>Test data</td>
+</tr>
+<tr>
+<td>Dados inventados, sintéticos</td>
+<td>Synthetic data</td>
+</tr>
+<tr>
+<td>Verificação rápida antes de começar</td>
+<td>Smoke test</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>O plano diz quais requisitos cada missão cobre, e a planilha diz para que serve cada dado. Façam um programa que cruze os dois: que missões não têm nenhum dado na planilha, e que linhas não servem a missão nenhuma? <em>Confira:</em> a coluna <code>para_que</code> começa com o código do requisito. O que acontece se alguém escrever <code>rf02</code>?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ts2</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Estático ou dinâmico?</strong> Reler a receita antes de cozinhar; provar o molho; revisar o pedido de um colega no GitHub; rodar o pytest. <em>Confira:</em> são dois de cada.</li>
+<li><strong>Troque por número.</strong> “Rápido”, “fácil”, “seguro”, “para bastante gente”. Reescreva cada um para o help desk, de um jeito que dê para medir. <em>Confira:</em> cada frase diz o quê, quanto e em que condição.</li>
+<li><strong>Risco em casa.</strong> Dê probabilidade e impacto de 1 a 3: esquecer a chave; o gás vazar; acabar o café. <em>Confira:</em> a de maior impacto não precisa ser a de maior risco.</li>
+<li><strong>Entrada ou saída?</strong> “O conferidor diz PRONTO.” “As seis missões foram feitas.” “A versão é a 1.0.0.” “Ninguém está com achado que impede sem dono.” <em>Confira:</em> são duas de cada.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O “ou” escondido.</strong> O RF02 fala em “sala inteira parada ou sala grande”. Escreva duas interpretações e um chamado que receba prioridades diferentes em cada uma. <em>Confira:</em> que pergunta de uma linha resolve?</li>
+<li><strong>Contado de quando?</strong> O RF06 dá 120 horas para reabrir. Contadas a partir de quê? Desenhe a linha do tempo com duas leituras. <em>Confira:</em> em qual delas o chamado que fechou sozinho tem menos tempo?</li>
+<li><strong>O preço de repetir.</strong> Sem o <code>preparar.sql</code>, arrumar os dados à mão leva 12 minutos por sessão. Com ele, 1 minuto, e o programa custou 60 para ficar pronto. A partir de quantas sessões compensa? <em>Confira:</em> e se forem três equipes?</li>
+<li><strong>Dado com motivo.</strong> Escreva três linhas novas para a planilha, uma para cada caso: chamado aberto há exatamente 24 horas, sala com acento e chamado fechado. <em>Confira:</em> o que você espera ver na fila em cada um?</li>
+<li><strong>O plano da festa.</strong> Escreva critérios de entrada, de saída e de interrupção para o ensaio de uma apresentação de dança. <em>Confira:</em> todos respondem “sim ou não”.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Meio dia a menos.</strong> A coordenação avisa que a reunião passou para sexta, às 8 h. A equipe de sexta não testa mais. O que sai do plano, o que muda de dia e o que você escreve para a coordenação? <em>Confira:</em> rode o conferidor com <code>"sexta": 0</code>.</li>
+<li><strong>Risco de quem?</strong> Uma equipe deu impacto 1 ao teclado, “porque quase ninguém usa”. Responda em quatro linhas, sem acusar ninguém. <em>Confira:</em> o impacto para quem precisa é qual?</li>
+<li><strong>Parecido não é igual.</strong> O ambiente de teste roda no seu computador, com 5 chamados, no Edge. O de verdade tem 3 mil chamados e gente no telefone. Dê três defeitos que o teste não mostraria. <em>Confira:</em> qual deles você consegue reproduzir mudando só a planilha?</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>O folheto.</strong> Pegue um folheto, um cartaz ou uma regra de jogo e faça um teste estático com as quatro perguntas do Passo 1. <em>Confira:</em> achou pelo menos uma de cada tipo?</li>
+<li><strong>A mudança de casa.</strong> Faça um plano de uma página para uma mudança: o que vai, o que fica, riscos, quem faz, quando para. <em>Confira:</em> o que você faria se chovesse está escrito?</li>
+<li><strong>Vinte pessoas.</strong> Invente 20 moradores para testar um sistema de condomínio, com nome, apartamento e uma característica que <strong>possa quebrar algo</strong>. <em>Confira:</em> há nome muito curto, nome com acento, dois iguais e alguém sem sobrenome?</li>
+<li><strong>Três palpites.</strong> O <code>lista/estimativa.py</code> faz a média de três palpites: melhor, provável e pior. Quatro dos 5 testes falham. Conserte com um commit por defeito. <em>Confira:</em> um deles é só um par de parênteses.</li>
+<li><strong>Quem fica com o quê.</strong> Crie o <code>dividir.py</code>, com <code>dividir(missoes, equipes)</code>. <em>Confira:</em> os 4 testes de <code>test_dividir.py</code> passam. <em>Dica:</em> comece pela missão mais longa.</li>
+<li><strong>O desenho ditado, em grupo e sem tela.</strong> Uma pessoa recebe um desenho simples e escreve instruções. Outra desenha só com o papel, sem perguntar. <em>Confira:</em> onde o desenho saiu diferente? O que faltou escrever? É o que a outra equipe sentiu no Passo 8.</li>
+<li><strong>As avaliações (no celular).</strong> Na loja de aplicativos, leia dez avaliações ruins de um aplicativo que você usa. <em>Confira:</em> que riscos elas mostram? Ordene os três maiores, com probabilidade e impacto.</li>
+<li><strong>O plano de alguém.</strong> Procure um plano de teste publicado por um projeto aberto. <em>Confira:</em> ache nele o escopo, os riscos e os critérios. O que falta? O que ele tem que o seu não tem?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A quadra do bairro.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>O sistema existe, e você ainda <strong>não</strong> o viu. Na pasta <code>oficina</code> estão os papéis, no <code>RECADOS.md</code>, e o <code>requisitos.json</code>. O seu plano vai num <code>plano.json</code> na mesma pasta.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Ler (15 min)</td>
+<td>Problemas nos papéis e uma pergunta para cada</td>
+<td>Um deles já está impresso</td>
+</tr>
+<tr>
+<td>2. Escolher (15 min)</td>
+<td>O que entra, o que fica de fora, o risco de cada um</td>
+<td>O medo do Osmar está no topo</td>
+</tr>
+<tr>
+<td>3. Repartir (15 min)</td>
+<td>Missões para quinta e sexta, com o fator 1,25</td>
+<td><code>python ../plano/conferir_plano.py .</code> diz <code>OK</code></td>
+</tr>
+<tr>
+<td>4. Combinar (10 min)</td>
+<td>Entrada, saída e interrupção</td>
+<td>A inauguração é sábado. A saída cabe até sexta?</td>
+</tr>
+<tr>
+<td>5. Inventar (20 min)</td>
+<td>Seis moradores e dez reservas, cada uma com o motivo</td>
+<td>Há duas pessoas querendo a mesma hora</td>
+</tr>
+<tr>
+<td>6. Responder (10 min)</td>
+<td>A resposta ao Osmar sobre a lista dos 80 moradores</td>
+<td>Explica por que não, e o que você usará</td>
+</tr>
+<tr>
+<td>7. A surpresa (10 min)</td>
+<td>Uma das duas pessoas adoeceu, e só há quinta</td>
+<td>O que sai, e quem precisa saber?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Uma cópia do banco.</strong> O Neon cria <em>branches</em>: cópias do banco que nascem em segundos. Leia a página sobre isso na documentação. Quando seria melhor que um segundo banco? E que perigo há em copiar o banco de verdade?</li>
+<li><strong>Dados aos montes.</strong> Mude a planilha, por programa, para ter 100 chamados e meça a fila vinte vezes. O RNF01 passa? Guarde o número: ele volta no TS7.</li>
+<li><strong>O plano no quadro.</strong> Transforme cada missão em Issue, com a etiqueta <code>teste</code>, a data e o dono. O que o quadro mostra que a página não mostra?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>Pelo menos seis perguntas em aberto, com quem responde e o que supomos</li>
+<li>Os 14 requisitos estão dentro ou fora, e quem está fora tem motivo</li>
+<li>O <code>conferir_plano.py</code> diz <code>OK</code>, com o fator da equipe</li>
+<li>Cada critério se responde com sim ou não</li>
+<li>O banco é o <code>helpdesk_teste</code>, e o <code>banco.properties</code> não está no GitHub</li>
+<li>O <code>conferir_ambiente.py</code> diz <code>PRONTO</code> depois de estragar e preparar de novo</li>
+<li>Nenhum dado é de pessoa de verdade</li>
+<li>Outra equipe montou o ambiente só com o que estava escrito</li>
+<li>A primeira missão foi feita, e o plano tem uma versão 2</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Que diferença há entre teste estático e teste dinâmico?</li>
+<li>Como se calcula o risco, e para que ele serve no plano?</li>
+<li>O que é um critério de saída? Dê um exemplo com número.</li>
+<li>Por que o banco de teste é separado?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Uma farmácia quer testar o sistema com a lista de clientes, “porque é mais realista”. Dê um motivo legal e um motivo técnico para não usar.</li>
+<li>Um teste passou na segunda e falhou na quarta, sem ninguém mudar o programa. Liste três causas ligadas ao ambiente.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Plano é burocracia. A gente testa e pronto.” Em que situação essa pessoa tem razão? E quando ela se arrepende?</li>
+<li>O critério de saída foi cumprido, e a equipe acha que o sistema não deve sair. Isso é possível? O que ela faz?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — O teste do papel.</strong> Escolha um formulário, regulamento ou manual que alguém da sua casa usa. Faça o teste estático: quatro problemas, com a pergunta que resolveria cada um e a pessoa que saberia responder.</p>
+<p><strong>Tarefa 2 — O plano do seu projeto.</strong> Para o projeto de inovação do grupo, escreva meia página: os três maiores riscos, o que ficaria de fora do primeiro teste e um critério de saída. Leve ao ateliê do TCC.</p>
+<p><strong>Na correção, esteja pronto para:</strong> defender um número de risco quando alguém disser que ele devia ser outro.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problemas</td>
+<td>São de tipos diferentes, e cada um traz a pergunta</td>
+</tr>
+<tr>
+<td>Quem responde</td>
+<td>É uma pessoa ou um papel, e não “alguém”</td>
+</tr>
+<tr>
+<td>Riscos</td>
+<td>Têm probabilidade, impacto e porquê</td>
+</tr>
+<tr>
+<td>Critério</td>
+<td>Responde-se com sim ou não</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ts2-1"><strong>Questão SAEP TS2.1 — Média.</strong> Uma equipe vai testar o sistema de agendamento de um posto de saúde. Para que os testes possam ser repetidos com o mesmo resultado e sem expor ninguém, como o ambiente deve ser preparado?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Com uma cópia recente do banco do posto, para que os testes sejam realistas.</li>
+<li><strong>B)</strong> No próprio sistema em uso, à noite, quando há poucos pacientes.</li>
+<li><strong>C)</strong> Com um banco separado e vazio, preenchido por cada testador como preferir.</li>
+<li><strong>D)</strong> Com um banco separado e dados inventados, que um procedimento escrito recoloca no estado inicial.</li>
+</ul>
+<p class="questao" id="questao-saep-ts2-2"><strong>Questão SAEP TS2.2 — Difícil.</strong> Há tempo para testar só duas de quatro funções de uma loja virtual. Numa escala de 1 a 3, a equipe atribuiu: pagamento, probabilidade 2 e impacto 3; troca da foto do perfil, 3 e 1; cálculo do frete, alterado ontem, 3 e 3; página “quem somos”, 1 e 1. Qual decisão usa corretamente a análise de risco?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Testar a foto do perfil e o frete, porque são as que têm maior probabilidade de falhar.</li>
+<li><strong>B)</strong> Testar o frete e o pagamento e registrar que as outras duas não foram testadas.</li>
+<li><strong>C)</strong> Testar o pagamento e a foto do perfil e avisar que o frete já foi conferido ontem.</li>
+<li><strong>D)</strong> Testar metade de cada uma, para que nenhuma fique de fora do relatório.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Syllabus CTFL</strong>, do ISTQB, em <a href="https://istqb.org" rel="noopener">istqb.org</a>, e a tradução no site do BSTQB: o capítulo 3 trata do teste estático, e o 5, do plano e do risco.</li>
+<li><strong>Neon Docs</strong>, em <a href="https://neon.com/docs" rel="noopener">neon.com/docs</a>, em inglês: bancos e <em>branches</em>.</li>
+<li><strong>PostgreSQL</strong>, em <a href="https://postgresql.org/docs" rel="noopener">postgresql.org/docs</a>, em inglês: os tipos de data e o fuso horário.</li>
+<li><strong>LGPD, Lei 13.709 de 2018</strong>, em <a href="https://planalto.gov.br" rel="noopener">planalto.gov.br</a>: os artigos 5º e 6º, com as definições e os princípios.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> O plano diz “explorar a prioridade, com as quatro combinações”. Quatro bastam? E a sala com 40 letras: testamos 39 e 41 também? Vocês escolheram os valores por instinto, e o instinto esquece sempre os mesmos. No próximo capítulo, quatro técnicas dizem <strong>quais</strong> valores testar, e o roteiro fica tão claro que outra pessoa executa sem perguntar nada.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Repetir, proteger, priorizar</span></div>
+<p>Questões sobre plano e ambiente quase sempre escondem uma destas três palavras. O teste dá para <strong>repetir</strong>? Os dados estão <strong>protegidos</strong>? O que é mais arriscado vem <strong>primeiro</strong>? Desconfie da alternativa que promete testar tudo um pouco e da que usa dados reais “para ficar realista”.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ts1.html"><span>Anterior</span><b>TS1</b> O que é testar: níveis, tipos, normas e ferramentas</a><a class="prox" href="index.html"><span>Por enquanto, é isso</span>Página do livro</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Testar sem ligar nada</a></li><li class="n3"><a href="#passo-2">2. Escolher pelo risco</a></li><li class="n3"><a href="#passo-3">3. Repartir, com a conta feita</a></li><li class="n3"><a href="#passo-4">4. Quando começa e quando para</a></li><li class="n3"><a href="#passo-5">5. Um lugar só para testar</a></li><li class="n3"><a href="#passo-6">6. Gente que não existe</a></li><li class="n3"><a href="#passo-7">7. PRONTO, ou ainda não</a></li><li class="n3"><a href="#passo-8">8. A página que se lê</a></li><li class="n3"><a href="#passo-9">9. Segunda-feira</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li><li class="t-lp capitulo"><a href="ds8.html"><b>DS8</b> TypeScript a fundo e React com várias telas</a></li><li class="t-lp capitulo"><a href="ds9.html"><b>DS9</b> O que cada um pode: perfis, permissões e dados pessoais</a></li><li class="t-lp capitulo"><a href="ds10.html"><b>DS10</b> Código que outros entendem: padrões de projeto e revisão</a></li><li class="t-lp capitulo"><a href="ds11.html"><b>DS11</b> O help desk no celular: aplicativo web instalável</a></li><li class="t-lp capitulo"><a href="ds12.html"><b>DS12</b> Sistemas que conversam: contrato, documentação da API e o sensor</a></li><li class="t-lp capitulo"><a href="ds13.html"><b>DS13</b> Da mudança ao ar sem susto: esteira automática e nuvem</a></li><li class="t-lp capitulo"><a href="ds14.html"><b>DS14</b> Projeto final: Help Desk 2.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Teste de Sistemas</a></li><li class="t-el capitulo"><a href="ts1.html"><b>TS1</b> O que é testar: níveis, tipos, normas e ferramentas</a></li><li class="t-el capitulo"><a href="ts2.html" aria-current="page"><b>TS2</b> O plano de teste: do documento ao ambiente pronto</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS9 O que cada um pode: perfis, permissões e dados pessoais | Específico II</title>
+<meta name="description" content="DS9, O que cada um pode: perfis, permissões e dados pessoais. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>DS9</span></p>
+<h1>O que cada um pode: perfis, permissões e dados pessoais</h1>
+<dl><div><dt>Tempo</dt><dd>8 aulas</dd></div><div><dt>Habilidades</dt><dd>H176</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A tabela antes do código</a></li><li class="n3"><a href="#passo-2">2. A porta conhece os papéis</a></li><li class="n3"><a href="#passo-3">3. De quem é este chamado?</a></li><li class="n3"><a href="#passo-4">4. O mínimo na resposta</a></li><li class="n3"><a href="#passo-5">5. O que a lei pergunta</a></li><li class="n3"><a href="#passo-6">6. A tela conta a verdade</a></li><li class="n3"><a href="#passo-7">7. O pedido, com um atacante</a></li><li class="n3"><a href="#passo-8">8. Ateliê do TCC: os dados do grupo</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capDS09">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>Uma API que decide, em <strong>todo</strong> pedido, o que cada pessoa pode ver e fazer. E um sistema que guarda pouco, diz o que guarda e esquece na hora combinada.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ds9.zip" download>Baixar os arquivos do DS9</a></p><details><summary>Ver a lista (17 arquivos)</summary><ul><li><a href="codigo/ds9/api/sql/04_permissoes.sql">api/sql/04_permissoes.sql</a></li><li><a href="codigo/ds9/api/src/main/java/helpdesk/ContaDesativada.java">api/src/main/java/helpdesk/ContaDesativada.java</a></li><li><a href="codigo/ds9/api-de-mentira.mjs">api-de-mentira.mjs</a></li><li><a href="codigo/ds9/lista/academia.py">lista/academia.py</a></li><li><a href="codigo/ds9/lista/test_academia.py">lista/test_academia.py</a></li><li><a href="codigo/ds9/lista/test_diario.py">lista/test_diario.py</a></li><li><a href="codigo/ds9/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ds9/oficina/fichas.json">oficina/fichas.json</a></li><li><a href="codigo/ds9/passo2/api/PortaTest.java">passo2/api/PortaTest.java</a></li><li><a href="codigo/ds9/passo3/api/AtendimentoTest.java">passo3/api/AtendimentoTest.java</a></li><li><a href="codigo/ds9/passo3/api/ChamadosControllerTest.java">passo3/api/ChamadosControllerTest.java</a></li><li><a href="codigo/ds9/passo5/api/Guarda.java">passo5/api/Guarda.java</a></li><li><a href="codigo/ds9/passo5/api/GuardaTest.java">passo5/api/GuardaTest.java</a></li><li><a href="codigo/ds9/passo5/api/SegurancaTest.java">passo5/api/SegurancaTest.java</a></li><li><a href="codigo/ds9/passo6/tela/App.test.tsx">passo6/tela/App.test.tsx</a></li><li><a href="codigo/ds9/passo6/tela/dados.ts">passo6/tela/dados.ts</a></li><li><a href="codigo/ds9/passo6/tela/telas.test.tsx">passo6/tela/telas.test.tsx</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No fim do <a href="ds8.html">DS8</a>, Ana digitou o endereço do chamado de outra pessoa. Abriu. No Console, mandou assumir. Funcionou. O sistema sabia <strong>quem</strong> ela era, e nunca perguntou se ela <strong>podia</strong>.</p>
+<p>Pense num prédio. O crachá na entrada diz quem você é. Ele não abre a sala do cofre, nem o apartamento do vizinho. Entrar é uma pergunta. Poder é outra, e ela se repete em cada porta.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>No <code>helpdesk-app</code>, peguem o cartão e criem o ramo <code>permissoes</code>. As pastas <code>lista</code> e <code>oficina</code> do capítulo vão para uma <code>ds9</code>, no repositório de exercícios. Ataquem <strong>só o sistema de vocês</strong>, no computador de vocês. Testar sistema dos outros sem autorização é crime.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> A tabela antes do código</h3><p> O help desk ganha um terceiro papel, a <strong>coordenação</strong>, que acompanha a fila e não conserta nada. No quadro ou no papel, o trio completa:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Ação</th>
+<th scope="col">Solicitante</th>
+<th scope="col">Equipe técnica</th>
+<th scope="col">Coordenação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abrir chamado</td>
+<td>sim</td>
+<td>sim</td>
+<td>sim</td>
+</tr>
+<tr>
+<td>Ver a lista</td>
+<td>só os seus</td>
+<td>todos</td>
+<td>todos</td>
+</tr>
+<tr>
+<td>Ver um chamado</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Assumir e resolver</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Saber quem abriu</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cada “sim” precisa de um motivo. Sem motivo, é “não”. Isso se chama <strong>menor privilégio</strong>: cada um recebe o que o trabalho pede, e nada além. A coordenação quer saber se a fila anda. Ela precisa do nome de quem pediu?</p>
+<p>A falha de hoje tem nome e fama. Na lista de 2025 da OWASP, a comunidade que estuda a segurança na web, ela está em <strong>primeiro lugar</strong>:</p>
+<blockquote>
+<p><em>“Access control enforces policy such that users cannot act outside of their intended permissions.”</em></p>
+<p>OWASP Top 10:2025, <em>A01 Broken Access Control</em>, licença Creative Commons Atribuição, indicada no rodapé da página.</p>
+</blockquote>
+<p>Palavras para ajudar: <em>enforces</em> é “faz cumprir”; <em>such that</em>, “de modo que”; <em>outside of</em>, “fora de”. <strong>Quem faz cumprir a regra no seu sistema de hoje: a tela ou a API?</strong> Escreva a resposta com um exemplo.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> A porta conhece os papéis</h3><p> Teste primeiro. Copie o <code>PortaTest.java</code>, da pasta <code>passo2</code>, e rode <code>./mvnw test</code>. Ele ataca a API com cada papel, e as recusas falham. Agora acrescente <code>COORDENACAO</code> ao <code>Papel</code> e troque as regras no <code>Seguranca</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">.</span><span class="na">authorizeHttpRequests</span><span class="p">(</span><span class="n">pedidos</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">pedidos</span>
+<span class="w">        </span><span class="p">.</span><span class="na">requestMatchers</span><span class="p">(</span><span class="s">"/error"</span><span class="p">).</span><span class="na">permitAll</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">requestMatchers</span><span class="p">(</span><span class="n">POST</span><span class="p">,</span><span class="w"> </span><span class="s">"/api/chamados/*/assumir"</span><span class="p">,</span><span class="w"> </span><span class="s">"/api/chamados/*/resolver"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">hasRole</span><span class="p">(</span><span class="s">"TECNICO"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">requestMatchers</span><span class="p">(</span><span class="s">"/api/eu"</span><span class="p">,</span><span class="w"> </span><span class="s">"/api/chamados/**"</span><span class="p">).</span><span class="na">authenticated</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">anyRequest</span><span class="p">().</span><span class="na">denyAll</span><span class="p">())</span>
+</pre></div>
+<p>A ordem importa: vale a <strong>primeira</strong> linha que combina. Leia a última com calma. O que ninguém liberou nasce <strong>fechado</strong>. Se amanhã alguém criar um endereço e esquecer a regra, ele não funciona, e a pessoa descobre no mesmo dia. Se nascesse aberto, quem descobriria?</p>
+<p>A recusa por papel é o código <strong>403</strong>. O 401 diz “não sei quem você é”. O 403 diz “sei quem você é, e não pode”. No <code>exceptionHandling</code>, acrescente uma linha ao diário:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">.</span><span class="na">accessDeniedHandler</span><span class="p">((</span><span class="n">pedido</span><span class="p">,</span><span class="w"> </span><span class="n">resposta</span><span class="p">,</span><span class="w"> </span><span class="n">erro</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">DIARIO</span><span class="p">.</span><span class="na">warn</span><span class="p">(</span><span class="s">"recusado: {} {}"</span><span class="p">,</span><span class="w"> </span><span class="n">pedido</span><span class="p">.</span><span class="na">getMethod</span><span class="p">(),</span><span class="w"> </span><span class="n">pedido</span><span class="p">.</span><span class="na">getRequestURI</span><span class="p">());</span>
+<span class="w">    </span><span class="n">resposta</span><span class="p">.</span><span class="na">setStatus</span><span class="p">(</span><span class="n">FORBIDDEN</span><span class="p">.</span><span class="na">value</span><span class="p">());</span>
+<span class="p">})</span>
+</pre></div>
+<p>O <code>DIARIO</code> é <code>LoggerFactory.getLogger(Seguranca.class)</code>, do <code>org.slf4j</code>. Falta um teste, e ele é seu: um endereço inventado, como <code>/api/relatorio-novo</code>, é recusado até para quem entrou. <em>Confira:</em> os testes do <code>PortaTest</code> passam, com o seu.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Qual código: 401, 403, 404 ou 409? (a) Ana manda assumir. (b) Ninguém entrou, e alguém pede a lista. (c) Carla assume um chamado já resolvido. (d) Carla pede o chamado 9999. <em>Confira:</em> são quatro respostas diferentes.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> De quem é este chamado?</h3><p> A porta vê o endereço e o papel. Ela não sabe de quem é o chamado 13: isso está no banco. A segunda pergunta mora no <code>Atendimento</code>. Rode antes o <code>sql/04_permissoes.sql</code> no banco, copie a <code>ContaDesativada</code> e crie a <code>Permissoes</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** A tabela de permissões que depende de quem pede e de qual chamado. Papel novo não compila sem decidir. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Permissoes</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">podeVerTodos</span><span class="p">(</span><span class="n">Conta</span><span class="w"> </span><span class="n">quem</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">quem</span><span class="p">.</span><span class="na">getPapel</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">TECNICO</span><span class="p">,</span><span class="w"> </span><span class="n">COORDENACAO</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="n">SOLICITANTE</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">};</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">podeVer</span><span class="p">(</span><span class="n">Conta</span><span class="w"> </span><span class="n">quem</span><span class="p">,</span><span class="w"> </span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">podeVerTodos</span><span class="p">(</span><span class="n">quem</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">chamado</span><span class="p">.</span><span class="na">foiAbertoPor</span><span class="p">(</span><span class="n">quem</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// falta podeVerQuemAbriu(quem), que é sua</span>
+<span class="p">}</span>
+</pre></div>
+<p>O <code>switch</code> não tem <code>default</code> de propósito. É o <code>never</code> do <a href="ds8.html">DS8</a>, em Java: papel novo, e o compilador cobra a decisão. No <code>Chamado</code>, escreva o <code>foiAbertoPor</code>, e lembre que chamado antigo não tem dono. No <code>Atendimento</code>, um só lugar busca e confere:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** O chamado que não existe e o que a pessoa não pode ver dão a mesma resposta. */</span>
+<span class="kd">private</span><span class="w"> </span><span class="n">Chamado</span><span class="w"> </span><span class="nf">buscar</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">Conta</span><span class="w"> </span><span class="n">quem</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">chamados</span><span class="p">.</span><span class="na">findById</span><span class="p">(</span><span class="n">numero</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">filter</span><span class="p">(</span><span class="n">chamado</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Permissoes</span><span class="p">.</span><span class="na">podeVer</span><span class="p">(</span><span class="n">quem</span><span class="p">,</span><span class="w"> </span><span class="n">chamado</span><span class="p">))</span>
+<span class="w">            </span><span class="p">.</span><span class="na">orElseThrow</span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ChamadoNaoExiste</span><span class="p">(</span><span class="n">numero</span><span class="p">));</span>
+<span class="p">}</span>
+</pre></div>
+<p>Por que 404, e não 403? Um 403 confirmaria: “existe, e não é seu”. Testando números, dá para contar quantos chamados há e quando aparecem. Para o chamado dos outros, a resposta é a mesma de um número inventado.</p>
+<p>Todos os métodos do <code>Atendimento</code> passam a receber o <code>usuario</code>, e o controller manda o <code>quem.getName()</code>. Na lista, quem pede ajuda recebe só os seus, e quem filtra é o <strong>banco</strong>, com um método novo no <code>Chamados</code>: <code>List&lt;Chamado&gt; findByAbertoPor(Conta quem, Sort ordem)</code>, com o mesmo <code>@EntityGraph</code> da outra lista. Os testes antigos param de compilar aqui, e voltam no fim do Passo 4.</p>
+<figure id="figura-ds9-1"><a aria-label="Ampliar a figura DS9.1" class="ampliar" href="figuras/figDS91.webp"><img alt="Fluxo de um pedido em três perguntas. Pedido GET chamados barra 13. Quem é você? A sessão responde; se não, 401. O seu papel pode? A porta responde; se não, 403. É seu, ou da sua conta? O atendimento responde; se não, 404. No fim, a resposta, só com o que este papel precisa ver. Embaixo: a tela esconde o botão por gentileza; quem decide é a API, em todo pedido.. Três perguntas, em três lugares, para cada pedido." height="361" loading="lazy" src="figuras/figDS91.webp" width="1600"/></a><figcaption><b>Figura DS9.1</b> Três perguntas, em três lugares, para cada pedido.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">a tela não protege</span></div>
+<p>Esconder o botão é gentileza: poupa a pessoa de um erro. O endereço continua lá, e qualquer programa fala com ele. Toda regra que importa mora no servidor. A tela pode repeti-la, para ajudar.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> O mínimo na resposta</h3><p> Quem coordena vê o chamado, e o nome de quem abriu não sai da API. Em <code>ChamadoResposta.de</code>, receba um <code>boolean comQuemAbriu</code> e, se for falso, mande <code>null</code>. No <code>Atendimento</code>, um método só monta toda resposta:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">private</span><span class="w"> </span><span class="n">ChamadoResposta</span><span class="w"> </span><span class="nf">contar</span><span class="p">(</span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="p">,</span><span class="w"> </span><span class="n">Conta</span><span class="w"> </span><span class="n">quem</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ChamadoResposta</span><span class="p">.</span><span class="na">de</span><span class="p">(</span><span class="n">chamado</span><span class="p">,</span><span class="w"> </span><span class="n">agora</span><span class="p">(),</span><span class="w"> </span><span class="n">Permissoes</span><span class="p">.</span><span class="na">podeVerQuemAbriu</span><span class="p">(</span><span class="n">quem</span><span class="p">));</span>
+<span class="p">}</span>
+</pre></div>
+<p>Esconder o nome só na tela não serve: ele estaria na aba Rede.</p>
+<p>Há mais duas portas esquecidas. A <strong>primeira</strong> é o código do <a href="ds7.html">DS7</a>, que impede chamado repetido. Quem mandasse o código de outra pessoa recebia o chamado <strong>dela</strong>. Agora a busca é <code>findByCodigoAndAbertoPor</code>, e o SQL 04 já deixou o código único <strong>por pessoa</strong>. A <strong>segunda</strong> é quem sai da escola. A conta não se apaga, porque o histórico perderia o sentido. Ela é <strong>desativada</strong>. No <code>Conta</code>, crie o campo <code>ativa</code>, que começa <code>true</code>, com <code>isAtiva()</code> e <code>desativar()</code>. No <code>Seguranca</code>, acrescente <code>.disabled(!conta.isAtiva())</code>. E quem já estava com a sessão aberta?</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">private</span><span class="w"> </span><span class="n">Conta</span><span class="w"> </span><span class="nf">conta</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">usuario</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">contas</span><span class="p">.</span><span class="na">findByUsuario</span><span class="p">(</span><span class="n">usuario</span><span class="p">).</span><span class="na">filter</span><span class="p">(</span><span class="n">Conta</span><span class="p">::</span><span class="n">isAtiva</span><span class="p">).</span><span class="na">orElseThrow</span><span class="p">(</span><span class="n">ContaDesativada</span><span class="p">::</span><span class="k">new</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<p>Faça o mesmo no <code>EuController</code>, e no <code>Avisos</code> transforme a <code>ContaDesativada</code> em 401. Copie os testes do <code>passo3</code>. Faltam dois, seus: a coordenação recebe o chamado <strong>sem</strong> o nome de quem abriu; e o código do Bruno, nas mãos da Ana, abre um chamado <strong>novo</strong>.</p>
+<p><em>Confira:</em> no DBeaver, crie as contas inventadas <code>bruno</code>, solicitante, e <code>davi</code>, coordenação. Entre como Ana e digite o endereço de um chamado do Bruno. Depois desative o Bruno, com ele dentro. O próximo clique dele leva à porta.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Num sistema de notas inventado, diga onde mora cada regra, na porta ou no atendimento: (a) só professor lança nota; (b) o aluno vê só o próprio boletim; (c) o professor lança só nas turmas dele; (d) só a secretaria exporta. <em>Confira:</em> são duas de cada. O que a porta não sabe?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O que a lei pergunta</h3><p> Um sistema seguro ainda pode guardar demais. No Brasil, a <strong>LGPD</strong>, a Lei 13.709 de 2018, trata do <strong>dado pessoal</strong>: informação sobre uma pessoa identificada, ou que dá para identificar. Quem trata precisa de um propósito dito com clareza (<strong>finalidade</strong>), e só pode usar o mínimo para ele (<strong>necessidade</strong>). Isso está no artigo 6º. Quando o propósito acaba, em regra o dado sai (artigos 15 e 16). E a pessoa pode pedir para ver, corrigir e, em vários casos, apagar (artigo 18). Se quem usa é criança ou adolescente, vale o <strong>melhor interesse</strong> dela (artigo 14). Alguns dados, como saúde, religião e biometria, são <strong>sensíveis</strong> e pedem cuidado maior.</p>
+<figure id="figura-ds9-2"><a aria-label="Ampliar a figura DS9.2" class="ampliar" href="figuras/figDS92.webp"><img alt="Quatro caixas em sequência: a vida de um dado. Pedir: preciso mesmo deste dado? É a necessidade. Usar: é para o que eu disse? É a finalidade. Mostrar: quem precisa ver? É a segurança. Esquecer: até quando? É o término. Embaixo: dado que você não pediu não vaza, não vence e não precisa de senha.. Quatro perguntas acompanham o dado, do pedido ao esquecimento." height="409" loading="lazy" src="figuras/figDS92.webp" width="1600"/></a><figcaption><b>Figura DS9.2</b> Quatro perguntas acompanham o dado, do pedido ao esquecimento.</figcaption></figure>
+<p>Façam o <strong>inventário</strong>: abram as duas tabelas e anotem, para cada coluna, se é dado pessoal, para quê, quem vê e até quando. Duas surpresas costumam aparecer. O número da conta também é, porque leva à pessoa. E o campo <code>problema</code> é texto livre: alguém pode escrever nele um nome, um telefone ou uma senha. Por isso, o formulário ganha um aviso: “Conte o defeito. Não escreva nomes, telefones nem senhas.”</p>
+<p>Agora, a promessa. O trio decide um prazo, e aqui usamos <strong>doze meses depois da abertura, para chamados encerrados</strong>. O chamado fica, porque ajuda a saber que sala quebra mais. Os <strong>nomes</strong> saem. Copie a <code>Guarda.java</code> e a pasta <code>passo5</code>, acrescente <code>@EnableScheduling</code> ao <code>HelpdeskApi</code> e, no <code>Chamados</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** Tira os nomes dos chamados encerrados e antigos. Devolve quantos mudaram. */</span>
+<span class="nd">@Modifying</span>
+<span class="nd">@Query</span><span class="p">(</span><span class="s">"""</span>
+<span class="s">        UPDATE Chamado c</span>
+<span class="s">        SET c.abertoPor = NULL, c.atendidoPor = NULL, c.versao = c.versao + 1</span>
+<span class="s">        WHERE c.situacao IN (RESOLVIDO, FECHADO) AND c.abertoEm &lt; :limite</span>
+<span class="s">          AND (c.abertoPor IS NOT NULL OR c.atendidoPor IS NOT NULL)</span>
+<span class="s">        """</span><span class="p">)</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">esquecerPessoas</span><span class="p">(</span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">limite</span><span class="p">);</span>
+</pre></div>
+<p>A consulta fala de <strong>classes e atributos</strong>, e o JPA traduz para SQL. No <code>application.properties</code>, diga quando: <code>guarda.quando=0 0 3 * * *</code>, segundo, minuto, hora, dia, mês e dia da semana. <em>Confira:</em> mude para <code>0 * * * * *</code>, que roda a cada minuto. No DBeaver, ponha um chamado <strong>inventado</strong> e resolvido dois anos no passado, com um <code>UPDATE</code> e o <code>WHERE</code> do número. Em um minuto, o diário diz quantos mudaram, e os nomes sumiram. Volte para as 3h.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o diário também guarda</span></div>
+<p><code>log.info("Ana Souza, telefone…")</code> é uma cópia do dado, sem prazo e sem dono. No diário, escreva o <strong>número</strong> do chamado e o da conta: <code>chamado 13 assumido pela conta 2</code>. Nunca senha, nem corpo inteiro de pedido. E teste usa gente inventada, nunca uma cópia do banco de verdade.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Um campeonato da escola pede, na inscrição: nome, CPF, turma, foto, tamanho da camiseta e alergia. Diga o que fica, o que sai e o que precisa de cuidado especial, com uma frase cada. <em>Confira:</em> “pode ser útil um dia” não é finalidade.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> A tela conta a verdade</h3><p> No <code>esquemas.ts</code>, o papel ganha <code>COORDENACAO</code>. Rode <code>npm run tipos</code>: a lista de tarefas aparece sozinha. Leve o <code>PAPEIS</code> para o <code>regras.ts</code>, agora com o nome da lista que cada papel vê: “Meus chamados” ou “Fila de chamados”. No <code>api.ts</code>, o 403 vira “A sua conta não pode fazer isso.”.</p>
+<p>Crie a <code>TelaPrivacidade</code>, no endereço <code>/privacidade</code>, com o link “Seus dados” no menu. Ela diz, em português de gente: que dado, para quê, quem vê e até quando. Saia do inventário, e não de um modelo da internet. Copie o <code>passo6</code> e deixe os testes certos.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O pedido, com um atacante</h3><p> <em>Confira:</em> <strong>33 testes</strong> na API e <strong>24</strong> na tela. Abram o pedido de mudança com a tabela do Passo 1 na descrição. Quem revisa não começa lendo o código. Começa <strong>atacando</strong>: escolhe três “não” da tabela e tenta cada um por fora da tela. Cole no pedido o que tentou e o código que recebeu.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Reescreva para o seu avô entender, em até vinte palavras: “Os dados serão tratados para fins de melhoria contínua, pelo período necessário, conforme legislação vigente”. <em>Confira:</em> a sua frase diz um prazo e um motivo? Se não diz, a original também não dizia.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">recusar sem humilhar e sem entregar</span></div>
+<p>“Acesso negado! Tentativa registrada” assusta quem só errou o link. “O chamado 13 pertence a Bruno” conta o que não devia. Diga o que a pessoa pode fazer agora, e nada sobre os outros.</p>
+</div>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Ateliê do TCC: os dados do grupo</h3><p> São duas aulas, com o sistema congelado.</p>
+<ol>
+<li><strong>A tabela e o ataque (1ª aula).</strong> Façam a tabela de permissões do sistema do grupo, como ele é hoje. Outro grupo tenta furar três “não”. Furo se corrige agora, se a mudança for pequena e segura. Se não for, vai para os limites conhecidos, com o risco escrito. Se o projeto não tem login, a pergunta muda: quem chega perto do aparelho pode fazer o quê?</li>
+<li><strong>O inventário e a banca (2ª aula).</strong> Listem os dados pessoais do projeto e dos <strong>testes com pessoas</strong> que o grupo fez. Fotos e nomes sem autorização saem do trabalho e dos slides. Depois, ensaiem duas perguntas que toda banca faz: “que dados vocês guardam?” e “o que impede alguém de ver o dos outros?”.</li>
+</ol>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tudo dá 403, até o que devia funcionar</td>
+<td>O endereço não está liberado, e nasce fechado</td>
+<td>Acrescente a regra <strong>antes</strong> do <code>denyAll</code></td>
+</tr>
+<tr>
+<td>A regra nova não tem efeito</td>
+<td>Uma linha de cima já combinou</td>
+<td>Ponha a mais específica primeiro</td>
+</tr>
+<tr>
+<td><code>hasRole("ROLE_TECNICO")</code> derruba o programa ao ligar</td>
+<td>O <code>hasRole</code> já põe o prefixo</td>
+<td>Escreva <code>hasRole("TECNICO")</code></td>
+</tr>
+<tr>
+<td><code>Schema validation: missing column [ativa]</code></td>
+<td>O SQL 04 não foi rodado</td>
+<td>Rode no banco certo, uma vez</td>
+</tr>
+<tr>
+<td><code>the switch expression does not cover all possible input values</code></td>
+<td>Papel novo sem decisão</td>
+<td>É a ajuda que você queria. Decida</td>
+</tr>
+<tr>
+<td>Ana não vê os chamados antigos</td>
+<td>Eles não têm dono</td>
+<td>Está certo: ninguém sabe de quem são</td>
+</tr>
+<tr>
+<td>A guarda nunca roda</td>
+<td>Falta o <code>@EnableScheduling</code>, ou o programa estava desligado às 3h</td>
+<td>Confira o diário</td>
+</tr>
+<tr>
+<td>“A sua conta não pode fazer isso”, e ela pode</td>
+<td>O 403 veio da falta do código da tela</td>
+<td>Recarregue a página. Veja o <a href="ds6.html">DS6</a>: são dois 403 diferentes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça: “crie uma API de pedidos em Spring com login”. Depois procure: um cliente consegue ver o pedido de outro, trocando o número? É a falha mais comum no código que ela entrega, porque o seu pedido não falava disso, e <strong>funciona</strong> em toda demonstração. Diga a regra no pedido e peça os testes de <strong>recusa</strong>, um por “não” da tabela.</p>
+<p>Nunca cole nela dados de pessoas de verdade, nem “só para testar”. Precisa de vinte cadastros? Peça vinte <strong>inventados</strong>. Texto de privacidade escrito por ela costuma prometer o que o seu sistema não faz, e promessa falsa é pior do que silêncio.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Nas configurações, abra as permissões de três aplicativos. Ache uma que o aplicativo não precisa para o que você usa. Tire e use por um dia. <em>Confira:</em> parou alguma coisa? Se não parou, para quem ela servia?</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Autenticação (quem é)</td>
+<td>Authentication</td>
+</tr>
+<tr>
+<td>Autorização (o que pode)</td>
+<td>Authorization</td>
+</tr>
+<tr>
+<td>Papel</td>
+<td>Role</td>
+</tr>
+<tr>
+<td>Menor privilégio</td>
+<td>Least privilege</td>
+</tr>
+<tr>
+<td>Negar por padrão</td>
+<td>Deny by default</td>
+</tr>
+<tr>
+<td>Controle de acesso quebrado</td>
+<td>Broken access control</td>
+</tr>
+<tr>
+<td>Dado pessoal</td>
+<td>Personal data</td>
+</tr>
+<tr>
+<td>Titular</td>
+<td>Data subject</td>
+</tr>
+<tr>
+<td>Anonimizar</td>
+<td>To anonymize</td>
+</tr>
+<tr>
+<td>Prazo de guarda</td>
+<td>Retention period</td>
+</tr>
+<tr>
+<td>Diário</td>
+<td>Log</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A lei dá à pessoa o direito de ver o que guardam sobre ela. Crie o <code>GET /api/eu/dados</code>, que devolve a conta e <strong>os chamados que a pessoa abriu</strong>, e um link “Baixar os meus dados” na tela de privacidade. <em>Dica:</em> um <code>&lt;a href="/api/eu/dados" download="meus-dados.json"&gt;</code> basta. <em>Confira:</em> o primeiro teste dá 403. Por quê? E, quando Carla baixar os dela, vêm só os que <strong>ela</strong> abriu, e nunca o embaralhado da senha.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ds9</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Quem é ou o que pode?</strong> (a) Digitar a senha. (b) Mostrar o ingresso da pista. (c) Impressão digital no celular. (d) “Só maiores de 18.” <em>Confira:</em> são duas de cada, e uma delas pede um documento que prova mais do que precisa.</li>
+<li><strong>É dado pessoal?</strong> (a) A placa de um carro. (b) A temperatura do Lab 2. (c) <code>rita@exemplo.com</code>. (d) O total de chamados do mês. <em>Confira:</em> a pergunta é “leva a alguém?”.</li>
+<li><strong>Sim por quê?</strong> Para “a coordenação vê a fila”, escreva o motivo. Faça o mesmo para “a coordenação vê quem abriu”. <em>Confira:</em> o segundo motivo aguenta a pergunta “e se não visse?”.</li>
+<li><strong>Porta, atendimento ou tela?</strong> Onde mora: “o botão some”, “só técnico”, “só o próprio”? <em>Confira:</em> qual das três dá para tirar sem abrir um furo?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O ataque de Ana.</strong> Entre como Ana. No Console, faça um laço que pede os chamados de 1 a 20 e conta os códigos. <em>Confira:</em> ela descobre quantos chamados existem? E se a API respondesse 403 nos dos outros?</li>
+<li><strong>A porta aberta de propósito.</strong> Troque o <code>denyAll</code> por <code>permitAll</code>, crie um <code>@GetMapping("/api/teste")</code> que devolve a lista de contas e peça sem entrar. <em>Confira:</em> qual teste falhou? Desfaça <strong>os dois</strong>.</li>
+<li><strong>O diário de hoje.</strong> Leia cinquenta linhas do diário da API. Há algum dado pessoal? <em>Confira:</em> com <code>show-sql</code>, os valores aparecem? E quem lê este terminal?</li>
+<li><strong>Dois 403.</strong> Provoque um por papel e outro sem o código da tela, com o <code>curl</code>. <em>Confira:</em> o que há de igual na resposta? Isso ajuda ou atrapalha quem ataca? E quem conserta?</li>
+<li><strong>Quem perdeu o direito.</strong> Mude Carla para <code>SOLICITANTE</code> no banco, com ela dentro. O que ela ainda consegue? <em>Confira:</em> a porta lê o papel da <strong>sessão</strong>, e o atendimento lê do <strong>banco</strong>. Qual das duas envelhece?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>O empréstimo da permissão.</strong> Carla vai viajar, e Ana vai atender por uma semana. Dar a senha da Carla é a ideia da equipe. Dê dois motivos contra e desenhe uma solução com data para acabar. <em>Confira:</em> depois da semana, alguém precisa lembrar de desfazer?</li>
+<li><strong>Anônimo mesmo?</strong> O chamado perdeu o nome, e o texto diz “o notebook da professora de química do turno da noite parou”. É anônimo? Proponha duas saídas. <em>Confira:</em> cada uma perde alguma coisa. Diga o quê.</li>
+<li><strong>Apague tudo.</strong> Ana pede para apagar todos os dados dela <strong>hoje</strong>, com um chamado aberto e outro resolvido. Escreva o que o sistema faz com a conta, com cada chamado e com o diário, e a resposta para ela. <em>Confira:</em> onde você diz “ainda não”, há um motivo e uma data?</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>A tabela da casa.</strong> Faça a tabela de permissões de um lugar que você conhece, sem dizer onde é: três papéis, cinco ações. <em>Confira:</em> ache um “sim” que ninguém sabe explicar.</li>
+<li><strong>A ficha enxuta.</strong> Pegue um formulário de papel em branco. Marque, em cada campo, a finalidade. <em>Confira:</em> quantos campos sobram? O que mudaria para quem preenche?</li>
+<li><strong>O aviso de privacidade.</strong> Abra o de um aplicativo e procure três coisas: um prazo, um motivo e como pedir para apagar. <em>Confira:</em> em quantos minutos você achou cada uma?</li>
+<li><strong>A academia com três defeitos.</strong> Na pasta <code>lista</code>, rode <code>python -m pytest test_academia.py</code>. O <code>academia.py</code> falha em 3 dos 5 testes. Conserte um defeito por commit, dizendo quem via o que não devia. <em>Dica:</em> leia a última linha de <code>pode_ver_ficha</code> e pergunte: “vale para quem?”. <em>Confira:</em> os 5 passam, e a ficha guardada continua inteira.</li>
+<li><strong>O diário que não conta.</strong> Crie o <code>diario.py</code>, com <code>limpar(linha)</code>: ela troca e-mails e telefones por uma versão mascarada. <em>Confira:</em> os 4 testes de <code>test_diario.py</code> passam. <em>Dica:</em> o módulo <code>re</code>, com <code>sub</code>. Mascarar ajuda, e não escrever ajuda mais.</li>
+<li><strong>O porteiro, em trio e sem tela.</strong> Um é a API, com a tabela na mão. Um é a tela, que repete tudo o que recebe. O terceiro é a pessoa, com um papel sorteado, e tenta dez pedidos. A API responde só o código. <em>Confira:</em> quantas vezes a API disse “por quê”, e contou o que não devia?</li>
+<li><strong>Onde está você (no celular).</strong> Procure o histórico de localização do seu telefone. Está ligado? Até quando guarda? <em>Confira:</em> você decidiu isso, ou alguém decidiu por você?</li>
+<li><strong>A pergunta da entrevista.</strong> “Qual é a diferença entre autenticação e autorização?” Responda em um minuto, com um exemplo de falha de cada. <em>Confira:</em> o seu exemplo de autorização tem alguém que <strong>entrou direito</strong>.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A clínica-escola de fisioterapia.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>Os cinco recados estão no <code>oficina/RECADOS.md</code>, e as fichas, inventadas, no <code>fichas.json</code>. Não há servidor nem tela: só um arquivo <code>clinica.mjs</code> com funções, e um <code>clinica.test.mjs</code>, que roda com <code>node --test</code>, sem instalar nada.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. O inventário (10 min)</td>
+<td>Cada campo da ficha: para quê, quem precisa, é sensível?</td>
+<td>O recado 4 tem resposta</td>
+</tr>
+<tr>
+<td>2. A tabela (15 min)</td>
+<td>Papéis, ações e campos</td>
+<td>Cada “sim” tem o número de um recado</td>
+</tr>
+<tr>
+<td>3. Os testes (15 min)</td>
+<td>Um para cada “não” que mais importa, antes do código</td>
+<td>Todos falham primeiro</td>
+</tr>
+<tr>
+<td>4. <code>ver(quem, ficha)</code> (20 min)</td>
+<td>Devolve só os campos do papel, ou <code>null</code></td>
+<td>Papel desconhecido recebe <code>null</code></td>
+</tr>
+<tr>
+<td>5. <code>podeMudar</code> (10 min)</td>
+<td>O recado 3</td>
+<td>Ler e mudar são perguntas separadas</td>
+</tr>
+<tr>
+<td>6. O número da direção (10 min)</td>
+<td>Uma função que devolve um número, e nada mais</td>
+<td>Nenhuma ficha sai dela</td>
+</tr>
+<tr>
+<td>7. A surpresa (15 min)</td>
+<td>Tiago terminou o estágio ontem. E a ficha 3 teve alta há anos</td>
+<td>Ele perde o acesso hoje. Para a ficha, diga o que você <strong>perguntaria</strong> à clínica antes de apagar</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Regras no banco.</strong> Procure <em>Row Level Security</em> na documentação do PostgreSQL. O que acontece se a API esquecer o filtro? Que preço se paga?</li>
+<li><strong>O chefe aprova.</strong> Em bancos, quem pede não é quem aprova. Procure “segregação de funções” e ache um lugar no help desk em que ela faria sentido.</li>
+<li><strong>A lei nova.</strong> Leia, no site do governo, uma página sobre o <strong>ECA Digital</strong>, a Lei 15.211 de 2025, que vale desde março de 2026. Que serviços ela alcança? O help desk da escola é um deles? Traga a dúvida, e não a certeza.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>A tabela de permissões está no pedido, e cada “sim” tem motivo</li>
+<li>Endereço sem regra nasce fechado</li>
+<li>Ana recebe 404 no chamado do Bruno e 403 ao tentar assumir</li>
+<li>A coordenação não recebe o nome de quem abriu, nem na aba Rede</li>
+<li>Conta desativada perde o acesso no próximo clique</li>
+<li>A guarda tirou os nomes de um chamado vencido, e o diário contou quantos</li>
+<li>A tela de privacidade diz só o que o sistema cumpre</li>
+<li>33 testes na API e 24 na tela</li>
+<li>O grupo do TCC tem a tabela e o inventário</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que dizem o 401 e o 403?</li>
+<li>O que é menor privilégio?</li>
+<li>O que é um dado pessoal? Dê um exemplo que não seja nome.</li>
+<li>Por que a conta é desativada, e não apagada?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva as regras da porta para <code>/api/livros</code>: todos que entraram podem listar; só <code>BIBLIOTECA</code> cadastra; o resto nasce fechado.</li>
+<li>Este método tem um furo: <code>public Pedido mostrar(int numero) { return pedidos.findById(numero).orElseThrow(); }</code>. Quem o explora, e como corrigir?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“O endereço tem um código impossível de adivinhar, então não precisa de permissão.” Responda.</li>
+<li>Uma empresa guarda tudo para sempre, “por segurança”. Mostre dois modos em que isso a deixa <strong>menos</strong> segura.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — O que sabem de mim.</strong> Escolha um serviço que você usa e ache a opção de ver ou baixar os seus dados. Escreva: onde estava, quantos cliques, que tipos de dado há lá e um que você não esperava. <strong>Não</strong> entregue os dados, só os tipos.</p>
+<p><strong>Tarefa 2 — A folha de dados do TCC.</strong> Termine o ateliê: a tabela de permissões, o resultado do ataque do outro grupo, o inventário e as respostas para as duas perguntas da banca, com até cinco linhas cada.</p>
+<p><strong>Na correção, esteja pronto para:</strong> receber uma conta de papel diferente e mostrar, no sistema, um “não” da tabela.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tabela</td>
+<td>Todos os papéis e as ações que importam, com motivo em cada “sim”</td>
+</tr>
+<tr>
+<td>Ataque</td>
+<td>Três tentativas de outro grupo, com o que foi corrigido ou virou limite</td>
+</tr>
+<tr>
+<td>Inventário</td>
+<td>Cada dado pessoal com finalidade e prazo, inclusive os dos testes com pessoas</td>
+</tr>
+<tr>
+<td>Respostas</td>
+<td>Dizem o que o sistema faz hoje, sem prometer o que não faz</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ds9-1"><strong>Questão SAEP DS9.1 — Média.</strong> Num sistema de biblioteca, a pessoa entra e vê os empréstimos em <code>/api/emprestimos/57</code>. Trocando para <code>58</code>, aparecem os de outra pessoa. A equipe propõe quatro correções. Qual resolve?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Tirar o número da tela, para a pessoa não perceber que pode trocá-lo.</li>
+<li><strong>B)</strong> Pedir uma senha maior, com troca a cada três meses.</li>
+<li><strong>C)</strong> Usar HTTPS, para o número viajar embaralhado.</li>
+<li><strong>D)</strong> Conferir na API, a cada pedido, se o empréstimo é de quem está na sessão.</li>
+</ul>
+<p class="questao" id="questao-saep-ds9-2"><strong>Questão SAEP DS9.2 — Difícil.</strong> Uma academia guarda nome, telefone, treino e religião dos alunos. Quem saiu há cinco anos continua no cadastro. A direção quer cumprir a LGPD sem perder a contagem de alunos por ano. Qual proposta atende melhor?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Parar de pedir a religião, apagar a que já existe, definir um prazo para tirar a identificação de quem saiu e manter os números.</li>
+<li><strong>B)</strong> Embaralhar o banco inteiro com uma chave e continuar guardando tudo, já que ninguém consegue ler.</li>
+<li><strong>C)</strong> Pedir a todos que assinem um termo aceitando qualquer uso, por prazo indeterminado.</li>
+<li><strong>D)</strong> Apagar hoje o cadastro inteiro e recomeçar só com nomes.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>LGPD</strong>, Lei 13.709 de 2018, em <a href="https://planalto.gov.br" rel="noopener">planalto.gov.br</a>: artigos 5º, 6º, 14, 16 e 18.</li>
+<li><strong>ANPD</strong>, em <a href="https://gov.br/anpd" rel="noopener">gov.br/anpd</a>: guias em português, feitos para quem não é da área do direito.</li>
+<li><strong>OWASP Top 10:2025</strong>, em <a href="https://owasp.org" rel="noopener">owasp.org</a>, com versão em português: A01.</li>
+<li><strong>Spring Security</strong>, em <a href="https://docs.spring.io" rel="noopener">docs.spring.io</a>, em inglês: <em>Authorize HttpServletRequests</em>.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> Abra o <code>Atendimento</code> de hoje e o do <a href="ds3.html">DS3</a>. Ele cresceu, e continua legível? Peça a um colega de outro trio que ache, em dois minutos e sem ajuda, onde mudar o prazo de guarda. Cronometre. No DS10, você aprende nomes para soluções que já usou sem saber, e a revisar o código dos outros sem fazer inimigos. Antes da aula, responda: que parte do projeto você tem medo de mexer?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Segurança no enunciado</span></div>
+<p>Pergunte sempre: a pessoa <strong>entrou</strong> errado ou <strong>pôde</strong> demais? Senha e sessão resolvem a primeira. Só a conferência no servidor resolve a segunda. Desconfie da alternativa que esconde, embaralha ou pede um termo: ela muda a aparência, e o furo continua.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ds8.html"><span>Anterior</span><b>DS8</b> TypeScript a fundo e React com várias telas</a><a class="prox" href="index.html"><span>Por enquanto, é isso</span>Página do livro</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A tabela antes do código</a></li><li class="n3"><a href="#passo-2">2. A porta conhece os papéis</a></li><li class="n3"><a href="#passo-3">3. De quem é este chamado?</a></li><li class="n3"><a href="#passo-4">4. O mínimo na resposta</a></li><li class="n3"><a href="#passo-5">5. O que a lei pergunta</a></li><li class="n3"><a href="#passo-6">6. A tela conta a verdade</a></li><li class="n3"><a href="#passo-7">7. O pedido, com um atacante</a></li><li class="n3"><a href="#passo-8">8. Ateliê do TCC: os dados do grupo</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li><li class="t-lp capitulo"><a href="ds8.html"><b>DS8</b> TypeScript a fundo e React com várias telas</a></li><li class="t-lp capitulo"><a href="ds9.html" aria-current="page"><b>DS9</b> O que cada um pode: perfis, permissões e dados pessoais</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

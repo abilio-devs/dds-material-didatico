@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP6 A virada: a versão 2.0 substitui a 1.0 | Específico II</title>
+<meta name="description" content="IP6, A virada: a versão 2.0 substitui a 1.0. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-bd" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>IP6</span></p>
+<h1>A virada: a versão 2.0 substitui a 1.0</h1>
+<dl><div><dt>Tempo</dt><dd>5 aulas</dd></div><div><dt>Habilidades</dt><dd>H143, H155, H160, H161, H162</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Como e quando</a></li><li class="n3"><a href="#passo-2">2. A casa nova, de porta fechada</a></li><li class="n3"><a href="#passo-3">3. O roteiro, minuto a minuto</a></li><li class="n3"><a href="#passo-4">4. Seguir ou voltar?</a></li><li class="n3"><a href="#passo-5">5. O ensaio, com um sabotador</a></li><li class="n3"><a href="#passo-6">6. A virada</a></li><li class="n3"><a href="#passo-7">7. A primeira hora</a></li><li class="n3"><a href="#passo-8">8. O que aprendemos, e para onde</a></li><li class="n3"><a href="#passo-9">9. Aposentar a 1.0</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capIP06">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>A <strong>2.0 no ar, no lugar da 1.0</strong>, com um roteiro minuto a minuto, uma decisão tomada com provas e um <strong>plano de volta ensaiado</strong>. A equipe também entrega o registro da virada e a lista do que aprendeu.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ip6.zip" download>Baixar os arquivos do IP6</a></p><details><summary>Ver a lista (16 arquivos)</summary><ul><li><a href="codigo/ip6/casa-nova/.dockerignore">casa-nova/.dockerignore</a></li><li><a href="codigo/ip6/casa-nova/CasaNova.java">casa-nova/CasaNova.java</a></li><li><a href="codigo/ip6/casa-nova/Dockerfile">casa-nova/Dockerfile</a></li><li><a href="codigo/ip6/casa-nova/application-nuvem.properties">casa-nova/application-nuvem.properties</a></li><li><a href="codigo/ip6/lista/diario.py">lista/diario.py</a></li><li><a href="codigo/ip6/lista/test_decidir.py">lista/test_decidir.py</a></li><li><a href="codigo/ip6/lista/test_diario.py">lista/test_diario.py</a></li><li><a href="codigo/ip6/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ip6/oficina/movimento.csv">oficina/movimento.csv</a></li><li><a href="codigo/ip6/oficina/provas.py">oficina/provas.py</a></li><li><a href="codigo/ip6/oficina/roteiro.json">oficina/roteiro.json</a></li><li><a href="codigo/ip6/virada/VIRADA-modelo.md">virada/VIRADA-modelo.md</a></li><li><a href="codigo/ip6/virada/conferir_virada.py">virada/conferir_virada.py</a></li><li><a href="codigo/ip6/virada/roteiro.json">virada/roteiro.json</a></li><li><a href="codigo/ip6/virada/test_virada.py">virada/test_virada.py</a></li><li><a href="codigo/ip6/virada/virada.py">virada/virada.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Domingo, dia de mudança. O caminhão chegou, metade das caixas já desceu, e alguém pergunta: “cadê a chave da casa nova?”. Todos se olham. A chave antiga já foi devolvida. Chove.</p>
+<p>Ninguém ali era incompetente. Cada pessoa sabia a sua parte. Faltou alguém escrever a <strong>ordem</strong>, os horários e uma pergunta incômoda: “e se não der?”. Vocês já têm os dados que sabem o caminho, a validação, o manual e o treino. Hoje escrevem a ordem, ensaiam o desastre e só depois chamam o caminhão.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copiem a pasta <code>codigo-IP6</code> para <code>ip6</code>, no repositório de exercícios. A pasta <code>casa-nova</code> vai para o <code>helpdesk-app</code>, no Passo 2.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Como e quando</h3><p> No <a href="ip1.html">IP1</a>, vocês conheceram quatro métodos de implantação. O piloto já aconteceu, nas salas 3 e 7. E agora, como trocar?</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Método</th>
+<th scope="col">O que seria aqui</th>
+<th scope="col">O preço</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Paralelo</strong></td>
+<td>Cada pedido escrito na 1.0 e na 2.0, por um mês</td>
+<td>Trabalho dobrado, e ninguém sabe qual vale</td>
+</tr>
+<tr>
+<td><strong>Por etapas</strong></td>
+<td>A sala 3 muda hoje, e a sala 7, no mês que vem</td>
+<td>Duas filas ao mesmo tempo</td>
+</tr>
+<tr>
+<td><strong>Direto</strong></td>
+<td>Numa hora marcada, sai uma e entra a outra</td>
+<td>Se falhar, falha para todos</td>
+</tr>
+</tbody>
+</table></div>
+<p>São duas salas e poucos chamados. O direto cabe, com uma condição: a <strong>volta</strong> precisa estar pronta e ensaiada. Num hospital, a resposta seria outra.</p>
+<p>Falta a <strong>janela</strong>, o pedaço de tempo em que parar incomoda menos. Procurem um horário em que:</p>
+<ul>
+<li>quase ninguém abre chamado;</li>
+<li>quem decide está presente ou atende o telefone;</li>
+<li>sobra tempo para voltar;</li>
+<li>no dia seguinte, a equipe está por perto.</li>
+</ul>
+<p><em>Confira:</em> sexta-feira às 17h30 parece ótima. O que há de ruim nela? Escrevam a janela de vocês e o motivo, em duas linhas.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">decidir é escolher o que se perde</span></div>
+<p>Não existe horário sem defeito nem método sem risco. Uma boa decisão mostra as opções, o critério e o preço aceito. Assim, daqui a um mês, alguém pode discordar do critério sem achar que vocês sortearam.</p>
+</div>
+<h3 class="passo" id="passo-2"><span class="num">2</span> A casa nova, de porta fechada</h3><p> A 2.0 precisa estar no ar <strong>antes</strong> da virada, sem que ninguém de fora receba o endereço. Comecem agora, porque montar demora.</p>
+<ol>
+<li><strong>O ramo.</strong> No <code>helpdesk-app</code>, criem o ramo <code>virada</code>, a partir da <code>main</code>. Ele é um andaime: existe para esta estreia e <strong>não</strong> se junta de volta.</li>
+<li><strong>O kit.</strong> Copiem para lá os quatro arquivos da <code>casa-nova</code>: o <code>Dockerfile</code> e o <code>.dockerignore</code> na raiz, a <code>CasaNova.java</code> junto das outras classes e o <code>application-nuvem.properties</code> nos recursos da API. Leiam os comentários. No <a href="ds13.html">DS13</a>, vocês abrem essa caixa peça por peça.</li>
+<li><strong>O banco.</strong> No Neon, criem o projeto <code>helpdesk-virada</code>. Rodem os arquivos SQL da 2.0, do 01 ao 05, e cadastrem as contas com o <code>EmbaralharSenha</code>. As senhas são <strong>novas</strong>. Para as salas, usem contas como <code>sala3</code> e <code>sala7</code>, sem nome de gente.</li>
+<li><strong>O serviço.</strong> No Render, um segundo <strong>Web Service</strong>, no ramo <code>virada</code>, com <strong>Docker</strong> e o plano <strong>Free</strong>. As variáveis são <code>BANCO_URL</code>, <code>BANCO_USUARIO</code> e <code>BANCO_SENHA</code>. Em <strong>Auto-Deploy</strong>, desliguem.</li>
+</ol>
+<p>Por que desligar? Porque a versão que vai estrear é a que foi ensaiada. Uma correção “rapidinha”, dez minutos antes, é uma versão que ninguém testou. O nome disso é <strong>congelar</strong> a versão.</p>
+<p><em>Confira:</em> abram <code>/api/saude</code> no endereço novo. A <code>versao</code> é o commit que vocês escolheram? E <code>/api/chamados</code>, sem entrar, responde o quê?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Faltam 40 minutos para a troca. Diga se entra ou espera: (a) alguém achou uma palavra errada no rodapé; (b) alguém descobriu que a senha não é conferida; (c) o cliente pediu um botão novo. <em>Confira:</em> em qual delas a resposta certa é adiar a virada inteira?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O roteiro, minuto a minuto</h3><p> Um roteiro de virada responde, em cada linha: o quê, quem, quanto tempo e depois de quê. Abram o <code>virada/roteiro.json</code> e leiam uma etapa. Os minutos são um exemplo. Troquem pelos que vocês <strong>mediram</strong> no <a href="ip3.html">IP3</a>, no <a href="ip4.html">IP4</a> e no <a href="ip5.html">IP5</a>.</p>
+<p>Agora, completem o <code>virada.py</code>. São três funções:</p>
+<ul>
+<li><code>horarios</code>: uma etapa começa quando a <strong>última</strong> de que ela depende acaba;</li>
+<li><code>hora_limite</code>: o fim da janela menos o tempo da volta;</li>
+<li><code>avisos</code>: o que está errado no plano.</li>
+</ul>
+<p>A comparação difícil é saber se duas etapas acontecem ao mesmo tempo:</p>
+<div class="code py"><div class="cbar"><span>Python</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">comeco_1</span> <span class="o">&lt;</span> <span class="n">fim_2</span> <span class="ow">and</span> <span class="n">comeco_2</span> <span class="o">&lt;</span> <span class="n">fim_1</span>
+</pre></div>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>ip6/virada
+python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_virada.py
+python<span class="w"> </span>virada.py<span class="w"> </span>roteiro.json
+</pre></div>
+<figure id="figura-ip6-1"><a aria-label="Ampliar a figura IP6.1" class="ampliar" href="figuras/figIP61.webp"><img alt="Quatro faixas, uma por pessoa, das 17h30 às 19h. Rui fecha a porta às 17h30. Bia tira a foto e muda os dados até as 18h. Lia acorda a 2.0 às 17h35. Caio valida das 18h às 18h15. A coordenação decide até as 18h20. Rui abre a 2.0 até as 18h30. Uma linha laranja marca 18h45: depois dela, a volta não cabe mais.. A linha laranja é a mais importante do plano. Ela se calcula antes, com calma." height="650" loading="lazy" src="figuras/figIP61.webp" width="1600"/></a><figcaption><b>Figura IP6.1</b> A linha laranja é a mais importante do plano. Ela se calcula antes, com calma.</figcaption></figure>
+<p><em>Confira:</em> os nove testes passam? Agora, ponham a Bia também na etapa D. O programa reclama do quê? Mudem a etapa C para 45 minutos e leiam os avisos de novo.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">uma pessoa, um lugar</span></div>
+<p>Em toda equipe, há alguém que “resolve tudo”. No roteiro, essa pessoa aparece em cinco linhas. Se ela ficar gripada, a virada acaba. Para cada etapa, escrevam quem faz e quem <strong>sabe fazer</strong> no lugar. E deixem uma pessoa sem etapa nenhuma: ela olha o relógio e anota.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Seguir ou voltar?</h3><p> Às 18h20, todos estarão cansados e com vontade de acabar. É a pior hora para inventar um critério. Escrevam agora, no <code>VIRADA-modelo.md</code>, o que precisa ser verdade para seguir:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">A prova</th>
+<th scope="col">Sem isso…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A versão no ar é a combinada</td>
+<td><code>/api/saude</code></td>
+<td>volta</td>
+</tr>
+<tr>
+<td>A conta fecha: foram, mais ficaram, igual ao total</td>
+<td>O <code>4_conferir.sql</code></td>
+<td>volta</td>
+</tr>
+<tr>
+<td>Uma conta entra e vê a fila</td>
+<td>O <code>conferir_virada.py</code></td>
+<td>volta</td>
+</tr>
+<tr>
+<td>O chamado 7 chegou com o texto inteiro</td>
+<td>O mesmo programa</td>
+<td>volta</td>
+</tr>
+<tr>
+<td>O ícone da aba aparece</td>
+<td>Olhar</td>
+<td>segue, e vira pendência</td>
+</tr>
+</tbody>
+</table></div>
+<p>Isso é <strong>qualidade</strong> na prática: decidir antes o que é aceitável e olhar a prova, e não o cansaço de quem trabalhou. Separem o <strong>essencial</strong> do que pode esperar. Se tudo for essencial, vocês nunca viram. Se nada for, vocês viram no escuro.</p>
+<blockquote>
+<p><em>“Hope is not a strategy.”</em></p>
+<p><em>Site Reliability Engineering</em>, cap. 1, Google e O'Reilly, 2016. O livro chama a frase de “ditado tradicional” da área. Licença CC BY-NC-ND 4.0.</p>
+</blockquote>
+<p><em>Palavras para ajudar:</em> <em>hope</em>, esperança; <em>strategy</em>, estratégia. <em>Pergunta:</em> que frase da sua equipe, esta semana, era esperança com cara de plano?</p>
+<p><em>Confira:</em> cada critério tem uma prova que outra pessoa pode repetir? Quem é a <strong>única</strong> pessoa que diz “seguimos” ou “voltamos”?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Uma padaria troca o sistema do caixa às 5h e abre às 6h. Classifique em essencial ou pendência: (a) o preço do pão está certo; (b) a foto do bolo não aparece; (c) a impressora da cozinha não recebe pedidos; (d) a cor do botão mudou. <em>Confira:</em> a (c) depende de quê?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O ensaio, com um sabotador</h3><p> Um ensaio em que tudo dá certo ensina pouco. Escolham uma pessoa para ser o <strong>sabotador</strong>. Em segredo, depois da mudança dos dados, ela estraga <strong>uma</strong> coisa no <code>helpdesk-virada</code>. Por exemplo:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">v2</span><span class="mf">.</span><span class="n">chamado</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">7</span><span class="p">;</span>
+</pre></div>
+<p>Os outros seguem o roteiro em voz alta, com o relógio correndo. A 1.0 <strong>não</strong> se fecha no ensaio: tirem a foto dela e finjam o resto. Quando chegar a hora de validar:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">export</span><span class="w"> </span><span class="nv">ACESSO_USUARIO</span><span class="o">=</span>carla
+<span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span>-p<span class="w"> </span><span class="s2">"Senha: "</span><span class="w"> </span>ACESSO_SENHA<span class="p">;</span><span class="w"> </span><span class="nb">export</span><span class="w"> </span>ACESSO_SENHA
+python<span class="w"> </span>conferir_virada.py<span class="w"> </span>https://o-endereco-novo.onrender.com<span class="w"> </span>abc1234<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="s2">"O teclado 12 não escreve o ç"</span>
+</pre></div>
+<p>Troquem pelos valores de vocês: o endereço, o commit, quantos chamados devem existir, um número combinado e o texto exato dele. O programa só lê. Ele entra com a conta, conta os chamados, procura o número 7 e guarda tudo em <code>virada.csv</code>. A opção <code>-s</code> esconde a senha enquanto você digita.</p>
+<p>Apareceu <code>FALHOU</code>? Quem decide olha o relógio e diz <strong>em voz alta</strong>: “voltamos”. Então, voltem de verdade, com o <code>6_voltar.sql</code>, e cronometrem. Foi mais do que o plano dizia? Corrijam o <code>volta_minutos</code> e rodem o <code>virada.py</code> de novo. A hora-limite mudou.</p>
+<p><em>Confira:</em> quantos minutos se passaram entre a sabotagem e a descoberta? Se o programa não achou, que linha falta nele?</p>
+<p><strong>Treino rápido (3 minutos).</strong> No ensaio, três frases. O que cada uma esconde? (a) “Essa parte eu sei, pode pular.”; (b) “Falhou, mas na hora vai dar certo.”; (c) “Só o Pedro tem essa senha.” <em>Confira:</em> qual delas é a mais perigosa às 18h40?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> A virada</h3><p> Agora vale. Cada um no seu lugar, o roteiro na parede, e uma pessoa anotando a hora de cada etapa no <code>VIRADA.md</code>.</p>
+<ol>
+<li><strong>Avisar.</strong> O aviso já foi dado há dois dias. Este é o lembrete: “o Help Desk para às 17h30 e volta até as 19h. Urgência: sala 12”.</li>
+<li><strong>Fechar a porta.</strong> No Render, em <strong>Settings</strong> do serviço da 1.0, <strong>Suspend</strong>. Suspender não apaga nada. É a porta fechada <strong>antes</strong> da foto.</li>
+<li><strong>Mudar os dados.</strong> Foto, chegada, mudança com <code>ROLLBACK</code>, leitura da conta, <code>COMMIT</code>. É o caminho do <a href="ip4.html">IP4</a>, agora no <code>helpdesk-virada</code>.</li>
+<li><strong>Acordar a 2.0.</strong> No plano gratuito, ela dorme. A primeira visita pode levar dois minutos ou mais. Acordem <strong>antes</strong> de validar, para não confundir sono com defeito.</li>
+<li><strong>Validar.</strong> O <code>conferir_virada.py</code>, e uma pessoa no celular, fora da rede da escola, seguindo o manual do <a href="ip5.html">IP5</a>.</li>
+<li><strong>Decidir.</strong> Uma pessoa, em voz alta, com a hora anotada.</li>
+<li><strong>Abrir.</strong> Troquem o cartaz, com o endereço novo, e avisem: “já pode usar”.</li>
+</ol>
+<p>Se for “voltamos”, reabram a 1.0 no painel, avisem e vão para casa sem vergonha. Voltar <strong>dentro do plano</strong> é uma virada bem feita, com outro final.</p>
+<figure id="figura-ip6-2"><a aria-label="Ampliar a figura IP6.2" class="ampliar" href="figuras/figIP62.webp"><img alt="Três quadros em sequência. Antes da hora-limite, há três saídas: tudo provado, seguir; falha no essencial, voltar; prova que falta, conferir de novo. Na hora-limite, a terceira some: sem prova, volta. Depois do primeiro chamado novo, voltar perde o que chegou: conserta-se para a frente.. Na hora-limite, “não sei” quer dizer “não”." height="569" loading="lazy" src="figuras/figIP62.webp" width="1600"/></a><figcaption><b>Figura IP6.2</b> Na hora-limite, “não sei” quer dizer “não”.</figcaption></figure>
+<p><em>Confira:</em> a porta fechou antes da foto? Tentem abrir o endereço antigo. O cartaz velho ainda está em alguma parede?</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> A primeira hora</h3><p> A 2.0 abriu, e o trabalho não acabou. Na primeira hora, alguém fica de <strong>plantão</strong>: olha o diário do Render a cada dez minutos, atende quem se perde e anota cada dúvida.</p>
+<p>Peçam a uma pessoa das salas 3 ou 7 que abra um chamado de verdade, sozinha. Anotem a hora. Esse é o <strong>ponto sem volta</strong> da <a href="ip4.html#figura-ip4-2">Figura IP4.2</a>. A partir dele, a 1.0 está velha: ela não conhece esse pedido. Daqui em diante, problema se resolve <strong>consertando para a frente</strong>, e não voltando.</p>
+<p>Por isso, a decisão de seguir se declara, com todas as letras: “às 18h32, a 2.0 é a oficial”. Sem a frase, sempre haverá alguém abrindo chamado na antiga, por via das dúvidas.</p>
+<p><em>Confira:</em> se a 2.0 cair amanhã às 9h, quem percebe? Quem é avisado? Onde as pessoas anotam os pedidos até ela subir?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Escreva a mensagem, em até três linhas, para cada situação: (a) deu certo; (b) vocês voltaram; (c) vai atrasar trinta minutos. <em>Confira:</em> a pessoa que lê a sua mensagem sabe o que fazer <strong>agora</strong>?</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> O que aprendemos, e para onde</h3><p> No dia seguinte, com a cabeça fria, quinze minutos de <strong>retrospectiva</strong>. Ela procura causas, e não culpados. “O Caio demorou” não melhora nada. “A validação levou o dobro, porque a 2.0 estava dormindo” melhora o próximo roteiro.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Pergunta</th>
+<th scope="col">Exemplo de resposta que ajuda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O que saiu diferente do plano?</td>
+<td>A mudança levou 22 minutos, e não 15</td>
+</tr>
+<tr>
+<td>O que nos salvou?</td>
+<td>O número 7 combinado antes</td>
+</tr>
+<tr>
+<td>O que mudamos no roteiro?</td>
+<td>Acordar a 2.0 na etapa A</td>
+</tr>
+<tr>
+<td>Quem faz, e até quando?</td>
+<td>Lia, até quinta</td>
+</tr>
+</tbody>
+</table></div>
+<p>Agora, olhem para vocês. Quem gostou de acalmar as pessoas? Quem gostou do relógio? Quem gostou de achar a falha do sabotador? Existem profissões para os três: <strong>suporte e atendimento</strong>, <strong>implantação de sistemas</strong> e <strong>operações</strong>, que muita empresa chama de <em>DevOps</em>. O que vocês fizeram hoje se conta numa entrevista em quatro frases: a situação, a sua tarefa, o que <strong>você</strong> fez e o resultado, com número.</p>
+<p><em>Confira:</em> escreva as suas quatro frases no <code>README.md</code> do seu perfil no GitHub. A terceira diz “eu” ou diz “a gente”?</p>
+<h3 class="passo" id="passo-9"><span class="num">9</span> Aposentar a 1.0</h3><p> Ela atendeu a escola por meses. Merece uma despedida organizada:</p>
+<ol>
+<li><strong>Um prazo.</strong> O serviço fica suspenso até uma data escrita, com um dono. Trinta dias costumam bastar.</li>
+<li><strong>A última foto.</strong> Guardada em dois lugares e <strong>aberta</strong> uma vez, para provar que funciona.</li>
+<li><strong>As chaves.</strong> A senha do porteiro deixa de valer junto com o serviço. Troquem também a senha do banco da 1.0: quem saiu do projeto ainda pode tê-la.</li>
+<li><strong>O que não se guarda.</strong> Passado o prazo, o que a LGPD não justifica se apaga, no serviço <strong>e</strong> nas cópias.</li>
+<li><strong>O registro.</strong> Preencham o do <a href="ip3.html">IP3</a>, com a versão <code>2.0.0</code>, em <code>docs/implantacoes</code>, com o <code>VIRADA.md</code> anexo. Marquem a versão:</li>
+</ol>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>switch<span class="w"> </span>virada
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>app-v2.0.0<span class="w"> </span>-m<span class="w"> </span><span class="s2">"A 2.0 substitui a 1.0"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>app-v2.0.0
+</pre></div>
+<p><em>Confira:</em> daqui a um ano, alguém que não conhece a equipe consegue descobrir quando a troca aconteceu, quem decidiu e onde estão os chamados antigos?</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">a notícia inteira</span></div>
+<p>“Sistema atualizado!” não ajuda ninguém. “O Help Desk mudou de endereço hoje, às 18h30. Os seus pedidos vieram junto, com o mesmo número. Para entrar, use a conta da sala. Dois chamados de teste não vieram. Dúvida: sala 12, até as 19h30” diz o que mudou, o que continua, o que fazer e com quem falar.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>escreva no Passo 3</code></td>
+<td>Uma das três funções está vazia</td>
+<td>Complete o <code>virada.py</code></td>
+</tr>
+<tr>
+<td>Duas etapas seguidas da mesma pessoa viram aviso</td>
+<td>A comparação usa <code>&lt;=</code></td>
+<td>Use <code>&lt;</code>: uma acaba, a outra começa</td>
+</tr>
+<tr>
+<td>A montagem para em <code>npm ci</code></td>
+<td>O <code>package-lock.json</code> não foi para o ramo</td>
+<td>Mande o arquivo e monte de novo</td>
+</tr>
+<tr>
+<td><code>/novo</code> responde 404 ou 401 na hospedagem</td>
+<td>A <code>CasaNova</code> ficou fora, ou o perfil não é <code>nuvem</code></td>
+<td>Confira os quatro arquivos do Passo 2</td>
+</tr>
+<tr>
+<td>Entra e, no clique seguinte, pede a senha outra vez</td>
+<td>O endereço foi aberto com <code>http</code></td>
+<td>Use <code>https</code></td>
+</tr>
+<tr>
+<td><code>TimeoutError</code> na conferência</td>
+<td>A 2.0 estava dormindo</td>
+<td>Acorde a API e rode de novo</td>
+</tr>
+<tr>
+<td>A conta tem um chamado a mais</td>
+<td>Alguém abriu na 1.0 depois da foto</td>
+<td>A porta se fecha antes da foto</td>
+</tr>
+<tr>
+<td>Passou da hora-limite, e ninguém falou</td>
+<td>Todos esperavam o outro</td>
+<td>Uma pessoa decide, e outra olha o relógio</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Mostre o roteiro a uma IA, sem endereços, senhas nem nomes, e peça: “o que pode dar errado em cada etapa?”. Ela é boa em lembrar do que ninguém quis falar: falta de luz, internet, uma pessoa doente. Escolham os três riscos que fazem sentido aqui.</p>
+<p>Ela não decide por vocês. Se perguntarem “podemos seguir?”, a resposta sai confiante, e ela não viu a tela, não conhece a escola e não estará lá na segunda-feira. Quem assina a decisão é gente, com nome.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Procure no seu celular um aplicativo que avisou de uma parada: banco, jogo ou escola. Leia o aviso. Ele dizia quando, por quanto tempo e o que fazer enquanto isso? Reescreva em duas linhas o que faltou.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Virada, troca de um sistema por outro</td>
+<td>Cutover, go-live</td>
+</tr>
+<tr>
+<td>Seguir ou não seguir</td>
+<td>Go / no-go</td>
+</tr>
+<tr>
+<td>Voltar atrás</td>
+<td>Rollback</td>
+</tr>
+<tr>
+<td>Consertar para a frente</td>
+<td>Fix forward</td>
+</tr>
+<tr>
+<td>Janela de manutenção</td>
+<td>Maintenance window</td>
+</tr>
+<tr>
+<td>Congelar a versão</td>
+<td>Code freeze</td>
+</tr>
+<tr>
+<td>Tempo sem sistema</td>
+<td>Downtime</td>
+</tr>
+<tr>
+<td>Plantão</td>
+<td>On call</td>
+</tr>
+<tr>
+<td>Retrospectiva</td>
+<td>Retrospective</td>
+</tr>
+<tr>
+<td>Aposentar um sistema</td>
+<td>Decommission</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>O <strong>plano sem internet</strong>. A internet da escola cai às 17h50, no meio da mudança dos dados. Escrevam, em meia página, o que acontece com cada etapa: o que já está salvo, o que ficou pela metade, quem avisa e como. <em>Confira:</em> o que a transação do <a href="ip4.html">IP4</a> garante nessa hora? E qual é a hora-limite, se ninguém consegue abrir o painel?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ip6</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>O método.</strong> Direto, paralelo ou por etapas: (a) a folha de pagamento de 900 pessoas; (b) o placar do campeonato da escola; (c) as catracas de doze prédios. <em>Confira:</em> o que se perde se falhar, em cada um?</li>
+<li><strong>A hora-limite.</strong> A janela vai das 22h à 1h, e a volta leva 50 minutos. Até que hora se decide? <em>Confira:</em> cuidado com a meia-noite.</li>
+<li><strong>Quem espera quem.</strong> A leva 10 minutos. B leva 25, e C, 15, e as duas dependem de A. D depende de B e de C. Quando D começa, se A começa às 14h? <em>Confira:</em> C tem quantos minutos de folga?</li>
+<li><strong>Prova ou esperança?</strong> (a) “Deve ter copiado tudo”; (b) “eram 40, chegaram 38, e estas 2 ficaram”; (c) “ninguém reclamou”. <em>Confira:</em> qual delas convence quem não estava lá?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O reserva.</strong> Escreva, ao lado de cada etapa do roteiro, quem faz se a pessoa faltar. <em>Confira:</em> o <code>virada.py</code> ainda aceita o plano com a troca?</li>
+<li><strong>O aviso de dois dias.</strong> Escreva o cartaz: o que para, quando, por quanto tempo e como pedir ajuda. <em>Confira:</em> cabe em trinta palavras?</li>
+<li><strong>Mais uma prova.</strong> Acrescente ao <code>conferir_virada.py</code> uma linha: a página do manual abre. <em>Confira:</em> ela falha quando você erra o endereço de propósito?</li>
+<li><strong>O diário.</strong> Procure, no diário do Render, a linha que diz quantos segundos a 2.0 levou para ligar. <em>Confira:</em> o seu roteiro deu esse tempo a ela?</li>
+<li><strong>O critério que falta.</strong> Escreva um critério sobre <strong>pessoas</strong>, e não sobre programas. <em>Confira:</em> qual é a prova dele?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>A venda no meio.</strong> Uma loja vende na internet dia e noite. Não há janela. Proponha um jeito de trocar o sistema. <em>Confira:</em> o que acontece com quem está pagando naquele minuto?</li>
+<li><strong>O teimoso.</strong> São 18h50, a hora-limite era 18h45, e o técnico diz “só mais dez minutos, já achei”. Escreva o que quem decide responde. <em>Confira:</em> a resposta é firme sem humilhar?</li>
+<li><strong>Quanto custa.</strong> Quatro pessoas trabalharam duas horas na sexta à noite. Quais são as vantagens e o preço de fazer isso todo mês? <em>Confira:</em> trocar pouca coisa, muitas vezes, seria mais arriscado ou menos?</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>A mudança de casa.</strong> Faça o roteiro de uma mudança de verdade, com sete etapas, quem faz e o que espera o quê. <em>Confira:</em> qual é o ponto sem volta?</li>
+<li><strong>A notícia ruim.</strong> Escreva para a coordenação: a virada voltou às 18h40. <em>Confira:</em> a primeira frase diz se dá para pedir conserto agora?</li>
+<li><strong>Quatro frases.</strong> Conte uma dificuldade que você resolveu, na escola ou em casa: situação, tarefa, ação e resultado. <em>Confira:</em> há um número?</li>
+<li><strong>O diário.</strong> O <code>lista/diario.py</code> compara o combinado com o que aconteceu, com quatro erros. Conserte até os 6 testes de <code>test_diario.py</code> passarem. <em>Confira:</em> por que a etapa que ninguém anotou preocupa mais do que a que atrasou?</li>
+<li><strong>A decisão.</strong> Crie o <code>decidir.py</code>, que recebe os critérios e o relógio e responde: seguir, voltar ou esperar. <em>Confira:</em> os 6 testes de <code>lista/test_decidir.py</code> passam.</li>
+<li><strong>A ponte de papel, em grupo e sem tela.</strong> Quatro pessoas têm dez minutos para trocar uma ponte de papel por outra, entre duas mesas, sem que a moeda em cima dela caia no chão. Planejem antes, com quem segura o quê. <em>Confira:</em> em que momento a moeda ficou nas duas pontes? Que método é esse?</li>
+<li><strong>A vaga (no celular).</strong> Procure uma vaga de <strong>analista de implantação</strong> ou de <strong>suporte técnico</strong> na sua região. Anote três coisas pedidas. <em>Confira:</em> quais você já fez neste livro? Qual falta?</li>
+<li><strong>O checklist do piloto.</strong> Aviões têm listas curtas para antes de decolar. Escreva a da virada, com até sete linhas. <em>Confira:</em> cada linha se responde com sim ou não?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>O teatro da cidade.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>O teatro vai trocar o programa da bilheteria, que é de 2009. Leia o <code>oficina/RECADOS.md</code>. As provas rodam com <code>python provas.py</code>, dentro da pasta <code>oficina</code>, e usam o seu <code>virada.py</code> do Passo 3.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Ouvir (10 min)</td>
+<td>Leia os recados e grife cada limite de horário</td>
+<td>Quem não pode depois das 14h?</td>
+</tr>
+<tr>
+<td>2. Medir (25 min)</td>
+<td>O <code>janela.py</code>: ler as vendas e achar a janela mais calma</td>
+<td>Uma hora sem anotação é zero ou é “não sei”?</td>
+</tr>
+<tr>
+<td>3. Escolher (10 min)</td>
+<td>O dia e a hora, com o motivo em duas linhas</td>
+<td>Segunda-feira vende zero. Por que não serve?</td>
+</tr>
+<tr>
+<td>4. Consertar o plano (20 min)</td>
+<td>O <code>roteiro.json</code> tem três problemas</td>
+<td>O <code>provas.py</code> chegou a 8 de 8?</td>
+</tr>
+<tr>
+<td>5. Os critérios (15 min)</td>
+<td>Quatro essenciais e dois que podem esperar</td>
+<td>O que não pode dar errado na sexta, às 20h?</td>
+</tr>
+<tr>
+<td>6. O aviso (10 min)</td>
+<td>Para quem ia comprar naquela manhã</td>
+<td>Ele diz como comprar enquanto isso?</td>
+</tr>
+<tr>
+<td>7. A surpresa (10 min)</td>
+<td>“12h10: passaram 1.238 de 1.240 ingressos. Faltam dois, G7 e G8, da peça de sexta”</td>
+<td>Seguir ou voltar? Que critério, escrito antes, responde?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Azul e verde.</strong> Procure <em>blue-green deployment</em>. O que muda na volta quando as duas casas ficam ligadas? O que continua difícil, por causa dos dados?</li>
+<li><strong>Aos poucos.</strong> Procure <em>canary release</em>. De onde vem o canário do nome? Compare com o piloto das salas 3 e 7.</li>
+<li><strong>Quando deu errado.</strong> Pesquise a troca de sistema do banco britânico <strong>TSB</strong>, em abril de 2018. O que aconteceu com os clientes? Que critério do Passo 4 teria ajudado?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O método e a janela estão escritos, com o motivo</li>
+<li>Os 9 testes do <code>virada.py</code> passam, e o plano da equipe não tem avisos</li>
+<li>Os critérios foram escritos <strong>antes</strong> do ensaio, cada um com a sua prova</li>
+<li>O ensaio teve uma falha, e a volta foi feita e cronometrada</li>
+<li>A 2.0 está no ar, com os chamados da 1.0 e os mesmos números</li>
+<li>A decisão tem hora, nome e motivo</li>
+<li>A retrospectiva mudou pelo menos uma linha do roteiro</li>
+<li>A 1.0 tem data para sair, dono, última cópia e senhas trocadas</li>
+<li>O registro e a versão <code>app-v2.0.0</code> estão no projeto, sem senha nenhuma</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que é uma janela de virada?</li>
+<li>Como se calcula a hora-limite para voltar?</li>
+<li>Por que a porta da 1.0 se fecha antes da foto?</li>
+<li>Por que os critérios se escrevem antes do dia?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Uma papelaria tem janela das 19h às 21h. A volta leva 35 minutos. A validação só acaba às 20h30. O plano cabe? O que você mudaria primeiro?</li>
+<li>A pessoa que valida é a mesma que mudou os dados. Que risco existe, mesmo que os horários não se cruzem?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>A equipe voltou no prazo, sem perder nada. A direção perguntou: “então foi um fracasso?”. Responda em quatro linhas.</li>
+<li>Três dias depois da virada, aparece um erro grave na 2.0, e há 60 chamados novos nela. Compare as duas saídas: voltar com os dados ou consertar para a frente.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — As minhas quatro frases.</strong> Escreva a história da virada para uma entrevista: a situação, a sua tarefa, o que você fez e o resultado, com um número. Grave a si mesmo contando, em até um minuto, e ouça. Traga o texto. O áudio é só seu.</p>
+<p><strong>Tarefa 2 — A estreia do grupo.</strong> No projeto de inovação, escrevam o roteiro do dia da apresentação do TCC: quem liga, quem fala, o que se confere antes e o que fazer se a internet cair. Rodem no <code>virada.py</code>.</p>
+<p><strong>Na correção, esteja pronto para:</strong> contar as quatro frases a um colega, sem ler, e responder a uma pergunta dele.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>História</td>
+<td>Tem as quatro partes, e a ação é sua</td>
+</tr>
+<tr>
+<td>Número</td>
+<td>O resultado pode ser conferido</td>
+</tr>
+<tr>
+<td>Roteiro do grupo</td>
+<td>Tem ordem, dono e tempo em cada etapa</td>
+</tr>
+<tr>
+<td>Plano de volta</td>
+<td>Diz o que fazer se falhar e até que hora decidir</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ip6-1"><strong>Questão SAEP IP6.1 — Média.</strong> Uma distribuidora vai trocar o sistema de pedidos das 20h às 23h. Voltar ao antigo leva 40 minutos. O teste final está previsto para acabar às 22h30. O que o técnico deve apontar no plano?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Nada, porque o teste acaba meia hora antes do fim da janela.</li>
+<li><strong>B)</strong> Que a decisão ficou tarde: para a volta caber, ela precisa sair até as 22h20.</li>
+<li><strong>C)</strong> Que a volta deve ser retirada do plano, para sobrar mais tempo.</li>
+<li><strong>D)</strong> Que o teste final deve ser feito no dia seguinte, com o sistema já em uso.</li>
+</ul>
+<p class="questao" id="questao-saep-ip6-2"><strong>Questão SAEP IP6.2 — Difícil.</strong> Na virada de uma transportadora, o critério escrito era: “todas as entregas de amanhã aparecem no sistema novo”. Na hora-limite, 3 das 90 entregas não aparecem, e ninguém sabe o motivo. O sistema novo ainda não foi usado. Qual é a decisão correta?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Voltar ao sistema antigo, registrar o que faltou e marcar nova data depois de achar a causa.</li>
+<li><strong>B)</strong> Seguir, porque 87 de 90 são mais de 95%, e os motoristas podem avisar.</li>
+<li><strong>C)</strong> Continuar procurando a causa, sem prazo, com os dois sistemas parados.</li>
+<li><strong>D)</strong> Mudar o critério para “a maioria das entregas aparece” e seguir.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Site Reliability Engineering</strong>, em sre.google, em inglês, de leitura livre: o capítulo 27 fala de lançamentos e traz listas de conferência.</li>
+<li><strong>Render Docs</strong>, em <a href="https://render.com/docs" rel="noopener">render.com/docs</a>, em inglês: <em>Deploy for Free</em>, com os limites do plano gratuito.</li>
+<li><strong>Capítulo <a href="ds13.html">DS13</a></strong>: a esteira que publica a 2.0 a cada mudança. A virada à mão mostra o que ela automatiza.</li>
+<li><strong>Capítulo <a href="ip4.html">IP4</a></strong>: a mudança dos dados e a volta.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> Segunda-feira, 7h40. A 2.0 está no ar, e o primeiro recado chega: “não funciona”. Só isso. Não diz quem, nem onde, nem o que apareceu. Até ontem, vocês eram quem construía. Hoje, são quem atende. No MA1, vocês passam para o outro lado da tela: receber o chamado, fazer a pergunta certa e responder a alguém irritado sem perder a paciência nem a informação. Até lá, reparem em como <strong>vocês</strong> pedem ajuda quando algo não funciona.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Procure a hora e a prova</span></div>
+<p>Em questões de virada, faça a conta: fim da janela menos o tempo da volta. A alternativa certa costuma respeitar o critério combinado <strong>antes</strong> e guardar um caminho de volta. Desconfie da que muda a regra na hora, da que confia na maioria e da que continua “só mais um pouco”.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ip5.html"><span>Anterior</span><b>IP5</b> Ensinar quem vai usar: manual e treinamento</a><a class="prox" href="index.html"><span>Por enquanto, é isso</span>Página do livro</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Como e quando</a></li><li class="n3"><a href="#passo-2">2. A casa nova, de porta fechada</a></li><li class="n3"><a href="#passo-3">3. O roteiro, minuto a minuto</a></li><li class="n3"><a href="#passo-4">4. Seguir ou voltar?</a></li><li class="n3"><a href="#passo-5">5. O ensaio, com um sabotador</a></li><li class="n3"><a href="#passo-6">6. A virada</a></li><li class="n3"><a href="#passo-7">7. A primeira hora</a></li><li class="n3"><a href="#passo-8">8. O que aprendemos, e para onde</a></li><li class="n3"><a href="#passo-9">9. Aposentar a 1.0</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li><li class="t-lp capitulo"><a href="ds8.html"><b>DS8</b> TypeScript a fundo e React com várias telas</a></li><li class="t-lp capitulo"><a href="ds9.html"><b>DS9</b> O que cada um pode: perfis, permissões e dados pessoais</a></li><li class="t-lp capitulo"><a href="ds10.html"><b>DS10</b> Código que outros entendem: padrões de projeto e revisão</a></li><li class="t-lp capitulo"><a href="ds11.html"><b>DS11</b> O help desk no celular: aplicativo web instalável</a></li><li class="t-lp capitulo"><a href="ds12.html"><b>DS12</b> Sistemas que conversam: contrato, documentação da API e o sensor</a></li><li class="t-lp capitulo"><a href="ds13.html"><b>DS13</b> Da mudança ao ar sem susto: esteira automática e nuvem</a></li><li class="t-lp capitulo"><a href="ds14.html"><b>DS14</b> Projeto final: Help Desk 2.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Teste de Sistemas</a></li><li class="t-el capitulo"><a href="ts1.html"><b>TS1</b> O que é testar: níveis, tipos, normas e ferramentas</a></li><li class="t-el capitulo"><a href="ts2.html"><b>TS2</b> O plano de teste: do documento ao ambiente pronto</a></li><li class="t-el capitulo"><a href="ts3.html"><b>TS3</b> Casos que acham defeito: grupos, limites, decisões e estados</a></li><li class="t-el capitulo"><a href="ts4.html"><b>TS4</b> Executar, registrar e classificar: a vida de um defeito</a></li><li class="t-el capitulo"><a href="ts5.html"><b>TS5</b> O robô testa a API</a></li><li class="t-el capitulo"><a href="ts6.html"><b>TS6</b> O robô usa a tela: testes com Playwright</a></li><li class="t-el capitulo"><a href="ts7.html"><b>TS7</b> Aguenta, protege e serve para todos? Desempenho, segurança e acessibilidade</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Implantação de Sistemas</a></li><li class="t-bd capitulo"><a href="ip1.html"><b>IP1</b> Planejar a chegada: métodos, infraestrutura e cronograma</a></li><li class="t-bd capitulo"><a href="ip2.html"><b>IP2</b> No ar: instalar, configurar e proteger</a></li><li class="t-bd capitulo"><a href="ip3.html"><b>IP3</b> Está mesmo funcionando? Validar e registrar</a></li><li class="t-bd capitulo"><a href="ip4.html"><b>IP4</b> Mudar de casa sem perder nada: migração, cópia e volta atrás</a></li><li class="t-bd capitulo"><a href="ip5.html"><b>IP5</b> Ensinar quem vai usar: manual e treinamento</a></li><li class="t-bd capitulo"><a href="ip6.html" aria-current="page"><b>IP6</b> A virada: a versão 2.0 substitui a 1.0</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

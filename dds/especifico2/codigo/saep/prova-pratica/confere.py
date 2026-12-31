@@ -103,7 +103,7 @@ def conferir(base, usuario, senha):
         ("saída maior que o saldo dá 409, e nada muda", nunca_negativo),
         ("quantidade ou tipo inválido dá 400, material que não existe dá 404", recusas),
         ("avisa quando fica abaixo do mínimo, e não quando fica igual", minimo),
-        ("a história traz quem fez, da mais nova para a mais velha", historico),
+        ("a lista de movimentos traz quem fez, do mais novo para o mais velho", historico),
     ]
     certas = 0
     for nome, prova in provas:

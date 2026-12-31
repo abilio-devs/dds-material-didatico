@@ -1,0 +1,33 @@
+{
+  "base": "http://localhost:8080",
+  "pedidos": [
+    {
+      "metodo": "GET",
+      "endereco": "/api/chamados",
+      "para_que": "ver a fila",
+      "espera": 200,
+      "tem": ["numero", "sala", "situacao"]
+    },
+    {
+      "metodo": "POST",
+      "endereco": "/api/chamados",
+      "para_que": "abrir um chamado",
+      "envia": {"sala": "105", "problema": "Teste do contrato", "salaInteira": false, "impede": false},
+      "espera": 201,
+      "tem": ["numero", "prioridade"]
+    },
+    {
+      "metodo": "POST",
+      "endereco": "/api/chamados",
+      "para_que": "recusar um chamado sem sala",
+      "envia": {"problema": "Teste do contrato", "salaInteira": false, "impede": false},
+      "espera": 400
+    },
+    {
+      "metodo": "GET",
+      "endereco": "/api/chamados/999999",
+      "para_que": "dizer que não existe",
+      "espera": 404
+    }
+  ]
+}

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS7 A API por dentro: camadas, validação, erros e testes | Específico II</title>
+<meta name="description" content="DS7, A API por dentro: camadas, validação, erros e testes. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>DS7</span></p>
+<h1>A API por dentro: camadas, validação, erros e testes</h1>
+<dl><div><dt>Tempo</dt><dd>12 aulas</dd></div><div><dt>Habilidades</dt><dd>H176, H181</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Tirar o serviço de dentro do controller</a></li><li class="n3"><a href="#passo-2">2. O chamado se defende</a></li><li class="n3"><a href="#passo-3">3. A recusa com educação</a></li><li class="n3"><a href="#passo-4">4. O motivo de cada campo</a></li><li class="n3"><a href="#passo-5">5. Dois técnicos, o mesmo segundo</a></li><li class="n3"><a href="#passo-6">6. Repetir sem duplicar</a></li><li class="n3"><a href="#passo-7">7. Cada andar com o seu teste</a></li><li class="n3"><a href="#passo-8">8. Ateliê do TCC: a banca vai errar</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capDS07">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>A API do Help Desk 2.0 <strong>arrumada por dentro</strong>: cada classe com um assunto só. A equipe técnica assume e resolve chamados, dois técnicos não pegam o mesmo, repetir um envio não abre dois, e toda recusa diz o motivo, no campo certo da tela. São 23 testes, e quase todos rodam sem ligar nada.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ds7.zip" download>Baixar os arquivos do DS7</a></p><details><summary>Ver a lista (38 arquivos)</summary><ul><li><a href="codigo/ds7/api/sql/03_atendimento.sql">api/sql/03_atendimento.sql</a></li><li><a href="codigo/ds7/api/src/main/java/helpdesk/ChamadoNaoExiste.java">api/src/main/java/helpdesk/ChamadoNaoExiste.java</a></li><li><a href="codigo/ds7/api/src/main/java/helpdesk/MudancaInvalida.java">api/src/main/java/helpdesk/MudancaInvalida.java</a></li><li><a href="codigo/ds7/api-de-mentira.mjs">api-de-mentira.mjs</a></li><li><a href="codigo/ds7/juntos.mjs">juntos.mjs</a></li><li><a href="codigo/ds7/lista/brinquedoteca/.gitattributes">lista/brinquedoteca/.gitattributes</a></li><li><a href="codigo/ds7/lista/brinquedoteca/.gitignore">lista/brinquedoteca/.gitignore</a></li><li><a href="codigo/ds7/lista/brinquedoteca/.mvn/wrapper/maven-wrapper.properties">lista/brinquedoteca/.mvn/wrapper/maven-wrapper.properties</a></li><li><a href="codigo/ds7/lista/brinquedoteca/mvnw">lista/brinquedoteca/mvnw</a></li><li><a href="codigo/ds7/lista/brinquedoteca/mvnw.cmd">lista/brinquedoteca/mvnw.cmd</a></li><li><a href="codigo/ds7/lista/brinquedoteca/pom.xml">lista/brinquedoteca/pom.xml</a></li><li><a href="codigo/ds7/lista/brinquedoteca/src/main/java/brinquedoteca/Aplicacao.java">lista/brinquedoteca/src/main/java/brinquedoteca/Aplicacao.java</a></li><li><a href="codigo/ds7/lista/brinquedoteca/src/main/java/brinquedoteca/BrinquedosController.java">lista/brinquedoteca/src/main/java/brinquedoteca/BrinquedosController.java</a></li><li><a href="codigo/ds7/lista/brinquedoteca/src/main/java/brinquedoteca/Emprestimo.java">lista/brinquedoteca/src/main/java/brinquedoteca/Emprestimo.java</a></li><li><a href="codigo/ds7/lista/brinquedoteca/src/main/java/brinquedoteca/JaEmprestado.java">lista/brinquedoteca/src/main/java/brinquedoteca/JaEmprestado.java</a></li><li><a href="codigo/ds7/lista/brinquedoteca/src/main/java/brinquedoteca/Prateleira.java">lista/brinquedoteca/src/main/java/brinquedoteca/Prateleira.java</a></li><li><a href="codigo/ds7/lista/brinquedoteca/src/main/resources/application.properties">lista/brinquedoteca/src/main/resources/application.properties</a></li><li><a href="codigo/ds7/lista/brinquedoteca/src/test/java/brinquedoteca/BrinquedosTest.java">lista/brinquedoteca/src/test/java/brinquedoteca/BrinquedosTest.java</a></li><li><a href="codigo/ds7/lista/test_motivos.py">lista/test_motivos.py</a></li><li><a href="codigo/ds7/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ds7/oficina/van/.gitattributes">oficina/van/.gitattributes</a></li><li><a href="codigo/ds7/oficina/van/.gitignore">oficina/van/.gitignore</a></li><li><a href="codigo/ds7/oficina/van/.mvn/wrapper/maven-wrapper.properties">oficina/van/.mvn/wrapper/maven-wrapper.properties</a></li><li><a href="codigo/ds7/oficina/van/mvnw">oficina/van/mvnw</a></li><li><a href="codigo/ds7/oficina/van/mvnw.cmd">oficina/van/mvnw.cmd</a></li><li><a href="codigo/ds7/oficina/van/pom.xml">oficina/van/pom.xml</a></li><li><a href="codigo/ds7/oficina/van/src/main/java/van/Aplicacao.java">oficina/van/src/main/java/van/Aplicacao.java</a></li><li><a href="codigo/ds7/oficina/van/src/main/java/van/TudoController.java">oficina/van/src/main/java/van/TudoController.java</a></li><li><a href="codigo/ds7/oficina/van/src/main/resources/application.properties">oficina/van/src/main/resources/application.properties</a></li><li><a href="codigo/ds7/oficina/van/src/test/java/van/RedeTest.java">oficina/van/src/test/java/van/RedeTest.java</a></li><li><a href="codigo/ds7/passo7/api/AtendimentoTest.java">passo7/api/AtendimentoTest.java</a></li><li><a href="codigo/ds7/passo7/api/ChamadoTest.java">passo7/api/ChamadoTest.java</a></li><li><a href="codigo/ds7/passo7/api/ChamadosControllerTest.java">passo7/api/ChamadosControllerTest.java</a></li><li><a href="codigo/ds7/passo7/tela/Painel.test.tsx">passo7/tela/Painel.test.tsx</a></li><li><a href="codigo/ds7/passo7/tela/dados.ts">passo7/tela/dados.ts</a></li><li><a href="codigo/ds7/tela/src/Cartao.tsx">tela/src/Cartao.tsx</a></li><li><a href="codigo/ds7/tela/src/Fila.tsx">tela/src/Fila.tsx</a></li><li><a href="codigo/ds7/tela/src/Painel.tsx">tela/src/Painel.tsx</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Você contou os assuntos do <code>ChamadosController</code>. Quantos achou? HTTP, relógio, conta, prioridade e banco dão cinco, em sessenta linhas. E a outra pergunta: se a regra de prioridade mudar amanhã, quantos arquivos você abre? Um só, o <code>Regras.java</code>. Alguém tomou essa decisão no Específico I, e hoje ela rende.</p>
+<p>Pense numa cozinha de restaurante. Quem anota o pedido não frita, quem frita não faz compras, e quem compra não conversa com a mesa. Não é frescura. É o que permite trocar o fogão sem reescrever o cardápio, e treinar uma pessoa nova sem ensinar tudo.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>No <code>helpdesk-app</code>, peguem o cartão e criem o ramo <code>api-em-camadas</code>. A pasta <code>api</code> do capítulo traz um SQL e duas classes, e a <code>tela</code>, três componentes para o Passo 4. As pastas <code>lista</code> e <code>oficina</code> vão para uma <code>ds7</code>, no repositório de exercícios. Antes de tudo, rode os testes: 16 certos. Arrumar casa sem teste é mudar os móveis no escuro.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Tirar o serviço de dentro do controller</h3><p> Crie o <code>Atendimento.java</code>. Ele diz o que o help desk <strong>faz</strong>, sem saber que existe internet:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** O que o help desk faz. Não sabe o que é HTTP nem SQL. */</span>
+<span class="nd">@Service</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Atendimento</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Chamados</span><span class="w"> </span><span class="n">chamados</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Contas</span><span class="w"> </span><span class="n">contas</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Clock</span><span class="w"> </span><span class="n">relogio</span><span class="p">;</span>
+</pre></div>
+<p>Mude para lá o construtor, o <code>agora()</code> e o corpo do <code>listar</code>, do <code>mostrar</code> e do <code>abrir</code>. O <code>abrir</code> recebe <code>(NovoChamado novo, String usuario)</code>, porque <code>Principal</code> é assunto de quem fala HTTP. No controller, sobra a tradução:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="nd">@PostMapping</span>
+<span class="w">    </span><span class="nd">@ResponseStatus</span><span class="p">(</span><span class="n">HttpStatus</span><span class="p">.</span><span class="na">CREATED</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">ChamadoResposta</span><span class="w"> </span><span class="nf">abrir</span><span class="p">(</span><span class="nd">@Valid</span><span class="w"> </span><span class="nd">@RequestBody</span><span class="w"> </span><span class="n">NovoChamado</span><span class="w"> </span><span class="n">novo</span><span class="p">,</span><span class="w"> </span><span class="n">Principal</span><span class="w"> </span><span class="n">quem</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">atendimento</span><span class="p">.</span><span class="na">abrir</span><span class="p">(</span><span class="n">novo</span><span class="p">,</span><span class="w"> </span><span class="n">quem</span><span class="p">.</span><span class="na">getName</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>O <code>@Service</code> é uma etiqueta, como o <code>@RestController</code>: o Spring cria <strong>um</strong> <code>Atendimento</code> e o entrega a quem pedir no construtor. No lugar do 404 do <code>mostrar</code>, que era HTTP, lance a <code>ChamadoNaoExiste</code>, que veio na pasta:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Chamado</span><span class="w"> </span><span class="nf">buscar</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">numero</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">chamados</span><span class="p">.</span><span class="na">findById</span><span class="p">(</span><span class="n">numero</span><span class="p">).</span><span class="na">orElseThrow</span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ChamadoNaoExiste</span><span class="p">(</span><span class="n">numero</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p><em>Confira:</em> com a API ligada, a tela funciona <strong>igual</strong>. Mudar por dentro sem mudar por fora tem nome: <strong>refatorar</strong>. Os testes do controller quebraram, e isso é esperado. Eles montavam um controller que não existe mais. Os novos vêm no Passo 7.</p>
+<figure id="figura-ds7-1"><a aria-label="Ampliar a figura DS7.1" class="ampliar" href="figuras/figDS71.webp"><img alt="Quatro quadros em sequência. Controller, ChamadosController: fala HTTP; endereço, código, JSON. Serviço, Atendimento: diz o que o help desk faz; passos, transação, relógio. Domínio, Chamado e Regras: guarda o que nunca pode; prioridade, prazo, situação. Repositório, Chamados e Contas: fala com o banco; consultas, versão. Embaixo, Avisos: qualquer recusa que suba por aqui vira uma resposta que a tela explica, 400, 404 ou 409. O pedido entra por um lado e o banco fica do outro; no meio, só o help desk.. Ao escrever uma linha, pergunte: isto é assunto de qual quadro?" height="449" loading="lazy" src="figuras/figDS71.webp" width="1600"/></a><figcaption><b>Figura DS7.1</b> Ao escrever uma linha, pergunte: isto é assunto de qual quadro?</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">camada não é pasta</span></div>
+<p>Uma camada é uma <strong>promessa</strong>: “aqui não se fala de HTTP”. O teste é simples. Se o <code>Atendimento</code> importa algo de <code>org.springframework.http</code>, a promessa foi quebrada. Camada demais também atrapalha: se uma classe só repassa e nunca vai fazer mais do que isso, ela é papelada.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Uma locadora de bicicletas. De qual quadro é cada frase? (a) “Bicicleta alugada não pode ser alugada de novo.” (b) “Responda 201.” (c) “Busque as bicicletas livres, por número.” (d) “Para alugar: confira a conta, marque a saída e calcule a devolução.” <em>Confira:</em> é uma de cada.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> O chamado se defende</h3><p> Rode o <code>sql/03_atendimento.sql</code> no Neon. Ele acrescenta três colunas: quem atende, a versão e o código. No <code>Chamado</code>, crie o campo <code>atendidoPor</code>, igual ao <code>abertoPor</code>, e o método:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="cm">/** Alguém pegou o chamado para resolver. */</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">assumir</span><span class="p">(</span><span class="n">Conta</span><span class="w"> </span><span class="n">quem</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">situacao</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">Situacao</span><span class="p">.</span><span class="na">ABERTO</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">MudancaInvalida</span><span class="p">(</span><span class="s">"Este chamado não está mais esperando."</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">atendidoPor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">quem</span><span class="p">;</span>
+<span class="w">        </span><span class="n">situacao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Situacao</span><span class="p">.</span><span class="na">EM_ATENDIMENTO</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>Escreva o <code>resolver()</code>: só vale para quem está <code>EM_ATENDIMENTO</code>. Repare no que <strong>não</strong> há: nenhum <code>setSituacao</code>. Se houvesse, qualquer classe poderia pular as regras. No <code>Atendimento</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="nd">@Transactional</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">ChamadoResposta</span><span class="w"> </span><span class="nf">assumir</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">usuario</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buscar</span><span class="p">(</span><span class="n">numero</span><span class="p">);</span>
+<span class="w">        </span><span class="n">chamado</span><span class="p">.</span><span class="na">assumir</span><span class="p">(</span><span class="n">conta</span><span class="p">(</span><span class="n">usuario</span><span class="p">));</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ChamadoResposta</span><span class="p">.</span><span class="na">de</span><span class="p">(</span><span class="n">chamado</span><span class="p">,</span><span class="w"> </span><span class="n">agora</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>Ninguém chamou o <code>save</code>. Dentro de um <code>@Transactional</code>, o JPA vigia os objetos que buscou e, no fim, grava o que mudou. É a transação do Específico I: ou tudo, ou nada. No controller, crie <code>POST /{numero}/assumir</code> e <code>POST /{numero}/resolver</code>. Acrescente à <code>ChamadoResposta</code> o nome de quem atende.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> A recusa com educação</h3><p> Peça para resolver um chamado que ninguém assumiu. Vem 500, “erro no servidor”. Mentira: o servidor está ótimo. O pedido é que não cabia. Um lugar só vai traduzir as recusas:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** Transforma cada erro numa resposta que a tela sabe explicar. */</span>
+<span class="nd">@RestControllerAdvice</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Avisos</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">ResponseEntityExceptionHandler</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="nd">@ExceptionHandler</span>
+<span class="w">    </span><span class="n">ProblemDetail</span><span class="w"> </span><span class="nf">naoPodeAgora</span><span class="p">(</span><span class="n">MudancaInvalida</span><span class="w"> </span><span class="n">erro</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ProblemDetail</span><span class="p">.</span><span class="na">forStatusAndDetail</span><span class="p">(</span><span class="n">HttpStatus</span><span class="p">.</span><span class="na">CONFLICT</span><span class="p">,</span><span class="w"> </span><span class="n">erro</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>O <strong>409</strong> quer dizer: “o pedido está bem escrito, e não combina com a situação de agora”. Faça o mesmo para a <code>ChamadoNaoExiste</code>, com <code>NOT_FOUND</code>. <em>Confira:</em></p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span><span class="nt">"detail"</span><span class="p">:</span><span class="s2">"Só dá para resolver um chamado que alguém assumiu."</span><span class="p">,</span><span class="nt">"status"</span><span class="p">:</span><span class="mi">409</span><span class="p">,</span><span class="nt">"title"</span><span class="p">:</span><span class="s2">"Conflict"</span><span class="p">}</span>
+</pre></div>
+<p><strong>Treino rápido (3 minutos).</strong> 400, 404, 409 ou 500? (a) Reservar a quadra num horário já reservado. (b) Reservar para o dia 31 de fevereiro. (c) Reservar a quadra 12, e só existem 3. (d) O banco caiu no meio. <em>Confira:</em> é um de cada. Em qual deles a pessoa pode resolver sozinha escolhendo outra coisa?</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> O motivo de cada campo</h3><p> O formato que você acabou de usar é um padrão da internet, o RFC 9457. Ele começa assim:</p>
+<blockquote>
+<p><em>“HTTP status codes […] cannot always convey enough information about errors to be helpful.”</em></p>
+<p>RFC 9457, <em>Problem Details for HTTP APIs</em>, M. Nottingham, E. Wilde e S. Dalal, IETF, 2023.</p>
+</blockquote>
+<p>Palavras para ajudar: <em>convey</em> é “transmitir”; <em>enough</em> é “suficiente”; <em>helpful</em> é “útil”. <strong>Pense no 400 de um formulário com quatro campos. O que falta nele para a pessoa resolver?</strong> Escreva a resposta e, então, dê voz às regras do <code>NovoChamado</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">        </span><span class="nd">@NotBlank</span><span class="p">(</span><span class="n">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Escreva a sala, como Lab 2 ou 105"</span><span class="p">)</span>
+<span class="w">        </span><span class="nd">@Size</span><span class="p">(</span><span class="n">max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"A sala tem até 40 letras"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">sala</span><span class="p">,</span>
+</pre></div>
+<p>Complete os outros três. Quando o <code>@Valid</code> recusa, o Spring lança um erro que carrega a lista dos campos. No <code>Avisos</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="cm">/** Dados que não seguem as regras: diz o motivo de cada campo. */</span>
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="n">ResponseEntity</span><span class="o">&lt;</span><span class="n">Object</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">handleMethodArgumentNotValid</span><span class="p">(</span><span class="n">MethodArgumentNotValidException</span><span class="w"> </span><span class="n">erro</span><span class="p">,</span>
+<span class="w">            </span><span class="n">HttpHeaders</span><span class="w"> </span><span class="n">cabecalhos</span><span class="p">,</span><span class="w"> </span><span class="n">HttpStatusCode</span><span class="w"> </span><span class="n">codigo</span><span class="p">,</span><span class="w"> </span><span class="n">WebRequest</span><span class="w"> </span><span class="n">pedido</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Map</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="o">&gt;</span><span class="w"> </span><span class="n">campos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeMap</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">FieldError</span><span class="w"> </span><span class="n">campo</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">erro</span><span class="p">.</span><span class="na">getFieldErrors</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">campos</span><span class="p">.</span><span class="na">put</span><span class="p">(</span><span class="n">campo</span><span class="p">.</span><span class="na">getField</span><span class="p">(),</span><span class="w"> </span><span class="n">campo</span><span class="p">.</span><span class="na">getDefaultMessage</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">ProblemDetail</span><span class="w"> </span><span class="n">aviso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ProblemDetail</span><span class="p">.</span><span class="na">forStatusAndDetail</span><span class="p">(</span><span class="n">codigo</span><span class="p">,</span><span class="w"> </span><span class="s">"Confira os campos marcados."</span><span class="p">);</span>
+<span class="w">        </span><span class="n">aviso</span><span class="p">.</span><span class="na">setProperty</span><span class="p">(</span><span class="s">"campos"</span><span class="p">,</span><span class="w"> </span><span class="n">campos</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">handleExceptionInternal</span><span class="p">(</span><span class="n">erro</span><span class="p">,</span><span class="w"> </span><span class="n">aviso</span><span class="p">,</span><span class="w"> </span><span class="n">cabecalhos</span><span class="p">,</span><span class="w"> </span><span class="n">codigo</span><span class="p">,</span><span class="w"> </span><span class="n">pedido</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>Do lado da tela, a <code>FalhaDaApi</code> ganha mais um dado, <code>campos: Erros</code>, com <code>{}</code> se ninguém disser nada. No <code>pedir</code>, a recusa passa a ler o aviso:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** Lê o aviso da API. As frases de 404 e 409 já são para pessoas; as outras, nem sempre. */</span>
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">recusa</span><span class="p">(</span><span class="nx">resposta</span><span class="o">:</span><span class="w"> </span><span class="kt">Response</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">FalhaDaApi</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">aviso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">resposta</span><span class="p">.</span><span class="nx">json</span><span class="p">().</span><span class="k">catch</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({}))</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">detail?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">campos?</span><span class="o">:</span><span class="w"> </span><span class="kt">Erros</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">paraPessoas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">resposta</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">404</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">resposta</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">409</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">aviso</span><span class="p">.</span><span class="nx">campos</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">undefined</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">mensagem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">paraPessoas</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">aviso</span><span class="p">.</span><span class="nx">detail</span>
+<span class="w">    </span><span class="o">?</span><span class="w"> </span><span class="nx">aviso</span><span class="p">.</span><span class="nx">detail</span>
+<span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="s2">"O servidor recusou os dados. Confira o que foi escrito."</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">FalhaDaApi</span><span class="p">(</span><span class="nx">mensagem</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nx">aviso</span><span class="p">.</span><span class="nx">campos</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<p>E o <code>Formulario</code> já sabe mostrar <code>erros</code> por campo. No <code>catch</code>, falta uma linha: <code>setErros(erro.campos)</code>, quando o erro for <code>FalhaDaApi</code>. <em>Confira:</em> mude só na tela o limite da sala para 60 e envie uma com 50 letras. A frase da API aparece <strong>embaixo do campo</strong>. Desfaça.</p>
+<p>Por fim, copie <code>Cartao</code>, <code>Fila</code> e <code>Painel</code> da pasta do capítulo, depois de um <code>git diff</code> com os seus. Eles trazem os botões da equipe técnica. Escreva o que falta: o <code>atendidoPor</code> no <code>tipos.ts</code>, o <code>mudarChamado(numero, acao)</code> no <code>api.ts</code>, e, no <code>App</code>, <code>atende={acesso.eu.papel === "TECNICO"}</code> no <code>Painel</code>. Entre como Carla, assuma e resolva.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">conferir duas vezes não é repetir</span></div>
+<p>A tela confere para ajudar <strong>depressa</strong>, sem ir ao servidor. A API confere porque <strong>não confia</strong>: o <code>curl</code> não passa pela tela. Se as duas discordarem, vale a da API. Hoje os botões somem para Ana, e isso é só gentileza. Se ela mandar o pedido por fora, assume. Anote. É o DS9.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Dois técnicos, o mesmo segundo</h3><p> Abra um chamado e rode, com o número dele:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">node<span class="w"> </span>juntos.mjs<span class="w"> </span><span class="m">41</span><span class="w"> </span>carla<span class="w"> </span><span class="s2">"chuva fina no telhado"</span>
+</pre></div>
+<p>São seis pedidos para assumir, juntos. Mais de um pode responder 200! O <code>if</code> do <code>assumir</code> está certo. O problema é o tempo: os pedidos leram “aberto” antes de qualquer um gravar. A coluna <code>versao</code> resolve. No <code>Chamado</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="cm">/** Sobe a cada mudança. Quem tentar gravar por cima de uma versão antiga é recusado. */</span>
+<span class="w">    </span><span class="nd">@Version</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Integer</span><span class="w"> </span><span class="n">versao</span><span class="p">;</span>
+</pre></div>
+<p>Agora o <code>UPDATE</code> leva junto <code>where numero=? and versao=?</code>. Se alguém gravou antes, a versão já é outra, nenhuma linha muda, e o JPA lança <code>OptimisticLockingFailureException</code>. Traduza no <code>Avisos</code>: 409, “Alguém mudou este chamado agora há pouco.”. <em>Confira:</em> com um chamado novo, o <code>juntos.mjs</code> mostra <strong>um</strong> 200 e cinco 409.</p>
+<figure id="figura-ds7-2"><a aria-label="Ampliar a figura DS7.2" class="ampliar" href="figuras/figDS72.webp"><img alt="Linha do tempo com duas pessoas. Um: Carla lê o chamado 41, versão 0; Dani também lê, versão 0. Dois: Carla assume e grava, versão 1; Dani ainda está decidindo. Três: Carla vê o cartão com o nome dela; Dani assume e tenta gravar por cima da versão 0. Quatro: Dani recebe 409, alguém mudou este chamado agora há pouco. Embaixo: sem a versão, Dani gravaria por cima, e cada um acharia que o chamado é seu.. O if olha o passado. A versão confere na hora de gravar." height="567" loading="lazy" src="figuras/figDS72.webp" width="1600"/></a><figcaption><b>Figura DS7.2</b> O if olha o passado. A versão confere na hora de gravar.</figcaption></figure>
+<p><strong>Treino rápido (3 minutos).</strong> Onde a versão ajudaria? (a) Duas pessoas editam o mesmo documento compartilhado. (b) Duas pessoas leem a mesma notícia. (c) Dois caixas vendem o último ingresso. (d) Duas pessoas enviam mensagens num grupo. <em>Confira:</em> são duas. Nas outras, ninguém grava por cima de ninguém.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Repetir sem duplicar</h3><p> No <a href="ds5.html">DS5</a>, o modo <code>mudo</code> deixou uma dívida: a resposta se perdia, e repetir abria dois. A tela só podia avisar. Agora dá para <strong>resolver</strong>. Cada formulário nasce com um código sorteado, e a API lembra dele:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">        </span><span class="n">Optional</span><span class="o">&lt;</span><span class="n">Chamado</span><span class="o">&gt;</span><span class="w"> </span><span class="n">repetido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">novo</span><span class="p">.</span><span class="na">codigo</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">                </span><span class="o">?</span><span class="w"> </span><span class="n">Optional</span><span class="p">.</span><span class="na">empty</span><span class="p">()</span>
+<span class="w">                </span><span class="p">:</span><span class="w"> </span><span class="n">chamados</span><span class="p">.</span><span class="na">findByCodigo</span><span class="p">(</span><span class="n">novo</span><span class="p">.</span><span class="na">codigo</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">repetido</span><span class="p">.</span><span class="na">orElseGet</span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">chamados</span><span class="p">.</span><span class="na">save</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Chamado</span><span class="p">(</span>
+<span class="w">                </span><span class="n">novo</span><span class="p">.</span><span class="na">sala</span><span class="p">(),</span><span class="w"> </span><span class="n">novo</span><span class="p">.</span><span class="na">problema</span><span class="p">(),</span><span class="w"> </span><span class="n">Regras</span><span class="p">.</span><span class="na">classificar</span><span class="p">(</span><span class="n">novo</span><span class="p">.</span><span class="na">salaInteira</span><span class="p">(),</span><span class="w"> </span><span class="n">novo</span><span class="p">.</span><span class="na">impede</span><span class="p">()),</span>
+<span class="w">                </span><span class="n">agora</span><span class="p">,</span><span class="w"> </span><span class="n">conta</span><span class="p">(</span><span class="n">usuario</span><span class="p">),</span><span class="w"> </span><span class="n">novo</span><span class="p">.</span><span class="na">codigo</span><span class="p">())));</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ChamadoResposta</span><span class="p">.</span><span class="na">de</span><span class="p">(</span><span class="n">chamado</span><span class="p">,</span><span class="w"> </span><span class="n">agora</span><span class="p">);</span>
+</pre></div>
+<p>Falta o caminho: um <code>UUID codigo</code> no <code>NovoChamado</code> e no <code>Chamado</code>, e o <code>Optional&lt;Chamado&gt; findByCodigo(UUID codigo)</code> no <code>Chamados</code>. Na tela, o tipo <code>Envio = NovoChamado &amp; { codigo: string }</code> e, no <code>Formulario</code>:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">codigo</span><span class="p">,</span><span class="w"> </span><span class="nx">setCodigo</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">crypto</span><span class="p">.</span><span class="nx">randomUUID</span><span class="p">());</span>
+</pre></div>
+<p>Mande <code>{ ...novo, codigo }</code>. Só sorteie outro <strong>depois</strong> que der certo. E troque a frase da dúvida: “Pode repetir: ele não será aberto duas vezes.” <em>Confira:</em> ligue o <code>atrapalhar.mjs mudo</code> do <a href="ds5.html">DS5</a>, envie, desligue e repita. Há <strong>um</strong> chamado. O <code>POST</code> ficou idempotente, a palavra do <a href="ds5.html">DS5</a>.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">uma frase que o sistema honra</span></div>
+<p>Trocar “cuidado, pode duplicar” por “pode repetir” parece ajuste de texto. Não é. A frase nova só pode ser escrita porque alguém mudou o banco, a API e a tela. Mensagem boa é promessa cumprida.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Cada andar com o seu teste</h3><p> Copie os testes do <code>passo7</code>. Compare o começo dos três:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Teste</th>
+<th scope="col">Liga o quê?</th>
+<th scope="col">Responde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ChamadoTest</code></td>
+<td>Nada: é Java puro</td>
+<td>As regras valem?</td>
+</tr>
+<tr>
+<td><code>AtendimentoTest</code></td>
+<td>Nada: <code>mock</code> no lugar do banco e relógio parado</td>
+<td>Os passos estão certos?</td>
+</tr>
+<tr>
+<td><code>ChamadosControllerTest</code></td>
+<td>Só a parte web</td>
+<td>O código, o endereço e o JSON estão certos?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os dois primeiros rodam em menos de um segundo. O último demora mais, porque monta o Spring. Por isso, a regra se testa embaixo, com muitos casos, e em cima ficam poucos. Faltam quatro, e são seus: não se resolve o que ninguém assumiu; o mesmo código não abre dois; uma mudança que não cabe devolve 409, com a frase; e, na tela, o motivo aparece embaixo do campo.</p>
+<p><em>Confira:</em> <strong>23 testes</strong> na <code>api</code> e <strong>18</strong> na <code>tela</code>. Agora conte os <code>select</code> que aparecem no terminal da API ao pedir a lista. Há um a mais para <strong>cada pessoa</strong> diferente. Uma etiqueta no <code>Chamados</code> traz tudo junto:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="cm">/** Traz as contas na mesma consulta, em vez de uma consulta a mais por pessoa. */</span>
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="nd">@EntityGraph</span><span class="p">(</span><span class="n">attributePaths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">"abertoPor"</span><span class="p">,</span><span class="w"> </span><span class="s">"atendidoPor"</span><span class="p">})</span>
+<span class="w">    </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Chamado</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">findAll</span><span class="p">(</span><span class="n">Sort</span><span class="w"> </span><span class="n">ordem</span><span class="p">);</span>
+</pre></div>
+<p>Voltou a ser um só. Repare: nenhum teste acusava isso, porque o banco era um dublê. Teste rápido não vê tudo. Abram o pedido. Quem revisa procura <code>import</code> fora do lugar: HTTP no serviço, SQL no controller.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Uma regra diz: “entrega acima de 30 quilos paga taxa”. Em que teste ficam: (a) 30 quilos e 30,1 quilos; (b) o JSON tem o campo <code>taxa</code>; (c) o pedido foi gravado depois de calcular; (d) mandar peso <code>-2</code> devolve 400? <em>Confira:</em> dois ficam no controller. Quantos casos da (a) você escreveria lá?</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Ateliê do TCC: a banca vai errar</h3><p> São duas aulas. O sistema está congelado: agora só entra <strong>conserto</strong>. Na apresentação, alguém vai digitar o que ninguém esperava.</p>
+<ol>
+<li><strong>A caça ao “erro” (1ª aula).</strong> Troquem de sistema com outro grupo por vinte minutos, com dados inventados. Quem visita tenta errar como uma pessoa comum: campo vazio, data impossível, texto enorme, botão duas vezes, voltar no meio. Anotem cada mensagem que não diz o que houve e o que fazer.</li>
+<li><strong>Dez frases (2ª aula).</strong> Escolham as dez piores e reescrevam. Onde a falha aparece como 500, tela branca ou texto em inglês, consertem a causa. Depois ensaiem: um clica errado de propósito, e outro explica, com calma, o que o sistema respondeu. Erro bem tratado impressiona mais do que tela bonita.</li>
+</ol>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>required a bean of type 'helpdesk.Atendimento'</code></td>
+<td>Faltou o <code>@Service</code></td>
+<td>Ponha no alto da classe</td>
+</tr>
+<tr>
+<td><code>assumir</code> responde 200, e o banco não muda</td>
+<td>Faltou o <code>@Transactional</code></td>
+<td>O JPA só vigia dentro da transação</td>
+</tr>
+<tr>
+<td>O 400 vem sem <code>campos</code></td>
+<td>Há um <code>try</code> no caminho, ou o <code>Avisos</code> não estende o <code>ResponseEntityExceptionHandler</code></td>
+<td>Compare com o Passo 4</td>
+</tr>
+<tr>
+<td><code>missing column [versao]</code></td>
+<td>O <code>03_atendimento.sql</code> não rodou neste banco</td>
+<td>Rode e ligue de novo</td>
+</tr>
+<tr>
+<td>Recusa inesperada: <code>Failed to read request</code></td>
+<td>JSON quebrado, ou <code>boolean</code> em vez de <code>Boolean</code> num campo que não veio</td>
+<td>Use o tipo com maiúscula</td>
+</tr>
+<tr>
+<td><code>null</code> no <code>NullPointerException</code> do teste</td>
+<td>O dublê não foi ensinado a responder</td>
+<td>Falta um <code>when(...)</code></td>
+</tr>
+<tr>
+<td>A tela quebra com dois cartões de mesma <code>key</code></td>
+<td>O repetido foi acrescentado de novo à lista</td>
+<td>O <code>Painel</code> do capítulo tira o antigo antes</td>
+</tr>
+<tr>
+<td><code>crypto.randomUUID is not a function</code></td>
+<td>A página não está em <code>127.0.0.1</code>, <code>localhost</code> ou <code>https</code></td>
+<td>Abra pelo endereço certo</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Cole o seu <code>ChamadosController</code> do <a href="ds6.html">DS6</a> e peça: “separe em camadas”. Costuma vir gente demais: interface com uma classe só, conversor para cada record, seis pastas. Para cada arquivo, pergunte: <strong>o que eu consigo mudar agora que antes não conseguia?</strong> Sem resposta, é papelada.</p>
+<p>Peça também: “que casos este método não trata?”, mostrando o <code>assumir</code> <strong>sem</strong> o <code>@Version</code>. Muitas respostas falam de <code>null</code> e esquecem dois pedidos ao mesmo tempo. Se a sua falou, prove com o <code>juntos.mjs</code>. Se não falou, você achou uma pergunta que vale fazer sempre.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Preencha errado três formulários de aplicativos ou sites, sem enviar nada verdadeiro. Em cada um: o erro aparece embaixo do campo ou só no alto? Mostra todos de uma vez ou um por vez? Diz como corrigir? Dê nota de zero a três e traga o pior.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camada</td>
+<td>Layer</td>
+</tr>
+<tr>
+<td>Serviço</td>
+<td>Service</td>
+</tr>
+<tr>
+<td>Domínio, o assunto do sistema</td>
+<td>Domain</td>
+</tr>
+<tr>
+<td>Mudar por dentro sem mudar por fora</td>
+<td>Refactoring</td>
+</tr>
+<tr>
+<td>Conflito</td>
+<td>Conflict</td>
+</tr>
+<tr>
+<td>Detalhes do problema</td>
+<td>Problem details</td>
+</tr>
+<tr>
+<td>Trava otimista</td>
+<td>Optimistic locking</td>
+</tr>
+<tr>
+<td>Condição de corrida</td>
+<td>Race condition</td>
+</tr>
+<tr>
+<td>Dublê de teste</td>
+<td>Mock</td>
+</tr>
+<tr>
+<td>Código de idempotência</td>
+<td>Idempotency key</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Falta a última palavra de quem abriu. Crie <code>POST /{numero}/responder</code>, que recebe <code>{"ficouBom": true}</code> ou <code>false</code>. Só vale para um chamado resolvido. Se ficou bom, ele fecha. Se não ficou, volta a esperar, <strong>sem</strong> dono. Comece pelos três testes no <code>ChamadoTest</code>. <em>Confira:</em> sem <code>ficouBom</code>, a API responde 400 e diz o motivo. Quem deveria poder responder? Guarde a pergunta para o DS9.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ds7</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>De quem é a linha?</strong> Diga o quadro da <a href="ds7.html#figura-ds7-1">Figura DS7.1</a>: (a) <code>@PathVariable int numero</code>; (b) <code>findByCodigo</code>; (c) <code>if (situacao != Situacao.ABERTO)</code>; (d) <code>@Transactional</code>. <em>Confira:</em> é um de cada.</li>
+<li><strong>O código certo.</strong> Dê o código de resposta: (a) chamado aberto com sucesso; (b) sem o campo sala; (c) assumir o que já foi assumido; (d) chamado 9999; (e) sem entrar. <em>Confira:</em> nenhum se repete.</li>
+<li><strong>O caminho da recusa.</strong> Ponha em ordem: <code>Avisos</code> monta o aviso; a tela mostra a frase; <code>Chamado</code> lança <code>MudancaInvalida</code>; o <code>Atendimento</code> busca o chamado; a pessoa aperta “Assumir”. <em>Confira:</em> o <code>Atendimento</code> não trata a recusa. Ela passa por ele.</li>
+<li><strong>Mudou o quê?</strong> Um colega “refatorou” e agora a lista vem em outra ordem. Ele refatorou? <em>Confira:</em> a sua resposta usa “por fora”.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O mapa dos <code>import</code>.</strong> Em cada uma das quatro camadas, liste os <code>import</code> que não são de <code>java.</code>. <em>Confira:</em> só uma conhece <code>springframework.web</code>. O <code>Chamado</code> tem etiquetas do JPA: isso quebra a promessa do domínio? Defenda um lado.</li>
+<li><strong>Regra nova.</strong> “Chamado de prioridade alta aberto depois das 18h vence às 9h do dia seguinte.” Diga que classe muda e escreva <strong>primeiro</strong> os testes, com o limite. Não precisa programar. <em>Confira:</em> há um teste às 17h59 e outro às 18h.</li>
+<li><strong>Todos de uma vez.</strong> Mande, com o <code>curl</code> ou pela aba Rede, um chamado com três campos errados. <em>Confira:</em> vieram os três motivos. O que a pessoa sentiria se viesse um por vez?</li>
+<li><strong>A frase do 409.</strong> Escreva a mensagem para: (a) um livro já emprestado; (b) um cupom já usado; (c) um voto repetido. <em>Confira:</em> cada uma diz o que fazer agora.</li>
+<li><strong>O teste que mente.</strong> No <code>AtendimentoTest</code>, faça o dublê devolver o chamado errado e veja o que passa. <em>Confira:</em> explique em uma frase o que um teste com dublê <strong>não</strong> prova.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>O código e a mudança.</strong> A resposta se perdeu, e Ana, antes de repetir, corrigiu a sala no formulário. Com o mesmo código, o que a API devolve? A correção foi gravada? <em>Confira:</em> proponha uma saída e diga o que ela piora.</li>
+<li><strong>Dois iguais no mesmo instante.</strong> O <code>findByCodigo</code> tem o mesmo ponto fraco do <code>if</code> do Passo 5. O que impede dois chamados com o mesmo código, afinal? <em>Confira:</em> a resposta está no SQL. Que código HTTP a segunda pessoa recebe hoje, e o que acontece se ela repetir?</li>
+<li><strong>Pessimista.</strong> Em vez da versão, o banco poderia <strong>trancar</strong> a linha assim que Carla abrisse a tela. Diga uma vantagem e dois problemas. <em>Confira:</em> o que acontece se Carla for almoçar?</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>A lanchonete em camadas.</strong> Desenhe quem faz o quê numa lanchonete que você conhece e ache alguém que acumula dois assuntos. <em>Confira:</em> que mudança simples vira um problema por causa disso?</li>
+<li><strong>A placa que recusa.</strong> Reescreva três avisos de verdade, como “PROIBIDO” ou “FORA DE SERVIÇO”, para que digam o motivo e o que fazer. <em>Confira:</em> nenhum passou de duas linhas.</li>
+<li><strong>O detetive dos códigos.</strong> Com a aba Rede aberta, navegue por dez minutos em sites comuns e anote todo código que não seja 200. <em>Confira:</em> ache o significado de três que este livro ainda não citou.</li>
+<li><strong>A brinquedoteca que não sabe dizer “não”.</strong> A pasta <code>lista/brinquedoteca</code> funciona num dia bom. Rode <code>./mvnw test</code>: 3 dos 5 testes falham. Conserte um defeito por commit, dizendo o que a família via. <em>Dica:</em> um deles é uma palavra só, com <code>@</code>. <em>Confira:</em> 5 de 5, sem mudar o teste.</li>
+<li><strong>Os motivos, em Python.</strong> Crie o <code>lista/motivos.py</code>, com <code>conferir(dados, regras)</code>. Para cada campo há uma lista de pares: a função que confere e o motivo. Ela devolve <strong>todos</strong> os campos recusados, com <strong>um</strong> motivo cada, o primeiro. <em>Confira:</em> <code>python -m pytest test_motivos.py</code> mostra 5 certos.</li>
+<li><strong>A corrida, em trio e sem tela.</strong> Um é o banco, com um papel: “cadeira livre, versão 0”. Os outros dois leem o papel, contam até cinco e só então escrevem o nome. Joguem sem a regra da versão e, depois, com ela. <em>Confira:</em> sem a versão, de quem ficou a cadeira? O que cada um <strong>achava</strong>?</li>
+<li><strong>A espera do elevador (no celular).</strong> Grave um áudio de um minuto explicando “idempotente” com o botão do elevador e com um botão que <strong>não</strong> é. <em>Confira:</em> alguém de casa entendeu e deu um terceiro exemplo.</li>
+<li><strong>A pergunta da entrevista.</strong> “Por que separar em camadas, se dá mais arquivo?” Responda em um minuto, com um exemplo seu. <em>Confira:</em> você disse quando <strong>não</strong> vale a pena.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A van da escola de dança.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>O sistema de reservas da van funciona, e está inteiro no <code>TudoController.java</code>. Ninguém tem coragem de mexer. Os quatro recados estão no <code>RECADOS.md</code>. O <code>RedeTest</code> é a sua rede de proteção: <strong>6 testes, que passam agora e têm de passar em cada commit</strong>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Ler (10 min)</td>
+<td>Marque cada linha com o quadro a que pertence</td>
+<td>Há uma linha que não serve para nada</td>
+</tr>
+<tr>
+<td>2. O preço (15 min)</td>
+<td>Tire o cálculo para uma classe que não conhece mais nada, com um teste</td>
+<td>O recado 1 vira um teste</td>
+</tr>
+<tr>
+<td>3. A van (20 min)</td>
+<td>Um serviço com os lugares e as regras</td>
+<td>O controller não tem mais <code>if</code></td>
+</tr>
+<tr>
+<td>4. O pedido (15 min)</td>
+<td>Um record no lugar do <code>Map&lt;String, Object&gt;</code></td>
+<td><em>Cuidado:</em> há pedidos que não mandam <code>aluno</code></td>
+</tr>
+<tr>
+<td>5. O “erro 4” (15 min)</td>
+<td>Avisos com motivo, para as quatro recusas</td>
+<td>Os códigos são os mesmos de antes</td>
+</tr>
+<tr>
+<td>6. O bairro novo (5 min)</td>
+<td>A praia, por 15 reais</td>
+<td>O recado 3: em quantos lugares você mexeu?</td>
+</tr>
+<tr>
+<td>7. A surpresa (15 min)</td>
+<td>Dois irmãos querem dois lugares <strong>ou nenhum</strong>. Que camada cuida disso, e o que ela precisa garantir?</td>
+<td>Um colega achou o caso em que só um conseguiria</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>O teste com banco de verdade.</strong> Procure <code>@DataJpaTest</code> e <strong>Testcontainers</strong>. O que eles provariam que o dublê não prova? Por que não cabem no laboratório da escola?</li>
+<li><strong>O diário da API.</strong> Um 500 que ninguém anotou nunca existiu. Acrescente ao <code>Avisos</code> um tratamento para qualquer erro inesperado: a pessoa recebe um código sorteado, e o terminal, o mesmo código com o erro inteiro. O que <strong>não</strong> pode ir para o diário?</li>
+<li><strong>Arquitetura hexagonal.</strong> Leia o resumo de um artigo sobre <em>ports and adapters</em>. O que a <a href="ds7.html#figura-ds7-1">Figura DS7.1</a> já tem dessa ideia? O que seria exagero no help desk?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O controller só traduz HTTP, e o <code>Atendimento</code> não importa nada de HTTP</li>
+<li>Assumir e resolver só valem na situação certa, e não existe <code>setSituacao</code></li>
+<li>Todo 400 de formulário diz o motivo de cada campo, e a tela mostra</li>
+<li>O <code>juntos.mjs</code> mostra um 200 e cinco 409</li>
+<li>Repetir o envio não abre dois chamados</li>
+<li>23 testes na <code>api</code>, 18 na <code>tela</code>, e o <code>npm run tipos</code> em silêncio</li>
+<li>A lista sai com um <code>select</code> só</li>
+<li>O grupo do TCC reescreveu as dez piores mensagens</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Que assunto é do controller, e qual não é?</li>
+<li>O que é refatorar?</li>
+<li>O que o 409 diz a quem pediu?</li>
+<li>Para que serve a coluna <code>versao</code>?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Num serviço, alguém escreveu <code>return ResponseEntity.status(404).build();</code>. O que está fora do lugar, e como você arrumaria?</li>
+<li>Uma conta de luz pode ser <code>ABERTA</code>, <code>PAGA</code> ou <code>CANCELADA</code>. Escreva o método <code>pagar()</code> da classe <code>Conta</code>, com a recusa.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Os testes passam, então está pronto.” Dê dois exemplos deste capítulo em que os testes passavam e havia um problema.</li>
+<li>Um banco recebe duas vezes o mesmo pedido de transferência, por causa de rede ruim. Descreva o que a tela, a API e o banco de dados fazem para o dinheiro sair uma vez só.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — O pior “não” da semana.</strong> Encontre uma recusa mal explicada, num sistema, num papel ou num balcão. Conte o que você tentou, o que ouviu e o que precisava saber. Reescreva em duas versões: para uma criança e para quem está com pressa. Sem nome de pessoa nem de empresa.</p>
+<p><strong>Tarefa 2 — O sistema que aguenta gente.</strong> Termine o ateliê: as dez mensagens, antes e depois; as causas consertadas, com o commit; e um roteiro de um minuto em que o grupo <strong>provoca</strong> um erro na apresentação e mostra a resposta.</p>
+<p><strong>Na correção, esteja pronto para:</strong> ver alguém preencher tudo errado, e para dizer em que arquivo mora a regra que recusou.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mensagens</td>
+<td>As dez dizem o que houve e o que fazer</td>
+</tr>
+<tr>
+<td>Causas</td>
+<td>O erro foi tratado na origem, e não só escondido</td>
+</tr>
+<tr>
+<td>Regra</td>
+<td>O grupo mostra onde ela mora, e a tela não é o único lugar</td>
+</tr>
+<tr>
+<td>Roteiro</td>
+<td>O erro provocado dá certo, e a explicação cabe em um minuto</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ds7-1"><strong>Questão SAEP DS7.1 — Média.</strong> Numa API em camadas, a regra “um exame só pode ser remarcado até 24 horas antes” vale para o aplicativo, para o site e para o balcão. Onde ela deve ficar?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Na camada que guarda as regras do domínio, usada por todos os caminhos.</li>
+<li><strong>B)</strong> No controller do aplicativo, que é o caminho mais usado.</li>
+<li><strong>C)</strong> Em cada tela, para a pessoa ser avisada sem esperar o servidor.</li>
+<li><strong>D)</strong> No repositório, dentro da consulta que busca o exame.</li>
+</ul>
+<p class="questao" id="questao-saep-ds7-2"><strong>Questão SAEP DS7.2 — Difícil.</strong> Duas atendentes abriram a mesma consulta médica, ainda livre, e confirmaram pacientes diferentes quase juntas. Ficou gravada só a última, e ninguém foi avisado. O método confere se a consulta está livre antes de gravar. O que corrige o problema?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Conferir duas vezes seguidas se a consulta está livre, antes de gravar.</li>
+<li><strong>B)</strong> Apagar o botão da tela por alguns segundos depois do primeiro clique.</li>
+<li><strong>C)</strong> Guardar uma versão na linha, gravar só se ela não mudou e avisar quem chegou depois.</li>
+<li><strong>D)</strong> Responder 500 quando houver duas confirmações, para a atendente tentar de novo.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Spring</strong>, em <a href="https://docs.spring.io" rel="noopener">docs.spring.io</a>, em inglês: na documentação do Spring Framework, <em>Error Responses</em>; na do Spring Data JPA, <em>Locking</em>.</li>
+<li><strong>RFC 9457</strong>, <em>Problem Details for HTTP APIs</em>, em <a href="https://rfc-editor.org" rel="noopener">rfc-editor.org</a>, em inglês. As três primeiras páginas bastam.</li>
+<li><strong>Martin Fowler</strong>, em <a href="https://martinfowler.com" rel="noopener">martinfowler.com</a>, em inglês: <em>PresentationDomainDataLayering</em> e <em>TestPyramid</em>. São curtos e muito citados.</li>
+<li><strong>Capítulos <a href="../especifico1/pa5.html">PA5</a> e <a href="../especifico1/pa6.html">PA6</a>, do Específico I</strong>: exceções, diário e testes. É a mesma conversa, agora em andares.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> Mude, só na API, <code>atendidoPor</code> para <code>responsavel</code>, e abra a tela. Nenhum aviso. O nome de quem atende simplesmente some. O TypeScript confiou na sua palavra. No DS8, os tipos passam a trabalhar de verdade, e o help desk ganha <strong>várias telas</strong>, cada uma com o seu endereço. Antes da aula, responda: se você mandar a um colega o link de um chamado, o que ele vê hoje?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Procure o andar</span></div>
+<p>Quando a questão pergunta “onde fica” ou “o que corrige”, diga primeiro de qual assunto é o problema: conversa com a internet, passos, regra ou banco. A alternativa certa mexe <strong>nesse</strong> andar. As erradas consertam o sintoma num andar onde o problema não mora.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ds6.html"><span>Anterior</span><b>DS6</b> Quem entra: contas, senha protegida e sessão</a><a class="prox" href="index.html"><span>Por enquanto, é isso</span>Página do livro</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Tirar o serviço de dentro do controller</a></li><li class="n3"><a href="#passo-2">2. O chamado se defende</a></li><li class="n3"><a href="#passo-3">3. A recusa com educação</a></li><li class="n3"><a href="#passo-4">4. O motivo de cada campo</a></li><li class="n3"><a href="#passo-5">5. Dois técnicos, o mesmo segundo</a></li><li class="n3"><a href="#passo-6">6. Repetir sem duplicar</a></li><li class="n3"><a href="#passo-7">7. Cada andar com o seu teste</a></li><li class="n3"><a href="#passo-8">8. Ateliê do TCC: a banca vai errar</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html" aria-current="page"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

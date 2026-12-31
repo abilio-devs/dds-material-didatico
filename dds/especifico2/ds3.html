@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS3 Maven e Spring Boot: a primeira API com banco | Específico II</title>
+<meta name="description" content="DS3, Maven e Spring Boot: a primeira API com banco. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>DS3</span></p>
+<h1>Maven e Spring Boot: a primeira API com banco</h1>
+<dl><div><dt>Tempo</dt><dd>11 aulas</dd></div><div><dt>Habilidades</dt><dd>H179, H181</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A receita do projeto</a></li><li class="n3"><a href="#passo-2">2. Ligar antes de escrever</a></li><li class="n3"><a href="#passo-3">3. Receber e responder</a></li><li class="n3"><a href="#passo-4">4. Acrescentar o banco, e ver quebrar</a></li><li class="n3"><a href="#passo-5">5. A tabela vira objeto</a></li><li class="n3"><a href="#passo-6">6. De quem é a culpa?</a></li><li class="n3"><a href="#passo-7">7. Provar sem ligar</a></li><li class="n3"><a href="#passo-8">8. Ateliê do TCC: o contrato da fatia</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capDS03">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O servidor do Help Desk 2.0, no começo da vida: uma <strong>API em Spring Boot</strong> que abre, lista e mostra chamados guardados no PostgreSQL. A senha do banco fica fora do GitHub, dez testes passam sem ligar nada, e você sabe explicar o que o Spring fez por você em cada pedido.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ds3.zip" download>Baixar os arquivos do DS3</a></p><details><summary>Ver a lista (35 arquivos)</summary><ul><li><a href="codigo/ds3/api/.env.exemplo">api/.env.exemplo</a></li><li><a href="codigo/ds3/api/.gitattributes">api/.gitattributes</a></li><li><a href="codigo/ds3/api/.gitignore">api/.gitignore</a></li><li><a href="codigo/ds3/api/.mvn/wrapper/maven-wrapper.properties">api/.mvn/wrapper/maven-wrapper.properties</a></li><li><a href="codigo/ds3/api/mvnw">api/mvnw</a></li><li><a href="codigo/ds3/api/mvnw.cmd">api/mvnw.cmd</a></li><li><a href="codigo/ds3/api/pedidos/esperto.json">api/pedidos/esperto.json</a></li><li><a href="codigo/ds3/api/pedidos/novo.json">api/pedidos/novo.json</a></li><li><a href="codigo/ds3/api/pedidos/sem-sala.json">api/pedidos/sem-sala.json</a></li><li><a href="codigo/ds3/api/pom.xml">api/pom.xml</a></li><li><a href="codigo/ds3/api/sql/01_criar.sql">api/sql/01_criar.sql</a></li><li><a href="codigo/ds3/api/src/main/java/helpdesk/Chamado.java">api/src/main/java/helpdesk/Chamado.java</a></li><li><a href="codigo/ds3/api/src/main/java/helpdesk/HelpdeskApi.java">api/src/main/java/helpdesk/HelpdeskApi.java</a></li><li><a href="codigo/ds3/api/src/main/java/helpdesk/Regras.java">api/src/main/java/helpdesk/Regras.java</a></li><li><a href="codigo/ds3/api/src/main/java/helpdesk/Situacao.java">api/src/main/java/helpdesk/Situacao.java</a></li><li><a href="codigo/ds3/api/src/main/resources/application.properties">api/src/main/resources/application.properties</a></li><li><a href="codigo/ds3/api/src/test/java/helpdesk/RegrasTest.java">api/src/test/java/helpdesk/RegrasTest.java</a></li><li><a href="codigo/ds3/atelie/conferir_contrato.py">atelie/conferir_contrato.py</a></li><li><a href="codigo/ds3/atelie/contrato.json">atelie/contrato.json</a></li><li><a href="codigo/ds3/lista/cardapio/.gitattributes">lista/cardapio/.gitattributes</a></li><li><a href="codigo/ds3/lista/cardapio/.gitignore">lista/cardapio/.gitignore</a></li><li><a href="codigo/ds3/lista/cardapio/.mvn/wrapper/maven-wrapper.properties">lista/cardapio/.mvn/wrapper/maven-wrapper.properties</a></li><li><a href="codigo/ds3/lista/cardapio/mvnw">lista/cardapio/mvnw</a></li><li><a href="codigo/ds3/lista/cardapio/mvnw.cmd">lista/cardapio/mvnw.cmd</a></li><li><a href="codigo/ds3/lista/cardapio/pom.xml">lista/cardapio/pom.xml</a></li><li><a href="codigo/ds3/lista/cardapio/src/main/java/cardapio/Aplicacao.java">lista/cardapio/src/main/java/cardapio/Aplicacao.java</a></li><li><a href="codigo/ds3/lista/cardapio/src/main/java/cardapio/Cardapio.java">lista/cardapio/src/main/java/cardapio/Cardapio.java</a></li><li><a href="codigo/ds3/lista/cardapio/src/main/java/cardapio/CardapioController.java">lista/cardapio/src/main/java/cardapio/CardapioController.java</a></li><li><a href="codigo/ds3/lista/cardapio/src/main/java/cardapio/NovoPrato.java">lista/cardapio/src/main/java/cardapio/NovoPrato.java</a></li><li><a href="codigo/ds3/lista/cardapio/src/main/java/cardapio/Prato.java">lista/cardapio/src/main/java/cardapio/Prato.java</a></li><li><a href="codigo/ds3/lista/cardapio/src/main/resources/application.properties">lista/cardapio/src/main/resources/application.properties</a></li><li><a href="codigo/ds3/lista/cardapio/src/test/java/cardapio/CardapioTest.java">lista/cardapio/src/test/java/cardapio/CardapioTest.java</a></li><li><a href="codigo/ds3/lista/test_treino.py">lista/test_treino.py</a></li><li><a href="codigo/ds3/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ds3/passo7/ChamadosControllerTest.java">passo7/ChamadosControllerTest.java</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Você contou as linhas do <code>Servidor.java</code> da 1.0. Diga o seu número em voz alta. Na versão de referência, são 144 só nele. Somando o <code>Json</code>, o <code>ChamadoEmJson</code>, a <code>Resposta</code>, a <code>Conferencia</code>, o <code>Banco</code> e o <code>ChamadosNoBanco</code>, passam de 470. Quase nenhuma dessas linhas fala de chamado. Falam de cabeçalho, aspas, conexão e código de resposta.</p>
+<p>Todo sistema com página e banco precisa disso, e quase todos precisam do mesmo jeito. Por isso alguém escreveu uma vez, testou com milhares de equipes e deu o nome de <strong>Spring Boot</strong>. Você vai trocar o encanamento. As regras do help desk, que são suas, ficam.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>No <code>helpdesk-app</code>, peguem no quadro o cartão da API, criem o ramo <code>api-spring</code> e copiem para lá a pasta <code>api</code> do capítulo. Ela mora ao lado do <code>servidor</code> da 1.0, que continua funcionando. As outras pastas vão para uma <code>ds3</code>, no repositório de exercícios.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> A receita do projeto</h3><p> Na 1.0, o <code>baixar.sh</code> buscava duas bibliotecas, uma por uma. O Spring usa dezenas. Quem cuida disso é o <strong>Maven</strong>, e ele lê um arquivo só. Abra o <code>pom.xml</code> e procure quatro partes:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Parte</th>
+<th scope="col">Responde</th>
+<th scope="col">No nosso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parent</code></td>
+<td>De quem herdo versões e ajustes?</td>
+<td>Spring Boot 4.2.1</td>
+</tr>
+<tr>
+<td><code>groupId</code>, <code>artifactId</code>, <code>version</code></td>
+<td>Quem sou eu?</td>
+<td><code>helpdesk</code>, <code>helpdesk-api</code>, 2.0.0 em construção</td>
+</tr>
+<tr>
+<td><code>dependencies</code></td>
+<td>De que preciso?</td>
+<td>Servidor web, e uma ferramenta só para testes</td>
+</tr>
+<tr>
+<td><code>build</code></td>
+<td>Como sou montado?</td>
+<td>Com o ajudante do Spring</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nenhuma dependência diz a versão. Quem diz é o <code>parent</code>, que já testou o conjunto. Agora, na pasta <code>api</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">./mvnw<span class="w"> </span><span class="nb">test</span>
+</pre></div>
+<p>Na primeira vez, demora. Até o fim do capítulo, são mais de cem megabytes. O <code>mvnw</code> é um pequeno programa que veio no projeto. Ele baixa o próprio Maven, na versão certa, para a sua pasta de usuário. Ninguém instala nada, e a equipe inteira usa a mesma versão. No fim, procure duas linhas:</p>
+<div class="code plain"><pre tabindex="0">[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+</pre></div>
+<p>São os testes da classe <code>Regras</code>, que veio da 1.0 sem trocar uma linha de regra. Só ganhou <code>package helpdesk;</code> no alto.</p>
+<figure id="figura-ds3-1"><a aria-label="Ampliar a figura DS3.1" class="ampliar" href="figuras/figDS31.webp"><img alt="Quatro quadros em sequência. pom.xml, com uma dependência: o que você pede pelo nome, e você escreve. Maven: lê a lista e baixa do repositório central só o que ainda não tem. A pasta .m2, com 39 bibliotecas: a que você pediu e as de que ela precisa. A pasta target: o programa compilado, testado e pronto para ligar. Embaixo: o pom.xml vai para o GitHub; a .m2 e a target, nunca, porque qualquer computador refaz.. Você pede uma biblioteca e chegam 39. Quem mantém a lista em ordem é o Maven." height="468" loading="lazy" src="figuras/figDS31.webp" width="1600"/></a><figcaption><b>Figura DS3.1</b> Você pede uma biblioteca e chegam 39. Quem mantém a lista em ordem é o Maven.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">dependência da dependência</span></div>
+<p>Você pediu o servidor web. Ele precisa de um leitor de JSON, que precisa de outra peça, e assim por diante. São as dependências <strong>transitivas</strong>. Rode <code>./mvnw dependency:tree</code> e veja a árvore. Cada linha é código de outras pessoas rodando no seu programa. Por isso se usa versão que ainda recebe correção, como vocês conferiram no <a href="ds2.html">DS2</a>.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Uma equipe pediu 2 bibliotecas e recebeu 31. (a) Quantas são transitivas? (b) Uma delas tem uma falha de segurança. A equipe pode responder “não fomos nós que pedimos”? (c) O que vai para o GitHub: a lista ou as 31? <em>Confira:</em> a (a) é uma subtração. A (b) é a pergunta que derruba sistemas de verdade.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Ligar antes de escrever</h3><p> Leia o <code>HelpdeskApi.java</code>. É o programa inteiro, por enquanto. Ligue:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">./mvnw<span class="w"> </span>spring-boot:run
+</pre></div>
+<p>Quando aparecer <code>Started HelpdeskApi in 1.6 seconds</code>, há um servidor web de verdade no ar, o <strong>Tomcat</strong>, e você não escreveu nenhum. Abra <code>http://localhost:8080/api/chamados</code>. O navegador mostra um 404. Faz sentido: o servidor existe, e ninguém ensinou esse endereço a ele. Para desligar, <code>Ctrl+C</code>.</p>
+<p>Ensine. Crie o <code>ChamadosController.java</code>, na mesma pasta:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nd">@RestController</span>
+<span class="nd">@RequestMapping</span><span class="p">(</span><span class="s">"/api/chamados"</span><span class="p">)</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ChamadosController</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Chamado</span><span class="o">&gt;</span><span class="w"> </span><span class="n">chamados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+
+<span class="w">    </span><span class="nd">@GetMapping</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Chamado</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">listar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">chamados</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>O VS Code oferece os <code>import</code>. Escolha os que começam com <code>org.springframework.web</code>. Desligue, ligue e recarregue: agora vem <code>[]</code>. Uma lista vazia, em JSON, com código 200.</p>
+<p>Compare com o <code>decidir</code> da 1.0, que cortava o caminho em pedaços para descobrir o que fazer. As palavras com <code>@</code> são <strong>anotações</strong>: não executam nada sozinhas. São etiquetas. Quando liga, o Spring procura as classes do pacote, lê as etiquetas e monta a tabela de endereços.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">biblioteca e framework</span></div>
+<p>Uma <strong>biblioteca</strong> é uma caixa de ferramentas: o seu código chama a dela. Num <strong>framework</strong>, é o contrário: ele liga primeiro e chama o <strong>seu</strong> código na hora certa. Procure quem chama o <code>listar()</code>. Ninguém, no seu projeto. Quem chama é o Spring.</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Receber e responder</h3><p> Para abrir um chamado, a pessoa manda quatro dados. Ela não manda o prazo, nem a prioridade, nem o número. Dois <code>record</code> dizem isso. O primeiro é o <code>NovoChamado.java</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** O que a pessoa manda para abrir um chamado. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">record</span> <span class="nc">NovoChamado</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">sala</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">problema</span><span class="p">,</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">salaInteira</span><span class="p">,</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">impede</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}</span>
+</pre></div>
+<p>O segundo, <code>ChamadoResposta</code>, é seu. É o que a API <strong>conta</strong>: <code>numero</code>, <code>sala</code>, <code>problema</code>, <code>prioridade</code>, <code>situacao</code>, <code>abertoEm</code>, <code>venceEm</code> e <code>atrasado</code>, nesta ordem. Dentro dele, faça o <code>static ChamadoResposta de(Chamado chamado, LocalDateTime agora)</code>, que copia os campos e chama <code>vencimento()</code> e <code>atrasado(agora)</code>. É o <code>ChamadoEmJson</code> da 1.0, sem o texto.</p>
+<p>No controller, entram o relógio e o <code>abrir</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Clock</span><span class="w"> </span><span class="n">relogio</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">ChamadosController</span><span class="p">(</span><span class="n">Clock</span><span class="w"> </span><span class="n">relogio</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">relogio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">relogio</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@PostMapping</span>
+<span class="w">    </span><span class="nd">@ResponseStatus</span><span class="p">(</span><span class="n">HttpStatus</span><span class="p">.</span><span class="na">CREATED</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">ChamadoResposta</span><span class="w"> </span><span class="nf">abrir</span><span class="p">(</span><span class="nd">@RequestBody</span><span class="w"> </span><span class="n">NovoChamado</span><span class="w"> </span><span class="n">novo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">agora</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">agora</span><span class="p">();</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">prioridade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Regras</span><span class="p">.</span><span class="na">classificar</span><span class="p">(</span><span class="n">novo</span><span class="p">.</span><span class="na">salaInteira</span><span class="p">(),</span><span class="w"> </span><span class="n">novo</span><span class="p">.</span><span class="na">impede</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Chamado</span><span class="p">(</span><span class="n">novo</span><span class="p">.</span><span class="na">sala</span><span class="p">(),</span><span class="w"> </span><span class="n">novo</span><span class="p">.</span><span class="na">problema</span><span class="p">(),</span><span class="w"> </span><span class="n">prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">agora</span><span class="p">);</span>
+<span class="w">        </span><span class="n">chamados</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">chamado</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ChamadoResposta</span><span class="p">.</span><span class="na">de</span><span class="p">(</span><span class="n">chamado</span><span class="p">,</span><span class="w"> </span><span class="n">agora</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/** O relógio traz frações de segundo que ninguém usa. Aqui elas saem. */</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="nf">agora</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="p">.</span><span class="na">now</span><span class="p">(</span><span class="n">relogio</span><span class="p">).</span><span class="na">truncatedTo</span><span class="p">(</span><span class="n">ChronoUnit</span><span class="p">.</span><span class="na">SECONDS</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>Faça o <code>listar</code> devolver <code>List&lt;ChamadoResposta&gt;</code>, com <code>stream</code> e <code>map</code>, como na 1.0. Com o servidor ligado, abra um <strong>segundo</strong> terminal na pasta <code>api</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">curl<span class="w"> </span>--json<span class="w"> </span>@pedidos/novo.json<span class="w"> </span>http://localhost:8080/api/chamados
+</pre></div>
+<div class="code plain"><pre tabindex="0">{"numero":null,"sala":"105","problema":"O projetor não liga","prioridade":"média", ...
+</pre></div>
+<p>O <code>curl</code> faz o papel da página que ainda não existe. O pedido fica num arquivo, porque aspas e acentos digitados no terminal do Windows costumam chegar estragados.</p>
+<p>Ninguém escreveu <code>new ChamadosController(...)</code>. O construtor diz “preciso de um relógio”, e o Spring procura quem sabe fazer um: o método <code>relogio()</code>, marcado com <code>@Bean</code>, no <code>HelpdeskApi</code>. Isso se chama <strong>injeção de dependência</strong>. Você já fazia no <a href="../especifico1/pa4.html">PA4</a>, à mão, para testar com hora marcada.</p>
+<p>Agora duas perguntas. Por que <code>numero</code> é <code>null</code>? E o que acontece com o chamado se você desligar e ligar? Teste antes de responder.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Uma biblioteca de bairro empresta livros. Quais campos entram no <code>NovoEmprestimo</code>, que a pessoa manda, e quais só existem na resposta? Código do livro; data de devolução; número do empréstimo; número da carteirinha; dias de atraso. <em>Confira:</em> dois entram. O que uma pessoa esperta faria se a data de devolução viesse dela?</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Acrescentar o banco, e ver quebrar</h3><p> No <code>pom.xml</code>, dentro de <code>dependencies</code>:</p>
+<div class="code xml"><div class="cbar"><span>XML</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">        </span><span class="nt">&lt;dependency&gt;</span>
+<span class="w">            </span><span class="nt">&lt;groupId&gt;</span>org.springframework.boot<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">            </span><span class="nt">&lt;artifactId&gt;</span>spring-boot-starter-data-jpa<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/dependency&gt;</span>
+<span class="w">        </span><span class="nt">&lt;dependency&gt;</span>
+<span class="w">            </span><span class="nt">&lt;groupId&gt;</span>org.springframework.boot<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">            </span><span class="nt">&lt;artifactId&gt;</span>spring-boot-starter-validation<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/dependency&gt;</span>
+<span class="w">        </span><span class="nt">&lt;dependency&gt;</span>
+<span class="w">            </span><span class="nt">&lt;groupId&gt;</span>org.postgresql<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">            </span><span class="nt">&lt;artifactId&gt;</span>postgresql<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">            </span><span class="nt">&lt;scope&gt;</span>runtime<span class="nt">&lt;/scope&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/dependency&gt;</span>
+</pre></div>
+<p>Ligue. O programa, que funcionava, morre:</p>
+<div class="code plain"><pre tabindex="0">APPLICATION FAILED TO START
+
+Failed to configure a DataSource: 'url' attribute is not specified ...
+</pre></div>
+<p>Você não escreveu uma linha de Java sobre banco. Por que ele procurou um? A documentação oficial responde:</p>
+<blockquote>
+<p><em>“Spring Boot auto-configuration attempts to automatically configure your Spring application based on the jar dependencies that you have added.”</em></p>
+<p>Documentação do Spring Boot, <em>Auto-configuration</em>, licença Apache 2.0.</p>
+</blockquote>
+<p>Palavras para ajudar: <em>attempts to</em> é “tenta”; <em>based on</em> é “com base em”; <em>jar dependencies</em> são as bibliotecas do <code>pom.xml</code>. <strong>O que o Spring Boot deduziu quando viu a nossa lista nova?</strong> Escreva em português, com uma frase, antes de seguir.</p>
+<p>Aí está a mágica, e ela é simples: ele olha o que você trouxe e arruma a casa para aquilo. Falta dizer <strong>onde</strong> fica o banco. Rode o <code>sql/01_criar.sql</code> no editor SQL do Neon. Ele cria o esquema <code>v2</code>, só da 2.0. A 1.0 está no ar com dados de verdade no esquema <code>app</code>, e ninguém faz experiência ali.</p>
+<p>Depois copie o <code>.env.exemplo</code> para <code>.env</code> e troque pelos dados do seu banco, os mesmos do <code>banco.properties</code>. No <code>application.properties</code>, acrescente:</p>
+<div class="code prop"><div class="cbar"><span>Configuração</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1"># O endereço e a senha do banco vêm do .env, que não vai para o GitHub.</span>
+<span class="na">spring.config.import</span><span class="o">=</span><span class="s">optional:file:.env[.properties]</span>
+<span class="na">spring.datasource.url</span><span class="o">=</span><span class="s">${BANCO_URL}</span>
+<span class="na">spring.datasource.username</span><span class="o">=</span><span class="s">${BANCO_USUARIO}</span>
+<span class="na">spring.datasource.password</span><span class="o">=</span><span class="s">${BANCO_SENHA}</span>
+<span class="na">spring.datasource.hikari.maximum-pool-size</span><span class="o">=</span><span class="s">3</span>
+
+<span class="c1"># Quem cria tabela é o nosso SQL. O programa só confere se elas combinam.</span>
+<span class="na">spring.jpa.hibernate.ddl-auto</span><span class="o">=</span><span class="s">validate</span>
+<span class="na">spring.jpa.properties.hibernate.default_schema</span><span class="o">=</span><span class="s">v2</span>
+<span class="na">spring.jpa.open-in-view</span><span class="o">=</span><span class="s">false</span>
+
+<span class="c1"># Mostra cada SQL no terminal. Bom para aprender, ruim para produção.</span>
+<span class="na">spring.jpa.show-sql</span><span class="o">=</span><span class="s">true</span>
+</pre></div>
+<p>Ligue de novo. Subiu. Antes do commit, rode <code>git status</code>. O <code>.env.exemplo</code> aparece, e o <code>.env</code> <strong>não pode</strong> aparecer.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o segredo mora fora do projeto</span></div>
+<p><code>${BANCO_SENHA}</code> quer dizer “procure esse nome no ambiente”. No seu computador, ele vem do <code>.env</code>. No servidor de verdade, virá do painel da hospedagem. O programa é o mesmo nos dois. Se uma senha for para o GitHub um dia, apagar a linha não resolve, porque o histórico guarda. <strong>Troque a senha</strong> e só depois limpe.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> A tabela vira objeto</h3><p> No <a href="../especifico1/pa7.html">PA7</a>, você escreveu <code>INSERT</code> com interrogações e montou cada <code>Chamado</code> coluna por coluna. O <strong>JPA</strong> é o padrão do Java para declarar essa ligação e deixar que uma biblioteca, o Hibernate, escreva o SQL. No <code>Chamado</code>, entram quatro etiquetas e um construtor:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nd">@Entity</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Chamado</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Id</span>
+<span class="w">    </span><span class="nd">@GeneratedValue</span><span class="p">(</span><span class="n">strategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GenerationType</span><span class="p">.</span><span class="na">IDENTITY</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Integer</span><span class="w"> </span><span class="n">numero</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// sala, problema, prioridade e abertoEm continuam iguais</span>
+<span class="w">    </span><span class="nd">@Enumerated</span><span class="p">(</span><span class="n">EnumType</span><span class="p">.</span><span class="na">STRING</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Situacao</span><span class="w"> </span><span class="n">situacao</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/** Só para o JPA, que cria o objeto vazio e preenche com a linha do banco. */</span>
+<span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="nf">Chamado</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p><code>@Entity</code> diz que cada objeto é uma linha da tabela <code>chamado</code>. <code>@Id</code> marca a chave, e <code>IDENTITY</code> avisa que <strong>o banco</strong> dá o número. Os <code>import</code> são de <code>jakarta.persistence</code>. O <code>abertoEm</code> encontra a coluna <code>aberto_em</code> sozinho: é uma convenção.</p>
+<p>Agora o repositório, no <code>Chamados.java</code>. Ele é este, inteiro:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** Onde os chamados moram. O Spring escreve a classe que cumpre este contrato. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">Chamados</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">JpaRepository</span><span class="o">&lt;</span><span class="n">Chamado</span><span class="p">,</span><span class="w"> </span><span class="n">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}</span>
+</pre></div>
+<p>Na 1.0, <code>Chamados</code> também era uma interface, e o <code>ChamadosNoBanco</code> tinha 200 linhas para cumprir o contrato. Aqui, o Spring cria essa classe quando liga. O help desk nunca soube onde os chamados moravam, e por isso a troca é pequena.</p>
+<p>No controller, a lista sai e o repositório entra pelo construtor, ao lado do relógio:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Chamados</span><span class="w"> </span><span class="n">chamados</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Clock</span><span class="w"> </span><span class="n">relogio</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">ChamadosController</span><span class="p">(</span><span class="n">Chamados</span><span class="w"> </span><span class="n">chamados</span><span class="p">,</span><span class="w"> </span><span class="n">Clock</span><span class="w"> </span><span class="n">relogio</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">chamados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chamados</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">relogio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">relogio</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>Onde estava <code>chamados.stream()</code>, ponha <code>chamados.findAll(Sort.by("numero")).stream()</code>. No <code>abrir</code>, troque as duas linhas que criam e guardam por uma:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">        </span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chamados</span><span class="p">.</span><span class="na">save</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Chamado</span><span class="p">(</span><span class="n">novo</span><span class="p">.</span><span class="na">sala</span><span class="p">(),</span><span class="w"> </span><span class="n">novo</span><span class="p">.</span><span class="na">problema</span><span class="p">(),</span><span class="w"> </span><span class="n">prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">agora</span><span class="p">));</span>
+</pre></div>
+<p>Ligue, abra um chamado e leia o terminal do servidor:</p>
+<div class="code plain"><pre tabindex="0">Hibernate: insert into v2.chamado (aberto_em,prioridade,problema,sala,situacao) values (?,?,?,?,?)
+</pre></div>
+<p>Olhe as interrogações. É a mesma proteção contra injeção de SQL que você escrevia à mão. O <code>numero</code> agora vem preenchido. Desligue, ligue e liste. Os chamados continuam lá.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">quem manda no banco é o SQL</span></div>
+<p>O Hibernate sabe criar e alterar tabelas sozinho. É cômodo no primeiro dia e perigoso no dia em que houver dados de verdade. Com <code>validate</code>, ele só confere. Troque o nome de um campo e ligue, para ver: <code>Schema validation: missing column</code>. Ele avisa <strong>antes</strong> de atender alguém.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> O que o banco ou o Spring faz quando… (a) a classe tem <code>chegadaEm</code> e a tabela tem <code>chegada_em</code>; (b) o enum ganha <code>CANCELADO</code>, e o <code>CHECK</code> da tabela não; (c) você usa <code>save</code> num objeto sem número. <em>Confira:</em> uma funciona por convenção, uma dá número novo e uma só falha na hora de gravar. O <code>validate</code> não pegou essa última. Por quê?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> De quem é a culpa?</h3><p> Mande um pedido sem sala:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">curl<span class="w"> </span>-i<span class="w"> </span>--json<span class="w"> </span>@pedidos/sem-sala.json<span class="w"> </span>http://localhost:8080/api/chamados
+</pre></div>
+<p>Vem <strong>500</strong>, que quer dizer “o problema é do servidor”. É mentira: quem errou foi o pedido. O banco recusou, com o <code>NOT NULL</code>, e salvou a tabela. Mas a API passou vergonha. A conferência tem de vir antes. No <code>NovoChamado</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">public</span><span class="w"> </span><span class="kd">record</span> <span class="nc">NovoChamado</span><span class="p">(</span>
+<span class="w">        </span><span class="nd">@NotBlank</span><span class="w"> </span><span class="nd">@Size</span><span class="p">(</span><span class="n">max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">40</span><span class="p">)</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">sala</span><span class="p">,</span>
+<span class="w">        </span><span class="nd">@NotBlank</span><span class="w"> </span><span class="nd">@Size</span><span class="p">(</span><span class="n">min</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">300</span><span class="p">)</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">problema</span><span class="p">,</span>
+<span class="w">        </span><span class="nd">@NotNull</span><span class="w"> </span><span class="n">Boolean</span><span class="w"> </span><span class="n">salaInteira</span><span class="p">,</span>
+<span class="w">        </span><span class="nd">@NotNull</span><span class="w"> </span><span class="n">Boolean</span><span class="w"> </span><span class="n">impede</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}</span>
+</pre></div>
+<p>E, no <code>abrir</code>, <code>@Valid</code> antes de <code>@RequestBody</code>. Repita o pedido: agora é <strong>400</strong>. O corpo ainda não diz <strong>qual</strong> campo está errado, e isso é assunto do <a href="ds7.html">DS7</a>. Note o <code>Boolean</code> com letra maiúscula: ele pode ser <code>null</code>. Com o <code>boolean</code> minúsculo, o que a pessoa esqueceu de responder virava “não”, em silêncio.</p>
+<p>Falta mostrar um chamado só:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="nd">@GetMapping</span><span class="p">(</span><span class="s">"/{numero}"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">ChamadoResposta</span><span class="w"> </span><span class="nf">mostrar</span><span class="p">(</span><span class="nd">@PathVariable</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">numero</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chamados</span><span class="p">.</span><span class="na">findById</span><span class="p">(</span><span class="n">numero</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">orElseThrow</span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ResponseStatusException</span><span class="p">(</span><span class="n">HttpStatus</span><span class="p">.</span><span class="na">NOT_FOUND</span><span class="p">));</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ChamadoResposta</span><span class="p">.</span><span class="na">de</span><span class="p">(</span><span class="n">chamado</span><span class="p">,</span><span class="w"> </span><span class="n">agora</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>O <code>findById</code> devolve um <strong><code>Optional</code></strong>: uma caixa que pode estar vazia. Na 1.0, vinha <code>null</code>, e esquecer de conferir dava erro às três da tarde. Com a caixa, o Java obriga você a dizer o que fazer quando não há nada.</p>
+<figure id="figura-ds3-2"><a aria-label="Ampliar a figura DS3.2" class="ampliar" href="figuras/figDS32.webp"><img alt="Seis caixas em sequência: o pedido chega, com POST barra api barra chamados; o JSON vira objeto, NovoChamado; as regras dos dados, com arroba Valid; o seu método, abrir; vira linha no banco, com save; o objeto vira JSON, ChamadoResposta. Só o método é escrito por você; as outras, o Spring faz, seguindo o que você declarou. Embaixo, os códigos: JSON quebrado ou regra descumprida, 400; número que não existe, 404; erro que ninguém tratou, 500.. Um pedido por dentro. Quando algo quebrar, pergunte primeiro em qual caixa foi." height="396" loading="lazy" src="figuras/figDS32.webp" width="1600"/></a><figcaption><b>Figura DS3.2</b> Um pedido por dentro. Quando algo quebrar, pergunte primeiro em qual caixa foi.</figcaption></figure>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Provar sem ligar</h3><p> Copie o <code>passo7/ChamadosControllerTest.java</code> para <code>src/test/java/helpdesk</code>. Ele testa os endereços sem abrir porta e <strong>sem banco</strong>: <code>@MockitoBean</code> põe no lugar do repositório um dublê, que responde o que o teste combinar. Leia um deles:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="nd">@Test</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">mostraUm</span><span class="p">()</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">when</span><span class="p">(</span><span class="n">chamados</span><span class="p">.</span><span class="na">findById</span><span class="p">(</span><span class="mi">41</span><span class="p">)).</span><span class="na">thenReturn</span><span class="p">(</span><span class="n">Optional</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="n">chamado</span><span class="p">(</span><span class="s">"baixa"</span><span class="p">,</span><span class="w"> </span><span class="s">"2027-08-17T09:00:00"</span><span class="p">)));</span>
+<span class="w">        </span><span class="n">api</span><span class="p">.</span><span class="na">perform</span><span class="p">(</span><span class="n">get</span><span class="p">(</span><span class="s">"/api/chamados/41"</span><span class="p">))</span>
+<span class="w">                </span><span class="p">.</span><span class="na">andExpect</span><span class="p">(</span><span class="n">status</span><span class="p">().</span><span class="na">isOk</span><span class="p">())</span>
+<span class="w">                </span><span class="p">.</span><span class="na">andExpect</span><span class="p">(</span><span class="n">jsonPath</span><span class="p">(</span><span class="s">"$.sala"</span><span class="p">).</span><span class="na">value</span><span class="p">(</span><span class="s">"Lab 2"</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>É Preparar, Agir e Conferir, do <a href="../especifico1/pa6.html">PA6</a>. Faltam dois, e são seus: o chamado 900, que não existe, devolve 404; e quem manda <code>"prioridade": "alta"</code> junto com um problema pequeno recebe <code>baixa</code>. O arquivo <code>pedidos/esperto.json</code> mostra esse pedido. <em>Confira:</em> <code>./mvnw test</code> mostra <strong>10 testes</strong> certos.</p>
+<p>Hora de entregar. Commit, push e pedido com <code>Closes</code> e o número da Issue. No texto do pedido, digam como testar, em três comandos. Quem revisa baixa o ramo, usa o <strong>próprio</strong> <code>.env</code> e confere duas coisas: funciona num computador que não é o seu, e o <code>.env</code> não está na lista de arquivos.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">“na minha máquina funciona”</span></div>
+<p>É a frase mais famosa e menos útil da profissão. O <code>mvnw</code> fixa a versão do Maven, o <code>pom.xml</code> fixa as bibliotecas, e o <code>.env.exemplo</code> diz o que falta preencher. Se quem revisa precisou perguntar alguma coisa, a resposta vai para o README.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> O sistema de um estacionamento respondeu isto. O código está certo? (a) Placa que não existe: 500. (b) Entrada registrada: 201. (c) Registro sem placa: 200, com a mensagem “faltou a placa”. (d) Banco fora do ar: 404. <em>Confira:</em> só um está certo. Qual dos errados faria a página dizer que deu tudo certo?</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Ateliê do TCC: o contrato da fatia</h3><p> Três aulas são do projeto do grupo. A entrega 7, a primeira versão funcionando, está perto. Não é hora de trocar o servidor de vocês por Spring, se ele já anda. É hora de garantir <strong>um caminho completo</strong>: a tela pede, o servidor responde, o banco guarda.</p>
+<ol>
+<li><strong>Combinar (1ª aula).</strong> Escolham a tarefa principal do sistema e escrevam o contrato dela no <code>atelie/contrato.json</code>. O arquivo que veio é o do help desk. Cada linha diz o método, o endereço, para que serve, o que se envia e o que se espera. Ponham pelo menos um pedido que dá certo, um com dado faltando e um que não existe. Quem faz a tela e quem faz o servidor assinam embaixo.</li>
+<li><strong>Cumprir (2ª aula).</strong> Façam o servidor obedecer ao contrato. Em qualquer linguagem, o conferidor é o mesmo:</li>
+</ol>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir_contrato.py<span class="w"> </span>contrato.json
+</pre></div>
+<ol start="3">
+<li><strong>Trocar (3ª aula).</strong> Outro grupo lê o contrato e tenta quebrar, no servidor de <strong>teste</strong>: texto vazio, número negativo, dado de outra pessoa. O que passar e não devia vira cartão no quadro, com tamanho. Fechem a aula decidindo o que entra até a entrega 7 e o que fica para depois.</li>
+</ol>
+<p>O campo <code>nao_tem</code> serve para o que <strong>não pode</strong> aparecer, como telefone e senha. Usem só dados inventados, porque os <code>POST</code> gravam de verdade. Se o sistema do grupo não tem servidor, o contrato é entre a tela e o que guarda os dados: escrevam as funções, o que recebem e o que devolvem quando dá errado.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PKIX path building failed</code> ao baixar</td>
+<td>A rede da escola inspeciona a conexão, e o Java não conhece o certificado</td>
+<td>Rode <code>export MAVEN_OPTS="-Djavax.net.ssl.trustStoreType=Windows-ROOT"</code> e tente de novo</td>
+</tr>
+<tr>
+<td><code>JAVA_HOME</code> ou <code>release version 25 not supported</code></td>
+<td>O terminal achou outro Java, ou nenhum</td>
+<td><code>java --version</code> tem de dizer 25. Veja o anexo do Específico I</td>
+</tr>
+<tr>
+<td><code>Port 8080 was already in use</code></td>
+<td>A 1.0, ou outro terminal, está usando a porta</td>
+<td>Desligue com <code>Ctrl+C</code> onde ela roda</td>
+</tr>
+<tr>
+<td><code>'url' must start with "jdbc"</code></td>
+<td>O <code>.env</code> não foi achado, e o texto <code>${BANCO_URL}</code> chegou inteiro</td>
+<td>O <code>.env</code> fica na pasta <code>api</code>, e o comando roda nela</td>
+</tr>
+<tr>
+<td><code>password authentication failed</code></td>
+<td>O endereço está certo, e o usuário ou a senha, não</td>
+<td>Copie de novo do painel do Neon</td>
+</tr>
+<tr>
+<td>Mudei o código e nada mudou</td>
+<td>O programa antigo continua ligado</td>
+<td><code>Ctrl+C</code> e ligue outra vez</td>
+</tr>
+<tr>
+<td>404 num endereço que existe</td>
+<td>A classe está fora do pacote <code>helpdesk</code>, ou falta o <code>@RestController</code></td>
+<td>O Spring só procura do pacote do <code>HelpdeskApi</code> para dentro</td>
+</tr>
+<tr>
+<td>415 no <code>POST</code></td>
+<td>O pedido não disse que é JSON</td>
+<td>Use <code>--json</code>, e não <code>-d</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “crie um controller em Spring Boot 4 que lista e cadastra chamados”. Antes de copiar, passe cinco perguntas. As versões são as do nosso <code>pom.xml</code>? Ela devolve a entidade inteira, ou escolhe os campos? Aceita dado vazio? O código de resposta está certo? Há senha escrita em algum lugar? Muito exemplo que ela leu é de versões antigas: se aparecer <code>import javax.persistence</code>, é do tempo do Spring Boot 2, e aqui não compila.</p>
+<p>Ela é ótima para outra coisa: colar o erro de quarenta linhas, <strong>sem</strong> endereço nem senha do banco, e perguntar qual linha importa. Depois confira se era a que ela disse. Em geral, é o último <code>Caused by</code>.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Abra <code>mvnrepository.com</code> ou <code>central.sonatype.com</code> no telefone e procure <code>jackson-databind</code>. Anote quantas versões existem e a data da última. Essa biblioteca escreve o JSON da nossa API, e quase ninguém que a usa sabe o nome dela.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dependência</td>
+<td>Dependency</td>
+</tr>
+<tr>
+<td>Repositório central</td>
+<td>Central repository</td>
+</tr>
+<tr>
+<td>Anotação</td>
+<td>Annotation</td>
+</tr>
+<tr>
+<td>Injeção de dependência</td>
+<td>Dependency injection</td>
+</tr>
+<tr>
+<td>Configuração automática</td>
+<td>Auto-configuration</td>
+</tr>
+<tr>
+<td>Entidade</td>
+<td>Entity</td>
+</tr>
+<tr>
+<td>Mapeamento de objeto para tabela</td>
+<td>Object-relational mapping (ORM)</td>
+</tr>
+<tr>
+<td>Variável de ambiente</td>
+<td>Environment variable</td>
+</tr>
+<tr>
+<td>Dublê de teste</td>
+<td>Mock</td>
+</tr>
+<tr>
+<td>Ponto de acesso da API</td>
+<td>Endpoint</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A fila do help desk tem trezentos chamados, e a técnica Carla quer só os abertos do Lab 2. Faça <code>GET /api/chamados?situacao=ABERTO</code> funcionar, sem quebrar o endereço de sempre. Você vai precisar de um parâmetro opcional, <code>@RequestParam(required = false)</code>, e de um método novo no repositório que você só <strong>declara</strong>: <code>List&lt;Chamado&gt; findBySituacaoOrderByNumero(Situacao situacao);</code>. O Spring lê o nome e escreve o SQL. <em>Confira:</em> o terminal mostra um <code>where</code>. O que a API responde a <code>?situacao=QUALQUER</code>? O código faz sentido?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ds3</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Quem faz?</strong> Para cada tarefa, diga se é você, o Maven ou o Spring: (a) decidir que sala inteira parada é prioridade alta; (b) baixar o Tomcat; (c) transformar JSON em objeto; (d) escolher que o telefone não sai na resposta. <em>Confira:</em> duas são suas. O que elas têm em comum?</li>
+<li><strong>Etiqueta no lugar.</strong> Ligue a anotação ao que ela diz: <code>@Entity</code>, <code>@PostMapping</code>, <code>@PathVariable</code>, <code>@Bean</code>. Significados: “este valor vem do endereço”; “eu sei fabricar este objeto”; “cada objeto é uma linha”; “este método atende pedidos que criam”. <em>Confira:</em> é uma de cada.</li>
+<li><strong>O caminho do arquivo.</strong> Em qual pasta do projeto fica: (a) o <code>Chamado.java</code>; (b) o <code>RegrasTest.java</code>; (c) o <code>application.properties</code>; (d) o <code>.class</code> do <code>Chamado</code>? <em>Confira:</em> três começam com <code>src</code>. A outra não vai para o GitHub.</li>
+<li><strong>O número que sumiu.</strong> Depois do Passo 6, muita gente vê a lista pular do 3 para o 5. Para onde foi o 4? <em>Dica:</em> o pedido sem sala chegou até o banco. <em>Confira:</em> a mesma coisa acontece com senhas de banco e pedidos de loja. É defeito?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Apague e veja.</strong> Num ramo descartável, tire <strong>uma</strong> anotação de cada vez: <code>@RestController</code>, <code>@RequestBody</code>, <code>@Id</code>. Antes de cada teste, escreva o seu palpite. <em>Confira:</em> uma impede de ligar, uma dá 404 e uma recusa um pedido que estava certo. Qual delas tomaria mais tempo de quem não sabe onde procurar?</li>
+<li><strong>Leia a árvore.</strong> Rode <code>./mvnw dependency:tree</code> e ache o Tomcat, o Jackson e o Hibernate. Quem trouxe cada um? <em>Confira:</em> suba pelos traços até uma linha encostada na margem. Ela está no seu <code>pom.xml</code>.</li>
+<li><strong>A tradução.</strong> Pegue cinco linhas do <code>ChamadosNoBanco</code> da 1.0 e diga onde está, na 2.0, o que cada uma fazia. <em>Confira:</em> pelo menos uma virou etiqueta, e pelo menos uma sumiu do seu código e continua acontecendo.</li>
+<li><strong>O pedido estranho.</strong> Mande um arquivo com <code>"salaInteira": "talvez"</code>, outro sem a última chave e outro com um campo inventado, <code>"andar": 2</code>. <em>Confira:</em> dois dão 400. O terceiro passa, e o campo some. Você avisaria quem mandou?</li>
+<li><strong>O README da API.</strong> Escreva como ligar em um computador novo: o que precisa existir, três comandos e como saber que deu certo. <em>Confira:</em> um colega de outra equipe seguiu sem falar com você.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Uma linha, oitenta bibliotecas.</strong> Com o banco, a árvore passa de setenta bibliotecas. Escreva dois ganhos e dois riscos, e uma regra para a equipe aceitar uma dependência nova. <em>Confira:</em> a sua regra diz o que olhar, e quem decide.</li>
+<li><strong>O dublê mentiroso.</strong> Os dez testes passam, e a API quebra ao ligar, porque alguém renomeou uma coluna no banco. Por que os testes não viram? Que teste veria? <em>Confira:</em> a sua resposta diz o que o dublê <strong>não</strong> sabe. O <a href="ds7.html">DS7</a> volta a isso.</li>
+<li><strong>Voltaria à mão?</strong> Escreva um caso em que você faria um servidor sem framework, como na 1.0, e o que perderia. <em>Confira:</em> o caso fala de tamanho, de lugar ou de aprender. “Porque eu prefiro” não vale.</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>A receita do bolo de outro.</strong> No papel, escreva as <code>dependencies</code> de um programa que lê uma planilha e manda um aviso, sem página e sem banco. Só nomes e para que servem. <em>Confira:</em> o servidor web ficou de fora. Quem o incluiu por costume?</li>
+<li><strong>O código que não combina.</strong> Escreva três respostas de sites que dizem “deu certo” na cor e “deu errado” no texto, ou o contrário. <em>Confira:</em> para cada uma, o código HTTP que evitaria a confusão.</li>
+<li><strong>Antes e depois.</strong> Desenhe o <code>Servidor.java</code> da 1.0 como a <a href="ds3.html#figura-ds3-2">Figura DS3.2</a> e pinte o que era seu. <em>Confira:</em> quase tudo fica pintado. O que você entende melhor na 2.0 por ter escrito a 1.0?</li>
+<li><strong>O cardápio com três defeitos.</strong> A pasta <code>lista/cardapio</code> é a API de um food truck. Ela compila, liga e parece boa. Rode <code>./mvnw test</code>: 3 dos 5 testes falham. Conserte <strong>um defeito por commit</strong>, e a mensagem diz o que a pessoa via de errado. <em>Dica:</em> o custo do prato é segredo da casa. <em>Confira:</em> 5 de 5, e o teste não foi mudado.</li>
+<li><strong>O vigia de segredos, em Python.</strong> Crie o <code>lista/vigia.py</code>, com <code>segredos(texto)</code>. Ela recebe o conteúdo de um <code>application.properties</code> e devolve os números das linhas em que o nome tem <code>senha</code>, <code>password</code>, <code>secret</code> ou <code>token</code> e o valor está escrito ali, em vez de vir de <code>${...}</code>. Comentário e valor vazio não contam. <em>Confira:</em> <code>python -m pytest test_treino.py</code> mostra 8 testes passando. Depois passe o seu arquivo de verdade.</li>
+<li><strong>O servidor humano, em trio e sem tela.</strong> Um é a página, outro é a API e o terceiro é o banco. A página entrega pedidos em papel. A API confere, traduz e responde com um código. O banco só obedece a frases de SQL. Façam cinco pedidos, dois deles ruins. <em>Confira:</em> o banco nunca viu um pedido sem sala. Troquem os papéis e tirem o <code>@Valid</code> da API.</li>
+<li><strong>Que código é esse? (no celular)</strong> Abra um site que você usa e digite um endereço que não existe nele. Compare três sites. <em>Confira:</em> anote o que cada página de erro oferece para a pessoa continuar. Qual delas fala com gente?</li>
+<li><strong>A pergunta da entrevista.</strong> “O que o Spring Boot faz por você?” Responda em voz alta, em um minuto, sem dizer “facilita” nem “é mais rápido”. <em>Confira:</em> grave e ouça. Você citou um exemplo do help desk?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A ferramentoteca da rua de cima.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>Vizinhos emprestam ferramentas uns aos outros. Os seis recados estão no <code>oficina/RECADOS.md</code>. Comece de uma cópia da sua <code>api</code>, com outro nome, outro esquema no banco e a porta 8090.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Contrato (15 min)</td>
+<td>Os endereços, num <code>contrato.json</code>, antes de qualquer Java</td>
+<td>Cada linha atende a um recado. O que o recado 4 proíbe está em <code>nao_tem</code></td>
+</tr>
+<tr>
+<td>2. Tabela (15 min)</td>
+<td>O SQL, com um esquema próprio e duas ferramentas inventadas</td>
+<td>Voltagem errada é recusada pelo banco. E a escada?</td>
+</tr>
+<tr>
+<td>3. Classe e repositório (15 min)</td>
+<td>A entidade e a interface</td>
+<td>O programa liga com <code>validate</code></td>
+</tr>
+<tr>
+<td>4. Listar e mostrar (15 min)</td>
+<td>Os dois <code>GET</code>, com 404</td>
+<td>Dá para saber se a ferramenta está no armário</td>
+</tr>
+<tr>
+<td>5. Incluir (15 min)</td>
+<td>O <code>POST</code>, com as conferências</td>
+<td>Voltagem <code>110</code> dá 400, e não 500</td>
+</tr>
+<tr>
+<td>6. Procurar (10 min)</td>
+<td><code>?nome=fura</code> acha a furadeira</td>
+<td>Funciona com <code>FURA</code> também. O Desafio do capítulo ajuda</td>
+</tr>
+<tr>
+<td>7. A surpresa (15 min)</td>
+<td>A associação quer a lista com o nome dos donos, só para a diretoria. O que você responde hoje, sem login?</td>
+<td>Um colega leu a sua resposta e tentou ver um nome. Não conseguiu</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>O arquivo que roda sozinho.</strong> Rode <code>./mvnw package</code> e depois <code>java -jar target/helpdesk-api-2.0.0-SNAPSHOT.jar</code>. Um arquivo só, com o servidor dentro. Copie para outra pasta e tente. O que falta ele encontrar?</li>
+<li><strong>O relatório da mágica.</strong> Ligue com <code>./mvnw spring-boot:run -Dspring-boot.run.arguments=--debug</code> e procure <code>DataSourceAutoConfiguration</code>. O que ele encontrou, para decidir configurar?</li>
+<li><strong>Espaços invisíveis.</strong> <code>"  Lab 2 "</code> e <code>"Lab 2"</code> são a mesma sala para uma pessoa. Limpe os textos dentro do próprio <code>NovoChamado</code>, com um construtor compacto de <code>record</code>, e escreva o teste.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li><code>./mvnw test</code> mostra 10 testes certos num computador que não é o meu</li>
+<li>Os chamados continuam lá depois de desligar e ligar</li>
+<li>Pedido sem sala dá 400, e número que não existe dá 404</li>
+<li>O <code>.env</code> nunca apareceu no <code>git status</code>, e o <code>.env.exemplo</code> está no projeto</li>
+<li>A 1.0 continua no esquema dela, sem mudança</li>
+<li>Sei apontar, na <a href="ds3.html#figura-ds3-2">Figura DS3.2</a>, o que é meu e o que é do Spring</li>
+<li>O pedido foi revisado por outra pessoa e fechou a Issue</li>
+<li>O grupo do TCC tem o contrato da tarefa principal, conferido pelo programa</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que é uma dependência transitiva?</li>
+<li>Qual é a diferença entre uma biblioteca e um framework?</li>
+<li>Para que serve o <code>.env.exemplo</code>, se ele não tem a senha?</li>
+<li>O que o <code>Optional</code> diz que o <code>null</code> não diz?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva a assinatura e as anotações de um método que mostra uma consulta médica pelo número, em <code>/api/consultas/12</code>.</li>
+<li>A tabela tem <code>NOT NULL</code> e o <code>record</code> tem <code>@NotBlank</code>. Um dos dois é repetição? Explique com um exemplo em que só um deles protege.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Com framework, a gente não precisa mais entender HTTP nem SQL.” Responda com um erro deste capítulo que só quem entende conserta.</li>
+<li>A equipe quer usar <code>ddl-auto=update</code>, para o Hibernate mudar as tabelas sozinho. Convença-a do contrário, com uma situação em que se perde dado ou tempo.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — A autópsia de um erro.</strong> Quebre a sua API de propósito, de um jeito que não esteja na tabela de erros. Entregue o texto do erro cortado nas três linhas que importam, a tradução delas, a caixa da <a href="ds3.html#figura-ds3-2">Figura DS3.2</a> em que aconteceu e o conserto. Tire endereço, usuário e senha antes de colar.</p>
+<p><strong>Tarefa 2 — O contrato do seu projeto.</strong> Termine o que começou no ateliê: o <code>contrato.json</code> da tarefa principal, com pelo menos cinco pedidos, e a saída do conferidor. O que ainda não cumpre fica como <code>FALTA</code>, com um cartão no quadro. Entregue também o README, com três comandos para ligar o servidor de vocês.</p>
+<p><strong>Na correção, esteja pronto para:</strong> acrescentar um pedido ao contrato na hora, prever o código da resposta e rodar para conferir o palpite.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contrato</td>
+<td>Cobre a tarefa principal, com pedidos bons e ruins</td>
+</tr>
+<tr>
+<td>Verdade</td>
+<td>A saída é do servidor de vocês, e o que falta virou cartão</td>
+</tr>
+<tr>
+<td>Cuidado com dados</td>
+<td><code>nao_tem</code> protege o que é pessoal, e não há segredo no repositório</td>
+</tr>
+<tr>
+<td>Outro consegue ligar</td>
+<td>O README funcionou no computador de alguém de fora do grupo</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ds3-1"><strong>Questão SAEP DS3.1 — Média.</strong> Uma API de agendamento recebe <code>POST /api/consultas</code>. Um pedido chegou sem a data, que é obrigatória. A API respondeu 500, e o registro mostra que o banco recusou um valor nulo. Que mudança corrige a resposta?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Declarar a regra no objeto recebido e pedir a conferência antes de gravar, para responder 400.</li>
+<li><strong>B)</strong> Tirar a obrigatoriedade da coluna no banco, para que a gravação não falhe.</li>
+<li><strong>C)</strong> Preencher a data vazia com a de hoje, para que o pedido seja sempre aceito.</li>
+<li><strong>D)</strong> Responder 200 com uma mensagem no corpo, porque o servidor continua funcionando.</li>
+</ul>
+<p class="questao" id="questao-saep-ds3-2"><strong>Questão SAEP DS3.2 — Difícil.</strong> Uma equipe vai refazer um servidor escrito em Java. Requisitos: aproveitar as classes de regra já testadas, usar bibliotecas que recebam correções, não guardar segredo no repositório e permitir que qualquer integrante monte o projeto com as mesmas versões. Qual proposta atende a todos?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Java com um framework, as bibliotecas copiadas à mão para o repositório e a senha lida do ambiente.</li>
+<li><strong>B)</strong> Node com um framework, versões fixadas num arquivo do projeto e a senha lida do ambiente.</li>
+<li><strong>C)</strong> Java com um framework, versões fixadas na receita do projeto e a senha lida do ambiente.</li>
+<li><strong>D)</strong> Java com um framework, versões fixadas na receita do projeto e a senha no arquivo de configuração, num repositório fechado.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Spring Boot</strong>, <em>Developing Your First Spring Boot Application</em>, em <a href="https://docs.spring.io" rel="noopener">docs.spring.io</a>, em inglês: o mesmo começo deste capítulo, contado por quem faz a ferramenta.</li>
+<li><strong>Maven</strong>, <em>Maven in 5 Minutes</em>, em <a href="https://maven.apache.org" rel="noopener">maven.apache.org</a>, em inglês: as fases <code>compile</code>, <code>test</code> e <code>package</code>.</li>
+<li><strong>MDN Web Docs</strong>, em <a href="https://developer.mozilla.org/pt-BR" rel="noopener">developer.mozilla.org/pt-BR</a>: procure “Códigos de status de respostas HTTP”.</li>
+<li><strong>Capítulos <a href="../especifico1/pa7.html">PA7</a> e <a href="../especifico1/pa10.html">PA10</a>, do Específico I</strong>: o banco e o servidor feitos à mão. Releia agora. Eles ficaram mais fáceis.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> A API está pronta e só fala com o <code>curl</code>. Ninguém vai pedir ajuda ao técnico por um terminal. No <a href="ds4.html">DS4</a>, a tela nasce em React, feita de peças que se encaixam. Antes da aula, abra a página da fila da 1.0 e circule, num print, tudo que se <strong>repete</strong>: o cartão de cada chamado, o selo de prioridade, o botão. Conte quantas peças diferentes você achou. É menos do que parece.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Leia o código da resposta como pista</span></div>
+<p>Quando a questão mostra um 400, o problema está em quem pediu. Um 500 aponta para o servidor. Se o enunciado diz que os dois não combinam, a resposta certa muda <strong>onde se confere</strong>, e não afrouxa a regra. Desconfie da alternativa que conserta o sintoma tirando a proteção.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ds2.html"><span>Anterior</span><b>DS2</b> A stack certa para cada caso</a><a class="prox" href="ds4.html"><span>Próximo</span><b>DS4</b> React com TypeScript: a tela feita de componentes</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A receita do projeto</a></li><li class="n3"><a href="#passo-2">2. Ligar antes de escrever</a></li><li class="n3"><a href="#passo-3">3. Receber e responder</a></li><li class="n3"><a href="#passo-4">4. Acrescentar o banco, e ver quebrar</a></li><li class="n3"><a href="#passo-5">5. A tabela vira objeto</a></li><li class="n3"><a href="#passo-6">6. De quem é a culpa?</a></li><li class="n3"><a href="#passo-7">7. Provar sem ligar</a></li><li class="n3"><a href="#passo-8">8. Ateliê do TCC: o contrato da fatia</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html" aria-current="page"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

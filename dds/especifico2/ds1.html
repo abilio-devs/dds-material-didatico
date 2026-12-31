@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS1 Da versão 1.0 à 2.0: método, quadro e cronograma | Específico II</title>
+<meta name="description" content="DS1, Da versão 1.0 à 2.0: método, quadro e cronograma. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>DS1</span></p>
+<h1>Da versão 1.0 à 2.0: método, quadro e cronograma</h1>
+<dl><div><dt>Tempo</dt><dd>7 aulas</dd></div><div><dt>Habilidades</dt><dd>H174, H175, H182, H183, H185</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Uma lista só</a></li><li class="n3"><a href="#passo-2">2. Que jeito de trabalhar combina com isto?</a></li><li class="n3"><a href="#passo-3">3. Valor, corte e fatia</a></li><li class="n3"><a href="#passo-4">4. Quanto custa?</a></li><li class="n3"><a href="#passo-5">5. O primeiro ciclo e as datas</a></li><li class="n3"><a href="#passo-6">6. O quadro no GitHub</a></li><li class="n3"><a href="#passo-7">7. Um cartão, do começo ao fim</a></li><li class="n3"><a href="#passo-8">8. Ateliê do TCC: o plano que sobrou</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capDS01">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O <strong>plano da versão 2.0</strong>: uma lista única de trabalhos, com valor, tamanho e critério de pronto; um cronograma com datas; e um quadro no GitHub com o <strong>primeiro ciclo</strong> andando. No fim, um trabalho já passou pelo quadro inteiro, da fila ao pronto.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ds1.zip" download>Baixar os arquivos do DS1</a></p><details><summary>Ver a lista (11 arquivos)</summary><ul><li><a href="codigo/ds1/lista/Cartao.java">lista/Cartao.java</a></li><li><a href="codigo/ds1/lista/ConfereFluxo.java">lista/ConfereFluxo.java</a></li><li><a href="codigo/ds1/lista/conferir.sh">lista/conferir.sh</a></li><li><a href="codigo/ds1/lista/plano-quebrado.json">lista/plano-quebrado.json</a></li><li><a href="codigo/ds1/lista/test_treino.py">lista/test_treino.py</a></li><li><a href="codigo/ds1/oficina/entrega.json">oficina/entrega.json</a></li><li><a href="codigo/ds1/oficina/recados.txt">oficina/recados.txt</a></li><li><a href="codigo/ds1/planejamento/confere_plano.py">planejamento/confere_plano.py</a></li><li><a href="codigo/ds1/planejamento/cronograma.py">planejamento/cronograma.py</a></li><li><a href="codigo/ds1/planejamento/juntar.py">planejamento/juntar.py</a></li><li><a href="codigo/ds1/planejamento/recados.txt">planejamento/recados.txt</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Pense na última vez em que você deixou um trabalho para a véspera. Quase nunca foi preguiça. Foi uma conta errada: você achou que levava duas horas, e levava cinco.</p>
+<p>Escreva num papel quantos minutos você acha que leva para vir de casa até aqui. Agora escreva quantos levou <strong>hoje</strong>. Guarde os dois números. Eles voltam no Passo 4, e a sua equipe de programação erra do mesmo jeito que você.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>O planejamento fica no projeto: copie a pasta <code>planejamento</code> para dentro do <code>helpdesk-app</code>, ao lado do <code>entrega.json</code> do <a href="../especifico1/pa11.html">PA11</a>. Os treinos, a lista e a oficina ficam numa pasta <code>ds1</code>, no repositório de exercícios. Copie para ela a pasta inteira do capítulo, porque alguns exercícios usam os mesmos programas. Comecem num ramo:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>pull
+git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>plano-2.0
+</pre></div>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Uma lista só</h3><p> Hoje os pedidos estão espalhados: no <code>entrega.json</code>, nas Issues, na retrospectiva e na cabeça de alguém. Abra o <code>recados.txt</code>, com o que a coordenação mandou depois da entrega:</p>
+<div class="code plain"><pre tabindex="0">P1 | Quero abrir chamado pelo celular, no corredor, mesmo com a internet ruim
+P2 | Quero um endereço para abrir no navegador, e não um arquivo .zip
+P3 | Quero saber, no fim do mês, quais salas deram mais problema
+P4 | A tela podia ficar mais bonita
+</pre></div>
+<p>Acrescentem, no mesmo formato, as Issues que ainda estão abertas no <code>helpdesk-app</code>, a mudança escolhida na retrospectiva e os problemas que vocês acharam nas aulas de Teste de Sistemas. Depois:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>planejamento
+python<span class="w"> </span>juntar.py
+</pre></div>
+<p>O programa pega os requisitos parciais e os que ficaram fora, os defeitos com destino <code>depois</code> e os recados, e cria o <code>plano.json</code>. Contem quantos trabalhos vieram. Assustou? A lista já era desse tamanho ontem. A diferença é que agora vocês a veem.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">backlog</span></div>
+<p>A lista única e ordenada do que falta fazer se chama <strong>backlog</strong>. Três regras a mantêm viva: tudo entra por ela, uma pessoa decide a ordem quando não há acordo, e coisa que ninguém vai fazer <strong>sai</strong>. Lista que só cresce deixa de ser plano e vira culpa.</p>
+</div>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Que jeito de trabalhar combina com isto?</h3><p> Uma <strong>metodologia</strong> é o combinado de quando se planeja, quando se mostra e quando se pode mudar de ideia. As três mais citadas estão na <a href="ds1.html#figura-ds1-1">Figura DS1.1</a>.</p>
+<figure id="figura-ds1-1"><a aria-label="Ampliar a figura DS1.1" class="ampliar" href="figuras/figDS11.webp"><img alt="Três quadros lado a lado. Cascata, uma fase de cada vez: requisitos, projeto, código, teste e entrega descem como degraus, com uma única estrela no fim. Ciclos, como no Scrum, um pedaço pronto por ciclo: três ciclos em sequência, com uma estrela em cada um. Fluxo, como no Kanban, entra um quando sai outro: três colunas, a fazer, fazendo até dois e pronto, com uma estrela em cada cartão pronto. A legenda diz que a estrela é o momento em que o cliente recebe algo que funciona.. Três jeitos de trabalhar. Procure as estrelas: é aí que você descobre se errou." height="641" loading="lazy" src="figuras/figDS11.webp" width="1600"/></a><figcaption><b>Figura DS1.1</b> Três jeitos de trabalhar. Procure as estrelas: é aí que você descobre se errou.</figcaption></figure>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Pergunte sobre o projeto</th>
+<th scope="col">Aponta para a cascata</th>
+<th scope="col">Aponta para os ciclos</th>
+<th scope="col">Aponta para o fluxo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O pedido vai mudar?</td>
+<td>Não, está em contrato ou em lei</td>
+<td>Sim, à medida que as pessoas usam</td>
+<td>Muda todo dia</td>
+</tr>
+<tr>
+<td>Dá para entregar em pedaços?</td>
+<td>Não</td>
+<td>Sim</td>
+<td>Cada pedido já é um pedaço</td>
+</tr>
+<tr>
+<td>Quando o trabalho chega?</td>
+<td>Todo no começo</td>
+<td>Dá para escolher a cada ciclo</td>
+<td>Sem avisar</td>
+</tr>
+<tr>
+<td>Quanto custa voltar atrás?</td>
+<td>Muito</td>
+<td>Pouco</td>
+<td>Pouco</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nenhuma é a moderna e nenhuma é a errada. O método depende do <strong>escopo</strong>, que é o tamanho e a forma do que se vai fazer. Muitas equipes misturam: planejam por ciclo e limitam o que está aberto, como no fluxo.</p>
+<p>Em trio, respondam às quatro perguntas para o help desk 2.0 e escolham. Escrevam a decisão em três frases: o que escolhemos, por quê, e o que nos faria mudar. Ela vai para o README no Passo 7.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">copie a ideia, e não a cerimônia</span></div>
+<p>O Scrum tem nomes para tudo, e é útil reconhecê-los numa entrevista: <em>Sprint</em> é o ciclo, <em>Product Owner</em> é quem decide a ordem, <em>Daily</em> é a conversa curta do dia. Mas uma equipe que faz todas as reuniões e não mostra nada funcionando no fim do ciclo não está usando o método. Está encenando.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Cascata, ciclos ou fluxo? (a) O programa que controla a dose de uma máquina de hospital, com regras fixadas por norma. (b) O aplicativo de um grupo de dança que ainda não sabe direito o que quer. (c) A equipe que conserta as máquinas de lavar de uma rede de lavanderias. <em>Confira:</em> é um de cada. Em qual deles mudar de ideia no meio custaria mais caro?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Valor, corte e fatia</h3><p> Abram o <code>plano.json</code> e tratem trabalho por trabalho, em voz alta.</p>
+<p><strong>Primeiro, o valor.</strong> Cada um recebe <code>essencial</code>, <code>importante</code>, <code>desejável</code> ou <code>fora</code>. A pergunta que separa os dois primeiros: “se isto faltar, a 2.0 ainda serve para o que prometeu?”. Se não serve, é essencial. O que vai para <code>fora</code> precisa do motivo na <code>nota</code>. Dois trabalhos da lista são o mesmo pedido, com palavras diferentes. Achem.</p>
+<p><strong>Depois, a dúvida.</strong> “A tela podia ficar mais bonita” não se testa. Qual tela? O que incomoda? Enquanto ninguém souber responder, não é um trabalho. É uma conversa que falta.</p>
+<p><strong>Por fim, a fatia.</strong> “Listar conforme o perfil” esconde pelo menos três coisas: entrar com senha, saber quem é a pessoa e mostrar só o que é dela. Criem um trabalho para cada uma, com <code>id</code> novo, e escrevam em <code>depende</code> o que precisa vir antes. No <a href="../especifico1/md8.html">MD8</a>, você já dividia assim. Uma boa fatia atravessa tela, regra e banco, e no fim <strong>alguém consegue usar</strong>.</p>
+<p>Falta um trabalho que nenhum cliente pediu: trocar as páginas soltas por React, o que vocês farão no <a href="ds4.html">DS4</a>. Isso é <strong>trabalho técnico</strong>. Ele entra na lista como os outros, com o motivo escrito na <code>nota</code>. Se as telas novas vão nascer em React, quem deve depender dele?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Uma equipe faz o site de uma festa de rua. Qual é a melhor primeira fatia? (a) O banco de dados completo, com todas as tabelas. (b) O visitante vê <strong>uma</strong> barraca, com o prato e o preço. (c) O desenho de todas as telas. <em>Confira:</em> só numa delas dá para chamar alguém da rua e perguntar “serve?”.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Quanto custa?</h3><p> Estimar é dar um tamanho antes de fazer. Usem as <strong>cartas</strong>: cada pessoa escreve 1, 2, 3, 5, 8 ou “grande demais” num papel, em horas, sem mostrar. No três, todos viram juntos.</p>
+<p>Se os números forem parecidos, fiquem com o maior deles e sigam. Se um disse 2 e outro disse 8, <strong>não tirem a média</strong>. Os dois explicam o que imaginaram. Quase sempre um sabe de um atalho, ou o outro sabe de um problema. Depois, joguem de novo. Passou de 8, dividam.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o fator da equipe</span></div>
+<p>Pegue os dois números da Ponte e divida o real pelo previsto. Se você previu 20 minutos e levou 26, o seu fator é 1,3. Equipes também têm um. Some as horas reais dos ciclos passados, divida pela soma das previstas, e use o resultado para descontar o otimismo: <strong>cabe no ciclo = horas da equipe ÷ fator</strong>. Quatro pessoas com 3 horas cada são 12 horas. Com fator 1,2, cabem 10 horas <strong>estimadas</strong>, e não 12.</p>
+</div>
+<p>Vocês já têm esses números: estão no <code>ciclos.csv</code> do projeto de inovação, desde o <a href="../inovacao/pn4.html">PN4</a>. Se ainda não têm um ciclo fechado, usem 1,23, que é o da lavanderia daquele capítulo, e troquem depois do primeiro.</p>
+<p>Preencham a <code>equipe</code> no <code>plano.json</code>. Em <code>horas_por_pessoa</code>, contem só as horas que sobram para construir, sem as de explicação. Sejam honestos, porque o arquivo é para vocês:</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nt">"equipe"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"pessoas"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Ana"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Davi"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Lia"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Rui"</span><span class="p">],</span><span class="w"> </span><span class="nt">"horas_por_pessoa"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">"fator"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.23</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+<p>Usem só o primeiro nome ou um apelido. Este arquivo vai para o GitHub.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Três pessoas têm 4 horas cada para montar um site de trilhas. O fator delas é 1,5. Os trabalhos: mapa da trilha (essencial, 5 horas), previsão do tempo (desejável, 4) e aviso de trilha fechada (essencial, 3). Quantas horas cabem? O que entra? <em>Confira:</em> cabem 8, e a soma do que entra dá exatamente isso. O que você diria a quem pediu a previsão do tempo?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O primeiro ciclo e as datas</h3><p> Escolham o que entra no ciclo 1, que dura <strong>uma semana</strong>. Coloquem <code>"ciclo": 1</code> nesses trabalhos, com <code>responsavel</code> e <code>pronto</code>. Três conselhos:</p>
+<ul>
+<li>comecem por coisas pequenas que alguém consegue ver. O botão de reabrir e o de recusar são bons candidatos, porque a regra existe desde o <a href="../especifico1/pa3.html">PA3</a> e só falta a tela;</li>
+<li>escrevam o <code>pronto</code> como teste, com números: “fechado há 119 horas, reabre; há 121, a página explica por que não”;</li>
+<li>incluam um trabalho de uma hora chamado <strong>Combinar como trabalhamos</strong>. Ele vai estrear o quadro.</li>
+</ul>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>confere_plano.py
+</pre></div>
+<p>O programa procura o que falta, o que é grande demais, o que depende de algo que não vem, e a soma que não cabe. Quando ele disser <code>NÃO CABE</code>, há três saídas honestas: tirar um trabalho, diminuir uma fatia ou conseguir mais gente. Baixar a estimativa para a conta fechar não é uma delas.</p>
+<p>Agora as datas. Preencham o <code>calendario</code>: o <code>inicio</code>, o <code>prazo</code> que a professora ou o professor informar, e em <code>sem_projeto</code> um dia de cada semana em que vocês não vão construir, como a da prova. Depois:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>cronograma.py
+</pre></div>
+<p>Ele distribui o resto em ciclos, essenciais primeiro, sem furar as dependências, e escreve o <code>cronograma.md</code>. Leiam a última linha. Se aparecer <code>DEPOIS DO PRAZO</code>, vocês acabaram de descobrir hoje, em agosto, o que descobririam em dezembro.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">data com margem</span></div>
+<p>O cronograma é uma previsão, e não uma jura. Diga à coordenação o que é certo e o que é provável: “os botões ficam prontos nesta sexta. A entrada com senha deve sair em setembro, e confirmamos a data no dia 30”. Só o próximo ciclo merece um dia exato. Quem promete o dia exato de dezembro está chutando com voz firme.</p>
+</div>
+<p>Enviem o ramo, abram o pedido e peçam a aprovação de alguém que <strong>não</strong> digitou o arquivo. A pergunta de quem revisa: “eu entenderia cada trabalho se tivesse faltado hoje?”.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O quadro no GitHub</h3><p> O <code>plano.json</code> serviu para pensar. Para trabalhar todo dia, é melhor um quadro que todos veem e movem. Dividam os trabalhos entre vocês e façam:</p>
+<ol>
+<li>No repositório, uma <strong>Issue</strong> para cada trabalho que não ficou <code>fora</code>. O título é o do plano, e o texto traz o critério de pronto.</li>
+<li>Em <strong>Issues</strong>, <strong>Milestones</strong>, <strong>New milestone</strong>: crie o <code>Ciclo 1</code>, com a data da sexta-feira. Um <strong>milestone</strong> é um marco: um grupo de Issues com prazo e uma barra de progresso. Ponha nele só as do ciclo.</li>
+<li>No perfil de <strong>uma</strong> pessoa da equipe, em <strong>Projects</strong>, <strong>New project</strong>, <strong>Board</strong>. Convide os colegas nas configurações do projeto, em <strong>Manage access</strong>.</li>
+<li>No campo <strong>Status</strong>, deixe cinco colunas: <code>Na fila</code>, <code>No ciclo</code>, <code>Fazendo</code>, <code>Em revisão</code> e <code>Pronto</code>. Acrescente as Issues ao quadro.</li>
+</ol>
+<figure id="figura-ds1-2"><a aria-label="Ampliar a figura DS1.2" class="ampliar" href="figuras/figDS12.webp"><img alt="Um quadro com cinco colunas. Na fila, sem limite, com dois cartões. No ciclo, 9 horas, com o cartão do botão de recusar, da Lia. Fazendo, 2 de 3, com o botão de reabrir, do Davi, e a busca do Lab 2, da Ana. Em revisão, 1 de 2, com o cartão como trabalhamos, do Rui. Pronto, com as notas da 1.0. Embaixo, quatro setas dizem o que move o cartão: o ciclo é planejado, nasce o ramo, abre o pedido, outra pessoa aprova.. O quadro no meio da semana. Um cartão só anda quando acontece alguma coisa de verdade." height="553" loading="lazy" src="figuras/figDS12.webp" width="1600"/></a><figcaption><b>Figura DS1.2</b> O quadro no meio da semana. Um cartão só anda quando acontece alguma coisa de verdade.</figcaption></figure>
+<p>Olhem o “2 de 3”. É um <strong>limite</strong>: no máximo três trabalhos começados ao mesmo tempo. Como se faz isso no GitHub? Leia a documentação oficial, em inglês, e responda antes de clicar:</p>
+<blockquote>
+<p><em>“You can set a limit for the number of cards in a particular column in a board layout. Setting a limit does not restrict anyone from adding cards that would exceed the column's limit, nor does it restrict any automations from adding cards.”</em></p>
+<p>GitHub Docs, <em>Customizing the board layout</em>, licença CC BY 4.0.</p>
+</blockquote>
+<p>Palavras para ajudar: <em>set a limit</em> é definir um limite; <em>does not restrict</em> é não impede; <em>exceed</em> é passar de. <strong>O que acontece se alguém puser o quarto cartão?</strong> Então quem faz o limite valer: o GitHub ou vocês?</p>
+<p>Agora definam o limite: no menu de três pontos da coluna, <strong>Set column limit</strong>. Usem 3 em <code>Fazendo</code> e 2 em <code>Em revisão</code>.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">por que limitar</span></div>
+<p>Quatro trabalhos pela metade valem zero para quem espera. Dois prontos valem dois. O limite obriga a pergunta certa: em vez de “o que eu começo?”, “o que eu ajudo a <strong>terminar</strong>?”. Quando <code>Em revisão</code> enche, ninguém abre ramo novo. Vai revisar.</p>
+</div>
+<p>A partir de agora, <strong>o quadro manda</strong>. O <code>plano.json</code> fica como a fotografia do dia em que vocês planejaram. Duas fontes da verdade é o problema do <a href="../especifico1/md8.html">MD8</a>, e vocês não querem voltar para lá.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Sexta à noite, uma pizzaria tem sete pizzas começadas, dois lugares no forno e nenhuma pizza entregue há vinte minutos. Os três pizzaiolos continuam abrindo massa. O que você manda parar, e o que manda fazer? <em>Confira:</em> o seu conselho muda o que as pessoas fazem <strong>agora</strong>, sem contratar ninguém e sem comprar forno. Que número você escreveria na parede?</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Um cartão, do começo ao fim</h3><p> Estreiem o caminho com o trabalho mais simples: <strong>Combinar como trabalhamos</strong>. O responsável puxa o cartão para <code>Fazendo</code> e cria o ramo:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>pull
+git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>como-trabalhamos
+</pre></div>
+<p>O README já tem as cinco regras do <a href="../especifico1/pa1.html">PA1</a>. Acrescente a elas quatro decisões: o método e as três frases do Passo 2; o tamanho do ciclo e o dia de mostrar; os limites; e <strong>o que é pronto</strong> para a equipe toda. Uma sugestão para o pronto: o critério da Issue foi conferido, os testes passam, outra pessoa aprovou e está na <code>main</code>.</p>
+<p>Envie, abra o pedido e escreva na descrição, com o número da <strong>sua</strong> Issue:</p>
+<div class="code plain"><pre tabindex="0">Closes #25
+</pre></div>
+<p>Puxe o cartão para <code>Em revisão</code>. Outra pessoa lê, pergunta, aprova e junta. Olhe a Issue: ela se fechou sozinha. A palavra <em>closes</em> liga o pedido ao trabalho, e só funciona quando o pedido vai para o ramo principal. Confira se o cartão foi para <code>Pronto</code>. Se não foi, mova à mão.</p>
+<p>Os outros cartões seguem o mesmo caminho durante a semana. Todo dia de aula, cinco minutos de pé na frente do quadro, da direita para a esquerda: o que está quase pronto? O que está parado? Quem precisa de ajuda? No fim do ciclo, mostrem a alguém de fora o que funciona e anotem as horas reais. É daí que sai o fator <strong>de vocês</strong>.</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Ateliê do TCC: o plano que sobrou</h3><p> Esta aula é do projeto do seu grupo. Vocês têm fatias e um quadro desde o <a href="../inovacao/pn3.html">PN3</a>, e já começaram os ciclos do <a href="../inovacao/pn4.html">PN4</a>. Façam três coisas:</p>
+<ol>
+<li><strong>O fator.</strong> Calculem com o <code>ciclos.csv</code>. Se só há um ciclo, ele vale assim mesmo, com desconfiança.</li>
+<li><strong>A previsão.</strong> Somem as horas estimadas do que falta, multipliquem pelo fator e dividam pelas horas que o grupo tem por semana. Contem as semanas no calendário, até a data de congelar as novidades combinada em Inovação.</li>
+<li><strong>O corte.</strong> Não cabe? Escolham <strong>agora</strong> o que sai e escrevam o motivo. Cabe com folga? Desconfiem da estimativa antes de comemorar.</li>
+</ol>
+<p>Terminem com uma frase no <code>LEIA-ME</code> do projeto: “até o congelamento, entregamos…; ficou para depois…, porque…”. Mostrem a frase a outro grupo. Ele acredita?</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O <code>juntar.py</code> diz que o <code>plano.json</code> já existe</td>
+<td>Ele se recusa a apagar o trabalho de vocês</td>
+<td>Para recomeçar de verdade, mude o nome do antigo</td>
+</tr>
+<tr>
+<td><code>JSONDecodeError</code> ao conferir o plano</td>
+<td>Faltou uma vírgula entre dois trabalhos, ou sobrou uma no fim</td>
+<td>Vá à linha que a mensagem mostra e olhe também a de cima</td>
+</tr>
+<tr>
+<td>Tudo na lista é essencial</td>
+<td>Ninguém quis dizer não</td>
+<td>Perguntem: “se só um pudesse existir, qual seria?”. E repitam</td>
+</tr>
+<tr>
+<td>O pedido entrou e a Issue continua aberta</td>
+<td>Faltou o <code>Closes</code>, ou o pedido foi para outro ramo</td>
+<td>Feche à mão, com o link do pedido, e corrija o hábito</td>
+</tr>
+<tr>
+<td>O colega não vê o quadro</td>
+<td>O projeto do GitHub tem acesso próprio, separado do repositório</td>
+<td>Convide em <strong>Manage access</strong></td>
+</tr>
+<tr>
+<td>No último dia, tudo está em <code>Fazendo</code></td>
+<td>Cada um começou o seu, e ninguém revisou</td>
+<td>Respeite o limite e termine da direita para a esquerda</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Dê a uma IA o título de três trabalhos e peça a estimativa em horas. Ela responde na hora, com muita segurança. Agora pergunte: “você sabe quantas pessoas somos, o que já está pronto e quanto erramos da última vez?”. A estimativa dela é a média do mundo, e não a de vocês.</p>
+<p>Ela ajuda em outra coisa. Cole um critério de pronto e peça: “liste cinco situações que este critério não cobre”. Fique com as que fazem sentido, e jogue o resto fora sem dó. Não cole nome de aluno, senha nem endereço do banco.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Instale o aplicativo do GitHub ou abra o quadro no navegador do telefone. Mude um cartão de coluna e comente numa Issue. O que é fácil de fazer na fila do lanche, e o que você deixaria para o computador?</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lista ordenada de trabalhos</td>
+<td>Backlog</td>
+</tr>
+<tr>
+<td>Cascata</td>
+<td>Waterfall</td>
+</tr>
+<tr>
+<td>Ciclo</td>
+<td>Sprint, iteration</td>
+</tr>
+<tr>
+<td>Quadro</td>
+<td>Board</td>
+</tr>
+<tr>
+<td>Marco</td>
+<td>Milestone</td>
+</tr>
+<tr>
+<td>Limite de trabalho em andamento</td>
+<td>Work in progress limit, WIP limit</td>
+</tr>
+<tr>
+<td>Estimativa</td>
+<td>Estimate</td>
+</tr>
+<tr>
+<td>Prazo</td>
+<td>Due date, deadline</td>
+</tr>
+<tr>
+<td>Trabalho técnico</td>
+<td>Technical task, chore</td>
+</tr>
+<tr>
+<td>Escopo</td>
+<td>Scope</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A coordenação avisa: a 2.0 precisa ser apresentada <strong>no fim do quarto ciclo</strong>. Copie o plano com <code>cp plano.json plano-corte.json</code>, mude o prazo para essa sexta-feira e rode <code>python cronograma.py plano-corte.json cronograma-corte.md</code>. O que passou do prazo? Monte <strong>duas</strong> propostas: uma que corta trabalhos e outra que entrega em duas partes. Escreva o recado para a coordenação, em até seis linhas, com o que ela ganha e perde em cada uma, e a sua recomendação. <em>Confira:</em> nenhuma das duas depende de a equipe trabalhar de madrugada.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ds1</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Quem é quem?</strong> Ligue: backlog, milestone, limite, fator. (a) “No máximo dois ao mesmo tempo.” (b) “Previmos 10 e levamos 13.” (c) “Tudo o que falta, em ordem.” (d) “Estas seis, até sexta.” <em>Confira:</em> é um de cada.</li>
+<li><strong>Dá para testar?</strong> (a) “O sistema deve ser rápido.” (b) “A lista abre em até 2 segundos com 200 chamados.” (c) “A busca aceita maiúsculas e minúsculas.” (d) “Melhorar o cadastro.” <em>Confira:</em> dois servem como critério de pronto. Conserte os outros dois.</li>
+<li><strong>Cabe?</strong> Equipe de 5 pessoas, 2 horas cada, fator 1,25. Quantas horas estimadas cabem? E se uma pessoa faltar? <em>Confira:</em> a diferença entre as duas respostas é 1,6 hora.</li>
+<li><strong>Que coluna?</strong> (a) O ramo existe, e o código está pela metade. (b) O pedido espera aprovação há dois dias. (c) Ninguém sabe se a escola quer. (d) Está na <code>main</code>, e ninguém conferiu o critério. <em>Confira:</em> o (c) não é <code>Fazendo</code>, e o (d) não é <code>Pronto</code>.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O trabalho gordo.</strong> Divida em fatias que alguém consiga usar: “Fazer a parte de relatórios da academia, com gráficos, filtros, PDF e envio por e-mail”. <em>Confira:</em> a primeira cabe em 5 horas e responde a uma pergunta que o dono da academia faz de verdade.</li>
+<li><strong>Dois números para a mesma coisa.</strong> Na virada das cartas, saíram 2, 2, 3 e 8. Escreva a conversa, com uma fala de quem disse 8 e uma de quem disse 2. <em>Confira:</em> depois dela, a equipe sabe algo que não sabia. Por que a média, 3,75, seria pior?</li>
+<li><strong>O plano da escola de música.</strong> Rode <code>python ../planejamento/confere_plano.py plano-quebrado.json</code>, na pasta <code>lista</code>. São <strong>6</strong> avisos. Conserte o plano sem mudar a equipe nem o fator. <em>Confira:</em> o conferidor diz OK, e você consegue explicar por que não baixou nenhuma estimativa.</li>
+<li><strong>A dependência escondida.</strong> Para uma horta comunitária: (a) mostrar quem rega hoje; (b) cadastrar as pessoas; (c) trocar o dia com outra pessoa; (d) avisar quem esqueceu; (e) mostrar o mapa da horta. Desenhe o que depende do quê. <em>Confira:</em> duas podem começar já, e a (c) não pode ser a segunda.</li>
+<li><strong>O quadro do vizinho.</strong> Olhe o quadro de outra equipe por três minutos, sem perguntar nada. Escreva o que está parado, quem está sobrecarregado e o que sai primeiro. <em>Confira:</em> mostre a eles. O que você errou é culpa sua ou do quadro?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Quanto custa o meio.</strong> Uma equipe trabalha em 4 cartões ao mesmo tempo, e cada um precisa de 2 dias de trabalho. Revezando um dia para cada, em que dia fica pronto o primeiro? E se fizer um de cada vez? <em>Confira:</em> desenhe os 8 dias nos dois jeitos. O último termina no mesmo dia. Quem ganhou?</li>
+<li><strong>O método errado.</strong> Escolha um trabalho escolar em grupo que deu errado. Que método vocês usaram, sem saber o nome? Qual teria mostrado o problema antes? <em>Confira:</em> você consegue dizer em que <strong>dia</strong> daria para perceber.</li>
+<li><strong>O pedido do chefe.</strong> No meio do ciclo, a coordenação pede um relatório “para amanhã”. Escreva a resposta, com o que você pergunta, o que oferece e o que sai do ciclo se ele entrar. <em>Confira:</em> não há a palavra “impossível”, e fica claro que nada entra de graça.</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>No papel, o cronograma.</strong> Uma equipe consegue 10 horas estimadas por ciclo. Os trabalhos: A (essencial, 6), B (importante, 4), C (essencial, 7, depende de A), D (desejável, 3), E (importante, 5, depende de B). Monte os ciclos. <em>Confira:</em> cabe em três ciclos. Depois compare com um colega: há mais de uma resposta certa?</li>
+<li><strong>O ciclo que passou.</strong> Previsto: 5, 3, 8 e 2 horas. Real: 6, 3, 14 e 2. Calcule o fator. Depois, tire o trabalho de 8 horas e calcule de novo. <em>Confira:</em> sem ele, o fator cai para 1,1. O que você perguntaria sobre aquele trabalho?</li>
+<li><strong>Escopo que incha.</strong> O pedido era “lista de presença do coral”. Em três semanas, virou lista, foto, aniversário, partitura e ranking. Escreva a frase que devia ter sido dita na primeira novidade. <em>Confira:</em> ela não diz não. Ela mostra o preço.</li>
+<li><strong>O cartão parado, em Java.</strong> Crie o <code>lista/Fluxo.java</code>, com <code>tempoMedio(List&lt;Cartao&gt; cartoes)</code>, a média de dias entre começar e terminar, e <code>parados(List&lt;Cartao&gt; cartoes, LocalDate hoje, int limite)</code>, os ids dos cartões começados há <strong>mais</strong> de <code>limite</code> dias e não terminados. O <code>Cartao.java</code> já existe. <em>Dica:</em> <code>ChronoUnit.DAYS.between</code>. <em>Confira:</em> <code>bash lista/conferir.sh Fluxo</code> mostra 6 de 6.</li>
+<li><strong>A previsão com dois finais, em Python.</strong> Crie o <code>lista/previsao.py</code>, com <code>fator(registros)</code> e <code>semanas(restante, ultimos)</code>, que devolve o melhor e o pior número de semanas, conforme o ritmo dos últimos ciclos. <em>Confira:</em> <code>pytest test_treino.py</code> mostra 8 testes passando. Por que prometer um intervalo é mais honesto?</li>
+<li><strong>O jogo do limite, em trio e no papel.</strong> Cada pessoa tem uma tarefa: um escreve, outro desenha uma borda, o terceiro confere e assina. Façam 8 fichas. Na primeira rodada, cada um passa <strong>todas</strong> de uma vez. Na segunda, passa uma por uma. Cronometrem a <strong>primeira</strong> ficha pronta e a última. <em>Confira:</em> a primeira ficha sai bem mais cedo na segunda rodada. Onde formou fila?</li>
+<li><strong>O quadro de verdade (no celular).</strong> Procure no GitHub um projeto livre que você conhece e abra as Issues. Ache uma com critério claro e uma que ninguém entenderia. <em>Confira:</em> reescreva a segunda em três linhas. Há milestones? O prazo de algum já passou?</li>
+<li><strong>A minha semana em cartões.</strong> Monte um quadro só seu, com três colunas e limite de 2 em <code>Fazendo</code>, para tudo o que você tem de entregar nesta semana. <em>Confira:</em> na sexta, conte os prontos. O que ficou parado, e era grande demais ou só chato?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>Cinema na praça.</strong> Aqui não há passo a passo. Você planeja sozinho, com <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>Um grupo de moradores passa filmes na praça uma vez por ano. Na primeira edição, um sistema simples mostrava o filme e reservava cadeiras. A segunda edição já tem data e cartaz impresso: <strong>sábado, 2 de outubro de 2027</strong>. Ivo, Mel e Téo têm 4 horas por semana cada um. Na edição passada, eles previram 20 horas e gastaram 25. A semana de 20 de setembro é de prova. Na pasta <code>oficina</code>, há o <code>entrega.json</code> e o <code>recados.txt</code>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Juntar (10 min)</td>
+<td>Na pasta <code>oficina</code>: <code>python ../planejamento/juntar.py entrega.json recados.txt</code></td>
+<td>São 9 trabalhos, e dois falam da mesma coisa</td>
+</tr>
+<tr>
+<td>2. O método (10 min)</td>
+<td>Responda às quatro perguntas do Passo 2. A data não muda. O que pode mudar?</td>
+<td>Três frases, com o que faria você trocar de método</td>
+</tr>
+<tr>
+<td>3. Valor e corte (20 min)</td>
+<td>Dê o valor, corte e escreva o motivo na <code>nota</code></td>
+<td>Pelo menos um pedido ficou <code>fora</code>, com uma pergunta para quem pediu</td>
+</tr>
+<tr>
+<td>4. Tamanho (15 min)</td>
+<td>Estime, divida e ligue as dependências</td>
+<td>Nada passa de 8 horas. Cancelar vem depois de quê?</td>
+</tr>
+<tr>
+<td>5. O ciclo (15 min)</td>
+<td>O fator, a equipe e o ciclo 1, a partir de 30 de agosto</td>
+<td>O <code>confere_plano.py</code> diz OK. Cabem 9,6 horas</td>
+</tr>
+<tr>
+<td>6. As datas (10 min)</td>
+<td>O cronograma, com prazo em 1º de outubro</td>
+<td>Todos os essenciais ficam dentro. São no máximo quatro ciclos</td>
+</tr>
+<tr>
+<td>7. A surpresa (20 min)</td>
+<td>A praça vai entrar em obra, e a sessão passa para <strong>11 de setembro</strong>. Refaça e escreva o recado ao Otto, da portaria</td>
+<td>O colega leu o seu recado e soube dizer o que o Otto perde. O pedido das cadeiras de rodas pode ser o que sai?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>O mesmo quadro, visto de outro jeito.</strong> Em <strong>Projects</strong>, crie uma segunda visão com o formato <strong>Roadmap</strong> e campos de data. O que ela mostra que o quadro esconde?</li>
+<li><strong>A fila e a matemática.</strong> Se uma equipe termina 5 cartões por semana e mantém 10 abertos, quanto tempo cada um espera, em média? Procure por “lei de Little”. O que acontece se ela passar a manter 5?</li>
+<li><strong>O manifesto.</strong> Leia os quatro valores do Manifesto Ágil, em <a href="https://agilemanifesto.org" rel="noopener">agilemanifesto.org</a>, em inglês. São quatro frases curtas. Qual deles a sua equipe mais descumpre?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>Tudo o que falta está numa lista só, e o que não vai ser feito está <code>fora</code>, com o motivo</li>
+<li>O método foi escolhido com um motivo que fala do <strong>nosso</strong> projeto</li>
+<li>O <code>confere_plano.py</code> diz OK, e o <code>cronograma.md</code> está no GitHub</li>
+<li>O quadro tem cinco colunas, limites em duas e um milestone com data</li>
+<li>Um trabalho foi da fila ao pronto, com ramo, pedido, <code>Closes</code> e aprovação de outra pessoa</li>
+<li>O README diz como trabalhamos e o que é pronto</li>
+<li>O projeto do meu grupo tem previsão até o congelamento, com os cortes escritos</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que é um backlog, e por que ele precisa ser um só?</li>
+<li>Na cascata, quando o cliente vê o sistema funcionando pela primeira vez? E em ciclos?</li>
+<li>O que quer dizer um fator de 1,4?</li>
+<li>Para que serve o limite de uma coluna?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva o critério de pronto de “avisar o professor quando o chamado for resolvido”.</li>
+<li>A equipe tem 16 horas e fator 1,6. Os essenciais somam 9 horas, e um importante tem 3. O que entra?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Estimar é perda de tempo, porque a gente sempre erra.” Responda com um argumento a favor, um contra e uma proposta.</li>
+<li>Uma equipe entrega tudo o que promete, em todos os ciclos, há meses. Isso é sempre bom sinal? Explique.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — O diário do cartão.</strong> Leve um cartão do ciclo 1 até o pronto. Conte em até uma página: a estimativa, as horas reais, onde ele ficou parado e o que a revisão mudou. Ponha os links da Issue e do pedido. Se ele não ficou pronto, conte por quê: vale o mesmo, desde que a história seja verdadeira.</p>
+<p><strong>Tarefa 2 — O plano do seu projeto.</strong> Complete o que o ateliê começou. O quadro do grupo precisa ter: uma lista única, com valor e critério de pronto; limites; os <strong>dois</strong> próximos ciclos, com responsável; e a previsão até o congelamento, com o fator de vocês. Escreva também o que foi cortado, por que e quem foi avisado.</p>
+<p><strong>Na correção, esteja pronto para:</strong> receber uma notícia ruim, como “uma pessoa do grupo faltou a semana inteira”, e replanejar o ciclo no quadro, na frente da turma, em cinco minutos.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Método</td>
+<td>A escolha é explicada pelo projeto, e não pela moda</td>
+</tr>
+<tr>
+<td>Prioridade</td>
+<td>Há cortes com motivo, e nem tudo é essencial</td>
+</tr>
+<tr>
+<td>Prazo</td>
+<td>A conta usa o fator da equipe, e o ciclo cabe</td>
+</tr>
+<tr>
+<td>Organização</td>
+<td>O quadro mostra o que está acontecendo hoje, e cada cartão pronto tem pedido e aprovação</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ds1-1"><strong>Questão SAEP DS1.1 — Média.</strong> Uma equipe de quatro pessoas corrige defeitos em sistemas de farmácias. Os pedidos chegam todos os dias, sem aviso, com tamanhos e urgências diferentes. Hoje cada técnico tem cinco correções começadas, e as farmácias reclamam que nada termina. Qual forma de trabalho é a mais adequada?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Cascata, para que todos os defeitos do ano sejam levantados antes da primeira correção.</li>
+<li><strong>B)</strong> Ciclos de quatro semanas com a lista fechada, para que nenhum pedido novo atrapalhe o ciclo.</li>
+<li><strong>C)</strong> Fluxo contínuo, com a fila ordenada por urgência e um limite de correções abertas ao mesmo tempo.</li>
+<li><strong>D)</strong> Nenhuma metodologia, porque não é possível planejar um trabalho que chega sem aviso.</li>
+</ul>
+<p class="questao" id="questao-saep-ds1-2"><strong>Questão SAEP DS1.2 — Difícil.</strong> Uma equipe tem 24 horas de trabalho no próximo ciclo. Nos ciclos anteriores, previu 40 horas e gastou 50. A lista tem: entrar com senha (essencial, 8 horas); pagamento (essencial, 10 horas, depende de entrar com senha); relatório (importante, 6 horas); e tema escuro (desejável, 3 horas). Qual conjunto a equipe deve colocar no ciclo?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Entrar com senha e pagamento.</li>
+<li><strong>B)</strong> Entrar com senha, pagamento e relatório.</li>
+<li><strong>C)</strong> Entrar com senha, relatório e tema escuro.</li>
+<li><strong>D)</strong> Pagamento, relatório e tema escuro.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>GitHub Docs</strong>, em <a href="https://docs.github.com/pt" rel="noopener">docs.github.com/pt</a>: procure “sobre os Projects”, “sobre marcos” e “vincular um pull request a um problema”.</li>
+<li><strong>SCHWABER, K.; SUTHERLAND, J.</strong> <em>Guia do Scrum</em>, edição de 2020, em português, em <a href="https://scrumguides.org" rel="noopener">scrumguides.org</a>: são poucas páginas. Leia as partes sobre a <em>Sprint</em> e a <em>Definição de Pronto</em>.</li>
+<li><strong>Capítulo <a href="../especifico1/md8.html">MD8</a>, do Específico I, e capítulos <a href="../inovacao/pn3.html">PN3</a> e <a href="../inovacao/pn4.html">PN4</a>, do livro de Inovação</strong>: dependências, fatias e ciclos. Este capítulo é a continuação deles.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> O plano diz <strong>o que</strong> vem primeiro. Ele ainda não diz <strong>com o quê</strong>. Um colega jura que tudo deveria ser refeito em Rust. Outro viu um vídeo que dizia que o PHP morreu, e o sistema da padaria da esquina roda em PHP. No <a href="ds2.html">DS2</a>, você compara as opções com critério, em vez de torcida, e defende a escolha por escrito. Até lá, abra três anúncios de vaga para programador júnior e anote as ferramentas pedidas. Quais se repetem?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Faça a conta antes de escolher</span></div>
+<p>Em questões de cronograma, uma alternativa costuma caber no tempo e esquecer o essencial, e outra traz o essencial e não cabe. Confira na ordem: quanto cabe de verdade, o que depende do quê, e só então o valor. A alternativa certa passa nas três perguntas.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="parte1.html"><span>Anterior</span><b>Parte I</b> Desenvolvimento de Sistemas</a><a class="prox" href="ds2.html"><span>Próximo</span><b>DS2</b> A stack certa para cada caso</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Uma lista só</a></li><li class="n3"><a href="#passo-2">2. Que jeito de trabalhar combina com isto?</a></li><li class="n3"><a href="#passo-3">3. Valor, corte e fatia</a></li><li class="n3"><a href="#passo-4">4. Quanto custa?</a></li><li class="n3"><a href="#passo-5">5. O primeiro ciclo e as datas</a></li><li class="n3"><a href="#passo-6">6. O quadro no GitHub</a></li><li class="n3"><a href="#passo-7">7. Um cartão, do começo ao fim</a></li><li class="n3"><a href="#passo-8">8. Ateliê do TCC: o plano que sobrou</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html" aria-current="page"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

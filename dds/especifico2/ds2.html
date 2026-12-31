@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS2 A stack certa para cada caso | Específico II</title>
+<meta name="description" content="DS2, A stack certa para cada caso. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>DS2</span></p>
+<h1>A stack certa para cada caso</h1>
+<dl><div><dt>Tempo</dt><dd>4 aulas</dd></div><div><dt>Habilidades</dt><dd>H177, H178, H179</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O que as vagas dizem</a></li><li class="n3"><a href="#passo-2">2. Onde isso vai rodar?</a></li><li class="n3"><a href="#passo-3">3. Ver o erro chegar cedo</a></li><li class="n3"><a href="#passo-4">4. Primeiro, quem sai</a></li><li class="n3"><a href="#passo-5">5. Quem disse, e quando?</a></li><li class="n3"><a href="#passo-6">6. Desempatar e registrar</a></li><li class="n3"><a href="#passo-7">7. Ateliê do TCC: trocar ou ficar?</a></li><li class="n3"><a href="#passo-8">8. Uma prova de quarenta minutos</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capDS02">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>Duas <strong>decisões registradas</strong>, de uma página cada: a stack do Help Desk 2.0 e a do projeto do seu grupo. Cada uma diz o que foi escolhido, por que as outras ficaram de fora, o que se perde e quando a escolha deve ser revista.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ds2.zip" download>Baixar os arquivos do DS2</a></p><details><summary>Ver a lista (12 arquivos)</summary><ul><li><a href="codigo/ds2/decisao/conferir_decisao.py">decisao/conferir_decisao.py</a></li><li><a href="codigo/ds2/decisao/modelo.md">decisao/modelo.md</a></li><li><a href="codigo/ds2/filtro/filtro.py">filtro/filtro.py</a></li><li><a href="codigo/ds2/filtro/opcoes.json">filtro/opcoes.json</a></li><li><a href="codigo/ds2/filtro/projeto.json">filtro/projeto.json</a></li><li><a href="codigo/ds2/lista/academia.json">lista/academia.json</a></li><li><a href="codigo/ds2/lista/confere_frete.mjs">lista/confere_frete.mjs</a></li><li><a href="codigo/ds2/lista/test_treino.py">lista/test_treino.py</a></li><li><a href="codigo/ds2/oficina/RELATOS.md">oficina/RELATOS.md</a></li><li><a href="codigo/ds2/tipos/prazo.ts">tipos/prazo.ts</a></li><li><a href="codigo/ds2/vagas/contar.py">vagas/contar.py</a></li><li><a href="codigo/ds2/vagas/vagas.txt">vagas/vagas.txt</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Você trouxe três anúncios de vaga para programador júnior. Leia em voz alta só as ferramentas, sem o nome da empresa. A turma anota no quadro cada uma que se repetir.</p>
+<p>Agora a pergunta incômoda: se uma ferramenta aparece em quase todos os anúncios, ela serve para o help desk? Pense no caminhão. Ele carrega muito, é muito usado, e ninguém vai de caminhão comprar pão. “O que o mercado pede” e “o que este projeto precisa” são duas perguntas. Hoje você responde às duas, sem misturar.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copie a pasta do capítulo para uma pasta <code>ds2</code>, no repositório de exercícios. No <a href="../especifico1/md7.html">MD7</a>, vocês escolheram a linguagem do <strong>servidor</strong> da 1.0, com critérios e pesos. Agora a escolha é maior: tela, celular, computador e um prazo de verdade.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> O que as vagas dizem</h3><p> Na pasta <code>vagas</code>, há um arquivo com seis anúncios inventados, só para testar. Rode:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>vagas
+python<span class="w"> </span>contar.py
+</pre></div>
+<div class="code plain"><pre tabindex="0">SQL           4 de 6
+Java          4 de 6
+Git           3 de 6
+</pre></div>
+<p>Java em quatro de seis? Abra o <code>vagas.txt</code> e conte com o dedo. Dá <strong>uma</strong>. O programa não travou, não reclamou e mostrou uma tabela bonita com um número errado. Procure a função <code>contar</code>: ela pergunta se o texto <code>java</code> aparece <strong>dentro</strong> da linha. Que outra ferramenta tem “java” no nome?</p>
+<p>Conserte: a linha é uma lista separada por vírgulas, então compare com cada <strong>item</strong>, inteiro. Quando o Java mostrar 1 de 6, troque os anúncios inventados pelos da turma e rode de novo. Copie só as ferramentas e a cidade. Nome de recrutador e telefone não entram.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">uma amostra não é o mercado</span></div>
+<p>Os anúncios da turma são uma <strong>amostra</strong>: poucos, da mesma semana e dos mesmos sites. Um levantamento publicado no GitHub em setembro de 2026, com 603 vagas de entrada em tecnologia, teve o SQL como a ferramenta mais citada. Compare com a sua lista. Se as duas concordam, a pista fica mais forte. Se não concordam, a pergunta é o que há de diferente na sua cidade.</p>
+</div>
+<p>Guarde o resultado. Ele ajuda a decidir o que <strong>você</strong> estuda nas férias. Para o que o <strong>help desk</strong> usa, vamos começar por outro lado.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Uma pesquisa numa página de skate perguntou o melhor esporte, e 92% responderam skate. (a) O número está errado? (b) O que ele prova? (c) Quem você precisaria ouvir para saber o esporte preferido da cidade? <em>Confira:</em> a conta está certa, e a conclusão não. Onde isso se parece com os seus anúncios?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Onde isso vai rodar?</h3><p> Um programa pode morar no navegador, no celular ou no computador, e cada casa tem uma chave diferente:</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Escolha</th>
+<th scope="col">O que é</th>
+<th scope="col">Alcança</th>
+<th scope="col">O preço</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Página web</td>
+<td>Abre por um endereço</td>
+<td>Qualquer aparelho com navegador</td>
+<td>Sem internet, em geral, não abre</td>
+</tr>
+<tr>
+<td>Página instalável (<strong>PWA</strong>)</td>
+<td>Página web com ícone, que guarda parte de si no aparelho</td>
+<td>O mesmo, e mais: funciona sem internet, se for preparada</td>
+<td>Alguns recursos do aparelho são limitados, mais ainda no iPhone</td>
+</tr>
+<tr>
+<td>Aplicativo de um código só</td>
+<td>React Native ou Flutter, por exemplo</td>
+<td>Android e iPhone, com quase tudo do aparelho</td>
+<td>Precisa instalar e passar pelas regras da loja</td>
+</tr>
+<tr>
+<td>Aplicativo nativo</td>
+<td>Kotlin no Android, Swift no iPhone</td>
+<td>Tudo o que o aparelho oferece</td>
+<td>Dois programas para escrever e manter</td>
+</tr>
+<tr>
+<td>Programa de computador</td>
+<td>Java, C#, Electron ou Tauri</td>
+<td>Arquivos, cabos e aparelhos ligados ao computador</td>
+<td>Instalar e atualizar em cada máquina</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">multiplataforma</span></div>
+<p>Um sistema é <strong>multiplataforma</strong> quando atende a mais de um tipo de aparelho. Há dois jeitos: escrever um programa para cada um, o que dá mais controle, ou escrever um código só que roda em vários, o que dá menos trabalho. A página web é o código único mais antigo de todos. O navegador é a plataforma.</p>
+</div>
+<p>A linguagem também muda de casa em casa. A <a href="ds2.html#figura-ds2-1">Figura DS2.1</a> mostra o caminho entre o que você digita e o que roda.</p>
+<figure id="figura-ds2-1"><a aria-label="Ampliar a figura DS2.1" class="ampliar" href="figuras/figDS21.webp"><img alt="Quatro caminhos. Rust, C++ e Go: o compilador confere e gera um programa para cada sistema; o erro de tipo aparece antes de rodar. Java, Kotlin e C#: o compilador confere e gera um arquivo que uma máquina virtual roda; o erro aparece antes de rodar. TypeScript: o tsc confere, os tipos saem, e o JavaScript que sobra roda no navegador ou no Node; o erro aparece antes, se alguém rodar o tsc. JavaScript, Python e PHP: o motor lê e roda direto; o erro só aparece quando a linha roda.. Do código ao aparelho. A coluna da direita é a que mais dói às três da tarde de uma sexta." height="604" loading="lazy" src="figuras/figDS21.webp" width="1600"/></a><figcaption><b>Figura DS2.1</b> Do código ao aparelho. A coluna da direita é a que mais dói às três da tarde de uma sexta.</figcaption></figure>
+<p><strong>Treino rápido (4 minutos).</strong> Página, página instalável, aplicativo ou programa de computador? (a) O cardápio de uma lanchonete, lido por QR Code. (b) O caixa de um mercado, ligado por cabo à balança e à gaveta. (c) Um jogo com gráficos pesados, vendido na loja. (d) A ficha que o agente de saúde preenche na zona rural, sem sinal. <em>Confira:</em> é um de cada. Em qual deles “instalar” faria você perder o cliente?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Ver o erro chegar cedo</h3><p> No <a href="ds4.html">DS4</a>, a tela nasce em TypeScript. Vale descobrir por quê com a mão. Abra o <code>tipos/prazo.ts</code>:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kr">type</span><span class="w"> </span><span class="nx">Chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">sala</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">horas</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">};</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">restam</span><span class="p">(</span><span class="nx">chamado</span><span class="o">:</span><span class="w"> </span><span class="kt">Chamado</span><span class="p">,</span><span class="w"> </span><span class="nx">passadas</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">chamado</span><span class="p">.</span><span class="nx">horas</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">passadas</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">doFormulario</span><span class="o">:</span><span class="w"> </span><span class="kt">Chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">sala</span><span class="o">:</span><span class="w"> </span><span class="s2">"Lab 2"</span><span class="p">,</span><span class="w"> </span><span class="nx">horas</span><span class="o">:</span><span class="w"> </span><span class="s2">"24"</span><span class="w"> </span><span class="p">};</span>
+</pre></div>
+<p>É JavaScript com anotações: depois dos dois-pontos vem o <strong>tipo</strong>, o que aquele nome pode guardar. Um campo de formulário sempre entrega texto, e alguém passou <code>"24"</code>, com aspas, onde o tipo pede número. O Node novo roda arquivos <code>.ts</code> direto. Antes de rodar, leia um trecho da documentação oficial dele, em inglês:</p>
+<blockquote>
+<p><em>“Node.js will replace TypeScript syntax with whitespace, and no type checking is performed.”</em></p>
+<p>Documentação do Node.js, <em>Modules: TypeScript</em>, licença MIT.</p>
+</blockquote>
+<p>Palavras para ajudar: <em>replace… with whitespace</em> é trocar por espaço em branco; <em>type checking</em> é a conferência dos tipos; <em>is performed</em> quer dizer “é feita”. <strong>O Node vai avisar do erro?</strong> Escreva o seu palpite e rode:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>../tipos
+node<span class="w"> </span>prazo.ts
+</pre></div>
+<div class="code plain"><pre tabindex="0">Lab 2: restam 240 horas
+</pre></div>
+<p>Dez dias, para um chamado que vence hoje. O texto <code>"24"</code> com <code>+ 1</code> virou <code>"241"</code>, e menos 1 deu 240. Nenhum aviso. Agora chame quem confere:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">npm<span class="w"> </span>init<span class="w"> </span>-y
+npm<span class="w"> </span>install<span class="w"> </span>typescript
+npx<span class="w"> </span>tsc<span class="w"> </span>--noEmit<span class="w"> </span>prazo.ts
+</pre></div>
+<div class="code plain"><pre tabindex="0">prazo.ts(8,48): error TS2322: Type 'string' is not assignable to type 'number'.
+</pre></div>
+<p>Linha 8, coluna 48, antes de alguém ver a tela. Conserte com <code>Number("24")</code> e rode os dois de novo. Agora dá 24 horas.</p>
+<p>O <strong>npm</strong> é quem busca bibliotecas do JavaScript. Ele criou a pasta <code>node_modules</code>, com dezenas de megabytes. Ponha <code>node_modules/</code> no <code>.gitignore</code> antes do próximo commit.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">o tipo não é guarda de porta</span></div>
+<p>O <code>tsc</code> confere o que <strong>vocês</strong> escreveram. Quando o programa roda, os tipos já sumiram. O que chega de fora, como um formulário ou a resposta de um servidor, continua precisando de conferência. Tipo evita engano da equipe. Não evita dado ruim.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Primeiro, quem sai</h3><p> No <a href="../especifico1/md7.html">MD7</a>, a tabela de pesos comparou linguagens. Ela tem um defeito: uma opção que <strong>não serve</strong> ainda ganha pontos por ser famosa. Então a ordem é a da <a href="ds2.html#figura-ds2-2">Figura DS2.2</a>.</p>
+<figure id="figura-ds2-2"><a aria-label="Ampliar a figura DS2.2" class="ampliar" href="figuras/figDS22.webp"><img alt="Cinco cartões, cada vez menores. Um, exigir: o que o projeto precisa, com a origem; nove opções. Dois, eliminar: quem não atende sai, sem discussão; três opções. Três, conferir: site oficial, com versão, suporte, licença e limite; três opções. Quatro, desempatar: o que a equipe já sabe e já tem pronto; duas escolhas. Cinco, registrar: por que, por que não as outras e quando rever; uma página.. Do monte de opções à página escrita. O gosto pessoal não tem cartão." height="506" loading="lazy" src="figuras/figDS22.webp" width="1600"/></a><figcaption><b>Figura DS2.2</b> Do monte de opções à página escrita. O gosto pessoal não tem cartão.</figcaption></figure>
+<p>Na pasta <code>filtro</code>, o <code>opcoes.json</code> descreve nove opções, e o <code>projeto.json</code> tem só duas exigências. Rode <code>python filtro.py</code>: três telas já saem, porque o <strong>RNF05</strong> manda abrir no navegador, sem instalar nada.</p>
+<p>Em trio, completem o <code>projeto.json</code> com as exigências do help desk. Cada uma tem quatro campos:</p>
+<div class="code json"><div class="cbar"><span>JSON</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span><span class="w"> </span><span class="nt">"parte"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tela"</span><span class="p">,</span><span class="w"> </span><span class="nt">"precisa"</span><span class="p">:</span><span class="w"> </span><span class="s2">"funciona sem internet"</span><span class="p">,</span><span class="w"> </span><span class="nt">"origem"</span><span class="p">:</span><span class="w"> </span><span class="s2">"recado P1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"elimina"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+</pre></div>
+<p>O texto de <code>precisa</code> é um dos nomes que estão em <code>fatos</code>, no <code>opcoes.json</code>. Procurem nos recados do <a href="ds1.html">DS1</a>, nos RNFs e no RF07. Para cada uma, decidam: isto <strong>elimina</strong> ou só <strong>pesa</strong>? “Avisar com a tela fechada” é desejável ou indispensável? “A turma já usou” elimina? Com um ano inteiro pela frente, talvez não. Com a 2.0 marcada para dezembro, pensem bem.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">toda exigência tem dono</span></div>
+<p>O campo <code>origem</code> existe para uma pergunta: “quem pediu isso?”. Se a resposta for “eu acho importante”, a exigência é sua, e não do projeto. Pode até ficar, sem o poder de eliminar ninguém.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Uma escola de natação quer marcar presença na beira da piscina, com um tablet que ela já tem, sem internet. Elimina ou pesa? (a) Funcionar sem internet. (b) Ter botões grandes. (c) Usar a linguagem que o programador prefere. (d) Rodar no tablet que já existe. <em>Confira:</em> dois eliminam. Um dos outros nem devia estar na lista da escola.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Quem disse, e quando?</h3><p> Olhem a linha <code>CONFIRA DE NOVO</code>. Os dados do <code>opcoes.json</code> são de 26 de dezembro de 2026, quando este capítulo foi escrito. Depois de 180 dias, o programa deixa de confiar neles, e vocês também devem.</p>
+<p>Dividam as opções que ficaram. Para cada uma, abram o <strong>site oficial</strong> e anotem quatro coisas: a versão atual; até quando ela recebe correções; a licença; o limite do plano gratuito, se houver. Corrijam o arquivo, com a data de hoje em <code>conferido_em</code>.</p>
+<p>Um exemplo que surpreende: a linha 4.2 do Spring Boot, que vocês vão usar no <a href="ds3.html">DS3</a>, tem correção gratuita prevista só até <strong>dezembro de 2027</strong>. Isso não elimina a ferramenta, porque sai uma linha nova a cada seis meses, mais ou menos, e a troca costuma ser pequena. Mas alguém precisa fazer essa troca. Escolher uma ferramenta é também escolher um trabalho futuro.</p>
+<p>E o Rust? Continua ótimo naquilo que faz bem: programas que não podem ser lentos nem travar. E o PHP? Está vivo: a versão 8.6 saiu em novembro de 2026 e recebe correções até 2030. Os dois saem do help desk 2.0 pelo <strong>mesmo</strong> motivo, que é o prazo com uma equipe que nunca os usou. Não é por serem ruins.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Desempatar e registrar</h3><p> Devem sobrar duas ou três opções. Nenhuma está errada. Agora, e só agora, entra o que a equipe já tem: o que vocês sabem, as classes prontas, os testes que passam.</p>
+<p>No <code>helpdesk-app</code>, criem o ramo <code>decisao-2</code>, a pasta <code>decisoes</code> e, dentro dela, o arquivo <code>0002-stack.md</code>, a partir do <code>decisao/modelo.md</code>. Copiem junto o <code>conferir_decisao.py</code>. A decisão 1 é a do <a href="../especifico1/md7.html">MD7</a>. São cinco partes: <strong>Contexto</strong>, <strong>Decisão</strong>, <strong>Alternativas</strong>, <strong>Consequências</strong> e <strong>Rever quando</strong>. A última é a que quase todo mundo esquece. Ela diz que notícia faria vocês mudarem de ideia. Confiram:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>conferir_decisao.py<span class="w"> </span><span class="m">0002</span>-stack.md
+</pre></div>
+<p>O programa cobra duas alternativas, o que <strong>ganhamos</strong> e o que <strong>perdemos</strong>. E implica com palavras de enfeite: “moderna” não é motivo. Moderna em quê?</p>
+<p>O curso segue com <strong>Java e Spring Boot</strong> no servidor, <strong>React com TypeScript</strong> na tela, como página instalável, e <strong>PostgreSQL</strong>. As classes e os testes da 1.0 continuam valendo, e as duas pontas apontam erros de tipo antes de rodar. O preço: são duas linguagens para manter. Se a sua equipe chegou a outra stack que passou no filtro, escreva a sua como alternativa e diga o que teria de ser verdade para ela ganhar. Abram o pedido, com <code>Closes</code> e o número da Issue, e peçam revisão.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Ateliê do TCC: trocar ou ficar?</h3><p> As próximas duas aulas são do projeto do grupo. Vocês já escolheram tecnologias no <a href="../inovacao/mi3.html">MI3</a> e já têm código. A pergunta de hoje <strong>não</strong> é “qual seria a escolha ideal?”. É “há motivo para trocar agora?”.</p>
+<p>Façam o <code>projeto.json</code> do grupo e rodem o filtro. Depois:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">O filtro disse</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A nossa escolha <strong>fica</strong></td>
+<td>Não troquem. Uma ferramenta mais bonita não paga o que já funciona</td>
+</tr>
+<tr>
+<td>Fica, com um <strong>cuidado</strong></td>
+<td>Testem esse ponto <strong>hoje</strong>, no aparelho de verdade</td>
+</tr>
+<tr>
+<td>A nossa escolha <strong>sai</strong></td>
+<td>Confiram se a exigência é real. Se for, façam a conta da troca</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A conta da troca:</strong> horas para refazer o que existe, mais horas para aprender, vezes o fator do <a href="ds1.html">DS1</a>. Comparem com as horas que restam até o congelamento. Se passar da metade, a troca custa o projeto. Procurem uma saída menor, como trocar só a parte que falhou.</p>
+<p>“Mas eu queria usar React no TCC.” Boa vontade não falta, e o React começa no <a href="ds4.html">DS4</a>, daqui a uma ou duas semanas. Dá para fazer <strong>uma</strong> tela nova nele, sem mexer nas que funcionam. Escrevam isso como uma fatia, com tamanho, e deixem o quadro decidir.</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Uma prova de quarenta minutos</h3><p> Escolham a dúvida que mais assusta na stack de vocês. A câmera funciona no telefone da pessoa? O texto digitado sobrevive sem internet? O sistema abre no computador do lugar? Façam o <strong>menor</strong> programa que responda, num ramo à parte, com hora para acabar. Ao fim dos quarenta minutos, ele responde sim, não ou “não deu para saber”, e isso também é resposta.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">código de prova é descartável</span></div>
+<p>Esse programinha se chama <em>spike</em>. Ele pode ser feio, porque vai para o lixo. O que fica é a resposta, escrita no registro. O perigo é gostar dele e juntar na <code>main</code> por pena.</p>
+</div>
+<p>Registrem a decisão do grupo com o mesmo modelo, e o resultado da prova dentro de <strong>Consequências</strong>. Troquem com outro grupo. Ele lê em dois minutos e faz <strong>uma</strong> pergunta difícil. Se a resposta não estiver no papel, ela entra.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Um grupo gastou 30 horas num aplicativo de caronas. Refazer em outra tecnologia custa 20 horas, mais 10 para aprender, com fator 1,5. Restam 50 horas até o congelamento. (a) Quanto custa a troca? (b) Quanto sobra para o resto? (c) As 30 horas já gastas entram na conta? <em>Confira:</em> a troca custa 45 horas. A (c) é a pegadinha: o que já foi gasto não volta, trocando ou não.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>node prazo.ts</code> dá <code>Unknown file extension ".ts"</code></td>
+<td>O Node é antigo</td>
+<td>Use o da pasta <code>ferramentas</code>, versão 24 ou mais nova</td>
+</tr>
+<tr>
+<td><code>npm install</code> para com <code>SELF_SIGNED_CERT_IN_CHAIN</code> ou parecido</td>
+<td>A rede da escola inspeciona a conexão</td>
+<td>Rode <code>export NODE_USE_SYSTEM_CA=1</code> e tente de novo. Não desligue a verificação de segurança</td>
+</tr>
+<tr>
+<td>O filtro escreve <code>PESQUISE</code> para todos</td>
+<td>O texto de <code>precisa</code> não é igual ao de <code>fatos</code></td>
+<td>Copie e cole o nome</td>
+</tr>
+<tr>
+<td>Todas as opções saíram</td>
+<td>Tudo foi marcado como eliminatório</td>
+<td>Pergunte de cada uma: “sem isso, o projeto não existe?”</td>
+</tr>
+<tr>
+<td>Só sobrou a favorita</td>
+<td>As exigências foram escritas depois da escolha</td>
+<td>Troque de papel: quem defende a favorita escreve a defesa da segunda</td>
+</tr>
+<tr>
+<td>A pasta <code>node_modules</code> foi para o GitHub</td>
+<td>Faltou o <code>.gitignore</code> antes do commit</td>
+<td>Ponha a linha e rode <code>git rm -r --cached node_modules</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “até quando o Spring Boot 4.2 recebe correção gratuita?”. Anote a resposta e a fonte que ela deu. Depois abra a fonte. Ela existe? Diz isso? Uma IA aprende até certa data, e versões mudam depois. Data, versão, preço e limite você confere no site oficial, sempre.</p>
+<p>Ela é boa no papel de adversária. Cole a sua decisão, sem dado pessoal, e peça: “você trabalha na equipe que preferia a segunda opção. Faça três perguntas que eu não saiba responder”. Se alguma acertar, o registro melhora.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Escolha um aplicativo que você usa e que também tem página na internet. Faça a <strong>mesma</strong> tarefa nos dois, por exemplo, achar um pedido antigo. Depois ligue o modo avião e tente outra vez. O que só o aplicativo conseguiu? Valeu o espaço que ele ocupa?</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pilha de tecnologias</td>
+<td>Stack</td>
+</tr>
+<tr>
+<td>Multiplataforma</td>
+<td>Cross-platform</td>
+</tr>
+<tr>
+<td>Nativo</td>
+<td>Native</td>
+</tr>
+<tr>
+<td>Página web instalável</td>
+<td>Progressive web app (PWA)</td>
+</tr>
+<tr>
+<td>Conferência de tipos</td>
+<td>Type checking</td>
+</tr>
+<tr>
+<td>Fim do suporte</td>
+<td>End of life (EOL)</td>
+</tr>
+<tr>
+<td>Gerenciador de pacotes</td>
+<td>Package manager</td>
+</tr>
+<tr>
+<td>Prova curta e descartável</td>
+<td>Spike</td>
+</tr>
+<tr>
+<td>Registro de decisão</td>
+<td>Architecture decision record (ADR)</td>
+</tr>
+<tr>
+<td>Custo que já passou</td>
+<td>Sunk cost</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Defenda o outro lado. Sorteie uma opção que o filtro <strong>eliminou</strong> e invente um cliente para quem ela seria a escolha certa. Escreva o <code>projeto.json</code> dele, com pelo menos quatro exigências e a origem de cada uma. <em>Confira:</em> o <code>filtro.py</code> deixa a sua opção e elimina a do help desk, e um colega acha o cliente possível de verdade. “Um cliente que ama Rust” não vale.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ds2</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Elimina, pesa ou enfeita?</strong> Para uma locadora de bicicletas: (a) “precisa abrir a trava pelo telefone”; (b) “a linguagem é elegante”; (c) “seria bom ter modo escuro”; (d) “o dono só tem Android”. <em>Confira:</em> dois eliminam, um pesa e um enfeita.</li>
+<li><strong>Quem confere?</strong> Diga quando o erro aparece: um texto no lugar de um número em (a) Java; (b) Python; (c) TypeScript, rodado só com o Node; (d) TypeScript, conferido com o <code>tsc</code>. <em>Confira:</em> dois aparecem antes de rodar.</li>
+<li><strong>Que casa?</strong> Ligue a linguagem ao lugar em que ela é a escolha mais comum: Swift, Kotlin, JavaScript, SQL. Lugares: navegador, banco, iPhone, Android. <em>Confira:</em> é um de cada. Qual delas também aparece em servidores?</li>
+<li><strong>Fonte boa ou fraca?</strong> Para saber até quando o PHP 8.6 recebe correções: (a) um vídeo de 2024; (b) a página de versões do <a href="https://php.net" rel="noopener">php.net</a>; (c) a resposta de uma IA, sem fonte; (d) o comentário de um colega. <em>Confira:</em> uma serve sozinha. As outras servem para quê?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O número bonito e errado.</strong> Crie um <code>vagas.txt</code> de quatro linhas em que o <code>contar.py</code> original erra também a contagem de <code>Git</code>. <em>Dica:</em> há nomes de sites que começam assim. <em>Confira:</em> o seu programa consertado acerta.</li>
+<li><strong>Traduza o pedido.</strong> Transforme em exigência, com <code>precisa</code>, <code>origem</code> e <code>elimina</code>: “minha avó tem que conseguir usar”, “não pode cair no dia da matrícula” e “o porteiro não tem e-mail”. <em>Confira:</em> uma delas não fala de tecnologia nenhuma. Fala de quê?</li>
+<li><strong>A academia do bairro.</strong> Rode <code>python ../filtro/filtro.py academia.json ../filtro/opcoes.json</code>, na pasta <code>lista</code>. Leia o que ficou e escolha tela e servidor. <em>Confira:</em> a tela tem um cuidado ou um preço, e você sabe dizer qual. Por que a página comum saiu e a instalável não?</li>
+<li><strong>Duas consequências.</strong> Para cada escolha, escreva uma coisa que se ganha e uma que se perde: (a) um código só para Android e iPhone; (b) duas linguagens na mesma equipe; (c) a ferramenta lançada no mês passado. <em>Confira:</em> nenhuma perda é “nenhuma”.</li>
+<li><strong>A decisão do vizinho.</strong> Leia o <code>0002-stack.md</code> de outra equipe e escreva a pergunta que ele não responde. <em>Confira:</em> a equipe acrescentou uma linha por sua causa.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>O sistema que ninguém quer trocar.</strong> Uma padaria usa há doze anos um programa em PHP antigo, que funciona. A versão não recebe correção desde 2019. Quando trocar, e por quê? <em>Confira:</em> a sua resposta fala de risco, custo e momento, e não de vergonha.</li>
+<li><strong>Uma linguagem só.</strong> “Se tudo fosse TypeScript, tela e servidor, a equipe aprenderia metade.” Escreva o ponto forte e o ponto fraco disso para <strong>este</strong> help desk. <em>Confira:</em> o ponto fraco cita algo que já existe no <code>helpdesk-app</code>.</li>
+<li><strong>Rever quando.</strong> Escreva três sinais que fariam a 2.0 trocar de stack: um técnico, um de gente e um de dinheiro. <em>Confira:</em> cada um pode ser percebido por alguém, numa data. “Quando ficar ruim” não vale.</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>A família na mesma mesa.</strong> Monte uma tabela com cinco linguagens que você conhece de nome: como roda, onde é comum e quando aponta o erro de tipo. <em>Confira:</em> use a <a href="ds2.html#figura-ds2-1">Figura DS2.1</a> e o site oficial. Uma cabe em duas linhas da figura. Qual?</li>
+<li><strong>O preço de instalar.</strong> Pergunte a três pessoas de casa quando instalaram um aplicativo novo pela última vez, e por quê. <em>Confira:</em> três frases, sem nome. O que isso diz sobre um sistema usado uma vez por mês?</li>
+<li><strong>Traduza a placa.</strong> Leia em inglês: <em>“Active support until: 31 Dec 2028. Security support until: 31 Dec 2030.”</em> O que muda entre as duas datas? <em>Confira:</em> é a linha do PHP 8.6. Em 2029, um erro que não é de segurança será corrigido?</li>
+<li><strong>O frete, em TypeScript.</strong> Crie o <code>lista/frete.ts</code>, com o tipo <code>Veiculo</code>, que só aceita <code>"bicicleta"</code>, <code>"moto"</code> ou <code>"carro"</code>, e a função exportada <code>minutos(veiculo, km)</code>. São 4 minutos por quilômetro de bicicleta, 1,5 de moto e 2 de carro, arredondando para cima. <em>Dica:</em> <code>type Cor = "azul" | "verde"</code> só aceita dois textos. <em>Confira:</em> <code>node confere_frete.mjs</code> mostra 6 de 6. Depois acrescente uma chamada com <code>"aviao"</code> e, na pasta <code>tipos</code>, rode <code>npx tsc --noEmit ../lista/frete.ts</code>.</li>
+<li><strong>O vigia do suporte, em Python.</strong> Crie o <code>lista/suporte.py</code>, com <code>situacao(fim, hoje)</code>: <code>"sem suporte"</code>, se a data passou; <code>"troque já"</code>, até 180 dias; <code>"planeje"</code>, até 365; <code>"tranquilo"</code>, depois disso; e <code>"pesquise"</code>, se a data for <code>None</code>. <em>Confira:</em> <code>pytest test_treino.py</code> mostra 8 testes passando.</li>
+<li><strong>O júri, em trio e sem tela.</strong> Um defende o aplicativo, outro defende a página, e o terceiro é a dona de uma floricultura, com um pedido escrito em segredo. Três minutos para cada um, e só vale argumento que responda a uma pergunta da dona. <em>Confira:</em> ela escolhe e diz qual <strong>pergunta</strong> decidiu. Troquem os papéis.</li>
+<li><strong>O que tem por baixo (no celular).</strong> Nos ajustes de um aplicativo, procure “Licenças” ou “Softwares de código aberto”. <em>Confira:</em> anote três nomes e descubra o que um deles faz. Quantas pessoas você acha que escreveram o aplicativo inteiro?</li>
+<li><strong>O meu plano de estudo.</strong> Com a contagem de vagas consertada, escolha <strong>uma</strong> ferramenta que você ainda não conhece e escreva o que fará com ela em quatro horas. <em>Confira:</em> no fim das quatro horas existe algo que se pode mostrar. “Assistir a um curso” não conta.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A cooperativa Volta ao Mundo.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>Vinte pessoas recolhem recicláveis num bairro. Os seis relatos estão no <code>oficina/RELATOS.md</code>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Exigências (15 min)</td>
+<td>O <code>projeto.json</code> da cooperativa, com o número do relato na <code>origem</code></td>
+<td>Os seis relatos aparecem, e nem todos eliminam</td>
+</tr>
+<tr>
+<td>2. Filtro (10 min)</td>
+<td>Rode com o <code>opcoes.json</code> e leia os cuidados</td>
+<td>Ficou mais de uma tela. A balança e a rua talvez peçam coisas diferentes</td>
+</tr>
+<tr>
+<td>3. Duas partes (15 min)</td>
+<td>Quem usa o quê, na rua e no galpão? Um sistema ou dois?</td>
+<td>Você sabe dizer onde os dois se encontram</td>
+</tr>
+<tr>
+<td>4. Conferir (15 min)</td>
+<td>Site oficial de duas opções: versão, suporte, licença, limite</td>
+<td>Data de hoje em <code>conferido_em</code>, com o endereço da fonte</td>
+</tr>
+<tr>
+<td>5. Registrar (20 min)</td>
+<td>A decisão, com o modelo</td>
+<td>O conferidor diz OK. O relato 6 aparece nas consequências</td>
+</tr>
+<tr>
+<td>6. A prova (10 min)</td>
+<td>Descreva a prova de quarenta minutos mais importante, sem fazê-la</td>
+<td>Ela tem uma pergunta, um aparelho e um resultado possível de “não”</td>
+</tr>
+<tr>
+<td>7. A surpresa (15 min)</td>
+<td>A prefeitura oferece doze telefones novos, todos iguais, com um aplicativo dela já instalado. O que muda?</td>
+<td>Um colega leu a sua resposta e achou uma pergunta a fazer à prefeitura</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>O <code>tsc</code> mais bravo.</strong> Rode <code>npx tsc --init</code> e leia o <code>tsconfig.json</code> que nasceu. O que faz a opção <code>strict</code>? Procure uma explicação oficial e escreva com as suas palavras.</li>
+<li><strong>A mesma tela, três casas.</strong> Procure na documentação do <strong>Tauri</strong> e do <strong>React Native</strong> o que cada um aproveita de uma página em React. Não é a mesma resposta.</li>
+<li><strong>Quem paga a conta?</strong> Escolha uma ferramenta livre da sua stack e descubra quem a mantém: uma empresa, uma fundação ou poucas pessoas. O que aconteceria com o help desk se parassem amanhã?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O <code>contar.py</code> acerta o Java, e os anúncios da turma foram contados</li>
+<li>Vi o mesmo erro passar no Node e ser pego pelo <code>tsc</code></li>
+<li>Cada exigência do help desk tem origem, e sei quais eliminam</li>
+<li>As opções que ficaram foram conferidas no site oficial, com a data de hoje</li>
+<li>O <code>0002-stack.md</code> entrou por um pedido aprovado e diz o que se perde</li>
+<li>O projeto do grupo tem a sua decisão, com o resultado de uma prova curta</li>
+<li>A <code>node_modules</code> não foi para o GitHub</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que quer dizer multiplataforma?</li>
+<li>O que uma página instalável tem que uma página comum não tem?</li>
+<li>Por que o Node rodou o <code>prazo.ts</code> sem reclamar?</li>
+<li>O que é o fim do suporte de uma versão?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Dê um exemplo de exigência que elimina e um de exigência que pesa, para um sistema de senhas de um posto de saúde.</li>
+<li>Escreva a parte “Rever quando” da escolha de um celular novo.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“React é a mais pedida nas vagas, então todo projeto do curso deve usar React.” Responda com um argumento a favor, um contra e uma proposta.</li>
+<li>Uma equipe escolheu bem, com critérios e fontes, e dois anos depois a ferramenta foi abandonada. A decisão foi ruim? Explique.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — A entrevista com a ferramenta.</strong> Escolha uma ferramenta que apareceu nos anúncios e que você não conhece. Em uma página: para que serve, quem mantém, versão atual, até quando tem suporte, licença, um caso em que você a usaria e um em que não. Cada dado leva o endereço do site oficial e a data em que você olhou.</p>
+<p><strong>Tarefa 2 — A decisão do seu projeto.</strong> Termine o registro começado no ateliê. Ele precisa ter: as exigências com origem; pelo menos duas alternativas de verdade; o que se ganha e o que se perde; o resultado da prova curta; e quando rever. Se o grupo decidiu ficar com o que tinha, ótimo. Escrevam por que ficar foi uma <strong>decisão</strong>, e não preguiça.</p>
+<p><strong>Na correção, esteja pronto para:</strong> ouvir uma exigência nova, como “agora precisa funcionar sem internet”, e dizer em dois minutos o que cai, o que fica e o que vocês testariam primeiro.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exigências</td>
+<td>Cada uma tem origem, e só elimina o que é indispensável</td>
+</tr>
+<tr>
+<td>Alternativas</td>
+<td>Duas que serviriam, com o motivo honesto de terem saído</td>
+</tr>
+<tr>
+<td>Fontes</td>
+<td>Versão, suporte e limite vêm do site oficial, com data</td>
+</tr>
+<tr>
+<td>Consequências</td>
+<td>Diz o que se perde, traz o resultado da prova e quando rever</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ds2-1"><strong>Questão SAEP DS2.1 — Média.</strong> Uma clínica quer que os pacientes confirmem a consulta. Eles usam aparelhos variados, recebem o endereço por mensagem e fazem isso uma ou duas vezes por ano. A clínica não quer que ninguém precise instalar nada. Qual opção atende ao requisito?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Um aplicativo nativo em Kotlin e outro em Swift, porque aproveitam melhor cada aparelho.</li>
+<li><strong>B)</strong> Um programa de computador em Java, porque roda em vários sistemas operacionais.</li>
+<li><strong>C)</strong> Um aplicativo em React Native, porque um código só atende a Android e iPhone.</li>
+<li><strong>D)</strong> Uma página web que se ajusta ao tamanho da tela, porque abre pelo endereço em qualquer navegador.</li>
+</ul>
+<p class="questao" id="questao-saep-ds2-2"><strong>Questão SAEP DS2.2 — Difícil.</strong> Uma equipe de três pessoas, que domina Java, tem quatro meses para entregar um sistema de protocolo. Requisitos não funcionais: apontar erros de tipo antes da execução, usar o PostgreSQL que já existe e receber correções de segurança por pelo menos três anos. A equipe levantou quatro propostas. Qual atende a todos os requisitos com o menor risco para o prazo?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> JavaScript no servidor, sem TypeScript, porque é a linguagem mais usada nas pesquisas.</li>
+<li><strong>B)</strong> Java, numa versão com suporte previsto por mais seis anos, com o PostgreSQL atual.</li>
+<li><strong>C)</strong> Rust, que aponta erros de tipo antes de rodar e é mais rápido, com o PostgreSQL atual.</li>
+<li><strong>D)</strong> Java, na mesma versão da proposta B, trocando o banco por outro mais novo.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>TypeScript</strong>, <em>TypeScript for JavaScript Programmers</em>, em <a href="https://typescriptlang.org/docs" rel="noopener">typescriptlang.org/docs</a>, em inglês: cinco minutos de leitura que preparam o <a href="ds4.html">DS4</a>.</li>
+<li><strong>MDN Web Docs</strong>, em <a href="https://developer.mozilla.org/pt-BR" rel="noopener">developer.mozilla.org/pt-BR</a>: procure “Progressive web apps”.</li>
+<li><strong>endoflife.date</strong>: reúne as datas de fim de suporte de centenas de ferramentas. É um atalho para achar, e a página oficial é quem confirma.</li>
+<li><strong>Capítulo <a href="../especifico1/md7.html">MD7</a>, do Específico I, e capítulo <a href="../inovacao/mi3.html">MI3</a>, do livro de Inovação</strong>: a decisão 1 do help desk e a primeira escolha do seu grupo.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> A decisão diz Spring Boot. O servidor da 1.0 vocês escreveram quase à mão: cada rota, cada texto que virava JSON, cada conexão com o banco. No <a href="ds3.html">DS3</a>, uma dezena de linhas faz boa parte disso. Parece mágica, e mágica no código é um problema quando quebra. Antes da aula, abra o <code>Servidor.java</code> da 1.0 e conte quantas linhas existem só para receber um pedido e devolver uma resposta. Guarde o número.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Risque antes de escolher</span></div>
+<p>Em questões de tecnologia, as alternativas erradas costumam trazer uma qualidade verdadeira: mais rápida, mais usada, mais nova. Volte ao enunciado e risque quem descumpre <strong>um</strong> requisito, por mais qualidades que tenha. Só compare o que sobrou.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ds1.html"><span>Anterior</span><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a><a class="prox" href="ds3.html"><span>Próximo</span><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O que as vagas dizem</a></li><li class="n3"><a href="#passo-2">2. Onde isso vai rodar?</a></li><li class="n3"><a href="#passo-3">3. Ver o erro chegar cedo</a></li><li class="n3"><a href="#passo-4">4. Primeiro, quem sai</a></li><li class="n3"><a href="#passo-5">5. Quem disse, e quando?</a></li><li class="n3"><a href="#passo-6">6. Desempatar e registrar</a></li><li class="n3"><a href="#passo-7">7. Ateliê do TCC: trocar ou ficar?</a></li><li class="n3"><a href="#passo-8">8. Uma prova de quarenta minutos</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html" aria-current="page"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TS1 O que é testar: níveis, tipos, normas e ferramentas | Específico II</title>
+<meta name="description" content="TS1, O que é testar: níveis, tipos, normas e ferramentas. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>TS1</span></p>
+<h1>O que é testar: níveis, tipos, normas e ferramentas</h1>
+<dl><div><dt>Tempo</dt><dd>9 aulas</dd></div><div><dt>Habilidades</dt><dd>H122, H123</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Provocar uma falha</a></li><li class="n3"><a href="#passo-2">2. Por que ninguém testa tudo</a></li><li class="n3"><a href="#passo-3">3. De que altura você olha</a></li><li class="n3"><a href="#passo-4">4. O que você procura</a></li><li class="n3"><a href="#passo-5">5. Normas e ferramentas</a></li><li class="n3"><a href="#passo-6">6. Explorar com uma missão</a></li><li class="n3"><a href="#passo-7">7. O mapa do que ninguém olhou</a></li><li class="n3"><a href="#passo-8">8. A 1.0 de vocês</a></li><li class="n3"><a href="#passo-9">9. Testou o bastante?</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capTS01">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>A <strong>primeira exploração do Help Desk 1.0</strong>: três sessões curtas, cada uma com uma missão escrita, e a lista do que vocês acharam. Cada achado diz como repetir, o que era esperado, o que aconteceu e de onde veio a expectativa. No fim, um mapa mostra o que ninguém olhou ainda.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ts1.zip" download>Baixar os arquivos do TS1</a></p><details><summary>Ver a lista (24 arquivos)</summary><ul><li><a href="codigo/ts1/caca/REGRAS.md">caca/REGRAS.md</a></li><li><a href="codigo/ts1/caca/helpdesk-treino.jar">caca/helpdesk-treino.jar</a></li><li><a href="codigo/ts1/caca/ligar.bat">caca/ligar.bat</a></li><li><a href="codigo/ts1/caca/ligar.sh">caca/ligar.sh</a></li><li><a href="codigo/ts1/caca/web/api.js">caca/web/api.js</a></li><li><a href="codigo/ts1/caca/web/chamado.html">caca/web/chamado.html</a></li><li><a href="codigo/ts1/caca/web/detalhe.js">caca/web/detalhe.js</a></li><li><a href="codigo/ts1/caca/web/estilo.css">caca/web/estilo.css</a></li><li><a href="codigo/ts1/caca/web/fila.html">caca/web/fila.html</a></li><li><a href="codigo/ts1/caca/web/fila.js">caca/web/fila.js</a></li><li><a href="codigo/ts1/caca/web/novo.html">caca/web/novo.html</a></li><li><a href="codigo/ts1/caca/web/novo.js">caca/web/novo.js</a></li><li><a href="codigo/ts1/caca/web/regras.js">caca/web/regras.js</a></li><li><a href="codigo/ts1/exploracao/CARTA.md">exploracao/CARTA.md</a></li><li><a href="codigo/ts1/exploracao/achados.csv">exploracao/achados.csv</a></li><li><a href="codigo/ts1/exploracao/mapa.py">exploracao/mapa.py</a></li><li><a href="codigo/ts1/exploracao/sessoes.csv">exploracao/sessoes.csv</a></li><li><a href="codigo/ts1/exploracao/test_mapa.py">exploracao/test_mapa.py</a></li><li><a href="codigo/ts1/lista/estacionamento.py">lista/estacionamento.py</a></li><li><a href="codigo/ts1/lista/test_combinacoes.py">lista/test_combinacoes.py</a></li><li><a href="codigo/ts1/lista/test_estacionamento.py">lista/test_estacionamento.py</a></li><li><a href="codigo/ts1/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ts1/oficina/index.html">oficina/index.html</a></li><li><a href="codigo/ts1/oficina/preco.js">oficina/preco.js</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Alguém devolve a sua chave e diz: “já testei, funciona”. Você perguntaria o quê?</p>
+<p>Talvez: testou em qual porta? Girou até o fim? Por dentro e por fora? “Testei” parece uma resposta e é só o começo de uma conversa. Escreva num papel três coisas que você faria para testar <strong>uma caneta</strong>. Guarde. No Passo 4, você vai descobrir que tipo de teste cada uma é.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copie a pasta <code>codigo-TS1</code> do material para o seu computador, com o nome <code>ts1</code>. Ela tem quatro partes: <code>caca</code>, <code>exploracao</code>, <code>lista</code> e <code>oficina</code>.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Provocar uma falha</h3><p> A pasta <code>caca</code> traz uma <strong>versão de treino</strong> do Help Desk 1.0. É o sistema que vocês conhecem, com defeitos colocados de propósito. Não vamos dizer quantos.</p>
+<p>Abra a pasta <code>ts1/caca</code> no VS Code e, no terminal:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">java<span class="w"> </span>-jar<span class="w"> </span>helpdesk-treino.jar
+</pre></div>
+<p>A mensagem final diz <code>Ligado em http://localhost:8090</code>. Tudo fica na memória: ao desligar com <code>Ctrl+C</code> e ligar de novo, os mesmos cinco chamados voltam. Para um testador, isso vale ouro. Você sempre sabe como era o começo.</p>
+<p>Leia a regra R2 no <code>REGRAS.md</code>. Ela diz que o problema tem <strong>de 5 a 300 letras</strong>. Agora abra um chamado para a sala 105 com o problema <code>Vidro</code> e marque Não nas duas perguntas.</p>
+<p>A tela recusa e pede “5 a 300 letras”. Conte as letras de <code>Vidro</code>.</p>
+<p>Três palavras separam o que aconteceu, e no trabalho elas não são sinônimos:</p>
+<figure id="figura-ts1-1"><a aria-label="Ampliar a figura TS1.1" class="ampliar" href="figuras/figTS11.webp"><img alt="Três quadros em sequência. Erro: alguém se engana; a regra diz de 5 a 300 letras e quem programou entendeu mais de 5. Defeito: fica no código; a regra recusa um problema com exatamente 5 letras. Falha: aparece para quem usa; Ana escreve Vidro e a tela não deixa abrir o chamado. Embaixo, dois quadros: depurar volta até a causa e conserta; testar provoca e mostra a falha.. Do engano à tela: erro, defeito e falha." height="409" loading="lazy" src="figuras/figTS11.webp" width="1600"/></a><figcaption><b>Figura TS1.1</b> Do engano à tela: erro, defeito e falha.</figcaption></figure>
+<p>Um defeito pode ficar anos no código sem falhar, porque ninguém passou por ali. E <strong>testar não é consertar</strong>. Quem testa provoca a falha e conta como repeti-la. Quem <strong>depura</strong> acha a causa e muda o código. Pode ser a mesma pessoa, em momentos diferentes.</p>
+<p><em>Confira:</em> o problema <code>Vidros</code> passa? E <code>Vidr</code>? Com três tentativas, você cercou o defeito. Que número está errado no código, na sua opinião?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Erro, defeito ou falha? (a) O aplicativo do ônibus fecha sozinho. (b) A pessoa que programou achou que fevereiro sempre tem 28 dias. (c) A linha <code>if (dia &gt; 28)</code> está lá desde 2024. (d) O caixa cobrou duas vezes. <em>Confira:</em> quantas dessas coisas o cliente consegue ver?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Por que ninguém testa tudo</h3><p> Vamos à conta. Um problema pode ter de 5 a 300 letras: são 296 tamanhos. Uma sala, de 1 a 40: são 40. As duas perguntas de sim ou não dão 4 combinações.</p>
+<div class="code plain"><pre tabindex="0">296 × 40 × 4 = 47.360 chamados diferentes, contando só os tamanhos
+</pre></div>
+<p>A 20 segundos cada um, são 33 dias de oito horas, sem parar. E ainda não trocamos uma letra, nem o navegador.</p>
+<p>Como não dá para testar tudo, testar é <strong>escolher</strong>. A área se apoia em sete princípios, reunidos pelo ISTQB, a organização que certifica testadores no mundo todo:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Princípio, em palavras simples</th>
+<th scope="col">No help desk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. O teste mostra que há defeito. Nunca prova que não há</td>
+<td>“Testado” não quer dizer “perfeito”</td>
+</tr>
+<tr>
+<td>2. Testar tudo é impossível</td>
+<td>A conta acima</td>
+</tr>
+<tr>
+<td>3. Testar cedo economiza tempo e dinheiro</td>
+<td>Uma pergunta sobre a R2, antes do código, custava um minuto</td>
+</tr>
+<tr>
+<td>4. Os defeitos andam juntos</td>
+<td>Achou um na busca? Olhe a busca de novo</td>
+</tr>
+<tr>
+<td>5. Os mesmos testes, repetidos, param de achar novidade</td>
+<td>Os testes verdes da 1.0 são os mesmos de sempre</td>
+</tr>
+<tr>
+<td>6. Testar depende do contexto</td>
+<td>Um jogo e uma bomba de hospital não se testam igual</td>
+</tr>
+<tr>
+<td>7. Sem defeito não é o mesmo que útil</td>
+<td>Um sistema impecável que ninguém pediu continua inútil</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Confira:</em> escolha dois princípios e dê um exemplo de cada um <strong>fora</strong> da informática. O quarto vale para goteira?</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">quem testa precisa de uma fonte</span></div>
+<p>Só existe defeito se algo deveria ser de outro jeito. O “deveria” vem de algum lugar: o requisito, o manual, a lei, outra parte do mesmo sistema, o costume de quem usa. Testadores chamam essa fonte de <strong>oráculo</strong>. Sem fonte, você tem uma opinião. Opinião também vale, e vira <strong>pergunta</strong>, não defeito.</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> De que altura você olha</h3><p> Um mesmo sistema se testa em alturas diferentes, os <strong>níveis de teste</strong>:</p>
+<figure id="figura-ts1-2"><a aria-label="Ampliar a figura TS1.2" class="ampliar" href="figuras/figTS12.webp"><img alt="Tabela com quatro níveis, de cima para baixo. Aceitação: o sistema serve para quem pediu? A coordenação confere os requisitos; costuma fazer quem pediu. Sistema: o todo funciona, da tela aos dados? Abrir e resolver um chamado no navegador; a equipe de teste. Integração: as partes conversam? A tela manda, a API entende e guarda; quem programa e quem testa. Unidade: esta parte, sozinha, está certa? classificar(true, false) devolve alta; quem programa. Embaixo: de baixo para cima, menos testes, mais lentos e mais perto de quem usa.. Os quatro níveis, da parte ao todo." height="657" loading="lazy" src="figuras/figTS12.webp" width="1600"/></a><figcaption><b>Figura TS1.2</b> Os quatro níveis, da parte ao todo.</figcaption></figure>
+<p>Você já trabalhou em três deles. Os testes com JUnit do Específico I são de <strong>unidade</strong>. O roteiro que a coordenação seguiu, no lançamento, era de <strong>aceitação</strong>. E quem usou o <code>curl</code> para falar com a API estava testando a <strong>integração</strong> entre as partes.</p>
+<p>Os livros às vezes dividem a integração em duas: entre pedaços do mesmo programa, e entre sistemas diferentes. A ideia é a mesma.</p>
+<p>Vamos ver o mesmo defeito de alturas diferentes. Com o sistema de treino ligado, num segundo terminal:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">curl<span class="w"> </span>-i<span class="w"> </span>-d<span class="w"> </span><span class="s2">"sala=105&amp;problema=Vidro&amp;salaInteira=n&amp;impede=n"</span><span class="w"> </span>http://localhost:8090/api/chamados
+</pre></div>
+<p>No PowerShell, escreva <code>curl.exe</code> no lugar de <code>curl</code>.</p>
+<p><em>Confira:</em> a resposta é <code>400</code>. Então o defeito está na tela, na API ou nas duas? Um teste só, no nível certo, respondeu o que dez cliques não respondiam.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Que nível? (a) A bibliotecária confere se o relatório tem o que ela pediu. (b) Um teste chama <code>atrasado()</code> com três datas. (c) Alguém abre a tela, cria um chamado e o vê na fila. (d) Um programa grava no banco e lê de volta. <em>Confira:</em> em qual deles um defeito sai mais barato?</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> O que você procura</h3><p> O nível diz <strong>onde</strong> você olha. O <strong>tipo</strong> diz <strong>o quê</strong>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tipo</th>
+<th scope="col">A pergunta</th>
+<th scope="col">Exemplo no help desk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Funcional</strong></td>
+<td>Faz o que a regra manda?</td>
+<td>Sala inteira vira prioridade alta</td>
+</tr>
+<tr>
+<td><strong>Não funcional</strong></td>
+<td>Faz <strong>bem</strong>?</td>
+<td></td>
+</tr>
+<tr>
+<td>· desempenho</td>
+<td>É rápido o bastante?</td>
+<td>A lista aparece em até 1 segundo</td>
+</tr>
+<tr>
+<td>· segurança</td>
+<td>Resiste a quem abusa?</td>
+<td>O texto digitado não vira parte da página</td>
+</tr>
+<tr>
+<td>· usabilidade</td>
+<td>A pessoa entende e consegue?</td>
+<td>A mensagem diz o que corrigir</td>
+</tr>
+<tr>
+<td>· acessibilidade</td>
+<td>Serve para todo mundo?</td>
+<td>Dá para usar só com o teclado</td>
+</tr>
+<tr>
+<td>· compatibilidade</td>
+<td>Funciona em outro aparelho?</td>
+<td>A fila cabe na tela do celular</td>
+</tr>
+</tbody>
+</table></div>
+<p>Outras duas palavras falam do <strong>motivo</strong> de testar de novo:</p>
+<ul>
+<li><strong>Confirmação:</strong> o defeito que consertaram sumiu mesmo? Você repete os passos que falhavam.</li>
+<li><strong>Regressão:</strong> o conserto estragou outra coisa? Você repete o que funcionava.</li>
+</ul>
+<p>E duas falam de <strong>quanto você enxerga</strong>. Na <strong>caixa-preta</strong>, você só conhece a regra e a tela. Na <strong>caixa-branca</strong>, você lê o código e escolhe testes para passar por cada caminho dele. As duas acham coisas diferentes: quem só lê o código não percebe a regra que <strong>falta</strong>.</p>
+<p>Volte ao papel da caneta. Escrever numa folha é funcional. Cair no chão e continuar escrevendo, não funcional. <em>Confira:</em> as suas três ideias eram do mesmo tipo? Quase sempre são. É por isso que existe uma lista de tipos.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Dê o tipo e a caixa: (a) Trinta pessoas abrem a fila ao mesmo tempo. (b) Você lê o <code>if</code> do prazo e cria um teste para cada lado dele. (c) Consertaram a busca, e você repete o teste da busca. (d) Consertaram a busca, e você testa o cadastro. <em>Confira:</em> a diferença entre (c) e (d) tem nome.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Normas e ferramentas</h3><p> Se cada empresa inventasse o seu vocabulário, dois testadores não se entenderiam. Três nomes aparecem em vagas e em provas:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Nome</th>
+<th scope="col">O que é</th>
+<th scope="col">Para que serve a você</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ISO/IEC/IEEE 29119</strong></td>
+<td>Norma internacional de teste de software: conceitos, processos, documentos e técnicas</td>
+<td>Diz o que um plano e um relatório costumam ter. É a referência do TS2</td>
+</tr>
+<tr>
+<td><strong>ISO/IEC 25010</strong></td>
+<td>Modelo de qualidade: a lista do que um bom software precisa ter</td>
+<td>É um lembrete do que olhar. A edição de 2023 tem nove características, como segurança, confiabilidade e desempenho</td>
+</tr>
+<tr>
+<td><strong>CTFL, do ISTQB</strong></td>
+<td>Certificação de entrada para testadores. No Brasil, quem cuida é o BSTQB</td>
+<td>O conteúdo é público, em português, e organiza os termos deste capítulo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Uma norma <strong>não</strong> é lei. Ela vira obrigação quando um contrato ou um regulamento a cita. No resto do tempo, é experiência de muita gente, escrita.</p>
+<p>As <strong>ferramentas</strong> seguem o nível e o tipo. Várias já são suas:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Para quê</th>
+<th scope="col">Ferramenta</th>
+<th scope="col">Onde você usa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unidade</td>
+<td>JUnit, no Java; pytest, no Python; Vitest, no TypeScript</td>
+<td>Desde o Específico I</td>
+</tr>
+<tr>
+<td>API</td>
+<td><code>curl</code>; REST Assured e outras</td>
+<td>TS5</td>
+</tr>
+<tr>
+<td>Tela</td>
+<td>Playwright</td>
+<td>TS6</td>
+</tr>
+<tr>
+<td>Desempenho, acessibilidade</td>
+<td>Ferramentas do desenvolvedor, no navegador</td>
+<td>Hoje, e no TS7</td>
+</tr>
+<tr>
+<td>Registro</td>
+<td>Issues do GitHub; em muitas empresas, o Jira</td>
+<td>TS4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Abra a fila do treino e aperte <code>F12</code>. São as <strong>ferramentas do desenvolvedor</strong>. Três delas são de testador:</p>
+<ol>
+<li><strong>Rede</strong> (<em>Network</em>): mostra cada pedido, o código da resposta e o tempo.</li>
+<li><strong>Console:</strong> mostra erros que a tela esconde.</li>
+<li><strong>Modo de dispositivo</strong>, com <code>Ctrl+Shift+M</code>: a página na largura de um telefone.</li>
+</ol>
+<p><em>Confira:</em> recarregue a fila com a aba Rede aberta. Quanto demora o pedido <code>chamados</code>? O que a R9 diz disso?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Explorar com uma missão</h3><p> Agora vocês procuram sozinhos. Explorar não é clicar ao acaso:</p>
+<blockquote>
+<p><em>“The goal of exploratory testing is to explore a system as a user would, without a script to test a predetermined outcome.”</em></p>
+<p><em>Exploratory testing</em>, GOV.UK Service Manual, Crown copyright. Licença Open Government Licence v3.0.</p>
+</blockquote>
+<p><em>Palavras para ajudar:</em> <em>goal</em> é objetivo; <em>as a user would</em>, como faria quem usa; <em>script</em>, roteiro; <em>outcome</em>, resultado; <em>predetermined</em>, decidido antes. <em>Pergunta:</em> se não há roteiro, o que impede a exploração de virar bagunça?</p>
+<p>O mesmo guia responde: cada sessão tem um objetivo, um tempo e anotações. O objetivo vai escrito numa <strong>carta</strong>, com três linhas:</p>
+<div class="code plain"><pre tabindex="0">Explorar     o cadastro de chamado novo
+Com          textos no limite do tamanho, espaços e símbolos
+Para descobrir  o que a tela aceita e não devia, ou recusa e não devia
+</pre></div>
+<p>Em dupla, com o <code>exploracao/CARTA.md</code> impresso ou aberto:</p>
+<ol>
+<li>Escolham uma área: <code>fila</code>, <code>busca</code>, <code>novo</code> ou <code>chamado</code>. O professor evita que todos fiquem na mesma.</li>
+<li>Preencham a carta. Combinem <strong>20 minutos</strong>, com relógio.</li>
+<li>Uma pessoa <strong>opera</strong> e fala o que está fazendo. A outra <strong>anota</strong>. Aos 10 minutos, troquem.</li>
+<li>Só a tela e o <code>REGRAS.md</code>, por enquanto. O código fica fechado: esta sessão é de caixa-preta.</li>
+</ol>
+<p>Cada achado vai para o <code>achados.csv</code>, com sete campos. Apaguem a linha de exemplo:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Campo</th>
+<th scope="col">Fraco</th>
+<th scope="col">Bom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>passos</code></td>
+<td>Tentei cadastrar</td>
+<td>Novo chamado; sala 105; problema <code>Vidro</code>; Não e Não; Abrir chamado</td>
+</tr>
+<tr>
+<td><code>esperado</code></td>
+<td>Funcionar</td>
+<td>O chamado é aberto, porque o problema tem 5 letras</td>
+</tr>
+<tr>
+<td><code>aconteceu</code></td>
+<td>Deu erro</td>
+<td>A tela pediu de 5 a 300 letras, e a API respondeu 400</td>
+</tr>
+<tr>
+<td><code>fonte</code></td>
+<td>(vazio)</td>
+<td>REGRAS, R2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os outros três são o <code>id</code>, a <code>area</code> e o <code>tipo</code>, que é um dos seis que o <code>mapa.py</code> conhece. O da compatibilidade aparece lá como <code>celular</code>. No fim, uma linha no <code>sessoes.csv</code> conta quanto tempo vocês olharam cada área e tipo.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">anote antes de investigar</span></div>
+<p>Achou algo estranho? Escreva os passos <strong>já</strong>, com o que estava na tela. Depois repita do zero, com o sistema recém-ligado. Achado que não se repete não vai para o lixo: vai para a lista de perguntas, com a hora.</p>
+</div>
+<p><em>Confira:</em> troquem um achado com outra dupla. Ela consegue repetir a falha lendo só o que vocês escreveram, sem perguntar nada?</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O mapa do que ninguém olhou</h3><p> Juntem as linhas da equipe num <code>achados.csv</code> e num <code>sessoes.csv</code> só. Para ver o todo, falta terminar um programa: o <code>mapa.py</code> tem duas funções por escrever.</p>
+<ul>
+<li><code>incompletos(achados)</code> cobra os campos vazios, com uma frase por campo;</li>
+<li><code>sem_olhar(sessoes)</code> devolve os lugares em que ninguém passou nem um minuto.</li>
+</ul>
+<p>Os testes dizem o resto. Um campo só com espaços conta como vazio.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>ts1/exploracao
+python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_mapa.py
+python<span class="w"> </span>mapa.py
+</pre></div>
+<p>O mapa cruza quatro áreas com seis tipos: são 24 lugares. Quase toda equipe olhou os funcionais e deixou a coluna da acessibilidade e a do celular em branco. Não é preguiça. É o tipo que <strong>a gente</strong> não precisa.</p>
+<p>Escolham <strong>dois</strong> lugares vazios e façam a segunda sessão, de 20 minutos, só neles. Desta vez, a caixa pode ser branca: as páginas estão na pasta <code>web</code>. Três ideias de missão:</p>
+<ul>
+<li>atravessar o cadastro inteiro sem encostar no mouse;</li>
+<li>usar a fila na largura de um telefone de 360 pontos;</li>
+<li>escrever, no problema, um texto com símbolos de HTML, como <code>&lt;b&gt;mouse&lt;/b&gt;</code>, e ver como ele aparece em cada tela.</li>
+</ul>
+<p><em>Confira:</em> a segunda sessão achou algo que a primeira não tinha como achar? Qual?</p>
+<blockquote>
+<p><strong>Só no que é seu.</strong> Escrever HTML num campo para ver se ele vira página é um teste de segurança. Aqui, o sistema é de treino e está na sua máquina. Fazer o mesmo no sistema de outra pessoa, sem autorização por escrito, pode ser crime, mesmo sem estragar nada e mesmo “só para avisar”.</p>
+</blockquote>
+<p><strong>Treino rápido (3 minutos).</strong> Defeito, pergunta ou gosto? (a) A fila mostra primeiro o chamado mais antigo, e a R5 diz outra coisa. (b) Eu preferia o botão verde. (c) A regra não diz o que acontece com dois chamados iguais. (d) O texto cinza não dá para ler no sol. <em>Confira:</em> a (d) tem fonte? Procure na R12 e na R13 antes de responder.</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> A 1.0 de vocês</h3><p> Treino acabou. Liguem o Help Desk 1.0 <strong>da equipe</strong>, o que vocês lançaram, em <code>http://localhost:8080</code>. Ele não tem defeito colocado de propósito. Tem os de verdade.</p>
+<p>Usem dados inventados. Façam uma sessão de 20 minutos, com carta nova. Comecem pelos lugares em que a versão de treino falhou: o princípio 4 diz que defeitos andam juntos, e pessoas parecidas se enganam de jeitos parecidos.</p>
+<p>Guardem os achados no projeto da equipe, numa pasta <code>testes-1.0</code>, e façam o commit num ramo. São eles que o TS2 e o TS4 vão usar, e alguns viram cartão da versão 2.0. <strong>Não consertem agora.</strong> Se algo impede alguém de trabalhar, avisem o professor hoje.</p>
+<p><em>Confira:</em> a sua equipe achou algo que os testes verdes não viram? Em que nível um teste teria pego?</p>
+<h3 class="passo" id="passo-9"><span class="num">9</span> Testou o bastante?</h3><p> A coordenação volta com a pergunta: <em>está testado?</em> Escrevam cinco linhas, sem as palavras “tudo”, “certeza” e “perfeito”:</p>
+<ol>
+<li>o que olhamos, e por quanto tempo;</li>
+<li>o que achamos, e o mais grave;</li>
+<li>o que <strong>não</strong> olhamos;</li>
+<li>que risco sobra;</li>
+<li>o que faríamos com mais uma hora.</li>
+</ol>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">a resposta honesta</span></div>
+<p>“Está testado” dura até a primeira falha. “Olhamos cadastro, fila e busca por uma hora e vinte. Achamos seis problemas, um deles troca a prioridade. Ninguém testou leitor de tela” dura muito mais. Quem ouve decide. Quem testa informa.</p>
+</div>
+<p><em>Confira:</em> leiam para outra equipe. Ela sabe dizer qual é o maior risco?</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Unable to access jarfile</code></td>
+<td>O terminal está em outra pasta</td>
+<td><code>cd</code> até a <code>ts1/caca</code></td>
+</tr>
+<tr>
+<td><code>Address already in use</code></td>
+<td>Já há um treino ligado em outra janela</td>
+<td>Desligue o outro com <code>Ctrl+C</code></td>
+</tr>
+<tr>
+<td>O achado sumiu ao repetir</td>
+<td>O sistema guardou o que você fez antes</td>
+<td>Desligue, ligue e comece do zero</td>
+</tr>
+<tr>
+<td>“Não funciona” no <code>aconteceu</code></td>
+<td>Faltou dizer o que apareceu</td>
+<td>Copie a frase da tela</td>
+</tr>
+<tr>
+<td>Vinte minutos, um achado e muita conversa</td>
+<td>A missão era grande demais</td>
+<td>Uma área e um tipo por carta</td>
+</tr>
+<tr>
+<td>Vinte achados iguais</td>
+<td>O mesmo defeito, visto de vários lugares</td>
+<td>Um achado só, com a lista de lugares</td>
+</tr>
+<tr>
+<td>O CSV abre todo numa coluna</td>
+<td>A planilha esperava vírgula</td>
+<td>Editem no VS Code, com ponto e vírgula</td>
+</tr>
+<tr>
+<td>A dupla consertou e perdeu a prova</td>
+<td>Depurou no meio do teste</td>
+<td>Primeiro anote. O conserto é outro trabalho</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Dê a uma IA o texto do <code>REGRAS.md</code> e peça vinte ideias de teste para o cadastro. Depois, marque cada uma: já fizemos, vale fazer, não faz sentido aqui.</p>
+<p>Ela costuma ser boa em volume e em lembrar tipos esquecidos. Costuma ser fraca em duas coisas. Uma é o contexto: ela não sabe que a sala “Lab 2” é a que mais quebra. A outra é a fonte: às vezes ela inventa uma regra que não está no papel e chama a falta dela de defeito. Antes de registrar, repita os passos você mesmo. <strong>Achado que você não viu acontecer não é seu.</strong></p>
+<h2 id="no-celular">No celular</h2>
+<p>Escolha um aplicativo que você usa todo dia e faça uma sessão de dez minutos, com carta. Use só a sua conta e não mexa nos dados de ninguém. Tente: girar o aparelho no meio de um formulário, aumentar a letra nas configurações, perder a internet na hora de enviar. Anote um achado completo, com a fonte. Aqui, a fonte costuma ser o próprio aplicativo: “na outra tela, funciona”.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Erro, engano</td>
+<td>Error, mistake</td>
+</tr>
+<tr>
+<td>Defeito</td>
+<td>Defect, bug</td>
+</tr>
+<tr>
+<td>Falha</td>
+<td>Failure</td>
+</tr>
+<tr>
+<td>Depurar</td>
+<td>To debug</td>
+</tr>
+<tr>
+<td>Nível de teste</td>
+<td>Test level</td>
+</tr>
+<tr>
+<td>Teste de unidade ou componente</td>
+<td>Unit test, component test</td>
+</tr>
+<tr>
+<td>Teste de aceitação</td>
+<td>Acceptance test</td>
+</tr>
+<tr>
+<td>Caixa-preta, caixa-branca</td>
+<td>Black-box, white-box</td>
+</tr>
+<tr>
+<td>Teste de regressão</td>
+<td>Regression testing</td>
+</tr>
+<tr>
+<td>Teste exploratório</td>
+<td>Exploratory testing</td>
+</tr>
+<tr>
+<td>Carta de teste</td>
+<td>Test charter</td>
+</tr>
+<tr>
+<td>Fonte do resultado esperado</td>
+<td>Test oracle</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>O <code>mapa.py</code> diz onde ninguém olhou, e não diz por onde começar. Criem uma função que ordene os lugares vazios por <strong>risco</strong>. Vocês decidem o que é risco: quantas pessoas usam a área, o que acontece se falhar, quantos achados já saíram dali. <em>Confira:</em> o primeiro da lista convence a coordenação? E o princípio 4 entrou na conta?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ts1</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Três palavras.</strong> Conte uma história do seu dia, sem computador, com um erro, um defeito e uma falha. <em>Confira:</em> daria para o defeito existir sem a falha?</li>
+<li><strong>O princípio esquecido.</strong> Que princípio cada frase esquece? “Zero defeito, pode lançar.” “Testamos no último dia.” “Usamos os mesmos dez testes há três anos.” <em>Confira:</em> são três princípios diferentes.</li>
+<li><strong>A altura certa.</strong> Para a regra R3, escreva um teste de unidade e um de sistema, em uma frase cada. <em>Confira:</em> qual dos dois acha uma etiqueta trocada na tela?</li>
+<li><strong>De onde veio?</strong> Diga a fonte de cada expectativa: o preço da prateleira é o do caixa; o botão voltar volta; a nota fiscal tem o CPF pedido. <em>Confira:</em> só uma delas vem de uma regra escrita.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O limite.</strong> Para a sala, a R1 diz até 40 letras. Que quatro tamanhos você testaria? Teste no treino. <em>Confira:</em> um deles não tem letra nenhuma. E um só de espaços?</li>
+<li><strong>A prioridade.</strong> Teste as quatro combinações de Sim e Não e compare com a R3. <em>Confira:</em> anote o que esperava <strong>antes</strong> de clicar.</li>
+<li><strong>Achado que ajuda.</strong> Reescreva: “A busca está bugada, às vezes não acha.” <em>Confira:</em> há passos, esperado, aconteceu e fonte?</li>
+<li><strong>O mesmo tamanho não basta.</strong> Um campo de idade aceita de 0 a 120. Escreva seis valores para testar, cada um por um motivo. <em>Confira:</em> pelo menos dois não são números inteiros.</li>
+<li><strong>O resumo.</strong> Na fila do treino, busque <code>Lab 2</code> e leia o resumo em cima dos cartões. <em>Confira:</em> que regra trata disso? Escreva o achado completo.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Onde está o defeito?</strong> Um chamado aberto com a sala <code>Lab 2</code> e um espaço no fim aparece separado na tabela “Chamados por sala”. Planeje o teste que descobre se a culpa é da tela ou da API. <em>Confira:</em> o <code>curl</code> ajuda. O espaço, no endereço, se escreve <code>%20</code>.</li>
+<li><strong>Verde e errado.</strong> Como um programa pode ter todos os testes verdes e estar errado? Dê três causas. <em>Confira:</em> uma delas é o teste que não confere nada.</li>
+<li><strong>O contexto manda.</strong> Você tem duas horas para testar: (a) o jogo da feira de ciências; (b) o sistema que libera remédio numa farmácia de hospital. O que olha primeiro em cada um? <em>Confira:</em> a sua resposta mudaria com vinte horas?</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>O elevador.</strong> Escreva dez testes para um elevador. <em>Confira:</em> há pelo menos quatro tipos diferentes? Algum pensa em quem não enxerga?</li>
+<li><strong>A receita.</strong> Dê a alguém uma receita de bolo escrita por você e só observe. <em>Confira:</em> onde a pessoa parou, o defeito era da receita ou dela?</li>
+<li><strong>A conta do impossível.</strong> Quantas senhas de 4 números existem? E de 6 letras minúsculas? A 20 segundos cada, quanto tempo levaria? <em>Confira:</em> o programa do exercício 17 pode conferir a sua conta.</li>
+<li><strong>O estacionamento.</strong> Na pasta <code>lista</code>, os testes de <code>estacionamento.py</code> estão verdes, e o programa tem quatro defeitos. Leia a regra, <strong>melhore os testes</strong> até eles falharem e só então conserte. <em>Confira:</em> um dos testes que vieram passa mesmo que a função devolva qualquer coisa. Qual?</li>
+<li><strong>Quantos seriam?</strong> Crie o <code>combinacoes.py</code>, com <code>combinacoes(opcoes)</code> e <code>tempo(quantos, segundos)</code>. <em>Confira:</em> os 4 testes de <code>test_combinacoes.py</code> passam. <em>Dica:</em> sem campo nenhum, há um jeito só.</li>
+<li><strong>O testador e o gênio, em grupo e sem tela.</strong> Uma pessoa é o sistema e inventa uma regra secreta, como “só aceito palavras com a letra R”. As outras dizem palavras, e ela responde aceito ou recusado. <em>Confira:</em> quem descobriu a regra mais rápido tentou só palavras que esperava <strong>aceitar</strong>?</li>
+<li><strong>A caça no telefone (no celular).</strong> Ache, num site público, uma página difícil de usar no telefone. Anote o achado completo, sem tentar nada além de ler e tocar. <em>Confira:</em> a fonte é uma regra, outra tela ou o costume?</li>
+<li><strong>A vaga.</strong> Procure três vagas de testador, ou <em>QA</em>. Liste os termos deste capítulo que aparecem e os que você ainda não conhece. <em>Confira:</em> alguma pede só “clicar em tudo”?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>As bicicletas do parque.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>Na pasta <code>oficina</code>, abra o <code>index.html</code> com dois cliques e leia as cinco regras no <code>RECADOS.md</code>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Ler (10 min)</td>
+<td>Marque em cada regra os números e as palavras que decidem</td>
+<td>“Contando o minuto 30” decide</td>
+</tr>
+<tr>
+<td>2. Missão (5 min)</td>
+<td>Escreva duas cartas: uma sobre preço, uma sobre quem usa</td>
+<td>Cada uma tem um tipo de problema só</td>
+</tr>
+<tr>
+<td>3. Prever (15 min)</td>
+<td>Uma tabela com dez entradas e o preço que você <strong>espera</strong>, feita à mão</td>
+<td>Há entradas dos dois lados de cada limite</td>
+</tr>
+<tr>
+<td>4. Explorar (30 min)</td>
+<td>Duas sessões, com o arquivo <code>preco.js</code> fechado</td>
+<td>A queixa da Iara se repete do zero</td>
+</tr>
+<tr>
+<td>5. Ler o código (15 min)</td>
+<td>Agora abra o <code>preco.js</code>. Que caminho os seus testes não passaram?</td>
+<td>Há um botão que promete limpar</td>
+</tr>
+<tr>
+<td>6. Contar (15 min)</td>
+<td>Os achados completos e cinco linhas para a Dona Iara</td>
+<td>Ela entende sem saber o que é JavaScript</td>
+</tr>
+<tr>
+<td>7. A surpresa (10 min)</td>
+<td>O preço da hora vai a R$ 4. Quais testes da sua tabela mudam, e quais continuam?</td>
+<td>Os que continuam são a sua regressão</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>O leitor de tela.</strong> O Windows traz o Narrador, que liga com <code>Ctrl+Win+Enter</code>. Feche os olhos e abra um chamado no treino. O que o leitor diz quando chega ao campo do problema?</li>
+<li><strong>As palavras oficiais.</strong> No material do CTFL em português, procure a definição de cinco termos deste capítulo. Em qual a explicação do livro ficou simples demais?</li>
+<li><strong>O placar.</strong> Dois testadores acharam 10 e 12 defeitos no mesmo sistema, e 8 eram iguais. Pesquise o método de <strong>captura e recaptura</strong>, que biólogos usam para contar peixes. Quantos defeitos ele estima no total?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>Três cartas preenchidas, com área, jeito e o que se queria descobrir</li>
+<li>Cada achado tem passos, esperado, aconteceu e fonte</li>
+<li>Outra dupla repetiu pelo menos um achado sem perguntar</li>
+<li>Os 4 testes do <code>mapa.py</code> passam, e ele não acusa campo vazio</li>
+<li>Alguém olhou o teclado, e alguém olhou a largura do telefone</li>
+<li>Os achados da 1.0 da equipe estão em <code>testes-1.0</code>, num ramo do projeto</li>
+<li>As cinco linhas para a coordenação dizem o que <strong>não</strong> foi olhado</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre defeito e falha?</li>
+<li>O que cada um dos quatro níveis de teste pergunta?</li>
+<li>Qual é a diferença entre teste de confirmação e teste de regressão?</li>
+<li>O que uma carta de exploração precisa dizer?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>A cantina tem um aplicativo de pedidos. Dê um exemplo de teste funcional e três não funcionais, de tipos diferentes.</li>
+<li>Um colega registrou: “A tela demora.” Que perguntas você faria para o registro virar um achado?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Se o testador fosse bom, não teria passado defeito.” Responda com dois princípios.</li>
+<li>A caixa-branca passou por todas as linhas do programa, e uma regra faltava. Como isso é possível?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — A sessão da família.</strong> Escolha um aparelho de casa, como o micro-ondas ou o controle da televisão. Faça uma carta e uma sessão de 15 minutos. Traga três achados completos, de tipos diferentes. A fonte pode ser o manual ou o costume de quem usa.</p>
+<p><strong>Tarefa 2 — A pergunta antes do código.</strong> Escolha três requisitos do projeto de inovação do seu grupo. Para cada um, escreva como você testaria e uma pergunta que precisa ser respondida <strong>antes</strong> de programar. Leve ao ateliê do TCC.</p>
+<p><strong>Na correção, esteja pronto para:</strong> repetir um dos seus achados na frente da turma, a partir do zero.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Achados</td>
+<td>Outra pessoa repete só com o que está escrito</td>
+</tr>
+<tr>
+<td>Tipos</td>
+<td>Há três tipos diferentes, com o nome certo</td>
+</tr>
+<tr>
+<td>Fonte</td>
+<td>Cada expectativa diz de onde veio</td>
+</tr>
+<tr>
+<td>Perguntas</td>
+<td>Apontam algo que o requisito não responde</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ts1-1"><strong>Questão SAEP TS1.1 — Média.</strong> Uma equipe corrigiu o cálculo de juros de um sistema de cobrança. Antes de publicar, uma técnica repete os testes de cadastro, de emissão de boleto e de relatório, que já funcionavam. Qual é o objetivo desse teste?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Confirmar que o cálculo de juros foi corrigido.</li>
+<li><strong>B)</strong> Provar que o sistema não tem mais defeitos.</li>
+<li><strong>C)</strong> Verificar se a correção causou falhas em partes que funcionavam.</li>
+<li><strong>D)</strong> Encontrar no código a linha que causou o problema dos juros.</li>
+</ul>
+<p class="questao" id="questao-saep-ts1-2"><strong>Questão SAEP TS1.2 — Difícil.</strong> Numa clínica, a tela de agendamento e o serviço de mensagens passaram, cada um, em todos os seus testes, feitos separadamente. Em uso, a tela envia a data como 05/03, e o serviço entende 3 de maio. Em qual nível um teste teria revelado esse problema mais cedo?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Integração, porque a falha está na conversa entre duas partes que, sozinhas, estão certas.</li>
+<li><strong>B)</strong> Unidade, porque cada parte deve ser testada de novo com mais datas.</li>
+<li><strong>C)</strong> Aceitação, porque só o paciente sabe em que dia quer a consulta.</li>
+<li><strong>D)</strong> Desempenho, porque o serviço respondeu antes de ler a data completa.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Syllabus CTFL</strong>, do ISTQB, em <a href="https://istqb.org" rel="noopener">istqb.org</a>, e a tradução no site do BSTQB, em <a href="https://bstqb.org.br" rel="noopener">bstqb.org.br</a>: os capítulos 1 e 2 tratam deste assunto.</li>
+<li><strong>ISO/IEC 25010:2023</strong>, em <a href="https://iso.org" rel="noopener">iso.org</a>: o resumo é aberto; a norma completa é paga.</li>
+<li><strong>GOV.UK Service Manual</strong>, em gov.uk/service-manual, em inglês: a página sobre teste exploratório.</li>
+<li><strong>Chrome DevTools</strong>, em <a href="https://developer.chrome.com/docs/devtools" rel="noopener">developer.chrome.com/docs/devtools</a>: o guia das ferramentas do desenvolvedor.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> Vocês escolheram as missões na hora, e deu certo com uma equipe e uma tarde. Agora a coordenação quer que <strong>três</strong> equipes testem, em dias diferentes, sem repetir trabalho nem deixar buraco, e quer saber quando acaba. Isso pede um papel que se escreve <strong>antes</strong> de testar. No próximo capítulo, ele nasce: o plano de teste.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">O objetivo dá o nome</span></div>
+<p>Em questões sobre tipos e níveis de teste, ache primeiro o <strong>porquê</strong> e o <strong>onde</strong> no enunciado. Repetiu o que falhava: confirmação. Repetiu o que funcionava: regressão. Partes certas sozinhas e erradas juntas: integração. Desconfie de toda alternativa que usa <strong>provar</strong> ou <strong>garantir</strong> ao lado de “sem defeitos”.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="parte2.html"><span>Anterior</span><b>Parte II</b> Teste de Sistemas</a><a class="prox" href="index.html"><span>Por enquanto, é isso</span>Página do livro</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Provocar uma falha</a></li><li class="n3"><a href="#passo-2">2. Por que ninguém testa tudo</a></li><li class="n3"><a href="#passo-3">3. De que altura você olha</a></li><li class="n3"><a href="#passo-4">4. O que você procura</a></li><li class="n3"><a href="#passo-5">5. Normas e ferramentas</a></li><li class="n3"><a href="#passo-6">6. Explorar com uma missão</a></li><li class="n3"><a href="#passo-7">7. O mapa do que ninguém olhou</a></li><li class="n3"><a href="#passo-8">8. A 1.0 de vocês</a></li><li class="n3"><a href="#passo-9">9. Testou o bastante?</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li><li class="t-lp capitulo"><a href="ds8.html"><b>DS8</b> TypeScript a fundo e React com várias telas</a></li><li class="t-lp capitulo"><a href="ds9.html"><b>DS9</b> O que cada um pode: perfis, permissões e dados pessoais</a></li><li class="t-lp capitulo"><a href="ds10.html"><b>DS10</b> Código que outros entendem: padrões de projeto e revisão</a></li><li class="t-lp capitulo"><a href="ds11.html"><b>DS11</b> O help desk no celular: aplicativo web instalável</a></li><li class="t-lp capitulo"><a href="ds12.html"><b>DS12</b> Sistemas que conversam: contrato, documentação da API e o sensor</a></li><li class="t-lp capitulo"><a href="ds13.html"><b>DS13</b> Da mudança ao ar sem susto: esteira automática e nuvem</a></li><li class="t-lp capitulo"><a href="ds14.html"><b>DS14</b> Projeto final: Help Desk 2.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Teste de Sistemas</a></li><li class="t-el capitulo"><a href="ts1.html" aria-current="page"><b>TS1</b> O que é testar: níveis, tipos, normas e ferramentas</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

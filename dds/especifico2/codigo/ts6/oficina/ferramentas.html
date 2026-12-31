@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ferramentas do bairro</title>
+<style>
+  body { font: 18px/1.5 system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; color: #1b2733; }
+  li { border: 1px solid #b8c4d0; border-radius: 8px; padding: 12px 16px; margin: 12px 0; list-style: none; }
+  ul { padding: 0; }
+  input, button { font: inherit; padding: 6px 10px; }
+  .erro { color: #a31515; min-height: 1.5em; margin: 6px 0; }
+</style>
+</head>
+<body>
+<h1>Ferramentas do bairro</h1>
+<ul id="lista"></ul>
+<section id="pedido" hidden>
+  <h2 id="titulo"></h2>
+  <form id="formulario" novalidate>
+    <p><label for="nome">Seu nome</label> <input id="nome" autocomplete="off"></p>
+    <p>Quantos dias? <input id="dias" inputmode="numeric" autocomplete="off"></p>
+    <p class="erro" id="erro" role="alert"></p>
+    <button type="submit">Confirmar empréstimo</button>
+    <button type="button" id="desistir">Desistir</button>
+  </form>
+</section>
+<script>
+const FERRAMENTAS = ["Furadeira", "Escada", "Serrote", "Carrinho de mão"];
+const guardado = JSON.parse(localStorage.getItem("emprestimos") ?? "{}");
+const emprestimos = new Map(Object.entries(guardado));
+let escolhida = null;
+
+const achar = (id) => document.getElementById(id);
+const guardar = () => localStorage.setItem("emprestimos", JSON.stringify(Object.fromEntries(emprestimos)));
+
+function desenhar() {
+  achar("lista").replaceChildren(...FERRAMENTAS.map((ferramenta) => {
+    const item = document.createElement("li");
+    const emprestimo = emprestimos.get(ferramenta);
+    const nome = document.createElement("h2");
+    nome.textContent = ferramenta;
+    const situacao = document.createElement("p");
+    situacao.textContent = emprestimo
+      ? `Com ${emprestimo.nome}, por ${emprestimo.dias} ${emprestimo.dias === 1 ? "dia" : "dias"}`
+      : "Disponível";
+    const botao = document.createElement("button");
+    botao.textContent = emprestimo ? "Devolver" : "Pegar emprestado";
+    botao.addEventListener("click", () => emprestimo ? devolver(ferramenta) : pedir(ferramenta));
+    item.append(nome, situacao, botao);
+    return item;
+  }));
+}
+
+function pedir(ferramenta) {
+  escolhida = ferramenta;
+  achar("titulo").textContent = `Pegar: ${ferramenta}`;
+  achar("erro").textContent = "";
+  achar("pedido").hidden = false;
+  achar("nome").focus();
+}
+
+function devolver(ferramenta) {
+  emprestimos.delete(ferramenta);
+  desenhar();
+}
+
+function motivo(nome, dias) {
+  if (nome.length < 2 || nome.length > 30) {
+    return "";
+  }
+  if (!Number.isInteger(dias) || dias < 1 || dias > 8) {
+    return "Escolha de 1 a 7 dias.";
+  }
+  const comEla = [...emprestimos.values()].filter((outro) => outro.nome.toLowerCase() === nome.toLowerCase());
+  if (comEla.length > 2) {
+    return "Cada pessoa fica com até 2 ferramentas.";
+  }
+  return null;
+}
+
+achar("formulario").addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  const nome = achar("nome").value.trim();
+  const dias = Number(achar("dias").value);
+  const recusa = motivo(nome, dias);
+  if (recusa !== null) {
+    achar("erro").textContent = recusa;
+    return;
+  }
+  emprestimos.set(escolhida, { nome, dias });
+  guardar();
+  achar("formulario").reset();
+  achar("pedido").hidden = true;
+  desenhar();
+});
+
+achar("desistir").addEventListener("click", () => {
+  achar("pedido").hidden = true;
+});
+
+desenhar();
+</script>
+</body>
+</html>

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MA2 Consertar, adaptar, melhorar, prevenir: tipos e plano de manutenção | Específico II</title>
+<meta name="description" content="MA2, Consertar, adaptar, melhorar, prevenir: tipos e plano de manutenção. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-geral" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="./">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>MA2</span></p>
+<h1>Consertar, adaptar, melhorar, prevenir: tipos e plano de manutenção</h1>
+<dl><div><dt>Tempo</dt><dd>7 aulas</dd></div><div><dt>Habilidades</dt><dd>H166, H167, H168</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Quatro jeitos de mexer</a></li><li class="n3"><a href="#passo-2">2. Do que ele é feito</a></li><li class="n3"><a href="#passo-3">3. Até quando vale</a></li><li class="n3"><a href="#passo-4">4. O que a pessoa pediu, e do que ela precisa</a></li><li class="n3"><a href="#passo-5">5. Onde isso encosta</a></li><li class="n3"><a href="#passo-6">6. O que ninguém pede</a></li><li class="n3"><a href="#passo-7">7. O procedimento</a></li><li class="n3"><a href="#passo-8">8. O diário de manutenção</a></li><li class="n3"><a href="#passo-9">9. O plano, e a reunião do “não”</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capMA02">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O <strong>plano de manutenção de uma página</strong> do Help Desk: que peças ele tem e até quando valem, o que se faz sem ninguém pedir, o que entra na fila, o que fica de fora e quantas horas isso custa. E a <strong>primeira manutenção</strong>, feita e registrada.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ma2.zip" download>Baixar os arquivos do MA2</a></p><details><summary>Ver a lista (13 arquivos)</summary><ul><li><a href="codigo/ma2/lista/diario.py">lista/diario.py</a></li><li><a href="codigo/ma2/lista/test_diario.py">lista/test_diario.py</a></li><li><a href="codigo/ma2/lista/test_versao.py">lista/test_versao.py</a></li><li><a href="codigo/ma2/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ma2/oficina/demandas.csv">oficina/demandas.csv</a></li><li><a href="codigo/ma2/oficina/provas.py">oficina/provas.py</a></li><li><a href="codigo/ma2/plano/MANUTENCAO-modelo.md">plano/MANUTENCAO-modelo.md</a></li><li><a href="codigo/ma2/plano/PLANO-modelo.md">plano/PLANO-modelo.md</a></li><li><a href="codigo/ma2/plano/demandas.md">plano/demandas.md</a></li><li><a href="codigo/ma2/plano/inventario.csv">plano/inventario.csv</a></li><li><a href="codigo/ma2/plano/manutencao.py">plano/manutencao.py</a></li><li><a href="codigo/ma2/plano/tarefas.csv">plano/tarefas.csv</a></li><li><a href="codigo/ma2/plano/test_manutencao.py">plano/test_manutencao.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Quem tem bicicleta conhece dois jeitos de cuidar dela. Num deles, a corrente arrebenta na subida, na chuva, a caminho de uma prova. No outro, alguém põe óleo no domingo, em cinco minutos, e nunca tem história para contar.</p>
+<p>O segundo jeito tem um problema: ninguém vê. Quem conserta às pressas parece herói, e quem evita parece que não fez nada. Um <strong>plano</strong> resolve isso. Ele mostra o trabalho antes, com data e dono. E mostra também o que <strong>não</strong> vai ser feito, para ninguém descobrir isso na subida.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copiem a pasta <code>codigo-MA2</code> para <code>ma2</code>, no repositório de exercícios. O sistema é o Help Desk 1.0, na versão mais nova que a equipe publicou.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Quatro jeitos de mexer</h3><p> Abram o <code>plano/demandas.md</code>. São seis chamados que passaram pela central. Todos pedem que alguém <strong>mexa</strong> no sistema, e cada um por um motivo:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tipo</th>
+<th scope="col">O motivo</th>
+<th scope="col">No Help Desk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Corretiva</strong></td>
+<td>Está errado</td>
+<td>O prazo aparece no dia trocado</td>
+</tr>
+<tr>
+<td><strong>Adaptativa</strong></td>
+<td>O mundo em volta mudou</td>
+<td>A escola abriu aos sábados</td>
+</tr>
+<tr>
+<td><strong>Perfectiva</strong> (ou evolutiva)</td>
+<td>Funciona, e pode ser melhor</td>
+<td>Uma busca por nome</td>
+</tr>
+<tr>
+<td><strong>Preventiva</strong></td>
+<td>Vai dar problema, e ainda não deu</td>
+<td>Trocar uma peça antes do fim do suporte</td>
+</tr>
+</tbody>
+</table></div>
+<figure id="figura-ma2-1"><a aria-label="Ampliar a figura MA2.1" class="ampliar" href="figuras/figMA21.webp"><img alt="Um quadro com quatro partes. Nas colunas: manter funcionando e mudar o que faz. Nas linhas: depois que aconteceu e antes que aconteça. Corretiva mantém funcionando, depois que quebrou. Adaptativa muda o sistema, depois que o mundo mudou. Preventiva mantém funcionando, antes de quebrar. Perfectiva faz melhor, antes que alguém desista.. Duas perguntas separam os quatro tipos: conserta ou muda? Reage ou se antecipa?" height="614" loading="lazy" src="figuras/figMA21.webp" width="1600"/></a><figcaption><b>Figura MA2.1</b> Duas perguntas separam os quatro tipos: conserta ou muda? Reage ou se antecipa?</figcaption></figure>
+<p>Os nomes vêm de uma norma internacional, a ISO/IEC/IEEE 14764. Eles não são enfeite. Em muitos contratos, a corretiva está incluída, e a perfectiva é cobrada à parte. Chamar uma pela outra vira discussão de dinheiro.</p>
+<p>Classifiquem os seis chamados. Um deles ainda não dá para classificar.</p>
+<p><em>Confira:</em> no chamado 44, o programa tem algum defeito? Ele fazia o certo até a semana passada. O que mudou?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Uma lanchonete tem um aplicativo de pedidos. Que manutenção é cada uma? (a) O preço sai com três casas; (b) o banco mudou as regras do Pix; (c) os clientes querem repetir o último pedido; (d) o certificado do site vence em vinte dias. <em>Confira:</em> se ninguém fizer a (d), em que tipo ela se transforma no dia 21?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Do que ele é feito</h3><p> Só se cuida do que se conhece. Um sistema é o código de vocês <strong>e</strong> tudo em que ele se apoia. Façam o <strong>inventário</strong> das peças. Os comandos mostram a versão de verdade, e não a que a gente lembra:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">java<span class="w"> </span>-version
+python<span class="w"> </span>--version
+grep<span class="w"> </span><span class="s2">"maven2\|jar"</span><span class="w"> </span>baixar.sh
+</pre></div>
+<p>E, no editor SQL do banco:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">SELECT</span><span class="w"> </span><span class="k">version</span><span class="p">();</span>
+</pre></div>
+<p>O <code>plano/inventario.csv</code> traz um exemplo, com versões inventadas para o treino. Troquem pelas da equipe. Faltam peças que ninguém lembra: a hospedagem, o endereço, as contas de acesso, o Bash dos roteiros.</p>
+<p><em>Confira:</em> escolham uma peça. Se ela sumisse da internet amanhã, o Help Desk pararia hoje, na próxima instalação ou nunca?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Até quando vale</h3><p> Toda versão tem um <strong>fim do suporte</strong>. Depois dele, ela continua funcionando. Só que ninguém mais conserta as falhas que aparecerem. O PostgreSQL deixa a regra escrita:</p>
+<blockquote>
+<p><em>“The PostgreSQL Global Development Group supports a major version for 5 years after its initial release.”</em></p>
+<p><em>Versioning Policy</em>, <a href="https://postgresql.org" rel="noopener">postgresql.org</a>. Citação curta, com crédito.</p>
+</blockquote>
+<p><em>Palavras para ajudar:</em> <em>supports</em>, dá suporte a; <em>major version</em>, versão principal, como a 17; <em>for 5 years</em>, por cinco anos; <em>initial release</em>, primeiro lançamento. <em>Pergunta:</em> uma versão principal lançada em setembro de 2024 recebe consertos até quando, mais ou menos?</p>
+<p>Completem a função <code>situacao</code>, no <code>manutencao.py</code>, e rodem os testes:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>ma2/plano
+python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_manutencao.py<span class="w"> </span>-k<span class="w"> </span><span class="s2">"passou or ultimo or longe or sem_data"</span>
+</pre></div>
+<p>A opção <code>-k</code> escolhe os testes pelo nome. São quatro. Reparem no último: peça <strong>sem data</strong> não é peça em dia. É uma peça sobre a qual vocês não sabem.</p>
+<p><em>Confira:</em> procurem a data de cada peça no <strong>site oficial</strong> dela e escrevam onde conferiram. Alguma vence antes da formatura de vocês?</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">envelhecer sem mudar</span></div>
+<p>Um programa não enferruja. O arquivo de hoje é igual ao de três anos atrás, byte por byte. Quem muda é o resto: o navegador, o banco, a lei, os golpes, a escola. Software parado num mundo que anda <strong>fica</strong> velho. É por isso que existe manutenção mesmo sem defeito nenhum.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> O que a pessoa pediu, e do que ela precisa</h3><p> O chamado está nas palavras de quem usa. A <strong>demanda</strong> está nas palavras de quem vai fazer. Traduzir uma na outra é metade do trabalho do técnico:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Chamado</th>
+<th scope="col">Demanda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“O prazo tem que contar o sábado?”</td>
+<td><strong>Se</strong> o chamado for aberto na sexta à noite, <strong>então</strong> o prazo conta o sábado, das 8h às 12h. <em>Pronto quando:</em> o teste da sexta às 20h passar</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para chegar ali, alguém precisou voltar e perguntar: “aos sábados, até que horas?”. Escrevam a demanda dos outros cinco. Cada uma tem três partes: a situação, o que deve acontecer e o <strong>pronto quando</strong>.</p>
+<p>O chamado 52, “está lento”, não vira demanda ainda. Falta o que o <a href="ma1.html">MA1</a> ensinou a perguntar. Devolvam à central, com as perguntas escritas.</p>
+<p><em>Confira:</em> o chamado 47 pede uma situação “aguardando”. O que a pessoa <strong>precisa</strong>: do botão ou de que o prazo pare de correr? As duas respostas dão trabalhos de tamanhos diferentes.</p>
+<p><strong>Treino rápido (3 minutos).</strong> O cliente disse: “quero um relatório”. Você perguntou para quê, e ele respondeu: “para saber qual produto está acabando”. Escreva a demanda, com o “pronto quando”. <em>Confira:</em> a melhor solução ainda é um relatório?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Onde isso encosta</h3><p> Acrescentar uma palavra parece pouco. Vamos medir com o chamado 47. Onde moram as situações de hoje? No projeto do Help Desk:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">grep<span class="w"> </span>-rln<span class="w"> </span><span class="s2">"EM_ATENDIMENTO"</span><span class="w"> </span>src<span class="w"> </span>web<span class="w"> </span>sql<span class="w"> </span>teste
+</pre></div>
+<p>No projeto de referência, aparecem sete arquivos, em quatro pastas: a lista das situações, a classe do chamado, dois arquivos da tela, a criação das tabelas e dois testes. O de vocês pode variar. E há o que o <code>grep</code> <strong>não</strong> mostra: o banco que já está no ar tem a regra antiga, o manual diz “quatro situações”, e as contas do painel somam as quatro.</p>
+<p>Isso é a <strong>análise de impacto</strong>: antes de mexer, listar o que a mudança toca. Com ela, dá para dizer o tamanho:</p>
+<ul>
+<li><strong>Pequena:</strong> um arquivo, sem mexer no banco. Até duas horas.</li>
+<li><strong>Média:</strong> vários arquivos, ou a tela e o servidor. Um ou dois dias.</li>
+<li><strong>Grande:</strong> mexe em dados que já existem ou no jeito de as pessoas trabalharem. Vira um pequeno projeto.</li>
+</ul>
+<p><em>Confira:</em> deem o tamanho das seis demandas. Alguma que parecia pequena cresceu? O que a fez crescer?</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">“rapidinho” não é medida</span></div>
+<p>Quando alguém perguntar quanto tempo leva, responda com o que você sabe e o que falta saber: “a tela, duas horas; o banco eu ainda não olhei, e digo até amanhã”. Um prazo dito no corredor vira promessa antes de você chegar à mesa.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O que ninguém pede</h3><p> Nenhum chamado vai dizer “por favor, abra a cópia do banco e veja se ela presta”. Esse trabalho só acontece se tiver <strong>data</strong>. Abram o <code>plano/tarefas.csv</code>. Cada linha diz de quantos em quantos dias, quando foi a última vez, quantos minutos leva e quem faz.</p>
+<p>Completem as três funções que faltam:</p>
+<ul>
+<li><code>proxima</code>: a última vez mais o intervalo. Nunca feita, ou atrasada, é para <strong>hoje</strong>;</li>
+<li><code>calendario</code>: tudo o que cai nos próximos dias, em ordem;</li>
+<li><code>horas_por_mes</code>: quanto o plano custa.</li>
+</ul>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_manutencao.py
+python<span class="w"> </span>manutencao.py<span class="w"> </span><span class="m">2027</span>-09-01
+</pre></div>
+<p>O programa mostra as peças, a agenda de trinta dias e as horas. No exemplo, são duas horas e pouco por mês, e uma tarefa sem dono.</p>
+<p><em>Confira:</em> a troca da senha nunca foi feita. Quem percebeu isso antes do programa? Troquem as tarefas pelas de vocês e ponham <strong>dono e reserva</strong> em todas.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Qual é o intervalo razoável? Diário, semanal, mensal ou anual: (a) abrir a cópia do banco e conferir; (b) trocar o extintor da sala do servidor; (c) olhar se o sistema está no ar; (d) rever quem ainda tem acesso. <em>Confira:</em> em qual delas o “de vez em quando” já causou estrago em alguém que você conhece?</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O procedimento</h3><p> Mexer num sistema que está em uso tem uma ordem. Ela é a mesma, seja para trocar uma senha ou uma peça inteira:</p>
+<figure id="figura-ma2-2"><a aria-label="Ampliar a figura MA2.2" class="ampliar" href="figuras/figMA22.webp"><img alt="Sete caixas em sequência: um, avisar e escolher a hora; dois, copiar; três, ensaiar fora do ar; quatro, mudar uma coisa só; cinco, conferir; seis, registrar; sete, avisar que acabou. Embaixo da quinta caixa, uma seta volta para a segunda, com a frase: não passou? Volta para a cópia.. Uma coisa por vez. Se duas mudam juntas e algo quebra, qual foi?" height="579" loading="lazy" src="figuras/figMA22.webp" width="1600"/></a><figcaption><b>Figura MA2.2</b> Uma coisa por vez. Se duas mudam juntas e algo quebra, qual foi?</figcaption></figure>
+<p>Façam agora a manutenção mais simples do plano, a <strong>ronda</strong>, seguindo as sete caixas. São quinze minutos:</p>
+<ol>
+<li>O Help Desk abre? Em quanto tempo?</li>
+<li>Um chamado de teste vai do começo ao fim?</li>
+<li>O que o diário do programa mostra nos últimos dias? Algum erro se repete?</li>
+<li>A última cópia tem que data? Ela abre?</li>
+<li>Alguma tarefa do plano está atrasada?</li>
+</ol>
+<p><em>Confira:</em> na ronda, quase nada muda. Quais das sete caixas ficaram vazias? Elas continuariam vazias na troca da senha do banco?</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> O diário de manutenção</h3><p> Daqui a seis meses, alguém vai perguntar: “por que isso está assim?”. A resposta precisa estar escrita. Copiem o <code>MANUTENCAO-modelo.md</code> para <code>docs/manutencao.md</code>, no projeto, e registrem a ronda.</p>
+<p>Um registro completo <strong>amarra</strong> as pontas. Do chamado, chega-se à Issue. Da Issue, ao pedido de mudança. Dele, à versão:</p>
+<div class="code plain"><pre tabindex="0">Chamado 41 → Issue 12 → pedido 15 → versão 1.2.1 → aviso a quem pediu
+</pre></div>
+<p>No GitHub, basta escrever <code>Closes #12</code> no pedido de mudança: quando ele é juntado, a Issue se fecha sozinha. O número da versão segue a regra do <a href="../especifico1/pa11.html">PA11</a>: conserto sobe o último número, e novidade sobe o do meio.</p>
+<p>A coluna <strong>Como voltar</strong> é a mais importante e a que mais fica vazia. Ela se escreve <strong>antes</strong> de mexer.</p>
+<p><em>Confira:</em> escolham uma linha do diário de outra equipe. Só com ela, vocês conseguem dizer o que mudou, por que e como desfazer?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Complete o registro: “12/09, mexi no banco, ficou bom. Caio”. <em>Confira:</em> quantas perguntas você precisou inventar? Cada uma é uma coluna do modelo.</p>
+<h3 class="passo" id="passo-9"><span class="num">9</span> O plano, e a reunião do “não”</h3><p> Juntem tudo no <code>PLANO-modelo.md</code>. Uma página. Primeiro, as horas: quantas a equipe tem por mês, de verdade? Descontem as tarefas fixas. O que sobra é o tamanho da fila que cabe.</p>
+<p>Ponham as demandas em ordem, com três perguntas:</p>
+<ul>
+<li>O que piora se <strong>esperar</strong>? Segurança e prazo de lei não esperam.</li>
+<li>Quantas pessoas ganham?</li>
+<li>Alguma depende de outra?</li>
+</ul>
+<p>E preencham a parte 4, a do que <strong>não</strong> vai ser feito agora. Apresentem à outra equipe, que faz o papel da coordenação. Ela vai insistir justamente no que ficou de fora.</p>
+<p><em>Confira:</em> a coordenação saiu sabendo o que esperar, mesmo contrariada? Peçam que ela repita o plano com as palavras dela.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o “não” que informa</span></div>
+<p>“Não dá” fecha a porta. “Este mês, temos dez horas. O conserto das aspas e o sábado levam oito. A busca por nome leva doze e fica para outubro. Se ela for mais urgente, qual das duas sai?” devolve a escolha a quem pode fazê-la, com o preço à vista.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>escreva no Passo 6</code></td>
+<td>A função ainda está vazia</td>
+<td>Complete as três do Passo 6</td>
+</tr>
+<tr>
+<td><code>KeyError: 'fim_do_suporte'</code></td>
+<td>O CSV foi salvo com vírgula</td>
+<td>Salve com ponto e vírgula</td>
+</tr>
+<tr>
+<td><code>ValueError: Invalid isoformat string</code></td>
+<td>A data está como <code>30/09/2027</code></td>
+<td>Escreva <code>2027-09-30</code></td>
+</tr>
+<tr>
+<td>O programa parece travado</td>
+<td>A <code>calendario</code> não avança o dia</td>
+<td>Some o intervalo dentro do <code>while</code></td>
+</tr>
+<tr>
+<td>“É tudo corretiva”</td>
+<td>Todo chamado chega como queixa</td>
+<td>O sistema já fez certo um dia? O que mudou?</td>
+</tr>
+<tr>
+<td>O plano não cabe no mês</td>
+<td>Ninguém contou as tarefas fixas</td>
+<td>Desconte primeiro as horas delas</td>
+</tr>
+<tr>
+<td>A peça “está em dia”, sem data</td>
+<td>Confundiu “não sei” com “tudo bem”</td>
+<td>Procure no site oficial e anote onde</td>
+</tr>
+<tr>
+<td>Ninguém sabe o que mudou ontem</td>
+<td>A mudança não foi registrada</td>
+<td>O registro faz parte da tarefa</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA a data do fim do suporte de uma peça. Ela responde com segurança, e a data pode ser de uma versão parecida ou de um calendário que já mudou. Use a resposta como pista e <strong>confira no site oficial</strong>. A coluna <code>onde_conferi</code> existe por isso.</p>
+<p>Ela ajuda bem em outra parte: cole uma demanda, sem dados de ninguém, e peça “que perguntas faltam para isso ficar claro?”. Metade será óbvia. Uma ou duas vão poupar uma tarde.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Abra as atualizações do seu celular e leia as notas de três aplicativos. Cada linha é corretiva, adaptativa, perfectiva ou preventiva? “Correções de erros e melhorias de desempenho” diz alguma coisa? Escreva uma nota melhor.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manutenção corretiva</td>
+<td>Corrective maintenance</td>
+</tr>
+<tr>
+<td>Manutenção adaptativa</td>
+<td>Adaptive maintenance</td>
+</tr>
+<tr>
+<td>Manutenção perfectiva</td>
+<td>Perfective maintenance</td>
+</tr>
+<tr>
+<td>Manutenção preventiva</td>
+<td>Preventive maintenance</td>
+</tr>
+<tr>
+<td>Fim do suporte</td>
+<td>End of life, EOL</td>
+</tr>
+<tr>
+<td>Inventário</td>
+<td>Inventory</td>
+</tr>
+<tr>
+<td>Análise de impacto</td>
+<td>Impact analysis</td>
+</tr>
+<tr>
+<td>Lista de espera do trabalho</td>
+<td>Backlog</td>
+</tr>
+<tr>
+<td>Dívida técnica</td>
+<td>Technical debt</td>
+</tr>
+<tr>
+<td>Registro de mudanças</td>
+<td>Changelog</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A <strong>dívida</strong>. No Específico I, para entregar a tempo, vocês deixaram alguma coisa “para depois”. Achem três dessas no projeto. Para cada uma, escrevam o <strong>juro</strong>: o que ela custa a cada mês em que continua lá. <em>Confira:</em> alguma pode ficar para sempre, sem fazer mal? Dívida que não cobra juro não é urgente.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ma2</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>O tipo.</strong> (a) O relatório soma errado; (b) o imposto mudou de 5% para 6%; (c) a tela ganhou um modo escuro; (d) o disco foi trocado antes de encher. <em>Confira:</em> em qual delas o programa estava certo e precisou mudar?</li>
+<li><strong>Vence quando?</strong> Uma peça tem suporte até 31/03/2028. Hoje é 10/10/2027. Ela está em dia ou é para planejar? <em>Confira:</em> conte os dias. O limite é 180.</li>
+<li><strong>Pedido e necessidade.</strong> “Aumenta a letra.” Escreva duas necessidades diferentes que podem estar atrás disso. <em>Confira:</em> a solução é a mesma?</li>
+<li><strong>A conta.</strong> Uma tarefa semanal de 20 minutos e uma mensal de uma hora. Quantas horas por mês? <em>Confira:</em> use um mês de 30 dias e compare com a sua função.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O aviso adiantado.</strong> Mude o <code>AVISO</code> para 365. <em>Confira:</em> o que passou a “planejar”? Para que peça um ano é pouco?</li>
+<li><strong>O atraso à vista.</strong> Faça o programa escrever há quantos dias cada tarefa está atrasada. <em>Confira:</em> escreva antes o teste.</li>
+<li><strong>Impacto.</strong> Use o <code>grep</code> para medir a mudança do número das salas, no chamado 55. <em>Confira:</em> o maior trabalho está no código ou nos dados?</li>
+<li><strong>O plano no celular da Lia.</strong> Escreva a mensagem que lembra a tarefa de amanhã, em duas linhas. <em>Confira:</em> ela diz onde está o passo a passo?</li>
+<li><strong>Volta escrita.</strong> Escreva a coluna “Como voltar” da troca de senha do porteiro. <em>Confira:</em> funciona se der errado às 22h, com você sozinho?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Se está funcionando, não mexe.</strong> Escreva o melhor argumento a favor dessa frase e o melhor contra. <em>Confira:</em> em que tipo de peça cada um ganha?</li>
+<li><strong>Oitenta por cento.</strong> Uma equipe gasta 80% do tempo em corretivas. O que isso sugere? <em>Confira:</em> proponha uma mudança que <strong>diminua</strong> esse número sem contratar ninguém.</li>
+<li><strong>A pessoa-chave.</strong> Só o Rui sabe instalar o sistema. Isso é manutenção de quê? <em>Confira:</em> escreva a tarefa, com intervalo e dono.</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>A casa.</strong> Faça o plano de manutenção de cinco coisas da sua casa, com intervalo e dono. <em>Confira:</em> quem faz isso hoje, sem plano nenhum?</li>
+<li><strong>O preço da pressa.</strong> Conte um conserto apressado que saiu mais caro. <em>Confira:</em> que tarefa preventiva, de quantos minutos, teria evitado?</li>
+<li><strong>As notas da versão.</strong> Escreva as da 1.2.1, para quem usa, com o conserto das aspas. <em>Confira:</em> sem a palavra “caractere”.</li>
+<li><strong>O diário.</strong> O <code>lista/diario.py</code> resume o que foi feito, com quatro erros. Conserte até os 6 testes de <code>test_diario.py</code> passarem. <em>Confira:</em> por que a peça consertada três vezes merece mais do que o quarto conserto?</li>
+<li><strong>O próximo número.</strong> Crie o <code>versao.py</code>, que diz a versão seguinte. <em>Confira:</em> os 6 testes de <code>lista/test_versao.py</code> passam, até o do 1.9.9.</li>
+<li><strong>A torre em uso, em grupo e sem tela.</strong> Construam uma torre de papel com um copo de água em cima. Troquem uma folha da base sem derrubar. <em>Confira:</em> qual das sete caixas vocês fizeram sem perceber? Qual pularam?</li>
+<li><strong>A peça do dia (no celular).</strong> Escolha um programa que você usa e ache, no site oficial, o fim do suporte da sua versão. <em>Confira:</em> quantos toques até achar? O site quer que você ache?</li>
+<li><strong>O carro da família.</strong> Leia a parte de revisões de um manual, de carro, moto ou geladeira. <em>Confira:</em> o intervalo é por tempo, por uso ou pelos dois? Qual serviria a um sistema?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>O planetário.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>O Otávio cuida de um planetário e tem 14 horas neste mês. Leia o <code>oficina/RECADOS.md</code> e o <code>demandas.csv</code>. As provas rodam com <code>python provas.py</code>, dentro da pasta <code>oficina</code>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Ler (10 min)</td>
+<td>As nove demandas e os recados</td>
+<td>Quais ninguém pediu?</td>
+</tr>
+<tr>
+<td>2. Classificar (15 min)</td>
+<td>O tipo de cada uma</td>
+<td>A regra da prefeitura é defeito?</td>
+</tr>
+<tr>
+<td>3. Escolher (20 min)</td>
+<td>O que cabe em 14 horas</td>
+<td>O que piora se esperar?</td>
+</tr>
+<tr>
+<td>4. Escrever o <code>plano.csv</code> (15 min)</td>
+<td>Com o motivo, para a diretora</td>
+<td>O <code>provas.py</code> chegou a 8 de 8?</td>
+</tr>
+<tr>
+<td>5. A ligação escondida (10 min)</td>
+<td>O filtro sujo e a cúpula que apaga</td>
+<td>Qual você faz primeiro, e por quê?</td>
+</tr>
+<tr>
+<td>6. O céu em 3D (10 min)</td>
+<td>A resposta à Rosa, em quatro linhas</td>
+<td>Ela sabe o que seria preciso?</td>
+</tr>
+<tr>
+<td>7. A surpresa (10 min)</td>
+<td>O Otávio ficou doente, e sobraram 7 horas</td>
+<td>O que sai do mês? O que não pode sair?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>A norma.</strong> Procure a <strong>ISO/IEC/IEEE 14764</strong>. A versão de 2022 traz mais tipos do que os quatro daqui. Quais?</li>
+<li><strong>As leis de Lehman.</strong> Em 1974, Meir Lehman começou a escrever leis sobre como os sistemas mudam. Leia as duas primeiras. O Help Desk confirma?</li>
+<li><strong>Todas as datas num lugar.</strong> Visite <strong>endoflife.date</strong>, um projeto aberto que reúne os fins de suporte. Compare com o site oficial de uma peça. Batem?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>Os seis chamados têm tipo, e o 52 voltou com perguntas</li>
+<li>O inventário tem as versões de verdade e onde cada data foi conferida</li>
+<li>Os 9 testes do <code>manutencao.py</code> passam</li>
+<li>Cada demanda tem o “pronto quando” e o tamanho</li>
+<li>Toda tarefa fixa tem intervalo, dono e reserva</li>
+<li>A primeira ronda foi feita e está em <code>docs/manutencao.md</code></li>
+<li>O plano cabe nas horas e diz o que não será feito</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Quais são os quatro tipos de manutenção?</li>
+<li>O que acontece com uma versão depois do fim do suporte?</li>
+<li>Para que serve a análise de impacto?</li>
+<li>Quais são as três partes de uma demanda bem escrita?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Uma farmácia recebeu uma lei nova sobre a receita digital. O sistema funciona sem nenhum erro. Que manutenção é essa? O que pode acontecer se ela esperar?</li>
+<li>A equipe tem 12 horas por mês. As tarefas fixas levam 5. Na fila, há demandas de 6, 4, 2 e 1 horas. O que cabe? Mostre duas escolhas possíveis.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>A direção cortou as horas da preventiva, “porque nada quebra há um ano”. Responda em até seis linhas.</li>
+<li>Uma melhoria pequena mexe numa coluna que já tem mil chamados. Por que ela deixou de ser pequena? Escreva os passos, na ordem das sete caixas.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Uma peça até o fim.</strong> Escolha uma peça do sistema de vocês. Entregue meia página: o que ela faz, a versão, até quando vale, onde você conferiu, o que acontece se ninguém trocar e quando começar a troca.</p>
+<p><strong>Tarefa 2 — O plano do grupo.</strong> No projeto de inovação, escrevam o plano de manutenção de uma página. Quem cuida dele depois da formatura? A resposta honesta vale mais do que a bonita. Entra no TCC.</p>
+<p><strong>Na correção, esteja pronto para:</strong> receber um chamado novo, na hora, e dizer o tipo, a demanda e o que sairia do plano para ele entrar.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A peça</td>
+<td>A data vem do site oficial, com o endereço</td>
+</tr>
+<tr>
+<td>A consequência</td>
+<td>Diz o que muda para quem usa, e não só para a equipe</td>
+</tr>
+<tr>
+<td>O plano</td>
+<td>Tem peças, tarefas com dono, fila e o que fica de fora</td>
+</tr>
+<tr>
+<td>As horas</td>
+<td>A soma cabe, e as fixas foram descontadas</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ma2-1"><strong>Questão SAEP MA2.1 — Média.</strong> Uma imobiliária usa um sistema que emite contratos corretamente. A partir do próximo mês, uma lei exige uma cláusula nova em todos eles. O técnico altera o modelo do contrato. Que tipo de manutenção é essa?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Corretiva, porque o contrato antigo ficará errado.</li>
+<li><strong>B)</strong> Adaptativa, porque o sistema estava certo, e a regra em volta dele mudou.</li>
+<li><strong>C)</strong> Perfectiva, porque o contrato ficará mais completo e mais bonito.</li>
+<li><strong>D)</strong> Preventiva, porque evita que o computador da imobiliária pare.</li>
+</ul>
+<p class="questao" id="questao-saep-ma2-2"><strong>Questão SAEP MA2.2 — Difícil.</strong> Uma equipe tem 8 horas neste mês. As opções são: trocar uma peça cujo suporte acaba em 20 dias (5 horas); mudar a cor do menu (2 horas); testar a cópia do banco, que nunca foi aberta (3 horas); e criar um relatório pedido por uma pessoa (6 horas). Qual é o melhor plano?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Trocar a peça e testar a cópia, e explicar a quem pediu o que ficou para depois.</li>
+<li><strong>B)</strong> Criar o relatório e mudar a cor, porque são pedidos de quem usa.</li>
+<li><strong>C)</strong> Fazer um pouco de cada uma, para ninguém reclamar.</li>
+<li><strong>D)</strong> Esperar a peça perder o suporte e, só então, ver se algo para de funcionar.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>PostgreSQL, Versioning Policy</strong>, em <a href="https://postgresql.org/support/versioning" rel="noopener">postgresql.org/support/versioning</a>, em inglês: a tabela das versões e das datas.</li>
+<li><strong>Python Developer's Guide</strong>, em <a href="https://devguide.python.org/versions" rel="noopener">devguide.python.org/versions</a>, em inglês: a vida de cada versão, num gráfico.</li>
+<li><strong>Capítulo <a href="ds2.html">DS2</a></strong>: como escolher uma peça olhando também o fim dela.</li>
+<li><strong>Capítulo <a href="../especifico1/pa11.html">PA11</a></strong>: o que o número da versão promete.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> O plano diz que o chamado 41 vem primeiro: “quando eu escrevo com aspas, a página fica torta”. Parece um detalhe da tela. No MA3, vocês recebem uma cópia de treino em que esse defeito existe. Vão reproduzi-lo, chegar à linha que o causa e descobrir que uma pessoa mal-intencionada faria coisa bem pior do que entortar a página. Depois, consertam, publicam e deixam um teste de guarda. E o Help Desk de vocês, resiste? Até lá, tentem: abram um chamado com aspas, com <code>&lt;</code> e com <code>&amp;</code>, e olhem com atenção.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Pergunte o que mudou</span></div>
+<p>Em questões de tipo, procure a causa: o programa errou, o mundo mudou, alguém quer mais ou alguém se antecipou? Em questões de plano, some as horas antes de escolher. Desconfie da alternativa que agrada a todos e da que espera quebrar.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ma1.html"><span>Anterior</span><b>MA1</b> Do outro lado da tela: chamados, níveis de suporte e netiqueta</a><a class="prox" href="./"><span>Por enquanto, é isso</span>Página do livro</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Quatro jeitos de mexer</a></li><li class="n3"><a href="#passo-2">2. Do que ele é feito</a></li><li class="n3"><a href="#passo-3">3. Até quando vale</a></li><li class="n3"><a href="#passo-4">4. O que a pessoa pediu, e do que ela precisa</a></li><li class="n3"><a href="#passo-5">5. Onde isso encosta</a></li><li class="n3"><a href="#passo-6">6. O que ninguém pede</a></li><li class="n3"><a href="#passo-7">7. O procedimento</a></li><li class="n3"><a href="#passo-8">8. O diário de manutenção</a></li><li class="n3"><a href="#passo-9">9. O plano, e a reunião do “não”</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="./">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li><li class="t-lp capitulo"><a href="ds8.html"><b>DS8</b> TypeScript a fundo e React com várias telas</a></li><li class="t-lp capitulo"><a href="ds9.html"><b>DS9</b> O que cada um pode: perfis, permissões e dados pessoais</a></li><li class="t-lp capitulo"><a href="ds10.html"><b>DS10</b> Código que outros entendem: padrões de projeto e revisão</a></li><li class="t-lp capitulo"><a href="ds11.html"><b>DS11</b> O help desk no celular: aplicativo web instalável</a></li><li class="t-lp capitulo"><a href="ds12.html"><b>DS12</b> Sistemas que conversam: contrato, documentação da API e o sensor</a></li><li class="t-lp capitulo"><a href="ds13.html"><b>DS13</b> Da mudança ao ar sem susto: esteira automática e nuvem</a></li><li class="t-lp capitulo"><a href="ds14.html"><b>DS14</b> Projeto final: Help Desk 2.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Teste de Sistemas</a></li><li class="t-el capitulo"><a href="ts1.html"><b>TS1</b> O que é testar: níveis, tipos, normas e ferramentas</a></li><li class="t-el capitulo"><a href="ts2.html"><b>TS2</b> O plano de teste: do documento ao ambiente pronto</a></li><li class="t-el capitulo"><a href="ts3.html"><b>TS3</b> Casos que acham defeito: grupos, limites, decisões e estados</a></li><li class="t-el capitulo"><a href="ts4.html"><b>TS4</b> Executar, registrar e classificar: a vida de um defeito</a></li><li class="t-el capitulo"><a href="ts5.html"><b>TS5</b> O robô testa a API</a></li><li class="t-el capitulo"><a href="ts6.html"><b>TS6</b> O robô usa a tela: testes com Playwright</a></li><li class="t-el capitulo"><a href="ts7.html"><b>TS7</b> Aguenta, protege e serve para todos? Desempenho, segurança e acessibilidade</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Implantação de Sistemas</a></li><li class="t-bd capitulo"><a href="ip1.html"><b>IP1</b> Planejar a chegada: métodos, infraestrutura e cronograma</a></li><li class="t-bd capitulo"><a href="ip2.html"><b>IP2</b> No ar: instalar, configurar e proteger</a></li><li class="t-bd capitulo"><a href="ip3.html"><b>IP3</b> Está mesmo funcionando? Validar e registrar</a></li><li class="t-bd capitulo"><a href="ip4.html"><b>IP4</b> Mudar de casa sem perder nada: migração, cópia e volta atrás</a></li><li class="t-bd capitulo"><a href="ip5.html"><b>IP5</b> Ensinar quem vai usar: manual e treinamento</a></li><li class="t-bd capitulo"><a href="ip6.html"><b>IP6</b> A virada: a versão 2.0 substitui a 1.0</a></li><li class="t-geral parte"><a href="parte4.html"><b>Parte IV</b> Manutenção de Sistemas</a></li><li class="t-geral capitulo"><a href="ma1.html"><b>MA1</b> Do outro lado da tela: chamados, níveis de suporte e netiqueta</a></li><li class="t-geral capitulo"><a href="ma2.html" aria-current="page"><b>MA2</b> Consertar, adaptar, melhorar, prevenir: tipos e plano de manutenção</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

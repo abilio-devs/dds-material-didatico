@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS12 Sistemas que conversam: contrato, documentação da API e o sensor | Específico II</title>
+<meta name="description" content="DS12, Sistemas que conversam: contrato, documentação da API e o sensor. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>DS12</span></p>
+<h1>Sistemas que conversam: contrato, documentação da API e o sensor</h1>
+<dl><div><dt>Tempo</dt><dd>13 aulas</dd></div><div><dt>Habilidades</dt><dd>H180</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O contrato antes do código</a></li><li class="n3"><a href="#passo-2">2. A documentação que não envelhece</a></li><li class="n3"><a href="#passo-3">3. Uma chave para cada aparelho</a></li><li class="n3"><a href="#passo-4">4. A segunda porta</a></li><li class="n3"><a href="#passo-5">5. O aviso vira chamado</a></li><li class="n3"><a href="#passo-6">6. Um limite, e um contrato que não mente</a></li><li class="n3"><a href="#passo-7">7. Do outro lado</a></li><li class="n3"><a href="#passo-8">8. Mudar sem quebrar</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capDS12">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O laboratório esquenta, e o chamado aparece no Help Desk 2.0 <strong>sem ninguém digitar</strong>. Do outro lado está um programa em outra linguagem, que não vê a sua tela. Os dois se entendem por um <strong>contrato</strong>: uma página que diz o que se manda, o que se recebe e o que fazer quando dá errado. E a API passa a mostrar esse contrato sozinha, para qualquer pessoa ou máquina ler.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ds12.zip" download>Baixar os arquivos do DS12</a></p><details><summary>Ver a lista (36 arquivos)</summary><ul><li><a href="codigo/ds12/api/main/AlertaInvalido.java">api/main/AlertaInvalido.java</a></li><li><a href="codigo/ds12/api/main/AlertaResposta.java">api/main/AlertaResposta.java</a></li><li><a href="codigo/ds12/api/main/Alertas.java">api/main/Alertas.java</a></li><li><a href="codigo/ds12/api/main/Aparelho.java">api/main/Aparelho.java</a></li><li><a href="codigo/ds12/api/main/Aparelhos.java">api/main/Aparelhos.java</a></li><li><a href="codigo/ds12/api/main/Chaves.java">api/main/Chaves.java</a></li><li><a href="codigo/ds12/api/main/Documentacao.java">api/main/Documentacao.java</a></li><li><a href="codigo/ds12/api/main/Limite.java">api/main/Limite.java</a></li><li><a href="codigo/ds12/api/main/PedidosDemais.java">api/main/PedidosDemais.java</a></li><li><a href="codigo/ds12/api/sql/06_aparelhos.sql">api/sql/06_aparelhos.sql</a></li><li><a href="codigo/ds12/api/test/AlertasControllerTest.java">api/test/AlertasControllerTest.java</a></li><li><a href="codigo/ds12/api/test/AlertasTest.java">api/test/AlertasTest.java</a></li><li><a href="codigo/ds12/api/test/ChavesTest.java">api/test/ChavesTest.java</a></li><li><a href="codigo/ds12/api/test/LimiteTest.java">api/test/LimiteTest.java</a></li><li><a href="codigo/ds12/contrato/comparar_contrato.py">contrato/comparar_contrato.py</a></li><li><a href="codigo/ds12/contrato/helpdesk-2.0.json">contrato/helpdesk-2.0.json</a></li><li><a href="codigo/ds12/contrato/helpdesk-2.1.json">contrato/helpdesk-2.1.json</a></li><li><a href="codigo/ds12/contrato/pytest.ini">contrato/pytest.ini</a></li><li><a href="codigo/ds12/contrato/test_comparar_contrato.py">contrato/test_comparar_contrato.py</a></li><li><a href="codigo/ds12/lista/entregador.py">lista/entregador.py</a></li><li><a href="codigo/ds12/lista/test_entregador.py">lista/test_entregador.py</a></li><li><a href="codigo/ds12/lista/test_horas.py">lista/test_horas.py</a></li><li><a href="codigo/ds12/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ds12/oficina/cadastro.json">oficina/cadastro.json</a></li><li><a href="codigo/ds12/oficina/mensagens/serra.json">oficina/mensagens/serra.json</a></li><li><a href="codigo/ds12/oficina/mensagens/vale.xml">oficina/mensagens/vale.xml</a></li><li><a href="codigo/ds12/oficina/test_traduzir.py">oficina/test_traduzir.py</a></li><li><a href="codigo/ds12/passo8/contrato.test.ts">passo8/contrato.test.ts</a></li><li><a href="codigo/ds12/sensor/.env.exemplo">sensor/.env.exemplo</a></li><li><a href="codigo/ds12/sensor/.gitignore">sensor/.gitignore</a></li><li><a href="codigo/ds12/sensor/caixa.py">sensor/caixa.py</a></li><li><a href="codigo/ds12/sensor/entrega.py">sensor/entrega.py</a></li><li><a href="codigo/ds12/sensor/sensor.py">sensor/sensor.py</a></li><li><a href="codigo/ds12/sensor/tarde.csv">sensor/tarde.csv</a></li><li><a href="codigo/ds12/sensor/test_entrega.py">sensor/test_entrega.py</a></li><li><a href="codigo/ds12/sensor/vigia.py">sensor/vigia.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Você já encaixou um plugue numa tomada sem saber quem fabricou a tomada. Funciona porque os dois lados seguiram o mesmo desenho, combinado <strong>antes</strong>. Se o fabricante mudar a distância entre os pinos por conta própria, milhões de aparelhos param no mesmo dia, e nenhum deles está com defeito.</p>
+<p>No Específico I, a central do <a href="../especifico1/ic11.html">IC11</a> avisava o HelpDesk antigo, e qualquer programa da rede podia avisar também. Na versão 2.0, a porta está fechada para quem não tem senha. E um sensor no teto não digita senha. O que ele precisa mandar, e como o sistema sabe que é ele mesmo?</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>No <code>helpdesk-app</code>, peguem o cartão e criem o ramo <code>sensor</code>. As pastas <code>sensor</code>, <code>contrato</code>, <code>lista</code> e <code>oficina</code> do capítulo vão para uma <code>ds12</code>, no repositório de exercícios. A pasta <code>api</code> é para o help desk.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> O contrato antes do código</h3><p> Façam em dupla, no papel: um é o <strong>sensor</strong>, o outro é a <strong>API</strong>. Quem é o sensor não sabe Java. Quem é a API não sabe o que é um DHT22. Escrevam em <code>docs/contrato-alertas.md</code> as respostas:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Pergunta</th>
+<th scope="col">O combinado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Para onde?</td>
+<td><code>POST /api/alertas</code></td>
+</tr>
+<tr>
+<td>Quem é você?</td>
+<td>Uma chave, no cabeçalho <code>X-Api-Key</code></td>
+</tr>
+<tr>
+<td>O que aconteceu?</td>
+<td><code>{"valor": 31.4, "limite": 28, "medidoEm": "2027-10-18T14:10:00-03:00"}</code></td>
+</tr>
+<tr>
+<td>Em que unidade?</td>
+<td>Graus Celsius, com <strong>ponto</strong></td>
+</tr>
+<tr>
+<td>Foi ouvido?</td>
+<td><code>{"chamado": 41, "novo": true}</code>, com 201, ou 200 se já havia um</td>
+</tr>
+<tr>
+<td>E se eu mandar de novo?</td>
+<td>Pode. Enquanto houver um chamado em andamento, a resposta é ele</td>
+</tr>
+</tbody>
+</table></div>
+<p>Falta uma coisa no corpo, de propósito: a <strong>sala</strong>. Quem diz a sala é o cadastro do aparelho, na escola. Se a mensagem dissesse, um sensor roubado poderia abrir chamado em nome de qualquer sala.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">a hora com sobrenome</span></div>
+<p>“14:10” não é um instante: é 14:10 <strong>de onde</strong>? Entre sistemas, a hora viaja com o fuso: <code>14:10:00-03:00</code> e <code>17:10:00Z</code> são o mesmo momento. O <code>Z</code> quer dizer fuso zero. O formato é o ISO 8601, com o ano na frente.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Uma dupla combinou só isto: “o sensor manda a temperatura e a data”. Escreva <strong>quatro</strong> jeitos diferentes de cumprir o combinado que não se entendem entre si. <em>Confira:</em> ao menos um é de unidade, um é de data e um é de vírgula.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> A documentação que não envelhece</h3><p> Quantos endereços a API tem hoje? Diga de cabeça, com os verbos. Se houver uma lista escrita à mão no projeto, ela está atualizada? A API conhece os próprios endereços. No <code>pom.xml</code>:</p>
+<div class="code xml"><div class="cbar"><span>XML</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nt">&lt;dependency&gt;</span>
+<span class="w">    </span><span class="nt">&lt;groupId&gt;</span>org.springdoc<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">    </span><span class="nt">&lt;artifactId&gt;</span>springdoc-openapi-starter-webmvc-ui<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">    </span><span class="nt">&lt;version&gt;</span>3.3.1<span class="nt">&lt;/version&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span>
+</pre></div>
+<p>No <code>application.properties</code>, ela nasce <strong>desligada</strong>:</p>
+<div class="code prop"><div class="cbar"><span>Configuração</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1"># A documentação só existe se o .env pedir. Quem não pede, como a nuvem, não mostra.</span>
+<span class="na">springdoc.api-docs.enabled</span><span class="o">=</span><span class="s">${DOCUMENTACAO:false}</span>
+<span class="na">springdoc.swagger-ui.enabled</span><span class="o">=</span><span class="s">${DOCUMENTACAO:false}</span>
+<span class="na">springdoc.default-produces-media-type</span><span class="o">=</span><span class="s">application/json</span>
+</pre></div>
+<p>No <code>.env</code>, acrescente <code>DOCUMENTACAO=true</code>. E, na <code>Seguranca</code>, a porta precisa deixar ler:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">.</span><span class="na">requestMatchers</span><span class="p">(</span><span class="n">GET</span><span class="p">,</span><span class="w"> </span><span class="s">"/v3/api-docs/**"</span><span class="p">,</span><span class="w"> </span><span class="s">"/swagger-ui/**"</span><span class="p">,</span><span class="w"> </span><span class="s">"/swagger-ui.html"</span><span class="p">).</span><span class="na">permitAll</span><span class="p">()</span>
+</pre></div>
+<p>Abra <code>http://127.0.0.1:8080/swagger-ui.html</code>. Cada endereço está lá, com os campos e as regras do <code>NovoChamado</code>. Abra também <code>http://127.0.0.1:8080/v3/api-docs</code>. É a mesma coisa, em JSON, para as <strong>máquinas</strong>. O formato se chama <strong>OpenAPI</strong>. Leia para que ele serve:</p>
+<blockquote>
+<p><em>“The OpenAPI Specification (OAS) defines a standard, language-agnostic interface to HTTP APIs which allows both humans and computers to discover and understand the capabilities of the service without access to source code […].”</em></p>
+<p>OpenAPI Initiative, <em>OpenAPI Specification 3.1.1</em>. Licença Apache 2.0.</p>
+</blockquote>
+<p><em>Palavras para ajudar:</em> <em>standard</em> é padrão; <em>language-agnostic</em>, que não depende da linguagem; <em>to discover</em>, descobrir; <em>without access to</em>, sem acesso a; <em>source code</em>, código-fonte. <em>Pergunta:</em> que duas espécies de leitor o texto cita, e do que nenhuma delas precisa?</p>
+<p>Entre no help desk pela tela, noutra aba. De volta à documentação, peça a lista de chamados com <strong>Try it out</strong> e <strong>Execute</strong>. Vem 200: o cookie vale para o endereço, e não para a porta. Agora tente <code>assumir</code>. Vem <strong>403</strong>. <em>Confira:</em> que tranca do <a href="ds6.html">DS6</a> fez isso, e por que é uma boa notícia?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Uma chave para cada aparelho</h3><p> Copie os arquivos de <code>api/main</code> para <code>src/main/java/helpdesk</code>, os de <code>api/test</code> para os testes, e o <code>06_aparelhos.sql</code>, que você roda no banco. O programa não compila ainda: faltam peças que você escreve hoje.</p>
+<p>Abra o <code>Chaves.java</code>. Ele sorteia 32 bytes e mostra a chave <strong>uma vez</strong>. No banco fica só o resumo dela, em SHA-256. Compare as duas portas:</p>
+<figure id="figura-ds12-1"><a aria-label="Ampliar a figura DS12.1" class="ampliar" href="figuras/figDS121.webp"><img alt="Tabela com duas portas. Uma pessoa, pela tela: prova com usuário e senha, uma vez, e depois o cookie; o banco guarda bcrypt, lento de propósito; pode conforme o papel; perde o acesso quando a conta é desativada. Um aparelho, por um programa: prova com a chave, em todo pedido, no cabeçalho; o banco guarda SHA-256, rápido, porque a chave é sorteada; só pode usar /api/alertas, e só da sala dele; perde o acesso quando o aparelho é desativado, e só ele. Embaixo: uma chave não abre a porta da outra.. Duas portas, duas maneiras de provar quem é." height="584" loading="lazy" src="figuras/figDS121.webp" width="1600"/></a><figcaption><b>Figura DS12.1</b> Duas portas, duas maneiras de provar quem é.</figcaption></figure>
+<p>Por que não usar o bcrypt, como nas senhas? Ele é lento para atrapalhar quem tenta <strong>adivinhar</strong>, e pessoas escolhem senhas adivinháveis. Ninguém adivinha 32 bytes sorteados. Aqui, a lentidão só atrasaria a API a cada pedido.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">uma chave por aparelho</span></div>
+<p>Uma chave só para todos é mais fácil, até o dia em que um sensor some. Aí você troca a de todos, subindo em cada escada, ou deixa a porta aberta. Com uma por aparelho, a resposta é uma linha: <code>UPDATE v2.aparelho SET ativo = FALSE WHERE id = 3</code>.</p>
+</div>
+<p>No <code>Chamado</code>, entra o campo <code>aparelho</code>, ao lado de <code>atendidoPor</code>, com <code>@ManyToOne</code> e <code>@JoinColumn(name = "aparelho")</code>, o <code>getAparelho</code> e um jeito novo de nascer:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** O chamado que ninguém digitou. A sala é a do cadastro do aparelho. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">Chamado</span><span class="w"> </span><span class="nf">doAparelho</span><span class="p">(</span><span class="n">Aparelho</span><span class="w"> </span><span class="n">aparelho</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">problema</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">abertoEm</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Chamado</span><span class="p">(</span><span class="n">aparelho</span><span class="p">.</span><span class="na">getSala</span><span class="p">(),</span><span class="w"> </span><span class="n">problema</span><span class="p">,</span><span class="w"> </span><span class="n">prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">abertoEm</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">);</span>
+<span class="w">    </span><span class="n">chamado</span><span class="p">.</span><span class="na">aparelho</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aparelho</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">chamado</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+<p><strong>Treino rápido (3 minutos).</strong> Diga onde a chave <strong>não</strong> pode aparecer, e por quê: (a) no endereço, como <code>?chave=hd_4nc…</code>; (b) no cabeçalho do pedido; (c) no diário da API; (d) no <code>.env.exemplo</code> do repositório. <em>Confira:</em> só um dos quatro lugares está certo. Quem lê o endereço no caminho?</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> A segunda porta</h3><p> Um <strong>filtro</strong> é um porteiro: olha o pedido antes do controlador. Crie <code>PortaDosAparelhos</code>, que <code>extends OncePerRequestFilter</code>, com a constante <code>CABECALHO = "X-Api-Key"</code> e o <code>Aparelhos</code> no construtor. O trabalho dela:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">String</span><span class="w"> </span><span class="n">chave</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pedido</span><span class="p">.</span><span class="na">getHeader</span><span class="p">(</span><span class="n">CABECALHO</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">chave</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">aparelhos</span><span class="p">.</span><span class="na">findByChaveAndAtivoTrue</span><span class="p">(</span><span class="n">Chaves</span><span class="p">.</span><span class="na">resumir</span><span class="p">(</span><span class="n">chave</span><span class="p">)).</span><span class="na">ifPresent</span><span class="p">(</span><span class="k">this</span><span class="p">::</span><span class="n">reconhecer</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="n">resto</span><span class="p">.</span><span class="na">doFilter</span><span class="p">(</span><span class="n">pedido</span><span class="p">,</span><span class="w"> </span><span class="n">resposta</span><span class="p">);</span>
+</pre></div>
+<p>E <code>reconhecer</code> diz ao Spring quem chegou:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">SecurityContext</span><span class="w"> </span><span class="n">contexto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SecurityContextHolder</span><span class="p">.</span><span class="na">createEmptyContext</span><span class="p">();</span>
+<span class="n">contexto</span><span class="p">.</span><span class="na">setAuthentication</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PreAuthenticatedAuthenticationToken</span><span class="p">(</span>
+<span class="w">        </span><span class="n">aparelho</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">AuthorityUtils</span><span class="p">.</span><span class="na">createAuthorityList</span><span class="p">(</span><span class="s">"ROLE_APARELHO"</span><span class="p">)));</span>
+<span class="n">SecurityContextHolder</span><span class="p">.</span><span class="na">setContext</span><span class="p">(</span><span class="n">contexto</span><span class="p">);</span>
+</pre></div>
+<p>Agora a porta em si, na classe <code>SegurancaDosAparelhos</code>, com <code>@Configuration</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nd">@Bean</span>
+<span class="nd">@Order</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">SecurityFilterChain</span><span class="w"> </span><span class="nf">portaDosAparelhos</span><span class="p">(</span><span class="n">HttpSecurity</span><span class="w"> </span><span class="n">http</span><span class="p">,</span><span class="w"> </span><span class="n">Aparelhos</span><span class="w"> </span><span class="n">aparelhos</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">http</span>
+<span class="w">            </span><span class="p">.</span><span class="na">securityMatcher</span><span class="p">(</span><span class="s">"/api/alertas"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">authorizeHttpRequests</span><span class="p">(</span><span class="n">pedidos</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">pedidos</span><span class="p">.</span><span class="na">anyRequest</span><span class="p">().</span><span class="na">hasRole</span><span class="p">(</span><span class="s">"APARELHO"</span><span class="p">))</span>
+<span class="w">            </span><span class="p">.</span><span class="na">addFilterBefore</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PortaDosAparelhos</span><span class="p">(</span><span class="n">aparelhos</span><span class="p">),</span><span class="w"> </span><span class="n">AnonymousAuthenticationFilter</span><span class="p">.</span><span class="na">class</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="na">sessionManagement</span><span class="p">(</span><span class="n">sessao</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">sessao</span><span class="p">.</span><span class="na">sessionCreationPolicy</span><span class="p">(</span><span class="n">SessionCreationPolicy</span><span class="p">.</span><span class="na">STATELESS</span><span class="p">))</span>
+<span class="w">            </span><span class="p">.</span><span class="na">exceptionHandling</span><span class="p">(</span><span class="n">erros</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">erros</span><span class="p">.</span><span class="na">authenticationEntryPoint</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">HttpStatusEntryPoint</span><span class="p">(</span><span class="n">UNAUTHORIZED</span><span class="p">)))</span>
+<span class="w">            </span><span class="p">.</span><span class="na">csrf</span><span class="p">(</span><span class="n">csrf</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">csrf</span><span class="p">.</span><span class="na">disable</span><span class="p">())</span>
+<span class="w">            </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+<p>O <code>securityMatcher</code> diz que ela só cuida de um endereço. O <code>@Order(1)</code> faz ela ser olhada primeiro. O resto continua com a porta das pessoas, sem mudar uma linha.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">quando desligar a proteção é certo</span></div>
+<p>No <a href="ds6.html">DS6</a>, o CSRF impedia que outro site usasse o <strong>cookie</strong> que o navegador manda sozinho. O sensor não tem cookie nem navegador. A chave só vai se o programa dele mandar. Sem o perigo, a tranca não protege nada. Desligar <strong>nesta</strong> porta, com o motivo escrito, é decisão. Desligar em todas, porque “dava 403”, é buraco.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O aviso vira chamado</h3><p> O corpo do contrato, com as regras:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">public</span><span class="w"> </span><span class="kd">record</span> <span class="nc">Alerta</span><span class="p">(</span>
+<span class="w">        </span><span class="nd">@NotNull</span><span class="p">(</span><span class="n">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Mande a temperatura, em graus Celsius"</span><span class="p">)</span>
+<span class="w">        </span><span class="nd">@DecimalMin</span><span class="p">(</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"-40"</span><span class="p">,</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Nenhum sensor nosso mede abaixo de -40"</span><span class="p">)</span>
+<span class="w">        </span><span class="nd">@DecimalMax</span><span class="p">(</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"80"</span><span class="p">,</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Nenhum sensor nosso mede acima de 80"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">BigDecimal</span><span class="w"> </span><span class="n">valor</span><span class="p">,</span>
+<span class="w">        </span><span class="c1">// limite: as mesmas três regras</span>
+<span class="w">        </span><span class="nd">@NotNull</span><span class="p">(</span><span class="n">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Mande a hora da medida, com o fuso"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">OffsetDateTime</span><span class="w"> </span><span class="n">medidoEm</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}</span>
+</pre></div>
+<p>O <code>OffsetDateTime</code> recusa sozinho uma hora sem fuso. Complete o <code>receber</code>, no <code>Alertas.java</code>. No repositório <code>Chamados</code>, peça ao Spring:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="n">Optional</span><span class="o">&lt;</span><span class="n">Chamado</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">findFirstByAparelhoAndSituacaoIn</span><span class="p">(</span><span class="n">Aparelho</span><span class="w"> </span><span class="n">aparelho</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Situacao</span><span class="o">&gt;</span><span class="w"> </span><span class="n">situacoes</span><span class="p">);</span>
+</pre></div>
+<p>O fato <code>ChamadoMudou</code>, do <a href="ds10.html">DS10</a>, dizia o número da conta. Agora nem todo autor é uma conta. Troque <code>Integer conta</code> por <code>String autor</code>, que vale <code>"conta 2"</code> ou <code>"aparelho 1"</code>, e siga os erros do compilador até o <code>Diario</code>. Quantos arquivos mudaram? Foi para isso que o <a href="ds10.html">DS10</a> separou quem conta de quem escuta.</p>
+<p>O <code>AlertasController</code> recebe o aparelho que o filtro reconheceu:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nd">@PostMapping</span><span class="p">(</span><span class="s">"/api/alertas"</span><span class="p">)</span>
+<span class="kd">public</span><span class="w"> </span><span class="n">ResponseEntity</span><span class="o">&lt;</span><span class="n">AlertaResposta</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">receber</span><span class="p">(</span><span class="nd">@Valid</span><span class="w"> </span><span class="nd">@RequestBody</span><span class="w"> </span><span class="n">Alerta</span><span class="w"> </span><span class="n">alerta</span><span class="p">,</span>
+<span class="w">        </span><span class="nd">@Parameter</span><span class="p">(</span><span class="n">hidden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="nd">@AuthenticationPrincipal</span><span class="w"> </span><span class="n">Aparelho</span><span class="w"> </span><span class="n">aparelho</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">limite</span><span class="p">.</span><span class="na">contar</span><span class="p">(</span><span class="n">aparelho</span><span class="p">.</span><span class="na">getId</span><span class="p">());</span>
+<span class="w">    </span><span class="n">AlertaResposta</span><span class="w"> </span><span class="n">resposta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">alertas</span><span class="p">.</span><span class="na">receber</span><span class="p">(</span><span class="n">alerta</span><span class="p">,</span><span class="w"> </span><span class="n">aparelho</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ResponseEntity</span><span class="p">.</span><span class="na">status</span><span class="p">(</span><span class="n">resposta</span><span class="p">.</span><span class="na">novo</span><span class="p">()</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">HttpStatus</span><span class="p">.</span><span class="na">CREATED</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">HttpStatus</span><span class="p">.</span><span class="na">OK</span><span class="p">).</span><span class="na">body</span><span class="p">(</span><span class="n">resposta</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<p>Perguntar “já existe?” e depois gravar deixa uma fresta: dois avisos no mesmo instante ouvem “não” ao mesmo tempo. Quem fecha a fresta é o banco. Olhe o fim do <code>06_aparelhos.sql</code>:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">CREATE</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">um_por_aparelho</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">v2</span><span class="mf">.</span><span class="n">chamado</span><span class="w"> </span><span class="p">(</span><span class="n">aparelho</span><span class="p">)</span>
+<span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="n">situacao</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'ABERTO'</span><span class="p">,</span><span class="w"> </span><span class="s1">'EM_ATENDIMENTO'</span><span class="p">);</span>
+</pre></div>
+<p>O segundo a gravar recebe um erro do banco. No controlador, um <code>@ExceptionHandler</code> transforma o <code>DataIntegrityViolationException</code> em <strong>409</strong>, com “Outro aviso igual chegou junto. Repita.”. No <code>Avisos</code>, o <code>AlertaInvalido</code> vira <strong>400</strong>.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Um elevador deve ir ao 5º andar. Apertar o botão três vezes muda alguma coisa? E num balcão, pedir “mais um café” três vezes? <em>Confira:</em> um dos pedidos pode ser repetido sem medo. O nome disso é <strong>idempotente</strong>. Qual dos dois é o nosso <code>POST</code>, e o que o tornou assim?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Um limite, e um contrato que não mente</h3><p> Um sensor com defeito pode mandar mil avisos por minuto. Complete o <code>Limite</code>: dez por minuto, para cada aparelho. No <code>Avisos</code>, a resposta diz também <strong>quanto</strong> esperar:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">return</span><span class="w"> </span><span class="n">ResponseEntity</span><span class="p">.</span><span class="na">status</span><span class="p">(</span><span class="n">HttpStatus</span><span class="p">.</span><span class="na">TOO_MANY_REQUESTS</span><span class="p">).</span><span class="na">header</span><span class="p">(</span><span class="n">HttpHeaders</span><span class="p">.</span><span class="na">RETRY_AFTER</span><span class="p">,</span><span class="w"> </span><span class="s">"60"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">body</span><span class="p">(</span><span class="n">ProblemDetail</span><span class="p">.</span><span class="na">forStatusAndDetail</span><span class="p">(</span><span class="n">HttpStatus</span><span class="p">.</span><span class="na">TOO_MANY_REQUESTS</span><span class="p">,</span><span class="w"> </span><span class="n">erro</span><span class="p">.</span><span class="na">getMessage</span><span class="p">()));</span>
+</pre></div>
+<p>Acrescente <code>null</code> no <code>ChamadoResposta</code> do <code>ChamadosControllerTest</code>, porque ele vai ganhar o campo <code>aparelho</code>, com o nome, no fim. Faça o campo e rode:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">./mvnw<span class="w"> </span><span class="nb">test</span>
+</pre></div>
+<p><em>Confira:</em> 63 testes. Entre eles, um prova que a chave do sensor <strong>não</strong> abre <code>/api/eu</code>.</p>
+<p>Agora leia <code>/api/alertas</code> na documentação, como quem não viu o código. Ela só conhece uma resposta, e não conta que existem 400, 401, 409 e 429. Quem escrever um sensor por ela vai descobrir no pior dia. Conte, em cima do método:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nd">@Operation</span><span class="p">(</span><span class="n">summary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Um sensor avisa que passou do limite"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Pode repetir sem medo: enquanto houver um chamado em andamento, a resposta é ele."</span><span class="p">)</span>
+<span class="nd">@ApiResponse</span><span class="p">(</span><span class="n">responseCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"201"</span><span class="p">,</span><span class="w"> </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Abriu um chamado"</span><span class="p">)</span>
+<span class="nd">@ApiResponse</span><span class="p">(</span><span class="n">responseCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"200"</span><span class="p">,</span><span class="w"> </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Já havia um em andamento"</span><span class="p">)</span>
+<span class="nd">@ApiResponse</span><span class="p">(</span><span class="n">responseCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"401"</span><span class="p">,</span><span class="w"> </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"A chave não vale"</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nd">@Content</span><span class="p">)</span>
+<span class="nd">@ApiResponse</span><span class="p">(</span><span class="n">responseCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"429"</span><span class="p">,</span><span class="w"> </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Pedidos demais. Espere o que diz o Retry-After"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">content</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nd">@Content</span><span class="p">(</span><span class="n">schema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nd">@Schema</span><span class="p">(</span><span class="n">implementation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ProblemDetail</span><span class="p">.</span><span class="na">class</span><span class="p">)))</span>
+</pre></div>
+<p>Faltam o 400 e o 409. Em cima da classe, <code>@SecurityRequirement(name = Documentacao.CHAVE)</code> põe o cadeado. Sem o <code>content</code>, a documentação diria que o erro tem o mesmo corpo do acerto. Seria mentira, gerada automaticamente.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">escreva para quem não pode perguntar</span></div>
+<p>Quem lê a sua documentação está em outra empresa, às onze da noite. “Retorna erro” não ajuda. “429: espere o que diz o <code>Retry-After</code>” ajuda. Para cada resposta, diga o que houve <strong>e</strong> o que fazer.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Do outro lado</h3><p> Rode o sorteio, no terminal da API, e responda com o nome e a sala:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">java<span class="w"> </span>-cp<span class="w"> </span>target/classes<span class="w"> </span>helpdesk.Chaves
+</pre></div>
+<p>Rode no banco o <code>INSERT</code> que apareceu. Na pasta <code>sensor</code>, copie o <code>.env.exemplo</code> para <code>.env</code> e ponha a chave. O <code>sensor.py</code> lê uma tarde de medidas e usa o vigia do <a href="../especifico1/ic11.html">IC11</a>. O <code>entrega.py</code> tem quatro trechos seus. O segundo é o mais importante:</p>
+<figure id="figura-ds12-2"><a aria-label="Ampliar a figura DS12.2" class="ampliar" href="figuras/figDS122.webp"><img alt="Tabela do que o sensor faz com cada resposta. 200 ou 201, foi ouvido: entregue, tira da caixa. 400 ou 404, entendi e está errado: desistir, tira e anota, porque igual vai falhar igual. 401 ou 403, não sei quem é você: chamar, fica na caixa e uma pessoa olha. 429, 409 ou 5xx, agora não dá: insistir, fica na caixa e espera. Nada, ninguém respondeu: insistir, fica, porque talvez tenha chegado, talvez não. Embaixo: quem programa a resposta precisa pensar em quem vai obedecer a ela.. Para uma máquina, o número da resposta é uma ordem." height="622" loading="lazy" src="figuras/figDS122.webp" width="1600"/></a><figcaption><b>Figura DS12.2</b> Para uma máquina, o número da resposta é uma ordem.</figcaption></figure>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_entrega.py
+python<span class="w"> </span>sensor.py<span class="w"> </span>tarde.csv
+</pre></div>
+<p><em>Confira:</em> 17 testes certos. Na tarde inteira, com sete medidas seguidas acima do limite, aparece <strong>um</strong> chamado. Agora o dia ruim: resolva o chamado, desligue a API, rode o sensor e espere ele avisar. Abra o <code>caixa.json</code>. Feche o sensor. Ligue a API e rode de novo. O aviso de antes chega, com a hora em que o calor <strong>aconteceu</strong>.</p>
+<blockquote>
+<p><strong>Antes de seguir.</strong> Em <code>http</code>, a chave viaja aberta, e quem estiver no caminho lê. No seu computador, ela não sai da máquina. Fora dele, só com <strong>https</strong>, que chega no DS13. Até lá, este sensor não sai da sala.</p>
+</blockquote>
+<p><strong>Treino rápido (3 minutos).</strong> O sensor recebeu <strong>401</strong> às 3 da manhã de sábado. (a) Insistir a cada segundo resolve? (b) Jogar o aviso fora resolve? (c) O que ele faz, e quem precisa saber? <em>Confira:</em> o que você escreveu em <code>decidir</code> diz a mesma coisa?</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Mudar sem quebrar</h3><p> A tela instalada no telefone da Carla é a de ontem. A API de hoje manda um campo a mais. Quebra? No <code>esquemas.ts</code>:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** O sensor que abriu. A API 2.0 ainda não mandava, e a tela aceita as duas. */</span>
+<span class="nx">aparelho</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">().</span><span class="nx">nullish</span><span class="p">(),</span>
+</pre></div>
+<p>O Zod ignora o que não conhece, então a tela <strong>velha</strong> aguenta a API nova. O <code>nullish</code> faz a tela <strong>nova</strong> aguentar a API velha. Na <code>TelaChamado</code>, mostre “Aviso automático de: Sensor do Lab 2”. Copie o <code>contrato.test.ts</code>, da pasta <code>passo8</code>, para <code>src</code>, e escreva um teste do seu, na <code>telas.test.tsx</code>. <em>Confira:</em> 41 testes na tela.</p>
+<p>Por fim, um vigia para o contrato. O conferidor do <a href="ds3.html">DS3</a> via se o servidor <strong>cumpria</strong> o combinado. Este vê se o combinado <strong>mudou</strong>. Na pasta <code>contrato</code>, complete <code>quebras</code>, no <code>comparar_contrato.py</code>, até os 6 testes passarem. Com a API ligada:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>comparar_contrato.py<span class="w"> </span>helpdesk-2.0.json<span class="w"> </span>http://127.0.0.1:8080/v3/api-docs
+</pre></div>
+<p>Aparece <code>novo: POST /api/alertas</code>, e nenhuma quebra. Mude, num ramo descartável, <code>sala</code> para <code>ambiente</code> no <code>ChamadoResposta</code>. O que o programa diz? E a tela?</p>
+<p>Peçam a revisão, com a documentação aberta. Quem revisa é de <strong>outro trio</strong> e escreve um cliente em dez linhas, só pela documentação. Cada pergunta que essa pessoa fizer é uma falha do contrato.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>401, com a chave certa</td>
+<td>Sobrou um espaço no <code>.env</code>, ou o resumo gravado é de outro sorteio</td>
+<td>Sorteie de novo e refaça o <code>INSERT</code></td>
+</tr>
+<tr>
+<td>403 em <code>/api/alertas</code></td>
+<td>A porta das pessoas atendeu: falta o <code>@Order(1)</code> ou o <code>securityMatcher</code></td>
+<td>Compare com o Passo 4</td>
+</tr>
+<tr>
+<td><code>Schema validation: missing column [aparelho]</code></td>
+<td>O SQL 06 não rodou</td>
+<td>Rode-o, uma vez</td>
+</tr>
+<tr>
+<td>400 com a hora</td>
+<td><code>isoformat()</code> de uma hora sem fuso, ou o relógio errado</td>
+<td>Use <code>datetime.now().astimezone()</code></td>
+</tr>
+<tr>
+<td>A documentação dá 404</td>
+<td>Falta <code>DOCUMENTACAO=true</code> no <code>.env</code>, ou a API foi ligada de outra pasta</td>
+<td>Ligue de dentro da pasta da API</td>
+</tr>
+<tr>
+<td>Um chamado por medida</td>
+<td>A chave de outro aparelho, ou faltou procurar o que está em andamento</td>
+<td>Rode o <code>AlertasTest</code></td>
+</tr>
+<tr>
+<td>O aviso sumiu, e não há chamado</td>
+<td>A API disse 400, e o sensor desistiu, como devia</td>
+<td>Leia o <code>detail</code>. O erro é de quem mandou</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça: “faça um cliente em Python para esta API”, colando o JSON do <code>/v3/api-docs</code>. O resultado costuma ser bom, porque o contrato é bom. Agora peça o mesmo sem colar nada. Ela inventa endereços e campos parecidos com os de outros sistemas, com a mesma segurança na voz. A diferença entre os dois é o seu trabalho deste capítulo.</p>
+<p>Confira três coisas no que ela escreveu: há prazo no pedido? O que faz com um 429? A chave está no código? Exemplo com a chave dentro é o jeito mais comum de ela parar no GitHub.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Procure, na internet, a documentação da API do <strong>ViaCEP</strong> ou da <strong>BrasilAPI</strong>. As duas são brasileiras, gratuitas e não pedem chave. Leia como quem vai usar amanhã. Anote o que ela explica bem e <strong>uma</strong> pergunta que ficou sem resposta.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contrato da API</td>
+<td>API contract</td>
+</tr>
+<tr>
+<td>Que não depende da linguagem</td>
+<td>Language-agnostic</td>
+</tr>
+<tr>
+<td>Chave de API</td>
+<td>API key</td>
+</tr>
+<tr>
+<td>Resumo, impressão digital</td>
+<td>Hash, digest</td>
+</tr>
+<tr>
+<td>Cabeçalho</td>
+<td>Header</td>
+</tr>
+<tr>
+<td>Repetível sem efeito a mais</td>
+<td>Idempotent</td>
+</tr>
+<tr>
+<td>Limite de pedidos</td>
+<td>Rate limiting</td>
+</tr>
+<tr>
+<td>Tentar de novo</td>
+<td>Retry</td>
+</tr>
+<tr>
+<td>Mudança que quebra</td>
+<td>Breaking change</td>
+</tr>
+<tr>
+<td>Compatível com o que já existe</td>
+<td>Backward compatible</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A chave de um aparelho precisa ser trocada, por segurança, uma vez por ano. Se a API trocar primeiro, o sensor fica mudo até alguém subir a escada. Se o sensor trocar primeiro, também. Faça as <strong>duas</strong> chaves valerem por um dia. O que entra na tabela? O que muda na consulta? <em>Confira:</em> a antiga vale hoje, não vale amanhã, e ninguém precisou estar em dois lugares ao mesmo tempo.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ds12</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Contrato ou conversa?</strong> Classifique: (a) “o campo <code>valor</code> é um número, em Celsius”; (b) “manda a data normal”; (c) “429 quer dizer: espere o <code>Retry-After</code>”; (d) “se der problema, avisa a gente”. <em>Confira:</em> são dois de cada. Reescreva os outros dois.</li>
+<li><strong>Quebra ou não quebra?</strong> (a) Um campo novo na resposta. (b) Um campo novo e obrigatório no pedido. (c) <code>abertoEm</code> passa a vir com o fuso. (d) Um endereço novo. <em>Confira:</em> um deles depende de como o outro lado lê. Qual?</li>
+<li><strong>Leia o número.</strong> O que o sensor faz com 201, 404, 409, 429 e 503? <em>Confira:</em> só depois olhe a <a href="ds12.html#figura-ds12-2">Figura DS12.2</a>.</li>
+<li><strong>Que porta?</strong> Quem usa cookie e quem usa chave: (a) a Ana, no telefone; (b) o relatório que roda sozinho à meia-noite; (c) o sistema da biblioteca, que consulta salas; (d) a diretora, no computador. <em>Confira:</em> são dois de cada.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Sem o programa.</strong> Na documentação, use <strong>Authorize</strong> com a sua chave e mande um aviso à mão. Depois, um com <code>850</code> graus. <em>Confira:</em> o 400 diz qual campo está errado?</li>
+<li><strong>O número que pulou.</strong> Seis avisos chegaram juntos. Abriu o chamado 24, e o anterior era o 22. Ninguém apagou nada. O que houve com o 23? <em>Confira:</em> o seu sistema promete números sem buraco? Alguém da escola acha que sim?</li>
+<li><strong>O sensor roubado.</strong> Desative o aparelho no banco e rode o sensor. <em>Confira:</em> o que ele faz com o aviso? E o que quem levou o aparelho ainda consegue ver no help desk?</li>
+<li><strong>O relógio de 1970.</strong> Uma placa sem internet acha que é 1º de janeiro de 1970. Mande um aviso com essa hora. <em>Confira:</em> por que recusar é melhor que usar a hora de chegada? Dê um caso em que você faria o contrário.</li>
+<li><strong>A documentação na nuvem.</strong> Tire a linha <code>DOCUMENTACAO</code> do <code>.env</code> e ligue a API. <em>Confira:</em> o que muda? Esconder a documentação protege a API? O que protege?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Resolveram, e continua quente.</strong> O técnico marca o chamado como resolvido às 15h. A sala segue com 31 °C, e o sensor não avisa de novo. De quem é a falha: do sensor, da API ou de ninguém? Proponha a mudança em um dos lados. <em>Confira:</em> a sua solução volta a abrir um chamado por minuto?</li>
+<li><strong>O aviso que não veio.</strong> Se o sensor queimar, ninguém é avisado, e o silêncio parece uma sala fresca. Desenhe uma solução, sem programar: quem percebe, depois de quanto tempo, e o que aparece? <em>Confira:</em> ela distingue “está tudo bem” de “não sei”?</li>
+<li><strong>Contra a versão nova.</strong> Em que situação você criaria um <code>/api/v2/alertas</code>, em vez de mudar o que existe? Por quanto tempo o velho fica? <em>Confira:</em> a sua resposta fala de quem <strong>ainda usa</strong> o velho?</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>O bilhete completo.</strong> Escreva um bilhete para alguém cuidar de uma planta por uma semana, sem poder ligar para você. <em>Confira:</em> ele diz quanto, quando, e o que fazer se a folha ficar amarela?</li>
+<li><strong>A tomada do mundo.</strong> Procure os tipos de tomada de três países. <em>Confira:</em> o que o adaptador faz, e o que ele <strong>não</strong> converte? Que parte do seu programa é um adaptador?</li>
+<li><strong>O aviso no poste.</strong> Fotografe ou copie um aviso da sua rua. Ele diz o que houve e o que fazer? <em>Confira:</em> reescreva como uma resposta de API: um número, uma frase e uma ação.</li>
+<li><strong>O entregador apressado.</strong> Na pasta <code>lista</code>, rode <code>python -m pytest test_entregador.py</code>. O <code>entregador.py</code> falha em 3 dos 5 testes. Conserte um defeito por commit. <em>Confira:</em> os 5 passam. Por que esperar 1, 2, 4 e 8 segundos, em vez de 1 sempre, quando mil clientes tentam juntos?</li>
+<li><strong>O mesmo instante.</strong> Crie o <code>horas.py</code>, com <code>em_brasilia(texto)</code>, que recebe a hora como nos contratos e devolve “18/10 às 14:10”. <em>Confira:</em> os 4 testes de <code>test_horas.py</code> passam. <em>Dica:</em> <code>datetime.fromisoformat</code>.</li>
+<li><strong>O carteiro surdo, em trio e sem tela.</strong> Um é o sensor, um é a API e um é a rede, que às vezes entrega o pedido e <strong>perde a resposta</strong>. O sensor só pode dizer frases do contrato. Dez avisos. <em>Confira:</em> quantos chamados a API anotou? Por que o sensor não soube a diferença entre “não chegou” e “chegou, e a resposta se perdeu”?</li>
+<li><strong>Documentação em áudio (no celular).</strong> Explique em um minuto, para um colega de outra turma, como avisar a sua API. <em>Confira:</em> a pessoa consegue escrever o pedido no papel só com o áudio?</li>
+<li><strong>A pergunta da entrevista.</strong> “O que é uma operação idempotente, e por que importa?” Responda em um minuto, com o seu exemplo. <em>Confira:</em> você disse o que acontece quando a resposta se perde?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A estufa da cooperativa.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>Os cinco recados estão no <code>oficina/RECADOS.md</code>. Dois fabricantes, dois formatos, e nenhum vai mudar por sua causa. Um manda <strong>JSON</strong>. O outro manda <strong>XML</strong>, um formato mais antigo, de etiquetas, que ainda está em notas fiscais, bancos e máquinas.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. As diferenças (10 min)</td>
+<td>Compare as duas mensagens da pasta <code>mensagens</code></td>
+<td>São ao menos quatro: formato, unidade, hora e quem é a estufa</td>
+</tr>
+<tr>
+<td>2. O nosso formato (10 min)</td>
+<td>Escreva o contrato do painel, com unidade e fuso</td>
+<td>Nenhum fabricante é citado nele</td>
+</tr>
+<tr>
+<td>3. O tradutor da Serra (20 min)</td>
+<td><code>da_serra</code>, no <code>traduzir.py</code></td>
+<td>Sensor fora do cadastro é recusado</td>
+</tr>
+<tr>
+<td>4. O tradutor do Vale (20 min)</td>
+<td><code>do_vale</code>, com o módulo <code>xml.etree.ElementTree</code></td>
+<td>Se a unidade mudar, ele percebe</td>
+</tr>
+<tr>
+<td>5. A repetição (10 min)</td>
+<td>O recado 4: como o painel reconhece uma leitura repetida?</td>
+<td>A regra usa só o que já vem na mensagem</td>
+</tr>
+<tr>
+<td>6. O não (5 min)</td>
+<td>O recado 5: responda à nutricionista</td>
+<td>Ela recebe o que precisa, sem a senha de outra pessoa</td>
+</tr>
+<tr>
+<td>7. A surpresa (15 min)</td>
+<td>Um terceiro fabricante manda CSV</td>
+<td>Quantos arquivos mudaram? O painel mudou?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>A central do <a href="../especifico1/ic11.html">IC11</a>.</strong> Ela mandava para o HelpDesk antigo, sem chave e com um formulário. O que muda no <code>postar</code> e na tabela da caixa para ela falar com a versão 2.1? Lembre: cada sala tem um aparelho.</li>
+<li><strong>Tipos que nascem do contrato.</strong> Procure o <code>openapi-typescript</code>. Ele lê o <code>/v3/api-docs</code> e escreve os tipos da tela. O que ele evita? O que o seu Zod faz e ele não faz?</li>
+<li><strong>Ligar em vez de perguntar.</strong> Procure <em>webhook</em>. A escola quer que o help desk avise <strong>outro</strong> sistema quando um chamado é resolvido. Quem é o cliente agora? Quem precisa de caixa de saída?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>O contrato está escrito, com unidade, fuso e repetição</li>
+<li>A documentação mostra todas as respostas, e nasce desligada</li>
+<li>A chave só existe no aparelho; no banco, o resumo</li>
+<li>A chave do sensor não abre a porta das pessoas</li>
+<li>Muitos avisos, um chamado só</li>
+<li>Com a API desligada, o aviso espera e chega depois</li>
+<li>63 testes na API, 41 na tela, 17 no sensor e 6 no contrato</li>
+<li>Alguém de outro trio escreveu um cliente só pela documentação</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que é o contrato de uma API? Cite quatro coisas que ele diz.</li>
+<li>Para que serve o OpenAPI, e quem lê?</li>
+<li>Por que a hora precisa do fuso?</li>
+<li>O que o 429 pede a quem o recebe?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Uma academia tem uma catraca que avisa cada entrada ao sistema de presença. A rede cai todo dia por alguns minutos. Escreva o contrato em cinco linhas e diga o que a catraca faz com cada tipo de resposta.</li>
+<li>O que há de errado aqui: <code>GET /api/alertas?chave=hd_4nc&amp;temp=31,4&amp;hora=14:10</code>? Ache quatro problemas.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>O índice do banco e a consulta “já existe um em andamento?” fazem a mesma coisa? O que acontece sem cada um deles?</li>
+<li>“A documentação é gerada pelo código, então está sempre certa.” Dê um exemplo deste capítulo que mostra o contrário e diga o que fazer.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — O cliente do vizinho.</strong> Troque a documentação com um colega: <code>/v3/api-docs</code> salvo num arquivo, sem chave. Escreva, em Python, um cliente de até 20 linhas para <strong>um</strong> endereço dele, sem ver o código. Anote cada dúvida que o contrato não respondeu e mande a lista para ele, com uma sugestão de texto para cada uma.</p>
+<p><strong>Tarefa 2 — O contrato do TCC.</strong> O sistema do grupo conversa com alguma coisa: um banco, um arquivo, uma placa, uma API de fora ou a própria tela. Escolham uma conversa e escrevam o contrato dela, com o exemplo do que vai, do que volta e do que acontece em <strong>três</strong> falhas. O sistema continua congelado: se acharem um defeito, ele entra como limite conhecido.</p>
+<p><strong>Na correção, esteja pronto para:</strong> receber um aviso diferente, na hora, e dizer que número a sua API vai responder, e por quê.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cliente</td>
+<td>Funciona, com prazo, e trata uma resposta de erro</td>
+</tr>
+<tr>
+<td>Dúvidas</td>
+<td>Cada uma aponta o trecho e sugere o texto que faltou</td>
+</tr>
+<tr>
+<td>Contrato do TCC</td>
+<td>Outra pessoa conseguiria escrever o outro lado</td>
+</tr>
+<tr>
+<td>Falhas</td>
+<td>Três, com o que cada lado faz</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ds12-1"><strong>Questão SAEP DS12.1 — Média.</strong> Uma rede de padarias quer que o sistema de estoque, em Java, receba pedidos do aplicativo dos gerentes, em TypeScript, e das balanças das lojas, que rodam um programa em C. O que permite integrar as três partes com o menor acoplamento entre elas?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Reescrever o aplicativo e o programa das balanças em Java, para que todos usem as mesmas classes.</li>
+<li><strong>B)</strong> Dar ao aplicativo e às balanças a senha do banco, para gravarem direto nas tabelas do estoque.</li>
+<li><strong>C)</strong> Mandar os pedidos por mensagem de texto, com cada loja livre para escolher o formato.</li>
+<li><strong>D)</strong> Publicar uma API sobre HTTP, com mensagens em JSON e um contrato documentado, que cada parte chama na própria linguagem.</li>
+</ul>
+<p class="questao" id="questao-saep-ds12-2"><strong>Questão SAEP DS12.2 — Difícil.</strong> Um equipamento envia um evento a um sistema, que grava e responde. Em dias de rede ruim, a gravação acontece, a resposta se perde, e o equipamento envia de novo. O sistema passou a ter registros em dobro, e a equipe não pode perder nenhum evento. Qual mudança resolve?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Fazer o equipamento enviar cada evento uma única vez, sem repetir.</li>
+<li><strong>B)</strong> Fazer o sistema reconhecer o evento já gravado e responder com ele, garantindo isso também com uma restrição no banco.</li>
+<li><strong>C)</strong> Aumentar o tempo que o equipamento espera pela resposta.</li>
+<li><strong>D)</strong> Apagar, toda noite, os registros parecidos do mesmo equipamento.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>OpenAPI Initiative</strong>, em <a href="https://learn.openapis.org" rel="noopener">learn.openapis.org</a>, em inglês: <em>Getting Started</em>, com exemplos curtos.</li>
+<li><strong>springdoc-openapi</strong>, em <a href="https://springdoc.org" rel="noopener">springdoc.org</a>, em inglês: a página de perguntas frequentes.</li>
+<li><strong>MDN</strong>, em <a href="https://developer.mozilla.org/pt-BR" rel="noopener">developer.mozilla.org/pt-BR</a>: “Códigos de status de respostas HTTP” e “Idempotente”, no glossário.</li>
+<li><strong>OWASP</strong>, em <a href="https://owasp.org" rel="noopener">owasp.org</a>, em inglês: <em>API Security Top 10</em>. Quantos dos dez você já tratou?</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> O sensor funciona, a tela funciona, e tudo mora no <strong>seu</strong> computador. Quando você fecha a tampa, a escola fica sem help desk. Para pôr no ar, alguém vai precisar rodar 63 testes, mais 41, montar dois programas, copiar, configurar segredos e torcer, toda vez que uma linha mudar. Alguém cansado, numa sexta-feira. No DS13, quem faz isso é uma <strong>esteira</strong>, e ela não cansa. Antes da aula, escreva todos os passos que você faz hoje, do <code>git push</code> até a tela abrir. Quantos dá para esquecer?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Procure o acoplamento</span></div>
+<p>Em questões de integração, pergunte: se um lado mudar por dentro, o outro quebra? Banco compartilhado, mesma linguagem e classes copiadas amarram os dois. Um contrato documentado solta. E, quando a questão falar em <strong>rede ruim</strong>, procure a resposta que permite repetir sem duplicar.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ds11.html"><span>Anterior</span><b>DS11</b> O help desk no celular: aplicativo web instalável</a><a class="prox" href="index.html"><span>Por enquanto, é isso</span>Página do livro</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O contrato antes do código</a></li><li class="n3"><a href="#passo-2">2. A documentação que não envelhece</a></li><li class="n3"><a href="#passo-3">3. Uma chave para cada aparelho</a></li><li class="n3"><a href="#passo-4">4. A segunda porta</a></li><li class="n3"><a href="#passo-5">5. O aviso vira chamado</a></li><li class="n3"><a href="#passo-6">6. Um limite, e um contrato que não mente</a></li><li class="n3"><a href="#passo-7">7. Do outro lado</a></li><li class="n3"><a href="#passo-8">8. Mudar sem quebrar</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li><li class="t-lp capitulo"><a href="ds8.html"><b>DS8</b> TypeScript a fundo e React com várias telas</a></li><li class="t-lp capitulo"><a href="ds9.html"><b>DS9</b> O que cada um pode: perfis, permissões e dados pessoais</a></li><li class="t-lp capitulo"><a href="ds10.html"><b>DS10</b> Código que outros entendem: padrões de projeto e revisão</a></li><li class="t-lp capitulo"><a href="ds11.html"><b>DS11</b> O help desk no celular: aplicativo web instalável</a></li><li class="t-lp capitulo"><a href="ds12.html" aria-current="page"><b>DS12</b> Sistemas que conversam: contrato, documentação da API e o sensor</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

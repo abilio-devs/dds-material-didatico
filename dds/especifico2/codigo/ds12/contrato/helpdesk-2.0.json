@@ -1,0 +1,328 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Help Desk da escola",
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8080",
+      "description": "Generated server url"
+    }
+  ],
+  "paths": {
+    "/api/chamados": {
+      "get": {
+        "tags": [
+          "chamados-controller"
+        ],
+        "operationId": "listar",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ChamadoResposta"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "chamados-controller"
+        ],
+        "operationId": "abrir",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NovoChamado"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChamadoResposta"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chamados/{numero}/resolver": {
+      "post": {
+        "tags": [
+          "chamados-controller"
+        ],
+        "operationId": "resolver",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChamadoResposta"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chamados/{numero}/assumir": {
+      "post": {
+        "tags": [
+          "chamados-controller"
+        ],
+        "operationId": "assumir",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChamadoResposta"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/eu": {
+      "get": {
+        "tags": [
+          "eu-controller"
+        ],
+        "operationId": "eu",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Eu"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chamados/{numero}": {
+      "get": {
+        "tags": [
+          "chamados-controller"
+        ],
+        "operationId": "mostrar",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChamadoResposta"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chamados/{numero}/historico": {
+      "get": {
+        "tags": [
+          "chamados-controller"
+        ],
+        "operationId": "historico",
+        "parameters": [
+          {
+            "name": "numero",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PassoResposta"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "NovoChamado": {
+        "type": "object",
+        "properties": {
+          "sala": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 0
+          },
+          "problema": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 5
+          },
+          "salaInteira": {
+            "type": "boolean"
+          },
+          "impede": {
+            "type": "boolean"
+          },
+          "codigo": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "impede",
+          "problema",
+          "sala",
+          "salaInteira"
+        ]
+      },
+      "ChamadoResposta": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sala": {
+            "type": "string"
+          },
+          "problema": {
+            "type": "string"
+          },
+          "prioridade": {
+            "type": "string"
+          },
+          "situacao": {
+            "type": "string",
+            "enum": [
+              "ABERTO",
+              "EM_ATENDIMENTO",
+              "RESOLVIDO",
+              "FECHADO"
+            ]
+          },
+          "abertoEm": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "venceEm": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "atrasado": {
+            "type": "boolean"
+          },
+          "abertoPor": {
+            "type": "string"
+          },
+          "atendidoPor": {
+            "type": "string"
+          }
+        }
+      },
+      "Eu": {
+        "type": "object",
+        "properties": {
+          "usuario": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "papel": {
+            "type": "string",
+            "enum": [
+              "SOLICITANTE",
+              "TECNICO",
+              "COORDENACAO"
+            ]
+          }
+        }
+      },
+      "PassoResposta": {
+        "type": "object",
+        "properties": {
+          "acao": {
+            "type": "string",
+            "enum": [
+              "ABERTO",
+              "ASSUMIDO",
+              "RESOLVIDO"
+            ]
+          },
+          "quando": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  }
+}

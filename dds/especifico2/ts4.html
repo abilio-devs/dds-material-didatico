@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TS4 Executar, registrar e classificar: a vida de um defeito | Específico II</title>
+<meta name="description" content="TS4, Executar, registrar e classificar: a vida de um defeito. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-el" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>TS4</span></p>
+<h1>Executar, registrar e classificar: a vida de um defeito</h1>
+<dl><div><dt>Tempo</dt><dd>12 aulas</dd></div><div><dt>Habilidades</dt><dd>H118, H119, H120, H127</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A rodada</a></li><li class="n3"><a href="#passo-2">2. O registro</a></li><li class="n3"><a href="#passo-3">3. Gravidade não é prioridade</a></li><li class="n3"><a href="#passo-4">4. Uma vida com regras</a></li><li class="n3"><a href="#passo-5">5. A triagem</a></li><li class="n3"><a href="#passo-6">6. O plano de ação</a></li><li class="n3"><a href="#passo-7">7. Primeiro o teste, depois o conserto</a></li><li class="n3"><a href="#passo-8">8. Conferir e fechar</a></li><li class="n3"><a href="#passo-9">9. O retrato da rodada</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capTS04">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O <strong>quadro de defeitos do Help Desk 1.0</strong>: cada falha registrada como uma Issue que outra pessoa entende, com gravidade, prioridade e situação. Pelo menos um defeito percorre a vida inteira, do achado ao fechado, com a prova de que o conserto funciona e não quebrou mais nada.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ts4.zip" download>Baixar os arquivos do TS4</a></p><details><summary>Ver a lista (12 arquivos)</summary><ul><li><a href="codigo/ts4/conserto/RELATOS.md">conserto/RELATOS.md</a></li><li><a href="codigo/ts4/conserto/painel.py">conserto/painel.py</a></li><li><a href="codigo/ts4/conserto/test_painel.py">conserto/test_painel.py</a></li><li><a href="codigo/ts4/lista/resumo.py">lista/resumo.py</a></li><li><a href="codigo/ts4/lista/test_parecidos.py">lista/test_parecidos.py</a></li><li><a href="codigo/ts4/lista/test_resumo.py">lista/test_resumo.py</a></li><li><a href="codigo/ts4/modelo/defeito.md">modelo/defeito.md</a></li><li><a href="codigo/ts4/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ts4/oficina/totem.py">oficina/totem.py</a></li><li><a href="codigo/ts4/triagem/defeitos.csv">triagem/defeitos.csv</a></li><li><a href="codigo/ts4/triagem/defeitos.py">triagem/defeitos.py</a></li><li><a href="codigo/ts4/triagem/test_defeitos.py">triagem/test_defeitos.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Dois recados chegaram na sala dos técnicos na mesma manhã:</p>
+<blockquote>
+<p>“Pessoal, o sistema está com problema de novo. Não funciona!!! Urgente!!!”</p>
+</blockquote>
+
+<blockquote>
+<p>“Na página Novo chamado, com Lab 2, Sim e Sim, a prioridade saiu média. O manual diz alta. Tentei três vezes.”</p>
+</blockquote>
+<p>Qual dos dois você conserta antes do almoço? O primeiro grita mais. O segundo <strong>ajuda</strong> mais. Neste capítulo, você aprende a escrever o segundo, e a transformar o primeiro nele.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copie a pasta <code>codigo-TS4</code> do material para o seu computador, com o nome <code>ts4</code>. Ela tem cinco partes: <code>modelo</code>, <code>triagem</code>, <code>conserto</code>, <code>lista</code> e <code>oficina</code>.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> A rodada</h3><p> Preparem o ambiente do <a href="ts2.html">TS2</a> e confiram com o <code>conferir_ambiente.py</code>. Abram o <code>ROTEIRO.md</code> do <a href="ts3.html">TS3</a> e executem <strong>todos</strong> os casos no Help Desk 1.0. Uma pessoa lê e clica, a outra anota. Para cada caso, comparem duas coisas: o que estava <strong>escrito</strong> e o que <strong>apareceu</strong>.</p>
+<div aria-label="Tabela" class="rola larga" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Caso</th>
+<th scope="col">Esperado</th>
+<th scope="col">Obtido</th>
+<th scope="col">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C04</td>
+<td>Abre a página do chamado, com o problema <code>Vidro</code></td>
+<td>Igual</td>
+<td>Passou</td>
+</tr>
+<tr>
+<td>C07</td>
+<td>Prioridade alta, prazo de 2 horas</td>
+<td>Prioridade alta, prazo de 24 horas</td>
+<td>Falhou</td>
+</tr>
+<tr>
+<td>C12</td>
+<td>O chamado aparece como fechado</td>
+<td>O banco não ligou</td>
+<td>Bloqueado</td>
+</tr>
+</tbody>
+</table></div>
+<p>O C07 é a armadilha. Metade está certa, e quem tem pressa marca “passou”. Se <strong>qualquer</strong> parte do esperado não veio, o caso falhou.</p>
+<p>Quando falhar, não siga em frente ainda. Repita o caso do começo, com a preparação. Falhou de novo? Então dá para mostrar a alguém. Falhou só uma vez em cinco? Anote isso também, porque muda onde procurar.</p>
+<p><em>Confira:</em> passou, falhou e bloqueado somam o total de casos? Anotem a data, a versão testada e quem executou. Sem a versão, o resultado não vale nada daqui a um mês.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o teste também erra</span></div>
+<p>Antes de acusar o sistema, faça a separação do <a href="ts3.html">TS3</a>. O programa errou, o roteiro confundiu ou o esperado estava errado? E uma quarta: o <strong>ambiente</strong> estava pronto? Banco com dados velhos e versão trocada produzem falhas que não existem.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Diga passou, falhou ou bloqueado: (a) o esperado era “Sala é obrigatória”, e apareceu “Escreva a sala”; (b) a página não abriu, porque a internet caiu; (c) o chamado foi criado, e apareceu duas vezes na fila. <em>Confira:</em> um deles depende do que o requisito diz sobre a frase. Qual?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> O registro</h3><p> Falha anotada num papel morre no papel. Ela precisa de um lugar que todo mundo vê, com número e histórico. As empresas usam ferramentas para isso, como o Jira, o Azure Boards e as <strong>Issues</strong> do GitHub, que vocês já conhecem.</p>
+<p>Para ninguém esquecer uma parte, o GitHub aceita um <strong>modelo</strong>. No repositório do Help Desk, criem a pasta <code>.github/ISSUE_TEMPLATE</code>, com o ponto no começo, e ponham nela o <code>modelo/defeito.md</code>. Façam o commit no ramo principal. Na próxima vez que alguém escolher <strong>New issue</strong>, o modelo aparece preenchido.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Parte</th>
+<th scope="col">Fraco</th>
+<th scope="col">Bom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Título</td>
+<td>Erro na prioridade</td>
+<td>Sala inteira e impede: prioridade sai média, e não alta</td>
+</tr>
+<tr>
+<td>Onde</td>
+<td>No site</td>
+<td>Novo chamado, versão 1.0, Edge, computador do Lab 2</td>
+</tr>
+<tr>
+<td>Passos</td>
+<td>Abri um chamado</td>
+<td>1. Novo chamado. 2. Sala <code>Lab 2</code>, problema <code>Sem internet</code>. 3. Sim e Sim. 4. Abrir chamado</td>
+</tr>
+<tr>
+<td>Devia</td>
+<td>Funcionar</td>
+<td>Prioridade alta (RF02)</td>
+</tr>
+<tr>
+<td>Aconteceu</td>
+<td>Deu errado</td>
+<td>Prioridade média, prazo de 24 horas</td>
+</tr>
+<tr>
+<td>Sempre?</td>
+<td>(vazio)</td>
+<td>3 de 3 vezes</td>
+</tr>
+<tr>
+<td>Prova</td>
+<td>(vazio)</td>
+<td>Imagem da página do chamado</td>
+</tr>
+</tbody>
+</table></div>
+<p>O título é a parte mais lida. Uma boa fórmula: <strong>em que situação, o que acontece</strong>. Quem lê só a lista de títulos já consegue escolher.</p>
+<p>Um defeito por Issue. Se você juntar três, e dois forem consertados, ela fica aberta ou fechada?</p>
+<p><em>Confira:</em> leiam os títulos em voz alta para outra dupla. Ela consegue dizer o que acontece sem abrir a Issue?</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o defeito é do programa</span></div>
+<p>Escreva o que se viu, sem adivinhar a causa e sem procurar culpado. “A prioridade sai média” é um fato. “O Rui esqueceu o <code>if</code>” é um palpite com endereço. Se você tem uma suspeita, ponha no fim, com a palavra “suspeita”. Nada de ponto de exclamação: a gravidade tem um campo só para ela.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Transforme em título: (a) “A busca não presta.” (b) “Botão bugado no celular do meu primo.” (c) “Demora MUITO.” <em>Confira:</em> em algum deles faltou informação para escrever? Que pergunta você faria?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Gravidade não é prioridade</h3><p> Na 1.0 vocês já deram a gravidade: <strong>impede</strong>, <strong>atrapalha</strong> ou <strong>detalhe</strong>. Ela mede o estrago em quem usa. Falta a outra metade, que é a <strong>ordem de consertar</strong>:</p>
+<figure id="figura-ts4-1"><a aria-label="Ampliar a figura TS4.1" class="ampliar" href="figuras/figTS41.webp"><img alt="Quadro com três gravidades nas linhas e duas prioridades nas colunas. Impede e agora: ninguém consegue abrir chamado. Impede e pode esperar: o relatório do ano não abre, e estamos em março. Atrapalha e agora: a busca falha, e há demonstração amanhã. Atrapalha e pode esperar: a lista rola para o lado no celular. Detalhe e agora: o nome da escola está errado na capa. Detalhe e pode esperar: um texto com ponto a mais. Embaixo: gravidade é o tamanho do estrago, prioridade é a ordem da fila.. As duas perguntas são diferentes, e as respostas também." height="539" loading="lazy" src="figuras/figTS41.webp" width="1600"/></a><figcaption><b>Figura TS4.1</b> As duas perguntas são diferentes, e as respostas também.</figcaption></figure>
+<ul>
+<li>A <strong>gravidade</strong> responde “o que acontece com a pessoa?”. Quem testa propõe, com a regra na mão.</li>
+<li>A <strong>prioridade</strong> responde “quando vamos consertar?”. Quem decide é o responsável pelo produto, porque ela depende de data, de custo e de quantas pessoas são atingidas.</li>
+</ul>
+<p>No livro, a prioridade tem três valores: <code>agora</code>, <code>nesta versão</code> e <code>depois</code>. Repare no canto de cima, à direita. O relatório do ano pode esperar em março. Só que a versão que <strong>promete</strong> o relatório não sai enquanto ele não abrir.</p>
+<p>Uma equipe em que tudo é “agora” não tem prioridade nenhuma.</p>
+<p><em>Confira:</em> deem gravidade e prioridade às falhas da rodada. Algum defeito fácil de consertar ganhou gravidade menor só porque é fácil? Isso está errado. Por quê?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Gravidade e prioridade: (a) o aplicativo do ônibus mostra a cidade com o nome trocado na tela inicial; (b) a balança do mercado cobra um centavo a mais, em todas as compras; (c) o simulado da prova de amanhã não abre em um modelo antigo de telefone. <em>Confira:</em> a resposta de alguém ao lado foi diferente? Que informação resolveria a dúvida?</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Uma vida com regras</h3><p> Um defeito muda de situação, como um chamado. E, como num chamado, nem todo passo é permitido:</p>
+<figure id="figura-ts4-2"><a aria-label="Ampliar a figura TS4.2" class="ampliar" href="figuras/figTS42.webp"><img alt="Desenho da vida de um defeito. Em cima, cinco caixas em ordem: novo, aceito, em conserto, conferir e fechado. Uma seta volta de conferir e de fechado para aceito, com o texto: voltou a falhar. De novo descem quatro saídas: falta informação, repetido, recusado, e de aceito desce adiado. Embaixo: quem consertou não é quem confere.. Do achado ao fechado. As saídas laterais também são respostas." height="709" loading="lazy" src="figuras/figTS42.webp" width="1600"/></a><figcaption><b>Figura TS4.2</b> Do achado ao fechado. As saídas laterais também são respostas.</figcaption></figure>
+<blockquote>
+<p><em>“Typical bug tracking systems support the concept of the life cycle for a bug which is tracked through the status […]”</em></p>
+<p><em>Bug tracking system</em>, Wikipedia, em inglês. Licença CC BY-SA 4.0.</p>
+</blockquote>
+<p><em>Palavras para ajudar:</em> <em>bug tracking system</em> é um sistema de acompanhar defeitos; <em>support</em>, oferecem; <em>life cycle</em>, ciclo de vida; <em>is tracked</em>, é acompanhado; <em>status</em>, situação. <em>Pergunta:</em> no GitHub, uma Issue só pode estar aberta ou fechada. Como mostrar as outras situações?</p>
+<p>A resposta está nas <strong>etiquetas</strong>, as <em>labels</em>, e nas colunas do quadro do <a href="ds1.html">DS1</a>. Criem as etiquetas <code>defeito</code>, <code>impede</code>, <code>atrapalha</code> e <code>detalhe</code>, e uma coluna para <code>conferir</code>.</p>
+<p>O <code>triagem/defeitos.py</code> conhece esse desenho. A tabela <code>PERMITIDAS</code> diz para onde cada situação pode ir. Escrevam as três funções que faltam, <code>passo_errado</code>, <code>reaberto</code> e <code>pode_sair</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>ts4/triagem
+python<span class="w"> </span>-m<span class="w"> </span>pytest
+</pre></div>
+<p><em>Confira:</em> os 5 testes passam. O histórico <code>novo&gt;aceito&gt;em conserto&gt;fechado</code> é recusado. Que etapa foi pulada, e que risco isso traz?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> A triagem</h3><p> Uma lista de doze relatos, todos novos, espera no <code>triagem/defeitos.csv</code>. Vários vocês conhecem das versões de treino. Façam uma reunião de 20 minutos. Uma pessoa é a responsável pelo produto, outra representa quem usa e uma terceira, quem programa. Para cada relato, na ordem:</p>
+<ol>
+<li><strong>Dá para entender e repetir?</strong> Se não, é <code>falta informação</code>, e o motivo é a pergunta que vocês fazem.</li>
+<li><strong>Já está na lista?</strong> Se sim, é <code>repetido</code>, e a coluna <code>igual_a</code> diz de qual.</li>
+<li><strong>É defeito mesmo?</strong> Compare com a regra. Pedido novo vai para a lista da 2.0. Gosto é <code>recusado</code>, com o motivo.</li>
+<li><strong>Quanto estrago, e quando?</strong> Só agora vêm a gravidade e a prioridade.</li>
+</ol>
+<p>O histórico cresce com o sinal <code>&gt;</code>, como em <code>novo&gt;aceito</code>. No fim, rodem:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>defeitos.py
+</pre></div>
+<p>Ele aponta o que ficou por arrumar e diz se a versão pode sair.</p>
+<p><em>Confira:</em> quando a triagem está completa, aparece <code>OK: triagem completa</code>. E a versão, pode sair? Dois relatos falam do mesmo defeito com palavras diferentes. Vocês acharam?</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">recusar com respeito</span></div>
+<p>Por trás de um “não funciona” há uma pessoa que tentou trabalhar e não conseguiu. “Falta informação” não é uma gaveta: é uma pergunta com resposta esperada. E <code>repetido</code> não é inútil. Se seis pessoas contam o mesmo defeito, isso muda a prioridade dele.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Aceito, repetido, recusado ou falta informação? (a) “Queria que a fila avisasse por mensagem.” (b) “Sumiu meu chamado.” (c) “O prazo no Lab 2 veio errado”, com o D01 já na lista. <em>Confira:</em> um deles não é defeito, e mesmo assim é valioso. Para onde vai?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O plano de ação</h3><p> Agora o defeito está com quem programa, e a tentação é abrir o código e mexer. Antes, quatro linhas:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Pergunta</th>
+<th scope="col">No defeito da prioridade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Como repito?</td>
+<td>Sim e Sim, na página ou com o <code>curl</code></td>
+</tr>
+<tr>
+<td>Onde ele mora?</td>
+<td>A tela mandou certo? A API respondeu certo? O banco guardou certo?</td>
+</tr>
+<tr>
+<td>Que solução proponho?</td>
+<td>Conferir a sala inteira antes da outra pergunta</td>
+</tr>
+<tr>
+<td>O que mais isso pode quebrar?</td>
+<td>Os outros três casos da tabela de decisão</td>
+</tr>
+</tbody>
+</table></div>
+<p>A segunda pergunta tem um método: <strong>corte ao meio</strong>. Olhe a aba Rede do navegador. Se o pedido saiu certo e a resposta veio errada, o defeito não está na tela. Metade do sistema acabou de sair da lista de suspeitos.</p>
+<p>A pasta <code>conserto</code> traz o painel da televisão da sala dos técnicos. O <code>RELATOS.md</code> tem três reclamações, escritas do jeito que chegaram.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>ts4/conserto
+python<span class="w"> </span>painel.py
+python<span class="w"> </span>-m<span class="w"> </span>pytest
+</pre></div>
+<p>Os 5 testes passam, e o painel tem três defeitos. Façam o plano de quatro linhas para cada reclamação, <strong>antes</strong> de mudar qualquer coisa.</p>
+<p><em>Confira:</em> para cada reclamação, vocês sabem o nome da função e a linha? A segunda diz “ordem esquisita”. Que ordem é essa, afinal? <em>Dica:</em> escrevam as três prioridades em ordem alfabética.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Primeiro o teste, depois o conserto</h3><p> Para cada defeito do painel, sempre na mesma ordem:</p>
+<ol>
+<li>Escreva um teste que mostra o defeito. Rode. Ele tem que ficar <strong>vermelho</strong>.</li>
+<li>Mude o mínimo no código. Rode. Ele fica verde.</li>
+<li>Rode <strong>todos</strong> os outros. Eles continuam verdes.</li>
+<li>Faça um commit só desse conserto, com o número da Issue na mensagem.</li>
+</ol>
+<p>O vermelho do começo é a prova de que o teste enxerga o defeito. Um teste que já nasceu verde pode estar olhando para o lado errado. Na fila vazia, façam o painel mostrar <code>Nenhum chamado na fila</code>.</p>
+<p><em>Confira:</em> há três testes novos, e os 8 passam. Desfaçam um conserto por um instante. Só o teste dele fica vermelho?</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">a causa, e não o sintoma</span></div>
+<p>O painel cortava o “A” do teclado. Mudar o limite para 29 faria aquele texto aparecer, e o próximo, com 29 letras, seria cortado. O sintoma some, e a causa continua lá. Pergunte <strong>por que</strong> até chegar a uma frase que explique todos os casos.</p>
+</div>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Conferir e fechar</h3><p> Escolham um defeito aceito do Help Desk 1.0, de preferência um que impede. Façam o plano, o teste e o conserto num ramo, com pedido revisado, como no <a href="ds1.html">DS1</a>.</p>
+<p>Um cuidado com o GitHub: se a mensagem do commit ou do pedido disser <code>Fixes #12</code>, a Issue 12 <strong>fecha sozinha</strong> quando o ramo entra no principal. É prático, e pula a conferência. Por isso, nesta equipe, escrevam só <code>Ref #12</code> e fechem à mão.</p>
+<p>Quem confere <strong>não</strong> é quem consertou. Essa pessoa faz os dois testes do <a href="ts1.html">TS1</a>:</p>
+<ul>
+<li><strong>confirmação</strong>: repete os passos da Issue, na versão nova;</li>
+<li><strong>regressão</strong>: roda de novo os casos vizinhos e os testes automáticos.</li>
+</ul>
+<p>Passou? Ela comenta na Issue o que fez, em que versão, e fecha. Falhou? Volta para <code>aceito</code>, com o que viu. Voltar não é vergonha. Fechar sem conferir é.</p>
+<p><em>Confira:</em> o comentário de fechamento diz a versão, quem conferiu e quais casos rodou? Alguém que não estava na aula acredita nele?</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">nem tudo se conta em público</span></div>
+<p>Se o defeito permite ver dado de outra pessoa ou entrar sem senha, não abra uma Issue pública com a receita. Conte em particular a quem cuida do sistema, espere o conserto e só depois publique. Vale também para a imagem: antes de anexar, olhe se aparece nome, telefone ou senha de alguém.</p>
+</div>
+<h3 class="passo" id="passo-9"><span class="num">9</span> O retrato da rodada</h3><p> Passem os defeitos reais da equipe para uma cópia do <code>defeitos.csv</code>, com o histórico, e rodem o <code>defeitos.py</code>. Depois escrevam o <code>RODADA.md</code>, de <strong>meia página</strong>, para quem coordena a escola:</p>
+<ul>
+<li>que versão foi testada, quando e em que ambiente;</li>
+<li>quantos casos passaram, falharam e ficaram bloqueados;</li>
+<li>quantos defeitos há de cada gravidade, e o que foi feito com cada um que impede;</li>
+<li>o que <strong>não</strong> foi testado;</li>
+<li>a recomendação, com o motivo.</li>
+</ul>
+<p>Os adiados entram na lista do Help Desk 2.0. É assim que o teste de uma versão vira o plano da próxima.</p>
+<p><em>Confira:</em> a coordenação entende sem perguntar o que é Issue? Um número alto de defeitos achados quer dizer sistema ruim ou teste bom?</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O caso “quase passou” e foi marcado como passou</td>
+<td>Só metade do esperado foi olhada</td>
+<td>Qualquer parte diferente é falhou</td>
+</tr>
+<tr>
+<td>“Na minha máquina funciona”</td>
+<td>Versão ou dados diferentes</td>
+<td>Escreva a versão, prepare o ambiente e repita</td>
+</tr>
+<tr>
+<td>Tudo é urgente</td>
+<td>Gravidade e prioridade viraram uma coisa só</td>
+<td>Dê uma de cada vez, com a pergunta de cada</td>
+</tr>
+<tr>
+<td>O defeito voltou na versão seguinte</td>
+<td>Conserto sem teste</td>
+<td>O teste vermelho vem antes</td>
+</tr>
+<tr>
+<td>A Issue fechou sozinha</td>
+<td>A mensagem dizia <code>Fixes #12</code></td>
+<td>Reabra, confira e use <code>Ref #12</code></td>
+</tr>
+<tr>
+<td>O modelo não aparece em New issue</td>
+<td>Pasta com outro nome, ou arquivo fora do ramo principal</td>
+<td>Confira <code>.github/ISSUE_TEMPLATE/defeito.md</code></td>
+</tr>
+<tr>
+<td>O teste novo já nasceu verde</td>
+<td>Ele não provoca o defeito</td>
+<td>Repita os passos da Issue dentro do teste</td>
+</tr>
+<tr>
+<td><code>ARRUME … não se vai de … para …</code></td>
+<td>O histórico pulou uma etapa</td>
+<td>Siga a <a href="ts4.html#figura-ts4-2">Figura TS4.2</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Dê a uma IA o recado “não funciona, urgente” e peça uma Issue completa. Leia com atenção: é provável que ela <strong>invente</strong> os passos, o navegador e até a mensagem de erro. O texto fica bonito, e alguém perde a tarde procurando um defeito que não é aquele.</p>
+<p>Agora dê as suas anotações reais e peça só para organizar no modelo, com a ordem “se faltar algo, pergunte”. O resultado muda. Ela também ajuda a achar repetidos numa lista longa e a sugerir causas. Confira cada sugestão com o teste vermelho. E não cole nela imagem ou dado de quem usa o sistema.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Abra a loja de aplicativos do telefone e leia dez avaliações de uma ou duas estrelas de um aplicativo que você usa. Quantas trazem passos? Quantas dizem a versão? Escolha a melhor e a pior. Reescreva a pior como um registro, com perguntas no lugar do que falta. Não publique nada.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registro de defeito</td>
+<td>Bug report, defect report</td>
+</tr>
+<tr>
+<td>Sistema de acompanhar defeitos</td>
+<td>Bug tracking system</td>
+</tr>
+<tr>
+<td>Passos para repetir</td>
+<td>Steps to reproduce</td>
+</tr>
+<tr>
+<td>Resultado esperado, resultado obtido</td>
+<td>Expected result, actual result</td>
+</tr>
+<tr>
+<td>Gravidade, severidade</td>
+<td>Severity</td>
+</tr>
+<tr>
+<td>Prioridade</td>
+<td>Priority</td>
+</tr>
+<tr>
+<td>Triagem</td>
+<td>Triage</td>
+</tr>
+<tr>
+<td>Repetido</td>
+<td>Duplicate</td>
+</tr>
+<tr>
+<td>Reaberto</td>
+<td>Reopened</td>
+</tr>
+<tr>
+<td>Etiqueta</td>
+<td>Label</td>
+</tr>
+<tr>
+<td>Plano de ação</td>
+<td>Action plan</td>
+</tr>
+<tr>
+<td>Causa raiz</td>
+<td>Root cause</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>O <code>defeitos.py</code> lê um arquivo que alguém preenche à mão. Troquem a mão pelo GitHub. A página de Issues de um repositório <strong>público</strong> também existe como dados, em <code>https://api.github.com/repos/DONO/NOME/issues?state=all</code>. Escrevam um programa que conte os abertos e os fechados por etiqueta. <em>Confira:</em> essa lista traz também os pedidos de revisão. Como separar? <em>Atenção:</em> se o repositório for privado, o endereço pede uma chave, e chave não vai no código.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ts4</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Passou mesmo?</strong> O esperado era “aparece ‘Chamado aberto’, com o número 12”. Apareceu “Chamado aberto”, sem número. <em>Confira:</em> que palavra você escreve no resultado, e o que escreve no obtido?</li>
+<li><strong>Três perguntas.</strong> Para o recado “não funciona, urgente”, escreva as três perguntas que mais ajudam. <em>Confira:</em> cada resposta preenche qual parte do modelo?</li>
+<li><strong>Duas notas.</strong> Dê gravidade e prioridade: o sino da escola toca 5 minutos adiantado, na véspera de uma prova. <em>Confira:</em> os dois motivos são diferentes?</li>
+<li><strong>Pode ou não pode?</strong> Diga se o passo é permitido: de <code>novo</code> para <code>em conserto</code>; de <code>conferir</code> para <code>aceito</code>; de <code>recusado</code> para <code>novo</code>. <em>Confira:</em> a tabela <code>PERMITIDAS</code> concorda com você?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O título.</strong> Escreva o título de três achados do <code>achados.csv</code> da sua equipe. <em>Confira:</em> cada um diz a situação e o que acontece?</li>
+<li><strong>Fato ou palpite?</strong> Separe: “a tela ficou branca”; “deve ser o banco”; “resposta 500 em 3 de 3”; “alguém mexeu ontem”. <em>Confira:</em> são dois de cada. Onde entra o palpite na Issue?</li>
+<li><strong>Repita com menos.</strong> Uma Issue tem nove passos. Escolha uma da sua equipe e tire um passo por vez, até o defeito sumir. <em>Confira:</em> o último passo que você tirou diz algo sobre a causa?</li>
+<li><strong>O comentário de fechamento.</strong> Escreva o comentário do defeito que a sua equipe conferiu. <em>Confira:</em> tem versão, pessoa, confirmação e regressão?</li>
+<li><strong>O motivo.</strong> Escreva a resposta para quem pediu que o cabeçalho fosse verde. <em>Confira:</em> ela agradece, diz o motivo e diz para onde o pedido vai?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>O que voltou.</strong> Um defeito foi fechado três vezes e voltou três vezes. Escreva três causas possíveis, sendo só uma do programa. <em>Confira:</em> uma delas é a conferência?</li>
+<li><strong>A regra do time.</strong> A figura não deixa ir de <code>em conserto</code> para <code>aceito</code>. Alguém começou, ficou doente, e outro vai assumir. O que você mudaria na tabela? <em>Confira:</em> escreva o teste antes da mudança.</li>
+<li><strong>O número que engana.</strong> A equipe A achou 30 defeitos, e a B, 5. A direção quer premiar a B. Escreva um parágrafo para a direção. <em>Confira:</em> que dados faltam para comparar as duas?</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>A vida da encomenda.</strong> Desenhe a vida de um pedido de conserto numa assistência técnica, com as saídas laterais. <em>Confira:</em> o cliente pode desistir em qual momento?</li>
+<li><strong>Cinco porquês.</strong> Escolha algo que deu errado na semana e pergunte “por quê?” cinco vezes. <em>Confira:</em> a última resposta é algo que dá para mudar, ou o nome de uma pessoa? Se for uma pessoa, pergunte mais uma vez.</li>
+<li><strong>A placa do elevador.</strong> Escreva o registro de um defeito de algo físico da escola, com as partes do modelo. <em>Confira:</em> o que substitui a versão e o navegador?</li>
+<li><strong>O resumo errado.</strong> Na pasta <code>lista</code>, o <code>resumo.py</code> calcula idade e média dos defeitos, e 4 dos 5 testes falham. Conserte com um commit por defeito. <em>Confira:</em> são três defeitos. Um deles trata o dia zero como se fosse “nada”.</li>
+<li><strong>São o mesmo?</strong> Crie o <code>parecidos.py</code>, com <code>palavras(titulo)</code> e <code>parecidos(titulos)</code>, que aponta pares de títulos com duas palavras ou mais em comum. <em>Confira:</em> os 4 testes de <code>test_parecidos.py</code> passam. Ele acharia o par do Passo 5?</li>
+<li><strong>Telefone sem fio, em grupo e sem tela.</strong> Uma pessoa faz um desenho simples e escreve os passos para repeti-lo. A segunda só lê os passos e desenha. A terceira compara. <em>Confira:</em> que passo fez o desenho mudar? Reescreva só ele.</li>
+<li><strong>O modelo de verdade (no celular).</strong> Abra no navegador as Issues de um projeto público grande, como o do VS Code, e leia uma com a etiqueta <code>bug</code>. <em>Confira:</em> que partes do nosso modelo ela tem? Que pergunta fizeram a quem relatou?</li>
+<li><strong>A ordem da fila.</strong> Escreva cinco defeitos inventados de um aplicativo de lanches e troque com um colega. Cada um ordena os do outro. <em>Confira:</em> onde vocês discordaram, era sobre o estrago ou sobre a pressa?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>O totem da rodoviária.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>As regras e os oito recados estão no <code>oficina/RECADOS.md</code>. O programa é o <code>totem.py</code>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Triagem (15 min)</td>
+<td>Decida o destino de cada recado</td>
+<td>Dos oito, sobram <strong>cinco</strong> defeitos diferentes</td>
+</tr>
+<tr>
+<td>2. Repetir (10 min)</td>
+<td>Uma linha de comando que provoca cada um</td>
+<td>Escolha bem o horário</td>
+</tr>
+<tr>
+<td>3. Registrar (15 min)</td>
+<td>Cinco registros, com o modelo</td>
+<td>Título com situação e efeito</td>
+</tr>
+<tr>
+<td>4. Classificar (10 min)</td>
+<td>Gravidade e prioridade, pensando em quem viaja</td>
+<td>Alguém perde o ônibus em algum deles?</td>
+</tr>
+<tr>
+<td>5. Consertar (25 min)</td>
+<td>Teste vermelho, conserto e commit, um por vez</td>
+<td>Cinco testes novos, todos verdes</td>
+</tr>
+<tr>
+<td>6. Conferir (10 min)</td>
+<td>Um colega repete os seus passos na versão nova</td>
+<td>Ele fecha, e não você</td>
+</tr>
+<tr>
+<td>7. A surpresa (10 min)</td>
+<td>O Seu Tião conta: “Vai ter um ônibus às 0:20. Às 23:50, ele não aparece”</td>
+<td>É defeito ou pedido novo? O que a regra dizia?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Em que commit quebrou?</strong> O comando <code>git bisect</code> corta ao meio o histórico até achar o commit que criou um defeito. Leia a ajuda dele e use num repositório de teste seu. Com 1.000 commits, quantas perguntas ele faz, no máximo?</li>
+<li><strong>O formulário.</strong> O GitHub aceita também um modelo em forma de formulário, com campos obrigatórios, num arquivo <code>.yml</code>. Procure por <em>issue forms</em> na documentação e transforme o <code>defeito.md</code>.</li>
+<li><strong>Sem culpados.</strong> Equipes grandes escrevem um relatório depois de cada problema sério, sem procurar culpado. Procure por <em>blameless postmortem</em>. Que perguntas ele faz que o nosso registro não faz?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>A rodada tem data, versão e quem executou, e os três resultados somam o total</li>
+<li>O modelo aparece em New issue, no repositório da equipe</li>
+<li>Cada falha tem uma Issue, com título, passos, esperado e obtido</li>
+<li>Todas têm gravidade e prioridade, e nem tudo é “agora”</li>
+<li>Os 5 testes do <code>defeitos.py</code> passam, e a triagem dá <code>OK</code></li>
+<li>O painel tem os 8 testes verdes, com um commit por conserto</li>
+<li>Um defeito da 1.0 foi consertado, e outra pessoa conferiu e fechou</li>
+<li>O <code>RODADA.md</code> diz também o que não foi testado</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Quais são as partes que não podem faltar num registro de defeito?</li>
+<li>Qual é a diferença entre gravidade e prioridade?</li>
+<li>Por que um caso que cumpriu só metade do esperado falhou?</li>
+<li>Quem confere o conserto, e por que não é quem consertou?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Um defeito segue <code>novo&gt;aceito&gt;em conserto&gt;conferir&gt;aceito&gt;em conserto&gt;conferir&gt;fechado</code>. Conte a história dele em três frases.</li>
+<li>Um aplicativo de receitas fecha sozinho ao abrir uma receita com mais de 20 ingredientes. Escreva o título, os passos, o esperado e a gravidade.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Uma equipe só fecha uma versão com zero defeitos conhecidos. Outra lança com doze, todos escritos. Qual delas você contrataria, e que pergunta faria antes?</li>
+<li>“O defeito não aconteceu quando testei, então pode fechar.” Responda, com duas coisas a tentar antes.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — O defeito da rua.</strong> Escolha algo com defeito no seu bairro ou na sua casa, como um semáforo, um interfone ou uma torneira. Escreva o registro completo, com gravidade e prioridade. Peça a alguém de casa que leia e diga o que entendeu. Não fotografe pessoas nem placas de carro.</p>
+<p><strong>Tarefa 2 — O quadro do grupo.</strong> No repositório do projeto de inovação, criem o modelo de defeito e registrem três, reais, do software do grupo. Um deles precisa chegar a <code>conferir</code>, com o teste que o prova. Levem ao ateliê do TCC.</p>
+<p><strong>Na correção, esteja pronto para:</strong> repetir na hora um defeito que um colega registrou, lendo só a Issue dele.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Título</td>
+<td>Diz a situação e o que acontece</td>
+</tr>
+<tr>
+<td>Passos</td>
+<td>Outra pessoa repete sem perguntar</td>
+</tr>
+<tr>
+<td>Classificação</td>
+<td>Gravidade e prioridade têm motivos diferentes</td>
+</tr>
+<tr>
+<td>Prova</td>
+<td>Há imagem, resposta ou teste, sem dado de ninguém</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ts4-1"><strong>Questão SAEP TS4.1 — Média.</strong> Uma técnica encontra uma falha num sistema de agendamento: quando dois pacientes escolhem o mesmo horário, os dois são aceitos. Ela precisa registrar a falha para que outra equipe consiga repeti-la e corrigi-la. Qual registro atende melhor a essa necessidade?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> “Dois agendamentos no mesmo horário são aceitos. Versão 2.3. Passos: abrir a agenda em duas janelas; escolher 10:00 em ambas; confirmar. Esperado: a segunda é recusada. Obtido: as duas aparecem. 3 de 3 vezes.”</li>
+<li><strong>B)</strong> “URGENTE: a agenda não funciona, os pacientes estão reclamando e é preciso resolver ainda hoje.”</li>
+<li><strong>C)</strong> “O programador esqueceu de tratar o horário repetido. Provável erro no banco de dados. Corrigir a tabela.”</li>
+<li><strong>D)</strong> “Agenda versão 2.3 com problema de horário. Testado várias vezes por mais de uma pessoa, em computadores diferentes.”</li>
+</ul>
+<p class="questao" id="questao-saep-ts4-2"><strong>Questão SAEP TS4.2 — Difícil.</strong> Um defeito no cálculo do frete foi corrigido e fechado pelo próprio programador, que testou o exemplo relatado. Na versão seguinte, o exemplo funciona, e o frete de outras cidades, antes certo, passou a sair errado. Que prática teria evitado essa situação?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Registrar o defeito com gravidade mais alta desde o início.</li>
+<li><strong>B)</strong> Repetir o exemplo relatado mais vezes, antes de fechar.</li>
+<li><strong>C)</strong> Adiar a correção para uma versão com mais tempo de trabalho.</li>
+<li><strong>D)</strong> Outra pessoa confirmar o conserto e executar de novo os casos das outras cidades.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Documentação do GitHub</strong>, em <a href="https://docs.github.com/pt" rel="noopener">docs.github.com/pt</a>: “Sobre problemas” e “Modelos de problemas e de pull request”.</li>
+<li><strong>Syllabus CTFL</strong>, do ISTQB, em <a href="https://istqb.org" rel="noopener">istqb.org</a>, e a tradução no site do BSTQB: a parte de gerenciamento de defeitos, no capítulo 5.</li>
+<li><strong>Bug tracking system</strong>, na Wikipedia em inglês: a origem do trecho do Passo 4.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> Vocês consertaram um defeito e, para ter certeza, rodaram o roteiro de novo. Levou quanto tempo? E se consertarem dez? Repetir os mesmos vinte casos, à mão, a cada mudança, cansa, e quem está cansado marca “passou”. No próximo capítulo, um programa faz os pedidos à API, compara cada resposta e avisa, em segundos, se algo quebrou. A cabeça de vocês fica livre para procurar o que ninguém previu.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">O registro e a volta</span></div>
+<p>Se a questão pede o melhor registro, procure <strong>passos, esperado e obtido</strong>. Desconfie do que grita, do que acusa alguém e do que só parece detalhado. Se um conserto estragou outra coisa, a palavra é <strong>regressão</strong>, e a resposta costuma ter outra pessoa e outros casos.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ts3.html"><span>Anterior</span><b>TS3</b> Casos que acham defeito: grupos, limites, decisões e estados</a><a class="prox" href="index.html"><span>Por enquanto, é isso</span>Página do livro</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A rodada</a></li><li class="n3"><a href="#passo-2">2. O registro</a></li><li class="n3"><a href="#passo-3">3. Gravidade não é prioridade</a></li><li class="n3"><a href="#passo-4">4. Uma vida com regras</a></li><li class="n3"><a href="#passo-5">5. A triagem</a></li><li class="n3"><a href="#passo-6">6. O plano de ação</a></li><li class="n3"><a href="#passo-7">7. Primeiro o teste, depois o conserto</a></li><li class="n3"><a href="#passo-8">8. Conferir e fechar</a></li><li class="n3"><a href="#passo-9">9. O retrato da rodada</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li><li class="t-lp capitulo"><a href="ds8.html"><b>DS8</b> TypeScript a fundo e React com várias telas</a></li><li class="t-lp capitulo"><a href="ds9.html"><b>DS9</b> O que cada um pode: perfis, permissões e dados pessoais</a></li><li class="t-lp capitulo"><a href="ds10.html"><b>DS10</b> Código que outros entendem: padrões de projeto e revisão</a></li><li class="t-lp capitulo"><a href="ds11.html"><b>DS11</b> O help desk no celular: aplicativo web instalável</a></li><li class="t-lp capitulo"><a href="ds12.html"><b>DS12</b> Sistemas que conversam: contrato, documentação da API e o sensor</a></li><li class="t-lp capitulo"><a href="ds13.html"><b>DS13</b> Da mudança ao ar sem susto: esteira automática e nuvem</a></li><li class="t-lp capitulo"><a href="ds14.html"><b>DS14</b> Projeto final: Help Desk 2.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Teste de Sistemas</a></li><li class="t-el capitulo"><a href="ts1.html"><b>TS1</b> O que é testar: níveis, tipos, normas e ferramentas</a></li><li class="t-el capitulo"><a href="ts2.html"><b>TS2</b> O plano de teste: do documento ao ambiente pronto</a></li><li class="t-el capitulo"><a href="ts3.html"><b>TS3</b> Casos que acham defeito: grupos, limites, decisões e estados</a></li><li class="t-el capitulo"><a href="ts4.html" aria-current="page"><b>TS4</b> Executar, registrar e classificar: a vida de um defeito</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

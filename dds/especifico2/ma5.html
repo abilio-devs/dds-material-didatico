@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MA5 O que os chamados contam: dados do suporte e passagem | Específico II</title>
+<meta name="description" content="MA5, O que os chamados contam: dados do suporte e passagem. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-geral" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="./">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>MA5</span></p>
+<h1>O que os chamados contam: dados do suporte e passagem</h1>
+<dl><div><dt>Tempo</dt><dd>7 aulas</dd></div><div><dt>Habilidades</dt><dd>H171, H172, H173</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O que vai para a mesa</a></li><li class="n3"><a href="#passo-2">2. Limpar, e contar o que saiu</a></li><li class="n3"><a href="#passo-3">3. O meio e a média</a></li><li class="n3"><a href="#passo-4">4. Contar do jeito certo</a></li><li class="n3"><a href="#passo-5">5. O que o número não diz</a></li><li class="n3"><a href="#passo-6">6. Três melhorias, e só três</a></li><li class="n3"><a href="#passo-7">7. Escrever a passagem</a></li><li class="n3"><a href="#passo-8">8. A prova de fogo</a></li><li class="n3"><a href="#passo-9">9. Soltar o bastão</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capMA05">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>Um <strong>relatório de uma página</strong>, com três melhorias que os números defendem, e o Help Desk <strong>passado a outra equipe</strong>, que consegue cuidar dele sem perguntar nada a vocês.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ma5.zip" download>Baixar os arquivos do MA5</a></p><details><summary>Ver a lista (16 arquivos)</summary><ul><li><a href="codigo/ma5/dados/RELATORIO-modelo.md">dados/RELATORIO-modelo.md</a></li><li><a href="codigo/ma5/dados/chamados.csv">dados/chamados.csv</a></li><li><a href="codigo/ma5/dados/contar.py">dados/contar.py</a></li><li><a href="codigo/ma5/dados/exportar.sql">dados/exportar.sql</a></li><li><a href="codigo/ma5/dados/salas.csv">dados/salas.csv</a></li><li><a href="codigo/ma5/dados/test_contar.py">dados/test_contar.py</a></li><li><a href="codigo/ma5/lista/test_poucos.py">lista/test_poucos.py</a></li><li><a href="codigo/ma5/lista/test_voltou.py">lista/test_voltou.py</a></li><li><a href="codigo/ma5/lista/voltou.py">lista/voltou.py</a></li><li><a href="codigo/ma5/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ma5/oficina/ocorrencias.csv">oficina/ocorrencias.csv</a></li><li><a href="codigo/ma5/oficina/passeios.csv">oficina/passeios.csv</a></li><li><a href="codigo/ma5/oficina/provas.py">oficina/provas.py</a></li><li><a href="codigo/ma5/oficina/respostas.json">oficina/respostas.json</a></li><li><a href="codigo/ma5/passagem/PASSAGEM-modelo.md">passagem/PASSAGEM-modelo.md</a></li><li><a href="codigo/ma5/passagem/PROVA-DE-FOGO.md">passagem/PROVA-DE-FOGO.md</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Numa corrida de revezamento, ninguém ganha por correr mais rápido com o bastão na mão. Muitas equipes velozes perdem num trecho de poucos metros, em que um solta e o outro pega. Quem entrega continua correndo ao lado, até sentir que o outro segurou.</p>
+<p>Vocês correram um bom trecho com o Help Desk. Faltam duas coisas: olhar para trás e contar o que o caminho mostrou, e passar o bastão sem deixar cair.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copiem a pasta <code>codigo-MA5</code> para <code>ma5</code>, no repositório de exercícios. Primeiro, todos treinam com os mesmos dados. Depois, cada equipe usa os seus.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> O que vai para a mesa</h3><p> Abram o <code>dados/chamados.csv</code>. São quatro semanas de uma escola inventada. Antes de contar, uma decisão: que colunas entram no estudo?</p>
+<p>A última se chama <code>atendente</code>. Com ela, dá para descobrir quem é “o mais lento”: o T2, disparado. Só que o T2 pega os casos do nível 2, que são os difíceis. O número seria verdadeiro, e a conclusão, injusta. O nosso assunto é o <strong>serviço</strong>, e não as pessoas. A coluna fica de fora.</p>
+<p>Pelo mesmo motivo, nos dados de vocês não entram nome, telefone nem o texto da conversa. Só se guarda o que responde à pergunta.</p>
+<p><em>Confira:</em> antes de abrir qualquer gráfico, escrevam a aposta do fim do <a href="ma4.html">MA4</a>: o chamado mais comum. E mais duas. Que sala pede mais ajuda? Que assunto toma mais tempo?</p>
+<p><strong>Treino rápido (3 minutos).</strong> A direção quer saber “se o atendimento melhorou”. Que colunas você pede, e qual recusa: hora de abertura, minutos, nome de quem pediu, assunto, nome de quem atendeu, se foi reaberto? <em>Confira:</em> o que você recusou faz falta para responder?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Limpar, e contar o que saiu</h3><p> Olhem as linhas com calma. A mesma sala aparece como <code>Lab 2</code>, <code>lab 2</code> e <code>LAB 2</code>. Há linhas repetidas, testes e um conserto que durou −6 minutos.</p>
+<p>No <code>dados/contar.py</code>, escrevam a <code>limpar</code>. Ela arruma os nomes, tira o que não serve e devolve as duas listas: o que fica e <strong>o que sai, com o motivo</strong>. Os três primeiros testes passam:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_contar.py
+</pre></div>
+<p>Nunca se conserta o arquivo original. Ele fica como chegou, e o programa mostra o que foi feito. Assim, outra pessoa pode discordar.</p>
+<p><em>Confira:</em> e se a limpeza tirasse metade das linhas? O que o relatório precisaria dizer logo no começo?</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">dado, informação, decisão</span></div>
+<p><code>Lab 2; 22 minutos</code> é um <strong>dado</strong>. “A metade dos chamados leva até 15 minutos” é <strong>informação</strong>: alguém juntou e comparou. “Vamos trocar o rolete da impressora” é uma <strong>decisão</strong>. Cada passagem precisa de gente que pense. O gráfico não decide.</p>
+</div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O meio e a média</h3><p> Escrevam a função <code>metade</code>: o valor que fica no meio da fila, depois de pôr tudo em ordem. O nome dela nos livros é <strong>mediana</strong>. Com quantidade par, é a média dos dois do meio.</p>
+<p>Rodem só esse pedaço nos dados de treino. A média é de 33 minutos. A metade levou até 15. Por que tanta diferença? Procurem o caso de 900 minutos.</p>
+<blockquote>
+<p><em>“Extreme values in the tails distort the mean. However, these extreme values do not distort the median since the median is based on ranks.”</em></p>
+<p><em>Engineering Statistics Handbook</em>, NIST/SEMATECH. Domínio público nos Estados Unidos.</p>
+</blockquote>
+<p><em>Palavras para ajudar:</em> <em>tails</em> são as pontas, os valores muito altos ou muito baixos; <em>distort</em>, distorcem; <em>since</em>, já que; <em>ranks</em>, a posição na fila. <em>Pergunta:</em> se o conserto do servidor tivesse levado o dobro, qual dos dois números mudaria?</p>
+<p><em>Confira:</em> o caso raro deve ser apagado, por estragar a média? Pensem no trabalho que ele deu.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Contar do jeito certo</h3><p> Escrevam a <code>por_aparelho</code> e a <code>minutos_por_assunto</code>, até os 7 testes passarem. Depois:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>contar.py<span class="w"> </span>chamados.csv<span class="w"> </span>salas.csv
+</pre></div>
+<p>Voltem às apostas. O Lab 2 tem mais chamados, com 18. Mas tem 24 computadores. A Sala 7 tem 6 chamados e <strong>dois</strong> aparelhos:</p>
+<figure id="figura-ma5-1"><a aria-label="Ampliar a figura MA5.1" class="ampliar" href="figuras/figMA51.webp"><img alt="Dois gráficos de barras lado a lado, com as mesmas sete salas. À esquerda, o total de chamados: Lab 2 com 18, Secretaria com 13, Lab 1 com 9, Sala 7 com 6, Sala 3 e Biblioteca com 5, Sala 9 com 1. À direita, para cada 10 aparelhos: Sala 7 com 30, Secretaria com 26, Sala 3 com 25, Biblioteca com 8, Lab 2 com 7 e meio, Sala 9 com 5 e Lab 1 com 4.. Os mesmos chamados, com duas perguntas. A primeira mostra onde há mais trabalho. A segunda, onde um aparelho falha mais." height="630" loading="lazy" src="figuras/figMA51.webp" width="1600"/></a><figcaption><b>Figura MA5.1</b> Os mesmos chamados, com duas perguntas. A primeira mostra onde há mais trabalho. A segunda, onde um aparelho falha mais.</figcaption></figure>
+<p>O mesmo vale para os assuntos. O projetor sem sinal aparece mais vezes, 14. A impressora aparece 7 e toma quase o triplo do tempo. E, das 7 vezes, 4 <strong>voltaram</strong>.</p>
+<p><em>Confira:</em> o projetor leva só 7 minutos para resolver. Quantas pessoas esperam nesses 7 minutos, às 7h35? O arquivo sabe disso?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Uma rua teve 12 acidentes no ano, e a outra, 3. Pela primeira passam 40 mil carros por dia. Pela segunda, 2 mil. (a) Onde há mais acidentes? (b) Onde é mais perigoso dirigir? <em>Confira:</em> faça a conta para cada mil carros.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O que o número não diz</h3><p> Antes de concluir, três armadilhas:</p>
+<ul>
+<li><strong>Poucos casos.</strong> Na Sala 9, 100% dos chamados foram reabertos. É verdade: um de um. Com tão pouco, escreva o número inteiro, “um chamado, que voltou”, e nunca a porcentagem.</li>
+<li><strong>Junto não é por causa.</strong> Na semana em que o Help Desk novo entrou no ar, os chamados aumentaram. O sistema estragou os computadores? Ou as pessoas descobriram onde pedir ajuda?</li>
+<li><strong>O número vira o alvo.</strong> Se a meta for “fechar em 10 minutos”, há um jeito fácil de cumprir: fechar sem resolver. O número melhora, e o serviço piora. Junte sempre um segundo número que denuncie o truque, como o dos reabertos.</li>
+</ul>
+<p><em>Confira:</em> peguem a afirmação mais bonita que vocês tiraram dos dados. Que outra explicação caberia nela?</p>
+<p><strong>Treino rápido (3 minutos).</strong> O que há de errado? (a) “Dobraram os defeitos no Lab 1: de 1 para 2.” (b) “Depois da palestra, caíram os pedidos de senha. A palestra funcionou.” A palestra foi na véspera das férias. (c) “Nota do atendimento: 9,8”, com quatro respostas. <em>Confira:</em> escreva cada uma de um jeito honesto.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Três melhorias, e só três</h3><p> Agora, os dados de vocês. O <code>dados/exportar.sql</code> traz do banco os chamados resolvidos, sem nomes. Preencham o tipo e o assunto, em dupla, e apaguem a coluna do texto. O arquivo dos dados de vocês <strong>não</strong> vai para o repositório. Juntem os da central do <a href="ma1.html">MA1</a>. Têm menos de vinte? Usem os de treino e digam isso no relatório.</p>
+<p>Cada pessoa da equipe escreve, em silêncio, a melhoria que faria primeiro. Depois, todos leem. Escolham três com esta corrente:</p>
+<figure id="figura-ma5-2"><a aria-label="Ampliar a figura MA5.2" class="ampliar" href="figuras/figMA52.webp"><img alt="Três quadros ligados por setas, com o exemplo da impressora. O fato: 7 chamados em quatro semanas, 257 minutos, e 4 voltaram. A melhoria: trocar o rolete, em vez de limpar outra vez. A medida: em quatro semanas, nenhum chamado reaberto. Embaixo, uma pergunta: se a medida não mudar, o que vocês farão?. Sem o fato, é palpite. Sem a medida, ninguém saberá se funcionou." height="536" loading="lazy" src="figuras/figMA52.webp" width="1600"/></a><figcaption><b>Figura MA5.2</b> Sem o fato, é palpite. Sem a medida, ninguém saberá se funcionou.</figcaption></figure>
+<p>Discordaram? Ótimo. Voltem ao fato e perguntem: que número mudaria a sua opinião? Se nenhum mudaria, a conversa não é sobre os dados. No empate, quem coordena a semana decide, e a razão fica escrita. Depois de decidido, <strong>todos</strong> defendem.</p>
+<p>Preencham o <code>RELATORIO-modelo.md</code>, em uma página. A primeira frase já diz o que fazer. A última parte diz o que os números <strong>não</strong> dizem.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">uma página, para quem não estava lá</span></div>
+<p>Quem dirige a escola vai ler em um minuto, entre duas reuniões. “7 chamados da impressora, e 4 voltaram. Um rolete novo custa menos do que as quatro horas que já gastamos.” Nada de tabela sem frase, nem de frase sem número.</p>
+</div>
+<p><em>Confira:</em> leiam a primeira frase a alguém de outra equipe. Que decisão essa pessoa tomaria?</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Escrever a passagem</h3><p> Imaginem que a equipe inteira se forma na sexta-feira. Porque vai mesmo. Quem cuida do Help Desk na segunda?</p>
+<p>Dividam o <code>passagem/PASSAGEM-modelo.md</code> por pessoas. Uma regra ajuda: cada um escreve sobre a parte que <strong>menos</strong> conhece e pergunta a quem conhece. O que só existe na cabeça de alguém aparece na hora.</p>
+<p>Senha não se escreve ali. Escreve-se onde ela se troca e que função pode trocar. A parte mais valiosa costuma ser a última, as <strong>manias da casa</strong>: a API que dorme, a conta de teste, o que parece erro e não é.</p>
+<p><em>Confira:</em> há alguma tarefa que só uma pessoa sabe fazer? Ela é a primeira linha a escrever.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Troque cada linha por uma que sirva a quem nunca viu o sistema: (a) “Se travar, faz aquele esquema do Render.” (b) “A senha do banco é a de sempre.” (c) “Qualquer coisa, chama o Léo.” <em>Confira:</em> alguém conseguiria seguir a sua versão às 7h30, sem telefonar?</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> A prova de fogo</h3><p> Troquem de sistema com outra equipe. Metade de cada equipe vai receber, e a outra metade fica para entregar. Quem recebe tem a passagem, o repositório e 25 minutos para as seis tarefas do <code>PROVA-DE-FOGO.md</code>. Quem entrega olha, anota e fica <strong>calado</strong>.</p>
+<p>É difícil ficar calado. Cada vez que a boca quiser abrir, falta uma linha no papel.</p>
+<p>Nos dez minutos seguintes, consertem a passagem com o que travou. Quem recebeu lê as linhas novas e diz se agora entende.</p>
+<p><em>Confira:</em> o que travou foi falta de informação ou excesso? Uma passagem de doze páginas também não se lê às 7h30, com a sala cheia.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">trocar as chaves</span></div>
+<p>Quando uma equipe sai, os acessos dela saem junto. Tirem as pessoas do repositório, do banco e da hospedagem, troquem as senhas e as chaves e façam uma cópia nova. Não é desconfiança. Protege quem sai: se algo acontecer depois, ninguém pergunta se foi você.</p>
+</div>
+<h3 class="passo" id="passo-9"><span class="num">9</span> Soltar o bastão</h3><p> Depois da avaliação, a última volta. Cada equipe apresenta em três minutos: a primeira frase do relatório, uma melhoria e a coisa mais útil que a outra equipe descobriu na passagem.</p>
+<p>Depois, uma conversa sobre a <strong>própria</strong> equipe, com três perguntas. Em que momento alguém ajudou, e isso mudou o resultado? Que decisão vocês tomariam de outro jeito, com o que sabem hoje? O que cada um leva para a próxima equipe, no TCC ou no primeiro emprego?</p>
+<p>Por fim, comparem com a aposta do Passo 1. Quem acertou o assunto que toma mais tempo?</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KeyError: 'numero'</code></td>
+<td>O arquivo foi salvo com vírgula no lugar do ponto e vírgula</td>
+<td>Salve de novo, com ponto e vírgula</td>
+</tr>
+<tr>
+<td>O Lab 2 aparece três vezes no gráfico</td>
+<td>A <code>limpar</code> não arrumou os nomes</td>
+<td>Tire os espaços a mais e iguale as letras</td>
+</tr>
+<tr>
+<td><code>invalid literal for int()</code></td>
+<td>Há texto na coluna dos minutos</td>
+<td>Descubra a linha. Ela sai, com o motivo</td>
+</tr>
+<tr>
+<td>O gráfico mostra <code>PREENCHER</code></td>
+<td>O tipo e o assunto dos dados de vocês estão vazios</td>
+<td>Preencham em dupla, com poucos nomes diferentes</td>
+</tr>
+<tr>
+<td>Vinte assuntos com um chamado cada</td>
+<td>Cada um deu um nome para a mesma coisa</td>
+<td>Combinem uma lista curta antes</td>
+</tr>
+<tr>
+<td>“Todo mundo reclama da internet”</td>
+<td>Não há número por trás</td>
+<td>Quantos chamados? De quantos? Em quanto tempo?</td>
+</tr>
+<tr>
+<td>O relatório tem dez melhorias</td>
+<td>Ninguém quis escolher</td>
+<td>Três. As outras vão para a fila</td>
+</tr>
+<tr>
+<td>A outra equipe não consegue ligar o sistema</td>
+<td>Falta o <code>.env.exemplo</code>, ou o passo do banco</td>
+<td>É a primeira linha a consertar na passagem</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Uma IA faz gráficos num instante e escreve conclusões que soam bem. Dê a ela a tabela <strong>já somada</strong>, sem nomes, e peça: “liste três explicações diferentes para este resultado e que dado separaria uma da outra”. Isso ajuda a pensar.</p>
+<p>Não peça a conclusão pronta. E refaça ao menos uma conta à mão: ela às vezes soma errado com muita segurança.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Veja quanto tempo você usou o telefone na semana passada, nas configurações. Ache a média por dia e o dia do meio. São parecidos? Algum dia puxou a média para cima? Agora olhe o aplicativo mais aberto e o que tomou mais <strong>tempo</strong>. É o mesmo?</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Média</td>
+<td>Mean, average</td>
+</tr>
+<tr>
+<td>Mediana, o valor do meio</td>
+<td>Median</td>
+</tr>
+<tr>
+<td>Valor fora do comum</td>
+<td>Outlier</td>
+</tr>
+<tr>
+<td>Limpar os dados</td>
+<td>Data cleaning</td>
+</tr>
+<tr>
+<td>Taxa, proporção</td>
+<td>Rate</td>
+</tr>
+<tr>
+<td>Andar junto não é causar</td>
+<td>Correlation is not causation</td>
+</tr>
+<tr>
+<td>Indicador</td>
+<td>Metric, KPI</td>
+</tr>
+<tr>
+<td>Melhoria</td>
+<td>Improvement</td>
+</tr>
+<tr>
+<td>Passagem</td>
+<td>Handover</td>
+</tr>
+<tr>
+<td>Trocar as chaves e senhas</td>
+<td>To rotate credentials</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>O <strong>número que vira o alvo</strong>. A direção quer premiar a equipe de suporte por um único número. Proponham três candidatos. Para cada um, escrevam o jeito mais esperto de enganá-lo sem melhorar nada. Depois, montem um <strong>par</strong> de números em que melhorar um trapaceando piora o outro. <em>Confira:</em> deem o par a outra equipe e desafiem: conseguem trapacear nos dois?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ma5</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>O meio.</strong> Ache a média e a mediana de 4, 5, 5, 6 e 80. <em>Confira:</em> qual delas descreve melhor uma espera comum?</li>
+<li><strong>Dado, informação ou decisão?</strong> (a) “13/9, 7h40, Sala 7”; (b) “um terço dos chamados chega na segunda”; (c) “na segunda, a ronda começa às 7h”. <em>Confira:</em> qual delas alguém precisou assinar?</li>
+<li><strong>Fica ou sai?</strong> Diga o motivo: um chamado repetido, um de 900 minutos, um com sala <code>lab1</code> e um de teste. <em>Confira:</em> só dois saem.</li>
+<li><strong>Para cada dez.</strong> A sala A teve 8 chamados com 40 aparelhos. A B teve 3, com 5. Faça a conta. <em>Confira:</em> qual merece uma visita primeiro?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Sem o caso raro.</strong> Tire o chamado de 900 minutos de uma cópia e rode de novo. <em>Confira:</em> quanto mudou a média? E a metade?</li>
+<li><strong>Por hora.</strong> Acrescente ao <code>contar.py</code> um gráfico dos chamados por hora de abertura. <em>Confira:</em> escreva antes o que você espera ver às 7h.</li>
+<li><strong>A frase do gráfico.</strong> Escreva, para cada gráfico, uma frase que diga o que ele mostra. <em>Confira:</em> ela tem um número e um verbo?</li>
+<li><strong>Quatro semanas depois.</strong> Para uma das melhorias, escreva o que você diria se o número <strong>não</strong> mudasse. <em>Confira:</em> você culpou alguém ou trocou a hipótese?</li>
+<li><strong>A linha que faltava.</strong> Escreva cinco “manias da casa” do sistema de vocês. <em>Confira:</em> quantas estavam só na sua cabeça?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Subiu ou desceu?</strong> Em setembro, 57 chamados em 20 dias de aula. Em dezembro, 33 em 10. O serviço melhorou? <em>Confira:</em> compare por dia de aula.</li>
+<li><strong>Somar e mentir.</strong> Uma equipe resolveu 90% dos casos fáceis e 30% dos difíceis. Outra, 85% e 25%. A segunda tem o total maior. Como pode? <em>Confira:</em> invente as quantidades de casos fáceis e difíceis de cada uma.</li>
+<li><strong>A melhoria que não aparece.</strong> Um artigo bom na base de conhecimento faz a pessoa resolver sozinha. O que acontece com o número de chamados? E com o tempo médio dos que sobram? <em>Confira:</em> quem só olha a média elogia ou reclama?</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>O gráfico do jornal.</strong> Ache um gráfico em uma notícia e diga: de onde vêm os dados, de quando são e onde começa o eixo. <em>Confira:</em> a manchete diz o mesmo que o gráfico?</li>
+<li><strong>A passagem da casa.</strong> Escreva, em dez linhas, como cuidar da sua casa por uma semana. <em>Confira:</em> alguém da família leu e achou o que faltava?</li>
+<li><strong>Obrigado, com fato.</strong> Escreva a um colega uma frase que diga o que ele fez e o que isso mudou. <em>Confira:</em> ela serviria para outra pessoa? Então ainda está vaga.</li>
+<li><strong>O que voltou.</strong> O <code>lista/voltou.py</code> acha os problemas que retornam em poucos dias, com quatro erros. Conserte até os 6 testes de <code>test_voltou.py</code> passarem. <em>Confira:</em> por que a virada do mês enganava o programa?</li>
+<li><strong>Os poucos que pesam.</strong> Crie o <code>poucos.py</code>, que diz que assuntos somam 80% do tempo. <em>Confira:</em> os 6 testes de <code>lista/test_poucos.py</code> passam. Rode com os dados de treino: quantos assuntos são?</li>
+<li><strong>A passagem muda, em grupo e sem tela.</strong> Uma dupla monta uma figura com dez objetos e escreve como refazê-la. Outra dupla refaz só com o papel. <em>Confira:</em> onde travou? Foi uma palavra que cada um entendeu de um jeito?</li>
+<li><strong>A nota das estrelas (no celular).</strong> Escolha um aplicativo e compare a nota média com as avaliações da última semana. <em>Confira:</em> quantas pessoas avaliaram? Quem costuma se dar ao trabalho?</li>
+<li><strong>Dois anos depois.</strong> Escreva uma carta para quem estiver cuidando do Help Desk em 2030. <em>Confira:</em> o que ela vai agradecer? E do que vai rir?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>Os pedalinhos do lago.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>A Dona Cleide cuida de cinco pedalinhos e quer vender o Cisne 1. Leia o <code>oficina/RECADOS.md</code>, o <code>ocorrencias.csv</code> e o <code>passeios.csv</code>. As provas rodam com <code>python provas.py</code>, dentro da pasta <code>oficina</code>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Ler (10 min)</td>
+<td>Os recados, separando fato de palpite</td>
+<td>O Beto está quebrando os pedalinhos?</td>
+</tr>
+<tr>
+<td>2. Limpar (15 min)</td>
+<td>O que fica, o que sai e por quê</td>
+<td>Quantas ocorrências sobraram?</td>
+</tr>
+<tr>
+<td>3. Contar (20 min)</td>
+<td>O <code>respostas.json</code>. As taxas são para cada 100 passeios</td>
+<td>É mesmo o Cisne 1?</td>
+</tr>
+<tr>
+<td>4. Relatar (20 min)</td>
+<td>O <code>RELATORIO.md</code>, com as melhorias numeradas de <code>1.</code> a <code>3.</code></td>
+<td>Há um nome de pessoa ali? Tire</td>
+</tr>
+<tr>
+<td>5. Passar (15 min)</td>
+<td>O <code>PASSAGEM.md</code>, para o sobrinho, em tópicos</td>
+<td>O que ele faz se entrar água?</td>
+</tr>
+<tr>
+<td>6. Conferir (10 min)</td>
+<td>O <code>provas.py</code>, e um colega lendo a passagem</td>
+<td>8 de 8?</td>
+</tr>
+<tr>
+<td>7. A surpresa (10 min)</td>
+<td>A prefeitura só paga <strong>uma</strong> melhoria</td>
+<td>Qual, e com que número você a defende?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>O paradoxo.</strong> Procure o <strong>paradoxo de Simpson</strong> e compare com o exercício 11. Ache um exemplo real.</li>
+<li><strong>A lei do alvo.</strong> Procure a <strong>lei de Goodhart</strong>. Escreva um caso da escola em que ela aparece.</li>
+<li><strong>O mapa do médico.</strong> Em 1854, em Londres, John Snow marcou num mapa os casos de cólera. O que ele descobriu, e o que mandaram fazer com a bomba de água?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>Os 7 testes do <code>contar.py</code> passam</li>
+<li>O relatório diz quantos chamados saíram da conta, e por quê</li>
+<li>Nenhum gráfico compara pessoas</li>
+<li>As três melhorias têm fato, custo, medida e data</li>
+<li>O relatório diz o que os números não dizem</li>
+<li>Outra equipe fez a prova de fogo, e a passagem foi consertada</li>
+<li>Não há senha escrita na passagem</li>
+<li>Os acessos de quem sai têm data para acabar</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que é a mediana?</li>
+<li>Por que o arquivo original não se altera?</li>
+<li>Que três partes uma melhoria precisa ter?</li>
+<li>Para que serve a prova de fogo?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Um pet shop tem a média de espera de 25 minutos e a mediana de 10. O que isso sugere? O que você procuraria nos dados?</li>
+<li>A filial Norte teve 30 trocas em 600 vendas. A Sul, 12 em 100. Qual precisa de atenção primeiro? Mostre a conta.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>A direção pede uma lista de “quem atende mais devagar”. Responda em até seis linhas, oferecendo algo melhor.</li>
+<li>Depois de uma melhoria, os chamados caíram de 20 para 14. Que duas perguntas você faz antes de comemorar?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Um mês da minha vida em números.</strong> Anote por uma semana uma coisa que se repete: o sono, o ônibus, as interrupções do estudo. Entregue meia página: como contou, a média e a mediana, uma conclusão e o que os números não dizem.</p>
+<p><strong>Tarefa 2 — A passagem do grupo.</strong> No projeto de inovação, escrevam a passagem de uma página e façam a prova de fogo com alguém de fora do grupo. Entreguem o que travou. Entra no TCC.</p>
+<p><strong>Na correção, esteja pronto para:</strong> responder “e se eu não acreditar nesse número?”, mostrando de onde ele veio.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A contagem</td>
+<td>Outra pessoa conseguiria repetir</td>
+</tr>
+<tr>
+<td>A conclusão</td>
+<td>Usa o número certo e não promete mais do que ele diz</td>
+</tr>
+<tr>
+<td>A passagem</td>
+<td>Alguém de fora fez uma tarefa só com ela</td>
+</tr>
+<tr>
+<td>O que travou</td>
+<td>Virou uma linha nova no papel</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ma5-1"><strong>Questão SAEP MA5.1 — Média.</strong> Um hotel registra os consertos dos quartos. A ala antiga tem 20 quartos e teve 16 chamados no mês. A ala nova tem 80 quartos e teve 24. A equipe só consegue revisar uma ala neste mês. Qual decisão os dados apoiam?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Revisar a ala nova, porque ela teve o maior número de chamados no mês.</li>
+<li><strong>B)</strong> Revisar metade de cada ala, porque os dados não permitem escolher.</li>
+<li><strong>C)</strong> Revisar a ala antiga, porque ela teve 8 chamados para cada 10 quartos, contra 3 na nova.</li>
+<li><strong>D)</strong> Esperar mais um ano, até que as duas alas tenham a mesma quantidade de chamados.</li>
+</ul>
+<p class="questao" id="questao-saep-ma5-2"><strong>Questão SAEP MA5.2 — Difícil.</strong> Uma equipe de suporte vai entregar o sistema de um pet shop a outra equipe. Restam dois dias. O sistema funciona, e só uma pessoa sabe publicar uma versão. Qual é a melhor forma de usar esse tempo?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Acrescentar uma função nova, para que o sistema seja entregue mais completo.</li>
+<li><strong>B)</strong> Escrever como se publica, pedir que a nova equipe publique usando só o texto, corrigir o que travar e trocar os acessos.</li>
+<li><strong>C)</strong> Mandar por mensagem todas as senhas e o telefone da pessoa que sabe publicar.</li>
+<li><strong>D)</strong> Fazer uma apresentação de duas horas sobre a história do projeto e as decisões tomadas.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>NIST/SEMATECH, Engineering Statistics Handbook</strong>, em itl.nist.gov/div898/handbook, em inglês: média, mediana e valores fora do comum.</li>
+<li><strong>IBGE Educa</strong>, em <a href="https://educa.ibge.gov.br" rel="noopener">educa.ibge.gov.br</a>: como se faz e se lê uma pesquisa, com dados do Brasil.</li>
+<li><strong>Capítulo <a href="ts7.html">TS7</a></strong>: o percentil, primo da mediana.</li>
+<li><strong>Capítulo <a href="ip5.html">IP5</a></strong>: escrever para quem vai usar sozinho.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> Vocês desenvolveram, testaram, implantaram e mantiveram um sistema de verdade, e o passaram adiante. Falta mostrar que sabem fazer isso também <strong>no papel e contra o relógio</strong>. O último capítulo junta tudo num treino para o SAEP: questões das quatro partes misturadas, uma prova prática com tempo marcado e um mapa do que cada um ainda precisa rever. Até lá, folheiem o livro e marquem as três páginas que vocês <strong>não</strong> gostariam de ver na prova. São as primeiras a reler.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Mais em relação a quê?</span></div>
+<p>Em questões de dados, procure o total que falta: quantos aparelhos, quantos quartos, quantos dias. Compare taxas, e não quantidades soltas. Em questões de equipe, a melhor alternativa quase sempre deixa o conhecimento <strong>escrito e testado por outra pessoa</strong>.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ma4.html"><span>Anterior</span><b>MA4</b> Atualizar sem quebrar: bibliotecas, falhas de segurança e cópias</a><a class="prox" href="./"><span>Fim do livro</span>Página do livro</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O que vai para a mesa</a></li><li class="n3"><a href="#passo-2">2. Limpar, e contar o que saiu</a></li><li class="n3"><a href="#passo-3">3. O meio e a média</a></li><li class="n3"><a href="#passo-4">4. Contar do jeito certo</a></li><li class="n3"><a href="#passo-5">5. O que o número não diz</a></li><li class="n3"><a href="#passo-6">6. Três melhorias, e só três</a></li><li class="n3"><a href="#passo-7">7. Escrever a passagem</a></li><li class="n3"><a href="#passo-8">8. A prova de fogo</a></li><li class="n3"><a href="#passo-9">9. Soltar o bastão</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="./">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li><li class="t-lp capitulo"><a href="ds8.html"><b>DS8</b> TypeScript a fundo e React com várias telas</a></li><li class="t-lp capitulo"><a href="ds9.html"><b>DS9</b> O que cada um pode: perfis, permissões e dados pessoais</a></li><li class="t-lp capitulo"><a href="ds10.html"><b>DS10</b> Código que outros entendem: padrões de projeto e revisão</a></li><li class="t-lp capitulo"><a href="ds11.html"><b>DS11</b> O help desk no celular: aplicativo web instalável</a></li><li class="t-lp capitulo"><a href="ds12.html"><b>DS12</b> Sistemas que conversam: contrato, documentação da API e o sensor</a></li><li class="t-lp capitulo"><a href="ds13.html"><b>DS13</b> Da mudança ao ar sem susto: esteira automática e nuvem</a></li><li class="t-lp capitulo"><a href="ds14.html"><b>DS14</b> Projeto final: Help Desk 2.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Teste de Sistemas</a></li><li class="t-el capitulo"><a href="ts1.html"><b>TS1</b> O que é testar: níveis, tipos, normas e ferramentas</a></li><li class="t-el capitulo"><a href="ts2.html"><b>TS2</b> O plano de teste: do documento ao ambiente pronto</a></li><li class="t-el capitulo"><a href="ts3.html"><b>TS3</b> Casos que acham defeito: grupos, limites, decisões e estados</a></li><li class="t-el capitulo"><a href="ts4.html"><b>TS4</b> Executar, registrar e classificar: a vida de um defeito</a></li><li class="t-el capitulo"><a href="ts5.html"><b>TS5</b> O robô testa a API</a></li><li class="t-el capitulo"><a href="ts6.html"><b>TS6</b> O robô usa a tela: testes com Playwright</a></li><li class="t-el capitulo"><a href="ts7.html"><b>TS7</b> Aguenta, protege e serve para todos? Desempenho, segurança e acessibilidade</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Implantação de Sistemas</a></li><li class="t-bd capitulo"><a href="ip1.html"><b>IP1</b> Planejar a chegada: métodos, infraestrutura e cronograma</a></li><li class="t-bd capitulo"><a href="ip2.html"><b>IP2</b> No ar: instalar, configurar e proteger</a></li><li class="t-bd capitulo"><a href="ip3.html"><b>IP3</b> Está mesmo funcionando? Validar e registrar</a></li><li class="t-bd capitulo"><a href="ip4.html"><b>IP4</b> Mudar de casa sem perder nada: migração, cópia e volta atrás</a></li><li class="t-bd capitulo"><a href="ip5.html"><b>IP5</b> Ensinar quem vai usar: manual e treinamento</a></li><li class="t-bd capitulo"><a href="ip6.html"><b>IP6</b> A virada: a versão 2.0 substitui a 1.0</a></li><li class="t-geral parte"><a href="parte4.html"><b>Parte IV</b> Manutenção de Sistemas</a></li><li class="t-geral capitulo"><a href="ma1.html"><b>MA1</b> Do outro lado da tela: chamados, níveis de suporte e netiqueta</a></li><li class="t-geral capitulo"><a href="ma2.html"><b>MA2</b> Consertar, adaptar, melhorar, prevenir: tipos e plano de manutenção</a></li><li class="t-geral capitulo"><a href="ma3.html"><b>MA3</b> Do chamado ao conserto: reproduzir, corrigir e publicar</a></li><li class="t-geral capitulo"><a href="ma4.html"><b>MA4</b> Atualizar sem quebrar: bibliotecas, falhas de segurança e cópias</a></li><li class="t-geral capitulo"><a href="ma5.html" aria-current="page"><b>MA5</b> O que os chamados contam: dados do suporte e passagem</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

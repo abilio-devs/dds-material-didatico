@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS8 TypeScript a fundo e React com várias telas | Específico II</title>
+<meta name="description" content="DS8, TypeScript a fundo e React com várias telas. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>DS8</span></p>
+<h1>TypeScript a fundo e React com várias telas</h1>
+<dl><div><dt>Tempo</dt><dd>9 aulas</dd></div><div><dt>Habilidades</dt><dd>H178, H181</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O as era uma promessa sua</a></li><li class="n3"><a href="#passo-2">2. Um esquema no lugar da promessa</a></li><li class="n3"><a href="#passo-3">3. O compilador como lista de tarefas</a></li><li class="n3"><a href="#passo-4">4. Cada tela com o seu endereço</a></li><li class="n3"><a href="#passo-5">5. Um hook seu</a></li><li class="n3"><a href="#passo-6">6. A fila e a busca no endereço</a></li><li class="n3"><a href="#passo-7">7. O chamado, o novo e os testes</a></li><li class="n3"><a href="#passo-8">8. Ateliê do TCC: o caminho da apresentação</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capDS08">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O Help Desk 2.0 com <strong>várias telas</strong>, cada uma com o seu endereço. O link de um chamado abre aquele chamado, o botão voltar volta, e a busca sobrevive ao recarregar. Por baixo, os tipos passam a trabalhar: se a API mudar um campo, a tela percebe na porta e diz qual.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ds8.zip" download>Baixar os arquivos do DS8</a></p><details><summary>Ver a lista (19 arquivos)</summary><ul><li><a href="codigo/ds8/api-de-mentira.mjs">api-de-mentira.mjs</a></li><li><a href="codigo/ds8/lista/package-lock.json">lista/package-lock.json</a></li><li><a href="codigo/ds8/lista/package.json">lista/package.json</a></li><li><a href="codigo/ds8/lista/src/Trilhas.test.tsx">lista/src/Trilhas.test.tsx</a></li><li><a href="codigo/ds8/lista/src/Trilhas.tsx">lista/src/Trilhas.tsx</a></li><li><a href="codigo/ds8/lista/src/agrupar.test.ts">lista/src/agrupar.test.ts</a></li><li><a href="codigo/ds8/lista/src/preparar-testes.ts">lista/src/preparar-testes.ts</a></li><li><a href="codigo/ds8/lista/tsconfig.json">lista/tsconfig.json</a></li><li><a href="codigo/ds8/lista/vite.config.ts">lista/vite.config.ts</a></li><li><a href="codigo/ds8/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ds8/oficina/api-cineclube.mjs">oficina/api-cineclube.mjs</a></li><li><a href="codigo/ds8/passo7/App.test.tsx">passo7/App.test.tsx</a></li><li><a href="codigo/ds8/passo7/api.test.ts">passo7/api.test.ts</a></li><li><a href="codigo/ds8/passo7/dados.ts">passo7/dados.ts</a></li><li><a href="codigo/ds8/passo7/telas.test.tsx">passo7/telas.test.tsx</a></li><li><a href="codigo/ds8/tela/acrescente-no-estilo.css">tela/acrescente-no-estilo.css</a></li><li><a href="codigo/ds8/tela/src/App.tsx">tela/src/App.tsx</a></li><li><a href="codigo/ds8/tela/src/Espera.tsx">tela/src/Espera.tsx</a></li><li><a href="codigo/ds8/tela/src/sessao.ts">tela/src/sessao.ts</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Duas perguntas ficaram do <a href="ds7.html">DS7</a>. Se você mandar a um colega o link de um chamado, o que ele vê? A fila inteira. O sistema tem um endereço só. E, quando a API trocou <code>atendidoPor</code> por <code>responsavel</code>, o que a tela disse? Nada. O nome sumiu em silêncio.</p>
+<p>Imagine um prédio em que todas as portas têm o mesmo número, e um porteiro que recebe qualquer pacote sem olhar a etiqueta. Hoje cada sala ganha número, e o porteiro aprende a ler.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>No <code>helpdesk-app</code>, peguem o cartão e criem o ramo <code>varias-telas</code>. As pastas <code>lista</code> e <code>oficina</code> do capítulo vão para uma <code>ds8</code>, no repositório de exercícios. Na <code>tela</code>, instale duas bibliotecas e guarde o <code>package-lock.json</code> no commit:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">npm<span class="w"> </span>install<span class="w"> </span>react-router<span class="w"> </span>zod
+</pre></div>
+<h3 class="passo" id="passo-1"><span class="num">1</span> O as era uma promessa sua</h3><p> No <a href="ds5.html">DS5</a>, o <code>pedir</code> terminava com <code>as Resposta</code>. O TypeScript acreditou. Ele confere o seu código <strong>antes</strong> de rodar, e some quando o programa roda. Ninguém confere o que chega pela rede. O manual da linguagem oferece um tipo para o que ainda não foi conferido:</p>
+<blockquote>
+<p><em>“The unknown type represents any value. This is similar to the any type, but is safer because it's not legal to do anything with an unknown value.”</em></p>
+<p>TypeScript Handbook, <em>More on Functions</em>, Microsoft e colaboradores, licença CC BY 4.0.</p>
+</blockquote>
+<p>Palavras para ajudar: <em>safer</em> é “mais seguro”; <em>not legal</em> é “não permitido”. <strong>Por que um tipo que não deixa fazer nada seria útil?</strong> Escreva a resposta. Depois teste num arquivo qualquer: <code>const x: unknown = JSON.parse("{}"); x.sala;</code>. Troque <code>unknown</code> por <code>any</code> e veja o aviso sumir. O erro continua lá. Quem sumiu foi o aviso.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Um esquema no lugar da promessa</h3><p> Crie o <code>src/esquemas.ts</code>. Ele substitui o <code>tipos.ts</code>:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">z</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"zod"</span><span class="p">;</span>
+
+<span class="cm">/** O que a API promete mandar. Cada tipo da tela nasce daqui. */</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">esquemaChamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">z</span><span class="p">.</span><span class="nx">object</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">numero</span><span class="o">:</span><span class="w"> </span><span class="kt">z.number</span><span class="p">(),</span>
+<span class="w">  </span><span class="nx">sala</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">(),</span>
+<span class="w">  </span><span class="nx">prioridade</span><span class="o">:</span><span class="w"> </span><span class="kt">z.enum</span><span class="p">([</span><span class="s2">"alta"</span><span class="p">,</span><span class="w"> </span><span class="s2">"média"</span><span class="p">,</span><span class="w"> </span><span class="s2">"baixa"</span><span class="p">]),</span>
+<span class="w">  </span><span class="nx">situacao</span><span class="o">:</span><span class="w"> </span><span class="kt">z.enum</span><span class="p">([</span><span class="s2">"ABERTO"</span><span class="p">,</span><span class="w"> </span><span class="s2">"EM_ATENDIMENTO"</span><span class="p">,</span><span class="w"> </span><span class="s2">"RESOLVIDO"</span><span class="p">,</span><span class="w"> </span><span class="s2">"FECHADO"</span><span class="p">]),</span>
+<span class="w">  </span><span class="nx">atendidoPor</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">().</span><span class="nx">nullable</span><span class="p">(),</span>
+<span class="w">  </span><span class="c1">// e os outros cinco</span>
+<span class="p">});</span>
+
+<span class="k">export</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">z</span><span class="p">.</span><span class="nx">infer</span><span class="o">&lt;</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">esquemaChamado</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="k">export</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Situacao</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">Chamado</span><span class="p">[</span><span class="s2">"situacao"</span><span class="p">];</span>
+</pre></div>
+<p>O <strong>esquema</strong> é um objeto de verdade, que existe quando o programa roda e sabe conferir. O tipo é <strong>deduzido</strong> dele pelo <code>z.infer</code>. Antes havia duas listas de campos para manter iguais. Agora há uma. Faça o <code>esquemaEu</code> e o <code>esquemaAviso</code>, com <code>detail</code> e <code>campos</code> opcionais. Mude para lá, sem alterar, <code>Acao</code>, <code>NovoChamado</code>, <code>Envio</code> e <code>Erros</code>: eles são da tela, e não chegam pela rede.</p>
+<p>No <code>api.ts</code>, o <code>pedir</code> recebe o esquema e <strong>confere</strong>:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">pedir</span><span class="o">&lt;</span><span class="nx">T</span><span class="o">&gt;</span><span class="p">(</span><span class="nx">endereco</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">esquema</span><span class="o">:</span><span class="w"> </span><span class="kt">z.ZodType</span><span class="o">&lt;</span><span class="nx">T</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="nx">opcoes</span><span class="o">:</span><span class="w"> </span><span class="kt">RequestInit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{})</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// ... o fetch e as recusas continuam iguais</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">corpo</span><span class="o">:</span><span class="w"> </span><span class="kt">unknown</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">resposta</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">204</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">undefined</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">await</span><span class="w"> </span><span class="nx">resposta</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">lido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">esquema</span><span class="p">.</span><span class="nx">safeParse</span><span class="p">(</span><span class="nx">corpo</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">lido</span><span class="p">.</span><span class="nx">success</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">endereco</span><span class="si">}</span><span class="sb"> fugiu do contrato:\n</span><span class="si">${</span><span class="nx">z</span><span class="p">.</span><span class="nx">prettifyError</span><span class="p">(</span><span class="nx">lido</span><span class="p">.</span><span class="nx">error</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">FalhaDaApi</span><span class="p">(</span><span class="s2">"O servidor mandou algo que esta tela não entende. Avise a equipe."</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">lido</span><span class="p">.</span><span class="nx">data</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+<p>Cada função passa o seu: <code>pedir("/api/chamados", z.array(esquemaChamado))</code>. Para o 204, que não tem corpo, é <code>z.void()</code>. E o <code>as</code> da <code>recusa</code> também sai: use <code>esquemaAviso.safeParse</code>.</p>
+<p><em>Confira:</em> na <code>api-de-mentira.mjs</code>, troque <code>atendidoPor</code> por <code>responsavel</code> e abra a tela. No Console:</p>
+<div class="code plain"><pre tabindex="0">/api/chamados fugiu do contrato:
+✖ Invalid input: expected string, received undefined
+  → at [0].atendidoPor
+</pre></div>
+<p>Compare com o <a href="ds5.html">DS5</a>, quando a falta de um campo dava tela branca e uma mensagem sobre <code>localeCompare</code>. Desfaça a troca.</p>
+<figure id="figura-ds8-1"><a aria-label="Ampliar a figura DS8.1" class="ampliar" href="figuras/figDS81.webp"><img alt="Fluxo em três partes. Rede: JSON, pode ser qualquer coisa, do tipo unknown. Esquema: confere campo por campo, quando o programa roda. Dali saem dois caminhos. Serve: as telas usam sem medo, do tipo Chamado. Não serve: uma frase para a pessoa e o campo no Console, uma FalhaDaApi. Embaixo: o TypeScript confere o que você escreve; o esquema confere o que chega.. O porteiro lê a etiqueta. Da porta para dentro, ninguém precisa desconfiar." height="494" loading="lazy" src="figuras/figDS81.webp" width="1600"/></a><figcaption><b>Figura DS8.1</b> O porteiro lê a etiqueta. Da porta para dentro, ninguém precisa desconfiar.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">confira na fronteira, uma vez</span></div>
+<p>Dado de fora chega pela rede, pelo formulário, pelo endereço ou por um arquivo. Confira ali e transforme num tipo em que se possa confiar. Se a conferência ficar espalhada, cada tela confere um pedaço, e nenhuma confere tudo.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Escreva o esquema de um ônibus que chega assim: <code>{"linha": "402", "minutos": 7, "cheio": false, "aviso": null}</code>. O aviso às vezes é um texto. <em>Confira:</em> a linha é número ou texto? Pense na linha <code>402A</code>.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> O compilador como lista de tarefas</h3><p> Imagine que a escola peça uma situação nova, <code>CANCELADO</code>. Quantos lugares da tela mudam? Faça o TypeScript responder. No <code>regras.ts</code>, troque os <code>if</code> do <code>emPalavras</code> por um <code>switch</code> com esta última saída:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** Se nascer uma situação nova e alguém esquecer dela, o TypeScript reclama aqui. */</span>
+<span class="kd">function</span><span class="w"> </span><span class="nx">impossivel</span><span class="p">(</span><span class="nx">sobra</span><span class="o">:</span><span class="w"> </span><span class="kt">never</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">never</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`situação sem tratamento: </span><span class="si">${</span><span class="nx">sobra</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="w">  </span><span class="c1">// dentro do emPalavras</span>
+<span class="w">  </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="nx">chamado</span><span class="p">.</span><span class="nx">situacao</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s2">"ABERTO"</span><span class="o">:</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s2">"EM_ATENDIMENTO"</span><span class="o">:</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="nx">chamado</span><span class="p">.</span><span class="nx">atrasado</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`Atrasado: venceu em </span><span class="si">${</span><span class="nx">prazo</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="sb">`Resolver até </span><span class="si">${</span><span class="nx">prazo</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// ... os outros dois</span>
+<span class="w">    </span><span class="nx">default</span><span class="o">:</span>
+<span class="w">      </span><span class="kt">return</span><span class="w"> </span><span class="nx">impossivel</span><span class="p">(</span><span class="nx">chamado</span><span class="p">.</span><span class="nx">situacao</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+</pre></div>
+<p>O tipo <code>never</code> quer dizer “aqui não chega nada”. Enquanto todos os casos estiverem tratados, nada sobra. A outra ferramenta é o <code>Record</code>, uma tabela em que <strong>toda</strong> chave é obrigatória:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** O próximo passo de quem atende, em cada situação. Null é "nada a fazer". */</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">PROXIMA</span><span class="o">:</span><span class="w"> </span><span class="kt">Record</span><span class="o">&lt;</span><span class="nx">Situacao</span><span class="p">,</span><span class="w"> </span><span class="nx">Acao</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">ABERTO</span><span class="o">:</span><span class="w"> </span><span class="s2">"assumir"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">EM_ATENDIMENTO</span><span class="o">:</span><span class="w"> </span><span class="s2">"resolver"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">RESOLVIDO</span><span class="o">:</span><span class="w"> </span><span class="kt">null</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">FECHADO</span><span class="o">:</span><span class="w"> </span><span class="kt">null</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+<p><em>Confira:</em> acrescente <code>"CANCELADO"</code> ao esquema e rode <code>npm run tipos</code>. São <strong>dois</strong> avisos, com arquivo e linha. É a sua lista de tarefas. Desfaça.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Diga o que cada tipo permite: (a) <code>Partial&lt;Filme&gt;</code>; (b) <code>Pick&lt;Filme, "titulo" | "ano"&gt;</code>; (c) <code>Omit&lt;Conta, "senha"&gt;</code>; (d) <code>Record&lt;"P" | "M" | "G", number&gt;</code>. <em>Confira:</em> um deles aceita o objeto vazio, e outro exige exatamente três números.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Cada tela com o seu endereço</h3><p> Copie da pasta do capítulo o <code>App.tsx</code>, o <code>Espera.tsx</code> e o <code>sessao.ts</code>, e acrescente o estilo. No <code>main.tsx</code>, envolva o <code>App</code> com <code>&lt;BrowserRouter&gt;</code>, que vem de <code>react-router</code>. No <code>index.html</code>, tire o <code>&lt;title&gt;</code>: agora cada tela diz o seu. O mapa mora no <code>Rotas.tsx</code>:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">Rotas</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">Routes</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">path</span><span class="o">=</span><span class="s">"/"</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">TelaFila</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">path</span><span class="o">=</span><span class="s">"/novo"</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">TelaNovo</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">path</span><span class="o">=</span><span class="s">"/chamados/:numero"</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">TelaChamado</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">path</span><span class="o">=</span><span class="s">"*"</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">TelaNaoAchei</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">Routes</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<p>Os dois-pontos marcam um <strong>parâmetro</strong>: um pedaço que muda. O asterisco pega o que sobrou. Crie a pasta <code>telas</code> e comece pela mais simples, a <code>TelaNaoAchei</code>, com um <code>&lt;title&gt;</code>, um <code>&lt;h1&gt;</code>, uma frase e uma saída: <code>&lt;Link to="/"&gt;Ir para a fila&lt;/Link&gt;</code>.</p>
+<figure id="figura-ds8-2"><a aria-label="Ampliar a figura DS8.2" class="ampliar" href="figuras/figDS82.webp"><img alt="Tabela de três colunas: endereço, tela e o que mostra. Barra: TelaFila, a fila; com interrogação busca igual a lab, já filtrada. Barra novo: TelaNovo, o formulário. Barra chamados barra 16: TelaChamado, número igual a 16, um chamado só. Barra qualquer coisa: TelaNaoAchei, explica e oferece a saída. Embaixo: o endereço é um estado que a pessoa pode copiar, guardar e mandar para alguém.. O mapa do sistema cabe em quatro linhas." height="542" loading="lazy" src="figuras/figDS82.webp" width="1600"/></a><figcaption><b>Figura DS8.2</b> O mapa do sistema cabe em quatro linhas.</figcaption></figure>
+<p>O <code>Link</code> parece um <code>&lt;a&gt;</code> e <strong>é</strong> um <code>&lt;a&gt;</code> na página. A diferença é que ele troca a tela sem pedir outra página ao servidor. Troque um deles por <code>&lt;a href="/"&gt;</code> e clique com a aba Rede aberta: o programa inteiro é baixado e ligado de novo. Desfaça.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">não quebre o navegador</span></div>
+<p>A pessoa já sabe usar voltar, recarregar, abrir em outra aba e guardar nos favoritos. Um <code>&lt;button onClick&gt;</code> no lugar de um link quebra três dessas quatro coisas. Regra curta: <strong>ir</strong> a algum lugar é link; <strong>fazer</strong> alguma coisa é botão.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Um hook seu</h3><p> A fila busca dados. O chamado também vai buscar, e as duas telas precisam das quatro caras. Copiar o <code>useEffect</code> seria espalhar o cuidado. Uma função que usa hooks é um <strong>hook</strong>, e o nome começa com <code>use</code>. Crie o <code>useCarga.ts</code>:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** Busca dados para uma tela. Quando a chave muda, busca de novo e esquece a resposta antiga. */</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">useCarga</span><span class="o">&lt;</span><span class="nx">T</span><span class="o">&gt;</span><span class="p">(</span><span class="nx">buscar</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">T</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="nx">chave</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">entradas</span><span class="p">,</span><span class="w"> </span><span class="nx">aoPerderSessao</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useSessao</span><span class="p">();</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">carga</span><span class="p">,</span><span class="w"> </span><span class="nx">setCarga</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="o">&lt;</span><span class="nx">Carga</span><span class="o">&lt;</span><span class="nx">T</span><span class="o">&gt;&gt;</span><span class="p">({</span><span class="w"> </span><span class="nx">fase</span><span class="o">:</span><span class="w"> </span><span class="s2">"carregando"</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">vez</span><span class="p">,</span><span class="w"> </span><span class="nx">setVez</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="mf">0</span><span class="p">);</span>
+
+<span class="w">  </span><span class="nx">useEffect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">valendo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">setCarga</span><span class="p">({</span><span class="w"> </span><span class="nx">fase</span><span class="o">:</span><span class="w"> </span><span class="s2">"carregando"</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="nx">buscar</span><span class="p">().</span><span class="nx">then</span><span class="p">(</span>
+<span class="w">      </span><span class="p">(</span><span class="nx">dados</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">valendo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nx">setCarga</span><span class="p">({</span><span class="w"> </span><span class="nx">fase</span><span class="o">:</span><span class="w"> </span><span class="s2">"pronto"</span><span class="p">,</span><span class="w"> </span><span class="nx">dados</span><span class="w"> </span><span class="p">});</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="p">(</span><span class="nx">erro</span><span class="o">:</span><span class="w"> </span><span class="kt">Error</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// é sua: se não vale mais, nada; se for SemSessao, avise; guarde a falha</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">valendo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">  </span><span class="p">},</span><span class="w"> </span><span class="p">[</span><span class="nx">chave</span><span class="p">,</span><span class="w"> </span><span class="nx">vez</span><span class="p">,</span><span class="w"> </span><span class="nx">entradas</span><span class="p">]);</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">carga</span><span class="p">,</span><span class="w"> </span><span class="nx">buscarDeNovo</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setVez</span><span class="p">((</span><span class="nx">atual</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">atual</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="p">};</span>
+<span class="p">}</span>
+</pre></div>
+<p>O <code>Carga&lt;T&gt;</code> é o tipo do <a href="ds5.html">DS5</a>, com <code>dados: T</code> no lugar de <code>chamados</code>. Ele serve para uma lista, um chamado ou o que vier. Agora leia o <code>return</code> do efeito. O React chama essa função quando a tela sai ou a chave muda. Imagine que você abra o chamado 1, que demora, e pule para o 2, que chega logo. Sem o <code>valendo</code>, a resposta atrasada do 1 cairia <strong>em cima</strong> do 2.</p>
+<p>O <code>useSessao</code> vem do <code>sessao.ts</code>. No <a href="ds7.html">DS7</a>, o <code>App</code> passava dados ao <code>Painel</code>, que passaria a outro, e a outro. O <strong>contexto</strong> entrega direto a quem pedir, como um aviso no mural em vez de um telefone sem fio. Use para o que quase todos precisam. Para o resto, props continuam mais claras.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Contexto ou props? (a) O idioma do aplicativo. (b) O texto de um botão. (c) Quem está usando. (d) A nota de um aluno num cartão de boletim. <em>Confira:</em> são dois de cada. O que piora se tudo virar contexto?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> A fila e a busca no endereço</h3><p> Crie a <code>telas/TelaFila.tsx</code>. A busca não mora mais num <code>useState</code>:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">parametros</span><span class="p">,</span><span class="w"> </span><span class="nx">setParametros</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useSearchParams</span><span class="p">();</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">busca</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">parametros</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">"busca"</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">""</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">carga</span><span class="p">,</span><span class="w"> </span><span class="nx">buscarDeNovo</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useCarga</span><span class="p">(</span><span class="nx">listarChamados</span><span class="p">,</span><span class="w"> </span><span class="s2">"fila"</span><span class="p">);</span>
+</pre></div>
+<p>No campo, ao mudar: <code>setParametros(texto ? { busca: texto } : {}, { replace: true })</code>. O <code>replace</code> evita que cada letra vire uma página no histórico. E a espera é a mesma em todas as telas:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">&lt;</span><span class="nt">Espera</span><span class="w"> </span><span class="na">carga</span><span class="o">=</span><span class="p">{</span><span class="nx">carga</span><span class="p">}</span><span class="w"> </span><span class="na">buscando</span><span class="o">=</span><span class="s">"Buscando os chamados…"</span><span class="w"> </span><span class="na">aoTentar</span><span class="o">=</span><span class="p">{</span><span class="nx">buscarDeNovo</span><span class="p">}&gt;</span>
+<span class="w">  </span><span class="p">{(</span><span class="nx">chamados</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="cm">/* a lista, só com os dados na mão */</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">Espera</span><span class="p">&gt;</span>
+</pre></div>
+<p>O que está entre as etiquetas é uma <strong>função</strong>: o <code>Espera</code> a chama só quando os dados chegam. Traga da antiga <code>Fila</code> o que falta. No <code>Cartao</code>, o título vira <code>&lt;Link to={</code>/chamados/${chamado.numero}<code>}&gt;</code>, e os botões saem. <em>Confira:</em> digite <code>lab</code>, abra um chamado e aperte voltar. O texto ainda está lá. Era o exercício 10 do <a href="ds5.html">DS5</a>, a busca que sumia, resolvido sem esforço: o estado mudou de casa.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O chamado, o novo e os testes</h3><p> O número chega pelo endereço. É um dado de fora, e é <strong>texto</strong>:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** Endereço: /chamados/41 */</span>
+<span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">TelaChamado</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">numero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useParams</span><span class="p">();</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="sr">/^[1-9]\d{0,8}$/</span><span class="p">.</span><span class="nx">test</span><span class="p">(</span><span class="nx">numero</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">Detalhe</span><span class="w"> </span><span class="na">key</span><span class="o">=</span><span class="p">{</span><span class="nx">numero</span><span class="p">}</span><span class="w"> </span><span class="na">numero</span><span class="o">=</span><span class="p">{</span><span class="nb">Number</span><span class="p">(</span><span class="nx">numero</span><span class="p">)}</span><span class="w"> </span><span class="p">/&gt;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">TelaNaoAchei</span><span class="w"> </span><span class="p">/&gt;;</span>
+<span class="p">}</span>
+</pre></div>
+<p>O <code>Detalhe</code> é seu, no mesmo arquivo. Ele usa <code>useCarga(() =&gt; buscarChamado(numero), ...)</code>, mostra tudo e, se <code>eu.papel</code> for <code>TECNICO</code>, o botão do próximo passo, que vem do <code>PROXIMA</code>. Depois de mudar, com sucesso ou com 409, chame <code>buscarDeNovo()</code>. A <code>TelaNovo</code> usa o <code>Formulario</code> de sempre. Quando dá certo, ela <strong>leva</strong> a pessoa ao chamado novo:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">const</span><span class="w"> </span><span class="nx">navegar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useNavigate</span><span class="p">();</span>
+<span class="c1">// depois do abrirChamado</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">navegar</span><span class="p">(</span><span class="sb">`/chamados/</span><span class="si">${</span><span class="nx">numero</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+</pre></div>
+<p>Apague <code>Painel</code>, <code>Fila</code>, <code>tipos.ts</code> e o <code>Painel.test.tsx</code>, e copie os arquivos do <code>passo7</code>. Os testes usam o <code>MemoryRouter</code>, um roteador que não precisa de navegador. Faltam três, e são seus: uma resposta fora do contrato é recusada; a busca vem do endereço; e só a equipe técnica tem o botão. <em>Confira:</em> <strong>21 testes</strong> certos.</p>
+<p>Agora, o caminho completo. Saia do sistema, cole o link de um chamado e entre. Você cai <strong>no chamado do link</strong>. Procure no <code>App.tsx</code> a linha que faz isso. Não existe: o endereço nunca mudou, e só a porta apareceu na frente. Abram o pedido. Quem revisa usa só voltar, avançar, recarregar e nova aba, e tenta se perder.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Onde mora cada estado: endereço, <code>useState</code> ou banco? (a) O filtro “só os atrasados”. (b) O texto de um comentário pela metade. (c) O comentário publicado. (d) A página 3 da lista. <em>Confira:</em> pergunte “eu mandaria isto num link?”.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o endereço também é texto</span></div>
+<p><code>/chamados/41</code> dá para ler ao telefone. <code>/view?id=41&amp;t=2&amp;x=a9f</code> não dá. Endereço bom é curto, tem palavra que a pessoa conhece e não muda depois de publicado, porque alguém já guardou. E nunca leva segredo: ele fica no histórico, no print e na mensagem encaminhada.</p>
+</div>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Ateliê do TCC: o caminho da apresentação</h3><p> São duas aulas, com o sistema congelado.</p>
+<ol>
+<li><strong>O teste do link (1ª aula).</strong> Em cada tela do sistema do grupo, façam quatro coisas: recarregar, voltar, abrir em outra aba e mandar o endereço a um colega que não entrou. Anotem o que se perde. Só entra conserto pequeno e seguro. O resto vai para os limites conhecidos. Se o projeto não tem telas web, façam o equivalente: desligar no meio e ligar de novo.</li>
+<li><strong>Abas prontas (2ª aula).</strong> Escrevam o roteiro com os <strong>endereços</strong> da apresentação, na ordem, e com dados inventados que contem uma história. Ensaiem uma vez com o cronômetro, abrindo cada tela pelo endereço. Se a internet cair, qual é o plano? Gravem hoje um vídeo curto do caminho principal funcionando.</li>
+</ol>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>useNavigate() may be used only in the context of a &lt;Router&gt;</code></td>
+<td>Falta o <code>BrowserRouter</code>, ou o <code>MemoryRouter</code> no teste</td>
+<td>Veja o Passo 4</td>
+</tr>
+<tr>
+<td><code>useSessao foi chamado fora do ContextoDaSessao</code></td>
+<td>O componente está fora da área de quem entrou</td>
+<td>No teste, envolva com o contexto</td>
+</tr>
+<tr>
+<td>A aba mostra sempre o mesmo nome</td>
+<td>O <code>&lt;title&gt;</code> do <code>index.html</code> ganha do seu</td>
+<td>Tire o de lá</td>
+</tr>
+<tr>
+<td>Muda o endereço, e a tela mostra o item antigo</td>
+<td>O dado foi guardado num <code>useState</code>, ou falta a chave</td>
+<td>O que vem do endereço não se copia</td>
+</tr>
+<tr>
+<td>Pedidos sem parar</td>
+<td>A chave do <code>useCarga</code> muda a cada desenho</td>
+<td>Use um texto simples</td>
+</tr>
+<tr>
+<td>“mandou algo que esta tela não entende”</td>
+<td>A API e o esquema discordam</td>
+<td>O Console diz o campo. Qual dos dois está errado?</td>
+</tr>
+<tr>
+<td><code>Invalid input</code> num campo que pode faltar</td>
+<td><code>null</code> e ausente são coisas diferentes</td>
+<td><code>.nullable()</code> ou <code>.optional()</code></td>
+</tr>
+<tr>
+<td>Depois do <code>npm install</code>, só o colega tem erro</td>
+<td>O <code>package-lock.json</code> ficou fora do commit</td>
+<td>Mande-o, e o colega roda <code>npm ci</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça: “crie uma página de detalhes em React com rota e busca de dados”. Confira quatro coisas. O parâmetro do endereço é conferido ou vai direto para <code>Number(id)</code>? A resposta atrasada é ignorada? Há <code>as Produto</code> ou <code>any</code>? O pacote importado é o <code>react-router</code>, ou o nome antigo, <code>react-router-dom</code>, de versões anteriores? Bibliotecas mudam mais depressa do que os exemplos com que ela aprendeu. A versão certa está no <strong>seu</strong> <code>package.json</code>.</p>
+<p>Ela é ótima para traduzir erro de tipo. Cole um aviso comprido do TypeScript e peça: “explique em duas frases e diga qual linha é a causa”. Leia sempre a última linha do aviso antes, e tente sozinho.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Em três aplicativos ou sites, tente mandar a alguém o link de uma coisa específica: um produto, uma música, uma mensagem. Abra o link em outro aparelho ou numa janela anônima. Chegou no lugar certo? Pediu para entrar e, depois, <strong>esqueceu</strong> para onde você ia?</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rota</td>
+<td>Route</td>
+</tr>
+<tr>
+<td>Parâmetro de rota</td>
+<td>Route parameter</td>
+</tr>
+<tr>
+<td>Parâmetros de busca do endereço</td>
+<td>Search params, query string</td>
+</tr>
+<tr>
+<td>Aplicativo de página única</td>
+<td>Single-page application (SPA)</td>
+</tr>
+<tr>
+<td>Esquema</td>
+<td>Schema</td>
+</tr>
+<tr>
+<td>Conferir enquanto roda</td>
+<td>Runtime validation</td>
+</tr>
+<tr>
+<td>Desconhecido</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td>O que nunca acontece</td>
+<td>Never</td>
+</tr>
+<tr>
+<td>Tipo em aberto</td>
+<td>Generic</td>
+</tr>
+<tr>
+<td>Gancho próprio</td>
+<td>Custom hook</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Os chamados encerrados sumiram da fila, e não há como vê-los. Acrescente o filtro “abertos, encerrados ou todos”, guardado no endereço junto com a busca. O endereço é escrito por gente: em <code>/?mostrar=banana</code>, a tela usa “abertos” e não quebra. Escreva <code>lerFiltros(parametros)</code> com Zod, num arquivo só dela, e três testes. <em>Dica:</em> <code>.catch("abertos")</code>. <em>Confira:</em> quando tudo está no padrão, o endereço fica limpo.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ds8</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Leia o endereço.</strong> Em <code>https://cinema.exemplo/filmes/12?sala=2&amp;dia=sab</code>, diga o que é rota, parâmetro de rota e parâmetro de busca. <em>Confira:</em> escreva o <code>path</code> que casa com ele.</li>
+<li><strong>Quem confere?</strong> TypeScript ou esquema: (a) você escreveu <code>chamado.salla</code>; (b) a API mandou <code>numero: "41"</code>; (c) faltou uma prop obrigatória; (d) um arquivo importado veio sem uma coluna. <em>Confira:</em> são dois de cada.</li>
+<li><strong>Link ou botão?</strong> (a) Ver o perfil. (b) Apagar a foto. (c) Próxima página de resultados. (d) Enviar. <em>Confira:</em> em qual você usaria o botão do meio do mouse?</li>
+<li><strong><code>null</code>, vazio ou ausente.</strong> Para “telefone do contato”, dê um exemplo de cada um e diga o que ele significa. <em>Confira:</em> os três não são a mesma coisa. Qual o seu esquema aceitaria?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O mapa do prédio.</strong> Desenhe o mapa de endereços de um aplicativo de receitas: lista, receita, busca por ingrediente, minhas receitas e editar. <em>Confira:</em> leia cada endereço em voz alta. Alguém entende sem ver a tela?</li>
+<li><strong>Tire uma peça.</strong> Num ramo descartável, tire o <code>valendo</code> e faça a <code>api-de-mentira.mjs</code> demorar 3 segundos só para o chamado 1. Clique no 1, volte e abra o 2, depressa. <em>Confira:</em> com o <code>key</code> no <code>Detalhe</code>, o erro não aparece. Tire também o <code>key</code> e use um <code>Link</code> direto do 1 para o 2. Explique o que cada um protege.</li>
+<li><strong>O <code>any</code> escondido.</strong> Procure no projeto <code>any</code>, <code>as </code> e <code>!</code> no fim de um nome. Para cada um, escreva: é uma promessa que alguém confere? <em>Confira:</em> o <code>(erro as Error)</code> é um caso honesto de discutir.</li>
+<li><strong>O título certo.</strong> Abra quatro abas do help desk em telas diferentes. <em>Confira:</em> dá para achar cada uma só pelo nome? E quem usa leitor de tela, o que ouve ao trocar de tela?</li>
+<li><strong>A API ganhou um campo.</strong> Acrescente <code>cor</code> à resposta da <code>api-de-mentira.mjs</code>. <em>Confira:</em> a tela não reclama. Por que isso é bom? O que aconteceria se ela exigisse exatamente os campos conhecidos?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Um tipo para cada situação.</strong> <code>atendidoPor</code> só devia ser <code>null</code> em chamado aberto. Escreva um tipo com barras em pé em que um chamado <code>EM_ATENDIMENTO</code> <strong>sem</strong> atendente seja impossível de escrever. <em>Confira:</em> o que fica melhor na tela, e o que fica mais chato na <code>api.ts</code>?</li>
+<li><strong>Rascunho no endereço?</strong> Um colega quer guardar no endereço o formulário inteiro, para não se perder. Dê dois motivos contra e proponha outro lugar. <em>Confira:</em> um dos motivos é de privacidade.</li>
+<li><strong>Uma página ou muitas?</strong> Um jornal, uma calculadora, o help desk e o cardápio de um restaurante. Quais ganham sendo um aplicativo de página única, e quais perdem? <em>Confira:</em> pense no primeiro carregamento, num celular simples, com sinal ruim.</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>O endereço de casa.</strong> Escreva o endereço de um objeto da sua casa como uma rota: <code>/cozinha/armario/2/canecas</code>. Faça cinco. <em>Confira:</em> dois objetos ficaram com o mesmo? O que muda no endereço se o armário trocar de lugar?</li>
+<li><strong>O porteiro de papel.</strong> Escreva, em português, o esquema de uma ficha de inscrição: campo, o que aceita e o motivo se recusar. Dê a ficha a três pessoas. <em>Confira:</em> alguém escreveu algo que o seu esquema recusa e que <strong>devia</strong> aceitar?</li>
+<li><strong>Links velhos.</strong> Ache um link quebrado num site. O que a página disse? <em>Confira:</em> escreva a página de “não achei” que ajudaria você.</li>
+<li><strong>O guia de trilhas com três defeitos.</strong> Na pasta <code>lista</code>, rode <code>npm ci</code> e <code>npm run teste</code>. O <code>Trilhas.tsx</code> falha em 3 dos 5 testes. Conserte um defeito por commit, dizendo o que quem caminha via. <em>Dica:</em> dois deles são o mesmo erro, com roupas diferentes: copiar para o <code>useState</code> o que já está no endereço. <em>Confira:</em> os 5 passam, e o teste não mudou.</li>
+<li><strong>Agrupar qualquer coisa.</strong> Crie o <code>lista/src/agrupar.ts</code>. A função recebe uma lista e outra função, que diz o grupo de cada item, e devolve um objeto com uma lista por grupo. <em>Confira:</em> os 4 testes de <code>agrupar</code> passam <strong>e</strong> o <code>npm run tipos</code> fica em silêncio. Sem <code>any</code>. <em>Dica:</em> <code>&lt;T, G extends string&gt;</code>.</li>
+<li><strong>O carteiro cego, em trio e sem tela.</strong> Um é a rede, e escreve fichas de chamado, algumas erradas. Um é o esquema, e só ele pode recusar, dizendo o campo. O terceiro é a tela, e usa a ficha <strong>sem</strong> conferir. Joguem dez fichas. <em>Confira:</em> repitam sem o esquema. Quem descobriu o erro, e quanto tempo depois?</li>
+<li><strong>Volte (no celular).</strong> Grave um áudio de um minuto ensinando a alguém da família a diferença entre “voltar” e “fechar” num aplicativo. <em>Confira:</em> ache um aplicativo em que o voltar faz algo inesperado.</li>
+<li><strong>A pergunta da entrevista.</strong> “O TypeScript garante que os dados da API estão certos?” Responda em um minuto. <em>Confira:</em> a sua resposta tem “antes de rodar” e “enquanto roda”.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>O cineclube da biblioteca.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>Os cinco recados estão no <code>oficina/RECADOS.md</code>. A API já existe: é o <code>api-cineclube.mjs</code>, com o combinado no alto do arquivo. Comece de uma cópia da <code>tela</code>, sem o que é do help desk.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. O mapa (10 min)</td>
+<td>Endereços e telas, no papel</td>
+<td>O recado 1 tem um endereço que se lê ao telefone</td>
+</tr>
+<tr>
+<td>2. O esquema (15 min)</td>
+<td>Um filme, a partir do combinado</td>
+<td>O tipo é deduzido, e não escrito de novo</td>
+</tr>
+<tr>
+<td>3. O cartaz (20 min)</td>
+<td>A lista, com o link de cada filme</td>
+<td>O link abre em outra aba</td>
+</tr>
+<tr>
+<td>4. O filme (20 min)</td>
+<td>Data por extenso, lugares ou “Lotado”</td>
+<td><code>/filmes/99</code> explica e tem saída</td>
+</tr>
+<tr>
+<td>5. A sala verde (10 min)</td>
+<td>O filtro que atende os recados 2 e 3</td>
+<td>Voltar não perde a escolha</td>
+</tr>
+<tr>
+<td>6. As abas (5 min)</td>
+<td>Um nome para cada uma</td>
+<td>O recado 5</td>
+</tr>
+<tr>
+<td>7. A surpresa (15 min)</td>
+<td>Ligue a API com <code>node api-cineclube.mjs surpresa</code>. Um cadastro veio torto. Os outros três filmes devem sumir junto?</td>
+<td>Quem organiza fica sabendo, e quem quer ver filme continua vendo</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>O peso das bibliotecas.</strong> Rode <code>npm run build</code> antes e depois deste capítulo e compare o tamanho comprimido. Procure <code>lazy</code> na documentação do React e carregue uma tela só quando alguém for até ela. Valeu a pena?</li>
+<li><strong>Tipos vindos da API.</strong> Procure “OpenAPI TypeScript generator”. Se a própria API descrevesse o contrato, o que você deixaria de escrever? É assunto do DS12.</li>
+<li><strong>Outro mundo.</strong> Leia a primeira página da documentação do <strong>Next.js</strong> ou do modo framework do <strong>React Router</strong>. O que eles montam no servidor, e que problema isso resolve?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>Cada tela tem endereço e nome na aba</li>
+<li>Voltar, recarregar e abrir em outra aba funcionam em todas</li>
+<li>O link de um chamado, sem sessão, pede para entrar e volta ao chamado</li>
+<li>Uma resposta fora do contrato é recusada, e o Console diz o campo</li>
+<li>Uma situação nova no esquema gera dois avisos do TypeScript</li>
+<li>Endereço inventado leva à tela que explica</li>
+<li>21 testes certos, e o <code>npm run tipos</code> em silêncio</li>
+<li>O grupo do TCC tem o roteiro com os endereços e o vídeo de reserva</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre <code>any</code> e <code>unknown</code>?</li>
+<li>O que é um parâmetro de rota?</li>
+<li>Quando se usa link, e quando se usa botão?</li>
+<li>O que o <code>z.infer</code> faz?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva o esquema e o tipo de um pedido de lanche: número, tamanho <code>P</code>, <code>M</code> ou <code>G</code>, observação que pode ser <code>null</code> e uma lista de itens em texto.</li>
+<li>Este código tem um defeito: <code>const { id } = useParams(); const [produto, setProduto] = useState(achar(id));</code>. O que acontece ao ir do produto 1 para o 2, e como corrigir?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Se usamos TypeScript, não precisamos de testes.” Responda com um erro que os tipos pegam e outro que não pegam.</li>
+<li>Uma loja mudou os endereços de todos os produtos num dia. Quem foi prejudicado, e o que ela deveria ter feito?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — A carta de navegação.</strong> Escolha um site que você usa e desenhe o mapa dele: pelo menos seis endereços, com o que é fixo e o que é parâmetro. Marque um que você mudaria e por quê. Não inclua endereço com nome, conta ou código seu.</p>
+<p><strong>Tarefa 2 — O roteiro que não se perde.</strong> Termine o ateliê: a tabela do teste do link, com o que foi consertado e o que virou limite conhecido; o roteiro com os endereços, na ordem; e o vídeo de reserva, de até dois minutos, só com dados inventados.</p>
+<p><strong>Na correção, esteja pronto para:</strong> recarregar no pior momento e continuar a apresentação do ponto em que estava.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teste do link</td>
+<td>Todas as telas do caminho foram testadas, com o que se perde em cada uma</td>
+</tr>
+<tr>
+<td>Conserto</td>
+<td>Pequeno, com commit, e não criou outro problema</td>
+</tr>
+<tr>
+<td>Roteiro</td>
+<td>Outra pessoa consegue seguir só com o papel</td>
+</tr>
+<tr>
+<td>Reserva</td>
+<td>O vídeo mostra o caminho principal inteiro e abre sem internet</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ds8-1"><strong>Questão SAEP DS8.1 — Média.</strong> Numa loja on-line em React, a pessoa filtra “tênis, tamanho 38”, abre um produto e aperta voltar. O filtro se perde. Ela também não consegue mandar a lista filtrada a uma amiga. O filtro está num <code>useState</code>. O que resolve os dois problemas?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Guardar o filtro no banco de dados, na conta da pessoa, a cada mudança.</li>
+<li><strong>B)</strong> Abrir o produto sempre em outra aba, para a lista não sair da tela.</li>
+<li><strong>C)</strong> Guardar o filtro nos parâmetros do endereço e ler dali para montar a lista.</li>
+<li><strong>D)</strong> Mover o <code>useState</code> para um contexto, para todas as telas enxergarem.</li>
+</ul>
+<p class="questao" id="questao-saep-ds8-2"><strong>Questão SAEP DS8.2 — Difícil.</strong> Uma tela em TypeScript usa <code>const preco = (await resposta.json()) as { valor: number }</code>. A API passou a mandar <code>"valor": "12,50"</code>, e a tela começou a mostrar totais absurdos, sem erro nenhum na compilação. Qual é a melhor correção?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Trocar o <code>as</code> por <code>any</code>, para o programa aceitar os dois formatos.</li>
+<li><strong>B)</strong> Conferir a resposta com um esquema, na entrada, e tratar a recusa com uma mensagem.</li>
+<li><strong>C)</strong> Mudar o tipo para <code>string</code> e converter com <code>Number</code> em cada lugar que usa o preço.</li>
+<li><strong>D)</strong> Compilar de novo com as opções mais rígidas do TypeScript, para ele achar o erro.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>React Router</strong>, em <a href="https://reactrouter.com" rel="noopener">reactrouter.com</a>, em inglês: o modo declarativo, <em>Routing</em> e <em>URL Values</em>.</li>
+<li><strong>React</strong>, em <a href="https://pt-br.react.dev" rel="noopener">pt-br.react.dev</a>: “Passando dados profundamente com contexto” e “Reutilizando lógica com hooks personalizados”.</li>
+<li><strong>Zod</strong>, em <a href="https://zod.dev" rel="noopener">zod.dev</a>, em inglês: <em>Basic usage</em>. Meia hora basta.</li>
+<li><strong>TypeScript Handbook</strong>, em <a href="https://typescriptlang.org/docs" rel="noopener">typescriptlang.org/docs</a>, em inglês: <em>Narrowing</em> e <em>Utility Types</em>.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> Entre como Ana, pegue o número de um chamado <strong>de outra pessoa</strong> e digite o endereço. Abre. Agora, no Console, mande assumir. Funciona. Os botões sumiram da tela, e a porta continua sem tranca. No DS9, a API decide o que cada um pode, e a lei diz que dados você pode guardar. Antes da aula, responda: que chamados Ana deveria ver, e quem deveria decidir isso?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Quando o erro aparece?</span></div>
+<p>Em questões com código, separe três momentos: ao escrever, ao rodar e ao usar. O TypeScript e o compilador trabalham no primeiro. O que vem da rede só aparece no segundo. O que a pessoa faz, voltar ou recarregar, no terceiro. A alternativa certa age no momento em que o problema nasce.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ds7.html"><span>Anterior</span><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a><a class="prox" href="index.html"><span>Por enquanto, é isso</span>Página do livro</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O as era uma promessa sua</a></li><li class="n3"><a href="#passo-2">2. Um esquema no lugar da promessa</a></li><li class="n3"><a href="#passo-3">3. O compilador como lista de tarefas</a></li><li class="n3"><a href="#passo-4">4. Cada tela com o seu endereço</a></li><li class="n3"><a href="#passo-5">5. Um hook seu</a></li><li class="n3"><a href="#passo-6">6. A fila e a busca no endereço</a></li><li class="n3"><a href="#passo-7">7. O chamado, o novo e os testes</a></li><li class="n3"><a href="#passo-8">8. Ateliê do TCC: o caminho da apresentação</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li><li class="t-lp capitulo"><a href="ds8.html" aria-current="page"><b>DS8</b> TypeScript a fundo e React com várias telas</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Novo chamado | Help Desk</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="regras.js"></script>
+  <script defer src="api.js"></script>
+  <script defer src="novo.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <p class="marca">Help Desk</p>
+    <nav aria-label="Principal">
+      <ul class="menu">
+        <li><a href="fila.html">Fila</a></li>
+        <li><a href="novo.html" aria-current="page">Novo chamado</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>Novo chamado</h1>
+    <form id="novo" action="chamado.html" method="get">
+      <div class="campo">
+        <label for="sala">Sala</label>
+        <p class="ajuda" id="ajuda-sala">Como Lab 2 ou 105</p>
+        <input id="sala" name="sala" type="text" required maxlength="40" aria-describedby="ajuda-sala erro-sala">
+        <p class="erro" id="erro-sala" data-campo="sala"></p>
+      </div>
+      <div class="campo">
+        <label for="problema">O que aconteceu?</label>
+        <textarea id="problema" name="problema" rows="3" required maxlength="300" aria-describedby="erro-problema"></textarea>
+        <p class="erro" id="erro-problema" data-campo="problema"></p>
+      </div>
+      <fieldset>
+        <legend>Afeta a sala inteira?</legend>
+        <input id="sala-sim" name="salaInteira" type="radio" value="s" required aria-describedby="erro-salaInteira">
+        <label for="sala-sim">Sim</label>
+        <input id="sala-nao" name="salaInteira" type="radio" value="n">
+        <label for="sala-nao">Não</label>
+        <p class="erro" id="erro-salaInteira" data-campo="salaInteira"></p>
+      </fieldset>
+      <fieldset>
+        <legend>Impede alguém de trabalhar?</legend>
+        <input id="impede-sim" name="impede" type="radio" value="s" required aria-describedby="erro-impede">
+        <label for="impede-sim">Sim</label>
+        <input id="impede-nao" name="impede" type="radio" value="n">
+        <label for="impede-nao">Não</label>
+        <p class="erro" id="erro-impede" data-campo="impede"></p>
+      </fieldset>
+      <p id="aviso" role="status"></p>
+      <button type="submit">Abrir chamado</button>
+      <a class="voltar" href="fila.html">Voltar sem abrir</a>
+    </form>
+  </main>
+  <footer class="rodape">
+    <p>Dados inventados para estudo.</p>
+  </footer>
+</body>
+</html>

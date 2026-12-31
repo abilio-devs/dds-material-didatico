@@ -195,7 +195,7 @@
 <span class="w">    </span><span class="nd">@EntityGraph</span><span class="p">(</span><span class="n">attributePaths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">"abertoPor"</span><span class="p">,</span><span class="w"> </span><span class="s">"atendidoPor"</span><span class="p">})</span>
 <span class="w">    </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Chamado</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">findAll</span><span class="p">(</span><span class="n">Sort</span><span class="w"> </span><span class="n">ordem</span><span class="p">);</span>
 </pre></div>
-<p>Voltou a ser um só. Repare: nenhum teste acusava isso, porque o banco era um dublê. Teste rápido não vê tudo. Abram o pedido. Quem revisa procura <code>import</code> fora do lugar: HTTP no serviço, SQL no controller.</p>
+<p>Voltou a ser um só. Reparem: nenhum teste acusava isso, porque o banco era um dublê. Teste rápido não vê tudo. Abram o pedido. Quem revisa procura <code>import</code> fora do lugar: HTTP no serviço, SQL no controller.</p>
 <p><strong>Treino rápido (4 minutos).</strong> Uma regra diz: “entrega acima de 30 quilos paga taxa”. Em que teste ficam: (a) 30 quilos e 30,1 quilos; (b) o JSON tem o campo <code>taxa</code>; (c) o pedido foi gravado depois de calcular; (d) mandar peso <code>-2</code> devolve 400? <em>Confira:</em> dois ficam no controller. Quantos casos da (a) você escreveria lá?</p>
 <h3 class="passo" id="passo-8"><span class="num">8</span> Ateliê do TCC: a banca vai errar</h3><p> São duas aulas. O sistema está congelado: agora só entra <strong>conserto</strong>. Na apresentação, alguém vai digitar o que ninguém esperava.</p>
 <ol>

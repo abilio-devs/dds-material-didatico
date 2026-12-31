@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS6 Quem entra: contas, senha protegida e sessão | Específico II</title>
+<meta name="description" content="DS6, Quem entra: contas, senha protegida e sessão. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>DS6</span></p>
+<h1>Quem entra: contas, senha protegida e sessão</h1>
+<dl><div><dt>Tempo</dt><dd>7 aulas</dd></div><div><dt>Habilidades</dt><dd>H176, H181</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A porta nasce trancada</a></li><li class="n3"><a href="#passo-2">2. Guardar a senha sem guardar a senha</a></li><li class="n3"><a href="#passo-3">3. A regra da porta</a></li><li class="n3"><a href="#passo-4">4. O chamado tem dono</a></li><li class="n3"><a href="#passo-5">5. A tela mostra a pulseira</a></li><li class="n3"><a href="#passo-6">6. O formulário de entrada</a></li><li class="n3"><a href="#passo-7">7. Provar que a porta fecha</a></li><li class="n3"><a href="#passo-8">8. Ateliê do TCC: a porta de vocês</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capDS06">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O Help Desk 2.0 <strong>com porta e chave</strong>. Sem conta, ninguém vê nem abre chamado. Quem entra é reconhecido como solicitante ou como equipe técnica, o chamado sai com o nome de quem abriu, e o banco não guarda a senha de ninguém, nem escondida.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ds6.zip" download>Baixar os arquivos do DS6</a></p><details><summary>Ver a lista (19 arquivos)</summary><ul><li><a href="codigo/ds6/api/sql/02_contas.sql">api/sql/02_contas.sql</a></li><li><a href="codigo/ds6/api/src/main/java/helpdesk/Conta.java">api/src/main/java/helpdesk/Conta.java</a></li><li><a href="codigo/ds6/api/src/main/java/helpdesk/Contas.java">api/src/main/java/helpdesk/Contas.java</a></li><li><a href="codigo/ds6/api/src/main/java/helpdesk/EmbaralharSenha.java">api/src/main/java/helpdesk/EmbaralharSenha.java</a></li><li><a href="codigo/ds6/api/src/main/java/helpdesk/EuController.java">api/src/main/java/helpdesk/EuController.java</a></li><li><a href="codigo/ds6/api/src/main/java/helpdesk/Papel.java">api/src/main/java/helpdesk/Papel.java</a></li><li><a href="codigo/ds6/api-de-mentira.mjs">api-de-mentira.mjs</a></li><li><a href="codigo/ds6/lista/sessoes.py">lista/sessoes.py</a></li><li><a href="codigo/ds6/lista/test_sessoes.py">lista/test_sessoes.py</a></li><li><a href="codigo/ds6/lista/test_trava.py">lista/test_trava.py</a></li><li><a href="codigo/ds6/oficina/radio.mjs">oficina/radio.mjs</a></li><li><a href="codigo/ds6/oficina/vistoria.mjs">oficina/vistoria.mjs</a></li><li><a href="codigo/ds6/passo7/api/ChamadosControllerTest.java">passo7/api/ChamadosControllerTest.java</a></li><li><a href="codigo/ds6/passo7/api/SegurancaTest.java">passo7/api/SegurancaTest.java</a></li><li><a href="codigo/ds6/passo7/tela/App.test.tsx">passo7/tela/App.test.tsx</a></li><li><a href="codigo/ds6/passo7/tela/Painel.test.tsx">passo7/tela/Painel.test.tsx</a></li><li><a href="codigo/ds6/passo7/tela/dados.ts">passo7/tela/dados.ts</a></li><li><a href="codigo/ds6/tela/acrescente-no-estilo.css">tela/acrescente-no-estilo.css</a></li><li><a href="codigo/ds6/tela/src/App.tsx">tela/src/App.tsx</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>A pergunta era: se alguém roubasse a tabela de usuários, o que você não gostaria que estivesse escrito nela? Leiam três respostas. Quase todo mundo diz “a senha”. Agora a parte difícil. Se a senha <strong>não</strong> está escrita em lugar nenhum, como o sistema sabe que você acertou?</p>
+<p>Roubo de tabela acontece com empresa grande, e o estrago passa dela. Muita gente usa a mesma senha no e-mail, na rede social e no sistema da escola. Quem guarda senha mal guardada põe em risco a vida da pessoa <strong>fora</strong> do seu sistema.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">conta inventada, senha inventada</span></div>
+<p>Neste capítulo e no TCC, nunca digite uma senha que você usa de verdade, nem a de um colega. Os exemplos daqui estão impressos num livro. Por isso já não servem para proteger nada.</p>
+</div>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>No <code>helpdesk-app</code>, peguem o cartão e criem o ramo <code>quem-entra</code>. A pasta <code>api</code> do capítulo traz cinco classes e um SQL, que entram na <code>api</code> de vocês, nos mesmos lugares. A pasta <code>tela</code> traz o <code>App.tsx</code> novo, que fica para o Passo 5. As pastas <code>lista</code> e <code>oficina</code> vão para uma <code>ds6</code>, no repositório de exercícios. Sem Java ou sem banco em casa? <code>node api-de-mentira.mjs</code> serve a partir do Passo 5.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> A porta nasce trancada</h3><p> Ligue a API como ela está e peça a fila, sem se apresentar: <code>curl -i http://127.0.0.1:8080/api/chamados</code>. Veio tudo. Agora acrescente ao <code>pom.xml</code>, depois da <code>validation</code>:</p>
+<div class="code xml"><div class="cbar"><span>XML</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">        </span><span class="nt">&lt;dependency&gt;</span>
+<span class="w">            </span><span class="nt">&lt;groupId&gt;</span>org.springframework.boot<span class="nt">&lt;/groupId&gt;</span>
+<span class="w">            </span><span class="nt">&lt;artifactId&gt;</span>spring-boot-starter-security<span class="nt">&lt;/artifactId&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/dependency&gt;</span>
+</pre></div>
+<p>E, junto da outra que tem <code>&lt;scope&gt;test&lt;/scope&gt;</code>, a <code>spring-boot-starter-security-test</code>, também com esse <code>scope</code>. Desligue, ligue e repita o <code>curl</code>:</p>
+<div class="code plain"><pre tabindex="0">HTTP/1.1 401
+</pre></div>
+<p>Você não escreveu nenhuma regra, e está tudo fechado. Rode o <code>./mvnw test</code>: os seis testes do controller caem, com 401 e 403. Eles não estão errados. Eles também não se apresentaram.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">fechado por padrão</span></div>
+<p>Há dois jeitos de proteger um prédio: trancar as portas que você lembrar, ou trancar <strong>todas</strong> e abrir as necessárias. No primeiro, o esquecimento deixa uma porta aberta, e ninguém nota. No segundo, deixa uma fechada, e alguém reclama em cinco minutos. Prefira o erro que faz barulho.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> 401 ou 403? O 401 diz “não sei quem é você”; o 403 diz “sei quem é, e não pode”, ou “este envio não é confiável”. (a) Visitante sem crachá na portaria. (b) Aluno, com crachá, na sala do servidor. (c) Sessão vencida. (d) Um professor tenta ver o salário de outro. <em>Confira:</em> são dois de cada. Em qual deles adianta pedir a senha?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Guardar a senha sem guardar a senha</h3><p> Leia o começo do guia da OWASP, uma organização que reúne gente do mundo todo para estudar segurança:</p>
+<blockquote>
+<p><em>“Passwords should never be stored in plain text. […] Fast hashing algorithms such as SHA‑256 are not suitable for password storage because they allow attackers to perform large numbers of guesses quickly.”</em></p>
+<p>OWASP Cheat Sheet Series, <em>Password Storage</em>, licença CC BY-SA 4.0.</p>
+</blockquote>
+<p>Palavras para ajudar: <em>plain text</em> é “texto puro”, do jeito que foi digitado; <em>hashing</em> é embaralhar sem volta; <em>guesses</em> são “chutes”. <strong>O texto reclama de um algoritmo porque ele é rápido demais. Por que isso é ruim?</strong> Escreva a sua resposta antes de seguir.</p>
+<p>Uma função de <strong>hash</strong> transforma a senha num embaralhado, e não existe a conta de volta. Na entrada, o sistema embaralha o que a pessoa digitou <strong>agora</strong> e compara com o guardado. Antes de embaralhar, ele mistura um <strong>sal</strong>, que é um valor sorteado para cada conta e guardado junto.</p>
+<figure id="figura-ds6-1"><a aria-label="Ampliar a figura DS6.1" class="ampliar" href="figuras/figDS61.webp"><img alt="Duas linhas. Embaralhar, no cadastro: bolo de milho quente, mais um sal sorteado, passa pelo bcrypt, lento de propósito, e vira um texto que começa com bcrypt entre chaves; só isto vai para o banco. Conferir, na entrada: o que a pessoa digitou agora, mais o mesmo sal, que está guardado, passa pelo bcrypt; saiu igual, é ela; ninguém desfaz a conta, refaz. Embaixo: mesma senha, outro sal, outro resultado; quem rouba a tabela não lê senha nenhuma.. O sistema confere a senha sem nunca saber qual é." height="439" loading="lazy" src="figuras/figDS61.webp" width="1600"/></a><figcaption><b>Figura DS6.1</b> O sistema confere a senha sem nunca saber qual é.</figcaption></figure>
+<p>Rode duas vezes o <code>EmbaralharSenha</code>, que veio na pasta, com <code>bolo de milho quente</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">./mvnw<span class="w"> </span>-q<span class="w"> </span>spring-boot:run<span class="w"> </span>-Dspring-boot.run.main-class<span class="o">=</span>helpdesk.EmbaralharSenha
+</pre></div>
+<p>Ele usa uma peça que ainda não existe, e o Java avisa: falta a classe <code>Seguranca</code>. Crie-a, só com isto por enquanto:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** Quem entra e como. */</span>
+<span class="nd">@Configuration</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Seguranca</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="cm">/** A receita que embaralha a senha. Hoje é o bcrypt, e o prefixo permite trocar um dia. */</span>
+<span class="w">    </span><span class="nd">@Bean</span>
+<span class="w">    </span><span class="n">PasswordEncoder</span><span class="w"> </span><span class="nf">embaralhador</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">PasswordEncoderFactories</span><span class="p">.</span><span class="na">createDelegatingPasswordEncoder</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p><em>Confira:</em> os dois resultados começam com <code>{bcrypt}$2a$10$</code> e continuam <strong>diferentes</strong>. A senha era a mesma. O que mudou foi o sal.</p>
+<p>Agora o banco. No editor SQL do Neon, rode o <code>sql/02_contas.sql</code>. Ele cria a tabela <code>conta</code> e acrescenta ao chamado a coluna <code>aberto_por</code>. Depois, cadastre duas pessoas, com o seu embaralhado no lugar dos pontos:</p>
+<div class="code sql"><div class="cbar"><span>SQL</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">v2</span><span class="mf">.</span><span class="n">conta</span><span class="w"> </span><span class="p">(</span><span class="n">usuario</span><span class="p">,</span><span class="w"> </span><span class="n">nome</span><span class="p">,</span><span class="w"> </span><span class="n">senha</span><span class="p">,</span><span class="w"> </span><span class="n">papel</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span>
+<span class="w">    </span><span class="p">(</span><span class="s1">'ana'</span><span class="p">,</span><span class="w">   </span><span class="s1">'Ana'</span><span class="p">,</span><span class="w">   </span><span class="s1">'{bcrypt}$2a$10$...'</span><span class="p">,</span><span class="w"> </span><span class="s1">'SOLICITANTE'</span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="s1">'carla'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Carla'</span><span class="p">,</span><span class="w"> </span><span class="s1">'{bcrypt}$2a$10$...'</span><span class="p">,</span><span class="w"> </span><span class="s1">'TECNICO'</span><span class="p">);</span>
+</pre></div>
+<p>A senha de Ana é <code>bolo de milho quente</code>, e a de Carla, <code>chuva fina no telhado</code>. Tente pôr a senha pura no lugar do embaralhado. O banco recusa, por causa do <code>CHECK</code>. É uma segunda tranca, para o dia em que alguém tiver pressa.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Uma tabela vazou. Duas linhas têm o mesmo embaralhado. (a) O que o ladrão já sabe sobre essas duas pessoas? (b) O sistema usava sal? (c) Embaralhar é o mesmo que criptografar? <em>Confira:</em> na (c), o que é criptografado tem chave e tem volta.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> A regra da porta</h3><p> Complete a <code>Seguranca</code> com dois <code>@Bean</code>. O primeiro ensina ao Spring <strong>onde</strong> as contas estão:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="nd">@Bean</span>
+<span class="w">    </span><span class="n">UserDetailsService</span><span class="w"> </span><span class="nf">procurador</span><span class="p">(</span><span class="n">Contas</span><span class="w"> </span><span class="n">contas</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">usuario</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">contas</span><span class="p">.</span><span class="na">findByUsuario</span><span class="p">(</span><span class="n">usuario</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="na">map</span><span class="p">(</span><span class="n">conta</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">User</span><span class="p">.</span><span class="na">withUsername</span><span class="p">(</span><span class="n">conta</span><span class="p">.</span><span class="na">getUsuario</span><span class="p">())</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">password</span><span class="p">(</span><span class="n">conta</span><span class="p">.</span><span class="na">getSenha</span><span class="p">())</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">roles</span><span class="p">(</span><span class="n">conta</span><span class="p">.</span><span class="na">getPapel</span><span class="p">().</span><span class="na">name</span><span class="p">())</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">build</span><span class="p">())</span>
+<span class="w">                </span><span class="p">.</span><span class="na">orElseThrow</span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">UsernameNotFoundException</span><span class="p">(</span><span class="s">"conta não encontrada"</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>O <code>findByUsuario</code> está na interface <code>Contas</code>, e ninguém escreveu o SQL dele: o Spring o deduz do <strong>nome</strong>. O segundo é a porta:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="nd">@Bean</span>
+<span class="w">    </span><span class="n">SecurityFilterChain</span><span class="w"> </span><span class="nf">porta</span><span class="p">(</span><span class="n">HttpSecurity</span><span class="w"> </span><span class="n">http</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">http</span>
+<span class="w">                </span><span class="p">.</span><span class="na">authorizeHttpRequests</span><span class="p">(</span><span class="n">pedidos</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">pedidos</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">requestMatchers</span><span class="p">(</span><span class="s">"/error"</span><span class="p">).</span><span class="na">permitAll</span><span class="p">()</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">anyRequest</span><span class="p">().</span><span class="na">authenticated</span><span class="p">())</span>
+<span class="w">                </span><span class="p">.</span><span class="na">formLogin</span><span class="p">(</span><span class="n">login</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">login</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">loginProcessingUrl</span><span class="p">(</span><span class="s">"/api/entrar"</span><span class="p">)</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">usernameParameter</span><span class="p">(</span><span class="s">"usuario"</span><span class="p">)</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">passwordParameter</span><span class="p">(</span><span class="s">"senha"</span><span class="p">)</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">successHandler</span><span class="p">((</span><span class="n">pedido</span><span class="p">,</span><span class="w"> </span><span class="n">resposta</span><span class="p">,</span><span class="w"> </span><span class="n">quem</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">resposta</span><span class="p">.</span><span class="na">setStatus</span><span class="p">(</span><span class="n">NO_CONTENT</span><span class="p">.</span><span class="na">value</span><span class="p">()))</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">failureHandler</span><span class="p">((</span><span class="n">pedido</span><span class="p">,</span><span class="w"> </span><span class="n">resposta</span><span class="p">,</span><span class="w"> </span><span class="n">erro</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">resposta</span><span class="p">.</span><span class="na">setStatus</span><span class="p">(</span><span class="n">UNAUTHORIZED</span><span class="p">.</span><span class="na">value</span><span class="p">())))</span>
+<span class="w">                </span><span class="p">.</span><span class="na">logout</span><span class="p">(</span><span class="n">saida</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">saida</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">logoutUrl</span><span class="p">(</span><span class="s">"/api/sair"</span><span class="p">)</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">logoutSuccessHandler</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">HttpStatusReturningLogoutSuccessHandler</span><span class="p">(</span><span class="n">NO_CONTENT</span><span class="p">)))</span>
+<span class="w">                </span><span class="p">.</span><span class="na">exceptionHandling</span><span class="p">(</span><span class="n">erros</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">erros</span>
+<span class="w">                        </span><span class="p">.</span><span class="na">authenticationEntryPoint</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">HttpStatusEntryPoint</span><span class="p">(</span><span class="n">UNAUTHORIZED</span><span class="p">)))</span>
+<span class="w">                </span><span class="p">.</span><span class="na">csrf</span><span class="p">(</span><span class="n">csrf</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">csrf</span><span class="p">.</span><span class="na">spa</span><span class="p">())</span>
+<span class="w">                </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>Os dois códigos vêm de <code>import static org.springframework.http.HttpStatus.*;</code>. Leia de cima para baixo, em voz alta: qualquer pedido exige conta; <code>/api/entrar</code> confere usuário e senha e devolve 204 ou 401; <code>/api/sair</code> encerra; quem não se apresentou recebe 401, e não uma página. O <code>csrf</code> fica para o Passo 5.</p>
+<p>Quem confere a senha não é você. <strong>Segurança se usa pronta.</strong> O Spring Security foi atacado e consertado por anos. Um login escrito numa tarde, não.</p>
+<p>No <code>application.properties</code>:</p>
+<div class="code prop"><div class="cbar"><span>Configuração</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="c1"># O cookie da sessão: duas horas parado e ela acaba. Outro site não consegue mandá-lo num envio.</span>
+<span class="na">server.servlet.session.timeout</span><span class="o">=</span><span class="s">2h</span>
+<span class="na">server.servlet.session.cookie.same-site</span><span class="o">=</span><span class="s">lax</span>
+</pre></div>
+<figure id="figura-ds6-2"><a aria-label="Ampliar a figura DS6.2" class="ampliar" href="figuras/figDS62.webp"><img alt="Quatro trocas entre a tela, no navegador, e a API. Um: GET barra api barra eu; resposta 401, quem é você. Dois: POST barra api barra entrar, com usuário e senha; resposta 204 e um cookie, JSESSIONID. Três: GET barra api barra chamados, e o cookie vai junto, sozinho; resposta 200 e os chamados. Quatro: POST barra api barra sair; resposta 204, e a sessão deixa de existir na API. Embaixo: o cookie é a pulseira da festa; quem mostra entra, e a senha não precisa ir de novo.. A senha viaja uma vez. Depois, quem viaja é a pulseira." height="584" loading="lazy" src="figuras/figDS62.webp" width="1600"/></a><figcaption><b>Figura DS6.2</b> A senha viaja uma vez. Depois, quem viaja é a pulseira.</figcaption></figure>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">a sessão e a pulseira</span></div>
+<p>O HTTP não tem memória: cada pedido chega como se fosse o primeiro. Quando você entra, a API sorteia um código comprido, anota a quem pertence e o entrega num <strong>cookie</strong>. O navegador o devolve em cada pedido. Quem copiar o código entra no seu lugar, sem senha. Por isso ele é <code>HttpOnly</code>: o JavaScript da página não consegue ler.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> O chamado tem dono</h3><p> Quem abriu? A tela <strong>não</strong> deve dizer. Se ela mandasse <code>"abertoPor": "ana"</code>, qualquer pessoa trocaria o nome, como no <code>esperto.json</code>. Quem sabe é a sessão. No <code>ChamadosController</code>, receba também o <code>Contas</code> no construtor, e mude o <code>abrir</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">ChamadoResposta</span><span class="w"> </span><span class="nf">abrir</span><span class="p">(</span><span class="nd">@Valid</span><span class="w"> </span><span class="nd">@RequestBody</span><span class="w"> </span><span class="n">NovoChamado</span><span class="w"> </span><span class="n">novo</span><span class="p">,</span><span class="w"> </span><span class="n">Principal</span><span class="w"> </span><span class="n">quem</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">agora</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">agora</span><span class="p">();</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">prioridade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Regras</span><span class="p">.</span><span class="na">classificar</span><span class="p">(</span><span class="n">novo</span><span class="p">.</span><span class="na">salaInteira</span><span class="p">(),</span><span class="w"> </span><span class="n">novo</span><span class="p">.</span><span class="na">impede</span><span class="p">());</span>
+<span class="w">        </span><span class="n">Conta</span><span class="w"> </span><span class="n">conta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">contas</span><span class="p">.</span><span class="na">findByUsuario</span><span class="p">(</span><span class="n">quem</span><span class="p">.</span><span class="na">getName</span><span class="p">()).</span><span class="na">orElseThrow</span><span class="p">();</span>
+<span class="w">        </span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chamados</span><span class="p">.</span><span class="na">save</span><span class="p">(</span>
+<span class="w">                </span><span class="k">new</span><span class="w"> </span><span class="n">Chamado</span><span class="p">(</span><span class="n">novo</span><span class="p">.</span><span class="na">sala</span><span class="p">(),</span><span class="w"> </span><span class="n">novo</span><span class="p">.</span><span class="na">problema</span><span class="p">(),</span><span class="w"> </span><span class="n">prioridade</span><span class="p">,</span><span class="w"> </span><span class="n">agora</span><span class="p">,</span><span class="w"> </span><span class="n">conta</span><span class="p">));</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ChamadoResposta</span><span class="p">.</span><span class="na">de</span><span class="p">(</span><span class="n">chamado</span><span class="p">,</span><span class="w"> </span><span class="n">agora</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+<p>O <code>Principal</code> é a pessoa da sessão, e o Spring o entrega se você pedir. No <code>Chamado</code>, o campo novo é outra entidade:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">    </span><span class="nd">@ManyToOne</span>
+<span class="w">    </span><span class="nd">@JoinColumn</span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"aberto_por"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Conta</span><span class="w"> </span><span class="n">abertoPor</span><span class="p">;</span>
+</pre></div>
+<p>É a chave estrangeira do Específico I: <strong>muitos</strong> chamados para <strong>uma</strong> conta. Ajuste o construtor, crie o <code>getAbertoPor</code> e acrescente à <code>ChamadoResposta</code> um <code>String abertoPor</code>, só com o <strong>nome</strong>. Os chamados antigos não têm dono: ali o <code>getAbertoPor()</code> devolve <code>null</code>. O que a sua <code>ChamadoResposta</code> faz nesse caso?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Num aplicativo de caronas, o pedido chega assim: <code>{"passageiro": "bruno", "destino": "centro", "preco": 4.50}</code>. Que campos a pessoa pode mandar? De onde vêm os outros? <em>Confira:</em> só um campo é dela.</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> A tela mostra a pulseira</h3><p> Na <code>tela</code>, renomeie o <code>App.tsx</code> do <a href="ds5.html">DS5</a> para <code>Painel.tsx</code> e a função para <code>Painel</code>. Tire dele o <code>header</code>, o <code>main</code> e o <code>h1</code>, que ficam no <code>App.tsx</code> novo, da pasta do capítulo. Acrescente ao fim do <code>estilo.css</code> o que está no <code>acrescente-no-estilo.css</code>. No <code>tipos.ts</code>, o chamado ganha <code>abertoPor: string | null</code>, e nasce o tipo <code>Eu</code>:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">export</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Eu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">usuario</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">nome</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">papel</span><span class="o">:</span><span class="w"> </span><span class="s2">"SOLICITANTE"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"TECNICO"</span><span class="w"> </span><span class="p">};</span>
+</pre></div>
+<p>O cookie da sessão vai sozinho em <strong>todo</strong> pedido à API. Isso é cômodo, e é um perigo. Uma página maldosa, aberta em outra aba, poderia mandar um formulário para o help desk, e a pulseira iria junto. O ataque tem nome: <strong>CSRF</strong>. O <code>same-site</code> já segura boa parte. A outra defesa é um segundo código, que a API deixa num cookie que a <strong>nossa</strong> página consegue ler. Ela o repete num cabeçalho, e a página dos outros não tem como fazer isso. No <code>api.ts</code>:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** A API não sabe quem está pedindo: ninguém entrou, ou a sessão acabou. */</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nx">SemSessao</span><span class="w"> </span><span class="k">extends</span><span class="w"> </span><span class="nx">FalhaDaApi</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kr">constructor</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">super</span><span class="p">(</span><span class="s2">"Entre para continuar."</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="cm">/** O código que prova que o pedido saiu da nossa tela. A API o deixa num cookie. */</span>
+<span class="kd">function</span><span class="w"> </span><span class="nx">codigoDaTela</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">achado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">cookie</span><span class="p">.</span><span class="nx">split</span><span class="p">(</span><span class="s2">"; "</span><span class="p">).</span><span class="nx">find</span><span class="p">((</span><span class="nx">cookie</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">cookie</span><span class="p">.</span><span class="nx">startsWith</span><span class="p">(</span><span class="s2">"XSRF-TOKEN="</span><span class="p">));</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">achado</span><span class="o">?</span><span class="p">.</span><span class="nx">slice</span><span class="p">(</span><span class="s2">"XSRF-TOKEN="</span><span class="p">.</span><span class="nx">length</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">""</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">entrar</span><span class="p">(</span><span class="nx">usuario</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">senha</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="ow">void</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">pedir</span><span class="p">(</span><span class="s2">"/api/entrar"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"POST"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"X-XSRF-TOKEN"</span><span class="o">:</span><span class="w"> </span><span class="nx">codigoDaTela</span><span class="p">()</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="kt">new</span><span class="w"> </span><span class="nx">URLSearchParams</span><span class="p">({</span><span class="w"> </span><span class="nx">usuario</span><span class="p">,</span><span class="w"> </span><span class="nx">senha</span><span class="w"> </span><span class="p">}),</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">}</span>
+</pre></div>
+<p>Faltam quatro coisas, e são suas: o <code>quemSou()</code>, que busca <code>/api/eu</code>; o <code>sair()</code>, um <code>POST</code> sem corpo; o mesmo cabeçalho no <code>abrirChamado</code>; e, no <code>pedir</code>, lançar <code>SemSessao</code> quando vier 401 e não ler JSON quando vier 204, que não tem corpo. <em>Dica:</em> <code>(resposta.status === 204 ? undefined : await resposta.json()) as Resposta</code>.</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O formulário de entrada</h3><p> Crie o <code>Entrar.tsx</code>. Você já sabe fazer: dois campos, <code>enviando</code> e <code>falha</code>, como no <a href="ds5.html">DS5</a>. O <code>App</code> novo diz quais são as portas dele: <code>aviso</code>, que pode não vir, e <code>aoEntrar</code>. Quatro detalhes são novos:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">&lt;</span><span class="nt">input</span><span class="w"> </span><span class="na">id</span><span class="o">=</span><span class="s">"senha"</span><span class="w"> </span><span class="na">type</span><span class="o">=</span><span class="s">"password"</span><span class="w"> </span><span class="na">autoComplete</span><span class="o">=</span><span class="s">"current-password"</span><span class="w"> </span><span class="na">required</span>
+<span class="w">  </span><span class="na">value</span><span class="o">=</span><span class="p">{</span><span class="nx">senha</span><span class="p">}</span><span class="w"> </span><span class="na">onChange</span><span class="o">=</span><span class="p">{(</span><span class="nx">evento</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setSenha</span><span class="p">(</span><span class="nx">evento</span><span class="p">.</span><span class="nx">target</span><span class="p">.</span><span class="nx">value</span><span class="p">)}</span><span class="w"> </span><span class="p">/&gt;</span>
+</pre></div>
+<ul>
+<li>O <code>type="password"</code> esconde o que se digita, e o <code>autoComplete</code> ajuda o gerenciador de senhas. No campo do usuário, é <code>username</code>. <strong>Não</strong> bloqueie o colar: quem usa gerenciador tem senhas melhores.</li>
+<li>Depois de <code>entrar(...)</code>, chame <code>aoEntrar()</code>, que confere quem é.</li>
+<li>Se vier <code>SemSessao</code>, a frase é “Usuário ou senha não conferem.”, sem dizer <strong>qual</strong> dos dois. Senão, a tela vira uma lista de quem tem conta.</li>
+<li>Na falha, limpe a senha e mantenha o usuário.</li>
+</ul>
+<p>No <code>Painel</code>, falta uma porta: <code>aoPerderSessao</code>. Nos dois <code>catch</code>, se o erro for <code>SemSessao</code>, chame-a. No <code>abrir</code>, depois disso, use <code>throw erro</code>, para o formulário também saber. No <code>Cartao</code>, mostre “Aberto por”, quando houver.</p>
+<p><em>Confira:</em> entre como Ana, abra um chamado e veja o nome. Escreva meia frase em “Sala”, apague o cookie <code>JSESSIONID</code> nas ferramentas do navegador e aperte “Atualizar a fila”. A tela pede para entrar de novo. Depois de entrar, a meia frase <strong>ainda está lá</strong>. Ache no <code>App.tsx</code> as duas linhas que fazem isso. O que aconteceria com o rascunho de Ana se quem entrasse fosse Carla?</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">segurança sem susto</span></div>
+<p>“Acesso negado” acusa. “A sua sessão acabou. Entre de novo: o que você escreveu está guardado” informa, acalma e diz o próximo passo. A pessoa quase nunca é o invasor. Quase sempre, ela foi tomar café.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Provar que a porta fecha</h3><p> Copie os testes do <code>passo7</code>: os da pasta <code>api</code> para <code>src/test/java/helpdesk</code>, e os da <code>tela</code> para <code>src</code>. Nos do controller, o <code>@WithMockUser("ana")</code> põe uma pessoa na sessão, e o <code>with(csrf())</code> manda o segundo código. Faltam três testes, e são seus:</p>
+<ol>
+<li>Em Java: depois de sair, a sessão não vale mais. <em>Dica:</em> <code>sessao.isInvalid()</code>.</li>
+<li>Em Java: sem o <code>with(csrf())</code>, o envio é recusado com 403.</li>
+<li>Na tela: com a senha errada, o usuário continua escrito, a senha some e a mensagem não conta qual errou.</li>
+</ol>
+<p><em>Confira:</em> <strong>16 testes</strong> na <code>api</code>, com <code>./mvnw test</code>, e <strong>14</strong> na <code>tela</code>, com <code>npm run teste</code>. Abram o pedido. Quem revisa procura a palavra <code>senha</code> em todos os arquivos mudados, com o <code>git diff main</code>. Cada linha achada precisa de uma explicação.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Diga qual defesa cuida de cada caso: sal, <code>HttpOnly</code>, código da tela ou “sair”. (a) Um computador da biblioteca, usado por muita gente. (b) Um site maldoso manda um formulário para o seu sistema. (c) Um programa estranho na página tenta copiar a sessão. (d) A tabela vazou, e trinta pessoas usavam <code>123456</code>. <em>Confira:</em> é uma de cada.</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Ateliê do TCC: a porta de vocês</h3><p> São três aulas, e o congelamento é logo depois. Agora se tranca o que existe. Não se começa coisa nova.</p>
+<ol>
+<li><strong>A vistoria (1ª aula).</strong> Se o sistema tem login, respondam por escrito: a senha está embaralhada, com sal e por uma receita lenta? O que acontece se eu digitar direto o endereço de uma tela interna? Sair encerra <strong>no servidor</strong>? A recusa conta quem tem conta? Existe alguma senha no GitHub, mesmo em commit antigo?</li>
+<li><strong>O conserto (2ª aula).</strong> Primeiro, senha legível no banco ou segredo no GitHub. Segredo que já foi para o GitHub não se apaga: <strong>troca-se</strong>. Depois, endereço interno aberto. Usem a biblioteca da linguagem de vocês, como <code>password_hash</code>, do PHP, ou o <code>scrypt</code>, do Node. Nada de receita caseira.</li>
+<li><strong>Precisa de login? (3ª aula).</strong> Um grupo pode concluir que não: um totem, um jogo ou um sensor talvez não guardem nada de ninguém. Então escrevam por quê, e que dado <strong>não</strong> pode entrar no sistema por causa disso. Os outros fecham a lista de congelamento: o que entra, o que fica de fora e quem confere.</li>
+</ol>
+<p>Testem só o sistema de vocês. Tentar entrar no de outra pessoa sem autorização pode ser crime no Brasil, mesmo por curiosidade e mesmo que a porta esteja aberta.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>401 com a senha certa</td>
+<td>O embaralhado foi colado pela metade, ou sem o <code>{bcrypt}</code></td>
+<td>Gere de novo e copie a linha inteira</td>
+</tr>
+<tr>
+<td>401 só com senha acentuada</td>
+<td>Cada terminal manda acento de um jeito</td>
+<td>Nas contas de teste, sem acento</td>
+</tr>
+<tr>
+<td>403 ao entrar ou abrir</td>
+<td>Faltou o cabeçalho <code>X-XSRF-TOKEN</code></td>
+<td>Veja, na aba Rede, se ele foi</td>
+</tr>
+<tr>
+<td>403 no segundo login, depois de sair</td>
+<td>O código some ao sair, e a tela não pediu outro</td>
+<td>O <code>App</code> novo chama o <code>conferir</code> depois do <code>sair</code></td>
+</tr>
+<tr>
+<td><code>Schema validation: missing table</code> ou <code>missing column</code></td>
+<td>O <code>02_contas.sql</code> não rodou neste banco</td>
+<td>Rode e ligue de novo</td>
+</tr>
+<tr>
+<td>Aparece <code>/login</code>, uma página que ninguém fez</td>
+<td>A <code>Seguranca</code> está sem o <code>exceptionHandling</code></td>
+<td>Confira o Passo 3</td>
+</tr>
+<tr>
+<td><code>Unexpected end of JSON input</code> ao entrar</td>
+<td>O 204 não tem corpo, e o <code>pedir</code> tentou ler</td>
+<td>Trate o 204</td>
+</tr>
+<tr>
+<td>Todos os testes dão 401</td>
+<td>Falta <code>@Import(Seguranca.class)</code> ou <code>@WithMockUser</code></td>
+<td>Copie os testes do <code>passo7</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “faça um login em Java”. Depois, seja o fiscal. A senha está embaralhada, ou comparada com <code>equals</code>? Se está, usa <a href="../especifico1/md5.html">MD5</a> ou SHA-256, que são rápidos demais? A recusa conta qual dos dois errou? Ela sugeriu <code>csrf.disable()</code> “para funcionar”? Esse último é o conselho mais repetido da internet, e desliga uma defesa para calar um 403. Peça que ela explique o que se perde.</p>
+<p>Nunca cole numa IA o seu <code>.env</code>, a tabela de contas ou um cookie de sessão. Um cookie válido <strong>é</strong> a sua entrada.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Abra as configurações de uma conta sua e procure “onde você está conectado”, “dispositivos” ou “sessões”. Conte quantas há. Reconhece todas? Encerre as que não usa mais. Não tire print: a lista mostra aparelhos e lugares seus.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provar quem é</td>
+<td>Authentication</td>
+</tr>
+<tr>
+<td>Decidir o que pode</td>
+<td>Authorization</td>
+</tr>
+<tr>
+<td>Embaralhado sem volta</td>
+<td>Hash</td>
+</tr>
+<tr>
+<td>Sal</td>
+<td>Salt</td>
+</tr>
+<tr>
+<td>Sessão</td>
+<td>Session</td>
+</tr>
+<tr>
+<td>Entrar, sair</td>
+<td>Log in, log out</td>
+</tr>
+<tr>
+<td>Pedido forjado por outro site</td>
+<td>Cross-site request forgery (CSRF)</td>
+</tr>
+<tr>
+<td>Texto puro</td>
+<td>Plain text</td>
+</tr>
+<tr>
+<td>Fechado por padrão</td>
+<td>Deny by default</td>
+</tr>
+<tr>
+<td>Conta</td>
+<td>Account</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>Cada pessoa troca a própria senha. Crie <code>PUT /api/eu/senha</code>, que recebe a atual e a nova. A atual tem de conferir, a nova tem de 12 a 64 letras, e a troca vale para <strong>quem está na sessão</strong>, sem receber nome de usuário. Escreva três testes: troca certa, atual errada e nova curta. <em>Dica:</em> o <code>embaralhador.matches(digitada, guardada)</code> confere. <em>Confira:</em> por que pedir a senha atual, se a pessoa já entrou?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ds6</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Quem é ou o que pode?</strong> Diga se é autenticação ou autorização: (a) digitar a senha do celular; (b) só o árbitro mostra cartão; (c) mostrar o documento na prova; (d) aluno não entra na sala dos professores. <em>Confira:</em> são duas de cada.</li>
+<li><strong>Pulseira ou chave?</strong> O que se perde em cada caso, e por quanto tempo: (a) alguém copia a sua senha; (b) alguém copia o seu cookie de sessão. <em>Confira:</em> qual dos dois acaba quando você aperta “Sair”?</li>
+<li><strong>Senha boa.</strong> Ordene da mais fraca para a mais forte: <code>Escola@2027</code>, <code>123456</code>, <code>trem lento com janela azul</code>, <code>carla</code>. <em>Confira:</em> símbolo no lugar esperado ajuda pouco. O que ajuda mais?</li>
+<li><strong>O que pode aparecer?</strong> A <code>/api/eu</code> pode devolver: nome, papel, embaralhado da senha, sal? <em>Confira:</em> o embaralhado não é a senha. Por que, mesmo assim, não pode?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>Lento de propósito.</strong> No <code>EmbaralharSenha</code>, meça com <code>System.nanoTime()</code> o tempo de um <code>encode</code>. Quantos chutes por segundo dá? E quantos dias para um milhão de senhas comuns, contra <strong>uma</strong> conta? <em>Confira:</em> com SHA-256, seriam milhões por segundo. Desfaça a mudança.</li>
+<li><strong>Tire uma peça.</strong> Num ramo descartável, tire uma por vez: o <code>.requestMatchers("/error").permitAll()</code>, o <code>HttpStatusEntryPoint</code> e o <code>csrf.spa()</code>. Preveja e anote o que muda no <code>curl</code>. <em>Confira:</em> sem a primeira, um 403 vira 401, e você procura o problema no lugar errado.</li>
+<li><strong>A pulseira troca.</strong> Na aba Aplicativo do navegador, anote os quatro primeiros sinais do <code>JSESSIONID</code> antes e depois de entrar. <em>Confira:</em> mudou. Imagine que alguém tivesse posto uma pulseira conhecida no seu navegador <strong>antes</strong>. O que a troca evita?</li>
+<li><strong>Terceira pessoa.</strong> Cadastre Bruno, solicitante, com uma senha inventada por você, sem que ela apareça no SQL, no Git nem no histórico do terminal. <em>Confira:</em> mostre o histórico a um colega.</li>
+<li><strong>As mensagens da porta.</strong> Escreva o que a pessoa lê em: senha errada, sessão vencida, servidor fora, conta desativada. <em>Confira:</em> só uma delas não deve dizer o motivo exato. Qual?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Esqueci a senha.</strong> O sistema não sabe a senha, então não pode “mandar por e-mail”. Desenhe, em cinco quadros, como a pessoa cria uma nova. <em>Confira:</em> o seu desenho diz como provar que é ela, por quanto tempo o link vale e o que acontece se ele for usado duas vezes. O que um site que <strong>manda</strong> a sua senha antiga está confessando?</li>
+<li><strong>O mesmo nome, dois <code>SELECT</code>.</strong> Liste os chamados e conte os <code>select</code> no terminal da API. Cadastre um chamado de cada conta e conte de novo. <em>Confira:</em> há uma consulta a mais por <strong>dono</strong> diferente. Por que isso incomoda com quinhentos donos? Pesquise <code>@EntityGraph</code>.</li>
+<li><strong>Quem saiu da escola.</strong> Bruno abriu chamados e se formou. Apagar a linha da conta falha. Por quê? Proponha duas saídas e diga o que acontece com os chamados dele. <em>Confira:</em> uma delas não perde o histórico.</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>O embaralhador de papel.</strong> Invente uma conta com as letras de uma palavra que dê um número de 0 a 99: por exemplo, somar as posições no alfabeto e ficar com os dois últimos algarismos. Ache duas palavras com o mesmo resultado. <em>Confira:</em> por que isso seria um desastre numa senha, e por que é raro no bcrypt?</li>
+<li><strong>A mesma senha, trinta vezes.</strong> Sem dizer a sua, pergunte a cinco pessoas se repetem senha. Explique, em três frases e sem palavra técnica, por que isso é perigoso. <em>Confira:</em> a pessoa entendeu sem se sentir boba.</li>
+<li><strong>A portaria.</strong> Descreva a entrada de um lugar que você conhece: como provam quem você é, que “pulseira” recebe, quando ela vence. <em>Confira:</em> ache uma falha e uma boa ideia, sem dizer o nome do lugar.</li>
+<li><strong>As sessões com três defeitos.</strong> O <code>lista/sessoes.py</code>, de um cinema, funciona numa demonstração. Rode <code>python -m pytest test_sessoes.py</code>: 3 dos 5 testes falham. Conserte um defeito por commit, dizendo o que um curioso conseguiria. <em>Dica:</em> o módulo <code>secrets</code>, e não o <code>random</code>. <em>Confira:</em> 5 de 5, sem mudar o teste.</li>
+<li><strong>O freio dos chutes.</strong> Crie o <code>lista/trava.py</code>, com a classe <code>Trava(limite, espera)</code> e os métodos <code>pode(usuario, agora)</code>, <code>errou(usuario, agora)</code> e <code>acertou(usuario)</code>. Ao chegar ao limite de erros, a pessoa espera. <em>Confira:</em> os 5 testes do <code>test_trava.py</code> passam. Um colega maldoso poderia usar a sua trava <strong>contra</strong> Ana? Como?</li>
+<li><strong>O porteiro, em trio e sem tela.</strong> Um é a API, um é a pessoa e o terceiro é o curioso. A API só fala por bilhetes e tem uma lista de embaralhados, feitos com o exercício 13. O curioso pode ler todos os bilhetes. <em>Confira:</em> o que ele conseguiu roubar? Inventem uma defesa. Ela já existe, e começa com <code>https</code>.</li>
+<li><strong>O cadeado (no celular).</strong> Toque no cadeado, ou no ícone ao lado do endereço, em três sites. O que ele garante? <em>Confira:</em> um site de golpe pode ter cadeado? Escreva a diferença entre “conversa protegida” e “gente honesta”.</li>
+<li><strong>A pergunta da entrevista.</strong> “Como você guardaria a senha dos usuários?” Responda em voz alta, em um minuto. <em>Confira:</em> você disse sal, lento de propósito e biblioteca pronta, e não disse “criptografo”.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A rádio do bairro.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>A rádio comunitária tem um sistema em que os locutores entram e deixam recados. Ele funciona, e é um queijo suíço. Só existe no seu computador, com gente inventada, e você foi <strong>contratado</strong> para vistoriar. Ligue com <code>node radio.mjs</code> e, em outro terminal, rode <code>node vistoria.mjs</code>: dá 1 de 8.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Ler (10 min)</td>
+<td>Leia o <code>radio.mjs</code> <strong>antes</strong> de ver o resultado da vistoria e anote o que acha errado</td>
+<td>Quantas das sete falhas você viu sozinho?</td>
+</tr>
+<tr>
+<td>2. Ordenar (10 min)</td>
+<td>Ponha as falhas em ordem de estrago</td>
+<td>O seu critério é o que a pessoa perde, e não o que é fácil</td>
+</tr>
+<tr>
+<td>3. As senhas (25 min)</td>
+<td>Embaralhadas, com sal</td>
+<td>O item da vistoria passa, e as duas pessoas ainda entram. <em>Dica:</em> o <code>scryptSync</code> está na <code>api-de-mentira.mjs</code></td>
+</tr>
+<tr>
+<td>4. A pulseira (20 min)</td>
+<td>Código sorteado, cookie fechado e saída de verdade</td>
+<td>Três itens a mais</td>
+</tr>
+<tr>
+<td>5. A boca fechada (15 min)</td>
+<td>O que o sistema conta sem precisar</td>
+<td>Dois itens a mais</td>
+</tr>
+<tr>
+<td>6. O nome do outro (5 min)</td>
+<td>Ninguém assina por ninguém</td>
+<td>8 de 8, e a <code>vistoria.mjs</code> não mudou</td>
+</tr>
+<tr>
+<td>7. A surpresa (15 min)</td>
+<td>A lista de recados ainda abre sem conta, e a vistoria não reclama. É falha ou é escolha?</td>
+<td>Um colega defendeu o contrário</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Pulseira ou crachá?</strong> Muitos sistemas usam um <strong>token</strong>, como o JWT, no lugar da sessão. Descubra a diferença principal: quem guarda a informação? O que fica mais difícil na hora de “sair de todos os aparelhos”?</li>
+<li><strong>Senha nenhuma.</strong> Pesquise <em>passkeys</em>. O que o servidor guarda, e por que um site falso não consegue roubar?</li>
+<li><strong>A receita mais nova.</strong> O mesmo guia da OWASP prefere o Argon2id ao bcrypt. Leia por quê. Como o prefixo <code>{bcrypt}</code> permitiria trocar sem pedir a todos uma senha nova?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>Sem entrar, a API responde 401 a tudo</li>
+<li>O banco só tem embaralhados, e o <code>CHECK</code> recusa o resto</li>
+<li>O chamado novo sai com o nome de quem está na sessão</li>
+<li>Senha errada e conta inexistente recebem a mesma resposta</li>
+<li>A sessão que acaba no meio não perde o que foi escrito</li>
+<li>16 testes certos na <code>api</code>, 14 na <code>tela</code>, e o <code>npm run tipos</code> em silêncio</li>
+<li>Nenhuma senha, cookie ou <code>.env</code> no GitHub</li>
+<li>O grupo do TCC fez a vistoria e fechou a lista de congelamento</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre autenticação e autorização?</li>
+<li>Para que serve o sal?</li>
+<li>O que o cookie de sessão guarda?</li>
+<li>Qual é a diferença entre 401 e 403?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Um sistema confere a senha assim: <code>if (conta.getSenha().equals(digitada))</code>. O que isso revela sobre o banco, e como corrigir com o <code>embaralhador</code>?</li>
+<li>Um formulário manda <code>{"nota": 9, "avaliador": "carla"}</code>. O que há de errado, e de onde deveria vir o avaliador?</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“O nosso sistema é pequeno, ninguém vai atacar.” Responda com dois argumentos deste capítulo.</li>
+<li>Depois de cinco erros, um banco bloqueia a conta para sempre, até a pessoa ir à agência. Diga o que isso protege, quem isso prejudica e proponha um meio-termo.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — O guia de senhas da família.</strong> Uma página, ou um áudio de dois minutos, para alguém da sua casa: três conselhos, o motivo de cada um e um exemplo <strong>inventado</strong> de frase longa. Teste com a pessoa e anote o que ela não entendeu. Não peça nem escreva senha de ninguém.</p>
+<p><strong>Tarefa 2 — A vistoria assinada.</strong> Termine o ateliê: as respostas da vistoria do TCC, o que foi consertado, com o commit de cada conserto, e a lista de congelamento. Se o sistema não tem login, a justificativa e o que não pode ser guardado por causa disso.</p>
+<p><strong>Na correção, esteja pronto para:</strong> entrar com a senha errada, copiar o endereço de uma tela interna para uma janela anônima e mostrar a tabela de contas.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Senha</td>
+<td>Embaralhada por biblioteca conhecida, ou o sistema justifica não ter</td>
+</tr>
+<tr>
+<td>Porta</td>
+<td>Nenhum endereço interno responde sem sessão</td>
+</tr>
+<tr>
+<td>Segredos</td>
+<td>Nenhum no repositório, e os que já estiveram foram trocados</td>
+</tr>
+<tr>
+<td>Congelamento</td>
+<td>A lista diz o que entra, o que fica de fora e quem confere</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ds6-1"><strong>Questão SAEP DS6.1 — Média.</strong> Uma academia vai guardar as senhas dos alunos num banco. A equipe quer que, mesmo se a tabela vazar, seja muito difícil descobrir as senhas, e que senhas iguais não apareçam iguais. O que ela deve guardar?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> A senha criptografada, com a chave guardada em outra tabela do mesmo banco.</li>
+<li><strong>B)</strong> O resultado de uma função de hash rápida, igual para todos, para a entrada não demorar.</li>
+<li><strong>C)</strong> A senha em texto puro, numa tabela que só o administrador do banco consegue ler.</li>
+<li><strong>D)</strong> O resultado de uma função de hash lenta, feita para senhas, com um sal para cada conta.</li>
+</ul>
+<p class="questao" id="questao-saep-ds6-2"><strong>Questão SAEP DS6.2 — Difícil.</strong> Numa biblioteca, a tela envia <code>{"livro": 88, "leitor": "bruno"}</code> para registrar um empréstimo, com a pessoa já autenticada por sessão. Descobriu-se um empréstimo feito em nome de quem não estava lá. Que mudança resolve a causa?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Trocar o campo de texto do leitor por uma lista fechada na tela, para ninguém digitar outro nome.</li>
+<li><strong>B)</strong> Embaralhar o nome do leitor antes de enviar, para que ninguém consiga ler no caminho.</li>
+<li><strong>C)</strong> Tirar o leitor do envio e fazer a API usar a pessoa identificada na sessão.</li>
+<li><strong>D)</strong> Exigir senhas mais longas, para que ninguém descubra a senha de outro leitor.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>OWASP Cheat Sheet Series</strong>: <em>Password Storage</em>, <em>Authentication</em> e <em>Session Management</em>, em <a href="https://cheatsheetseries.owasp.org" rel="noopener">cheatsheetseries.owasp.org</a>, em inglês. É a referência que as empresas citam.</li>
+<li><strong>Spring Security</strong>, em <a href="https://docs.spring.io/spring-security" rel="noopener">docs.spring.io/spring-security</a>, em inglês: a seção sobre CSRF e aplicativos de página única.</li>
+<li><strong>MDN Web Docs</strong>, em <a href="https://developer.mozilla.org/pt-BR" rel="noopener">developer.mozilla.org/pt-BR</a>: procure “Cookies HTTP”.</li>
+<li><strong><a href="https://CERT.br" rel="noopener">CERT.br</a></strong>, <em>Cartilha de Segurança para Internet</em>, em <a href="https://cartilha.cert.br" rel="noopener">cartilha.cert.br</a>: os fascículos de senhas e de autenticação, em português, ótimos para a Tarefa 1.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> Abra o <code>ChamadosController</code> e conte quantos assuntos ele já mistura: HTTP, relógio, conta, prioridade, banco. Agora mande um chamado sem sala, com o <code>curl</code>. A API diz <code>400 Bad Request</code> e não conta <strong>qual</strong> campo está errado. No <a href="ds7.html">DS7</a>, a API ganha andares e aprende a explicar o erro. Antes da aula, responda: se a regra de prioridade mudar amanhã, quantos arquivos você abre?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Desconfie de quem afirma</span></div>
+<p>Em questões de segurança, pergunte sobre cada dado: <strong>quem está dizendo isso?</strong> Se é a tela, o usuário pode mudar. Se é o servidor, a partir da sessão, não. E desconfie da alternativa que põe a defesa só na tela: ela melhora o uso, e não protege nada.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ds5.html"><span>Anterior</span><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a><a class="prox" href="ds7.html"><span>Próximo</span><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A porta nasce trancada</a></li><li class="n3"><a href="#passo-2">2. Guardar a senha sem guardar a senha</a></li><li class="n3"><a href="#passo-3">3. A regra da porta</a></li><li class="n3"><a href="#passo-4">4. O chamado tem dono</a></li><li class="n3"><a href="#passo-5">5. A tela mostra a pulseira</a></li><li class="n3"><a href="#passo-6">6. O formulário de entrada</a></li><li class="n3"><a href="#passo-7">7. Provar que a porta fecha</a></li><li class="n3"><a href="#passo-8">8. Ateliê do TCC: a porta de vocês</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html" aria-current="page"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

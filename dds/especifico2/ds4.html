@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS4 React com TypeScript: a tela feita de componentes | Específico II</title>
+<meta name="description" content="DS4, React com TypeScript: a tela feita de componentes. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>DS4</span></p>
+<h1>React com TypeScript: a tela feita de componentes</h1>
+<dl><div><dt>Tempo</dt><dd>12 aulas</dd></div><div><dt>Habilidades</dt><dd>H178, H181, H184</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A primeira peça</a></li><li class="n3"><a href="#passo-2">2. Uma peça que recebe dados</a></li><li class="n3"><a href="#passo-3">3. Os tipos necessários</a></li><li class="n3"><a href="#passo-4">4. Uma lista de peças</a></li><li class="n3"><a href="#passo-5">5. A tela que lembra</a></li><li class="n3"><a href="#passo-6">6. O formulário avisa</a></li><li class="n3"><a href="#passo-7">7. Testar como quem usa</a></li><li class="n3"><a href="#passo-8">8. Ateliê do TCC: fechar a entrega 7 e olhar para as peças</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capDS04">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>A tela do Help Desk 2.0: a <strong>fila</strong> e o <strong>formulário de chamado</strong> em React, com TypeScript avisando dos enganos antes de alguém abrir o navegador. A sua equipe divide a tela em peças, cada pessoa faz a sua, e elas se encaixam. Sete testes provam que a pessoa consegue usar.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ds4.zip" download>Baixar os arquivos do DS4</a></p><details><summary>Ver a lista (26 arquivos)</summary><ul><li><a href="codigo/ds4/lista/.gitignore">lista/.gitignore</a></li><li><a href="codigo/ds4/lista/package-lock.json">lista/package-lock.json</a></li><li><a href="codigo/ds4/lista/package.json">lista/package.json</a></li><li><a href="codigo/ds4/lista/src/CampoContado.test.tsx">lista/src/CampoContado.test.tsx</a></li><li><a href="codigo/ds4/lista/src/Placar.test.tsx">lista/src/Placar.test.tsx</a></li><li><a href="codigo/ds4/lista/src/Placar.tsx">lista/src/Placar.tsx</a></li><li><a href="codigo/ds4/lista/src/preparar-testes.ts">lista/src/preparar-testes.ts</a></li><li><a href="codigo/ds4/lista/tsconfig.json">lista/tsconfig.json</a></li><li><a href="codigo/ds4/lista/vite.config.ts">lista/vite.config.ts</a></li><li><a href="codigo/ds4/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ds4/passo7/App.test.tsx">passo7/App.test.tsx</a></li><li><a href="codigo/ds4/tela/.gitignore">tela/.gitignore</a></li><li><a href="codigo/ds4/tela/index.html">tela/index.html</a></li><li><a href="codigo/ds4/tela/package-lock.json">tela/package-lock.json</a></li><li><a href="codigo/ds4/tela/package.json">tela/package.json</a></li><li><a href="codigo/ds4/tela/src/App.tsx">tela/src/App.tsx</a></li><li><a href="codigo/ds4/tela/src/SimOuNao.tsx">tela/src/SimOuNao.tsx</a></li><li><a href="codigo/ds4/tela/src/dados.ts">tela/src/dados.ts</a></li><li><a href="codigo/ds4/tela/src/estilo.css">tela/src/estilo.css</a></li><li><a href="codigo/ds4/tela/src/main.tsx">tela/src/main.tsx</a></li><li><a href="codigo/ds4/tela/src/preparar-testes.ts">tela/src/preparar-testes.ts</a></li><li><a href="codigo/ds4/tela/src/regras.test.ts">tela/src/regras.test.ts</a></li><li><a href="codigo/ds4/tela/src/regras.ts">tela/src/regras.ts</a></li><li><a href="codigo/ds4/tela/src/tipos.ts">tela/src/tipos.ts</a></li><li><a href="codigo/ds4/tela/tsconfig.json">tela/tsconfig.json</a></li><li><a href="codigo/ds4/tela/vite.config.ts">tela/vite.config.ts</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Mostre o print da fila da 1.0, com as peças circuladas. Quantas <strong>diferentes</strong> você achou? A maioria chega a cinco ou seis: o cartão, o selo de prioridade, o campo com rótulo, o botão, a mensagem de erro. O resto é repetição.</p>
+<p>Agora abra o <code>fila.js</code> da 1.0 e procure o <code>montarCartao</code>. São criações, <code>append</code> e nomes de classe, até aparecer um cartão. E toda vez que a busca muda, você <strong>mesmo</strong> manda apagar e desenhar de novo. Se esquecer uma vez, a tela mente: mostra três chamados quando existem quatro. E se você só dissesse como a tela <strong>deve ser</strong> para cada lista, e outra pessoa cuidasse de redesenhar?</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>No <code>helpdesk-app</code>, peguem o cartão da tela, criem o ramo <code>tela-react</code> e copiem a pasta <code>tela</code>, ao lado da <code>api</code>. As pastas <code>lista</code> e <code>oficina</code> vão para uma <code>ds4</code>, no repositório de exercícios. A API do <a href="ds3.html">DS3</a> pode ficar desligada. A tela e a API se encontram no <a href="ds5.html">DS5</a>.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> A primeira peça</h3><p> Na pasta <code>tela</code>:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">npm<span class="w"> </span>ci
+npm<span class="w"> </span>run<span class="w"> </span>dev
+</pre></div>
+<p>O <code>npm ci</code> instala <strong>exatamente</strong> as versões do <code>package-lock.json</code>, iguais para a equipe inteira. O <code>package.json</code> faz aqui o que o <code>pom.xml</code> faz na API. Abra <code>http://127.0.0.1:5173</code>. Há um título, e nada mais. Agora abra o <code>src/App.tsx</code>:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">App</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span><span class="nx">Chamados</span><span class="w"> </span><span class="nx">da</span><span class="w"> </span><span class="nx">escola</span><span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;;</span>
+<span class="p">}</span>
+</pre></div>
+<p>Deixe o navegador ao lado do VS Code, troque o texto e salve. A página muda sem recarregar. Quem faz isso é o <strong>Vite</strong>, o servidor de desenvolvimento.</p>
+<p>Uma função devolve algo que parece HTML. Isso é o <strong>JSX</strong>, e no TypeScript o arquivo termina em <code>.tsx</code>. Um <strong>componente</strong> é uma função que devolve um pedaço de tela. O nome começa com letra <strong>maiúscula</strong>: <code>&lt;Selo /&gt;</code> é seu, <code>&lt;span&gt;</code> é do navegador. Três diferenças para o HTML que pegam todo mundo:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">No HTML</th>
+<th scope="col">No JSX</th>
+<th scope="col">Por quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>class="cartao"</code></td>
+<td><code>className="cartao"</code></td>
+<td><code>class</code> já é palavra do JavaScript</td>
+</tr>
+<tr>
+<td><code>&lt;input&gt;</code></td>
+<td><code>&lt;input /&gt;</code></td>
+<td>Toda etiqueta fecha</td>
+</tr>
+<tr>
+<td>Dois elementos soltos</td>
+<td><code>&lt;&gt;</code> … <code>&lt;/&gt;</code> em volta</td>
+<td>A função devolve <strong>uma</strong> coisa só</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">dizer como é, e não como se faz</span></div>
+<p>Na 1.0, o código era uma lista de ordens: crie, junte, apague. É o jeito <strong>imperativo</strong>. No React, você descreve a tela para os dados que tem, e ele descobre o que mudar na página. É o jeito <strong>declarativo</strong>, como o SQL: você diz o que quer, e não como procurar.</p>
+</div>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Uma peça que recebe dados</h3><p> Crie o <code>src/Selo.tsx</code>:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Prioridade</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./tipos"</span><span class="p">;</span>
+
+<span class="kr">type</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">prioridade</span><span class="o">:</span><span class="w"> </span><span class="kt">Prioridade</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">Selo</span><span class="p">({</span><span class="w"> </span><span class="nx">prioridade</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="nx">Props</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">span</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="p">{</span><span class="sb">`selo selo-</span><span class="si">${</span><span class="nx">prioridade</span><span class="si">}</span><span class="sb">`</span><span class="p">}&gt;</span><span class="nx">prioridade</span><span class="w"> </span><span class="p">{</span><span class="nx">prioridade</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;;</span>
+<span class="p">}</span>
+</pre></div>
+<p>O que o componente recebe são as <strong>props</strong>. Entre chaves, dentro do JSX, vai JavaScript. No <code>App</code>, ponha <code>&lt;Selo prioridade="alta" /&gt;</code> e <code>&lt;Selo prioridade="baixa" /&gt;</code>. A cor está no <code>estilo.css</code>, que veio da 1.0, mais enxuto.</p>
+<p>Agora escreva <code>&lt;Selo prioridade="urgente" /&gt;</code>. O VS Code risca de vermelho, e o <code>npm run tipos</code> confirma:</p>
+<div class="code plain"><pre tabindex="0">error TS2322: Type '"urgente"' is not assignable to type 'Prioridade'.
+</pre></div>
+<p>Abra o <code>tipos.ts</code> e veja por quê:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">export</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Prioridade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"alta"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"média"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"baixa"</span><span class="p">;</span>
+</pre></div>
+<p>A barra em pé quer dizer <strong>ou</strong>. É o <code>CHECK</code> do banco e o <code>enum</code> do Java, agora na tela. São os mesmos nomes que a API usa no JSON, com o mesmo acento.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Escreva o tipo das props de cada peça: (a) um botão com um texto, que pode estar desligado; (b) a nota de um filme, de 1 a 5 estrelas; (c) o placar de um jogo, com o nome dos dois times. <em>Confira:</em> na (b), <code>number</code> aceita 87. Que tipo aceita só os cinco valores?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Os tipos necessários</h3><p> O <code>regras.ts</code> é o <code>regras.js</code> da 1.0, com poucas mudanças e outro nome. Funciona, e os três testes de <code>npm run teste</code> passam. Mas rode <code>npm run tipos</code>:</p>
+<div class="code plain"><pre tabindex="0">src/regras.ts(1,26): error TS7006: Parameter 'chamado' implicitly has an 'any' type.
+</pre></div>
+<p>São <strong>13</strong> avisos. <code>any</code> quer dizer “qualquer coisa”: o TypeScript não sabe o que é um <code>chamado</code> e, sem saber, não ajuda. Importe os tipos e diga o que cada função recebe e devolve:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Chamado</span><span class="p">,</span><span class="w"> </span><span class="nx">Erros</span><span class="p">,</span><span class="w"> </span><span class="nx">NovoChamado</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./tipos"</span><span class="p">;</span>
+
+<span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">emAberto</span><span class="p">(</span><span class="nx">chamado</span><span class="o">:</span><span class="w"> </span><span class="kt">Chamado</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="p">{</span>
+</pre></div>
+<p>Uma lista é <code>Chamado[]</code>. Na função <code>conferir</code>, a constante precisa de tipo: <code>const erros: Erros = {};</code>. Repare quantas variáveis <strong>não</strong> precisam. Se a lista é de chamados, o <code>chamado</code> de dentro do <code>filter</code> já é conhecido. Só se escreve o tipo na <strong>porta</strong> das funções. <em>Confira:</em> <code>npm run tipos</code> não diz nada. Silêncio, aqui, é nota dez.</p>
+<p>Teste a ajuda: troque um <code>chamado.sala</code> por <code>chamado.salas</code>. Na 1.0, a tela mostraria <code>undefined</code>, para o usuário ver.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">any desliga o alarme</span></div>
+<p>Quando o aviso incomoda, dá vontade de escrever <code>any</code> e seguir. É tirar a pilha do detector de fumaça porque ele apitou. Se não souber o tipo, pergunte à equipe.</p>
+</div>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Uma lista de peças</h3><p> Em trio, combinem as peças olhando a <a href="ds4.html#figura-ds4-1">Figura DS4.1</a>. O que se combina é o que cada uma <strong>recebe</strong>. Com isso no papel, cada pessoa trabalha sem esperar a outra:</p>
+<figure id="figura-ds4-1"><a aria-label="Ampliar a figura DS4.1" class="ampliar" href="figuras/figDS41.webp"><img alt="À esquerda, a tela com contornos: App em volta de tudo; dentro, Formulario, com sala, problema e botão, e Fila, com a busca e dois Cartao; dentro de cada Cartao, um Selo. À direita, a mesma coisa em árvore: App guarda a lista; Formulario avisa por aoAbrir; Fila recebe chamados; Cartao recebe um chamado; Selo recebe a prioridade.. A mesma tela, por fora e por dentro. Os dados descem, e os avisos sobem." height="694" loading="lazy" src="figuras/figDS41.webp" width="1600"/></a><figcaption><b>Figura DS4.1</b> A mesma tela, por fora e por dentro. Os dados descem, e os avisos sobem.</figcaption></figure>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Quem</th>
+<th scope="col">Peça</th>
+<th scope="col">Recebe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pessoa 1</td>
+<td><code>Cartao.tsx</code></td>
+<td><code>chamado: Chamado</code></td>
+</tr>
+<tr>
+<td>Pessoa 2</td>
+<td><code>Fila.tsx</code></td>
+<td><code>chamados: Chamado[]</code></td>
+</tr>
+<tr>
+<td>Pessoa 3</td>
+<td><code>Formulario.tsx</code>, a partir do Passo 6</td>
+<td><code>aoAbrir: (novo: NovoChamado) =&gt; void</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>O <code>Cartao</code> mostra o número, o problema, a sala, o <code>Selo</code> e o texto de <code>emPalavras(chamado)</code>. Se estiver atrasado, ganha a classe <code>atrasado</code>:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">Cartao</span><span class="p">({</span><span class="w"> </span><span class="nx">chamado</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="nx">Props</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">li</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="p">{</span><span class="nx">chamado</span><span class="p">.</span><span class="nx">atrasado</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">"cartao atrasado"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">"cartao"</span><span class="p">}&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span><span class="err">#</span><span class="p">{</span><span class="nx">chamado</span><span class="p">.</span><span class="nx">numero</span><span class="p">}</span><span class="w"> </span><span class="p">{</span><span class="nx">chamado</span><span class="p">.</span><span class="nx">problema</span><span class="p">}&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">{</span><span class="cm">/* aqui: a sala, o selo e a situação em palavras */</span><span class="p">}</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<p>A <code>Fila</code>, por enquanto, só repete o cartão. Não há comando de repetição no JSX. Há o <code>map</code>, que você já conhece:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">&lt;</span><span class="nt">ul</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"fila"</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">{</span><span class="nx">visiveis</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">chamado</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">Cartao</span><span class="w"> </span><span class="na">key</span><span class="o">=</span><span class="p">{</span><span class="nx">chamado</span><span class="p">.</span><span class="nx">numero</span><span class="p">}</span><span class="w"> </span><span class="na">chamado</span><span class="o">=</span><span class="p">{</span><span class="nx">chamado</span><span class="p">}</span><span class="w"> </span><span class="p">/&gt;)}</span>
+<span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+</pre></div>
+<p><code>visiveis</code> é <code>ordenar(chamados.filter(emAberto))</code>. No <code>App</code>, use a lista inventada: <code>&lt;Fila chamados={chamadosDeExemplo} /&gt;</code>, que vem do <code>dados.ts</code>. Ponha tudo dentro de um <code>&lt;main&gt;</code>, que centraliza a página. <em>Confira:</em> aparecem três cartões, com o do Lab 2 na frente, em laranja.</p>
+<p>Tire o <code>key</code>, abra o Console do navegador e leia o aviso: <code>Each child in a list should have a unique "key" prop</code>. A chave diz <strong>quem é quem</strong> quando a lista muda de ordem. Use algo do próprio dado, como o número. A posição não serve, porque muda junto.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">combinar a porta, e não a mobília</span></div>
+<p>O trio não discutiu cor nem nome de variável antes de começar. Combinou o que entra e o que sai de cada peça. É o mesmo contrato da API, em miniatura. Quando alguém precisar mudar uma porta, avisa os outros <strong>antes</strong>.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Uma página de receitas mostra vinte receitas, com foto, nome, tempo e um coração para favoritar. (a) Quantos componentes diferentes você faria? (b) O que a peça da receita recebe? (c) O que serve de <code>key</code>? <em>Confira:</em> “vinte” não é a resposta da (a). O nome da receita serve de <code>key</code>? E se houver dois bolos de cenoura?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> A tela que lembra</h3><p> Falta a busca. Na <code>Fila</code>, tente do jeito que parece natural:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">let</span><span class="w"> </span><span class="nx">busca</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span><span class="p">;</span>
+<span class="c1">// ...</span>
+<span class="p">&lt;</span><span class="nt">input</span><span class="w"> </span><span class="na">id</span><span class="o">=</span><span class="s">"busca"</span><span class="w"> </span><span class="na">type</span><span class="o">=</span><span class="s">"text"</span><span class="w"> </span><span class="na">value</span><span class="o">=</span><span class="p">{</span><span class="nx">busca</span><span class="p">}</span><span class="w"> </span><span class="na">onChange</span><span class="o">=</span><span class="p">{(</span><span class="nx">evento</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">busca</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">evento</span><span class="p">.</span><span class="nx">target</span><span class="p">.</span><span class="nx">value</span><span class="p">;</span><span class="w"> </span><span class="p">}}</span><span class="w"> </span><span class="p">/&gt;</span>
+</pre></div>
+<p>Digite. O campo <strong>não aceita</strong> nenhuma letra, e a lista não se mexe. A documentação oficial explica:</p>
+<blockquote>
+<p><em>“Changes to local variables won't trigger renders. React doesn't realize it needs to render the component again with the new data.”</em></p>
+<p>Documentação do React, <em>State: A Component's Memory</em>, licença CC BY 4.0.</p>
+</blockquote>
+<p>Palavras para ajudar: <em>won't trigger</em> é “não dispara”; <em>render</em> é o React chamar a sua função para saber como a tela deve ficar; <em>doesn't realize</em> é “não percebe”. <strong>O que precisa acontecer para a tela mudar?</strong> Escreva a sua resposta e troque a variável por um <strong>estado</strong>:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">busca</span><span class="p">,</span><span class="w"> </span><span class="nx">setBusca</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="s2">""</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">visiveis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ordenar</span><span class="p">(</span><span class="nx">filtrar</span><span class="p">(</span><span class="nx">chamados</span><span class="p">.</span><span class="nx">filter</span><span class="p">(</span><span class="nx">emAberto</span><span class="p">),</span><span class="w"> </span><span class="nx">busca</span><span class="p">));</span>
+</pre></div>
+<p>No campo, <code>onChange={(evento) =&gt; setBusca(evento.target.value)}</code>. O <code>useState</code> devolve duas coisas: o valor de agora e a função que troca o valor <strong>e avisa o React</strong>. O resto é a <a href="ds4.html#figura-ds4-2">Figura DS4.2</a>.</p>
+<figure id="figura-ds4-2"><a aria-label="Ampliar a figura DS4.2" class="ampliar" href="figuras/figDS42.webp"><img alt="Quatro caixas em círculo. Um, a pessoa age: digita na busca, e onChange chama setBusca. Dois, o estado muda: busca vale lab, e o React guarda. Três, a função roda de novo: Fila é chamada, e visiveis é recalculado. Quatro, a tela se ajusta: só o que mudou, porque o React compara e troca. E fica esperando a próxima ação.. A volta que toda tela em React dá. Não há um “redesenhar” seu em lugar nenhum." height="348" loading="lazy" src="figuras/figDS42.webp" width="1600"/></a><figcaption><b>Figura DS4.2</b> A volta que toda tela em React dá. Não há um “redesenhar” seu em lugar nenhum.</figcaption></figure>
+<p>Acrescente o rótulo do campo e o resumo, num <code>&lt;p role="status"&gt;</code>, com <code>resumir(visiveis)</code>, ou “Nenhum chamado para mostrar.”, se a lista estiver vazia.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">guarde pouco, calcule o resto</span></div>
+<p><code>visiveis</code> <strong>não</strong> é estado. Ele sai de <code>chamados</code> e de <code>busca</code>, e é recalculado a cada volta. Se você o guardasse também, teria duas verdades para manter iguais. Pergunte de cada valor: “dá para calcular a partir do que já tenho?”. Se dá, não é estado.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Um carrinho de compras mostra itens, quantidade de cada um, total, frete grátis acima de 100 reais e o cupom digitado. O que é estado e o que se calcula? <em>Confira:</em> o total não é estado. O “frete grátis” depende de quê? O que daria errado se o total fosse guardado à parte?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> O formulário avisa</h3><p> A pessoa 3 já pode mostrar o trabalho. O <code>Formulario</code> guarda o rascunho num estado só:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">const</span><span class="w"> </span><span class="nx">VAZIO</span><span class="o">:</span><span class="w"> </span><span class="kt">NovoChamado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">sala</span><span class="o">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="nx">problema</span><span class="o">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="nx">salaInteira</span><span class="o">:</span><span class="w"> </span><span class="kt">null</span><span class="p">,</span><span class="w"> </span><span class="nx">impede</span><span class="o">:</span><span class="w"> </span><span class="kt">null</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">Formulario</span><span class="p">({</span><span class="w"> </span><span class="nx">aoAbrir</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="nx">Props</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">novo</span><span class="p">,</span><span class="w"> </span><span class="nx">setNovo</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="nx">VAZIO</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">erros</span><span class="p">,</span><span class="w"> </span><span class="nx">setErros</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">&lt;</span><span class="nt">Erros</span><span class="p">&gt;({});</span>
+</pre></div>
+<p>Cada campo mostra o que está no estado e, quando muda, cria um objeto <strong>novo</strong>, com aquele pedaço trocado:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">&lt;</span><span class="nt">label</span><span class="w"> </span><span class="na">htmlFor</span><span class="o">=</span><span class="s">"sala"</span><span class="p">&gt;</span><span class="nx">Sala</span><span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span><span class="w"> </span><span class="na">id</span><span class="o">=</span><span class="s">"sala"</span><span class="w"> </span><span class="na">type</span><span class="o">=</span><span class="s">"text"</span><span class="w"> </span><span class="na">value</span><span class="o">=</span><span class="p">{</span><span class="nx">novo</span><span class="p">.</span><span class="nx">sala</span><span class="p">}</span>
+<span class="w">  </span><span class="na">aria-invalid</span><span class="o">=</span><span class="p">{</span><span class="nx">erros</span><span class="p">.</span><span class="nx">sala</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">undefined</span><span class="p">}</span><span class="w"> </span><span class="na">aria-describedby</span><span class="o">=</span><span class="s">"erro-sala"</span>
+<span class="w">  </span><span class="na">onChange</span><span class="o">=</span><span class="p">{(</span><span class="nx">evento</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setNovo</span><span class="p">({</span><span class="w"> </span><span class="p">...</span><span class="nx">novo</span><span class="p">,</span><span class="w"> </span><span class="nx">sala</span><span class="o">:</span><span class="w"> </span><span class="kt">evento.target.value</span><span class="w"> </span><span class="p">})}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"erro"</span><span class="w"> </span><span class="na">id</span><span class="o">=</span><span class="s">"erro-sala"</span><span class="p">&gt;{</span><span class="nx">erros</span><span class="p">.</span><span class="nx">sala</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</pre></div>
+<p>Faça o do problema, com <code>textarea</code>. Para as duas perguntas de sim ou não, use a peça <code>SimOuNao</code>, que já veio pronta. Leia o que ela recebe:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">&lt;</span><span class="nt">SimOuNao</span><span class="w"> </span><span class="na">nome</span><span class="o">=</span><span class="s">"impede"</span><span class="w"> </span><span class="na">pergunta</span><span class="o">=</span><span class="s">"Impede alguém de trabalhar?"</span><span class="w"> </span><span class="na">valor</span><span class="o">=</span><span class="p">{</span><span class="nx">novo</span><span class="p">.</span><span class="nx">impede</span><span class="p">}</span>
+<span class="w">  </span><span class="na">erro</span><span class="o">=</span><span class="p">{</span><span class="nx">erros</span><span class="p">.</span><span class="nx">impede</span><span class="p">}</span><span class="w"> </span><span class="na">aoMudar</span><span class="o">=</span><span class="p">{(</span><span class="nx">impede</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setNovo</span><span class="p">({</span><span class="w"> </span><span class="p">...</span><span class="nx">novo</span><span class="p">,</span><span class="w"> </span><span class="nx">impede</span><span class="w"> </span><span class="p">})}</span><span class="w"> </span><span class="p">/&gt;</span>
+</pre></div>
+<p>E o envio:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">function</span><span class="w"> </span><span class="nx">enviar</span><span class="p">(</span><span class="nx">evento</span><span class="o">:</span><span class="w"> </span><span class="kt">SubmitEvent</span><span class="p">&lt;</span><span class="nt">HTMLFormElement</span><span class="p">&gt;)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">evento</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">();</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">achados</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">conferir</span><span class="p">(</span><span class="nx">novo</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">setErros</span><span class="p">(</span><span class="nx">achados</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">Object</span><span class="p">.</span><span class="nx">keys</span><span class="p">(</span><span class="nx">achados</span><span class="p">).</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">aoAbrir</span><span class="p">(</span><span class="nx">novo</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">setNovo</span><span class="p">(</span><span class="nx">VAZIO</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<p>O tipo vem de <code>import { useState, type SubmitEvent } from "react";</code>. O formulário <strong>não sabe</strong> onde o chamado vai parar. Ele só avisa, por <code>aoAbrir</code>. Quem decide é o <code>App</code>, que passa a guardar a lista, porque a <code>Fila</code> também precisa dela:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">chamados</span><span class="p">,</span><span class="w"> </span><span class="nx">setChamados</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="nx">chamadosDeExemplo</span><span class="p">);</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">abrir</span><span class="p">(</span><span class="nx">novo</span><span class="o">:</span><span class="w"> </span><span class="kt">NovoChamado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">setChamados</span><span class="p">([...</span><span class="nx">chamados</span><span class="p">,</span><span class="w"> </span><span class="nx">abrirDeMentira</span><span class="p">(</span><span class="nx">novo</span><span class="p">,</span><span class="w"> </span><span class="nx">chamados</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">)]);</span>
+<span class="p">}</span>
+</pre></div>
+<p>O <code>abrirDeMentira</code> faz o papel da API: dá número, prioridade e prazo. No <a href="ds5.html">DS5</a>, ele vai para o lixo. <em>Confira:</em> envie vazio e veja quatro erros. Preencha e veja o chamado entrar na fila, no lugar certo.</p>
+<p>Agora quebre: troque o miolo do <code>abrir</code> por <code>chamados.push(...)</code> seguido de <code>setChamados(chamados)</code>. Nada aparece. O React compara a lista antiga com a nova e vê <strong>a mesma</strong> lista. Para ele, nada mudou. Estado não se mexe por dentro: troca-se por outro.</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">conferir na tela é gentileza; conferir na API é segurança</span></div>
+<p>A mensagem na tela chega na hora e poupa uma viagem. Mas quem usa o <code>curl</code> nem vê a sua tela. O <code>@Valid</code> do <a href="ds3.html">DS3</a> continua lá, e as duas conferências têm motivo.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Testar como quem usa</h3><p> Copie o <code>passo7/App.test.tsx</code> para <code>src</code>. Leia o primeiro teste. Ele não pergunta por estado nem por classe. Pergunta o que a <strong>pessoa</strong> vê: um item de lista, um botão com nome, um campo com rótulo.</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nx">test</span><span class="p">(</span><span class="s2">"formulário vazio mostra quatro erros e não abre nada"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">render</span><span class="p">(&lt;</span><span class="nt">App</span><span class="w"> </span><span class="p">/&gt;);</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">userEvent</span><span class="p">.</span><span class="nx">click</span><span class="p">(</span><span class="nx">screen</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s2">"button"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"Abrir chamado"</span><span class="w"> </span><span class="p">}));</span>
+<span class="w">  </span><span class="nx">expect</span><span class="p">(</span><span class="nx">screen</span><span class="p">.</span><span class="nx">getByText</span><span class="p">(</span><span class="s2">"Escreva a sala, como Lab 2 ou 105"</span><span class="p">)).</span><span class="nx">toBeVisible</span><span class="p">();</span>
+</pre></div>
+<p>Faltam dois, e são seus. Um digita <code>biblio</code> na busca e encontra um cartão só. O outro preenche tudo, abre e confere: quatro cartões, prioridade média e formulário limpo. <em>Dica:</em> <code>await userEvent.type(screen.getByLabelText("Sala"), "105")</code>. Para o Sim e o Não, procure primeiro o grupo: <code>screen.getByRole("group", { name: "Impede alguém de trabalhar?" })</code>, e use o <code>within</code>. <em>Confira:</em> <code>npm run teste</code> mostra <strong>7 testes</strong> certos.</p>
+<p>Se o <code>getByLabelText</code> não acha o campo, um leitor de tela também não acha. O teste difícil de escrever costuma avisar de uma tela difícil de usar.</p>
+<p>Abram o pedido, com <code>Closes</code>, um print da tela no celular e um no computador. Quem revisa usa <strong>só o teclado</strong>: <code>Tab</code>, espaço, setas e <code>Enter</code>. Deu para abrir um chamado?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Qual busca sobrevive se alguém trocar as cores e as classes da tela? (a) <code>getByRole("button", { name: "Emprestar" })</code>; (b) o terceiro <code>div</code> dentro do segundo; (c) <code>getByLabelText("Telefone")</code>; (d) o elemento com a classe <code>azul-grande</code>. <em>Confira:</em> duas sobrevivem. O que as duas têm em comum com uma pessoa usando a tela?</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Ateliê do TCC: fechar a entrega 7 e olhar para as peças</h3><p> Quatro aulas são do projeto do grupo.</p>
+<ol>
+<li><strong>Uma pessoa de fora (1ª e 2ª aulas).</strong> Alguém que nunca viu o sistema faz a tarefa principal, no aparelho de verdade. Ninguém do grupo fala nem aponta. Anotem onde ela parou, o que clicou errado e quanto tempo levou. Consertem <strong>uma</strong> coisa: a que mais a atrapalhou. O resto vira cartão, com tamanho.</li>
+<li><strong>O mapa das peças (3ª aula).</strong> Desenhem a tela principal como a <a href="ds4.html#figura-ds4-1">Figura DS4.1</a>: contornos, nomes e o que cada peça recebe. Isso vale em qualquer tecnologia, porque a repetição aparece em todas. Achem uma peça copiada em dois lugares e transformem em uma só.</li>
+<li><strong>Uma peça a mais (4ª aula).</strong> Quem quiser React no TCC faz <strong>uma</strong> tela nova nele, se a conta do <a href="ds2.html">DS2</a> permitir. Quem não quiser melhora a peça mais usada: o rótulo, a mensagem de erro, o uso pelo teclado. As duas escolhas valem o mesmo.</li>
+</ol>
+<p>Se a entrega 7 já saiu, a pessoa de fora testa a <strong>segunda</strong> tarefa mais importante.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm ci</code> para com erro de certificado</td>
+<td>A rede da escola inspeciona a conexão</td>
+<td><code>export NODE_USE_SYSTEM_CA=1</code> e tente de novo</td>
+</tr>
+<tr>
+<td><code>Found another Vite dev process</code> ou <code>Port 5173 is already in use</code></td>
+<td>Outro terminal já está com a tela ligada</td>
+<td>Use aquele, ou desligue com <code>Ctrl+C</code></td>
+</tr>
+<tr>
+<td>A tela fica branca</td>
+<td>Um componente quebrou ao desenhar</td>
+<td>Abra o Console do navegador. A primeira linha vermelha diz qual</td>
+</tr>
+<tr>
+<td>O componente aparece como etiqueta estranha, vazia</td>
+<td>O nome começa com letra minúscula</td>
+<td><code>Selo</code>, e não <code>selo</code></td>
+</tr>
+<tr>
+<td><code>Too many re-renders</code></td>
+<td><code>onClick={abrir()}</code> chama a função na hora de desenhar</td>
+<td><code>onClick={abrir}</code> ou <code>onClick={() =&gt; abrir(numero)}</code></td>
+</tr>
+<tr>
+<td>Clico, e nada muda</td>
+<td>O estado foi mexido por dentro, com <code>push</code> ou <code>=</code></td>
+<td>Crie outro: <code>[...lista, novo]</code>, <code>{ ...objeto, campo }</code></td>
+</tr>
+<tr>
+<td>A página recarrega ao enviar</td>
+<td>Faltou o <code>evento.preventDefault()</code></td>
+<td>Ponha na primeira linha do envio</td>
+</tr>
+<tr>
+<td><code>Objects are not valid as a React child</code></td>
+<td>Tentou mostrar um objeto inteiro</td>
+<td>Mostre um campo: <code>{chamado.sala}</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “faça um componente React com TypeScript que lista e filtra tarefas”. Procure três coisas no resultado. Há <code>any</code>? O filtro foi guardado num segundo estado, em vez de calculado? Aparece <code>useEffect</code> para algo que se calcula? São os três vícios mais comuns, porque há muito código assim na internet. Refaça a parte ruim e escreva, no pedido, o que a IA fez e o que você mudou.</p>
+<p>Um bom uso: cole <strong>um</strong> componente seu e peça “o que uma pessoa que usa leitor de tela não conseguiria fazer aqui?”. Depois confira com o teclado. A resposta é uma pista, e quem prova é o teste.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Abra um aplicativo de compras ou de vídeos e escolha uma tela cheia. Tire um print e circule as peças repetidas, com um nome para cada uma. Depois procure uma peça que aparece em <strong>duas telas diferentes</strong>. Se a cor dela mudasse amanhã, em quantos lugares a equipe mexeria?</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Componente</td>
+<td>Component</td>
+</tr>
+<tr>
+<td>Propriedades recebidas</td>
+<td>Props</td>
+</tr>
+<tr>
+<td>Estado</td>
+<td>State</td>
+</tr>
+<tr>
+<td>Desenhar a tela a partir dos dados</td>
+<td>Render</td>
+</tr>
+<tr>
+<td>Declarativo</td>
+<td>Declarative</td>
+</tr>
+<tr>
+<td>Tipo que aceita um valor ou outro</td>
+<td>Union type</td>
+</tr>
+<tr>
+<td>Chave da lista</td>
+<td>Key</td>
+</tr>
+<tr>
+<td>Manipulador de evento</td>
+<td>Event handler</td>
+</tr>
+<tr>
+<td>Que não se altera</td>
+<td>Immutable</td>
+</tr>
+<tr>
+<td>Tecnologia assistiva</td>
+<td>Assistive technology</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A técnica Carla quer ver a fila <strong>por sala</strong>: um título para cada sala e, embaixo, os cartões dela. Um botão alterna entre os dois jeitos, sem perder a busca digitada. Pense antes: quantos estados novos são necessários? Que função pura, testável sem tela, faz o agrupamento? <em>Confira:</em> as salas estão em ordem alfabética, sala sem chamado aberto não aparece, e há pelo menos um teste da função. Se você precisou mexer no <code>Cartao</code>, algo está no lugar errado.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ds4</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Componente ou etiqueta?</strong> Diga de quem é cada um: <code>&lt;Cartao /&gt;</code>, <code>&lt;li&gt;</code>, <code>&lt;App /&gt;</code>, <code>&lt;button&gt;</code>. <em>Confira:</em> a pista está na primeira letra.</li>
+<li><strong>Conserte de cabeça.</strong> O que falta ou sobra: (a) <code>&lt;img src="logo.png"&gt;</code>; (b) <code>&lt;p class="erro"&gt;Oi&lt;/p&gt;</code>; (c) <code>return &lt;h1&gt;A&lt;/h1&gt;&lt;p&gt;B&lt;/p&gt;</code>; (d) <code>&lt;Selo prioridade=alta /&gt;</code>. <em>Confira:</em> são quatro consertos diferentes.</li>
+<li><strong>O tipo do quê?</strong> Escreva um tipo com barras em pé para: os dias em que a cantina abre; o tamanho de uma camiseta; o resultado de um jogo. <em>Confira:</em> nenhum aceita um texto qualquer.</li>
+<li><strong>Estado ou conta?</strong> Num cronômetro: segundos passados; “faltam 10 segundos”; está pausado; minutos e segundos separados. <em>Confira:</em> dois são estado. Os outros saem deles.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>A mensagem vazia que ajuda.</strong> Hoje a fila sem resultado diz sempre a mesma frase. Faça duas: uma para “não há chamado aberto” e outra para “nada com este texto”, que repete o que a pessoa digitou. <em>Confira:</em> a 1.0 já fazia isso. A pessoa sabe o que tentar?</li>
+<li><strong>Cinco erros de propósito.</strong> Provoque cinco avisos <strong>diferentes</strong> do TypeScript, sem apagar arquivo. Anote o código do erro, a tradução e o que aconteceria na tela sem ele. <em>Confira:</em> pelo menos um deles o usuário só descobriria clicando.</li>
+<li><strong>O caminho do dado.</strong> Desenhe a viagem de um chamado novo, do clique em “Abrir” até o cartão, com o nome de cada função e componente. <em>Confira:</em> ele sobe uma vez e desce pelo menos duas.</li>
+<li><strong>Só com o teclado.</strong> Desligue o mouse e abra um chamado. Anote onde você se perdeu. Depois tire o <code>htmlFor</code> de um campo e clique no rótulo. <em>Confira:</em> o que deixou de funcionar? Para quem isso pesa mais?</li>
+<li><strong>A revisão do vizinho.</strong> Revise um componente de outra pessoa com três perguntas: os nomes das props dizem o que são? Há estado que se calcula? Há <code>any</code>? <em>Confira:</em> você deixou uma sugestão e um elogio, os dois com a linha apontada.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Por que não guardar no cartão?</strong> Alguém propõe que cada <code>Cartao</code> guarde o próprio chamado em estado. Escreva uma situação em que a tela mentiria. <em>Confira:</em> o seu exemplo tem dois lugares com a mesma informação.</li>
+<li><strong>React em todo lugar?</strong> O site de uma padaria tem uma página, com endereço, horário e três fotos. Escreva o que se ganha e o que se perde fazendo em React. <em>Confira:</em> a sua resposta fala do que o navegador precisa baixar antes de mostrar o horário.</li>
+<li><strong>Um código, várias casas.</strong> A mesma tela vai rodar no navegador do computador e no do celular. O React Native usa a mesma ideia e gera aplicativo. Procure na documentação dele: o que se aproveitaria do seu <code>regras.ts</code>? E do <code>Cartao.tsx</code>? <em>Confira:</em> um passa quase inteiro. O outro usa etiquetas que não existem lá.</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>A tela de papel.</strong> Desenhe a tela de um aplicativo de caronas e recorte as peças com a tesoura. Peças iguais ficam empilhadas. <em>Confira:</em> quantas pilhas? Escreva embaixo de cada uma o que ela recebe.</li>
+<li><strong>A receita e o bolo.</strong> Explique para alguém de casa a diferença entre dar ordens e descrever o resultado, com um exemplo de cozinha ou de mudança de móveis. <em>Confira:</em> a pessoa deu outro exemplo.</li>
+<li><strong>Ache a mentira.</strong> Em três sites ou aplicativos, procure uma tela que demorou a mostrar algo que você acabou de fazer, como um item apagado que continua lá. <em>Confira:</em> escreva qual parte da <a href="ds4.html#figura-ds4-2">Figura DS4.2</a> falhou.</li>
+<li><strong>O placar com três defeitos.</strong> Na pasta <code>lista</code>, rode <code>npm ci</code> e <code>npm run teste</code>. O <code>Placar.tsx</code>, de vôlei, falha em 3 dos 4 testes. Conserte um defeito por commit e explique cada um em uma linha. <em>Dica:</em> um deles é estado que devia ser conta. <em>Confira:</em> os 4 testes do placar passam, e o arquivo de teste não mudou.</li>
+<li><strong>O campo que conta.</strong> Crie o <code>lista/src/CampoContado.tsx</code>, que recebe <code>rotulo</code> e <code>limite</code>. Ele mostra o rótulo, um <code>textarea</code> e, num <code>role="status"</code>, “Faltam 10 letras” ou “Passou 2 letras”. Quando passa, o campo fica com <code>aria-invalid</code>. <em>Dica:</em> dois campos na mesma tela não podem ter o mesmo <code>id</code>. Procure o <code>useId</code>. <em>Confira:</em> os 6 testes dele passam.</li>
+<li><strong>A árvore humana, em trio e sem tela.</strong> Um é o <code>App</code>, outro é o <code>Formulario</code> e o terceiro é a <code>Fila</code>. O <code>App</code> tem a única lista, em papel. O <code>Formulario</code> só pode falar com o <code>App</code>. A <code>Fila</code> só mostra o que recebeu. Abram três chamados. <em>Confira:</em> a <code>Fila</code> e o <code>Formulario</code> nunca se falaram. Agora deixem a <code>Fila</code> guardar uma cópia e apaguem um chamado na do <code>App</code>.</li>
+<li><strong>Letra grande (no celular).</strong> Nos ajustes do telefone, aumente a letra ao máximo e abra três sites. <em>Confira:</em> em qual deles um botão sumiu ou um texto ficou cortado? O que a sua tela faz?</li>
+<li><strong>A pergunta da entrevista.</strong> “Qual é a diferença entre props e estado?” Responda em voz alta, em um minuto, com um exemplo do help desk. <em>Confira:</em> quem ouviu sabe dizer <strong>quem</strong> pode mudar cada um.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A horta da rua de baixo.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>Doze vizinhos cuidam de uma horta. Os seis recados estão no <code>oficina/RECADOS.md</code>. Comece de uma cópia da <code>tela</code>, sem os componentes do help desk.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Peças (10 min)</td>
+<td>A tela no papel, com contornos e o que cada peça recebe</td>
+<td>Todo recado aparece em alguma peça</td>
+</tr>
+<tr>
+<td>2. Tipos (10 min)</td>
+<td>O <code>tipos.ts</code>, com três canteiros inventados</td>
+<td>“Mais ou menos regado” é recusado pelo TypeScript</td>
+</tr>
+<tr>
+<td>3. Lista (20 min)</td>
+<td>Os canteiros, com quem precisa de água em destaque</td>
+<td>O destaque não é só pela cor</td>
+</tr>
+<tr>
+<td>4. Regar (15 min)</td>
+<td>Um botão muda <strong>um</strong> canteiro</td>
+<td>Os outros não mudaram, e a contagem acompanhou</td>
+</tr>
+<tr>
+<td>5. Filtro (10 min)</td>
+<td>Mostrar só os que precisam de água</td>
+<td>Quando não sobra nenhum, a tela diz algo útil</td>
+</tr>
+<tr>
+<td>6. Incluir (20 min)</td>
+<td>O formulário de um canteiro novo, com conferência</td>
+<td>Dá para usar só com o teclado</td>
+</tr>
+<tr>
+<td>7. A surpresa (15 min)</td>
+<td>Choveu. O que a tela oferece para não apertar doze botões?</td>
+<td>Um colega usou sem explicação e não regou nada por engano</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Por dentro da árvore.</strong> Instale a extensão React Developer Tools no seu navegador, em casa, e veja o estado da <code>Fila</code> mudar enquanto você digita. Extensão pede permissão: leia o que ela pede antes.</li>
+<li><strong>O pacote final.</strong> Rode <code>npm run build</code> e olhe a pasta <code>dist</code>. Quantos kB tem o JavaScript, e quanto disso é o React? O que muda para quem abre a página com internet lenta?</li>
+<li><strong>O desenho do dado.</strong> Leia <em>Thinking in React</em>, em <a href="https://react.dev/learn/thinking-in-react" rel="noopener">react.dev/learn/thinking-in-react</a>, e compare os cinco passos deles com o que o trio fez.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li><code>npm run tipos</code> não mostra nada, e não há <code>any</code> no código</li>
+<li><code>npm run teste</code> mostra 7 testes certos</li>
+<li>Cada pessoa do trio fez uma peça, e as portas foram combinadas antes</li>
+<li>Sei dizer por que <code>visiveis</code> não é estado</li>
+<li>Dá para abrir um chamado só com o teclado</li>
+<li>O pedido foi revisado, com prints do celular e do computador</li>
+<li>A <code>node_modules</code> não foi para o GitHub, e o <code>package-lock.json</code> foi</li>
+<li>Uma pessoa de fora usou o sistema do TCC, e o grupo consertou um problema</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que é um componente?</li>
+<li>Quem pode mudar uma prop: quem recebe ou quem passa?</li>
+<li>Para que serve o <code>key</code>?</li>
+<li>O que o <code>npm ci</code> garante para a equipe?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva o tipo das props e a primeira linha de um componente <code>Ingresso</code>, que recebe o nome do filme, a sessão e se é meia-entrada.</li>
+<li>Este código não atualiza a tela: <code>itens[0].feito = true; setItens(itens);</code>. Explique e corrija.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Se a tela já confere o formulário, a API pode confiar nela.” Responda com um exemplo do <a href="ds3.html">DS3</a>.</li>
+<li>A 1.0 fazia uma tela parecida sem nenhuma biblioteca. Em que momento o React passa a valer o que custa? Dê um sinal que se possa perceber no código.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — A peça da casa.</strong> Faça um componente em React para algo da sua vida: a escala da louça, a lista da feira, os dias de treino. Ele precisa ter props com tipo, um estado, uma lista com <code>key</code> e um teste. Entregue o código e um print. Nomes de verdade não entram.</p>
+<p><strong>Tarefa 2 — O relatório de quem viu de fora.</strong> Sobre o teste do ateliê: a tarefa pedida, quanto tempo levou, onde a pessoa parou, a frase dela que mais ensinou, o que vocês mudaram e um print de antes e depois. Junte o mapa das peças da tela principal. Não ponha o nome da pessoa.</p>
+<p><strong>Na correção, esteja pronto para:</strong> apontar no código onde fica a peça que você mudou e mostrar o que mais mudaria na tela se ela recebesse outro dado.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teste de verdade</td>
+<td>Alguém de fora usou, sem ajuda, e há tempo e lugar em que parou</td>
+</tr>
+<tr>
+<td>Mudança</td>
+<td>Responde ao que a pessoa viveu, com antes e depois</td>
+</tr>
+<tr>
+<td>Mapa das peças</td>
+<td>Cada peça tem nome e o que recebe, e a repetição foi apontada</td>
+</tr>
+<tr>
+<td>Clareza</td>
+<td>Outro grupo entende em dois minutos, sem dado pessoal</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ds4-1"><strong>Questão SAEP DS4.1 — Média.</strong> Numa tela em React, a função abaixo é chamada ao clicar em “Adicionar”. O item entra na lista, mas a tela não muda. O que corrige o problema?</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">function</span><span class="w"> </span><span class="nx">adicionar</span><span class="p">(</span><span class="nx">item</span><span class="o">:</span><span class="w"> </span><span class="kt">Item</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">itens</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">item</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">setItens</span><span class="p">(</span><span class="nx">itens</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<ul class="alternativas">
+<li><strong>A)</strong> Chamar <code>setItens(itens)</code> duas vezes, para o React perceber a mudança.</li>
+<li><strong>B)</strong> Declarar <code>itens</code> com <code>let</code>, para que ele possa ser alterado.</li>
+<li><strong>C)</strong> Trocar as duas linhas por <code>setItens([...itens, item])</code>, que entrega uma lista nova.</li>
+<li><strong>D)</strong> Recarregar a página depois do <code>push</code>, para que a lista seja desenhada.</li>
+</ul>
+<p class="questao" id="questao-saep-ds4-2"><strong>Questão SAEP DS4.2 — Difícil.</strong> Uma equipe divide uma tela de reservas entre três pessoas, que vão trabalhar ao mesmo tempo. A lista de reservas aparece numa tabela e também num resumo, e muda quando o formulário é enviado. Que combinação permite o trabalho em paralelo e mantém a tela coerente?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Cada componente guarda a sua cópia da lista, e a equipe junta tudo no fim.</li>
+<li><strong>B)</strong> O componente de cima guarda a lista e passa aos outros, com os tipos do que cada um recebe combinados antes.</li>
+<li><strong>C)</strong> Uma pessoa escreve a tela inteira num componente só, e as outras revisam.</li>
+<li><strong>D)</strong> A tabela guarda a lista, e o resumo e o formulário leem o que está escrito nela.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>React</strong>, <em>Quick Start</em> e <em>Thinking in React</em>, em <a href="https://react.dev/learn" rel="noopener">react.dev/learn</a>, em inglês. Há tradução em <a href="https://pt-br.react.dev" rel="noopener">pt-br.react.dev</a>.</li>
+<li><strong>TypeScript</strong>, <em>Everyday Types</em>, em <a href="https://typescriptlang.org/docs" rel="noopener">typescriptlang.org/docs</a>, em inglês: os tipos que se usam todo dia.</li>
+<li><strong>Testing Library</strong>, <em>Guiding Principles</em>, em <a href="https://testing-library.com" rel="noopener">testing-library.com</a>, em inglês: por que testar como quem usa.</li>
+<li><strong>Capítulos <a href="../especifico1/pa8.html">PA8</a> e <a href="../especifico1/pa9.html">PA9</a>, do Específico I</strong>: a página e a fila feitas à mão.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> Abra um chamado na tela nova e recarregue a página. Ele sumiu. A tela tem uma lista inventada, e a API tem um banco de verdade, e as duas nunca se falaram. No <a href="ds5.html">DS5</a> elas se encontram, e aparece o que a mentira escondia: a resposta demora, às vezes não vem, e a pessoa aperta o botão duas vezes. Antes da aula, responda por escrito: o que a tela deve mostrar <strong>enquanto</strong> espera?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Procure quem guarda o dado</span></div>
+<p>Em questões de tela, pergunte primeiro: onde mora a informação, e quantas cópias dela existem? Com uma cópia só, a tela é coerente. Se a alternativa cria uma segunda cópia, desconfie. E, se nada muda ao clicar, procure o valor que foi alterado por dentro.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ds3.html"><span>Anterior</span><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a><a class="prox" href="ds5.html"><span>Próximo</span><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A primeira peça</a></li><li class="n3"><a href="#passo-2">2. Uma peça que recebe dados</a></li><li class="n3"><a href="#passo-3">3. Os tipos necessários</a></li><li class="n3"><a href="#passo-4">4. Uma lista de peças</a></li><li class="n3"><a href="#passo-5">5. A tela que lembra</a></li><li class="n3"><a href="#passo-6">6. O formulário avisa</a></li><li class="n3"><a href="#passo-7">7. Testar como quem usa</a></li><li class="n3"><a href="#passo-8">8. Ateliê do TCC: fechar a entrega 7 e olhar para as peças</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html" aria-current="page"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

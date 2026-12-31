@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS5 A tela conversa com a API: buscar, enviar e avisar quando falha | Específico II</title>
+<meta name="description" content="DS5, A tela conversa com a API: buscar, enviar e avisar quando falha. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>DS5</span></p>
+<h1>A tela conversa com a API: buscar, enviar e avisar quando falha</h1>
+<dl><div><dt>Tempo</dt><dd>10 aulas</dd></div><div><dt>Habilidades</dt><dd>H180, H181</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O navegador barra a conversa</a></li><li class="n3"><a href="#passo-2">2. Um lugar só para falar com a API</a></li><li class="n3"><a href="#passo-3">3. Buscar quando a tela aparece</a></li><li class="n3"><a href="#passo-4">4. A recusa que parece sucesso</a></li><li class="n3"><a href="#passo-5">5. Enviar uma vez só</a></li><li class="n3"><a href="#passo-6">6. Quebrar de propósito</a></li><li class="n3"><a href="#passo-7">7. Testar o que é difícil de provocar</a></li><li class="n3"><a href="#passo-8">8. Ateliê do TCC: um dia ruim</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capDS05">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O Help Desk 2.0 <strong>de ponta a ponta</strong>: a pessoa abre um chamado na tela em React, a API em Spring Boot confere, e o PostgreSQL guarda. Recarregou a página, o chamado continua lá. E, quando algo falha, a tela diz o que houve, não perde o que foi escrito e oferece uma saída.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ds5.zip" download>Baixar os arquivos do DS5</a></p><details><summary>Ver a lista (14 arquivos)</summary><ul><li><a href="codigo/ds5/falhas/api-de-mentira.mjs">falhas/api-de-mentira.mjs</a></li><li><a href="codigo/ds5/falhas/atrapalhar.mjs">falhas/atrapalhar.mjs</a></li><li><a href="codigo/ds5/lista/package-lock.json">lista/package-lock.json</a></li><li><a href="codigo/ds5/lista/package.json">lista/package.json</a></li><li><a href="codigo/ds5/lista/src/Previsao.test.tsx">lista/src/Previsao.test.tsx</a></li><li><a href="codigo/ds5/lista/src/Previsao.tsx">lista/src/Previsao.tsx</a></li><li><a href="codigo/ds5/lista/src/preparar-testes.ts">lista/src/preparar-testes.ts</a></li><li><a href="codigo/ds5/lista/src/tentar.test.ts">lista/src/tentar.test.ts</a></li><li><a href="codigo/ds5/lista/tsconfig.json">lista/tsconfig.json</a></li><li><a href="codigo/ds5/lista/vite.config.ts">lista/vite.config.ts</a></li><li><a href="codigo/ds5/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ds5/oficina/api-lavanderia.mjs">oficina/api-lavanderia.mjs</a></li><li><a href="codigo/ds5/passo7/App.test.tsx">passo7/App.test.tsx</a></li><li><a href="codigo/ds5/passo7/api.test.ts">passo7/api.test.ts</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Você respondeu por escrito: o que a tela deve mostrar <strong>enquanto</strong> espera? Leiam três respostas. Agora duas perguntas piores. E se a resposta <strong>nunca</strong> vier? E se a pessoa, sem ver nada acontecer, apertar o botão cinco vezes?</p>
+<p>Pense no elevador. Você aperta, a luz acende, e você espera tranquilo. Se a luz não acendesse, apertaria de novo. A luz não faz o elevador chegar mais cedo. Ela conta que o pedido <strong>foi ouvido</strong>. É disso que este capítulo trata.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>No <code>helpdesk-app</code>, peguem o cartão, criem o ramo <code>tela-com-api</code> e deixem dois terminais abertos: <code>./mvnw spring-boot:run</code>, na pasta <code>api</code>, e <code>npm run dev</code>, na <code>tela</code>. A pasta <code>falhas</code> do capítulo vai para o <code>helpdesk-app</code>, ao lado delas. As pastas <code>lista</code> e <code>oficina</code> vão para uma <code>ds5</code>, no repositório de exercícios.</p>
+<p>Está em casa, sem Java ou sem banco? Rode <code>node falhas/api-de-mentira.mjs</code> no lugar da API. Ela cumpre o mesmo contrato e guarda tudo na memória.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> O navegador barra a conversa</h3><p> Com a tela aberta, vá ao Console do navegador e digite:</p>
+<div class="code js"><div class="cbar"><span>JavaScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s2">"http://127.0.0.1:8080/api/chamados"</span><span class="p">)</span>
+</pre></div>
+<div class="code plain"><pre tabindex="0">Access to fetch at 'http://127.0.0.1:8080/api/chamados' from origin 'http://127.0.0.1:5173'
+has been blocked by CORS policy ...
+</pre></div>
+<p>O <code>curl</code> conseguia. O navegador, não. Para ele, protocolo, endereço e porta formam a <strong>origem</strong>. A página veio da porta 5173 e quer ler dados da 8080: são origens diferentes. Sem essa barreira, um site qualquer aberto na outra aba leria os seus dados em outro sistema. Ela protege a <strong>pessoa</strong>, e não a API.</p>
+<p>Há dois caminhos. Um é a API avisar que confia naquela origem. O outro é não ter duas origens, e é o que faremos. No <code>vite.config.ts</code>, troque o <code>server</code>:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="w">  </span><span class="nx">server</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">host</span><span class="o">:</span><span class="w"> </span><span class="s2">"127.0.0.1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">port</span><span class="o">:</span><span class="w"> </span><span class="kt">5173</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">strictPort</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">proxy</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"/api"</span><span class="o">:</span><span class="w"> </span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">API</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">"http://127.0.0.1:8080"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">},</span>
+</pre></div>
+<p>A tela pede <code>/api/chamados</code> à própria origem, e o Vite <strong>repassa</strong> à API. Isso se chama <strong>proxy</strong>. Desligue e ligue o <code>npm run dev</code>, e tente no Console:</p>
+<div class="code js"><div class="cbar"><span>JavaScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s2">"/api/chamados"</span><span class="p">)).</span><span class="nx">json</span><span class="p">()</span>
+</pre></div>
+<p>São os chamados do banco. Dois <code>await</code>: um espera a resposta começar, e o outro espera o corpo inteiro.</p>
+<figure id="figura-ds5-1"><a aria-label="Ampliar a figura DS5.1" class="ampliar" href="figuras/figDS51.webp"><img alt="Quatro colunas: Tela, em React, porta 5173; Vite, que repassa o que começa com barra api; API, em Spring Boot, porta 8080; e Banco, PostgreSQL. Na ida: POST barra api barra chamados com JSON, o mesmo pedido, confere e grava, INSERT. Na volta: número 41, 201 e o chamado em JSON, a mesma resposta, mostra o chamado 41. Onde pode falhar: sem internet, o fetch lança erro; API desligada, chega 5xx; dados ruins, 400; banco fora, 500.. Um clique atravessa quatro partes. Cada uma falha do seu jeito." height="517" loading="lazy" src="figuras/figDS51.webp" width="1600"/></a><figcaption><b>Figura DS5.1</b> Um clique atravessa quatro partes. Cada uma falha do seu jeito.</figcaption></figure>
+<p><strong>Treino rápido (3 minutos).</strong> Mesma origem ou não? A página é <code>https://loja.com.br/carrinho</code>. (a) <code>https://loja.com.br/api/itens</code>; (b) <code>http://loja.com.br/api/itens</code>; (c) <code>https://api.loja.com.br/itens</code>; (d) <code>https://loja.com.br:8443/itens</code>. <em>Confira:</em> só uma é a mesma. O que muda em cada uma das outras?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Um lugar só para falar com a API</h3><p> Crie o <code>src/api.ts</code>. Nenhum outro arquivo da tela vai usar <code>fetch</code>:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Chamado</span><span class="p">,</span><span class="w"> </span><span class="nx">NovoChamado</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./tipos"</span><span class="p">;</span>
+
+<span class="cm">/** Faz um pedido e devolve o JSON da resposta. */</span>
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">pedir</span><span class="o">&lt;</span><span class="nx">Resposta</span><span class="o">&gt;</span><span class="p">(</span><span class="nx">endereco</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">opcoes</span><span class="o">:</span><span class="w"> </span><span class="kt">RequestInit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{})</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">Resposta</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">resposta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="nx">endereco</span><span class="p">,</span><span class="w"> </span><span class="nx">opcoes</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">resposta</span><span class="p">.</span><span class="nx">json</span><span class="p">()</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">Resposta</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">listarChamados</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">Chamado</span><span class="p">[]</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">pedir</span><span class="p">(</span><span class="s2">"/api/chamados"</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<p><code>&lt;Resposta&gt;</code> é um tipo que fica <strong>em aberto</strong>: quem chama diz qual é. O <code>listarChamados</code> promete <code>Chamado[]</code>, e o TypeScript encaixa. Você já viu isso no Java, em <code>List&lt;Chamado&gt;</code>.</p>
+<p>O <code>as Resposta</code> é uma <strong>promessa sua</strong>, e não uma conferência. O TypeScript não vê o que chega pela rede. Se a API trocar <code>sala</code> por <code>local</code>, ele não avisa. Por isso existe o contrato.</p>
+<p>Acrescente o <code>abrirChamado(novo: NovoChamado): Promise&lt;Chamado&gt;</code>. As opções do <code>POST</code>:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span>
+<span class="w">  </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s2">"POST"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"Content-Type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="kt">JSON.stringify</span><span class="p">(</span><span class="nx">novo</span><span class="p">),</span>
+<span class="p">}</span>
+</pre></div>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Buscar quando a tela aparece</h3><p> Se o <code>App</code> chamasse <code>listarChamados()</code> direto no corpo da função, pediria <strong>a cada desenho</strong>: a resposta muda o estado, que redesenha, que pede de novo, sem parar. O <code>useEffect</code> roda algo <strong>depois</strong> do desenho. A lista vazia no fim quer dizer “só na primeira vez”:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nx">useEffect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">carregar</span><span class="p">();</span>
+<span class="p">},</span><span class="w"> </span><span class="p">[]);</span>
+</pre></div>
+<p>Antes de escrever o <code>carregar</code>, pense no que o <code>App</code> guarda. Poderia ser uma lista, um “carregando” e uma mensagem de erro. São três estados soltos, e eles permitem absurdos: carregando <strong>e</strong> com erro <strong>e</strong> com lista. Diga em um tipo só o que pode acontecer:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kr">type</span><span class="w"> </span><span class="nx">Carga</span><span class="w"> </span><span class="o">=</span>
+<span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">fase</span><span class="o">:</span><span class="w"> </span><span class="s2">"carregando"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">fase</span><span class="o">:</span><span class="w"> </span><span class="s2">"falhou"</span><span class="p">;</span><span class="w"> </span><span class="nx">mensagem</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">fase</span><span class="o">:</span><span class="w"> </span><span class="s2">"pronto"</span><span class="p">;</span><span class="w"> </span><span class="nx">chamados</span><span class="o">:</span><span class="w"> </span><span class="kt">Chamado</span><span class="p">[]</span><span class="w"> </span><span class="p">};</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">carga</span><span class="p">,</span><span class="w"> </span><span class="nx">setCarga</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">&lt;</span><span class="nt">Carga</span><span class="p">&gt;({</span><span class="w"> </span><span class="nx">fase</span><span class="o">:</span><span class="w"> </span><span class="s2">"carregando"</span><span class="w"> </span><span class="p">});</span>
+
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">carregar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">setCarga</span><span class="p">({</span><span class="w"> </span><span class="nx">fase</span><span class="o">:</span><span class="w"> </span><span class="s2">"carregando"</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">setCarga</span><span class="p">({</span><span class="w"> </span><span class="nx">fase</span><span class="o">:</span><span class="w"> </span><span class="s2">"pronto"</span><span class="p">,</span><span class="w"> </span><span class="nx">chamados</span><span class="o">:</span><span class="w"> </span><span class="kt">await</span><span class="w"> </span><span class="nx">listarChamados</span><span class="p">()</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">erro</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">setCarga</span><span class="p">({</span><span class="w"> </span><span class="nx">fase</span><span class="o">:</span><span class="w"> </span><span class="s2">"falhou"</span><span class="p">,</span><span class="w"> </span><span class="nx">mensagem</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">erro</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="ne">Error</span><span class="p">).</span><span class="nx">message</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>Na tela, uma linha para cada fase:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span><span class="nx">carga</span><span class="p">.</span><span class="nx">fase</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"carregando"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">p</span><span class="w"> </span><span class="na">role</span><span class="o">=</span><span class="s">"status"</span><span class="p">&gt;</span><span class="nx">Buscando</span><span class="w"> </span><span class="nx">os</span><span class="w"> </span><span class="nx">chamados</span><span class="err">…</span><span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;}</span>
+<span class="p">{</span><span class="nx">carga</span><span class="p">.</span><span class="nx">fase</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"pronto"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">Fila</span><span class="w"> </span><span class="na">chamados</span><span class="o">=</span><span class="p">{</span><span class="nx">carga</span><span class="p">.</span><span class="nx">chamados</span><span class="p">}</span><span class="w"> </span><span class="p">/&gt;}</span>
+</pre></div>
+<p>Tente escrever <code>carga.chamados</code> sem o <code>carga.fase === "pronto"</code> antes. O TypeScript recusa: a lista só <strong>existe</strong> nessa fase. Faça a da falha, com <code>role="alert"</code>, a mensagem e um botão “Tentar de novo”, que chama o mesmo <code>carregar</code>. Depois do <code>Fila</code>, ponha um botão “Atualizar a fila”.</p>
+<figure id="figura-ds5-2"><a aria-label="Ampliar a figura DS5.2" class="ampliar" href="figuras/figDS52.webp"><img alt="Quatro quadros. Carregando: Buscando os chamados; a pergunta foi, e a resposta ainda não veio. Pronto: 3 chamados na fila; a resposta veio e serve. Pronto e vazio: Nenhum chamado aberto; a resposta veio, e não há nada. Falhou: Não consegui falar com o servidor, com o botão Tentar de novo; a resposta não veio, ou veio recusa. Embaixo: uma tela que busca dados tem quatro caras; a tela branca não é nenhuma delas.. Desenhe as quatro antes de programar. A maioria só pensa na segunda." height="434" loading="lazy" src="figuras/figDS52.webp" width="1600"/></a><figcaption><b>Figura DS5.2</b> Desenhe as quatro antes de programar. A maioria só pensa na segunda.</figcaption></figure>
+<p>Olhe o terminal da API. Aparecem <strong>dois</strong> pedidos ao abrir a tela. É o <code>StrictMode</code>, do <code>main.tsx</code>: durante o desenvolvimento, ele repete os efeitos para mostrar quem não aguenta ser repetido. No ar, é um só.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">torne o absurdo impossível de escrever</span></div>
+<p>Três estados soltos têm oito combinações, e só três fazem sentido. As outras cinco são defeitos à espera de um dia ruim. Um tipo com barras em pé permite só as que existem.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Um aplicativo de música mostra a letra da canção. Escreva o tipo <code>Letra</code>, com as fases possíveis. Pense: a canção pode não ter letra cadastrada. <em>Confira:</em> “não tem letra” é falha? A pessoa deve ver “Tentar de novo” nesse caso?</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> A recusa que parece sucesso</h3><p> Desligue a API com <code>Ctrl+C</code> e recarregue a tela. Aparece uma mensagem que ninguém entende, sobre JSON. E, com a API ligada, um chamado que ela recusou com 400 seria tratado como aberto. A documentação do <code>fetch</code> explica:</p>
+<blockquote>
+<p><em>“A fetch() promise only rejects when the request fails, for example, because of a badly-formed request URL or a network error. A fetch() promise does not reject if the server responds with HTTP status codes that indicate errors (404, 504, etc.).”</em></p>
+<p>MDN Web Docs, <em>Window: fetch() method</em>, por colaboradores da Mozilla, licença CC BY-SA 2.5.</p>
+</blockquote>
+<p>Palavras para ajudar: <em>rejects</em> é “lança o erro”, o que cai no <code>catch</code>; <em>does not reject</em> é “não lança”; <em>indicate errors</em> é “indicam erros”. <strong>Quem precisa olhar o código da resposta?</strong> Escreva a sua conclusão e complete o <code>pedir</code>:</p>
+<div class="code ts"><div class="cbar"><span>TypeScript</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">const</span><span class="w"> </span><span class="nx">PRAZO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">10</span><span class="nx">_000</span><span class="p">;</span>
+
+<span class="cm">/** A API não respondeu como devia. A mensagem já serve para mostrar a uma pessoa. */</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nx">FalhaDaApi</span><span class="w"> </span><span class="k">extends</span><span class="w"> </span><span class="ne">Error</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="cm">/** Verdadeiro quando não dá para saber se o pedido foi atendido. */</span>
+<span class="w">  </span><span class="nx">incerta</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
+
+<span class="w">  </span><span class="kr">constructor</span><span class="p">(</span><span class="nx">mensagem</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">incerta</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">super</span><span class="p">(</span><span class="nx">mensagem</span><span class="p">);</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="nx">incerta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">incerta</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">pedir</span><span class="o">&lt;</span><span class="nx">Resposta</span><span class="o">&gt;</span><span class="p">(</span><span class="nx">endereco</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">opcoes</span><span class="o">:</span><span class="w"> </span><span class="kt">RequestInit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{})</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">Resposta</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">resposta</span><span class="o">:</span><span class="w"> </span><span class="kt">Response</span><span class="p">;</span>
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">resposta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="nx">endereco</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">signal</span><span class="o">:</span><span class="w"> </span><span class="kt">AbortSignal.timeout</span><span class="p">(</span><span class="nx">PRAZO</span><span class="p">),</span><span class="w"> </span><span class="p">...</span><span class="nx">opcoes</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">FalhaDaApi</span><span class="p">(</span><span class="s2">"Não consegui falar com o servidor. Confira a internet."</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">resposta</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">500</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">FalhaDaApi</span><span class="p">(</span><span class="s2">"O servidor está com problemas. Tente de novo em um minuto."</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="c1">// aqui: se !resposta.ok, os dados foram recusados. A dúvida existe nesse caso?</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">resposta</span><span class="p">.</span><span class="nx">json</span><span class="p">()</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">Resposta</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+<p>O <code>signal</code> põe um <strong>prazo</strong>: depois de dez segundos sem resposta, o <code>fetch</code> desiste e cai no <code>catch</code>. Sem ele, a pessoa pode ficar olhando “Buscando…” para sempre.</p>
+<p><em>Confira:</em> com a API desligada, aparecem “O servidor está com problemas” e o botão. Ligue a API, aperte, e a fila volta. Você não recarregou a página.</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">a mensagem responde a três perguntas</span></div>
+<p>O que aconteceu? O que aconteceu com o <strong>meu</strong> trabalho? O que eu faço agora? “Erro 503” não responde a nenhuma. O código vai para o Console, para quem conserta. A frase é de quem usa.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> Enviar uma vez só</h3><p> No <code>App</code>, o <code>abrir</code> agora espera a API e acrescenta o que <strong>ela</strong> devolveu, com o número do banco:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">abrir</span><span class="p">(</span><span class="nx">novo</span><span class="o">:</span><span class="w"> </span><span class="kt">NovoChamado</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">aberto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">abrirChamado</span><span class="p">(</span><span class="nx">novo</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">setCarga</span><span class="p">((</span><span class="nx">atual</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">    </span><span class="nx">atual</span><span class="p">.</span><span class="nx">fase</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"pronto"</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">fase</span><span class="o">:</span><span class="w"> </span><span class="s2">"pronto"</span><span class="p">,</span><span class="w"> </span><span class="nx">chamados</span><span class="o">:</span><span class="w"> </span><span class="p">[...</span><span class="nx">atual</span><span class="p">.</span><span class="nx">chamados</span><span class="p">,</span><span class="w"> </span><span class="nx">aberto</span><span class="p">]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">atual</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<p>Enquanto a resposta vinha, a lista pode ter mudado. Por isso, o <code>setCarga</code> recebe uma <strong>função</strong>, que parte do valor de agora, e não do valor de quando a pessoa clicou.</p>
+<p>No <code>Formulario</code>, a porta muda: <code>aoAbrir: (novo: NovoChamado) =&gt; Promise&lt;void&gt;</code>. Repare que o <code>tsc</code> aponta quem precisa mudar junto. Entram dois estados, <code>enviando</code> e <code>falha</code>, e o fim do <code>enviar</code>, que agora é <code>async</code>:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nx">setFalha</span><span class="p">(</span><span class="s2">""</span><span class="p">);</span>
+<span class="nx">setEnviando</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">aoAbrir</span><span class="p">(</span><span class="nx">novo</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">setNovo</span><span class="p">(</span><span class="nx">VAZIO</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">erro</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">setFalha</span><span class="p">((</span><span class="nx">erro</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="ne">Error</span><span class="p">).</span><span class="nx">message</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">setEnviando</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="p">{</span><span class="nx">falha</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">p</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="s">"erro"</span><span class="w"> </span><span class="na">role</span><span class="o">=</span><span class="s">"alert"</span><span class="p">&gt;{</span><span class="nx">falha</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;}</span>
+<span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">type</span><span class="o">=</span><span class="s">"submit"</span><span class="w"> </span><span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="nx">enviando</span><span class="p">}&gt;{</span><span class="nx">enviando</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">"Abrindo…"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">"Abrir chamado"</span><span class="p">}&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+</pre></div>
+<p>O <code>setNovo(VAZIO)</code> está <strong>dentro</strong> do <code>try</code>. Se falhar, o que a pessoa escreveu continua lá. E o <code>finally</code> acende o botão de novo, dando certo ou não.</p>
+<p>No <code>dados.ts</code>, apague o <code>abrirDeMentira</code> e o que só ele usava. A lista inventada fica, porque os testes precisam dela. Abra um chamado, recarregue a página e veja no editor SQL do Neon. Está lá, com número, prioridade e hora.</p>
+<p><strong>Treino rápido (4 minutos).</strong> Uma pessoa preencheu um currículo de vinte campos, enviou, e a rede caiu. Diga o que a tela deve fazer com: (a) os vinte campos; (b) o botão; (c) a mensagem. <em>Confira:</em> o que ela sentiria se os campos sumissem? Onde, no código do Passo 5, isso está decidido?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Quebrar de propósito</h3><p> Falha que ninguém provocou é falha que ninguém testou. O <code>atrapalhar.mjs</code> fica entre a tela e a API e estraga o caminho. Num terceiro terminal:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">node<span class="w"> </span>falhas/atrapalhar.mjs<span class="w"> </span>lento
+</pre></div>
+<p>E, no terminal da tela, <code>Ctrl+C</code> e:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nv">API</span><span class="o">=</span>http://127.0.0.1:8090<span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>dev
+</pre></div>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Modo</th>
+<th scope="col">O que faz</th>
+<th scope="col">O que a tela deve mostrar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lento</code></td>
+<td>Segura cada resposta por 4 segundos</td>
+<td>“Buscando…”, e “Abrindo…” com o botão apagado</td>
+</tr>
+<tr>
+<td><code>erro</code></td>
+<td>Responde 503 a tudo</td>
+<td>A mensagem e o “Tentar de novo”</td>
+</tr>
+<tr>
+<td><code>mudo</code></td>
+<td>Entrega o pedido e corta a conversa <strong>antes da resposta</strong></td>
+<td>?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nos dois primeiros, confira a tabela. No <code>lento</code>, tente clicar cinco vezes. Agora o <code>mudo</code>, o mais traiçoeiro. Com o <code>lento</code> ligado, abra a tela, para ter a fila. Troque o <code>lento</code> pelo <code>mudo</code>, sem recarregar a página, e abra um chamado.</p>
+<p>A tela diz que o servidor está com problemas. Uma pessoa normal tentaria de novo. Antes, volte a tela para a API de verdade e olhe a fila. <strong>O chamado está lá.</strong> O pedido chegou, foi gravado, e só a resposta se perdeu. Quem repetisse abriria dois.</p>
+<p>A tela não tem como saber. Mas pode ser <strong>honesta</strong>. É para isso que serve o <code>incerta</code>. No <code>catch</code> do formulário:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="kd">const</span><span class="w"> </span><span class="nx">incerta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">erro</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="nx">FalhaDaApi</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">erro</span><span class="p">.</span><span class="nx">incerta</span><span class="p">;</span>
+<span class="nx">setFalha</span><span class="p">((</span><span class="nx">erro</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="ne">Error</span><span class="p">).</span><span class="nx">message</span>
+<span class="w">  </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="nx">incerta</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">" Antes de repetir, atualize a fila: ele pode ter sido aberto."</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">""</span><span class="p">));</span>
+</pre></div>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">repetir uma leitura é seguro; repetir uma gravação, não</span></div>
+<p>Pedir a lista dez vezes não muda nada. Abrir dez vezes abre dez. Uma operação que se pode repetir sem mudar o resultado é <strong>idempotente</strong>. <code>GET</code> tem de ser. <code>POST</code>, em geral, não é. Por isso o “Tentar de novo” da fila pode ser apertado à vontade, e repetir o envio do formulário pede atenção.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Testar o que é difícil de provocar</h3><p> Copie os arquivos do <code>passo7</code> para <code>src</code>, por cima do <code>App.test.tsx</code> antigo. Agora o <code>fetch</code> é um dublê, e cada teste diz o que ele responde:</p>
+<div class="code tsx"><div class="cbar"><span>React (TSX)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nx">test</span><span class="p">(</span><span class="s2">"se o envio falha, o que foi escrito continua lá"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">responde</span><span class="p">(</span><span class="nx">chamadosDeExemplo</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">render</span><span class="p">(&lt;</span><span class="nt">App</span><span class="w"> </span><span class="p">/&gt;);</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">screen</span><span class="p">.</span><span class="nx">findByRole</span><span class="p">(</span><span class="s2">"list"</span><span class="p">);</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">preencher</span><span class="p">();</span>
+<span class="w">  </span><span class="nx">responde</span><span class="p">({</span><span class="w"> </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="kt">503</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="mf">503</span><span class="p">);</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">userEvent</span><span class="p">.</span><span class="nx">click</span><span class="p">(</span><span class="nx">screen</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s2">"button"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"Abrir chamado"</span><span class="w"> </span><span class="p">}));</span>
+<span class="w">  </span><span class="nx">expect</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">screen</span><span class="p">.</span><span class="nx">findByRole</span><span class="p">(</span><span class="s2">"alert"</span><span class="p">)).</span><span class="nx">toHaveTextContent</span><span class="p">(</span><span class="s2">"ele pode ter sido aberto"</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">expect</span><span class="p">(</span><span class="nx">screen</span><span class="p">.</span><span class="nx">getByLabelText</span><span class="p">(</span><span class="s2">"Sala"</span><span class="p">)).</span><span class="nx">toHaveValue</span><span class="p">(</span><span class="s2">"105"</span><span class="p">);</span>
+<span class="p">});</span>
+</pre></div>
+<p>O <code>findBy</code> <strong>espera</strong> aparecer; o <code>getBy</code> exige que já esteja lá. Faltam dois testes, e são seus. No primeiro, sem servidor, a tela explica, e “Tentar de novo” traz a fila. <em>Dica:</em> <code>servidor.mockRejectedValueOnce(new TypeError("Failed to fetch"))</code>. No segundo, enquanto espera, o botão não aceita outro clique. <em>Dica:</em> <code>servidor.mockReturnValueOnce(new Promise(() =&gt; {}))</code> nunca responde. <em>Confira:</em> <code>npm run teste</code> mostra <strong>10 testes</strong> certos, e o <code>npm run tipos</code>, nada.</p>
+<p>Abram o pedido com um print de cada cara da <a href="ds5.html#figura-ds5-2">Figura DS5.2</a>. Quem revisa roda o modo <code>mudo</code> e lê a mensagem em voz alta. Fez sentido para quem não programa?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Pode repetir sozinho, sem perguntar à pessoa? (a) Buscar o saldo. (b) Fazer uma transferência. (c) Carregar uma foto do perfil para <strong>ver</strong>. (d) Marcar uma notificação como lida. <em>Confira:</em> a (b) não pode, de jeito nenhum. A (d) pode, embora grave. Por quê?</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Ateliê do TCC: um dia ruim</h3><p> Três aulas são do projeto do grupo. O congelamento está perto, e um sistema que só funciona em dia bom não aguenta uma demonstração.</p>
+<ol>
+<li><strong>As quatro caras (1ª aula).</strong> Para cada tela do caminho principal, preencham: o que aparece carregando, pronto, vazio e quando falha. Onde a resposta for “nada” ou “tela branca”, nasce um cartão.</li>
+<li><strong>O dia ruim (2ª aula).</strong> Desliguem o servidor no meio do uso. Ponham o celular em modo avião. Apertem o botão cinco vezes. Fechem a aba durante o envio. Anotem o que se perdeu e o que se repetiu. Se o projeto conversa por HTTP, o <code>atrapalhar.mjs</code> serve: troquem nele a porta 8080 pela de vocês.</li>
+<li><strong>Consertar o que perde trabalho (3ª aula).</strong> A ordem é esta: primeiro o que <strong>perde</strong> o que a pessoa escreveu; depois o que <strong>duplica</strong>; por fim, a mensagem confusa. O que não couber até o congelamento vai para a lista de limites conhecidos, com uma frase honesta.</li>
+</ol>
+<p>Usem só dados inventados, no servidor de teste. Quebrar de propósito o sistema de outra pessoa, sem ela saber, não é teste.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Unexpected token '&lt;', "&lt;!DOCTYPE "... is not valid JSON</code></td>
+<td>Veio uma página no lugar do JSON: o endereço não começa com <code>/api</code>, ou o <code>vite.config.ts</code> mudou e o Vite não foi religado</td>
+<td>Confira na aba Rede qual endereço foi pedido</td>
+</tr>
+<tr>
+<td><code>blocked by CORS policy</code></td>
+<td>O <code>fetch</code> usa o endereço completo, com a porta 8080</td>
+<td>Use só <code>/api/...</code></td>
+</tr>
+<tr>
+<td><code>ECONNREFUSED</code> no terminal do Vite</td>
+<td>A API está desligada</td>
+<td>Ligue a API. A tela deve mostrar a falha</td>
+</tr>
+<tr>
+<td>A tela pede sem parar</td>
+<td>Faltou o <code>[]</code> no <code>useEffect</code></td>
+<td>Ponha, e veja o terminal da API sossegar</td>
+</tr>
+<tr>
+<td>Dois pedidos ao abrir</td>
+<td><code>StrictMode</code>, só no desenvolvimento</td>
+<td>Nada. Se atrapalha, o efeito é que precisa melhorar</td>
+</tr>
+<tr>
+<td>415 no <code>POST</code></td>
+<td>Faltou o <code>Content-Type</code></td>
+<td>Veja o Passo 2</td>
+</tr>
+<tr>
+<td>O botão fica em “Abrindo…” para sempre</td>
+<td>O <code>setEnviando(false)</code> não está no <code>finally</code></td>
+<td>Mude de lugar</td>
+</tr>
+<tr>
+<td><code>API=... npm run dev</code> não funciona</td>
+<td>O terminal é o PowerShell</td>
+<td>Use o Git Bash</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Peça a uma IA: “faça um componente React que busca uma lista de uma API”. Passe pelas quatro caras. Ela mostra algo quando falha? Olha o <code>resposta.ok</code>? Tem prazo? Costuma faltar pelo menos um dos três, porque o exemplo curto só mostra o dia bom. Peça o que faltou, <strong>pelo nome</strong>, e compare com o seu <code>api.ts</code>.</p>
+<p>Ela também é boa para imaginar desastres. Descreva a sua tela, sem dado de ninguém, e peça “dez jeitos de isto dar errado na mão de uma pessoa apressada”. Escolha dois e prove, com o <code>atrapalhar.mjs</code> ou com um teste, se acontecem.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Ligue o modo avião e use três aplicativos. Em cada um, tente fazer algo que precise de internet. Qual explicou bem? Qual guardou o que você fez e enviou depois? Qual mostrou uma roda girando para sempre? Tire um print do melhor e do pior.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Origem</td>
+<td>Origin</td>
+</tr>
+<tr>
+<td>Compartilhamento entre origens</td>
+<td>Cross-origin resource sharing (CORS)</td>
+</tr>
+<tr>
+<td>Intermediário que repassa</td>
+<td>Proxy</td>
+</tr>
+<tr>
+<td>Promessa de resposta futura</td>
+<td>Promise</td>
+</tr>
+<tr>
+<td>Efeito</td>
+<td>Effect</td>
+</tr>
+<tr>
+<td>Tipo em aberto</td>
+<td>Generic type</td>
+</tr>
+<tr>
+<td>Prazo de espera</td>
+<td>Timeout</td>
+</tr>
+<tr>
+<td>Que se pode repetir sem mudar o resultado</td>
+<td>Idempotent</td>
+</tr>
+<tr>
+<td>Tentar de novo</td>
+<td>Retry</td>
+</tr>
+<tr>
+<td>De ponta a ponta</td>
+<td>End to end</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A técnica Carla deixa a fila aberta o dia todo. Faça a lista se atualizar sozinha a cada trinta segundos, <strong>sem</strong> piscar “Buscando…”, sem perder a busca digitada e parando quando a tela é fechada. Se uma atualização falhar, a lista antiga continua, com um aviso discreto de que está velha. <em>Dica:</em> <code>setInterval</code>, <code>clearInterval</code> e a função que um <code>useEffect</code> pode devolver, para limpar. <em>Confira:</em> desligue a API e espere. O que Carla lê?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ds5</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>De quem é a cara?</strong> Diga a fase da tela: (a) “Você ainda não tem amigos por aqui”; (b) uma barra cinza que pisca; (c) “Verifique sua conexão”; (d) doze fotos. <em>Confira:</em> é uma de cada. A (a) é falha?</li>
+<li><strong>Quem respondeu?</strong> Diga onde o pedido parou, na <a href="ds5.html#figura-ds5-1">Figura DS5.1</a>: (a) 400; (b) o <code>fetch</code> lançou erro; (c) 500, com <code>connection refused</code> do banco no terminal; (d) um 5xx, sem nada no terminal da API. <em>Confira:</em> na (d), a API nem ficou sabendo.</li>
+<li><strong>Ponha em ordem.</strong> Embaralhado: mostra o chamado; <code>INSERT</code>; a pessoa clica; <code>@Valid</code> confere; o botão apaga; <code>JSON.stringify</code>; o botão acende; 201. <em>Confira:</em> o botão apaga <strong>antes</strong> de o pedido sair.</li>
+<li><strong>Traduza a mensagem.</strong> Reescreva para quem usa: (a) <code>NetworkError</code>; (b) <code>HTTP 409 Conflict</code>, numa reserva de quadra; (c) <code>null</code>. <em>Confira:</em> cada uma diz o que houve e o que fazer.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>A aba Rede.</strong> Abra as ferramentas do navegador, na aba Rede, e abra um chamado. Anote método, endereço, código, tempo e o corpo enviado. <em>Confira:</em> o corpo não tem <code>prioridade</code>. Quem a decidiu?</li>
+<li><strong>Tire uma peça.</strong> Num ramo descartável, tire um de cada vez: o <code>finally</code>, o <code>disabled</code>, o <code>[]</code> do efeito. Preveja, rode e anote. <em>Confira:</em> dois dão um teste vermelho. O terceiro se denuncia de outro jeito: os testes não terminam. Pare com <code>Ctrl+C</code> e explique.</li>
+<li><strong>O campo que a API recusou.</strong> Mude só na tela o limite da sala para 60 letras e envie uma com 50. <em>Confira:</em> a mensagem ajuda a pessoa a achar o campo? Escreva o que a API precisaria mandar. É o assunto do <a href="ds7.html">DS7</a>.</li>
+<li><strong>A mensagem do 404.</strong> Hoje, qualquer recusa diz “confira o que foi escrito”. Invente um pedido em que essa frase estaria errada e proponha outra. <em>Confira:</em> o seu <code>pedir</code> continua num lugar só.</li>
+<li><strong>O contrato quebrado.</strong> Na <code>api-de-mentira.mjs</code>, troque <code>venceEm</code> por <code>vence</code>, em todo o arquivo, e use-a no lugar da API. O que a tela mostra? E o Console? <em>Confira:</em> o TypeScript não avisou. Escreva em uma frase por quê. Desfaça.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>A busca que some.</strong> Digite na busca e aperte “Atualizar a fila”. O texto digitado desaparece. Por quê? <em>Dica:</em> na fase “carregando”, a <code>Fila</code> sai da tela, e o estado dela vai junto. Proponha <strong>dois</strong> consertos e diga o preço de cada um. <em>Confira:</em> um deles muda onde o estado mora.</li>
+<li><strong>Como não duplicar.</strong> A tela é honesta, mas o risco continua. Imagine que cada formulário nasce com um código único, enviado junto com o pedido. Como a API usaria esse código para não abrir dois? <em>Confira:</em> a sua resposta diz onde ele fica guardado e o que a API responde na segunda vez.</li>
+<li><strong>Pessimista ou otimista.</strong> O “curtir” de uma rede social acende na hora, antes de a resposta chegar. O nosso formulário espera. Escreva quando cada jeito serve e o que o primeiro precisa fazer se falhar. <em>Confira:</em> você usaria o jeito otimista num pagamento?</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>A tira em quadrinhos.</strong> Desenhe em seis quadros a viagem de um pedido que foi gravado e cuja resposta se perdeu. Dê falas às quatro partes. <em>Confira:</em> quem lê entende por que a tela não tem culpa.</li>
+<li><strong>A coleção de avisos.</strong> Junte cinco mensagens de erro de sites, aplicativos ou máquinas e dê a cada uma de zero a três pontos, pelas três perguntas do Passo 4. <em>Confira:</em> reescreva a pior.</li>
+<li><strong>Quanto demora?</strong> Com a aba Rede aberta, anote o tempo de cinco sites. A partir de quantos segundos você sentiu vontade de clicar de novo? <em>Confira:</em> compare com o prazo de dez segundos do nosso <code>pedir</code>. Você o mudaria?</li>
+<li><strong>A previsão com três defeitos.</strong> Na pasta <code>lista</code>, rode <code>npm ci</code> e <code>npm run teste</code>. O <code>Previsao.tsx</code> funciona num dia bom e falha em 3 dos 4 testes. Conserte um defeito por commit, dizendo o que a pessoa via. <em>Dica:</em> uma cidade pode ter <code>&amp;</code> no nome. Procure o <code>encodeURIComponent</code>. <em>Confira:</em> os 4 passam, e o teste não mudou.</li>
+<li><strong>O insistente.</strong> Crie o <code>lista/src/tentar.ts</code>, com <code>tentar(tarefa, vezes, espera)</code>. Ela repete uma leitura que falhou até <code>vezes</code> tentativas e espera entre elas 1, 2, 4… segundos. Se nenhuma der certo, lança o último erro. O <code>espera</code> é a função que dorme: o teste entrega uma de mentira, para não gastar tempo. <em>Confira:</em> os 5 testes de <code>tentar</code> passam. Por que esperar cada vez <strong>mais</strong> ajuda um servidor cansado?</li>
+<li><strong>O telefone com defeito, em trio e sem tela.</strong> A tela fala com a API só por bilhetes, levados pelo carteiro, que é o terceiro. Em segredo, o carteiro perde <strong>uma</strong> ida e <strong>uma</strong> volta. Abram quatro chamados. <em>Confira:</em> quantos a API gravou, e quantos a tela acha que gravou? Inventem uma regra que resolva.</li>
+<li><strong>O túnel (no celular).</strong> Num lugar de sinal ruim, ou ligando e desligando o modo avião, mande uma mensagem num aplicativo de conversa. Observe os sinais ao lado dela. <em>Confira:</em> quantas fases diferentes você viu? Escreva o tipo, com barras em pé.</li>
+<li><strong>A pergunta da entrevista.</strong> “O que acontece quando eu clico em Enviar?” Responda em voz alta, em dois minutos, do clique ao banco e de volta. <em>Confira:</em> você citou pelo menos um jeito de falhar e o que a tela faz.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A lavanderia do conjunto.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>Os seis recados estão no <code>oficina/RECADOS.md</code>. A API já existe: é o <code>api-lavanderia.mjs</code>, e o contrato está no alto do arquivo. Desligue a sua API antes, porque ela usa a mesma porta. Comece de uma cópia da <code>tela</code>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. As caras (10 min)</td>
+<td>As quatro caras da tela, no papel</td>
+<td>O recado 5 está atendido</td>
+</tr>
+<tr>
+<td>2. <code>api.ts</code> (15 min)</td>
+<td>Os tipos e os dois pedidos, com uma frase para cada recusa</td>
+<td>400, 404 e 409 dizem coisas diferentes</td>
+</tr>
+<tr>
+<td>3. Lista (15 min)</td>
+<td>As máquinas, com a hora em que cada uma libera</td>
+<td>Aparece <code>15:30</code>, e não a data inteira</td>
+</tr>
+<tr>
+<td>4. Usar (20 min)</td>
+<td>Botões de 30 e de 60 minutos</td>
+<td>O recado 6 está atendido, sem ninguém explicar</td>
+</tr>
+<tr>
+<td>5. Chegaram antes (15 min)</td>
+<td>Abra duas abas e use a mesma máquina nas duas</td>
+<td>A segunda explica <strong>e</strong> mostra a situação de verdade</td>
+</tr>
+<tr>
+<td>6. Dia ruim (10 min)</td>
+<td>Os três modos do <code>atrapalhar.mjs</code></td>
+<td>Nenhum deixa a tela branca</td>
+</tr>
+<tr>
+<td>7. A surpresa (15 min)</td>
+<td>Querem reservar pelo telefone, de casa, com o nome do morador. O que falta hoje para isso ser justo e seguro?</td>
+<td>Um colega achou um jeito de trapacear na sua proposta</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>A outra saída do Passo 1.</strong> Procure <code>@CrossOrigin</code> na documentação do Spring e faça a tela funcionar sem o proxy, num ramo descartável. Que origem você liberou? Por que <code>*</code> seria uma má ideia num sistema com login?</li>
+<li><strong>Conferir o que chega.</strong> Escreva <code>ehChamado(valor: unknown): valor is Chamado</code>, que confere os campos de verdade, e use no <code>api.ts</code>. O exercício 9 agora avisa <strong>onde</strong>?</li>
+<li><strong>O próximo degrau.</strong> Leia a primeira página da documentação do <strong>TanStack Query</strong>. Que problemas deste capítulo ele já resolve? Em que momento a equipe deveria adotá-lo?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>Um chamado aberto na tela aparece no banco e sobrevive ao recarregar</li>
+<li>Só o <code>api.ts</code> usa <code>fetch</code></li>
+<li>As quatro caras da tela existem, com print no pedido</li>
+<li>Se o envio falha, nada do que foi escrito se perde</li>
+<li>Testei os modos <code>lento</code>, <code>erro</code> e <code>mudo</code>, e sei explicar o <code>mudo</code></li>
+<li>10 testes certos, e o <code>npm run tipos</code> em silêncio</li>
+<li>A senha do banco está só na API: nada de <code>.env</code> na <code>tela</code></li>
+<li>O grupo do TCC consertou o que perdia trabalho e anotou os limites</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que forma a origem de um endereço?</li>
+<li>O <code>fetch</code> lança erro quando a API responde 404?</li>
+<li>Para que serve o <code>[]</code> no fim do <code>useEffect</code>?</li>
+<li>O que é uma operação idempotente?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Escreva as fases de uma tela que mostra o resultado de um exame, sabendo que ele pode “ainda não estar pronto”.</li>
+<li>Este código tem dois problemas: <code>setSalvando(true); await salvar(); setSalvando(false); limpar();</code>. Aponte e corrija.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“A nossa internet é boa, então não precisamos tratar falha.” Responda com duas falhas deste capítulo que não têm nada a ver com internet.</li>
+<li>Uma loja cobrou duas vezes o mesmo pedido. A equipe diz que “o cliente clicou duas vezes”. De quem é a responsabilidade, e o que você mudaria na tela e na API?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — O diário de um dia ruim.</strong> Escolha um aplicativo ou site que você usa e provoque três falhas <strong>inofensivas</strong>, só na sua conta: sem sinal, campo vazio, voltar no meio. Para cada uma, um print sem dado pessoal, a fase em que a tela estava e a sua versão da mensagem.</p>
+<p><strong>Tarefa 2 — O caminho principal aguenta.</strong> Termine o ateliê: a tabela das quatro caras do caminho principal, três falhas provocadas, com o que aconteceu antes e depois do conserto, e a lista de limites conhecidos. Cada limite diz o que a pessoa deve fazer se topar com ele.</p>
+<p><strong>Na correção, esteja pronto para:</strong> ver o servidor ser desligado na sua frente, no meio do uso, e explicar o que a tela mostra e o que foi gravado.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>As quatro caras</td>
+<td>Existem no sistema, e não só na tabela</td>
+</tr>
+<tr>
+<td>Trabalho protegido</td>
+<td>Uma falha no envio não apaga nem duplica o que a pessoa fez</td>
+</tr>
+<tr>
+<td>Mensagens</td>
+<td>Dizem o que houve e o que fazer, sem código nem susto</td>
+</tr>
+<tr>
+<td>Limites</td>
+<td>São verdadeiros, específicos e dizem uma saída</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ds5-1"><strong>Questão SAEP DS5.1 — Média.</strong> Uma tela em React envia uma inscrição com <code>fetch</code>. A API recusou os dados e respondeu 400, mas a tela mostrou “Inscrição feita!”. O código usa <code>try</code> e <code>catch</code>, e a mensagem de sucesso está logo depois do <code>await fetch(...)</code>. Qual é a causa?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> O navegador bloqueou a resposta, porque a tela e a API têm origens diferentes.</li>
+<li><strong>B)</strong> O <code>fetch</code> só lança erro quando o pedido não se completa, e ninguém conferiu o código da resposta.</li>
+<li><strong>C)</strong> A API deveria responder 200 com a palavra “erro” no corpo, para cair no <code>catch</code>.</li>
+<li><strong>D)</strong> O <code>await</code> não esperou a resposta chegar, e a mensagem apareceu antes da hora.</li>
+</ul>
+<p class="questao" id="questao-saep-ds5-2"><strong>Questão SAEP DS5.2 — Difícil.</strong> Um aplicativo de doação envia um <code>POST</code> que registra o valor. Com a rede instável, o prazo se esgota e nenhuma resposta chega. O que o aplicativo deve fazer?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Avisar que não é possível saber se a doação foi registrada e oferecer a consulta antes de repetir.</li>
+<li><strong>B)</strong> Repetir o <code>POST</code> sozinho até receber uma resposta, para não perder a doação.</li>
+<li><strong>C)</strong> Mostrar que a doação falhou e limpar o formulário, para a pessoa começar de novo.</li>
+<li><strong>D)</strong> Mostrar que a doação foi feita, porque o pedido já tinha saído do aparelho.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>React</strong>, <em>Synchronizing with Effects</em> e <em>You Might Not Need an Effect</em>, em <a href="https://react.dev/learn" rel="noopener">react.dev/learn</a>, em inglês. O segundo evita metade dos erros do primeiro.</li>
+<li><strong>MDN Web Docs</strong>, em <a href="https://developer.mozilla.org/pt-BR" rel="noopener">developer.mozilla.org/pt-BR</a>: procure “Usando Fetch” e “CORS”.</li>
+<li><strong>Vite</strong>, <em>Server Options</em>, em <a href="https://vite.dev" rel="noopener">vite.dev</a>, em inglês: a opção <code>server.proxy</code>.</li>
+<li><strong>Capítulo <a href="../especifico1/pa10.html">PA10</a>, do Específico I</strong>: a mesma conversa, com a página e o servidor feitos à mão.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> Abra a tela e responda: <strong>quem</strong> abriu esses chamados? O sistema não sabe. Qualquer pessoa que chegue ao endereço vê tudo e abre em nome de ninguém. No <a href="ds6.html">DS6</a>, a porta ganha fechadura: conta, senha protegida e sessão. Antes da aula, pense: se alguém roubasse a tabela de usuários do banco, o que você <strong>não</strong> gostaria que estivesse escrito nela?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Siga o pedido com o dedo</span></div>
+<p>Em questões de integração, desenhe a linha: tela, rede, API, banco. Marque até onde o pedido chegou e onde a resposta parou. Só então leia as alternativas. As erradas quase sempre culpam uma parte por onde ele nem passou, ou afirmam ter certeza do que não dá para saber.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ds4.html"><span>Anterior</span><b>DS4</b> React com TypeScript: a tela feita de componentes</a><a class="prox" href="ds6.html"><span>Próximo</span><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. O navegador barra a conversa</a></li><li class="n3"><a href="#passo-2">2. Um lugar só para falar com a API</a></li><li class="n3"><a href="#passo-3">3. Buscar quando a tela aparece</a></li><li class="n3"><a href="#passo-4">4. A recusa que parece sucesso</a></li><li class="n3"><a href="#passo-5">5. Enviar uma vez só</a></li><li class="n3"><a href="#passo-6">6. Quebrar de propósito</a></li><li class="n3"><a href="#passo-7">7. Testar o que é difícil de provocar</a></li><li class="n3"><a href="#passo-8">8. Ateliê do TCC: um dia ruim</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html" aria-current="page"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

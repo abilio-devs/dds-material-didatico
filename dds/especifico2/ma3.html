@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MA3 Do chamado ao conserto: reproduzir, corrigir e publicar | Específico II</title>
+<meta name="description" content="MA3, Do chamado ao conserto: reproduzir, corrigir e publicar. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-geral" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="./">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>MA3</span></p>
+<h1>Do chamado ao conserto: reproduzir, corrigir e publicar</h1>
+<dl><div><dt>Tempo</dt><dd>8 aulas</dd></div><div><dt>Habilidades</dt><dd>H168, H169, H170</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Ver com os próprios olhos</a></li><li class="n3"><a href="#passo-2">2. O vermelho primeiro</a></li><li class="n3"><a href="#passo-3">3. Chegar à linha</a></li><li class="n3"><a href="#passo-4">4. Desde quando?</a></li><li class="n3"><a href="#passo-5">5. O balde ou o telhado</a></li><li class="n3"><a href="#passo-6">6. Os irmãos</a></li><li class="n3"><a href="#passo-7">7. Agora, a casa de vocês</a></li><li class="n3"><a href="#passo-8">8. Até o ar</a></li><li class="n3"><a href="#passo-9">9. Fechar o ciclo</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capMA03">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>Um <strong>defeito real consertado e no ar</strong>, do recado de quem reclamou até o aviso de que acabou. E, junto dele, um <strong>teste que impede a volta</strong>: se alguém repetir o erro daqui a um ano, a esteira para antes de publicar.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ma3.zip" download>Baixar os arquivos do MA3</a></p><details><summary>Ver a lista (13 arquivos)</summary><ul><li><a href="codigo/ma3/casa/CHAMADO-63.md">casa/CHAMADO-63.md</a></li><li><a href="codigo/ma3/casa/EXPLORAR.md">casa/EXPLORAR.md</a></li><li><a href="codigo/ma3/casa/Guarda.test.tsx">casa/Guarda.test.tsx</a></li><li><a href="codigo/ma3/casa/RELATO-modelo.md">casa/RELATO-modelo.md</a></li><li><a href="codigo/ma3/lista/bissecao.py">lista/bissecao.py</a></li><li><a href="codigo/ma3/lista/test_bissecao.py">lista/test_bissecao.py</a></li><li><a href="codigo/ma3/lista/test_limpar.py">lista/test_limpar.py</a></li><li><a href="codigo/ma3/mural/criar_treino.py">mural/criar_treino.py</a></li><li><a href="codigo/ma3/mural/test_guarda.py">mural/test_guarda.py</a></li><li><a href="codigo/ma3/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ma3/oficina/painel.py">oficina/painel.py</a></li><li><a href="codigo/ma3/oficina/painel_defeito.py">oficina/painel_defeito.py</a></li><li><a href="codigo/ma3/oficina/provas.py">oficina/provas.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Uma goteira pinga no meio da sala. Alguém põe um balde. O chão seca, a reclamação acaba, e o telhado continua furado.</p>
+<p>Quem conserta telhado sabe outra coisa: a água quase nunca entra em cima do pingo. Ela entra lá longe, escorre pela madeira e cai onde dá. Quem tapa só o lugar do pingo volta na próxima chuva.</p>
+<p>Com sistema é igual. O chamado conta onde <strong>pingou</strong>. O conserto acontece onde a água <strong>entrou</strong>. Hoje vocês fazem o caminho inteiro.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copiem a pasta <code>codigo-MA3</code> para <code>ma3</code>, no repositório de exercícios. O mural de treino precisa de uma pasta <strong>fora</strong> dele, porque é um repositório separado. Copiem o <code>mural/criar_treino.py</code> para uma pasta vazia, ao lado, e rodem ali:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">python<span class="w"> </span>criar_treino.py
+<span class="nb">cd</span><span class="w"> </span>treino
+git<span class="w"> </span>log<span class="w"> </span>--oneline
+python<span class="w"> </span>-m<span class="w"> </span>pytest
+python<span class="w"> </span>servidor.py
+</pre></div>
+<p>Nasce um projeto pequeno, o <strong>mural de chamados</strong>, com nove commits, da versão 1.0 à 1.1. Os 3 testes passam. Abram <code>http://127.0.0.1:8090</code>. O endereço só funciona no computador de vocês.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> Ver com os próprios olhos</h3><p> O chamado 41 diz: “quando eu escrevo com aspas, a página fica torta”. Antes de abrir o código, <strong>reproduzam</strong>. Abram os três chamados do mural. Um deles aparece cortado. Qual?</p>
+<p>Agora procurem a <strong>menor receita</strong> que mostra o defeito. Tirem uma coisa de cada vez: precisa ser aquele computador? Precisa ser a palavra “Enter”? Precisam ser duas aspas? No começo do <code>ma3/notas.md</code>, escrevam:</p>
+<ul>
+<li><strong>O que eu fiz</strong>, em até três passos.</li>
+<li><strong>O que eu esperava.</strong></li>
+<li><strong>O que aconteceu.</strong></li>
+<li><strong>Onde não acontece.</strong> Esta linha é a que mais ajuda. Na fila, o mesmo texto aparece inteiro.</li>
+</ul>
+<p><em>Confira:</em> passem a receita a um colega que não viu nada. Ele chega ao defeito sem perguntar?</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">sem reproduzir, não conserte</span></div>
+<p>Quem mexe sem ver o defeito não tem como saber se o consertou. Se não conseguir reproduzir, volte ao <a href="ma1.html">MA1</a>: pergunte o aparelho, a hora e o texto exato. “Aqui funciona” não fecha chamado nenhum.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Três receitas para o mesmo defeito. Qual é a melhor? (a) “Às vezes, o total sai errado.” (b) “Com dois itens iguais no carrinho, o total conta um só. Com itens diferentes, soma certo.” (c) “Entrei, cliquei em vários produtos, voltei, mudei o endereço, e o total ficou estranho.” <em>Confira:</em> o que a (b) tem que as outras não têm?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> O vermelho primeiro</h3><p> Copiem o <code>mural/test_guarda.py</code> para dentro da pasta <code>treino</code>. No lugar do <code>raise</code>, escrevam <strong>uma</strong> linha de <code>assert</code>. Ela deve dizer que a página contém o texto do problema inteiro, com as aspas escritas do jeito seguro, que é <code>&amp;quot;</code>:</p>
+<div class="code plain"><pre tabindex="0">A tecla &amp;quot;Enter&amp;quot; afunda
+</pre></div>
+<p>Rodem só ele, com <code>python -m pytest test_guarda.py</code>. Ele <strong>falha</strong>. Ótimo: a receita agora é um programa, e roda em um segundo. Não consertem ainda, e não façam commit dele.</p>
+<p><em>Confira:</em> leiam a mensagem. Ele falhou pelo motivo certo ou por um erro de digitação? Um teste que falha por engano também fica vermelho.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Chegar à linha</h3><p> O defeito aparece no navegador. Mas o texto passou por vários lugares até lá. Em vez de ler tudo, <strong>cortem o caminho ao meio</strong> e perguntem: aqui ainda está certo?</p>
+<ol>
+<li>Nos dados, em <code>dados.py</code>, o texto está inteiro?</li>
+<li>Na página que o servidor mandou, está inteiro? Cliquem com o botão direito e escolham <strong>Exibir código-fonte da página</strong>. Procurem por <code>value=</code>.</li>
+<li>Na tela, está cortado.</li>
+</ol>
+<figure id="figura-ma3-1"><a aria-label="Ampliar a figura MA3.1" class="ampliar" href="figuras/figMA31.webp"><img alt="O caminho de um texto com aspas. Primeiro, o que a pessoa escreveu: A tecla, aspas, Enter, aspas, afunda. Depois, o que o programa montou: value igual, aspas, A tecla, aspas, e o resto. A segunda aspa fecha o campo. Por último, o que a tela mostra: só A tecla. Embaixo, a mesma viagem com as aspas trocadas por um código chega inteira.. O navegador não errou. Ele obedeceu à página que recebeu." height="611" loading="lazy" src="figuras/figMA31.webp" width="1600"/></a><figcaption><b>Figura MA3.1</b> O navegador não errou. Ele obedeceu à página que recebeu.</figcaption></figure>
+<p>As aspas de quem escreveu fecharam as aspas da página. Dali em diante, o navegador leu “Enter” como se fosse código. O nome disso é <strong>injeção</strong>: um texto de fora que sai do lugar de texto. Achem a função e a linha, e anotem as duas.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">escapar</span></div>
+<p>Cinco caracteres têm papel no HTML: <code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code>, <code>"</code> e <code>'</code>. <strong>Escapar</strong> é trocá-los por códigos que o navegador mostra sem obedecer. O Python já traz pronto: <code>from html import escape</code>. O texto guardado não muda. A troca acontece na <strong>saída</strong>, na hora de montar a página.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Uma nota fiscal sai com o nome “Jo?o”. No banco, está “João”. No arquivo que vai para a impressora, já está “Jo?o”. (a) O defeito está antes ou depois do arquivo? (b) Qual é a próxima pergunta? <em>Confira:</em> quanto do sistema você descartou sem ler nenhum código?</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Desde quando?</h3><p> Na 1.0 funcionava. Na 1.1, não. No meio, há oito mudanças. Ler uma por uma dá certo com oito, e não dá com oitocentas. O Git corta ao meio por vocês, e o teste do Passo 2 responde no lugar de gente:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>bisect<span class="w"> </span>start<span class="w"> </span>v1.1<span class="w"> </span>v1.0
+git<span class="w"> </span>bisect<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q<span class="w"> </span>test_guarda.py
+git<span class="w"> </span>bisect<span class="w"> </span>reset
+</pre></div>
+<p>A primeira linha diz: na <code>v1.1</code> está ruim, e na <code>v1.0</code> está bom, nessa ordem. O <code>bisect</code> volta no tempo, testa e corta de novo.</p>
+<figure id="figura-ma3-2"><a aria-label="Ampliar a figura MA3.2" class="ampliar" href="figuras/figMA32.webp"><img alt="Nove caixas em fila, uma por commit, da versão 1.0 à 1.1. O primeiro teste cai na quinta caixa, e passa. O segundo, na sétima, e falha. O terceiro, na sexta, e falha. A sexta caixa é a primeira ruim.. Três testes, e o culpado apareceu entre oito mudanças. Entre mil, seriam dez." height="610" loading="lazy" src="figuras/figMA32.webp" width="1600"/></a><figcaption><b>Figura MA3.2</b> Três testes, e o culpado apareceu entre oito mudanças. Entre mil, seriam dez.</figcaption></figure>
+<p>A ajuda do próprio Git explica assim:</p>
+<blockquote>
+<p><em>“Then <code>git bisect</code> picks a commit between those two endpoints and asks you whether the selected commit is ‘good’ or ‘bad’. It continues narrowing down the range until it finds the exact commit that introduced the change.”</em></p>
+<p>Documentação do Git, <code>git-bisect</code>. Licença GPL 2.0.</p>
+</blockquote>
+<p><em>Palavras para ajudar:</em> <em>picks</em> é escolhe; <em>endpoints</em>, as duas pontas; <em>whether</em>, se; <em>narrowing down the range</em>, estreitando o intervalo. <em>Pergunta:</em> quem respondeu “good” ou “bad” no caso de vocês?</p>
+<p>Olhem a mudança com <code>git show</code> e os sete primeiros caracteres do código dela. A frase do commit diz: “O problema agora dá para copiar com um clique”. A pessoa quis <strong>ajudar</strong>. No caminho, o <code>escape</code> que existia sumiu.</p>
+<p><em>Confira:</em> o <code>test_guarda.py</code> nem existia naquela época. Como ele rodou em commits antigos? Pista: o que o <code>git status</code> diz dele?</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">o commit, e não a pessoa</span></div>
+<p>O <code>git blame</code> mostra quem escreveu cada linha, e o nome dele não ajuda. Use para descobrir <strong>por que</strong> a linha mudou, e com quem conversar. “A mudança do dia 6 tirou a proteção” resolve. “Foi você que quebrou” faz a pessoa esconder a próxima.</p>
+</div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O balde ou o telhado</h3><p> Três equipes mexeram no chamado 41. Nas três, a página parou de entortar:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Equipe</th>
+<th scope="col">O que fez</th>
+<th scope="col">O que sobrou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Proibiu aspas no formulário</td>
+<td>A pessoa não consegue contar o que houve</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Trocou <code>"</code> por <code>'</code> ao montar a página</td>
+<td>O texto muda, e o <code>&lt;</code> continua passando</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Escapou o texto na saída</td>
+<td>Nada: qualquer texto chega inteiro</td>
+</tr>
+</tbody>
+</table></div>
+<p>A e B tratam o <strong>sintoma</strong>. A C trata a <strong>causa</strong>. Para ver a diferença, abram este endereço no mural, inteiro:</p>
+<div class="code plain"><pre tabindex="0">http://127.0.0.1:8090/busca?q=&lt;img src=x onerror="document.title='entrei'"&gt;
+</pre></div>
+<p>Olhem o título da aba. Um <strong>texto</strong> digitado na busca virou <strong>programa</strong>. Aqui ele só troca um título. Num sistema com contas, poderia agir com o nome de quem está olhando a página. Por isso, o que parecia uma página torta é uma <strong>falha de segurança</strong>, a que o <a href="ts7.html">TS7</a> chamou de XSS. A prioridade muda na hora.</p>
+<p>Usem esse tipo de texto <strong>só</strong> no mural e no Help Desk de vocês. No sistema dos outros, só com autorização por escrito. A regra do <a href="ts7.html">TS7</a> não tem exceção.</p>
+<p>Agora consertem, na <code>detalhe</code>, uma linha só. O teste fica verde.</p>
+<p><em>Confira:</em> alguém sugeriu guardar o texto já escapado no banco, “para resolver de uma vez”. O que apareceria na mensagem de celular, que não é uma página?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Balde ou telhado? (a) O relatório trava com mais de mil linhas, e a equipe avisa: “peça de 900 em 900”; (b) um campo aceita data vazia, e a equipe passa a exigir a data; (c) o sistema cai toda noite, e alguém programa um religamento às 3h. <em>Confira:</em> algum balde é aceitável por uma semana? O que precisa estar escrito junto?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Os irmãos</h3><p> Quem esqueceu uma vez costuma esquecer duas. Procurem, no <code>paginas.py</code>, todo texto que vem de fora e entra na página:</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0">git<span class="w"> </span>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"{"</span><span class="w"> </span>paginas.py
+</pre></div>
+<p>O endereço do Passo 5 já entregou um irmão. Há outro, que nenhuma tela usa ainda. Escrevam um teste para cada um, vejam o vermelho e só então consertem.</p>
+<p>No fim, rodem <strong>tudo</strong>, e não só os testes novos. Um conserto que quebra outra coisa se chama <strong>regressão</strong>. Aí sim, façam o commit: conserto e testes juntos, com o porquê na mensagem.</p>
+<p><em>Confira:</em> o <code>{chamado['numero']}</code> também entra sem <code>escape</code>. É um irmão? Quem escolhe esse valor?</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> Agora, a casa de vocês</h3><p> O Help Desk 2.0 resiste ao chamado 41? O React escapa todo texto que aparece entre chaves. Mas “eu acho que resiste” não é resposta de quem mantém um sistema.</p>
+<ol>
+<li>Copiem o <code>casa/Guarda.test.tsx</code> para <code>tela/src</code> e rodem <code>npm run teste</code>. Ele passa.</li>
+<li>Um teste que nasce verde ainda não provou nada. No <code>Cartao.tsx</code>, troquem <strong>por um minuto</strong> o miolo do <code>Link</code> por <code>dangerouslySetInnerHTML={{ __html: chamado.problema }}</code>. Dois casos ficam vermelhos. O nome da propriedade já é o aviso.</li>
+<li>Desfaçam com <code>git restore src/Cartao.tsx</code>. O guarda fica.</li>
+</ol>
+<p>Depois, peguem <strong>um defeito de verdade</strong> da fila de vocês. Escolham pequeno: que caiba em duas aulas, da receita ao ar. A fila não tem nenhum? Há dois caminhos: os quinze minutos do <code>casa/EXPLORAR.md</code> ou o chamado 63, que está no <code>casa/CHAMADO-63.md</code> e existe na 2.0 do livro.</p>
+<p>Façam o caminho inteiro num ramo, com o nome do conserto:</p>
+<ul>
+<li>A receita, com a linha “onde não acontece”.</li>
+<li>O teste vermelho, a causa e o conserto pequeno.</li>
+<li>Os irmãos, e todos os testes de novo.</li>
+</ul>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">conserto não é faxina</span></div>
+<p>No meio do conserto, vocês vão ver nomes feios e código repetido. Anotem e deixem para outro pedido. Quem revisa precisa enxergar a linha que resolve. E, se for preciso voltar, volta só ela.</p>
+</div>
+<p><em>Confira:</em> contem as linhas mudadas, fora os testes. Passou de vinte? O defeito era grande ou entrou outra coisa junto?</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Até o ar</h3><p> O conserto no computador de vocês não ajuda ninguém. A estrada já existe, do <a href="ds13.html">DS13</a>:</p>
+<ol>
+<li>A Issue tem a receita e o número do chamado. O pedido de revisão diz a causa em uma frase e traz <code>Closes #</code> com o número da Issue.</li>
+<li>Quem revisa roda a receita. Depois tira o conserto, por um minuto, e vê o teste ficar vermelho.</li>
+<li>É só conserto: a versão passa de 2.0.0 para <strong>2.0.1</strong>, no <code>pom.xml</code>, no <code>package.json</code> e no <code>CHANGELOG.md</code>, na língua de quem usa. O <code>conferir_versao.py</code> confere os três.</li>
+<li>Esteira verde, junta na <code>main</code>, e a publicação começa.</li>
+<li>O <code>conferir_no_ar.py</code> diz que a versão certa está lá. Então repitam a receita <strong>no endereço de verdade</strong>, no telefone.</li>
+<li>A etiqueta <code>v2.0.1</code> vai no commit que está no ar.</li>
+</ol>
+<p>Escrevam, <strong>antes</strong> de juntar, como se volta. Se a receita falhar no ar, voltem primeiro e investiguem depois.</p>
+<p><strong>Treino rápido (3 minutos).</strong> É sexta-feira, 17h. Dois consertos estão prontos: (a) um texto errado na tela de ajuda; (b) uma falha que deixa ver o chamado dos outros. Qual sai hoje? <em>Confira:</em> o que você precisa ter combinado para publicar o segundo com calma?</p>
+<h3 class="passo" id="passo-9"><span class="num">9</span> Fechar o ciclo</h3><p> Falta quem pediu. A equipe avisa, com as palavras de quem abriu o chamado, e não com as de vocês: “A busca agora acha vídeo com ou sem acento. Pode testar?”. O chamado fecha <strong>quando a pessoa confirma</strong>.</p>
+<p>Escrevam a linha no <code>docs/manutencao.md</code>. A corrente do <a href="ma2.html">MA2</a> fica completa: chamado, Issue, pedido, versão, aviso.</p>
+<p>Por fim, o <strong>relato</strong>, no <code>casa/RELATO-modelo.md</code>, em meia página. A pergunta mais importante é: <strong>por que ninguém percebeu antes?</strong> No mural, todos os testes usavam textos sem aspas. A resposta aponta o que mudar no jeito de trabalhar, e não quem castigar.</p>
+<p><em>Confira:</em> a resposta de vocês é “faltou atenção”? Atenção sempre falta um dia. Escrevam o que passa a existir para não depender dela.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Aqui funciona”, e o chamado volta</td>
+<td>Ninguém reproduziu com o texto da pessoa</td>
+<td>Peça o texto exato, o aparelho e a hora</td>
+</tr>
+<tr>
+<td>O teste novo já nasce verde</td>
+<td>Ele não testa o defeito</td>
+<td>Tire o conserto e veja o vermelho</td>
+</tr>
+<tr>
+<td>O <code>bisect</code> acusa um commit sem sentido</td>
+<td>As duas pontas trocadas, ou o teste falha por outro motivo</td>
+<td><code>git bisect reset</code>. Primeiro a ruim, depois a boa</td>
+</tr>
+<tr>
+<td><code>HEAD detached</code> depois do <code>bisect</code></td>
+<td>A volta no tempo não terminou</td>
+<td><code>git bisect reset</code></td>
+</tr>
+<tr>
+<td>Aparece <code>&amp;quot;</code> escrito na tela</td>
+<td>O texto foi escapado duas vezes</td>
+<td>Escape uma vez só, na saída</td>
+</tr>
+<tr>
+<td>Consertou, e outra tela quebrou</td>
+<td>Só o teste novo foi rodado</td>
+<td>Rode todos antes do pedido</td>
+</tr>
+<tr>
+<td>Está na <code>main</code>, e a pessoa ainda vê o erro</td>
+<td>A publicação não acabou, ou o telefone guardou a versão antiga</td>
+<td><code>conferir_no_ar.py</code>, e recarregue a página</td>
+</tr>
+<tr>
+<td>O pedido tem 400 linhas para um conserto</td>
+<td>Entrou faxina junto</td>
+<td>Separe em dois pedidos</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Uma IA conserta rápido, e por isso mesmo é preciso provar. Dê a ela a <strong>receita</strong> e o <strong>teste vermelho</strong>, e não “arruma isso”. Depois pergunte: “que outra explicação caberia nesses mesmos fatos?”. Desconfie quando ela mudar o teste para ele passar, ou proibir as aspas em vez de escapar.</p>
+<p>Quem assina o conserto é você. Se não souber explicar por que a linha nova resolve, ainda não acabou. E não cole senha, chave ou dado de gente na conversa.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Escolha um aplicativo que você usa e que tenha <strong>notas da versão</strong>, na loja. Leia as três últimas. Quantas dizem só “correções de erros e melhorias”? Reescreva uma, inventando um conserto que você, como usuário, gostaria de ler.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reproduzir</td>
+<td>To reproduce</td>
+</tr>
+<tr>
+<td>Receita (passos para reproduzir)</td>
+<td>Steps to reproduce</td>
+</tr>
+<tr>
+<td>Causa raiz</td>
+<td>Root cause</td>
+</tr>
+<tr>
+<td>Contornar, dar um jeito provisório</td>
+<td>Workaround</td>
+</tr>
+<tr>
+<td>Conserto</td>
+<td>Fix, patch</td>
+</tr>
+<tr>
+<td>Conserto urgente</td>
+<td>Hotfix</td>
+</tr>
+<tr>
+<td>Regressão</td>
+<td>Regression</td>
+</tr>
+<tr>
+<td>Escapar o texto</td>
+<td>To escape, output encoding</td>
+</tr>
+<tr>
+<td>Dividir ao meio</td>
+<td>To bisect</td>
+</tr>
+<tr>
+<td>Relato sem culpados</td>
+<td>Blameless postmortem</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>O defeito que <strong>some quando você olha</strong>. Um sistema de chamados perde um registro por semana. Nunca acontece no teste. Os recados dizem: foi perto das 7h30, foi numa segunda, a pessoa clicou duas vezes. Escrevam três explicações possíveis e, para cada uma, a experiência mais barata que a derruba. Digam também o que o sistema deveria <strong>anotar</strong> a partir de hoje para a próxima vez ensinar algo. <em>Confira:</em> alguma explicação de vocês sobrevive a todas as experiências? É por ela que se começa.</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ma3</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Completa ou não?</strong> “O botão de salvar não funciona no telefone.” Que duas linhas faltam nessa receita? <em>Confira:</em> use as quatro linhas do Passo 1.</li>
+<li><strong>Quantos cortes?</strong> Um defeito apareceu entre 64 commits. De quantos testes o <code>bisect</code> precisa, mais ou menos? <em>Confira:</em> divida por dois até sobrar um.</li>
+<li><strong>O que aparece?</strong> O programa manda <code>&amp;lt;b&amp;gt;oi&amp;lt;/b&amp;gt;</code> para o navegador. O que a pessoa lê? <em>Confira:</em> abra num arquivo <code>.html</code>.</li>
+<li><strong>Sintoma ou causa?</strong> (a) “A lista veio vazia”; (b) “a busca compara com e sem acento”; (c) “o total saiu negativo”. <em>Confira:</em> qual delas dá para consertar?</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>A menor receita.</strong> Um colega diz: “abri três abas, mudei a letra, escrevi <em>café com leite</em> na busca e travou”. Escreva a ordem em que você tiraria cada coisa. <em>Confira:</em> você tira uma de cada vez?</li>
+<li><strong>O sexto teste.</strong> Acrescente ao <code>test_guarda.py</code> um texto que você acha que ainda passa inteiro onde não devia. <em>Confira:</em> ele falhou? Se não, você ganhou uma prova, e não perdeu tempo.</li>
+<li><strong>A volta escrita.</strong> Escreva o parágrafo “Como voltar” do conserto da equipe. <em>Confira:</em> ele diz como saber que voltou?</li>
+<li><strong>O aviso.</strong> Conte a quem pediu, em duas linhas, que o chamado 41 acabou. <em>Confira:</em> sem “HTML”, “escapar” ou “commit”.</li>
+<li><strong>Outro lugar.</strong> Use <code>git grep</code> para achar, no Help Desk, onde mais o texto do problema aparece. <em>Confira:</em> a tela do chamado também merece um teste de guarda?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Quando não consertar.</strong> Dê um exemplo de defeito que a equipe decide deixar. <em>Confira:</em> a decisão está escrita, com o motivo e a data para olhar de novo?</li>
+<li><strong>O commit que não roda.</strong> No meio do <code>bisect</code>, um commit antigo nem liga. O que fazer? <em>Confira:</em> procure <code>skip</code> em <code>git bisect -h</code> ou na documentação.</li>
+<li><strong>O preço do conserto.</strong> Um defeito raro custa dois dias de trabalho. Outro, diário, custa duas horas. Escreva a regra que você usaria para escolher. <em>Confira:</em> ela funciona se o raro expuser dados de alguém?</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>O defeito de casa.</strong> Escolha algo que falha às vezes: um chuveiro, uma porta, um carregador. Escreva a menor receita e “onde não acontece”. <em>Confira:</em> a segunda linha já sugere a causa?</li>
+<li><strong>Cinco porquês.</strong> Pegue um defeito que já consertou e pergunte “por quê?” cinco vezes. <em>Confira:</em> a última resposta fala de uma pessoa ou do jeito de trabalhar?</li>
+<li><strong>As notas da 2.0.1.</strong> Escreva as da equipe, para quem usa. <em>Confira:</em> a secretaria entende sem perguntar?</li>
+<li><strong>O bisect por dentro.</strong> O <code>lista/bissecao.py</code> corta a lista ao meio, com quatro erros. Conserte até os 6 testes de <code>test_bissecao.py</code> passarem. <em>Confira:</em> com mil mudanças, quantos testes ele fez?</li>
+<li><strong>O escape por dentro.</strong> Crie o <code>limpar.py</code>, sem usar a biblioteca <code>html</code>. <em>Confira:</em> os 6 testes de <code>lista/test_limpar.py</code> passam. Por que o <code>&amp;</code> precisa ser o primeiro?</li>
+<li><strong>O corte humano, em grupo e sem tela.</strong> Dezesseis cartões numerados, virados para baixo. Alguém marca, em segredo, um número: dele em diante, todos são “ruins”. Achem o primeiro ruim virando o mínimo de cartões. <em>Confira:</em> deu para achar com quatro?</li>
+<li><strong>O defeito dos outros (no celular).</strong> Ache um projeto aberto no GitHub e leia uma Issue de defeito já fechada. <em>Confira:</em> ela tem receita? Quem escreveu precisou voltar para explicar?</li>
+<li><strong>O próprio histórico.</strong> Rode <code>git log --oneline</code> no projeto e conte quantos commits falam em consertar. <em>Confira:</em> quantos deles trouxeram um teste junto? Veja com <code>git show --stat</code>.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A sorveteria.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>A Neide tem uma sorveteria com um painel de senhas que “morre todo dia às três da tarde”. Leia o <code>oficina/RECADOS.md</code> e o <code>painel.py</code>. As provas rodam com <code>python provas.py</code>, dentro da pasta <code>oficina</code>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Ler (10 min)</td>
+<td>Os cinco recados</td>
+<td>O que é fato, e o que é palpite? É o calor?</td>
+</tr>
+<tr>
+<td>2. Reproduzir (15 min)</td>
+<td>A menor receita, no Python</td>
+<td>Quantas senhas bastam?</td>
+</tr>
+<tr>
+<td>3. O vermelho (15 min)</td>
+<td>O <code>test_painel.py</code>, com o defeito da Neide</td>
+<td>Falhou pelo motivo certo?</td>
+</tr>
+<tr>
+<td>4. O irmão (15 min)</td>
+<td>O recado do seu Zuza</td>
+<td>É o mesmo defeito ou outro?</td>
+</tr>
+<tr>
+<td>5. O conserto (20 min)</td>
+<td>Pequeno, sem mudar a ordem combinada</td>
+<td>Duas normais, uma preferencial, ainda?</td>
+</tr>
+<tr>
+<td>6. Publicar (15 min)</td>
+<td>A versão 1.4.3 e o <code>NOTAS.md</code>, para a Neide</td>
+<td>O <code>provas.py</code> chegou a 8 de 8?</td>
+</tr>
+<tr>
+<td>7. A surpresa (10 min)</td>
+<td>É sábado, a loja está cheia, e o conserto não entrou</td>
+<td>O que o Caio pode fazer <strong>sem</strong> perder as senhas?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Outros lugares, outras regras.</strong> O <code>escape</code> do Python serve para HTML. Leia, na página da OWASP indicada adiante, por que ele não basta dentro de um endereço ou de um JavaScript.</li>
+<li><strong>A segunda tranca.</strong> Procure por <strong>Content Security Policy</strong>. Como ela limita o estrago quando um texto escapa da proteção?</li>
+<li><strong>Caso famoso.</strong> Procure o caso do verme <strong>Samy</strong>, na rede MySpace, em 2005. Que tipo de falha ele usou? Em quanto tempo se espalhou? Anote a fonte.</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>A receita do chamado 41 funciona nas mãos de outra pessoa</li>
+<li>Vi o teste de guarda vermelho antes do conserto</li>
+<li>Sei qual commit trouxe o defeito e por quê</li>
+<li>Os irmãos têm teste e conserto</li>
+<li>O Help Desk tem o <code>Guarda.test.tsx</code>, e eu o vi falhar uma vez</li>
+<li>Um defeito real foi consertado, revisado e publicado na 2.0.1</li>
+<li>Quem pediu foi avisado, e o diário tem a linha</li>
+<li>O relato diz por que ninguém percebeu antes</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que é reproduzir um defeito?</li>
+<li>Por que o teste vem antes do conserto?</li>
+<li>O que o <code>git bisect</code> procura?</li>
+<li>O que é uma regressão?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>O site de uma livraria mostra o título “Tom &amp; Jerry” como “Tom”. Em que ponto do caminho você olharia primeiro? O que esperaria achar?</li>
+<li>Uma equipe consertou um defeito e, um mês depois, ele voltou. Escreva duas causas possíveis e o que evitaria cada uma.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>A chefia pede: “não perca tempo com teste, conserta logo”. Responda em até seis linhas, com um argumento que não seja “é o certo”.</li>
+<li>Um conserto urgente precisa ir ao ar em meia hora, e a esteira leva dez minutos. O que você corta e o que não corta? Justifique.</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — A receita de um defeito.</strong> Ache um defeito num programa ou site que você usa, sem forçar nada nem entrar onde não deve. Entregue a receita com as quatro linhas e um palpite de causa, escrito como palpite.</p>
+<p><strong>Tarefa 2 — O guarda do grupo.</strong> No projeto de inovação, escolham um defeito que já consertaram e escrevam o teste que impede a volta. Entreguem o endereço do pedido de revisão. Entra no TCC.</p>
+<p><strong>Na correção, esteja pronto para:</strong> tirar o conserto por um minuto, na frente da turma, e mostrar o teste ficando vermelho.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A receita</td>
+<td>Outra pessoa chega ao defeito sem perguntar</td>
+</tr>
+<tr>
+<td>Onde não acontece</td>
+<td>Há pelo menos um caso parecido que funciona</td>
+</tr>
+<tr>
+<td>O teste</td>
+<td>Fica vermelho sem o conserto e verde com ele</td>
+</tr>
+<tr>
+<td>O pedido</td>
+<td>Diz a causa em uma frase e muda só o necessário</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ma3-1"><strong>Questão SAEP MA3.1 — Média.</strong> Numa autoescola, o sistema corta o nome das ruas que têm apóstrofo, como “Rua Olho d'Água”. A pessoa responsável pelo suporte consegue repetir o defeito em outro computador. Qual é o próximo passo mais adequado?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Pedir às pessoas que escrevam os endereços sem apóstrofo e fechar o chamado.</li>
+<li><strong>B)</strong> Reinstalar o navegador nos computadores em que o nome aparece cortado.</li>
+<li><strong>C)</strong> Publicar uma versão nova com várias melhorias, porque uma delas pode resolver.</li>
+<li><strong>D)</strong> Escrever um teste com esse endereço, vê-lo falhar e procurar em que ponto o texto deixa de estar inteiro.</li>
+</ul>
+<p class="questao" id="questao-saep-ma3-2"><strong>Questão SAEP MA3.2 — Difícil.</strong> Numa rede de marinas, que guarda barcos, o valor da diária passou a sair errado em alguma das 200 mudanças feitas desde a última versão boa. A equipe tem um teste automático que mostra o erro. Qual decisão acha a causa com menos trabalho e reduz a chance de o defeito voltar?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Ler as 200 mudanças, da mais nova à mais antiga, e apagar o teste depois do conserto.</li>
+<li><strong>B)</strong> Voltar à última versão boa e desistir das 200 mudanças, para não procurar a causa.</li>
+<li><strong>C)</strong> Usar o teste para dividir o histórico ao meio, consertar a mudança encontrada e deixar o teste na esteira.</li>
+<li><strong>D)</strong> Perguntar a cada pessoa da equipe se foi ela que errou e pedir mais atenção.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Documentação do Git, <code>git-bisect</code></strong>, em <a href="https://git-scm.com/docs/git-bisect" rel="noopener">git-scm.com/docs/git-bisect</a>, em inglês: os outros jeitos de responder “bom” ou “ruim”.</li>
+<li><strong>OWASP, Cross Site Scripting Prevention Cheat Sheet</strong>, em <a href="https://cheatsheetseries.owasp.org" rel="noopener">cheatsheetseries.owasp.org</a>, em inglês: como proteger cada lugar em que um texto entra na página.</li>
+<li><strong>Capítulo <a href="ts4.html">TS4</a></strong>: a vida de um defeito e o plano de ação.</li>
+<li><strong>Capítulo <a href="ds13.html">DS13</a></strong>: a esteira, a volta e o dia ruim.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> O defeito de hoje era de vocês. Mas quase todo o código do Help Desk foi escrito por <strong>outras pessoas</strong>: o React, o Spring, o banco. Quando uma dessas peças tem uma falha, ela vira notícia, e muita gente mal-intencionada lê a mesma notícia. No MA4, vocês descobrem quais peças precisam de cuidado, fazem uma atualização sem quebrar nada e abrem uma cópia do banco para ver se ela presta. Também fecham uma porta que ficou só encostada: hoje, quem quer adivinhar uma senha pode tentar quantas vezes quiser. Até lá, pensem: depois de quantos erros o sistema deveria desconfiar? E se quem errou for a dona da conta?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Procure a causa, e não a pressa</span></div>
+<p>Em questões de defeito, ordene as alternativas: reproduzir, isolar, corrigir, testar, publicar, registrar. A resposta certa quase sempre é a <strong>próxima</strong> da fila, e não a mais rápida. Desconfie da alternativa que muda o comportamento das pessoas para esconder o erro do programa.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ma2.html"><span>Anterior</span><b>MA2</b> Consertar, adaptar, melhorar, prevenir: tipos e plano de manutenção</a><a class="prox" href="./"><span>Por enquanto, é isso</span>Página do livro</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. Ver com os próprios olhos</a></li><li class="n3"><a href="#passo-2">2. O vermelho primeiro</a></li><li class="n3"><a href="#passo-3">3. Chegar à linha</a></li><li class="n3"><a href="#passo-4">4. Desde quando?</a></li><li class="n3"><a href="#passo-5">5. O balde ou o telhado</a></li><li class="n3"><a href="#passo-6">6. Os irmãos</a></li><li class="n3"><a href="#passo-7">7. Agora, a casa de vocês</a></li><li class="n3"><a href="#passo-8">8. Até o ar</a></li><li class="n3"><a href="#passo-9">9. Fechar o ciclo</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="./">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li><li class="t-lp capitulo"><a href="ds8.html"><b>DS8</b> TypeScript a fundo e React com várias telas</a></li><li class="t-lp capitulo"><a href="ds9.html"><b>DS9</b> O que cada um pode: perfis, permissões e dados pessoais</a></li><li class="t-lp capitulo"><a href="ds10.html"><b>DS10</b> Código que outros entendem: padrões de projeto e revisão</a></li><li class="t-lp capitulo"><a href="ds11.html"><b>DS11</b> O help desk no celular: aplicativo web instalável</a></li><li class="t-lp capitulo"><a href="ds12.html"><b>DS12</b> Sistemas que conversam: contrato, documentação da API e o sensor</a></li><li class="t-lp capitulo"><a href="ds13.html"><b>DS13</b> Da mudança ao ar sem susto: esteira automática e nuvem</a></li><li class="t-lp capitulo"><a href="ds14.html"><b>DS14</b> Projeto final: Help Desk 2.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Teste de Sistemas</a></li><li class="t-el capitulo"><a href="ts1.html"><b>TS1</b> O que é testar: níveis, tipos, normas e ferramentas</a></li><li class="t-el capitulo"><a href="ts2.html"><b>TS2</b> O plano de teste: do documento ao ambiente pronto</a></li><li class="t-el capitulo"><a href="ts3.html"><b>TS3</b> Casos que acham defeito: grupos, limites, decisões e estados</a></li><li class="t-el capitulo"><a href="ts4.html"><b>TS4</b> Executar, registrar e classificar: a vida de um defeito</a></li><li class="t-el capitulo"><a href="ts5.html"><b>TS5</b> O robô testa a API</a></li><li class="t-el capitulo"><a href="ts6.html"><b>TS6</b> O robô usa a tela: testes com Playwright</a></li><li class="t-el capitulo"><a href="ts7.html"><b>TS7</b> Aguenta, protege e serve para todos? Desempenho, segurança e acessibilidade</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Implantação de Sistemas</a></li><li class="t-bd capitulo"><a href="ip1.html"><b>IP1</b> Planejar a chegada: métodos, infraestrutura e cronograma</a></li><li class="t-bd capitulo"><a href="ip2.html"><b>IP2</b> No ar: instalar, configurar e proteger</a></li><li class="t-bd capitulo"><a href="ip3.html"><b>IP3</b> Está mesmo funcionando? Validar e registrar</a></li><li class="t-bd capitulo"><a href="ip4.html"><b>IP4</b> Mudar de casa sem perder nada: migração, cópia e volta atrás</a></li><li class="t-bd capitulo"><a href="ip5.html"><b>IP5</b> Ensinar quem vai usar: manual e treinamento</a></li><li class="t-bd capitulo"><a href="ip6.html"><b>IP6</b> A virada: a versão 2.0 substitui a 1.0</a></li><li class="t-geral parte"><a href="parte4.html"><b>Parte IV</b> Manutenção de Sistemas</a></li><li class="t-geral capitulo"><a href="ma1.html"><b>MA1</b> Do outro lado da tela: chamados, níveis de suporte e netiqueta</a></li><li class="t-geral capitulo"><a href="ma2.html"><b>MA2</b> Consertar, adaptar, melhorar, prevenir: tipos e plano de manutenção</a></li><li class="t-geral capitulo"><a href="ma3.html" aria-current="page"><b>MA3</b> Do chamado ao conserto: reproduzir, corrigir e publicar</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

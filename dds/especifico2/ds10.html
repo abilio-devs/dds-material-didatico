@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS10 Código que outros entendem: padrões de projeto e revisão | Específico II</title>
+<meta name="description" content="DS10, Código que outros entendem: padrões de projeto e revisão. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-lp" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>DS10</span></p>
+<h1>Código que outros entendem: padrões de projeto e revisão</h1>
+<dl><div><dt>Tempo</dt><dd>9 aulas</dd></div><div><dt>Habilidades</dt><dd>H176, H185</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A caça de dois minutos</a></li><li class="n3"><a href="#passo-2">2. Você já usa padrões</a></li><li class="n3"><a href="#passo-3">3. Estratégia: a semana de provas</a></li><li class="n3"><a href="#passo-4">4. Observador: um fato, vários interessados</a></li><li class="n3"><a href="#passo-5">5. O chamado conta a própria história</a></li><li class="n3"><a href="#passo-6">6. Revisar é ler por quem vem depois</a></li><li class="n3"><a href="#passo-7">7. O mapa e a decisão escrita</a></li><li class="n3"><a href="#passo-8">8. Ateliê do TCC: a visita guiada</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capDS10">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>O mesmo help desk, mais fácil de mudar. A triagem ganha uma política para a semana de provas, e cada chamado passa a contar a própria história. Você vai usar dois <strong>padrões de projeto</strong>, cada um num lugar em que ele resolve um problema de verdade, e vai aprender a revisar o código de um colega.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ds10.zip" download>Baixar os arquivos do DS10</a></p><details><summary>Ver a lista (16 arquivos)</summary><ul><li><a href="codigo/ds10/api/sql/05_historico.sql">api/sql/05_historico.sql</a></li><li><a href="codigo/ds10/lista/avisador.test.mjs">lista/avisador.test.mjs</a></li><li><a href="codigo/ds10/lista/entrega.mjs">lista/entrega.mjs</a></li><li><a href="codigo/ds10/lista/entrega.test.mjs">lista/entrega.test.mjs</a></li><li><a href="codigo/ds10/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ds10/oficina/padaria.mjs">oficina/padaria.mjs</a></li><li><a href="codigo/ds10/passo3/TriagemTest.java">passo3/TriagemTest.java</a></li><li><a href="codigo/ds10/passo5/api/AtendimentoTest.java">passo5/api/AtendimentoTest.java</a></li><li><a href="codigo/ds10/passo5/api/Passo.java">passo5/api/Passo.java</a></li><li><a href="codigo/ds10/passo5/api/PassoResposta.java">passo5/api/PassoResposta.java</a></li><li><a href="codigo/ds10/passo5/api/Passos.java">passo5/api/Passos.java</a></li><li><a href="codigo/ds10/passo5/tela/App.test.tsx">passo5/tela/App.test.tsx</a></li><li><a href="codigo/ds10/passo5/tela/Historia.tsx">passo5/tela/Historia.tsx</a></li><li><a href="codigo/ds10/passo5/tela/dados.ts">passo5/tela/dados.ts</a></li><li><a href="codigo/ds10/passo5/tela/telas.test.tsx">passo5/tela/telas.test.tsx</a></li><li><a href="codigo/ds10/passo6/pedido-17.md">passo6/pedido-17.md</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>No fim do <a href="ds9.html">DS9</a>, você cronometrou um colega procurando onde mudar o prazo de guarda. Quanto tempo levou? Agora some: esse tempo se repete a cada mudança, com cada pessoa, durante anos. Código é escrito uma vez e lido muitas.</p>
+<p>Uma cozinha profissional resolve isso com nomes e lugares. Todos sabem o que é “refogar” e onde fica o sal. Quem chega hoje cozinha amanhã. Padrões de projeto são os “refogar” de quem programa: soluções conhecidas, com nome, para problemas que voltam.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>No <code>helpdesk-app</code>, peguem o cartão e criem o ramo <code>padroes</code>. As pastas <code>lista</code> e <code>oficina</code> do capítulo vão para uma <code>ds10</code>, no repositório de exercícios.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> A caça de dois minutos</h3><p> Troquem de computador com outro trio. Cada pessoa procura, no código <strong>deles</strong>, com o cronômetro na mão:</p>
+<ol>
+<li>Onde se muda o prazo de um chamado de prioridade média?</li>
+<li>Onde se decide que a coordenação não vê quem abriu?</li>
+<li>Se o diário precisar mostrar também a sala, quantos lugares mudam?</li>
+</ol>
+<p>Anotem os tempos e o que atrapalhou: um nome vago, um arquivo comprido, a mesma coisa em dois lugares. Guardem a folha. No Passo 7, vocês medem de novo.</p>
+<p>Aproveitem para achar código <strong>morto</strong>: na classe <code>Regras</code>, o método <code>atrasado</code> ainda existe. Alguém o chama? Botão direito, <strong>Go to References</strong>. Se não, apague. O Git lembra dele, e ninguém mais perde tempo lendo.</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Você já usa padrões</h3><p> Um padrão tem três partes: um problema que se repete, uma solução e um <strong>preço</strong>. Procurem no projeto quem faz cada papel:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Padrão</th>
+<th scope="col">O problema</th>
+<th scope="col">Onde está no help desk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repositório</td>
+<td>O resto do código não devia saber SQL</td>
+<td><code>Chamados</code></td>
+</tr>
+<tr>
+<td>Injeção de dependência</td>
+<td>O teste precisa trocar o banco por um dublê</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Estratégia</td>
+<td>Há mais de um jeito de fazer, e a escolha muda</td>
+<td><code>PasswordEncoder</code>: a receita da senha pode mudar</td>
+</tr>
+<tr>
+<td>Observador</td>
+<td>Várias partes querem saber quando algo muda</td>
+<td>Na tela: o React desenha de novo quando o ? muda</td>
+</tr>
+<tr>
+<td>Procurador (<em>proxy</em>)</td>
+<td>Fazer algo antes e depois, sem mexer no método</td>
+<td><code>@Transactional</code>: quem abre e fecha a transação?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Os nomes ficaram famosos num livro de 1994, com 23 padrões, escrito por quatro autores. Você não precisa decorar os 23. Precisa reconhecer o problema.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Que padrão lembra cada cena? (a) O grupo do prédio: o porteiro escreve “chegou a água”, e cada um faz o que quiser com isso. (b) O mapa pergunta: a pé, de ônibus ou de bicicleta? (c) A secretária atende, anota quem ligou e passa a ligação. <em>Confira:</em> use a coluna do problema, e não a do nome.</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Estratégia: a semana de provas</h3><p> A coordenação pediu: em semana de provas, <strong>uma</strong> pessoa parada já é prioridade alta. O jeito mais rápido seria um <code>if</code> dentro do <code>classificar</code>. Funciona. Depois vem a semana da feira, as férias, o vestibular. Cada regra nova mexe nas antigas, e o teste de uma precisa montar as outras.</p>
+<p>Copie o <code>TriagemTest.java</code>, da pasta <code>passo3</code>. Ele não compila: descreve um código que ainda não existe. Leia as tabelas dele, porque são o pedido. Agora crie o contrato e a primeira política, que é o <code>classificar</code> de sempre, tirado da <code>Regras</code>:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** Uma maneira de decidir a prioridade. Cada política da escola é uma classe. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">Triagem</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="nf">classificar</span><span class="p">(</span><span class="kt">boolean</span><span class="w"> </span><span class="n">salaInteira</span><span class="p">,</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">impede</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="cm">/** A política de quase todos os dias. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">TriagemNormal</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">Triagem</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// o classificar que já existia, sem o static e com @Override</span>
+<span class="p">}</span>
+</pre></div>
+<p>A <code>TriagemDeProvas</code> é sua. Falta quem escolhe:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** Escolhe a política do dia. As datas ficam no application.properties. */</span>
+<span class="nd">@Component</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Triagens</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// o construtor recebe @Value("${provas.inicio}") String inicio, e o fim, e usa LocalDate.parse</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Triagem</span><span class="w"> </span><span class="nf">para</span><span class="p">(</span><span class="n">LocalDate</span><span class="w"> </span><span class="n">dia</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">boolean</span><span class="w"> </span><span class="n">provas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="n">dia</span><span class="p">.</span><span class="na">isBefore</span><span class="p">(</span><span class="n">inicio</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">dia</span><span class="p">.</span><span class="na">isAfter</span><span class="p">(</span><span class="n">fim</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">provas</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TriagemDeProvas</span><span class="p">()</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TriagemNormal</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<p>No <code>application.properties</code>, <code>provas.inicio=2027-11-22</code> e <code>provas.fim=2027-11-26</code>. O <code>Atendimento</code> recebe a <code>Triagens</code> no construtor e pede: <code>triagens.para(agora.toLocalDate()).classificar(...)</code>. No <code>AtendimentoTest</code>, o construtor ganha <code>new Triagens("2027-11-22", "2027-11-26")</code>. Da <code>RegrasTest</code>, saem os três testes que o <code>TriagemTest</code> substituiu.</p>
+<figure id="figura-ds10-1"><a aria-label="Ampliar a figura DS10.1" class="ampliar" href="figuras/figDS101.webp"><img alt="À esquerda, o Atendimento pede: classifique este chamado. A seta leva a Triagens, que pergunta: que dia é hoje? Dela saem três caixas. TriagemNormal: uma pessoa parada, média. TriagemDeProvas: uma pessoa parada, alta. E uma caixa tracejada, a próxima política: uma classe a mais, com a sua tabela de testes. Embaixo: quem pede não sabe qual regra vale; regra nova não mexe nas antigas.. Estratégia: a escolha num lugar só, e cada regra na sua caixa." height="513" loading="lazy" src="figuras/figDS101.webp" width="1600"/></a><figcaption><b>Figura DS10.1</b> Estratégia: a escolha num lugar só, e cada regra na sua caixa.</figcaption></figure>
+<p>Falta um teste, seu: a véspera, 21 de novembro, e o dia seguinte, 27, usam a política <strong>normal</strong>. É nas bordas que as datas erram. <em>Confira:</em> mude as datas para incluírem hoje, ligue a API e abra um chamado que impede uma pessoa. Prioridade alta. Volte as datas.</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">o preço do padrão</span></div>
+<p>Trocamos um <code>if</code> por quatro arquivos. Valeu porque as regras mudam em épocas diferentes, por motivos diferentes, e cada uma merece a própria tabela. Se houvesse uma regra só, o <code>if</code> seria melhor. Padrão sem problema é enfeite, e enfeite também precisa ser lido.</p>
+</div>
+<p><strong>Treino rápido (4 minutos).</strong> Vale a Estratégia? (a) O desconto de uma loja muda por época e por tipo de cliente. (b) O nome da escola aparece em maiúsculas. (c) Um jogo tem três inimigos, e cada um anda de um jeito. (d) O sistema calcula a idade. <em>Confira:</em> são dois “sim”. Nos outros, diga o que você faria.</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> Observador: um fato, vários interessados</h3><p> Olhe o <code>Atendimento</code>. O <code>assumir</code> muda o chamado e escreve no diário. A equipe quer também um <strong>histórico</strong> na tela. No DS11, virá um aviso no celular. Se cada novidade entrar ali, o método que assume um chamado vai saber de diário, história e celular. Em vez disso, ele <strong>conta o fato</strong>, e quem se interessa escuta:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** Um fato que já aconteceu. Quem se interessa escuta; quem conta não sabe quem escuta. */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">record</span> <span class="nc">ChamadoMudou</span><span class="p">(</span><span class="n">Integer</span><span class="w"> </span><span class="n">numero</span><span class="p">,</span><span class="w"> </span><span class="n">Acao</span><span class="w"> </span><span class="n">acao</span><span class="p">,</span><span class="w"> </span><span class="n">Integer</span><span class="w"> </span><span class="n">conta</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">quando</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}</span>
+</pre></div>
+<p>O nome está no passado de propósito: é notícia, e não ordem. A <code>Acao</code> é um <code>enum</code>, com <code>ABERTO</code>, <code>ASSUMIDO</code> e <code>RESOLVIDO</code>. No <code>Atendimento</code>, entra no construtor um <code>ApplicationEventPublisher avisar</code>, que é o mural do Spring, e toda mudança termina no mesmo lugar:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** Toda mudança termina aqui: conta o fato a quem escuta e responde a quem pediu. */</span>
+<span class="kd">private</span><span class="w"> </span><span class="n">ChamadoResposta</span><span class="w"> </span><span class="nf">concluir</span><span class="p">(</span><span class="n">Chamado</span><span class="w"> </span><span class="n">chamado</span><span class="p">,</span><span class="w"> </span><span class="n">Acao</span><span class="w"> </span><span class="n">acao</span><span class="p">,</span><span class="w"> </span><span class="n">Conta</span><span class="w"> </span><span class="n">quem</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">avisar</span><span class="p">.</span><span class="na">publishEvent</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ChamadoMudou</span><span class="p">(</span><span class="n">chamado</span><span class="p">.</span><span class="na">getNumero</span><span class="p">(),</span><span class="w"> </span><span class="n">acao</span><span class="p">,</span><span class="w"> </span><span class="n">quem</span><span class="p">.</span><span class="na">getId</span><span class="p">(),</span><span class="w"> </span><span class="n">agora</span><span class="p">()));</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">contar</span><span class="p">(</span><span class="n">chamado</span><span class="p">,</span><span class="w"> </span><span class="n">quem</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<p>O <code>abrir</code> também conta, mas só quando abre <strong>de verdade</strong>: o código repetido devolve o chamado antigo e não é notícia. Tire do <code>Atendimento</code> tudo o que era do diário e crie o primeiro ouvinte:</p>
+<div class="code java"><div class="cbar"><span>Java</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="cm">/** Escreve no diário depois que o banco confirmou. O que foi desfeito não vira notícia. */</span>
+<span class="nd">@Component</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Diario</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Logger</span><span class="w"> </span><span class="n">DIARIO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LoggerFactory</span><span class="p">.</span><span class="na">getLogger</span><span class="p">(</span><span class="n">Diario</span><span class="p">.</span><span class="na">class</span><span class="p">);</span>
+
+<span class="w">    </span><span class="nd">@TransactionalEventListener</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">anotar</span><span class="p">(</span><span class="n">ChamadoMudou</span><span class="w"> </span><span class="n">fato</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">DIARIO</span><span class="p">.</span><span class="na">info</span><span class="p">(</span><span class="s">"chamado {} {} pela conta {}"</span><span class="p">,</span><span class="w"> </span><span class="n">fato</span><span class="p">.</span><span class="na">numero</span><span class="p">(),</span><span class="w"> </span><span class="n">fato</span><span class="p">.</span><span class="na">acao</span><span class="p">(),</span><span class="w"> </span><span class="n">fato</span><span class="p">.</span><span class="na">conta</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+<h3 class="passo" id="passo-5"><span class="num">5</span> O chamado conta a própria história</h3><p> Rode o <code>sql/05_historico.sql</code>, copie as três classes do <code>passo5/api</code> e escreva o segundo ouvinte, o <code>Historico</code>. Ele usa <code>@EventListener</code>, e o corpo é uma linha: <code>passos.save(new Passo(...))</code>.</p>
+<p>Por que duas anotações diferentes? O <code>@EventListener</code> roda <strong>dentro</strong> da transação. Se o banco recusar a mudança, o passo some junto, e a história nunca mente. O <code>@TransactionalEventListener</code> espera o banco <strong>confirmar</strong>. Serve para o que não tem volta: uma linha no diário, um e-mail, um aviso no celular.</p>
+<figure id="figura-ds10-2"><a aria-label="Ampliar a figura DS10.2" class="ampliar" href="figuras/figDS102.webp"><img alt="À esquerda, o Atendimento muda o chamado e conta o fato. A seta leva a ChamadoMudou, com número, ação, conta e hora. Dele saem três caixas. Historico: grava junto, ou os dois ficam, ou nenhum. Diario: escreve depois que o banco confirmou. E uma caixa tracejada, quem chegar amanhã: sem tocar no Atendimento. Embaixo: quem conta não sabe quem escuta; por isso, dá para acrescentar sem medo.. Observador: um conta, e cada interessado cuida da sua parte." height="513" loading="lazy" src="figuras/figDS102.webp" width="1600"/></a><figcaption><b>Figura DS10.2</b> Observador: um conta, e cada interessado cuida da sua parte.</figcaption></figure>
+<p>Repare na tabela <code>passo</code>: ela não guarda <strong>quem</strong> fez. Para contar a história a quem pediu, “a equipe técnica assumiu” basta. É o mínimo do <a href="ds9.html">DS9</a>, e a <code>Guarda</code> não ganha trabalho novo.</p>
+<p>No <code>Atendimento</code>, o <code>historico(numero, usuario)</code> começa pelo <code>buscar</code> de sempre, porque história de chamado alheio também é alheia. Depois chama <code>passos.findByChamadoOrderById(numero)</code>. No controller, o endereço é <code>/{numero}/historico</code>. Na tela, falta o esquema <code>esquemaPasso</code>, a função <code>buscarHistorico</code>, a tabela <code>PASSOS</code> e o <code>dataEHora</code> no <code>regras.ts</code>. O <code>Historia.tsx</code> já vem pronto: leia os <code>import</code> dele, crie o que falta e ponha o componente na tela do chamado.</p>
+<p>Copie os testes. Eles esperam o construtor do <code>Atendimento</code> nesta ordem: <code>chamados, contas, passos, triagens, avisar, relogio</code>. Faltam dois na API, seus: mudança <strong>recusada</strong> não vira fato; e o histórico do chamado de outra pessoa não existe. <em>Confira:</em> <strong>44 testes</strong> na API e <strong>25</strong> na tela. O <code>juntos.mjs</code> do <a href="ds7.html">DS7</a> manda seis <code>assumir</code> ao mesmo tempo. Um passa, cinco recebem 409, e o histórico ganha <strong>uma</strong> linha.</p>
+<p><strong>Treino rápido (3 minutos).</strong> Dentro da transação ou depois de confirmar? (a) Diminuir o estoque quando a venda é gravada. (b) Mandar o e-mail “compra feita”. (c) Somar os pontos do cliente. (d) Tocar um som no painel. <em>Confira:</em> são dois de cada. O que acontece com o e-mail se a venda for desfeita?</p>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Revisar é ler por quem vem depois</h3><p> Vocês revisam desde o <a href="ds1.html">DS1</a>. Agora, com método. O guia de revisão do Google, aberto, resume a régua assim:</p>
+<blockquote>
+<p><em>“A key point here is that there is no such thing as ‘perfect’ code—there is only better code.”</em></p>
+<p>Google Engineering Practices, <em>The Standard of Code Review</em>, licença CC BY 3.0.</p>
+</blockquote>
+<p>Palavras para ajudar: <em>there is no such thing as</em> é “não existe isso de”; <em>better</em>, “melhor”. <strong>O que você faz com um pedido que melhora o sistema e ainda tem um nome ruim: aprova ou segura?</strong> Responda e compare com o trio.</p>
+<p>A ordem de leitura economiza tempo. Comece pelo que é caro de consertar depois:</p>
+<ol>
+<li><strong>Precisa existir?</strong> O pedido faz o que o cartão pede, e só isso?</li>
+<li><strong>É seguro e certo?</strong> Quem não devia consegue? O que acontece com vazio, repetido e inexistente?</li>
+<li><strong>Os testes provam?</strong> Algum foi <strong>apagado</strong> ou afrouxado?</li>
+<li><strong>Dá para entender?</strong> Nomes, tamanho, um lugar para cada coisa.</li>
+<li><strong>Detalhe.</strong> Espaço, vírgula, gosto. Se uma ferramenta resolve, não gaste gente.</li>
+</ol>
+<p>Marque cada comentário: <strong>importante</strong> (segura o pedido), <strong>detalhe</strong> (sugestão, pode juntar) ou <strong>pergunta</strong> (não entendi, e talvez o próximo também não). E escreva sobre o código, nunca sobre a pessoa.</p>
+<p>Treinem com o <code>passo6/pedido-17.md</code>, do Nico, um colega inventado. Ele funciona, e tem sete coisas a dizer. Sozinhos por oito minutos, e depois em trio: escrevam cada comentário com a marca. Um deles é um <strong>elogio</strong> verdadeiro. <em>Confira:</em> duas mudanças do pedido <strong>não</strong> têm relação com notas. O que uma delas deixa voltar?</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">a pergunta abre, a ordem fecha</span></div>
+<p>“Isso está errado” encerra a conversa. “O que acontece se a Ana mandar este pedido pelo Console?” faz a pessoa achar o furo, e ela não esquece mais. Quem recebe também tem dever: responder a cada comentário, com a mudança ou com o motivo de não mudar.</p>
+</div>
+<h3 class="passo" id="passo-7"><span class="num">7</span> O mapa e a decisão escrita</h3><p> Duas páginas curtas poupam horas de quem chega. No <code>README.md</code>, um <strong>mapa</strong>, em até dez linhas: “quero mudar um prazo: <code>Regras</code>”; “quero mudar quem pode: <code>Seguranca</code> e <code>Permissoes</code>”. E em <code>docs/decisoes/</code>, a primeira <strong>decisão registrada</strong>, a <code>0001-triagem-por-politica.md</code>:</p>
+<div class="code plain"><div class="cbar"><span></span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"># 1. Uma classe para cada política de triagem
+
+**Data:** 2027-10-28 · **Situação:** aceita
+
+**O problema.** Em semana de provas, a prioridade é outra. Mais épocas virão.
+**O que decidimos.** Uma interface `Triagem`, uma classe por política, e `Triagens` escolhe pela data.
+**O que recusamos.** Um `if` no `classificar`: simples hoje, e cada regra nova mexeria nas antigas.
+**O preço.** Quatro arquivos no lugar de um método. Datas mudam só com nova instalação.
+</pre></div>
+<p>O código diz <strong>o quê</strong>. Só este papel diz <strong>por quê</strong>, e o que foi recusado. Escrevam a <code>0002</code>, sobre o fato e os ouvintes. Abram o pedido, com revisão de outro trio, pela ordem do Passo 6. Depois repitam a caça de dois minutos, com as mesmas perguntas. <em>Confira:</em> o tempo caiu? Se não caiu, o que o mapa não disse?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Reescreva como comentário de revisão, com a marca: (a) “Que nome horrível.” (b) “Você esqueceu o teste de novo.” (c) “Eu faria diferente.” <em>Confira:</em> cada um diz o que muda para quem usa ou para quem lê.</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> Ateliê do TCC: a visita guiada</h3><p> É uma aula, com o sistema congelado. Um colega de outro grupo recebe só o endereço do repositório e dez minutos. Ele precisa responder: o que é, como liga e onde fica a regra mais importante. Ninguém do grupo fala. Anotem onde ele travou e consertem o README, e <strong>não</strong> o código. Escrevam também uma decisão, daquelas que a banca pergunta: “por que esta tecnologia?”.</p>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Could not resolve placeholder 'provas.inicio'</code></td>
+<td>Falta a linha no <code>application.properties</code></td>
+<td>Acrescente as duas datas</td>
+</tr>
+<tr>
+<td><code>DateTimeParseException</code> ao ligar</td>
+<td>A data está como 22/11/2027</td>
+<td>O formato é ano, mês e dia: <code>2027-11-22</code></td>
+</tr>
+<tr>
+<td>O ouvinte nunca é chamado</td>
+<td>Falta o <code>@Component</code>, ou o tipo do parâmetro é outro</td>
+<td>O tipo do parâmetro diz o que ele escuta</td>
+</tr>
+<tr>
+<td>O <code>Diario</code> não escreve, e o <code>Historico</code> grava</td>
+<td>Não há transação naquele método</td>
+<td>O <code>@TransactionalEventListener</code> precisa do <code>@Transactional</code></td>
+</tr>
+<tr>
+<td><code>missing table [v2.passo]</code></td>
+<td>O SQL 05 não foi rodado</td>
+<td>Rode no banco certo, uma vez</td>
+</tr>
+<tr>
+<td>O número do fato é <code>null</code></td>
+<td>O fato foi contado antes do <code>save</code></td>
+<td>Conte depois: quem numera é o banco</td>
+</tr>
+<tr>
+<td>O histórico tem duas linhas de abertura</td>
+<td>O repetido também contou</td>
+<td>Volte ao <code>abrir</code>: repetido não é notícia</td>
+</tr>
+<tr>
+<td>O pedido tem 40 arquivos, e ninguém revisa</td>
+<td>Refatorar e mudar regra vieram juntos</td>
+<td>Dois pedidos: primeiro mudar por dentro, depois a novidade</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Cole um método e peça: “aplique padrões de projeto”. Ela aplica, e muitos: fábrica, construtor, fachada, para um código de dez linhas. Ela responde ao que você pediu. Peça melhor: “que <strong>problema</strong> este código vai ter se surgirem mais três regras como esta?”. Depois decida você.</p>
+<p>Ela é boa primeira leitora de um pedido, e acha variável sem uso e caso esquecido. Não sabe o que o cartão pedia, nem que a coordenação não pode ver o nome. Use antes de chamar a pessoa, e nunca no lugar dela. E quem assina o código responde por ele: “foi a IA que fez” não é resposta numa revisão.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Abra as notas de atualização de três aplicativos. Quantas dizem o que mudou, e quantas dizem “melhorias e correções”? Escreva a nota <strong>honesta</strong> da mudança desta semana no help desk, em duas linhas, para quem usa.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Padrão de projeto</td>
+<td>Design pattern</td>
+</tr>
+<tr>
+<td>Estratégia</td>
+<td>Strategy</td>
+</tr>
+<tr>
+<td>Observador</td>
+<td>Observer</td>
+</tr>
+<tr>
+<td>Fato publicado, evento</td>
+<td>Event</td>
+</tr>
+<tr>
+<td>Ouvinte</td>
+<td>Listener</td>
+</tr>
+<tr>
+<td>Código morto</td>
+<td>Dead code</td>
+</tr>
+<tr>
+<td>Mau cheiro</td>
+<td>Code smell</td>
+</tr>
+<tr>
+<td>Revisão de código</td>
+<td>Code review</td>
+</tr>
+<tr>
+<td>Parece bom para mim</td>
+<td>LGTM (looks good to me)</td>
+</tr>
+<tr>
+<td>Registro de decisão</td>
+<td>Decision record (ADR)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A coordenação quer um <strong>placar</strong>: quantos chamados foram abertos, assumidos e resolvidos desde que o sistema ligou. Crie o terceiro ouvinte e o endereço <code>/api/placar</code>, só para a <code>COORDENACAO</code>. <strong>Regra do desafio:</strong> o <code>Atendimento</code> não muda nem uma vírgula. <em>Dica:</em> <code>ConcurrentHashMap</code> e <code>merge</code>, porque vários pedidos chegam juntos. <em>Confira:</em> o <code>git diff</code> mostra só arquivo novo e <strong>uma</strong> linha na <code>Seguranca</code>. O que acontece com o placar quando a API reinicia?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ds10</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>Nome que diz.</strong> Melhore: <code>int d; // dias até vencer</code>, <code>processar(lista)</code>, <code>flag</code>, <code>dados2</code>. <em>Confira:</em> o comentário ainda faz falta?</li>
+<li><strong>Mudou por fora?</strong> (a) Renomear um método particular. (b) Trocar a ordem da lista na resposta. (c) Juntar dois <code>if</code> iguais. (d) Mudar o texto de um erro. <em>Confira:</em> são duas refatorações. As outras precisam ser avisadas.</li>
+<li><strong>Ordem ou notícia?</strong> <code>enviarEmail</code>, <code>PedidoPago</code>, <code>ChamadoMudou</code>, <code>limparCarrinho</code>. <em>Confira:</em> em qual delas quem fala sabe quem vai agir?</li>
+<li><strong>Que marca?</strong> Importante, detalhe ou pergunta: (a) a senha aparece no diário; (b) “por que 37?”; (c) <code>qtd</code> podia ser <code>quantidade</code>. <em>Confira:</em> só uma segura o pedido.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>O teste antes de mexer.</strong> Escolha um método do seu projeto sem teste. Escreva dois que descrevam o que ele faz <strong>hoje</strong>, até o que parece errado. <em>Confira:</em> quebre o método de propósito. O teste acusou?</li>
+<li><strong>A terceira política.</strong> Crie a <code>TriagemDeFerias</code>: nas férias, tudo é baixa, menos a sala inteira, que é média. <em>Confira:</em> quantas linhas de código <strong>antigo</strong> mudaram? Descarte o ramo depois.</li>
+<li><strong>Quebre um ouvinte.</strong> Faça o <code>Historico</code> lançar um erro e mande assumir. Depois, passe o erro para o <code>Diario</code>. <em>Confira:</em> em qual dos dois casos o chamado ficou assumido? Explique com a palavra “transação”.</li>
+<li><strong>Duas vezes não é regra.</strong> Ache um trecho repetido no projeto. Conte as repetições e pergunte: mudam sempre juntas? <em>Confira:</em> se a resposta é não, juntar criaria um problema novo.</li>
+<li><strong>O pedido pequeno.</strong> Abra o último pedido grande do trio. Em quantos ele poderia ser dividido? Escreva o título de cada um. <em>Confira:</em> cada título cabe numa linha e não tem “e”.</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>Função também é estratégia.</strong> A interface <code>Triagem</code> tem um método só. Reescreva a política normal como uma expressão <code>-&gt;</code>. <em>Confira:</em> o que ficou mais curto, e o que se perdeu? Pense no nome que aparece num erro.</li>
+<li><strong>O fio invisível.</strong> Um colega novo pergunta: “quem grava o histórico? Procurei no <code>Atendimento</code> e não achei”. É o preço do Observador. Dê duas formas de ajudar quem chega. <em>Confira:</em> uma delas é uma busca no VS Code, pelo nome do fato.</li>
+<li><strong>Contra o padrão.</strong> Escolha um dos dois padrões do capítulo e escreva a melhor defesa de <strong>não</strong> o usar no help desk, em cinco linhas. <em>Confira:</em> mostre a um colega que gostou do padrão. Ele mudou de ideia em algo?</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>A gaveta.</strong> Escolha uma gaveta da sua casa e escreva a regra dela: o que entra e o que não entra. <em>Confira:</em> outra pessoa guarda cinco objetos só com a regra. Quantos ela errou?</li>
+<li><strong>A receita revisada.</strong> Leia uma receita culinária como revisor. Escreva um <strong>importante</strong>, um <strong>detalhe</strong> e uma <strong>pergunta</strong>. <em>Confira:</em> o importante estragaria o prato.</li>
+<li><strong>Padrões na rua.</strong> Ache um exemplo de Observador e um de Estratégia fora da computação. <em>Confira:</em> diga o problema e o preço de cada um.</li>
+<li><strong>A entrega que se repete.</strong> Na pasta <code>lista</code>, rode <code>node --test entrega.test.mjs</code>. Passam 4 de 5: falta a bicicleta. <strong>Primeiro</strong> refatore, com os 4 passando, e faça um commit. <strong>Depois</strong> acrescente a bicicleta, em outro. <em>Confira:</em> a novidade mudou um lugar só, e não três.</li>
+<li><strong>O mural, do zero.</strong> Crie o <code>avisador.mjs</code>, com <code>criarAvisador()</code>, que devolve <code>escutar</code> e <code>contar</code>. <em>Confira:</em> os 4 testes de <code>avisador.test.mjs</code> passam. <em>Dica:</em> <code>escutar</code> devolve uma função que serve para <strong>parar</strong> de escutar.</li>
+<li><strong>O telefone do código, em trio e sem tela.</strong> Um descreve em voz alta um método de dez linhas, sem ler o código. O segundo desenha o que entendeu. O terceiro compara com o original. <em>Confira:</em> onde a história se perdeu, o que faltava: nome, tamanho ou ordem?</li>
+<li><strong>Revisão por áudio (no celular).</strong> Grave um áudio de um minuto com um elogio verdadeiro e uma pergunta sobre o código de um colega, e mande a ele. <em>Confira:</em> ele entendeu o que mudar, sem ouvir duas vezes?</li>
+<li><strong>A pergunta da entrevista.</strong> “Conte uma vez em que você discordou numa revisão de código.” Responda em um minuto. <em>Confira:</em> a sua resposta tem o que você <strong>aprendeu</strong>, e não só quem tinha razão.</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A padaria que cresceu.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>Os cinco recados estão no <code>oficina/RECADOS.md</code>. O programa é o <code>padaria.mjs</code>. Ele funciona, ninguém o entende, e não tem <strong>nenhum</strong> teste.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Entender (10 min)</td>
+<td>Escreva em português o que <code>f</code>, <code>l</code>, <code>d</code>, <code>n</code> e <code>q</code> querem dizer</td>
+<td>Um colega entende sem ver o código</td>
+</tr>
+<tr>
+<td>2. Fotografar (15 min)</td>
+<td>Testes com <code>node --test</code> do que ele faz <strong>hoje</strong>, em dias diferentes</td>
+<td>O recado 5 está protegido</td>
+</tr>
+<tr>
+<td>3. Arrumar por dentro (20 min)</td>
+<td>Nomes, funções, um lugar para cada coisa</td>
+<td>Os testes não mudaram de resultado</td>
+</tr>
+<tr>
+<td>4. A quinta do bolo (10 min)</td>
+<td>O recado 1</td>
+<td>Só um lugar mudou</td>
+</tr>
+<tr>
+<td>5. Quem quer saber (20 min)</td>
+<td>Os recados 2 e 3</td>
+<td>A venda não sabe do contador</td>
+</tr>
+<tr>
+<td>6. Dizer não (5 min)</td>
+<td>O recado 4: responda ao sobrinho, com educação e um motivo</td>
+<td>Não há uma linha de código para moedas</td>
+</tr>
+<tr>
+<td>7. A decisão e a troca (15 min)</td>
+<td>Uma decisão registrada, e a revisão de um colega</td>
+<td>Cada comentário tem a marca</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Mais um padrão.</strong> Escolha um em refactoring.guru, com versão em português, e escreva: o problema, o preço e um lugar do help desk em que ele seria <strong>exagero</strong>.</li>
+<li><strong>A ferramenta que implica.</strong> Procure por ESLint ou Checkstyle. Que comentários de revisão ela faria no lugar de vocês? Instale num ramo descartável e conte os avisos.</li>
+<li><strong>Um pedido de verdade.</strong> Num projeto aberto que você usa, leia um pedido de mudança já aceito, do começo ao fim. Quantas idas e voltas? O que quem revisou pediu primeiro?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>A folha da caça tem os tempos de antes e de depois</li>
+<li>O <code>Atendimento</code> não sabe o que é semana de provas, nem diário</li>
+<li>As datas das provas estão no <code>application.properties</code></li>
+<li>A tela do chamado mostra a história, na ordem</li>
+<li>Mudança recusada não aparece na história nem no diário</li>
+<li>44 testes na API e 25 na tela</li>
+<li>O <code>README.md</code> tem o mapa, e <code>docs/decisoes</code> tem duas páginas</li>
+<li>O pedido foi revisado por outro trio, com as marcas, e cada comentário teve resposta</li>
+<li>O grupo do TCC consertou o README depois da visita</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>O que é um padrão de projeto? Cite as três partes.</li>
+<li>Que problema a Estratégia resolve? E o Observador?</li>
+<li>Por que apagar código morto, se ele não atrapalha o programa?</li>
+<li>O que vai num registro de decisão que o código não conta?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Um site de cursos dá certificado, e-mail e pontos quando alguém termina uma aula. Desenhe o fato e os ouvintes, e diga qual roda depois de confirmar.</li>
+<li>Escreva um comentário de revisão, com a marca, para: <code>catch (Exception erro) { }</code>.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>“Código bom não precisa de comentário.” Em que essa frase acerta, e em que ela erra?</li>
+<li>Uma equipe aprova todo pedido em um minuto, com “LGTM”. Outra segura cada um por uma semana. Que risco cada uma corre?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Antes e depois.</strong> Escolha um trecho seu, de qualquer capítulo, com até trinta linhas. Refatore <strong>sem</strong> mudar o que ele faz. Entregue os dois, os testes que provam e três frases: o que incomodava, o que mudou e o que ficou de fora.</p>
+<p><strong>Tarefa 2 — O repositório que se explica.</strong> Termine o ateliê: o README consertado, com o que é, como liga e o mapa; e a decisão registrada sobre uma tecnologia do grupo, com o que foi recusado e o preço.</p>
+<p><strong>Na correção, esteja pronto para:</strong> ver alguém que nunca abriu o projeto procurar uma regra no seu repositório, enquanto você fica em silêncio.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>README</td>
+<td>Diz o que é, como liga e onde mexer, e outra pessoa conseguiu seguir</td>
+</tr>
+<tr>
+<td>Decisão</td>
+<td>Tem problema, escolha, recusa e preço, em até uma página</td>
+</tr>
+<tr>
+<td>Conserto</td>
+<td>O que travou o visitante foi mudado, com commit</td>
+</tr>
+<tr>
+<td>Linguagem</td>
+<td>Frases curtas, sem promessa e sem dado pessoal</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ds10-1"><strong>Questão SAEP DS10.1 — Média.</strong> Uma transportadora calcula o frete de quatro modos: moto, van, caminhão e retirada. O cálculo está num método com quatro <code>if</code>, e todo mês entra um modo novo, que costuma quebrar os antigos. Qual mudança ataca a causa?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Escrever um comentário grande antes de cada <code>if</code>.</li>
+<li><strong>B)</strong> Criar um contrato de cálculo, com uma classe para cada modo, e escolher uma delas num lugar só.</li>
+<li><strong>C)</strong> Copiar o método inteiro para cada modo novo e chamar a cópia certa.</li>
+<li><strong>D)</strong> Trocar os <code>if</code> por exceções, uma para cada modo.</li>
+</ul>
+<p class="questao" id="questao-saep-ds10-2"><strong>Questão SAEP DS10.2 — Difícil.</strong> Numa loja, o método <code>pagar</code> grava o pagamento e, na linha seguinte, manda o e-mail “pagamento aprovado”. Às vezes o banco recusa a gravação no fim da transação, e o cliente recebe o e-mail mesmo assim. O que a equipe deve fazer?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Mandar o e-mail antes de gravar, para o cliente não esperar.</li>
+<li><strong>B)</strong> Pôr o envio dentro de um <code>try</code> que ignora os erros.</li>
+<li><strong>C)</strong> Mandar um segundo e-mail, pedindo desculpas, quando o banco recusar.</li>
+<li><strong>D)</strong> Publicar o fato do pagamento e enviar o e-mail só depois que a transação for confirmada.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>Refactoring.Guru</strong>, em refactoring.guru/pt-br: <em>Strategy</em> e <em>Observer</em>, com desenhos.</li>
+<li><strong>Google Engineering Practices</strong>, em <a href="https://google.github.io/eng-practices" rel="noopener">google.github.io/eng-practices</a>, em inglês: <em>What to look for in a code review</em>. Leia uma página.</li>
+<li><strong>Spring Framework</strong>, em <a href="https://docs.spring.io" rel="noopener">docs.spring.io</a>, em inglês: <em>Transaction-bound Events</em>.</li>
+<li><strong>ADR</strong>, em <a href="https://adr.github.io" rel="noopener">adr.github.io</a>, em inglês: modelos de registro de decisão.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> Abra o help desk no celular. Funciona? Agora desligue a internet e recarregue. Um dinossauro. A técnica que está no subsolo, onde o sinal não chega, vê a mesma coisa. No DS11, o help desk ganha ícone na tela inicial e aprende a dizer o que sabe quando a rede some. Antes da aula, responda: sem internet, o que ainda faria sentido mostrar? E o que seria perigoso mostrar?</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">O padrão é a resposta de qual pergunta?</span></div>
+<p>Quando a questão citar um padrão, ignore o nome e procure o problema. “Vários jeitos de fazer, e a lista cresce” pede Estratégia. “Um acontece, vários reagem” pede Observador. Se nenhum problema aparece, a alternativa simples costuma ser a certa.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="ds9.html"><span>Anterior</span><b>DS9</b> O que cada um pode: perfis, permissões e dados pessoais</a><a class="prox" href="index.html"><span>Por enquanto, é isso</span>Página do livro</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. A caça de dois minutos</a></li><li class="n3"><a href="#passo-2">2. Você já usa padrões</a></li><li class="n3"><a href="#passo-3">3. Estratégia: a semana de provas</a></li><li class="n3"><a href="#passo-4">4. Observador: um fato, vários interessados</a></li><li class="n3"><a href="#passo-5">5. O chamado conta a própria história</a></li><li class="n3"><a href="#passo-6">6. Revisar é ler por quem vem depois</a></li><li class="n3"><a href="#passo-7">7. O mapa e a decisão escrita</a></li><li class="n3"><a href="#passo-8">8. Ateliê do TCC: a visita guiada</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li><li class="t-lp capitulo"><a href="ds8.html"><b>DS8</b> TypeScript a fundo e React com várias telas</a></li><li class="t-lp capitulo"><a href="ds9.html"><b>DS9</b> O que cada um pode: perfis, permissões e dados pessoais</a></li><li class="t-lp capitulo"><a href="ds10.html" aria-current="page"><b>DS10</b> Código que outros entendem: padrões de projeto e revisão</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banca da praça</title>
+<style>
+  body { font: 18px/1.5 system-ui, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; color: #1b2733; background: #fff; }
+  input, button { font: inherit; padding: 6px 10px; }
+  li { margin: 10px 0; }
+  .velha { border-left: 6px solid #b93708; padding-left: 10px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Banca da praça</h1>
+<form id="nova">
+  <p><label>Nome <input name="nome"></label></p>
+  <p><label>Revista <input name="revista"></label></p>
+  <button>Guardar</button>
+</form>
+<p role="status" id="aviso"></p>
+<h2>Guardadas</h2>
+<p><label>Procurar <input id="procurar"></label></p>
+<ul id="lista"></ul>
+<p><button id="fechar">Fechar o dia</button></p>
+</main>
+<script>
+// Um programa pequeno, sem servidor. Os dados ficam neste navegador. Os nomes são inventados.
+const HOJE = "2027-06-14";
+const INICIO = [
+  { nome: "Ivone", revista: "Palavras cruzadas", desde: "2027-06-12", entregue: false },
+  { nome: "Mauro", revista: "Pesca e lazer", desde: "2027-06-01", entregue: false },
+  { nome: "Ivone", revista: "Crochê fácil", desde: "2027-06-13", entregue: false },
+];
+let guardadas = JSON.parse(localStorage.getItem("banca") || "null") || INICIO;
+const lista = document.querySelector("#lista");
+const aviso = document.querySelector("#aviso");
+const procurar = document.querySelector("#procurar");
+
+function dias(desde) {
+  return Math.round((new Date(HOJE) - new Date(desde)) / 86400000);
+}
+
+function mostrar() {
+  localStorage.setItem("banca", JSON.stringify(guardadas));
+  lista.replaceChildren(...guardadas.filter((g) => g.nome.startsWith(procurar.value)).map((g) => {
+    const li = document.createElement("li");
+    const velha = dias(g.desde) > 7 && !g.entregue;
+    li.className = velha ? "velha" : "";
+    li.append(`${g.nome}: ${g.revista}` + (g.entregue ? " (entregue)" : velha ? ` (há ${dias(g.desde)} dias)` : "") + " ");
+    if (!g.entregue) {
+      const botao = document.createElement("button");
+      botao.textContent = "Entregar";
+      botao.setAttribute("aria-label", `Entregar ${g.revista} para ${g.nome}`);
+      botao.addEventListener("click", () => { g.entregue = true; mostrar(); });
+      li.append(botao);
+    }
+    return li;
+  }));
+}
+
+document.querySelector("#nova").addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  const dados = new FormData(evento.target);
+  if (!dados.get("nome").trim() || !dados.get("revista").trim()) {
+    aviso.textContent = "Falta alguma coisa.";
+    return;
+  }
+  guardadas.push({ nome: dados.get("nome").trim(), revista: dados.get("revista").trim(), desde: HOJE, entregue: false });
+  aviso.textContent = "Guardada.";
+  evento.target.reset();
+  mostrar();
+});
+document.querySelector("#fechar").addEventListener("click", () => {
+  // Tira da lista as entregues e as que esperam há mais de 7 dias.
+  guardadas = guardadas.filter((g) => !g.entregue && dias(g.desde) <= 7);
+  aviso.textContent = "Dia fechado.";
+  mostrar();
+});
+procurar.addEventListener("input", mostrar);
+mostrar();
+</script>
+</body>
+</html>

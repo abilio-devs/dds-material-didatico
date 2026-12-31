@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MA1 Do outro lado da tela: chamados, níveis de suporte e netiqueta | Específico II</title>
+<meta name="description" content="MA1, Do outro lado da tela: chamados, níveis de suporte e netiqueta. Livro Específico II: Desenvolvimento, Teste, Implantação e Manutenção de Sistemas.">
+<meta name="author" content="Leandro Abilio Silva">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#191c21">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="leitura t-geral" data-livro="especifico2">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+<a class="marca" href="index.html">Específico II</a>
+<button type="button" id="abrir-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span></button>
+<button type="button" id="abrir-sumario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sumário</span></button>
+</header>
+<main id="conteudo">
+<header class="abre"><div class="dentro">
+<p class="cod hexa"><span>MA1</span></p>
+<h1>Do outro lado da tela: chamados, níveis de suporte e netiqueta</h1>
+<dl><div><dt>Tempo</dt><dd>8 aulas</dd></div><div><dt>Habilidades</dt><dd>H163, H164, H165</dd></div></dl>
+</div></header>
+<div class="colunas">
+<nav class="lateral" aria-label="Nesta página"><p>Nesta página</p><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. “Não funciona”</a></li><li class="n3"><a href="#passo-2">2. Que tipo de pedido é este?</a></li><li class="n3"><a href="#passo-3">3. Quem resolve o quê</a></li><li class="n3"><a href="#passo-4">4. O que vem primeiro</a></li><li class="n3"><a href="#passo-5">5. A arte de perguntar</a></li><li class="n3"><a href="#passo-6">6. Netiqueta</a></li><li class="n3"><a href="#passo-7">7. De longe, com licença</a></li><li class="n3"><a href="#passo-8">8. A central aberta</a></li><li class="n3"><a href="#passo-9">9. Encerrar e ensinar</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol></nav>
+<article data-pagina="capMA01">
+<section class="entrega"><div class="entrega-card"><h2>O que você vai entregar hoje</h2><p>Um <strong>atendimento completo, do “oi” ao encerramento</strong>: ouvir, registrar, priorizar, resolver ou passar adiante, confirmar com a pessoa e escrever o que se aprendeu. A equipe também entrega três artigos de ajuda, para o próximo atendimento durar menos.</p></div><div class="arquivos"><p><a class="botao" href="codigo/ma1.zip" download>Baixar os arquivos do MA1</a></p><details><summary>Ver a lista (11 arquivos)</summary><ul><li><a href="codigo/ma1/central/ARTIGO-modelo.md">central/ARTIGO-modelo.md</a></li><li><a href="codigo/ma1/central/ROTEIRO-N1.md">central/ROTEIRO-N1.md</a></li><li><a href="codigo/ma1/central/central.py">central/central.py</a></li><li><a href="codigo/ma1/central/recados.md">central/recados.md</a></li><li><a href="codigo/ma1/central/test_central.py">central/test_central.py</a></li><li><a href="codigo/ma1/lista/fila.py">lista/fila.py</a></li><li><a href="codigo/ma1/lista/test_fila.py">lista/test_fila.py</a></li><li><a href="codigo/ma1/lista/test_tom.py">lista/test_tom.py</a></li><li><a href="codigo/ma1/oficina/RECADOS.md">oficina/RECADOS.md</a></li><li><a href="codigo/ma1/oficina/mensagens.csv">oficina/mensagens.csv</a></li><li><a href="codigo/ma1/oficina/provas.py">oficina/provas.py</a></li></ul></details></div></section>
+
+<h2 id="ponte">Ponte</h2>
+<p>Pense na última vez em que você pediu ajuda a uma empresa. Digitou o CPF três vezes. Contou a história para uma pessoa, que passou para outra, e contou tudo de novo. No fim, alguém escreveu: “seu chamado foi encerrado”. O problema continuava lá.</p>
+<p>Agora, você está do outro lado. Quem procura ajuda chega atrasado, com vergonha ou com raiva, e quase nunca sabe explicar. Não é falta de vontade: ninguém ensinou. A habilidade de hoje é técnica como qualquer outra. Ela tem método, vocabulário e testes. E vai pagar muita conta de início de carreira.</p>
+<h2 id="mao-na-massa">Mão na massa</h2>
+<p>Copiem a pasta <code>codigo-MA1</code> para <code>ma1</code>, no repositório de exercícios. O Help Desk 1.0 da equipe é a central: deixem-no ligado, com dados inventados.</p>
+<h3 class="passo" id="passo-1"><span class="num">1</span> “Não funciona”</h3><p> Abram o <code>central/recados.md</code>. São doze recados de uma segunda-feira. Leiam só o primeiro, o bilhete na porta. O que vocês fariam <strong>agora</strong>, com ele na mão?</p>
+<p>Nada. Falta tudo. Escrevam as perguntas que precisam de resposta antes de alguém levantar da cadeira. Depois, façam o mesmo com os outros onze: quantas perguntas faltam em cada um?</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Recado</th>
+<th scope="col">Já sabemos</th>
+<th scope="col">Falta perguntar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. “não funciona”</td>
+<td>Que alguém está com problema</td>
+<td>Quem, onde, o quê, desde quando…</td>
+</tr>
+<tr>
+<td>2. O projetor da sala 7</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6. A internet da secretaria</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Reparem nos <strong>caminhos</strong>. Um recado veio por bilhete, outro no corredor, outro por telefone. Se cada um ficar onde chegou, ninguém vê a fila inteira. A regra de toda central é: <strong>vários caminhos de entrada, um registro só</strong>. Mesmo o pedido do corredor vira chamado.</p>
+<p><em>Confira:</em> qual dos doze recados já traz informação suficiente para alguém começar? O que ele tem que os outros não têm?</p>
+<h3 class="passo" id="passo-2"><span class="num">2</span> Que tipo de pedido é este?</h3><p> Nem todo chamado é um defeito. Separar os tipos decide quem atende e com que pressa:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Tipo</th>
+<th scope="col">A pergunta que ele responde</th>
+<th scope="col">Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Incidente</strong></td>
+<td>Funcionava e parou?</td>
+<td>O projetor não liga</td>
+</tr>
+<tr>
+<td><strong>Requisição</strong></td>
+<td>A pessoa quer algo que ainda não tem?</td>
+<td>Uma conta nova</td>
+</tr>
+<tr>
+<td><strong>Dúvida</strong></td>
+<td>Está tudo certo, e falta saber usar?</td>
+<td>Como acho um chamado antigo?</td>
+</tr>
+<tr>
+<td><strong>Melhoria</strong></td>
+<td>Funciona, e poderia ser melhor?</td>
+<td>Mostrar a sala primeiro</td>
+</tr>
+</tbody>
+</table></div>
+<p>Existe um quinto, que não chega pela porta: o <strong>problema</strong>. É a causa escondida atrás de incidentes que se repetem. Trocar o papel da impressora resolve o incidente. Descobrir por que ela puxa duas folhas todo mês resolve o problema.</p>
+<p>Classifiquem os doze recados. Dois deles são o mesmo incidente. Um não é nenhum dos tipos: é uma tentativa de golpe.</p>
+<p><em>Confira:</em> o que faria alguém registrar duas vezes a queda da internet? Por que vale a pena <strong>ligar</strong> um registro ao outro, em vez de apagar o segundo?</p>
+<div class="box fund"><div class="bhd"><span class="blab">Fundamento</span><span class="btit">não corrija a palavra, corrija a rota</span></div>
+<p>A pessoa diz “deu defeito” quando tem uma dúvida, e diz “uma perguntinha” quando a sala inteira parou. Ela não precisa saber a diferença. Você precisa. Classifique no registro e siga a conversa com as palavras dela.</p>
+</div>
+<p><strong>Treino rápido (3 minutos).</strong> Numa academia de dança, que tipo é cada um? (a) “O som da sala 2 morreu.”; (b) “Dá para tocar a lista do meu celular?”; (c) “Quero uma chave do armário.”; (d) “O som da sala 2 morreu de novo, é toda sexta.” <em>Confira:</em> a (a) e a (d) têm a mesma frase. O que a (d) acrescenta?</p>
+<h3 class="passo" id="passo-3"><span class="num">3</span> Quem resolve o quê</h3><p> Se todo pedido fosse direto a quem escreveu o sistema, ninguém escreveria mais nada. Por isso, o suporte se organiza em <strong>níveis</strong>:</p>
+<figure id="figura-ma1-1"><a aria-label="Ampliar a figura MA1.1" class="ampliar" href="figuras/figMA11.webp"><img alt="Uma escada com quatro degraus. Nível 0: a pessoa se ajuda, com o manual e os artigos. Nível 1: ouve, registra e resolve o que é conhecido. Nível 2: investiga, com acesso e mais tempo. Nível 3: quem fez o sistema, ou o fabricante. Uma seta sobe com a frase: leva junto tudo o que já se sabe. Outra desce com a frase: volta com a resposta, e o nível 1 avisa a pessoa.. Quem sobe a escada é o chamado, e não a pessoa." height="631" loading="lazy" src="figuras/figMA11.webp" width="1600"/></a><figcaption><b>Figura MA1.1</b> Quem sobe a escada é o chamado, e não a pessoa.</figcaption></figure>
+<p>O nível não mede a inteligência de ninguém. Mede o <strong>acesso</strong> e o <strong>tempo</strong>. Um bom nível 1 resolve a maior parte sozinho, porque a maior parte se repete.</p>
+<p>Passar adiante se chama <strong>encaminhar</strong> (em inglês, <em>escalate</em>). Encaminhar bem é levar três coisas: o que se sabe, o que já se tentou e o que se pede. A pessoa <strong>não</strong> conta a história de novo. E ela continua tendo um único contato: quem a atendeu primeiro.</p>
+<p>Ponham um nível em cada um dos doze recados. Na escola de vocês, quem é o nível 2? E o 3?</p>
+<p><em>Confira:</em> que recado poderia ser resolvido no nível 0, com um bom artigo? O que falta para ele existir?</p>
+<h3 class="passo" id="passo-4"><span class="num">4</span> O que vem primeiro</h3><p> Quem grita mais alto não é, por isso, o mais urgente. O recado 2 está em maiúsculas. O 6 está calmo, e há uma fila de matrícula parada. Duas perguntas tiram a emoção da conta:</p>
+<ul>
+<li><strong>Impacto:</strong> quantas pessoas isso atinge?</li>
+<li><strong>Urgência:</strong> quanto o trabalho delas parou?</li>
+</ul>
+<p>Abram o <code>central/central.py</code>. Completem a <code>prioridade</code>, que soma as duas posições, e depois a <code>vence</code>, que diz até quando a central promete resolver. Essa promessa tem nome: <strong>SLA</strong>, do inglês <em>service level agreement</em>, o acordo de nível de serviço.</p>
+<div class="code sh"><div class="cbar"><span>Terminal (Git Bash)</span><button class="copiar" type="button">Copiar</button></div><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>ma1/central
+python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>test_central.py
+</pre></div>
+<p>A <code>vence</code> é a difícil. A 1.0 conta horas corridas: um chamado de 24 horas aberto na sexta à tarde vence no sábado, com a escola fechada. Uma central conta só o <strong>expediente</strong>. A função <code>abrir_expediente</code> já vem pronta. O caminho é este:</p>
+<ol>
+<li>Comece no primeiro momento em que há alguém atendendo.</li>
+<li>Quantos minutos restam <strong>hoje</strong>? Se o prazo cabe, acabou.</li>
+<li>Se não cabe, gaste os minutos de hoje e recomece no próximo dia.</li>
+</ol>
+<p>Sete dos nove testes passam agora. Os outros dois esperam o Passo 9.</p>
+<p><em>Confira:</em> um chamado alto, aberto na sexta às 17h, vence quando? E se a internet da escola cair às 18h05 de sexta, esperar até segunda está certo? Quem deveria ter combinado isso, e quando?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Dê impacto e urgência, e ponha em ordem: (a) a cafeteira da sala dos professores quebrou; (b) o portão eletrônico não abre, e são 12h; (c) o computador de quem fecha a folha de pagamento não liga, e o prazo é amanhã. <em>Confira:</em> a (c) atinge uma pessoa só. Por que ela sobe?</p>
+<h3 class="passo" id="passo-5"><span class="num">5</span> A arte de perguntar</h3><p> Uma boa conversa de suporte começa aberta e vai fechando. Primeiro, “me conta o que aconteceu”. Só depois, “a luz do aparelho está acesa?”. Quem começa fechando conduz a pessoa à resposta errada.</p>
+<p>Usem o <code>central/ROTEIRO-N1.md</code>. Cinco perguntas resolvem quase tudo:</p>
+<ul>
+<li><strong>Onde?</strong> Qual sala, qual equipamento, qual tela.</li>
+<li><strong>O que aparece?</strong> Com as palavras exatas. “Deu erro” não é uma mensagem.</li>
+<li><strong>Desde quando?</strong> E o que mudou nessa hora.</li>
+<li><strong>Com mais alguém?</strong> Ela separa o defeito de uma máquina do defeito da rede.</li>
+<li><strong>O que você já tentou?</strong> Evita repetir e mostra respeito.</li>
+</ul>
+<p>E o final, que quase todos pulam: <strong>devolver</strong>. “Deixa eu ver se entendi: o projetor liga, a luz fica verde, e a tela diz ‘Sem sinal’. É isso?” Metade dos enganos morre aqui.</p>
+<p>Treinem em dupla, <strong>de costas</strong> um para o outro. Quem pede escolhe um problema simples e responde só ao que for perguntado. Quem atende não pode levantar. Troquem depois de três minutos.</p>
+<p><em>Confira:</em> quantas perguntas foram precisas? Qual você devia ter feito antes?</p>
+<div class="box boa"><div class="bhd"><span class="blab">Boa prática</span><span class="btit">a pergunta que não acusa</span></div>
+<p>“Você ligou na tomada?” faz a pessoa mentir, porque dizer “não” é passar vergonha. “Pode tirar o cabo da tomada e pôr de novo, só para reiniciar?” faz a pessoa <strong>olhar</strong> a tomada. A resposta vem certa, e ninguém fica sem graça.</p>
+</div>
+<h3 class="passo" id="passo-6"><span class="num">6</span> Netiqueta</h3><p> Em 1995, um grupo de pessoas da internet escreveu regras de boa convivência por escrito. O nome juntou <em>net</em> e <em>etiqueta</em>. Uma delas diz:</p>
+<blockquote>
+<p><em>“Use mixed case. UPPER CASE LOOKS AS IF YOU'RE SHOUTING.”</em></p>
+<p><em>Netiquette Guidelines</em>, RFC 1855, S. Hambridge, IETF, 1995. Distribuição livre. Citação curta, com crédito.</p>
+</blockquote>
+<p><em>Palavras para ajudar:</em> <em>mixed case</em>, maiúsculas e minúsculas; <em>upper case</em>, só maiúsculas; <em>looks as if</em>, parece que; <em>shouting</em>, gritando. <em>Pergunta:</em> se o texto continua claro em maiúsculas, por que quem lê se irrita?</p>
+<p>No texto escrito, ninguém vê o seu sorriso. Sobra a frase. Comparem:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Resposta</th>
+<th scope="col">Como a pessoa lê</th>
+<th scope="col">Melhor assim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Reinicie.”</td>
+<td>Uma ordem</td>
+<td>“Pode reiniciar? Costuma resolver. Se não der, me avise aqui.”</td>
+</tr>
+<tr>
+<td>“Como eu já disse…”</td>
+<td>“Você é lento”</td>
+<td>“É no menu <strong>Novo chamado</strong>, no alto da página.”</td>
+</tr>
+<tr>
+<td>“Vamos verificar.”</td>
+<td>“Não volto mais”</td>
+<td>“Vou olhar agora e respondo até as 10h, mesmo sem ter resolvido.”</td>
+</tr>
+<tr>
+<td>“Isso não é comigo.”</td>
+<td>Porta na cara</td>
+<td>“Quem cuida disso é a secretaria. Já passei o seu recado à Ivete.”</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quatro cuidados completam a lista: não exponha o problema de alguém num grupo; não responda com raiva, e sim dez minutos depois; não use ironia; e não prometa pelos outros.</p>
+<p>Escrevam a primeira resposta aos recados 2, 5 e 10. Troquem com outra dupla, que lê em voz alta, com a <strong>pior</strong> entonação possível. Se ainda assim soar bem, está pronta.</p>
+<p><em>Confira:</em> cada resposta diz o que acontece agora e até que hora?</p>
+<p><strong>Treino rápido (4 minutos).</strong> “É A TERCEIRA VEZ QUE EU PEÇO!!! VOCÊS NÃO FAZEM NADA?” Você olhou, e ela pediu mesmo três vezes. Escreva a resposta, em até quatro linhas, com: o reconhecimento do fato, o que será feito e a hora do próximo contato. <em>Confira:</em> tem algum “mas” na sua resposta? Tire e leia de novo.</p>
+<h3 class="passo" id="passo-7"><span class="num">7</span> De longe, com licença</h3><p> Muitas centrais atendem a distância. Com <strong>acesso remoto</strong>, quem atende vê a tela da pessoa e pode usar o mouse dela. É prático e é perigoso. As regras são de segurança, e não de educação:</p>
+<ul>
+<li>só com <strong>autorização</strong>, dada na hora, e com a pessoa olhando;</li>
+<li>ela fecha antes o que for particular;</li>
+<li>ela pode encerrar a qualquer momento, e a ferramenta fecha no fim;</li>
+<li>ninguém pede <strong>senha</strong>. Quem precisa entrar com a conta da pessoa pede que <strong>ela</strong> digite.</li>
+</ul>
+<p>Agora, o contrário. O recado 11 diz ser do suporte e pede a senha de administrador, com urgência. É o golpe do <strong>falso suporte</strong>. Pressa, autoridade e um pedido de segredo, os três juntos, são o sinal. A resposta não é discutir: é desligar e ligar para o número que a escola já tem.</p>
+<p><em>Confira:</em> o que a <strong>sua</strong> central pode fazer para que ninguém confunda vocês com o golpista? Escrevam a frase: “nós nunca vamos pedir…”.</p>
+<h3 class="passo" id="passo-8"><span class="num">8</span> A central aberta</h3><p> Agora, com relógio. Montem uma central com quatro papéis e troquem a cada carta:</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Papel</th>
+<th scope="col">O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Quem pede</strong></td>
+<td>Lê a carta em segredo e só conta o que for perguntado</td>
+</tr>
+<tr>
+<td><strong>Nível 1</strong></td>
+<td>Atende, registra na 1.0, resolve ou encaminha</td>
+</tr>
+<tr>
+<td><strong>Nível 2</strong></td>
+<td>Recebe o encaminhamento, sem ouvir a conversa antes</td>
+</tr>
+<tr>
+<td><strong>Quem observa</strong></td>
+<td>Anota o que ajudou, o que irritou e o que se perdeu no caminho</td>
+</tr>
+</tbody>
+</table></div>
+<p>O professor entrega as cartas. Cada atendimento tem cinco minutos. No fim, o nível 2 diz em voz alta o que entendeu, e quem pediu responde: “era isso” ou “faltou…”.</p>
+<p>O observador fala por último, e começa pelo que funcionou.</p>
+<p><em>Confira:</em> o chamado registrado basta para alguém de <strong>outra</strong> equipe continuar o atendimento amanhã? Peçam que ela leia e tente.</p>
+<figure id="figura-ma1-2"><a aria-label="Ampliar a figura MA1.2" class="ampliar" href="figuras/figMA12.webp"><img alt="O caminho de um chamado: novo, em atendimento, resolvido e fechado. De em atendimento sai um desvio para aguardando a pessoa, com o relógio parado, e volta. De resolvido sai uma seta de volta para em atendimento, chamada reaberto. Entre resolvido e fechado, a frase: a pessoa confirma.. Resolvido é a opinião da equipe. Fechado é a opinião de quem pediu." height="507" loading="lazy" src="figuras/figMA12.webp" width="1600"/></a><figcaption><b>Figura MA1.2</b> Resolvido é a opinião da equipe. Fechado é a opinião de quem pediu.</figcaption></figure>
+<h3 class="passo" id="passo-9"><span class="num">9</span> Encerrar e ensinar</h3><p> Um chamado se encerra quando a <strong>pessoa</strong> confirma. Ela não respondeu? Combinem uma regra: por exemplo, dois avisos e três dias. E digam que ela pode reabrir.</p>
+<p>O registro final precisa responder: quem, onde, o que aparecia, desde quando, o que foi feito e quem confirmou. Completem a <code>falta_para_fechar</code>, no <code>central.py</code>. Agora passam os nove testes. Confiram com ela três chamados do Passo 8.</p>
+<p>Comparem os encerramentos:</p>
+<ul>
+<li>“Resolvido.” Daqui a um mês, ninguém saberá o que foi.</li>
+<li>“O cabo de imagem da sala 7 estava com o pino torto. Trocado pelo reserva 3. Testado com a professora às 8h15. Falta comprar outro reserva.”</li>
+</ul>
+<p>O segundo economiza o próximo atendimento. Dá para ir além e transformá-lo num <strong>artigo</strong>, com o <code>ARTIGO-modelo.md</code>. O título é o que a pessoa <strong>vê</strong>, como “A tela diz ‘Sem sinal’”, e não a causa, que ela não conhece. O conjunto dos artigos é a <strong>base de conhecimento</strong>. É ela que faz existir o nível 0.</p>
+<p>Escrevam três artigos, um por dupla ou pessoa, sobre os chamados que mais se repetem.</p>
+<p><em>Confira:</em> deem um dos artigos a alguém de outra equipe, em silêncio. Ele resolve sozinho?</p>
+<p><strong>Treino rápido (3 minutos).</strong> Troque o título do artigo pelo que a pessoa vê: (a) “Falha no spooler de impressão”; (b) “Expiração de sessão”; (c) “Conflito de endereço IP”. <em>Confira:</em> se você não sabe o que é, que pergunta faria a quem escreveu?</p>
+<div class="box com"><div class="bhd"><span class="blab">Comunicação técnica</span><span class="btit">encaminhar sem empurrar</span></div>
+<p>“Dá uma olhada nesse aqui” joga o trabalho no colo do outro. “Chamado 31, sala 7, projetor. Liga, luz verde, tela diz ‘Sem sinal’ desde as 7h40. Troquei o cabo e a entrada, e nada mudou. Com outro computador, funciona. Preciso que alguém veja a saída de vídeo do computador. A aula é às 10h” deixa o outro começar do ponto em que você parou.</p>
+</div>
+<h2 id="erro-comum">Erro comum</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="erro-t">
+<thead>
+<tr>
+<th scope="col">O que acontece</th>
+<th scope="col">Por quê</th>
+<th scope="col">O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>escreva no Passo 4</code></td>
+<td>A função ainda está vazia</td>
+<td>Complete a <code>prioridade</code> e a <code>vence</code></td>
+</tr>
+<tr>
+<td>O prazo de sexta caiu no sábado</td>
+<td>A conta usa horas corridas</td>
+<td>Volte ao <code>abrir_expediente</code> a cada dia</td>
+</tr>
+<tr>
+<td><code>ValueError: 'parado' is not in list</code></td>
+<td>A palavra não está na lista de urgências</td>
+<td>Use as palavras de <code>URGENCIAS</code></td>
+</tr>
+<tr>
+<td>Todo chamado é “alta”</td>
+<td>A urgência é de quem pede, sem critério</td>
+<td>Use impacto <strong>e</strong> urgência</td>
+</tr>
+<tr>
+<td>A pessoa conta tudo duas vezes</td>
+<td>O encaminhamento foi só “olha esse aqui”</td>
+<td>Passe o que se sabe, o que se tentou e o que se pede</td>
+</tr>
+<tr>
+<td>O chamado volta no dia seguinte</td>
+<td>Foi fechado sem confirmação</td>
+<td>Só fecha quem pediu</td>
+</tr>
+<tr>
+<td>Ninguém acha o caso parecido</td>
+<td>O registro diz “resolvido”</td>
+<td>Escreva o que a pessoa via e o que foi feito</td>
+</tr>
+<tr>
+<td>A conversa vira briga</td>
+<td>Alguém respondeu na hora da raiva</td>
+<td>Espere, reconheça o fato e diga a próxima hora</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-ia-no-trabalho">A IA no trabalho</h2>
+<p>Uma IA ajuda a baixar a temperatura de um texto. Cole a sua resposta, <strong>sem nome, sala ou telefone</strong>, e peça: “deixe mais claro e mais gentil, sem prometer nada novo”. Depois confira as promessas uma por uma. Ela adora escrever “resolveremos imediatamente”.</p>
+<p>Muitas centrais têm um robô no nível 0. Um bom robô responde ao que é conhecido, diz que é um robô e passa para gente quando não sabe. Um ruim prende a pessoa em círculos. Quem escreve os artigos que ele lê são pessoas como você. Artigo ruim, robô ruim.</p>
+<h2 id="no-celular">No celular</h2>
+<p>Abra uma conversa sua em que você pediu ajuda a uma loja ou empresa. Releia a primeira mensagem que <strong>você</strong> mandou. Ela dizia o quê, onde e desde quando? Reescreva em duas linhas, do jeito que o nível 1 sonha receber.</p>
+<h2 id="glossario">Glossário</h2>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table class="glos-t">
+<thead>
+<tr>
+<th scope="col">Português</th>
+<th scope="col">Inglês</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chamado</td>
+<td>Ticket</td>
+</tr>
+<tr>
+<td>Central de atendimento</td>
+<td>Help desk, service desk</td>
+</tr>
+<tr>
+<td>Incidente</td>
+<td>Incident</td>
+</tr>
+<tr>
+<td>Requisição de serviço</td>
+<td>Service request</td>
+</tr>
+<tr>
+<td>Encaminhar ao próximo nível</td>
+<td>To escalate</td>
+</tr>
+<tr>
+<td>Acordo de nível de serviço</td>
+<td>Service level agreement, SLA</td>
+</tr>
+<tr>
+<td>Acesso remoto</td>
+<td>Remote access</td>
+</tr>
+<tr>
+<td>Base de conhecimento</td>
+<td>Knowledge base</td>
+</tr>
+<tr>
+<td>Autoatendimento</td>
+<td>Self-service</td>
+</tr>
+<tr>
+<td>Reabrir</td>
+<td>To reopen</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="desafio">Desafio</h2>
+<p>A <strong>queda geral</strong>. Às 8h, a internet da escola cai, e chegam 25 recados em dez minutos. Escrevam o plano dos primeiros quinze minutos: quem fala com quem, o que se responde a todos, como se ligam os registros e quando se dá a próxima notícia. <em>Confira:</em> o plano ainda funciona se a central também depender da internet?</p>
+<h2 id="lista-de-pratica">Lista de prática</h2>
+<p>Em aula, na ordem. Os escritos vão no arquivo <code>lista.md</code>, na pasta <code>ma1</code>.</p>
+<h3 class="nivel" id="aquecimento">Aquecimento</h3>
+<ol>
+<li><strong>O tipo.</strong> Incidente, requisição, dúvida ou melhoria: (a) “Como troco a foto do perfil?”; (b) “O leitor de crachá apagou.”; (c) “Preciso de mais um teclado.” <em>Confira:</em> em qual delas nada está quebrado, e mesmo assim há trabalho?</li>
+<li><strong>O nível.</strong> Diga o nível de cada um, numa loja: (a) a senha esquecida; (b) um erro no cálculo do desconto; (c) o endereço da loja no mapa. <em>Confira:</em> o que cada nível precisa ter para resolver?</li>
+<li><strong>Aberta ou fechada?</strong> (a) “A luz está acesa?”; (b) “O que você estava fazendo quando aconteceu?”; (c) “Foi hoje?”. <em>Confira:</em> qual delas vem primeiro, e por quê?</li>
+<li><strong>A conta.</strong> Um chamado médio foi aberto na quinta, às 16h. O expediente é das 8h às 18h, e o prazo tem dez horas. Quando vence? <em>Confira:</em> rode a sua <code>vence</code>.</li>
+</ol>
+<h3 class="nivel" id="pratica">Prática</h3>
+<ol start="5">
+<li><strong>A lista que falta.</strong> Escreva, para “a impressora não imprime”, as cinco perguntas do Passo 5, com as palavras de quem fala com uma pessoa apressada. <em>Confira:</em> alguma delas acusa?</li>
+<li><strong>Três versões.</strong> Escreva “não vai dar para hoje” para: um colega, a direção e alguém muito nervoso. <em>Confira:</em> o fato é o mesmo nas três?</li>
+<li><strong>O encaminhamento.</strong> Passe adiante o recado 10, o da impressora que volta. <em>Confira:</em> você contou que é a terceira vez?</li>
+<li><strong>Feriado.</strong> Acrescente ao <code>central.py</code> uma lista de feriados que a <code>vence</code> respeite. <em>Confira:</em> escreva antes o teste.</li>
+<li><strong>Reabrir.</strong> Uma pessoa reabre um chamado fechado há dois dias. Escreva a resposta. <em>Confira:</em> ela se sente um incômodo ou uma ajuda?</li>
+</ol>
+<h3 class="nivel" id="desafiando">Desafiando</h3>
+<ol start="10">
+<li><strong>O número que engana.</strong> Uma central fecha 95% dos chamados no prazo, e todos reclamam dela. Dê três explicações. <em>Confira:</em> que outro número você pediria?</li>
+<li><strong>A fila justa.</strong> Os chamados baixos nunca são atendidos, porque sempre chega um alto. Proponha uma regra. <em>Confira:</em> o que acontece com um chamado baixo de vinte dias?</li>
+<li><strong>O chefe do corredor.</strong> Alguém importante pede tudo pessoalmente e fura a fila. Escreva o que você diz, ali, no corredor. <em>Confira:</em> o pedido virou registro?</li>
+</ol>
+<p><strong>Mais treino</strong> (para quem terminou antes, para casa ou para revisar)</p>
+<ol start="13">
+<li><strong>A mensagem dos sonhos.</strong> Faça um cartaz com o que escrever ao pedir ajuda, em até quarenta palavras. <em>Confira:</em> serve para quem escreve com pressa, pelo celular?</li>
+<li><strong>O vizinho.</strong> Ajude alguém de casa com um problema de verdade, só com perguntas, sem tocar no aparelho. <em>Confira:</em> em que momento a sua mão quis ir?</li>
+<li><strong>O artigo ao contrário.</strong> Escreva um artigo ruim de propósito, com quatro defeitos, e troque com um colega. <em>Confira:</em> ele achou os quatro?</li>
+<li><strong>A fila.</strong> O <code>lista/fila.py</code> escolhe o próximo chamado, com quatro erros. Conserte até os 6 testes de <code>test_fila.py</code> passarem. <em>Confira:</em> por que resolvido e aguardando não são a mesma coisa?</li>
+<li><strong>O segundo olhar.</strong> Crie o <code>tom.py</code>, que lê a sua resposta antes do envio. <em>Confira:</em> os 6 testes de <code>lista/test_tom.py</code> passam. Escreva uma resposta grosseira que ele não pega.</li>
+<li><strong>O retrato falado, em grupo e sem tela.</strong> Uma pessoa vê um desenho estranho, e as outras têm dez perguntas para desenhá-lo. Só vale responder ao que foi perguntado. <em>Confira:</em> as três primeiras perguntas foram abertas ou fechadas?</li>
+<li><strong>O robô (no celular).</strong> Converse com o atendimento automático de uma empresa, sem dar dado nenhum seu. <em>Confira:</em> quantas mensagens até chegar a uma pessoa? Ele disse que era um robô?</li>
+<li><strong>O dicionário.</strong> Anote cinco palavras que as pessoas usam e o que elas querem dizer na central, como “o sistema travou”. <em>Confira:</em> cada uma pode significar mais de uma coisa?</li>
+</ol>
+<h2 id="oficina-de-pratica">Oficina de prática</h2>
+<p><strong>A internet da serra.</strong> Aqui não há passo a passo. Você decide sozinho, para <strong>outro cliente</strong>, e troca com um colega no fim. Leva umas duas aulas e pode ser feita em partes. Ela não vale nota.</p>
+<p>A Neide atende, sozinha, 340 casas de uma cooperativa de internet. Leia o <code>oficina/RECADOS.md</code> e o <code>mensagens.csv</code>. As provas rodam com <code>python provas.py</code>, dentro da pasta <code>oficina</code>.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Etapa</th>
+<th scope="col">O que fazer</th>
+<th scope="col">Confira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Ler tudo (10 min)</td>
+<td>As 14 mensagens, sem responder a nenhuma</td>
+<td>O que você só percebeu depois da sexta?</td>
+</tr>
+<tr>
+<td>2. Triar (25 min)</td>
+<td>O <code>triagem.csv</code>, com as cinco colunas</td>
+<td>O <code>provas.py</code> chegou a 8 de 8?</td>
+</tr>
+<tr>
+<td>3. A mais importante (10 min)</td>
+<td>A mensagem 8: o que dizer <strong>primeiro</strong>?</td>
+<td>A resposta espera a internet voltar?</td>
+</tr>
+<tr>
+<td>4. Uma para todos (10 min)</td>
+<td>Um aviso só, para a rua do Mirante</td>
+<td>Ele diz a hora da próxima notícia?</td>
+</tr>
+<tr>
+<td>5. Ao Beto (10 min)</td>
+<td>O encaminhamento, em três linhas</td>
+<td>Ele sabe a rua, desde quando e o que a luz mostra?</td>
+</tr>
+<tr>
+<td>6. O nível 0 (20 min)</td>
+<td>Um artigo para a mensagem 9 ou para a 7</td>
+<td>O título é o que a pessoa vê?</td>
+</tr>
+<tr>
+<td>7. A surpresa (10 min)</td>
+<td>O “suporte da empresa” da mensagem 11 agora telefona e pede a lista das casas, “só com nome e rua”</td>
+<td>O que a Neide responde? O que ela faz depois?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="va-alem">Vá além</h2>
+<p>Sem nota, para quem terminou antes.</p>
+<ol>
+<li><strong>Uma central de verdade.</strong> Procure o <strong>GLPI</strong>, um sistema de chamados de código aberto muito usado no Brasil. Veja a documentação. Que campos ele tem que o Help Desk de vocês não tem? Qual faria falta na escola?</li>
+<li><strong>O livro das centrais.</strong> Procure o que é <strong>ITIL</strong>. De onde vêm as palavras “incidente”, “problema” e “requisição”?</li>
+<li><strong>A regra do atendimento.</strong> Desde novembro de 2026, o Decreto 13.135 trata do SAC de serviços regulados pelo governo federal, como telefonia e bancos. Leia no site do Planalto. O que ele diz sobre repetir a história, sobre falar com uma pessoa e sobre o uso de robôs?</li>
+</ol>
+<h2 id="checklist-de-entrega">Checklist de entrega</h2>
+<ul class="checks">
+<li>Os doze recados têm tipo, nível e prioridade</li>
+<li>Os 9 testes do <code>central.py</code> passam</li>
+<li>Todo atendimento do Passo 8 está registrado na 1.0</li>
+<li>Outra equipe conseguiu continuar um chamado só pelo registro</li>
+<li>Nenhum chamado foi fechado sem a confirmação de quem pediu</li>
+<li>Três artigos escritos, com o título que a pessoa vê, e um deles testado</li>
+<li>Nenhuma resposta pede senha ou expõe alguém</li>
+</ul>
+<h2 id="fixacao">Fixação</h2>
+<h3 class="nivel" id="nivel-1-para-conferir-se-entendeu">Nível 1: para conferir se entendeu</h3>
+<ol>
+<li>Qual é a diferença entre incidente e requisição?</li>
+<li>O que faz o nível 1? E o nível 0, quem é?</li>
+<li>Quais são as duas perguntas que definem a prioridade?</li>
+<li>Quando um chamado pode ser fechado?</li>
+</ol>
+<h3 class="nivel" id="nivel-2-para-praticar">Nível 2: para praticar</h3>
+<ol start="5">
+<li>Um chamado diz: “Computador ruim, favor ver, urgente.” Escreva a primeira resposta, com no máximo três perguntas.</li>
+<li>Um chamado alto, com prazo de duas horas, foi aberto na sexta, às 17h30. O expediente vai das 8h às 18h. Quando vence? Mostre a conta.</li>
+</ol>
+<h3 class="nivel" id="nivel-3-para-ir-alem">Nível 3: para ir além</h3>
+<ol start="7">
+<li>Uma empresa premia quem fecha mais chamados por dia. O que deve acontecer com a qualidade? Proponha outro prêmio.</li>
+<li>O nível 2 devolve tudo com “falta informação”. O nível 1 diz que o 2 “não quer trabalhar”. Que mudança no <strong>registro</strong> acaba com a briga?</li>
+</ol>
+<h2 id="para-casa">Para casa</h2>
+<p><strong>Tarefa 1 — Meu atendimento.</strong> Lembre-se de um atendimento que você recebeu, bom ou ruim. Conte em até dez linhas, sem nome de ninguém: o que você precisava, as perguntas que fizeram e as que faltaram, e como terminou. Reescreva <strong>uma</strong> fala de quem atendeu.</p>
+<p><strong>Tarefa 2 — A central do grupo.</strong> No projeto de inovação, escrevam como o usuário de vocês pede ajuda: o caminho, quem responde, em quanto tempo e o primeiro artigo. Entra no manual do TCC.</p>
+<p><strong>Na correção, esteja pronto para:</strong> atender um colega, ao vivo, por dois minutos, com um problema que você não conhece.</p>
+<div aria-label="Tabela" class="rola" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Critério</th>
+<th scope="col">Vale 2 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O caso</td>
+<td>Dá para entender o que se precisava e o que faltou perguntar</td>
+</tr>
+<tr>
+<td>A fala reescrita</td>
+<td>Reconhece o fato e diz o próximo passo</td>
+</tr>
+<tr>
+<td>A central do grupo</td>
+<td>Tem caminho, dono e prazo possível</td>
+</tr>
+<tr>
+<td>Cuidado</td>
+<td>Ninguém é exposto, e nada pede senha</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="questoes-no-modelo-saep">Questões no modelo SAEP</h3>
+<p class="questao" id="questao-saep-ma1-1"><strong>Questão SAEP MA1.1 — Média.</strong> Numa clínica veterinária, chegam quatro chamados ao mesmo tempo. O técnico atende sozinho. Qual deles deve ser atendido primeiro?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> “A MINHA CADEIRA ESTÁ RANGENDO, É URGENTE!!!”, escrito em letras maiúsculas.</li>
+<li><strong>B)</strong> O pedido de um mouse novo, aberto há mais tempo que os outros.</li>
+<li><strong>C)</strong> O sistema de fichas parou nos três consultórios, com animais esperando.</li>
+<li><strong>D)</strong> A dúvida da direção sobre como imprimir o relatório do mês passado.</li>
+</ul>
+<p class="questao" id="questao-saep-ma1-2"><strong>Questão SAEP MA1.2 — Difícil.</strong> Um técnico trocou o cabo de rede de uma sala e marcou o chamado como fechado, com o texto “ok”. No dia seguinte, a sala abriu outro chamado igual. O que teria evitado a repetição e ajudado quem atendeu depois?</p>
+<ul class="alternativas">
+<li><strong>A)</strong> Fechar o chamado mais depressa, para o prazo não estourar.</li>
+<li><strong>B)</strong> Encaminhar todo chamado de rede direto ao fabricante do equipamento.</li>
+<li><strong>C)</strong> Pedir que a sala espere três dias antes de abrir um chamado novo.</li>
+<li><strong>D)</strong> Registrar o que foi feito e confirmar com a sala antes de fechar.</li>
+</ul>
+<h2 id="para-aprofundar">Para aprofundar</h2>
+<ul>
+<li><strong>RFC 1855, Netiquette Guidelines</strong>, em <a href="https://rfc-editor.org" rel="noopener">rfc-editor.org</a>, em inglês: o texto de 1995. Metade continua atual.</li>
+<li><strong><a href="https://CERT.br" rel="noopener">CERT.br</a></strong>, em <a href="https://cartilha.cert.br" rel="noopener">cartilha.cert.br</a>: a <em>Cartilha de Segurança para Internet</em>, com os golpes mais comuns.</li>
+<li><strong>Capítulo <a href="ts4.html">TS4</a></strong>: como registrar um defeito. O chamado é a versão de quem usa, e a Issue, a da equipe.</li>
+</ul>
+<p class="gancho"><strong class="glab">No próximo capítulo:</strong> A central está aberta, e os chamados começam a formar fila. Alguns pedem conserto. Outros pedem mudança, porque a regra da escola mudou. Um terceiro grupo ninguém pediu: são as coisas que <strong>vão</strong> quebrar. No MA2, vocês separam os quatro tipos de manutenção e escrevem um plano para o ano inteiro. Até lá, procurem em casa alguma coisa que só recebe cuidado depois que para de funcionar.</p>
+<div class="box saep"><div class="bhd"><span class="blab">Rumo ao SAEP</span><span class="btit">Tire a emoção da frase</span></div>
+<p>Em questões de prioridade, ignore as maiúsculas e procure quantas pessoas pararam. Em questões de encerramento, a alternativa certa <strong>registra</strong> e <strong>confirma</strong>. Desconfie da que resolve depressa e não avisa ninguém.</p>
+</div>
+
+<nav class="passa" aria-label="Capítulos vizinhos"><a class="ant" href="parte4.html"><span>Anterior</span><b>Parte IV</b> Manutenção de Sistemas</a><a class="prox" href="index.html"><span>Por enquanto, é isso</span>Página do livro</a></nav>
+</article>
+</div>
+</main>
+<dialog id="sumario" aria-labelledby="t-sumario">
+<div class="topo"><h2 id="t-sumario">Sumário</h2><button type="button" class="fechar" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="miolo"><h3>Nesta página</h3><ol class="indice"><li class="n2"><a href="#ponte">Ponte</a></li><li class="n2"><a href="#mao-na-massa">Mão na massa</a></li><li class="n3"><a href="#passo-1">1. “Não funciona”</a></li><li class="n3"><a href="#passo-2">2. Que tipo de pedido é este?</a></li><li class="n3"><a href="#passo-3">3. Quem resolve o quê</a></li><li class="n3"><a href="#passo-4">4. O que vem primeiro</a></li><li class="n3"><a href="#passo-5">5. A arte de perguntar</a></li><li class="n3"><a href="#passo-6">6. Netiqueta</a></li><li class="n3"><a href="#passo-7">7. De longe, com licença</a></li><li class="n3"><a href="#passo-8">8. A central aberta</a></li><li class="n3"><a href="#passo-9">9. Encerrar e ensinar</a></li><li class="n2"><a href="#erro-comum">Erro comum</a></li><li class="n2"><a href="#a-ia-no-trabalho">A IA no trabalho</a></li><li class="n2"><a href="#no-celular">No celular</a></li><li class="n2"><a href="#glossario">Glossário</a></li><li class="n2"><a href="#desafio">Desafio</a></li><li class="n2"><a href="#lista-de-pratica">Lista de prática</a></li><li class="n2"><a href="#oficina-de-pratica">Oficina de prática</a></li><li class="n2"><a href="#va-alem">Vá além</a></li><li class="n2"><a href="#checklist-de-entrega">Checklist de entrega</a></li><li class="n2"><a href="#fixacao">Fixação</a></li><li class="n2"><a href="#para-casa">Para casa</a></li><li class="n2"><a href="#para-aprofundar">Para aprofundar</a></li></ol><h3><a href="index.html">Página do livro</a></h3><ol class="capitulos"><li class="t-lp parte"><a href="parte1.html"><b>Parte I</b> Desenvolvimento de Sistemas</a></li><li class="t-lp capitulo"><a href="ds1.html"><b>DS1</b> Da versão 1.0 à 2.0: método, quadro e cronograma</a></li><li class="t-lp capitulo"><a href="ds2.html"><b>DS2</b> A stack certa para cada caso</a></li><li class="t-lp capitulo"><a href="ds3.html"><b>DS3</b> Maven e Spring Boot: a primeira API com banco</a></li><li class="t-lp capitulo"><a href="ds4.html"><b>DS4</b> React com TypeScript: a tela feita de componentes</a></li><li class="t-lp capitulo"><a href="ds5.html"><b>DS5</b> A tela conversa com a API: buscar, enviar e avisar quando falha</a></li><li class="t-lp capitulo"><a href="ds6.html"><b>DS6</b> Quem entra: contas, senha protegida e sessão</a></li><li class="t-lp capitulo"><a href="ds7.html"><b>DS7</b> A API por dentro: camadas, validação, erros e testes</a></li><li class="t-lp capitulo"><a href="ds8.html"><b>DS8</b> TypeScript a fundo e React com várias telas</a></li><li class="t-lp capitulo"><a href="ds9.html"><b>DS9</b> O que cada um pode: perfis, permissões e dados pessoais</a></li><li class="t-lp capitulo"><a href="ds10.html"><b>DS10</b> Código que outros entendem: padrões de projeto e revisão</a></li><li class="t-lp capitulo"><a href="ds11.html"><b>DS11</b> O help desk no celular: aplicativo web instalável</a></li><li class="t-lp capitulo"><a href="ds12.html"><b>DS12</b> Sistemas que conversam: contrato, documentação da API e o sensor</a></li><li class="t-lp capitulo"><a href="ds13.html"><b>DS13</b> Da mudança ao ar sem susto: esteira automática e nuvem</a></li><li class="t-lp capitulo"><a href="ds14.html"><b>DS14</b> Projeto final: Help Desk 2.0</a></li><li class="t-el parte"><a href="parte2.html"><b>Parte II</b> Teste de Sistemas</a></li><li class="t-el capitulo"><a href="ts1.html"><b>TS1</b> O que é testar: níveis, tipos, normas e ferramentas</a></li><li class="t-el capitulo"><a href="ts2.html"><b>TS2</b> O plano de teste: do documento ao ambiente pronto</a></li><li class="t-el capitulo"><a href="ts3.html"><b>TS3</b> Casos que acham defeito: grupos, limites, decisões e estados</a></li><li class="t-el capitulo"><a href="ts4.html"><b>TS4</b> Executar, registrar e classificar: a vida de um defeito</a></li><li class="t-el capitulo"><a href="ts5.html"><b>TS5</b> O robô testa a API</a></li><li class="t-el capitulo"><a href="ts6.html"><b>TS6</b> O robô usa a tela: testes com Playwright</a></li><li class="t-el capitulo"><a href="ts7.html"><b>TS7</b> Aguenta, protege e serve para todos? Desempenho, segurança e acessibilidade</a></li><li class="t-bd parte"><a href="parte3.html"><b>Parte III</b> Implantação de Sistemas</a></li><li class="t-bd capitulo"><a href="ip1.html"><b>IP1</b> Planejar a chegada: métodos, infraestrutura e cronograma</a></li><li class="t-bd capitulo"><a href="ip2.html"><b>IP2</b> No ar: instalar, configurar e proteger</a></li><li class="t-bd capitulo"><a href="ip3.html"><b>IP3</b> Está mesmo funcionando? Validar e registrar</a></li><li class="t-bd capitulo"><a href="ip4.html"><b>IP4</b> Mudar de casa sem perder nada: migração, cópia e volta atrás</a></li><li class="t-bd capitulo"><a href="ip5.html"><b>IP5</b> Ensinar quem vai usar: manual e treinamento</a></li><li class="t-bd capitulo"><a href="ip6.html"><b>IP6</b> A virada: a versão 2.0 substitui a 1.0</a></li><li class="t-geral parte"><a href="parte4.html"><b>Parte IV</b> Manutenção de Sistemas</a></li><li class="t-geral capitulo"><a href="ma1.html" aria-current="page"><b>MA1</b> Do outro lado da tela: chamados, níveis de suporte e netiqueta</a></li></ol></div>
+</dialog>
+<dialog id="busca" aria-labelledby="t-busca">
+<div class="topo"><h2 id="t-busca">Buscar no livro</h2><button type="button" class="fechar" aria-label="Fechar a busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="campo"><label for="q">O que você procura?</label><input id="q" type="search" autocomplete="off" placeholder="Ex.: useState, sessão, backlog"></div>
+<div class="miolo" id="resultados" aria-live="polite"></div>
+</dialog>
+<dialog id="lupa" aria-label="Figura ampliada"><button type="button" class="fechar" aria-label="Fechar a figura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="area"></div></dialog>
+<footer class="rodape">
+<p>© 2026 Leandro Abilio Silva. Texto e figuras: <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Código: <a href="../LICENSE-codigo.txt">MIT</a>.</p>
+<p>Material independente, sem vínculo oficial com o SAEP ou com instituições de ensino.</p>
+<p class="assina"><a href="https://abilio.dev.br/" rel="author">Leandro Abilio</a></p>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
